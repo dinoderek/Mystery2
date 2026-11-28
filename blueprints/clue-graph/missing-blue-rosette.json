@@ -194,19 +194,7 @@
           }
         },
         {
-          "fact": "Mrs. Dove bakes all the cakes for the tea stall herself.",
-          "points_at": {
-            "location": "tea_stall"
-          }
-        },
-        {
           "fact": "Every year Mrs. Dove carries a pot of tea to the judges in the marquee.",
-          "points_at": {
-            "location": "marquee"
-          }
-        },
-        {
-          "fact": "From the tea stall Mrs. Dove can see the door of the marquee, but not inside it.",
           "points_at": {
             "location": "marquee"
           }

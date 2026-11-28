@@ -152,35 +152,39 @@ describe('summarizing a game', () => {
 
 // A played turn as the server answered it, with the events it saved.
 function turn(...eventTypes: string[]): PlayedGame['steps'][number] {
-	return {
-		...game().steps[0],
-		response: { ok: true, status: 200, body: { kind: 'turn', events: eventTypes.map((event_type) => ({ event_type })) } }
-	};
+	return withEvents(eventTypes.map((event_type) => ({ event_type })));
+}
+function withEvents(events: Array<{ event_type: string; payload?: Record<string, unknown> }>): PlayedGame['steps'][number] {
+	return { ...game().steps[0], response: { ok: true, status: 200, body: { kind: 'turn', events } } };
 }
 const refused = { ...game().steps[1] };
+const round = (spent: boolean) => ({ event_type: 'accuse_failed', payload: { spent } });
+const lost = { event_type: 'accuse_resolved', payload: { judge_result: 'lose' } };
+const won = { event_type: 'accuse_resolved', payload: { judge_result: 'win' } };
 
 describe('counting accusations', () => {
 	it('counts none for a game that never accused', () => {
 		expect(countAccusations([turn('search'), refused], null)).toEqual({ accusations_spent: 0, won_on_third_accusation: false });
 	});
 
-	it('spends one for a failure, and none for the win that follows', () => {
-		const steps = [turn('accuse_start'), turn('accuse_failed'), turn('search'), turn('accuse_resolved')];
-		expect(countAccusations(steps, 'win')).toEqual({ accusations_spent: 1, won_on_third_accusation: false });
+	it('spends nothing for rounds the conversation kept open, nor for the win', () => {
+		const steps = [turn('accuse_start'), withEvents([round(false)]), withEvents([round(false)]), withEvents([won])];
+		expect(countAccusations(steps, 'win')).toEqual({ accusations_spent: 0, won_on_third_accusation: false });
 	});
 
-	it('counts a win on the third accusation', () => {
-		const steps = [turn('accuse_failed'), turn('search'), turn('accuse_failed'), turn('accuse_resolved')];
+	it('spends one for each accusation closed unproven, by back or the round limit', () => {
+		const back = { event_type: 'accuse_back', payload: { spent: true } };
+		const steps = [withEvents([round(false)]), withEvents([back]), turn('search'), withEvents([round(true)]), withEvents([won])];
 		expect(countAccusations(steps, 'win')).toEqual({ accusations_spent: 2, won_on_third_accusation: true });
 	});
 
-	it('counts the third failure, which ends the case, as spent', () => {
-		const steps = [turn('accuse_failed'), turn('accuse_failed'), turn('accuse_resolved')];
+	it('counts the loss that closes the last accusation as spent', () => {
+		const steps = [withEvents([round(true)]), withEvents([round(true)]), withEvents([lost])];
 		expect(countAccusations(steps, 'lose')).toEqual({ accusations_spent: 3, won_on_third_accusation: false });
 	});
 
 	it('goes into the summary', () => {
-		const played = game({ steps: [turn('accuse_failed'), turn('accuse_failed'), turn('accuse_resolved')] });
+		const played = game({ steps: [withEvents([round(true)]), withEvents([round(true)]), withEvents([won])] });
 		const summary = summarizeGame({ ...FOLDER, game: played, calls: [] });
 		expect(summary).toMatchObject({ accusations_spent: 2, won_on_third_accusation: true });
 	});

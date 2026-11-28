@@ -149,7 +149,7 @@ function resolveAction(game: TurnGame, runtime: TurnRuntime, action: PlannedActi
     case "accuse_start":
       return resolveAccuseStart(game, runtime);
     case "accuse_back":
-      return Promise.resolve(resolveAccuseBack());
+      return resolveAccuseBack(game, runtime);
     case "accusation":
       return resolveAccusation(game, runtime, action.reasoning);
   }

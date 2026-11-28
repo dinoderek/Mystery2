@@ -11,6 +11,8 @@ export type NotebookSection = "story" | "places" | "people" | "clues";
 /** The part of a game's state that decides what a line means. */
 export interface GrammarState {
   mode: GameMode;
+  /** How the case ended, once it has: after a win, a line is a question about it. */
+  outcome?: string | null;
   /** Out of turns, the accusation is forced and `back` is refused. */
   accusation_forced?: boolean;
   /** The current place, as a name or an id. */
@@ -30,7 +32,8 @@ export type GameAction =
   | { type: "ask"; question: string }
   | { type: "accuse"; reasoning: string | null }
   | { type: "back" }
-  | { type: "end_talk" };
+  | { type: "end_talk" }
+  | { type: "case_question"; question: string };
 
 export type RefusalKind = "missing-target" | "invalid-target" | "unrecognized" | "no-way-back";
 
@@ -58,6 +61,8 @@ const AGE_ALIAS = "age";
 // Leaving the accusation. None is a word the grammar gives another meaning:
 // the end-talk words and `go` are taken.
 const BACK_ALIASES = ["back", "cancel", "never mind", "nevermind"] as const;
+// Leaving a solved case's questions for the mystery list.
+const DONE_ALIASES = ["done", ...QUIT_ALIASES, ...END_TALK_ALIASES] as const;
 
 const MODE_HINTS: Record<GameMode, string> = {
   explore:
@@ -66,6 +71,9 @@ const MODE_HINTS: Record<GameMode, string> = {
   accuse: "Commands: <who did it and why>, back, notebook, age <number>, help, quit. Type 'help' for details.",
   ended: "Commands: notebook, age <number>, help, quit. Type 'help' for details.",
 };
+
+/** What a solved case offers: questions about it. */
+const SOLVED_HINT = "Commands: <a question about the case>, done, notebook, age <number>, help. Type 'help' for details.";
 
 /** What the transcript says when help opens. */
 export const HELP_NOTE = "Help menu opened.";
@@ -82,8 +90,9 @@ const FORCED_ACCUSE_HINT = "Commands: <who did it and why>, notebook, age <numbe
 export const NO_WAY_BACK_HINT = "Time is up, so there is no going back now. Who did it, and how do you know?";
 
 /** The command list a mode offers, as shown for an unrecognised line and in help. */
-export function commandHint(mode: GameMode, accusationForced = false): string {
+export function commandHint(mode: GameMode, accusationForced = false, solved = false): string {
   if (mode === "accuse" && accusationForced) return FORCED_ACCUSE_HINT;
+  if (mode === "ended" && solved) return SOLVED_HINT;
   return MODE_HINTS[mode] ?? MODE_HINTS.explore;
 }
 
@@ -365,14 +374,16 @@ function interpretAccuseMode(text: string, rawInput: string, forced: boolean): I
   return act({ type: "ask", question: rawInput.trim() });
 }
 
-function interpretEnded(text: string): Interpretation {
+/** After a win every other line is a question about the case; otherwise the case is closed. */
+function interpretEnded(text: string, rawInput: string, solved: boolean): Interpretation {
   if (isAliasExact(text, HELP_ALIASES)) {
     return { kind: "view", view: "help", section: null };
   }
-  if (isAliasExact(text, QUIT_ALIASES)) {
+  if (isAliasExact(text, solved ? DONE_ALIASES : QUIT_ALIASES)) {
     return { kind: "quit" };
   }
-  return unrecognized("ended");
+  if (solved && text !== "") return act({ type: "case_question", question: rawInput.trim() });
+  return refuse("unrecognized", commandHint("ended", false, solved));
 }
 
 /** Decides what a typed line means in the given state. */
@@ -396,7 +407,7 @@ export function interpretLine(rawInput: string, state: GrammarState): Interpreta
     case "accuse":
       return interpretAccuseMode(text, rawInput, state.accusation_forced === true);
     case "ended":
-      return interpretEnded(text);
+      return interpretEnded(text, rawInput, state.outcome === "win");
     default:
       return unrecognized("explore");
   }

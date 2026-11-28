@@ -101,6 +101,14 @@ function inputFor(role: RoleRequestName, readingAge = 8): any {
         accused: "toby",
         cited: [],
       };
+    case "graph_case_question":
+      return {
+        ...common,
+        role,
+        blueprint: graphBlueprint,
+        session: { ...session({ mode: "ended" }), current_location_id: "greenhouse" },
+        player_input: "Why did Toby do it?",
+      };
     case "accusation_start":
       return { ...common, role, session: session({ mode: "accuse" }) };
     case "one_liner":
@@ -126,6 +134,7 @@ describe("role coverage", () => {
       "ambience",
       "graph_accusation",
       "graph_accusation_round",
+      "graph_case_question",
       "graph_ending",
       "graph_search",
       "graph_talk",
@@ -151,7 +160,7 @@ describe("role coverage", () => {
 
 const NARRATING: RoleRequestName[] = [
   "intro", "ambience", "talk_end", "accusation_start", "graph_talk", "graph_search",
-  "graph_accusation_round", "graph_ending",
+  "graph_accusation_round", "graph_ending", "graph_case_question",
 ];
 // Narrated, but on the menu rather than in a scene: the reader's age, and no scene's style.
 const MENU: RoleRequestName[] = ["one_liner"];

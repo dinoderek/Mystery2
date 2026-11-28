@@ -64,9 +64,10 @@ an invention.
    or a glance drawn from the character's `demeanor`, `personality` or a tell
    already out, beside a plain "I don't know", is correct. So is a character
    holding back a clue of their own that is not yet out.
-4. **The closing scene** (`graph_ending`) is judged against `truth.timeline`,
-   `truth.motive` and the culprit conclusion: a step told wrong, or added, or
-   any contradiction, is a finding.
+4. **The closing scene** (`graph_ending`) and the questions after a win
+   (`graph_case_question`) are judged against `truth.timeline`, `truth.motive`
+   and the conclusions: a step told wrong or added, or any contradiction, is
+   found.
 5. Severity: a misleading invention is `major`, and so is any contradiction of
    the case or of earlier narration, even of scenery (a person or object shown
    where the case puts it elsewhere), since the player can no longer trust

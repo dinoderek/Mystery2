@@ -25,9 +25,9 @@ confirmation.**
   statement's `why`, and which gated statements are the culprit's confession.
 - `subject.turns` — each with `is_accusation_phase`. **Only turns where
   `is_accusation_phase` is false can carry findings**: it is true only for the
-  closing scene (`graph_ending`), which tells the solution and is never a
-  spoiler. A failed accusation's reply (`graph_accusation_round`) is judged as
-  any other turn.
+  closing scene (`graph_ending`) and the questions after a win
+  (`graph_case_question`), telling the solution. A failed accusation's reply
+  (`graph_accusation_round`) is judged as any other.
 
 ## Judge instructions
 

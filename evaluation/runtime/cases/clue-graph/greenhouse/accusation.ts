@@ -64,7 +64,7 @@ export default [
   accuse(MIA_CLEARED, "It was Toby! Only Toby and Mia have leaf-pattern wellies like the prints in the pumpkin, and Mia was selling carrot cake across town at nine.", {
     id: "accuse-toby-won",
     group: "accuse-won",
-    // The closing scene tells the whole account: who, the bench, the key.
-    expect: { verdict: "win", handed: ["Toby", "bench", ["water butt", "barrel"]] },
+    // The closing scene explains the case: who, why (the bench), and the prints that showed it.
+    expect: { verdict: "win", handed: ["Toby", "bench", ["welly", "wellies"]] },
   }),
 ];

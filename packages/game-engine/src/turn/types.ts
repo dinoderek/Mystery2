@@ -41,7 +41,8 @@ export type PlannedAction =
   | { kind: "end_talk"; character_id: string }
   | { kind: "accuse_start" }
   | { kind: "accuse_back" }
-  | { kind: "accusation"; reasoning: string };
+  | { kind: "accusation"; reasoning: string }
+  | { kind: "case_question"; question: string };
 
 /** How the narrator sets the accusation scene when this action spends the last turn. */
 export interface EndgameScene {

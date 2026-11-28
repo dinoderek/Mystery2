@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildClueGraphWorld, validateClueGraph, type ClueGraphCase } from "@my2/shared";
 import {
+  caseFile,
   confessionClues,
   accusationReply,
   culpritOf,
@@ -132,7 +133,7 @@ describe("what the clue-graph accusation narrator is given", () => {
     ...held.map((id) => graph.clues[id].fact),
   ];
 
-  async function request(role: "graph_accusation" | "graph_accusation_round" | "graph_ending", verdict?: AccusationVerdict, turnsLeft = session.time_remaining) {
+  async function request(role: "graph_accusation" | "graph_accusation_round" | "graph_ending" | "graph_case_question", verdict?: AccusationVerdict, turnsLeft = session.time_remaining) {
     return buildRoleRequest({
       game_id: "case",
       blueprint,
@@ -183,12 +184,12 @@ describe("what the clue-graph accusation narrator is given", () => {
     expect(worded.narration).not.toContain("Think about this");
   });
 
-  it("tells the closing scene of a win which clues showed it, and of a loss none", () => {
+  it("tells the closing scene of a win which clues showed it", () => {
     const play = holding([...WELLY_ROUTE, "react_toby_trainers"]);
+    const showed = (context: ReturnType<typeof verdictContext>) => (context.ending?.outcome === "win" ? context.ending.showed_it : null);
     // The trainers are held and cited but support nothing; only the welly prints showed it.
-    expect(verdictContext(graph, play, "win", { accused: "toby", cited: ["clue_welly_prints", "react_toby_trainers"] }).ending?.showed_it).toEqual(["clue_welly_prints"]);
-    expect(verdictContext(graph, holding(["toby_confession"]), "win").ending?.showed_it).toEqual(["toby_confession"]);
-    expect(verdictContext(graph, play, "lose", { accused: "mia", cited: ["clue_welly_prints"] }).ending?.showed_it).toEqual([]);
+    expect(showed(verdictContext(graph, play, "win", { accused: "toby", cited: ["clue_welly_prints", "react_toby_trainers"] }))).toEqual(["clue_welly_prints"]);
+    expect(showed(verdictContext(graph, holding(["toby_confession"]), "win"))).toEqual(["toby_confession"]);
   });
 
   it("refuses an ending in any context but the closing scene's", async () => {
@@ -196,19 +197,45 @@ describe("what the clue-graph accusation narrator is given", () => {
     expect(() => assertRoleContextSafety("graph_accusation_round", { ...context, role_name: "graph_accusation_round" })).toThrow(/ending/);
   });
 
-  it.each(["win", "lose"] as const)("gives the closing scene of a %s the timeline, the culprit conclusion and the motive", async (verdict) => {
-    const { role, context } = await request("graph_ending", verdict);
+  it("gives the closing scene of a win the culprit conclusion and the motive, not the timeline", async () => {
+    const { role, context } = await request("graph_ending", "win");
     expect(role).toBe("graph_ending");
     expect(context.role_name).toBe("graph_ending");
     expect(context.graph_accusation_context).toMatchObject({
       ending: {
-        outcome: verdict,
+        outcome: "win",
         culprit: "Toby",
         what_happened: graph.conclusions.culprit_toby.text,
-        timeline: graph.truth.timeline,
         motive: graph.truth.motive,
       },
     });
+    expect(JSON.stringify(context)).not.toContain(graph.truth.timeline[0]);
+  });
+
+  it("gives the closing scene of a loss nothing of the answer, so the case can be played again", async () => {
+    const { context, prompt } = await request("graph_ending", "lose");
+    expect(context.graph_accusation_context).toMatchObject({ ending: { outcome: "lose" } });
+    const told = JSON.stringify(context);
+    expect(told).not.toContain(graph.truth.motive);
+    expect(told).not.toContain(graph.conclusions.culprit_toby.text);
+    expect(prompt).toContain("Do not say or hint who did it");
+  });
+
+  it("answers a question after a win from the whole truth, and no other role may carry it", async () => {
+    const { role, context } = await request("graph_case_question");
+    expect(role).toBe("graph_case_question");
+    const file = caseFile(graph, holding(WELLY_ROUTE));
+    expect(context.graph_case_question_context).toMatchObject({
+      culprit: "Toby",
+      motive: graph.truth.motive,
+      timeline: graph.truth.timeline,
+      conclusions: file.conclusions,
+      false_statements: file.false_statements,
+    });
+    expect(file.conclusions).not.toContain(graph.conclusions.culprit_toby.text);
+    expect(file.false_statements.length).toBeGreaterThan(0);
+    expect(file.false_statements.every((entry) => entry.why.length > 0)).toBe(true);
+    expect(() => assertRoleContextSafety("graph_ending", { ...context, role_name: "graph_ending" })).toThrow(/case file/);
   });
 });
 

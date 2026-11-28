@@ -32,6 +32,7 @@ import {
   buildGraphAccusationAIContext,
   buildGraphSearchAIContext,
   buildGraphTalkAIContext,
+  buildGraphCaseQuestionAIContext,
   buildGraphVerdictAIContext,
   buildTalkEndContext,
   type ConversationFragment,
@@ -164,6 +165,8 @@ export type GameRoleInput =
   | ({ role: "graph_accusation"; player_input: string } & SessionInput)
   | ({ role: "graph_accusation_round"; player_input: string; verdict: AccusationVerdict; accused: string | null; cited: string[] } & SessionInput)
   | ({ role: "graph_ending"; player_input: string; verdict: AccusationVerdict; cited: string[] } & SessionInput)
+  // A question asked after a win.
+  | ({ role: "graph_case_question"; player_input: string } & SessionInput)
   | ({
     role: "accusation_start";
     forced_by_timeout?: boolean;
@@ -368,6 +371,12 @@ const REGISTRY: Record<RoleRequestName, any> = {
     context: (input: InputFor<"graph_ending">) => buildGraphVerdictAIContext(input),
     vars: (input: InputFor<"graph_ending">) => ({ player_input: input.player_input }),
   } satisfies TemplateRoleSpec<"graph_ending">,
+
+  graph_case_question: {
+    kind: "template",
+    context: (input: InputFor<"graph_case_question">) => buildGraphCaseQuestionAIContext(input),
+    vars: (input: InputFor<"graph_case_question">) => ({ player_input: input.player_input }),
+  } satisfies TemplateRoleSpec<"graph_case_question">,
 
   one_liner: {
     kind: "template",

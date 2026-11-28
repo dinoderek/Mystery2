@@ -13,14 +13,14 @@ contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
   ([clue graph](clue-graph.md)).
 - **The turn budget** (`metadata.time_budget`) bounds the investigation.
 - **The reading age** is the profile's: chosen at creation, changed in settings
-  or by `age <n>` (below), read on every request, and recorded on each narrated
-  event. A profile without one is asked for it before its next game.
+  or by `age <n>`, read on every request and recorded on each narrated event; a
+  profile without one is asked before its next game.
 
 ## Starting a case
 
-The player picks a mystery, each with a line written at their age. The
-opening has a page of its own, with a pointer to the notebook, until a
-keypress or tap; then the narrator describes arrival at the start.
+The player picks a mystery, each with a line at their age. The opening has its
+own page, pointing to the notebook, until a key or tap; then the narrator
+describes the arrival.
 
 ## Commands and what they cost
 
@@ -45,8 +45,7 @@ At zero turns, the action that spent the last one still resolves; then the game
 moves into the accusation and stays: `back` is refused, and each failure asks
 again.
 
-Parsing is strict: an unknown command gets a friendly error and the commands
-possible; `help` always works.
+Parsing is strict: an unknown command gets the commands possible.
 
 ## Changing the age
 
@@ -57,8 +56,8 @@ narrates and when it is opened. Earlier text stays as written.
 
 ## Talking
 
-The character answers only from what the case gives them, and says plainly
-when they do not know. They remember earlier questions in the same game.
+The character answers only from the case, says plainly when they do not know,
+and remembers earlier questions.
 
 While talking, every line is said to the character except the end-talk words,
 `age <n>`, `help`, `quit`/`exit` and `notebook`/`n`. That includes `accuse …`:
@@ -85,7 +84,7 @@ hidden one, unmentioned until a clue points to it.
 ## Moving
 
 Arrival describes the place and who is there, consistently across visits, and
-acknowledges a return. Moving describes; searching discovers.
+acknowledges a return.
 
 ## The notebook
 
@@ -106,10 +105,12 @@ what they found, citing one of it. A lucky guess is not a win.
 
 A game has three accusations. A failed one spends one, encourages, says what
 is wrong or missing without confirming any name, and returns to exploring. The
-third failure loses the case, with a gentle reveal.
+third loses the case, kindly, without the answer, to play again.
 
 ## When a case ends
 
-After a win, loss or `quit`, input gives way to `[ NOTEBOOK ]` and
+A win briefly explains who, why, and how the clues showed it; then each line
+is a free question about the case until `done` or `Esc`, when, as after a
+loss or `quit`, input gives way to `[ NOTEBOOK ]` and
 `[ MYSTERY LIST ]`; `Tab` opens the notebook, any other key the list. Finished
 cases reopen read-only.

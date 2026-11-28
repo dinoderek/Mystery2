@@ -16,7 +16,9 @@
       ? "> Talk mode..."
       : gameSessionStore.state?.mode === "accuse"
         ? "> Accuse mode..."
-        : gameSessionStore.state?.mode === "ended"
+        : gameSessionStore.askingAboutCase
+          ? "> Ask about the case, or type done..."
+          : gameSessionStore.state?.mode === "ended"
           ? "> Case is over..."
           : "> Explore mode...",
   );
@@ -32,7 +34,7 @@
 
   let disabled = $derived(
     gameSessionStore.status === "loading" ||
-      gameSessionStore.state?.mode === "ended" ||
+      (gameSessionStore.state?.mode === "ended" && !gameSessionStore.askingAboutCase) ||
       showReadOnlyPrompt ||
       showBeginPrompt,
   );
@@ -84,38 +86,46 @@
 
 </script>
 
+{#snippet endState()}
+  <div class="space-y-2 text-sm" data-testid="accusation-end-state">
+    {#if gameSessionStore.accusationOutcome === "win"}
+      <p class="text-t-bright font-bold">[ CASE SOLVED ]</p>
+      <p>The accusation is correct. Justice is served.</p>
+    {:else if gameSessionStore.accusationOutcome === "lose"}
+      <p class="text-t-error font-bold">[ CASE UNSOLVED ]</p>
+      <p>The mystery remains unsolved this time. Try it again from New game.</p>
+    {/if}
+    <div class="flex flex-wrap items-center gap-2" data-testid="return-to-list-prompt">
+      <button
+        type="button"
+        data-testid="review-notebook-button"
+        class="min-h-11 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary"
+        onclick={() => gameSessionStore.openNotebook()}
+      >
+        [ NOTEBOOK ]
+      </button>
+      <button
+        type="button"
+        data-testid="return-to-list-button"
+        class="min-h-11 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary"
+        onclick={() => returnToMysteryList(gameSessionStore, goto)}
+      >
+        [ MYSTERY LIST ]
+      </button>
+    </div>
+    <p class="text-xs text-t-muted/60">
+      {#if gameSessionStore.askingAboutCase}
+        Ask anything about the case. Type done<span class="hidden pointer-fine:inline">, or press Esc,</span> when you have finished.
+      {:else}
+        Tap a button, or press Tab for the notebook or any other key for the mystery list.
+      {/if}
+    </p>
+  </div>
+{/snippet}
+
 <div class="mt-2 pt-2">
   {#if showReadOnlyPrompt}
-    <div class="space-y-2 text-sm" data-testid="accusation-end-state">
-      {#if gameSessionStore.accusationOutcome === "win"}
-        <p class="text-t-bright font-bold">[ CASE SOLVED ]</p>
-        <p>The accusation is correct. Justice is served.</p>
-      {:else if gameSessionStore.accusationOutcome === "lose"}
-        <p class="text-t-error font-bold">[ CASE UNSOLVED ]</p>
-        <p>The accusation is incorrect. The mystery remains unresolved.</p>
-      {/if}
-      <div class="flex flex-wrap items-center gap-2" data-testid="return-to-list-prompt">
-        <button
-          type="button"
-          data-testid="review-notebook-button"
-          class="min-h-11 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary"
-          onclick={() => gameSessionStore.openNotebook()}
-        >
-          [ NOTEBOOK ]
-        </button>
-        <button
-          type="button"
-          data-testid="return-to-list-button"
-          class="min-h-11 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary"
-          onclick={() => returnToMysteryList(gameSessionStore, goto)}
-        >
-          [ MYSTERY LIST ]
-        </button>
-      </div>
-      <p class="text-xs text-t-muted/60">
-        Tap a button, or press Tab for the notebook or any other key for the mystery list.
-      </p>
-    </div>
+    {@render endState()}
   {:else if showBeginPrompt}
     <button
       type="button"
@@ -130,6 +140,10 @@
       <div class="mb-2 text-xs text-t-warning" data-testid="retry-indicator">
         Retrying request ({gameSessionStore.retryCount}/3)...
       </div>
+    {/if}
+
+    {#if gameSessionStore.askingAboutCase}
+      <div class="mb-2">{@render endState()}</div>
     {/if}
 
     <form class="flex items-center gap-2" onsubmit={submit}>

@@ -2,7 +2,8 @@
 // The engine decides it from the graph and the clues held; the narrator only
 // reports who the investigator named and which of their clues they cited, then
 // words what the engine decided. Before the case is resolved the narrator is
-// given only what the investigator holds; the closing scene gets the truth.
+// given only what the investigator holds; a won closing scene, and the questions
+// asked after it, get the truth.
 
 import { ruleMet } from "../../../shared/src/clue-graph-reach.ts";
 import { relevantClues } from "../../../shared/src/clue-graph-route.ts";
@@ -285,16 +286,35 @@ export interface GraphAccusationContext {
   held: NotebookEntry[];
 }
 
-/** The closing scene's truth: the whole account. */
-export interface GraphEnding {
-  outcome: "win" | "lose";
+/**
+ * The closing scene. A win explains the case: who, why, and the clues that
+ * showed it. A loss tells nothing of the answer, so the case can be played
+ * again.
+ */
+export type GraphEnding =
+  | {
+    outcome: "win";
+    culprit: string;
+    /** What the culprit conclusion says happened. */
+    what_happened: string;
+    motive: string;
+    /** The held clues that showed it: the confession, or the supporting clues cited. */
+    showed_it: string[];
+  }
+  | { outcome: "lose" };
+
+/** The whole truth, for the questions asked after a win. */
+export interface GraphCaseFile {
   culprit: string;
-  /** What the culprit conclusion says happened. */
   what_happened: string;
-  timeline: string[];
   motive: string;
-  /** On a win, the held clues that showed it: the confession, or the supporting clues cited. */
-  showed_it: string[];
+  timeline: string[];
+  /** Every conclusion the case draws: who it clears, or what loose end it explains. */
+  conclusions: string[];
+  /** Every false statement, who said it and why. */
+  false_statements: Array<{ said_by: string; statement: string; why: string }>;
+  /** The investigator's notebook. */
+  held: NotebookEntry[];
 }
 
 /**
@@ -337,6 +357,7 @@ export function verdictContext(
       reply: turnsSpent && "lead" in reply ? { ...reply, lead: null } : reply,
     };
   }
+  if (verdict === "lose") return { ...base, ending: { outcome: "lose" } };
   const { conclusion, character } = culpritOf(graph);
   const confession = confessionClues(graph).filter((id) => isLive(play, id));
   const support = new Set(supportingClues(graph, play));
@@ -344,13 +365,32 @@ export function verdictContext(
   return {
     ...base,
     ending: {
-      outcome: verdict,
+      outcome: "win",
       culprit: graph.characters[character].name,
       what_happened: graph.conclusions[conclusion].text,
-      timeline: graph.truth.timeline,
       motive: graph.truth.motive,
-      showed_it: verdict === "win" ? showed : [],
+      showed_it: showed,
     },
+  };
+}
+
+/** What a question after a win is answered from: the whole case. */
+export function caseFile(graph: ClueGraphCase, play: ClueGraphPlay): GraphCaseFile {
+  const { conclusion, character } = culpritOf(graph);
+  return {
+    culprit: graph.characters[character].name,
+    what_happened: graph.conclusions[conclusion].text,
+    motive: graph.truth.motive,
+    timeline: graph.truth.timeline,
+    conclusions: Object.entries(graph.conclusions)
+      .filter(([id]) => id !== conclusion)
+      .map(([, entry]) => entry.text),
+    false_statements: Object.values(graph.clues).flatMap((clue) =>
+      clue.kind === "statement" && clue.truth === false
+        ? [{ said_by: graph.characters[clue.source.character].name, statement: clue.fact, why: clue.why ?? "" }]
+        : [],
+    ),
+    held: notebook(graph, play),
   };
 }
 

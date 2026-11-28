@@ -2,13 +2,15 @@
 // scene, `back` leaves it for nothing, and each line of reasoning is one
 // accusation, judged once. A win or the last failure ends the case; any other
 // failure spends one and returns to exploring, or, out of turns, asks again.
-// The engine decides each accusation from the case's graph.
+// The engine decides each accusation from the case's graph. After a win, each
+// line is a question about the case, answered from the truth.
 
-import { parseAccusationStartOutput, parseGraphAccusationOutput } from "../ai-contracts.ts";
+import { parseAccusationStartOutput, parseGraphAccusationOutput, parseGraphCaseQuestionOutput } from "../ai-contracts.ts";
 import {
   ACCUSE_BACK,
   ACCUSE_FAILED,
   ACCUSE_RESOLVED,
+  CASE_QUESTION,
   accusationRuleLine,
   accusationsLeft,
 } from "../accusations.ts";
@@ -186,4 +188,41 @@ export async function resolveAccusation(game: TurnGame, runtime: TurnRuntime, re
     narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER)],
     model: runtime.provider.resolvedModel,
   });
+}
+
+/** A question about a solved case: it costs nothing and the case stays over. */
+export async function resolveCaseQuestion(game: TurnGame, runtime: TurnRuntime, question: string): Promise<ActionOutcome> {
+  const { prompt, context } = await buildRoleRequest({
+    role: "graph_case_question",
+    game_id: game.game_id,
+    session: game.session,
+    blueprint: game.blueprint,
+    reading_age: game.reading_age,
+    player_input: question,
+    conversation_history: game.history,
+  });
+  const output = await askRole(runtime, CASE_QUESTION, {
+    role: "graph_case_question",
+    prompt,
+    context,
+    parse: parseGraphCaseQuestionOutput,
+  });
+
+  return {
+    event: {
+      event_type: CASE_QUESTION,
+      actor: "player",
+      payload: { role: "graph_case_question", question, speaker: NARRATOR_SPEAKER },
+      narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER)],
+      model: runtime.provider.resolvedModel,
+      action: CASE_QUESTION,
+      mode: "ended",
+    },
+    costs_turn: false,
+    resulting_mode: "ended",
+    patch: {},
+    revealed_clues: [],
+    result: null,
+    endgame: null,
+  };
 }

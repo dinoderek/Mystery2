@@ -35,6 +35,7 @@ import {
   buildAccusationStartContext,
   buildGraphSearchAIContext,
   buildGraphTalkAIContext,
+  buildGraphCaseQuestionAIContext,
   buildGraphVerdictAIContext,
   buildMoveContext,
   buildTalkEndContext,
@@ -135,6 +136,8 @@ function reconstructContext(roleName: string, ctx: ReconstructInput): AIContext 
     case "accusation_judge":
       if (!ctx.verdict) return null;
       return buildGraphVerdictAIContext({ ...accuseCommon, player_input: playerInput ?? "", verdict: ctx.verdict, cited: ctx.cited });
+    case "graph_case_question":
+      return buildGraphCaseQuestionAIContext({ ...common, player_input: playerInput ?? "" });
     default:
       return null;
   }
@@ -172,7 +175,7 @@ function notebookOf(event: RawEvent): { notebook?: Record<string, string> } {
 }
 
 /** The roles a clue-graph turn saves under its own name. */
-const GRAPH_ROLES = new Set(["graph_talk", "graph_accusation_round", "graph_ending"]);
+const GRAPH_ROLES = new Set(["graph_talk", "graph_accusation_round", "graph_ending", "graph_case_question"]);
 
 export interface ReconstructionIssue {
   sequence: number;
@@ -222,7 +225,7 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
     // Accusation events store the player's text in player_reasoning; talk/ask
     // use player_input. No event carries both, so prefer reasoning then input.
     const playerInput =
-      readField(payload, "player_reasoning") ?? readField(payload, "player_input");
+      readField(payload, "player_reasoning") ?? readField(payload, "player_input") ?? readField(payload, "question");
     const forcedByTimeout = event.event_type === "forced_endgame";
     // Resolve the scope (location/character) for this turn from the pre-state,
     // falling back to payload hints.

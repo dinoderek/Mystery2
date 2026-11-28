@@ -6,7 +6,7 @@ import {
 } from "./speaker.ts";
 import type { LogWriter } from "./logging.ts";
 import type { SaveEvent } from "./context.ts";
-import { ACCUSE_FAILED, ACCUSE_RESOLVED } from "./accusations.ts";
+import { ACCUSE_FAILED, ACCUSE_RESOLVED, CASE_QUESTION } from "./accusations.ts";
 
 export interface NarrationPart {
   text: string;
@@ -182,6 +182,9 @@ function extractPlayerInput(row: EventRow): string | null {
   }
   if (eventType === ACCUSE_FAILED || eventType === ACCUSE_RESOLVED) {
     return readString(row.payload.player_reasoning);
+  }
+  if (eventType === CASE_QUESTION) {
+    return readString(row.payload.question);
   }
   if (eventType === "move") {
     // The arrival into the starting location is a move the player never typed:

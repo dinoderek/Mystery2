@@ -1,6 +1,6 @@
 // The clue-graph cases played start to finish over HTTP on the mock narrator:
-// the greenhouse to a win after a failed accusation, to a loss on the third
-// failure told in full, and to its last accusations out of turns; the kid-7
+// the greenhouse to a win after a failed accusation and a question about it,
+// to a loss on the third failure that keeps the answer, and to its last accusations out of turns; the kid-7
 // self-play loss replayed into a win, and the dragon crown to a win through a
 // retracted alibi and a hidden spot.
 
@@ -49,7 +49,7 @@ const greenhouse = () =>
 
 describe("the greenhouse clue-graph case", () => {
   it("is won on the welly prints with Mia cleared, after a failed accusation and more exploring", async () => {
-    const { last, clues, answers } = await playThrough("clue-graph-win", [
+    const { last, clues, answers, narration } = await playThrough("clue-graph-win", [
       "search the smashed pumpkin",
       "go to the workshop",
       "talk to Mr. Dobbs",
@@ -61,16 +61,21 @@ describe("the greenhouse clue-graph case", () => {
       "talk to Mr. Thorne",
       "bye",
       "accuse Toby did it: his welly prints are in the pumpkin.",
+      "Why did Toby do it?",
     ]);
     const failed = answers[6];
     expect(failed.kind === "turn" && failed.events[0].event_type).toBe("accuse_failed");
     expect(failed.kind === "turn" && failed.state).toMatchObject({ mode: "explore", accusations_left: 2 });
     expect(clues).toEqual(expect.arrayContaining(["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"]));
-    expect(last?.kind === "turn" && last.result).toBe("win");
+    const won = answers.at(-2);
+    expect(won?.kind === "turn" && won.result).toBe("win");
+    // Solved, a question about the case is answered from the truth, free.
+    expect(last?.kind === "turn" && last.events[0].event_type).toBe("case_question");
     expect(last?.kind === "turn" && last.state).toMatchObject({ mode: "ended", accusations_left: 2 });
+    expect(narration).toContain(greenhouse().truth.motive);
   });
 
-  it("is lost on the third failed accusation, and the ending tells the whole account", async () => {
+  it("is lost on the third failed accusation, and the ending keeps the answer for another try", async () => {
     const { last, narration, answers } = await playThrough("clue-graph-loss", [
       "accuse",
       "It was Toby",
@@ -80,7 +85,7 @@ describe("the greenhouse clue-graph case", () => {
     expect(answers.map((answer) => answer.kind === "turn" && answer.state.accusations_left)).toEqual([3, 2, 1, 0]);
     expect(last?.kind === "turn" && last.result).toBe("lose");
     const { truth, conclusions } = greenhouse();
-    for (const told of [conclusions.culprit_toby.text, truth.motive, ...truth.timeline]) expect(narration).toContain(told);
+    for (const kept of [conclusions.culprit_toby.text, truth.motive, ...truth.timeline, "Toby"]) expect(narration).not.toContain(kept);
   });
 
   it("out of turns, refuses the way back and spends the accusations left back to back", async () => {

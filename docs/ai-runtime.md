@@ -32,7 +32,8 @@ return notebook lines. `graph_search` states both word budgets unless the
 engine already knows the outcome (`OUTCOME_LENGTH_BY_ROLE` in
 `ai-prompts.ts`). `graph_accusation` reports who was named and what was cited;
 `graph_accusation_round` words the engine's flaw, alternative or missing-fact
-reply, from only its supplied material, and `graph_ending` the closing scene
+reply, from only its supplied material, `graph_ending` the closing scene and
+`graph_case_question` each question after a win
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
 and `talk_end` closes a conversation. `talk_end` moves nobody; `gm_fabrication`
 reports invented movement.
@@ -47,8 +48,8 @@ and answers the titles alone. Nothing caches a line.
 
 `buildStyleGuidance` gives the narrator a warm, cozy voice in second person
 and present tense. Characters speak in first person with brief action beats.
-The narrator alone speaks after a failed accusation or at the ending, which may
-quote a character. A scene may add harmless scenery and manner within its
+The narrator alone speaks after a failed accusation, at the ending and in the
+answers after it, which may quote a character. A scene may add harmless scenery and manner within its
 role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 The reading level always wins.
 
@@ -61,8 +62,8 @@ Which case fields reach which role is the "Narration at play" table in
   (`clue-graph/narrator-context.ts`): what a character may say now, and what a
   search can find. What a character knows reaches another only through the
   graph.
-- Only the closing scene is told the truth; `assertRoleContextSafety` enforces
-  that for every other role.
+- Only a won closing scene is told the answer, and only the questions after it
+  the whole truth; `assertRoleContextSafety` enforces that for every other role.
 - **A farewell sees only found clues**, as their saved notebook lines, and the
   roster sees identity and looks.
 - **Arrival gets only what an arrival can use.** Each present character comes

@@ -3,14 +3,16 @@ import { buildDiscoveredClueIdSet } from "./clue-discovery.ts";
 import { type ClueRef, mapClueIdsToClues } from "./clues.ts";
 import type { ClueGraphCase } from "../../shared/src/clue-graph-schema.ts";
 import type { ClueGraphWorld } from "../../shared/src/clue-graph-case.ts";
-import { ACCUSE_FAILED } from "./accusations.ts";
+import { ACCUSE_FAILED, ACCUSE_RESOLVED, CASE_QUESTION } from "./accusations.ts";
 import { playOf } from "./clue-graph/history.ts";
 import { lineOf, supportedConclusions } from "./clue-graph/play.ts";
 import {
   accusationContext,
+  caseFile,
   verdictContext,
   type AccusationVerdict,
   type GraphAccusationContext,
+  type GraphCaseFile,
   type GraphVerdictContext,
 } from "./clue-graph/accusation.ts";
 import {
@@ -144,6 +146,8 @@ export type AIContext = {
   graph_search_context?: GraphSearchContext;
   // Present only for an accusation (`clue-graph/accusation.ts`).
   graph_accusation_context?: GraphAccusationContext | GraphVerdictContext;
+  // Present only for a question asked after a win: the whole truth.
+  graph_case_question_context?: GraphCaseFile;
 };
 
 interface BuildContextInput {
@@ -164,6 +168,7 @@ interface BuildContextInput {
   graph_talk_context?: GraphTalkContext;
   graph_search_context?: GraphSearchContext;
   graph_accusation_context?: GraphAccusationContext | GraphVerdictContext;
+  graph_case_question_context?: GraphCaseFile;
 }
 
 type Location = BlueprintContext["world"]["locations"][number];
@@ -430,6 +435,8 @@ export function selectLocationConversationHistory(
 }
 
 const ACCUSATION_HISTORY = new Set(["accuse_start", "forced_endgame", ACCUSE_FAILED]);
+/** A question after a win reads the closing scene and the questions before it. */
+const CASE_QUESTION_HISTORY = new Set([ACCUSE_RESOLVED, CASE_QUESTION]);
 
 function selectConversationHistoryForRole(
   input: BuildContextInput,
@@ -469,6 +476,10 @@ function selectConversationHistoryForRole(
     return sanitizeConversationHistory(conversationHistory.filter((entry) => ACCUSATION_HISTORY.has(entry.event_type)));
   }
 
+  if (input.role_name === "graph_case_question") {
+    return sanitizeConversationHistory(conversationHistory.filter((entry) => CASE_QUESTION_HISTORY.has(entry.event_type)));
+  }
+
   if (input.role_name === "accusation_start" && input.accusation_history_mode === "none") {
     return [];
   }
@@ -498,6 +509,7 @@ function buildContext(input: BuildContextInput): AIContext {
     ...(input.graph_talk_context ? { graph_talk_context: input.graph_talk_context } : {}),
     ...(input.graph_search_context ? { graph_search_context: input.graph_search_context } : {}),
     ...(input.graph_accusation_context ? { graph_accusation_context: input.graph_accusation_context } : {}),
+    ...(input.graph_case_question_context ? { graph_case_question_context: input.graph_case_question_context } : {}),
   };
 
   assertRoleContextSafety(input.role_name, context);
@@ -683,7 +695,7 @@ export function buildGraphAccusationAIContext(input: {
 /**
  * The narration of what the engine decided: a failed accusation before the case is
  * resolved, given only what the investigator holds, or the closing scene,
- * given the whole truth.
+ * given the answer on a win and nothing of it on a loss.
  */
 export function buildGraphVerdictAIContext(input: {
   game_id: string;
@@ -711,6 +723,29 @@ export function buildGraphVerdictAIContext(input: {
     conversation_history: history,
     forced_by_timeout: turnsSpent,
     graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, turnsSpent),
+  });
+}
+
+/** A question asked after a win, answered from the whole truth. */
+export function buildGraphCaseQuestionAIContext(input: {
+  game_id: string;
+  session: SessionSnapshot;
+  blueprint: BlueprintContext;
+  reading_age: number;
+  player_input: string;
+  conversation_history?: ConversationFragment[];
+}): AIContext {
+  const graph = graphOf(input.blueprint);
+  const history = input.conversation_history ?? [];
+  return buildContext({
+    game_id: input.game_id,
+    role_name: "graph_case_question",
+    session: input.session,
+    blueprint: input.blueprint,
+    reading_age: input.reading_age,
+    player_input: input.player_input,
+    conversation_history: history,
+    graph_case_question_context: caseFile(graph, playOf(graph, history)),
   });
 }
 
@@ -773,8 +808,11 @@ export function assertRoleContextSafety(
   role: ContextRoleName,
   context: AIContext,
 ): void {
-  // Only the closing scene is told the truth.
+  // Only the closing scene is told the answer, and only a question after a win the whole truth.
   if (role !== "graph_ending" && context.graph_accusation_context && "ending" in context.graph_accusation_context) {
     throw new Error(`Invalid context: ${role} is not allowed to include the ending`);
+  }
+  if (role !== "graph_case_question" && context.graph_case_question_context) {
+    throw new Error(`Invalid context: ${role} is not allowed to include the case file`);
   }
 }

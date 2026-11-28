@@ -53,18 +53,20 @@ describe("ai-prompts", () => {
     }
   });
 
-  it("tells the accusation round and ending that only the narrator speaks, and every other role keeps the dialogue rule", async () => {
+  it("tells the accusation round, the ending and the questions after it that only the narrator speaks, and every other role keeps the dialogue rule", async () => {
     const dialogue = "Characters always speak in direct first-person dialogue";
     const narratorOnly = "No one speaks in this scene but you, the narrator";
-    for (const role of ["graph_accusation_round", "graph_ending"] as const) {
+    for (const role of ["graph_accusation_round", "graph_ending", "graph_case_question"] as const) {
       const template = await loadPromptTemplate(role, 7);
       expect(template).toContain(narratorOnly);
       expect(template).not.toContain(dialogue);
       expect(template).toContain("## What you may make up");
     }
-    // Only the ending retells the account, where a character's words may be quoted.
-    expect(await loadPromptTemplate("graph_ending", 7)).toContain("What a character said in the account");
-    expect(await loadPromptTemplate("graph_accusation_round", 7)).not.toContain("What a character said");
+    // Only an answer about the case may tell what a character said, as they said it.
+    expect(await loadPromptTemplate("graph_case_question", 7)).toContain("What a character said may be quoted");
+    for (const role of ["graph_accusation_round", "graph_ending"] as const) {
+      expect(await loadPromptTemplate(role, 7)).not.toContain("What a character said");
+    }
     for (const role of ["graph_talk", "graph_search", "accusation_start", "talk_end"] as const) {
       const template = await loadPromptTemplate(role, 7);
       expect(template).toContain(dialogue);

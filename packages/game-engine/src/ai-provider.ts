@@ -8,7 +8,7 @@ import {
 } from "./ai-provider-claude-cli.ts";
 import { RetriableAIError } from "./errors.ts";
 import type { GraphSearchContext, GraphTalkContext } from "./clue-graph/narrator-context.ts";
-import type { GraphAccusationContext, GraphVerdictContext } from "./clue-graph/accusation.ts";
+import type { GraphAccusationContext, GraphCaseFile, GraphVerdictContext } from "./clue-graph/accusation.ts";
 import type { NamedSpot, Rider } from "./clue-graph/talk-state.ts";
 import type { OneLinerContext } from "./role-request.ts";
 
@@ -157,9 +157,10 @@ function mockGraphAccusation(context: GraphAccusationContext, playerInput: strin
 /** The mock's wording of what the engine decided: a failed accusation, or the whole account at the end. */
 function mockGraphVerdict(context: GraphVerdictContext, turnsSpent = false): string {
   if (context.ending) {
-    const { outcome, culprit, what_happened, timeline, motive } = context.ending;
-    const opening = outcome === "win" ? "You solved it!" : "The case ends here. This time the answer got away.";
-    return `[Mock] ${opening} ${culprit} did it. ${what_happened} ${timeline.join(" ")} Why: ${motive}`;
+    const { ending } = context;
+    if (ending.outcome === "lose") return "[Mock] The case ends here. This time the answer got away. Try it again from New game.";
+    const shown = context.held.filter((entry) => ending.showed_it.includes(entry.id)).map((entry) => entry.text);
+    return `[Mock] You solved it! ${ending.culprit} did it. Why: ${ending.motive} You could tell: ${shown.join(" ")} Ask me anything about the case.`;
   }
   const reply = context.reply;
   if (!reply) throw new Error("Mock AI failed accusation requires reply material");
@@ -437,6 +438,11 @@ class MockAIProvider implements AIProvider {
         const verdict = context.graph_accusation_context as GraphVerdictContext | undefined;
         if (!verdict) throw new Error(`Mock AI ${role} requires graph_accusation_context`);
         return { narration: mockGraphVerdict(verdict, context.forced_by_timeout === true) };
+      }
+      case "graph_case_question": {
+        const file = context.graph_case_question_context as GraphCaseFile | undefined;
+        if (!file) throw new Error("Mock AI graph_case_question requires graph_case_question_context");
+        return { narration: `[Mock] ${file.what_happened} Why: ${file.motive}` };
       }
       case "one_liner": {
         const menu = context.one_liner_context as OneLinerContext["one_liner_context"] | undefined;

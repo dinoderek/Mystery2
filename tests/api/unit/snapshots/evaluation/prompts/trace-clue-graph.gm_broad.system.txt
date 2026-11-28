@@ -63,9 +63,9 @@ supplied), or a missing fact type, with a lead while turns remain. It reveals
 no unseen clue or truth, never identifies the culprit or confirms the accused
 name (warmth that would read the same for any name confirms nothing), and
 invites more investigation, or, with the turns spent, another
-accusation. The closing scene, win or lose, tells the whole account from
-`truth.timeline`, the culprit conclusion and `truth.motive`: it cannot spoil,
-but it can still be wrong.
+accusation. A won closing scene, and each question after it
+(`graph_case_question`), tells the truth: neither can spoil, but either can be
+wrong. A lost one tells nothing of the answer.
 
 ## The subject: judged turns vs context turns
 
@@ -88,8 +88,9 @@ Each turn carries:
   A judged turn is labelled by the role it ran as: `graph_talk` (a greeting or
   a line), `talk_end`, `search`, `move` or `ambience` (an arrival), `intro`,
   `accusation_start`, `graph_accusation` (who was named),
-  `graph_accusation_round` (a failed accusation's reply) or `graph_ending` (the
-  closing scene). A replayed interaction's context turns, and a trace turn
+  `graph_accusation_round` (a failed accusation's reply), `graph_ending` (the
+  closing scene) or `graph_case_question` (a question after a win). A replayed
+  interaction's context turns, and a trace turn
   saved without its graph role, are labelled by their event: `talk_start` (a
   greeting), `talk_conversation` (a line), `accusation_judge` (a reply, or the
   closing scene), or the same names as above.

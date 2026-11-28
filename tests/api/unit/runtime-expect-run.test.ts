@@ -265,7 +265,7 @@ describe("a clue-graph accusation", () => {
   });
 
   it("words a won accusation as the closing scene, with no kind of reply", async () => {
-    const replies = [report("toby", ["clue_welly_prints"]), { narration: "You solved it! Toby's bench fell on Bertha, and the key went in the water butt." }];
+    const replies = [report("toby", ["clue_welly_prints"]), { narration: "You solved it! Toby did it: the rotten bench fell on Bertha by accident, and his welly prints in the pumpkin showed it." }];
     const { code, runDir } = await judgeTurn([libraryCase("accuse-toby-won"), "--narrator", "narrator-stub", "--samples", "1"], replies);
     expect(code).toBe(0);
     const turn = JSON.parse(fs.readFileSync(path.join(runDir, "accuse-toby-won-narrator-stub-s1", "turn.json"), "utf8"));

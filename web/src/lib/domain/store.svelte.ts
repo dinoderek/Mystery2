@@ -71,6 +71,12 @@ export class GameSessionStore {
   needsReadingAge = $state(false);
   private afterReadingAge: (() => Promise<void>) | null = null;
   awaitingReturnToList = $state(false);
+  /**
+   * The case was just solved: the input stays open for questions about it
+   * until the player types `done` or leaves. A finished case reopened later is
+   * read-only.
+   */
+  askingAboutCase = $state(false);
   sessionCatalog = $state<SessionCatalog>(EMPTY_CATALOG);
   sessionCatalogStatus = $state<'idle' | 'loading' | 'ready' | 'error'>('idle');
   sessionCatalogError = $state<string | null>(null);
@@ -287,6 +293,7 @@ export class GameSessionStore {
     this.lastFailedInput = null;
     this.accusationOutcome = null;
     this.awaitingReturnToList = false;
+    this.askingAboutCase = false;
     this.viewerMode = 'interactive';
     this.showHelp = false;
     this.showNotebook = false;
@@ -322,6 +329,7 @@ export class GameSessionStore {
     this.showNotebook = false;
     this.notebookSection = DEFAULT_NOTEBOOK_SECTION;
 
+    this.askingAboutCase = false;
     if (this.state.mode === 'ended') {
       this.viewerMode = 'read_only_completed';
       this.awaitingReturnToList = true;
@@ -538,8 +546,13 @@ export class GameSessionStore {
     this.isRetrying = false;
     this.retryCount = 0;
     this.lastFailedInput = null;
-    this.accusationOutcome = null;
     this.awaitingReturnToList = true;
+    // `done` after a solved case's questions keeps the verdict on screen.
+    if (this.askingAboutCase) {
+      this.askingAboutCase = false;
+      return;
+    }
+    this.accusationOutcome = null;
     this.appendSystemFeedback(QUIT_NOTE);
   }
 
@@ -593,14 +606,28 @@ export class GameSessionStore {
     this.state.current_talk_character = position.current_talk_character;
   }
 
-  /** The case is over only when a turn ended it with a verdict; any other turn leaves it open. */
+  /**
+   * The case is over only when a turn ended it with a verdict; any other turn
+   * leaves it open. A win opens questions about it, and a question keeps them
+   * open; a loss is read-only.
+   */
   private settleCase(mode: GameState['mode'], result: 'win' | 'lose' | null) {
+    if (mode === 'ended' && (result === 'win' || (result === null && this.askingAboutCase))) {
+      this.accusationOutcome = 'win';
+      this.askingAboutCase = true;
+      this.awaitingReturnToList = false;
+      this.viewerMode = 'interactive';
+      return;
+    }
     if (mode === 'ended' && result) {
       this.accusationOutcome = result;
+      this.askingAboutCase = false;
       this.awaitingReturnToList = true;
       this.viewerMode = 'read_only_completed';
       return;
     }
+
+    this.askingAboutCase = false;
 
     this.accusationOutcome = null;
     this.awaitingReturnToList = false;
@@ -698,6 +725,7 @@ export class GameSessionStore {
     this.needsReadingAge = false;
     this.afterReadingAge = null;
     this.awaitingReturnToList = false;
+    this.askingAboutCase = false;
     this.viewerMode = 'interactive';
     this.activePageIndex = null;
   }

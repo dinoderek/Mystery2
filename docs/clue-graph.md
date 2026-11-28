@@ -139,8 +139,8 @@ people a cited culprit route must still clear (excluding accused
 and culprit), with a distinguishing lead; else a missing fact type and lead.
 Missing types follow the nearest non-confession culprit route, never its facts;
 leads avoid the culprit, and are dropped at zero turns. Replies never
-confirm names. The closing scene (`graph_ending`) tells the timeline, culprit
-conclusion and motive.
+confirm names. A won closing scene (`graph_ending`) explains the culprit
+and motive by the clues that showed it; a lost one, nothing. Questions after it (`graph_case_question`) get the whole truth.
 
 ## The narrator's judgement
 

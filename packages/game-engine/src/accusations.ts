@@ -12,6 +12,8 @@ export const ACCUSE_FAILED = "accuse_failed";
 export const ACCUSE_RESOLVED = "accuse_resolved";
 /** `back` out of the accusation scene, which spends nothing. */
 export const ACCUSE_BACK = "accuse_back";
+/** A question about the case, asked after a win and answered from the truth. */
+export const CASE_QUESTION = "case_question";
 
 interface AccusationEvent {
   event_type: string;

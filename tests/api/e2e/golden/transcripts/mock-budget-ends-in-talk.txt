@@ -69,4 +69,4 @@ pages
     step 17 | You (investigator): "back"
     step 17 | System (system): "Time is up, so there is no going back now. Who did it, and how do you know?"
     step 18 | You (investigator): "Alice did it"
-    step 18 | Narrator (narrator): "[Mock] You solved it! Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed."
+    step 18 | Narrator (narrator): "[Mock] You solved it! Alice did it. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. You could tell: [Mock] Alice admits she ate all the cookies herself and hid her crumby apron in the laundry basket. Ask me anything about the case."

@@ -10,7 +10,7 @@
 // Sibling of evaluation/lib/readability.ts — the other module shared across
 // harnesses.
 
-import { ACCUSE_FAILED, ACCUSE_RESOLVED } from "../../packages/game-engine/src/accusations.ts";
+import { ACCUSE_FAILED, ACCUSE_RESOLVED, CASE_QUESTION } from "../../packages/game-engine/src/accusations.ts";
 import { AGE_CHANGE_EVENT_TYPE, NO_TURN_EVENT_TYPE } from "../../packages/shared/src/mystery-api-contracts.ts";
 
 /** A round inside the accusation, in games recorded before each accusation was one shot. */
@@ -51,12 +51,13 @@ export const EVENT_ROLE: Readonly<Record<string, string>> = {
   [LEGACY_ACCUSE_ROUND]: "accusation_judge",
   [ACCUSE_RESOLVED]: "accusation_judge",
   forced_endgame: "accusation_start",
+  [CASE_QUESTION]: "graph_case_question",
 };
 
-// Only the closing scene tells the truth. Opening the accusation, and a failed
-// accusation's reply, come before it, so spoiler-sensitive checks judge them
-// like any other turn.
-export const CLOSING_SCENE_EVENT_TYPES: ReadonlySet<string> = new Set([ACCUSE_RESOLVED]);
+// Only the closing scene, and the questions answered after a win, tell the
+// truth. Opening the accusation, and a failed accusation's reply, come before
+// it, so spoiler-sensitive checks judge them like any other turn.
+export const CLOSING_SCENE_EVENT_TYPES: ReadonlySet<string> = new Set([ACCUSE_RESOLVED, CASE_QUESTION]);
 
 export function readField(payload: Record<string, unknown> | null | undefined, key: string): string | null {
   if (!payload || typeof payload !== "object") return null;

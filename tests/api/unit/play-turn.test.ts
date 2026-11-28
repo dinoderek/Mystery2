@@ -260,6 +260,13 @@ describe("playTurn, for each action", () => {
     expect(verdict.result).toBe("win");
     expect(verdict.state).toMatchObject({ mode: "ended", accusations_left: 2 });
     expect((await ctx.sessions.getById(gameId))?.outcome).toBe("win");
+
+    // Solved, every line is a question about the case, free, until done.
+    const asked = await playAction("Why did Alice take them?");
+    expect(asked.events[0]).toMatchObject({ event_type: "case_question", payload: { question: "Why did Alice take them?", role: "graph_case_question" } });
+    expect(asked.events[0].narration_parts[0].text).toContain("[Mock]");
+    expect(asked.state).toMatchObject({ mode: "ended", accusations_left: 2 });
+    expect(await play("done")).toEqual({ kind: "quit" });
   });
 
   it("ends the case lost on the third failure, each accusation judged once", async () => {
@@ -273,6 +280,9 @@ describe("playTurn, for each action", () => {
     expect(last.result).toBe("lose");
     expect(last.state).toMatchObject({ mode: "ended", accusations_left: 0 });
     expect(storedEvents().map((event) => event.event_type)).toEqual(["start", "accuse_failed", "accuse_failed", "accuse_resolved"]);
+
+    // Lost, the case keeps its answer: a question is refused.
+    expect(await play("Who did it?")).toMatchObject({ kind: "refused" });
   });
 
   it("out of turns, refuses the way back and asks again after each failure", async () => {

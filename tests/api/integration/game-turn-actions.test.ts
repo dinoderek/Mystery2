@@ -316,7 +316,7 @@ describe("game-turn actions", () => {
       expect(readStoredSession(gameId)).toMatchObject({ mode: "ended", outcome: "win" });
     });
 
-    it("plays nothing once the case has ended, and only keeps the line", async () => {
+    it("judges nothing again once the case is won: a line is a question about it", async () => {
       const gameId = await startMockGame(auth);
       await gatherCase(gameId);
       await play(gameId, "accuse Alice because the cookie jar was empty and Bob was playing his board game.");
@@ -325,10 +325,11 @@ describe("game-turn actions", () => {
       const res = await sendLine(auth, gameId, "accuse Bob because I changed my mind");
 
       expect(res.status).toBe(200);
-      expect(GameTurnResponseSchema.parse(await res.json()).kind).toBe("refused");
+      const answer = GameTurnResponseSchema.parse(await res.json());
+      expect(answer.kind === "turn" && answer.result).toBeNull();
       const stored = readStoredEvents(gameId);
       expect(stored).toHaveLength(events + 1);
-      expect(stored.at(-1)).toMatchObject({ event_type: "no_turn_line", payload: { answered: "refused" } });
+      expect(stored.at(-1)).toMatchObject({ event_type: "case_question", payload: { question: "accuse Bob because I changed my mind" } });
       expect(readStoredSession(gameId)).toMatchObject({ mode: "ended", outcome: "win" });
     });
 

@@ -34,7 +34,7 @@ import { nextSequenceAfter, noTurnEvent, playedEvents } from "./no-turn.ts";
 import { planAction } from "./plan.ts";
 import { accusationForced } from "../accusations.ts";
 import { ageChange, lastRecordedAge } from "./age-change.ts";
-import { resolveAccusation, resolveAccuseBack, resolveAccuseStart } from "./resolve-accuse.ts";
+import { resolveAccusation, resolveAccuseBack, resolveAccuseStart, resolveCaseQuestion } from "./resolve-accuse.ts";
 import { resolveMove } from "./resolve-move.ts";
 import { resolveGraphLine, resolveGraphSearch, resolveGraphTalk } from "./resolve-clue-graph.ts";
 import { resolveEndTalk } from "./resolve-talk.ts";
@@ -61,6 +61,7 @@ function defaultProvider(profile: EngineAIProfile): AIProvider {
 export function grammarStateOf(session: GameSessionRow, blueprint: PlayableCase): GrammarState {
   return {
     mode: session.mode,
+    outcome: session.outcome,
     accusation_forced: accusationForced(session),
     location: session.current_location_id,
     locations: blueprint.world.locations.map((location) => ({ id: location.id, name: location.name })),
@@ -152,6 +153,8 @@ function resolveAction(game: TurnGame, runtime: TurnRuntime, action: PlannedActi
       return Promise.resolve(resolveAccuseBack());
     case "accusation":
       return resolveAccusation(game, runtime, action.reasoning);
+    case "case_question":
+      return resolveCaseQuestion(game, runtime, action.question);
   }
 }
 

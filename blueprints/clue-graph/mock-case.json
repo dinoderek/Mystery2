@@ -64,10 +64,10 @@
       "knows": [
         { "fact": "Alice bakes cookies every Saturday." },
         { "fact": "Alice baked a batch of cookies at eleven o'clock this morning and put them in the jar on the pantry shelf.", "points_at": { "location": "loc-kitchen" } },
-        { "fact": "The kitchen has a pantry with a tall shelf, and the laundry basket stands by the kitchen door.", "points_at": { "location": "loc-kitchen" } },
+        { "fact": "The kitchen has a big oven and a pantry.", "points_at": { "location": "loc-kitchen" } },
         { "fact": "Alice's favourite cookies are oat and raisin." },
         { "fact": "Bob is staying for the weekend.", "points_at": { "character": "char-bob" } },
-        { "fact": "Bob spent the morning in the living room with a board game.", "points_at": { "character": "char-bob" } }
+        { "fact": "Bob is quiet and polite, and he wears round glasses.", "points_at": { "character": "char-bob" } }
       ],
       "does_not_know": [
         "Alice does not know the rules of Bob's board game; she has never played it.",

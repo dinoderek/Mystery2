@@ -194,7 +194,7 @@
           }
         },
         {
-          "fact": "Mrs. Dove writes every order in her order book at the tea stall, so she does not forget anyone.",
+          "fact": "Mrs. Dove bakes all the cakes for the tea stall herself.",
           "points_at": {
             "location": "tea_stall"
           }

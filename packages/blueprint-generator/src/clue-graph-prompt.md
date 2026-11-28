@@ -94,7 +94,7 @@ each at least six `knows` facts, shared when asked, covering: themselves
 knows her pupils' hobbies), and what they did and saw that night, short of
 the clues. Each is true to the timeline and is no clue: what places someone
 at the deed, shows what a gated clue shows, or lets the child skip a step
-goes in a gated clue, or nowhere. A liar's `knows` never exposes their lie.
+goes in a gated clue, or nowhere. No `knows` exposes a lie before it is caught.
 Then write `does_not_know`: what they would plausibly not know, and why
 ("She slept all night, so she heard nobody get up").
 

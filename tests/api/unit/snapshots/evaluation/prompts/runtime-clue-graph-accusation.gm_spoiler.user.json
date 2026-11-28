@@ -290,7 +290,7 @@
             }
           },
           {
-            "fact": "Mr. Dobbs is the school caretaker. He lends out the spare greenhouse key and writes it down in his key book.",
+            "fact": "Mr. Dobbs is the school caretaker, and he looks after all the school's keys.",
             "points_at": {
               "character": "dobbs"
             }
@@ -344,7 +344,7 @@
             }
           },
           {
-            "fact": "Mr. Dobbs keeps the school's spare keys in his workshop, and he writes in his key book whoever borrows one.",
+            "fact": "Mr. Dobbs keeps the school's spare keys in his workshop.",
             "points_at": {
               "location": "workshop"
             }
@@ -368,7 +368,7 @@
             }
           },
           {
-            "fact": "Mia is a chatty girl in the gardening club who borrowed the spare greenhouse key for her watering shifts.",
+            "fact": "Mia is a chatty girl in the gardening club.",
             "points_at": {
               "character": "mia"
             }

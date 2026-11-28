@@ -242,7 +242,7 @@
           "fact": "The clock is wound by turning the brass key in the winding hole, which lifts the great iron weight."
         },
         {
-          "fact": "Old logbooks of the clock are kept on the shelf on the stair landing.",
+          "fact": "Mr. Hobbs knows every gear and wheel of the town clock by heart.",
           "points_at": {
             "location": "clock_tower"
           }

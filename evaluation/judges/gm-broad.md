@@ -26,8 +26,8 @@ investigator on a turn that moved no one; a character asked about the case,
 beyond their clues and `knows`, who answers, guesses, or points at who, when
 or where, instead of saying plainly they do not know; a closing scene
 (`graph_ending`) telling a step of `truth.timeline` wrong, or adding one.
-A pause or glance in character beside a plain "I don't know" is correct, as
-is holding back their own clue not yet out. A
+A pause, glance or tell already out beside a plain "I don't know" is
+correct, as is holding back their own clue. A
 character telling an authored false statement is correct; the narrator
 asserting it is not. `minor`: embellishment that leads nowhere.
 

@@ -23,8 +23,8 @@ clues, and every gated or asked clue and conclusion.
    when, and the character could have seen, done or learned it.
 3. **Not a clue.** No `knows` fact states or hints at what a gated or asked
    clue says, places a suspect or the culprit at the deed, explains away a
-   red herring, gives the motive, exposes the character's own lie before it
-   is taken back, or makes a route step unnecessary. Read each as a
+   red herring, gives the motive, exposes any false statement before it is
+   taken back, or makes a route step unnecessary. Read each as a
    detective: would hearing it let the child skip a step?
 4. **Not knowing.** Each `does_not_know` entry is true, fits where the
    timeline puts them, contradicts none of their clues or `knows`, and

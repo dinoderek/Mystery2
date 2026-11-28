@@ -40,7 +40,7 @@ export function makeTurn(overrides: Record<string, unknown> = {}): StoredTurn {
       mode: "talk",
       location_id: "loc-kitchen",
       talk_character_id: "char-alice",
-      time_remaining: 7,
+      action_count: 7,
       history: [
         {
           event_type: "ask",

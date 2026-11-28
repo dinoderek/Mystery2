@@ -13,7 +13,7 @@ import {
   MOCK_BLUEPRINT_ID,
   readStoredEvents,
   readStoredSession,
-  setStoredTimeRemaining,
+  setStoredActionCount,
   setupApiTestAuth,
   testDatabase,
   type ApiAuthContext,
@@ -66,19 +66,19 @@ describe("game-turn endpoint", () => {
     const gameId = await startGame();
 
     const move = await played(gameId, "go to the Living Room");
-    expect(move.state).toMatchObject({ mode: "explore", time_remaining: 9, location: "loc-living-room" });
+    expect(move.state).toMatchObject({ mode: "explore", action_count: 1, location: "loc-living-room" });
     expect(move.events[0]).toMatchObject({ event_type: "move", payload: { input: "go to the Living Room" } });
 
     const search = await played(gameId, "search");
-    expect(search.state.time_remaining).toBe(8);
+    expect(search.state.action_count).toBe(2);
     expect(search.revealed_clues.map((clue) => clue.id)).toEqual(["clue_score_sheet"]);
 
     const talk = await played(gameId, "talk to Bob");
-    expect(talk.state).toMatchObject({ mode: "talk", current_talk_character: "char-bob", time_remaining: 7 });
+    expect(talk.state).toMatchObject({ mode: "talk", current_talk_character: "char-bob", action_count: 3 });
 
     const ask = await played(gameId, "What did you see?");
     expect(ask.events[0]).toMatchObject({ event_type: "ask", payload: { player_input: "What did you see?" } });
-    expect(ask.state.time_remaining).toBe(7);
+    expect(ask.state.action_count).toBe(3);
 
     const bye = await played(gameId, "goodbye");
     expect(bye.state).toMatchObject({ mode: "explore", current_talk_character: null });
@@ -112,7 +112,7 @@ describe("game-turn endpoint", () => {
       "Maybe it was Bob?",
     ]);
     // The judge asked what shows it: the conversation is still open.
-    expect(readStoredSession(gameId)).toMatchObject({ mode: "accuse", time_remaining: 7 });
+    expect(readStoredSession(gameId)).toMatchObject({ mode: "accuse", action_count: 3 });
   });
 
   /** Spends one accusation on the mock case: a round the judge weighs, then `back`. */
@@ -130,11 +130,11 @@ describe("game-turn endpoint", () => {
 
       await played(gameId, "accuse");
       const back = await played(gameId, "back");
-      expect(back.state).toMatchObject({ mode: "explore", time_remaining: 10, accusations_left: 3 });
+      expect(back.state).toMatchObject({ mode: "explore", action_count: 0, accusations_left: 3 });
 
       // Nothing cited: the judge asks, and the conversation stays open.
       const asked = await played(gameId, "accuse Bob because he was in the living room");
-      expect(asked.state).toMatchObject({ mode: "accuse", time_remaining: 10, accusations_left: 3 });
+      expect(asked.state).toMatchObject({ mode: "accuse", action_count: 0, accusations_left: 3 });
       expect((await played(gameId, "back")).state).toMatchObject({ mode: "explore", accusations_left: 3 });
 
       await spendOne(gameId);
@@ -206,29 +206,27 @@ describe("game-turn endpoint", () => {
       expect(scene.at(-1)?.text).toContain("You have 1 accusation left.");
     });
 
-    it("does not offer back when the turns are out", async () => {
+    it("offers back however many actions the case has taken", async () => {
       const gameId = (await startCase(MOCK_BLUEPRINT_ID)).game_id;
-      setStoredTimeRemaining(gameId, 1);
+      setStoredActionCount(gameId, 40);
 
-      const forced = await played(gameId, "search");
-      const scene = forced.events.find((event) => event.event_type === "forced_endgame")!.narration_parts;
+      const scene = partsOf(await played(gameId, "accuse"));
       expect(scene.at(-1)).toMatchObject({
-        text: "You have 3 accusations left. Tell the judge who did it and why. Time is up, so there is no going back.",
+        text: 'You have 3 accusations left. Tell the judge who did it and why. Type "back" to go back: that is free.',
         speaker: { kind: "system" },
       });
-      expect(scene.at(-1)?.text).not.toContain("back\"");
     });
   });
 
-  it("forces the accusation when the last turn is spent", async () => {
+  it("counts on past the case's turn budget, never forcing the accusation", async () => {
     const gameId = await startGame();
-    setStoredTimeRemaining(gameId, 1);
+    setStoredActionCount(gameId, 40);
 
     const answer = await played(gameId, "search");
 
-    expect(answer.state).toMatchObject({ mode: "accuse", time_remaining: 0 });
-    expect(answer.events.map((event) => event.event_type)).toEqual(["search", "forced_endgame"]);
-    expect(readStoredSession(gameId)).toMatchObject({ mode: "accuse", time_remaining: 0 });
+    expect(answer.state).toMatchObject({ mode: "explore", action_count: 41 });
+    expect(answer.events.map((event) => event.event_type)).toEqual(["search"]);
+    expect(readStoredSession(gameId)).toMatchObject({ mode: "explore", action_count: 41 });
   });
 
   async function getGame(gameId: string) {
@@ -237,7 +235,7 @@ describe("game-turn endpoint", () => {
     return SessionTranscriptResponseSchema.parse(await res.json());
   }
 
-  it("saves a refused line and help as lines that cost no turn", async () => {
+  it("saves a refused line and help as lines the game does not count", async () => {
     const gameId = await startGame();
     const before = readStoredSession(gameId);
 
@@ -297,10 +295,10 @@ describe("game-turn endpoint", () => {
     ]);
     expect(game.narration_events[1].narration_parts[0].text).toBe("dance");
     expect(game.narration_events[3].narration_parts.map((part) => part.text)).toEqual(["help", "Help menu opened."]);
-    expect(game.state).toMatchObject({ mode: "explore", time_remaining: 8, location: "loc-living-room" });
+    expect(game.state).toMatchObject({ mode: "explore", action_count: 2, location: "loc-living-room" });
   });
 
-  it("lets the player step into the case after a line that costs no turn", async () => {
+  it("lets the player step into the case after a line the game does not count", async () => {
     const gameId = await startGame();
     await turn(gameId, "help");
 
@@ -399,9 +397,9 @@ describe("game-turn endpoint", () => {
 
     expect(await readBack()).toEqual(["move to Living Room", "search behind the bookshelf"]);
 
-    const turnsBefore = Number(readStoredSession(gameId)?.time_remaining);
+    const countBefore = Number(readStoredSession(gameId)?.action_count);
     const next = await played(gameId, "go to the kitchen");
-    expect(next.state).toMatchObject({ location: "loc-kitchen", time_remaining: turnsBefore - 1 });
+    expect(next.state).toMatchObject({ location: "loc-kitchen", action_count: countBefore + 1 });
     expect(await readBack()).toEqual(["move to Living Room", "search behind the bookshelf", "go to the kitchen"]);
   });
 });

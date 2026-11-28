@@ -3,7 +3,7 @@
 // A scripted investigator stands in for the model one, so this runs offline
 // and deterministically. It proves the pieces a real playtest relies on: the
 // engine decides what each line does and answers with one of four kinds,
-// refused lines and views cost no turn, free text in accuse mode becomes
+// refused lines and views are not counted, free text in accuse mode becomes
 // reasoning, the loop stops when the case ends, the run folder records it all,
 // and a recorded game replays until the game no longer matches the recording.
 
@@ -83,9 +83,9 @@ describe('playtest loop', () => {
 		const steps = game.steps;
 		const byInput = Object.fromEntries(steps.map((step) => [step.input, step]));
 
-		// A refused line prints the engine's hint and costs no turn.
+		// A refused line prints the engine's hint and is not counted.
 		expect(byInput['serch the pantry'].action).toMatchObject({ kind: 'refused', reason: 'unrecognized' });
-		expect(byInput['serch the pantry'].time_before).toBe(byInput['serch the pantry'].time_after);
+		expect(byInput['serch the pantry'].actions_before).toBe(byInput['serch the pantry'].actions_after);
 		expect(byInput['talk to Zed'].action).toEqual({
 			kind: 'refused',
 			reason: 'invalid-target',
@@ -98,7 +98,7 @@ describe('playtest loop', () => {
 			view: 'help',
 			text: 'Help menu opened.'
 		});
-		expect(byInput['help'].time_before).toBe(byInput['help'].time_after);
+		expect(byInput['help'].actions_before).toBe(byInput['help'].actions_after);
 
 		// Each played line is one turn, whatever the engine took it to mean.
 		const played = (input: string) => byInput[input].action;

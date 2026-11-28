@@ -2,20 +2,20 @@ game: mock-accusation-lost
 blueprint: mock-case
 
 steps
-  0  (start)  mode=explore turns=10
-  1  (enter)  mode=explore turns=10
-  2  "accuse Bob took the cookies"  mode=accuse turns=10
-  3  "back"  mode=explore turns=10
-  4  "search the pantry shelf"  mode=explore turns=9 clues=clue_jar
-  5  "accuse Bob took the cookies: the cookie jar is empty"  mode=accuse turns=9
-  6  "He was hungry"  mode=accuse turns=9
-  7  "back"  mode=explore turns=9
-  8  "accuse It was definitely Bob, the empty cookie jar"  mode=accuse turns=9
-  9  "Bob, I am sure"  mode=accuse turns=9
-  10  "Bob!"  mode=accuse turns=9
-  11  "Bob, really"  mode=explore turns=9
-  12  "accuse Bob, because of the empty cookie jar"  mode=accuse turns=9
-  13  "back"  mode=ended turns=9 result=lose
+  0  (start)  mode=explore actions=0
+  1  (enter)  mode=explore actions=0
+  2  "accuse Bob took the cookies"  mode=accuse actions=0
+  3  "back"  mode=explore actions=0
+  4  "search the pantry shelf"  mode=explore actions=1 clues=clue_jar
+  5  "accuse Bob took the cookies: the cookie jar is empty"  mode=accuse actions=1
+  6  "He was hungry"  mode=accuse actions=1
+  7  "back"  mode=explore actions=1
+  8  "accuse It was definitely Bob, the empty cookie jar"  mode=accuse actions=1
+  9  "Bob, I am sure"  mode=accuse actions=1
+  10  "Bob!"  mode=accuse actions=1
+  11  "Bob, really"  mode=explore actions=1
+  12  "accuse Bob, because of the empty cookie jar"  mode=accuse actions=1
+  13  "back"  mode=ended actions=1 result=lose
 
 pages
   page 0 opening "Mock Case"
@@ -59,4 +59,4 @@ pages
     step 12 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
     step 12 | System (system): "This is your last accusation. The judge hears 3 more answers on this accusation. Typing \"back\" now ends the case."
     step 13 | You (investigator): "back"
-    step 13 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed."
+    step 13 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. The case took 1 action."

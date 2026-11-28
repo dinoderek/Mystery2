@@ -48,7 +48,7 @@ test.describe('US1 - Start Screen', () => {
               game_id: '00000000-0000-0000-0000-000000000010',
               blueprint_id: '00000000-0000-0000-0000-000000000011',
               mystery_title: 'In Progress Mystery',
-              time_remaining: 6,
+              action_count: 6,
             }),
           ],
           completed: [
@@ -57,7 +57,7 @@ test.describe('US1 - Start Screen', () => {
               blueprint_id: '00000000-0000-0000-0000-000000000021',
               mystery_title: 'Completed Mystery',
               mode: 'ended',
-              time_remaining: 0,
+              action_count: 0,
               outcome: 'win',
               last_played_at: '2026-03-09T12:00:00.000Z',
               created_at: '2026-03-08T12:00:00.000Z',

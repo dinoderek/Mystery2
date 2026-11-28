@@ -48,7 +48,8 @@ and answers the titles alone. Nothing caches a line.
 `buildStyleGuidance` gives the narrator a warm, cozy voice in second person
 and present tense. Characters speak in first person with brief action beats.
 The narrator alone speaks as the judge and at the ending, which may quote a
-character. A scene may add harmless scenery and manner within its
+character. No role mentions a deadline; `graph_ending` states the action count.
+A scene may add harmless scenery and manner within its
 role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 The reading level always wins.
 
@@ -95,7 +96,7 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
   are not exactly the clues that came out, fail the turn before anything is
   saved.
 - When the model reports `input_understood: false` (gibberish), the parser
-  empties what the turn earned, and a search costs no turn.
+  empties what the turn earned; nothing is counted.
 - Rules that span fields are the parser's, never asked of the model.
 
 ## Clue discovery
@@ -132,10 +133,10 @@ parsed from narration.
 
 ## Entering the first location
 
-`game-enter` narrates arrival at the starting location once, after the player
+`game-enter` narrates arrival at the start once, uncounted, after the player
 confirms the opening: the same `ambience` call a move makes, as a first visit
 with no clues held. It is refused unless the session's only event is `start`,
-so a double confirmation cannot narrate twice. It costs no turn, and its
+so a double confirmation cannot narrate twice. Its
 `move` event carries `role: "enter"` so a replayed transcript does not invent a
 `move to …` line the player never typed.
 
@@ -159,6 +160,6 @@ Contract, prompt, context and provider changes update its tests.
   model; `AI_CALL_LOG` adds full prompts and outputs
   (`docs/ai-configuration.md`).
 - Each AI-narrated event stores the model of its own call in
-  `game_events.model` (a forced endgame is two calls), and the age it was
+  `game_events.model`, and the age it was
   written at in its payload's `reading_age`; the trace pipeline reads both
   from the event, not the session or its profile.

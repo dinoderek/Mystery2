@@ -47,12 +47,12 @@ import { assertClueGraphBlueprint, type Payload, type RawEvent, type RawTrace } 
 // per-event reveal reading (mechanical.ts imports it from here).
 export { revealedClueIdsForEvent };
 
-function readDiagnosticsTimeAfter(payload: Payload | null): number | null {
+function readDiagnosticsActionCount(payload: Payload | null): number | null {
   if (!payload || typeof payload !== "object") return null;
   const diag = payload.diagnostics;
   if (!diag || typeof diag !== "object") return null;
-  const after = (diag as Payload).time_after;
-  return typeof after === "number" && Number.isFinite(after) ? after : null;
+  const count = (diag as Payload).action_count;
+  return typeof count === "number" && Number.isFinite(count) ? count : null;
 }
 
 // Maps a raw event to the ConversationFragment shape the builders expect.
@@ -77,7 +77,6 @@ interface ReconstructInput {
   playerInput: string | null;
   searchQuery: string | null;
   history: ConversationFragment[];
-  forcedByTimeout: boolean;
   /** A clue-graph accusation's saved decision. */
   verdict: AccusationVerdict | null;
   cited: string[];
@@ -87,10 +86,9 @@ function reconstructContext(roleName: string, ctx: ReconstructInput): AIContext 
   const { blueprint, session, locationId, characterId, playerInput, history } =
     ctx;
   const common = { game_id: ctx.gameId, session, blueprint, reading_age: ctx.readingAge, conversation_history: history };
-  // The runtime always builds accusation contexts with the session forced into
-  // "accuse" mode (`narrateForcedEndgame` in turn/narrator.ts, and the accuse
-  // action's immediate-judge-on-entry path where the prior mode is still
-  // "explore"). Mirror that so context.mode
+  // The runtime always builds accusation contexts with the session in "accuse"
+  // mode, even on the accuse action's immediate-judge-on-entry path where the
+  // prior mode is still "explore". Mirror that so context.mode
   // matches what the builder saw, regardless of the folded pre-state.
   const accuseCommon = { ...common, session: { ...session, mode: "accuse" as const } };
 
@@ -127,7 +125,6 @@ function reconstructContext(roleName: string, ctx: ReconstructInput): AIContext 
     case "accusation_start":
       return buildAccusationStartContext({
         ...accuseCommon,
-        forced_by_timeout: ctx.forcedByTimeout ?? false,
         player_input: playerInput ?? null,
       });
     // An accusation is worded from the engine's saved decision. One saved before the
@@ -185,7 +182,7 @@ export interface SessionState {
   mode: SessionSnapshot["mode"];
   current_location_id: string | null;
   current_talk_character_id: string | null;
-  time_remaining: number | null;
+  action_count: number | null;
 }
 
 export interface Reconstruction {
@@ -203,7 +200,7 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
     mode: "explore",
     current_location_id: blueprint?.world?.starting_location_id ?? null,
     current_talk_character_id: null,
-    time_remaining: blueprint?.metadata?.time_budget ?? null,
+    action_count: 0,
   };
 
   const turns: TurnRecord[] = [];
@@ -223,7 +220,6 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
     // use player_input. No event carries both, so prefer reasoning then input.
     const playerInput =
       readField(payload, "player_reasoning") ?? readField(payload, "player_input");
-    const forcedByTimeout = event.event_type === "forced_endgame";
     // Resolve the scope (location/character) for this turn from the pre-state,
     // falling back to payload hints.
     let locationId = state.current_location_id;
@@ -253,7 +249,6 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
           playerInput,
           searchQuery,
           history: priorEvents.map(toFragment),
-          forcedByTimeout,
           verdict: (payload?.clue_graph_accusation as SavedAccusation | undefined)?.verdict ?? null,
           cited: (payload?.clue_graph_accusation as SavedAccusation | undefined)?.cited ?? [],
         });
@@ -283,8 +278,8 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
     });
 
     // Fold the event's effect into the running state (post-state).
-    const timeAfter = readDiagnosticsTimeAfter(payload);
-    if (timeAfter !== null) state.time_remaining = timeAfter;
+    const actionCount = readDiagnosticsActionCount(payload);
+    if (actionCount !== null) state.action_count = actionCount;
 
     switch (event.event_type) {
       case "move":
@@ -300,14 +295,13 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
         state.mode = "explore";
         break;
       case "accuse_start":
-      case "forced_endgame":
       case LEGACY_ACCUSE_ROUND:
         state.mode = "accuse";
         break;
       case ACCUSE_FAILED:
         // An unproven round keeps the accusation open; one that closes it
-        // returns to exploring, unless the turns are spent.
-        state.mode = payload?.spent === true && state.time_remaining !== 0 ? "explore" : "accuse";
+        // returns to exploring.
+        state.mode = payload?.spent === true ? "explore" : "accuse";
         break;
       case ACCUSE_BACK:
         state.mode = "explore";

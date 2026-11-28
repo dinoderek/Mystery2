@@ -1,8 +1,8 @@
 // The scripted games whose transcripts are committed in `transcripts/`.
 //
 // Together they play every command in docs/game.md under every alias, every
-// refusal, `help`, the turn budget running out by each kind of last turn and the
-// accusations then heard out back to back, a question back left for free and
+// refusal, `help`, play running past the case's turn budget by each kind of
+// counted action with nothing forced, a question back left for free and
 // explored past into a win, and accusations argued with the judge and closed
 // by `back` and by the round limit into a loss, on the mock case; and the
 // greenhouse clue-graph case played to a win and to a loss.
@@ -28,7 +28,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
   {
     // Every refusal, the views, searching a room, a spot, an empty spot and a
     // hidden one, talking, the ways back, the judge asking what shows it, and a
-    // win once the budget runs out.
+    // win after exploring again.
     name: "mock-investigation-won",
     blueprint: "mock-case",
     script: [
@@ -79,8 +79,9 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "Maybe it was Bob?",
       // Nothing was judged, so going back is free.
       "back",
-      // The hidden spot is in view now, the search spends the last turn, and the accusation is forced.
+      // The hidden spot is in view now, and the accusation is made when ready.
       "search the laundry basket",
+      "accuse",
       "I think it was Alice, because of the empty cookie jar.",
     ],
   },
@@ -107,9 +108,9 @@ export const GOLDEN_GAMES: GoldenGame[] = [
     ],
   },
   {
-    // Ten turns, the last one a conversation, then a won accusation on the
-    // confession: a statement taken back, then owned up to.
-    name: "mock-budget-ends-in-talk",
+    // More conversations and searches than the case's budget, then a won
+    // accusation on the confession: a statement taken back, then owned up to.
+    name: "mock-past-budget-won-on-confession",
     blueprint: "mock-case",
     script: [
       ENTER,
@@ -128,13 +129,19 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "look behind the bookshelf",
       "talk to Bob",
       "help",
+      "bye",
+      "talk to Bob",
+      "bye",
+      "accuse",
       "back",
+      "accuse",
       "Alice did it",
     ],
   },
   {
-    // Ten turns, the last one a move, then the three accusations heard out back to back into a loss.
-    name: "mock-budget-ends-in-move",
+    // Twelve moves, past the case's budget, a free way back, then three
+    // accusations each heard out by the judge into a loss.
+    name: "mock-past-budget-lost",
     blueprint: "mock-case",
     script: [
       ENTER,
@@ -148,15 +155,19 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "move to kitchen",
       "move to living room",
       "move to kitchen",
+      "move to living room",
+      "move to kitchen",
+      "accuse",
       "n",
       "I do not know",
       "never mind",
-      ...Array.from({ length: 11 }, () => "Bob took it"),
+      ...Array.from({ length: 3 }, () => ["accuse Bob took it", "Bob took it", "Bob took it", "Bob took it"]).flat(),
     ],
   },
   {
-    // Ten turns, the last one a search, and the case left by quitting.
-    name: "mock-budget-ends-in-search",
+    // Twelve searches, past the case's budget, and the case left by quitting
+    // the accusation.
+    name: "mock-past-budget-quit",
     blueprint: "mock-case",
     script: [
       ENTER,
@@ -170,6 +181,8 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "search",
       "search the pantry shelf",
       "search",
+      "search",
+      "search",
       "accuse",
       "quit",
     ],
@@ -181,7 +194,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
     script: [ENTER, "talk to Alice", "quit"],
   },
   {
-    // The longer aliases, a bare `go`, and `exit` out of a forced accusation.
+    // The longer aliases, a bare `go`, and `exit` while exploring.
     name: "mock-aliases",
     blueprint: "mock-case",
     script: [

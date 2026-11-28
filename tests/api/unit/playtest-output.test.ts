@@ -50,7 +50,7 @@ function game(overrides: Partial<PlayedGame> = {}): PlayedGame {
 			{
 				step: 1,
 				mode_before: 'explore',
-				time_before: 10,
+				actions_before: 0,
 				input: 'search kitchen',
 				plan: '',
 				checkpoint: CHECKPOINT,
@@ -62,7 +62,7 @@ function game(overrides: Partial<PlayedGame> = {}): PlayedGame {
 			{
 				step: 2,
 				mode_before: 'explore',
-				time_before: 9,
+				actions_before: 1,
 				input: 'serch',
 				plan: '',
 				checkpoint: CHECKPOINT,
@@ -74,7 +74,7 @@ function game(overrides: Partial<PlayedGame> = {}): PlayedGame {
 			{
 				step: 3,
 				mode_before: 'explore',
-				time_before: 9,
+				actions_before: 1,
 				input: 'look',
 				plan: '',
 				checkpoint: CHECKPOINT,
@@ -84,7 +84,7 @@ function game(overrides: Partial<PlayedGame> = {}): PlayedGame {
 				view: ''
 			}
 		],
-		finalState: { mode: 'ended', time_remaining: 6, discovered_clues: [{ id: 'clue-a' }, { id: 'clue-b' }] } as never,
+		finalState: { mode: 'ended', action_count: 4, discovered_clues: [{ id: 'clue-a' }, { id: 'clue-b' }] } as never,
 		...overrides
 	};
 }
@@ -120,7 +120,7 @@ describe('summarizing a game', () => {
 			stop_reason: 'ended',
 			final_mode: 'ended',
 			steps: 3,
-			turns_used: 4,
+			action_count: 4,
 			time_budget: 10,
 			parser_rejections: 1,
 			failed_calls: 1,
@@ -141,7 +141,7 @@ describe('summarizing a game', () => {
 			...FOLDER,
 			game: game({
 				result: null,
-				finalState: { mode: 'explore', time_remaining: 10 } as never,
+				finalState: { mode: 'explore', action_count: 0 } as never,
 				steps: [{ ...game().steps[2] }]
 			}),
 			calls: []
@@ -212,7 +212,7 @@ describe('writing the game folder', () => {
 		expect(transcript).toContain(`# ${BLUEPRINT.metadata.title}: detective`);
 		expect(transcript).toContain('*(look for crumbs)*\n**> search kitchen**');
 		expect(transcript).toContain('- Outcome: win (stopped: ended)');
-		expect(transcript).toContain('- Turns used: 4 of 10; steps: 3 (1 not understood by the parser, 1 failed calls)');
+		expect(transcript).toContain("- Actions: 4 (the case's budget: 10); steps: 3 (1 not understood by the parser, 1 failed calls)");
 		expect(transcript).toContain(`- Clues found: 2 of ${CLUES}`);
 		expect(transcript).toContain('- Cost: narrator $0.050, investigator $0.750');
 		expect(transcript).toContain('- Wall time: 12s');

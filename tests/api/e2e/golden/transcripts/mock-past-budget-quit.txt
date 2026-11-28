@@ -1,21 +1,23 @@
-game: mock-budget-ends-in-search
+game: mock-past-budget-quit
 blueprint: mock-case
 
 steps
-  0  (start)  mode=explore turns=10
-  1  (enter)  mode=explore turns=10
-  2  "search"  mode=explore turns=9 clues=clue_crumbs
-  3  "search"  mode=explore turns=8
-  4  "search"  mode=explore turns=7
-  5  "search"  mode=explore turns=6
-  6  "search"  mode=explore turns=5
-  7  "search"  mode=explore turns=4
-  8  "search"  mode=explore turns=3
-  9  "search"  mode=explore turns=2
-  10  "search the pantry shelf"  mode=explore turns=1 clues=clue_jar
-  11  "search"  mode=accuse turns=0
-  12  "accuse"  mode=accuse turns=0
-  13  "quit"  mode=ended turns=0
+  0  (start)  mode=explore actions=0
+  1  (enter)  mode=explore actions=0
+  2  "search"  mode=explore actions=1 clues=clue_crumbs
+  3  "search"  mode=explore actions=2
+  4  "search"  mode=explore actions=3
+  5  "search"  mode=explore actions=4
+  6  "search"  mode=explore actions=5
+  7  "search"  mode=explore actions=6
+  8  "search"  mode=explore actions=7
+  9  "search"  mode=explore actions=8
+  10  "search the pantry shelf"  mode=explore actions=9 clues=clue_jar
+  11  "search"  mode=explore actions=10
+  12  "search"  mode=explore actions=11
+  13  "search"  mode=explore actions=12
+  14  "accuse"  mode=accuse actions=12
+  15  "quit"  mode=ended actions=12
 
 pages
   page 0 opening "Mock Case"
@@ -43,11 +45,13 @@ pages
     step 10 | Narrator (narrator): "[Mock] You search the pantry shelf in Kitchen and uncover a clue: The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints."
     step 11 | You (investigator): "search"
     step 11 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
-    step 11 | Narrator (narrator): "[Mock] Time is up. You must make your accusation now. Who did it, and how do you know?"
-    step 11 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Time is up, so there is no going back."
+    step 12 | You (investigator): "search"
+    step 12 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
+    step 13 | You (investigator): "search"
+    step 13 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
   page 2 accusation "The accusation"
-    step 12 | You (investigator): "accuse"
-    step 12 | Narrator (narrator): "[Mock] Who do you accuse?"
-    step 12 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Time is up, so there is no going back."
-    step 13 | You (investigator): "quit"
-    step 13 | System (system): "This case is over. Press Tab to review your notebook, or any other key to go back to the list of mysteries."
+    step 14 | You (investigator): "accuse"
+    step 14 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
+    step 14 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
+    step 15 | You (investigator): "quit"
+    step 15 | System (system): "This case is over. Press Tab to review your notebook, or any other key to go back to the list of mysteries."

@@ -2,55 +2,56 @@ game: mock-investigation-won
 blueprint: mock-case
 
 steps
-  0  (start)  mode=explore turns=10
-  1  (enter)  mode=explore turns=10
-  2  "help"  mode=explore turns=10 opens=help
-  3  "notebook"  mode=explore turns=10 opens=notebook
-  4  "n"  mode=explore turns=10 opens=notebook
-  5  "locations"  mode=explore turns=10 opens=notebook/places
-  6  "characters"  mode=explore turns=10 opens=notebook/people
-  7  "dance"  mode=explore turns=10
-  8  "go"  mode=explore turns=10
-  9  "move to the moon"  mode=explore turns=10
-  10  "talk to"  mode=explore turns=10
-  11  "talk to Bob"  mode=explore turns=10
-  12  "search xzqv"  mode=explore turns=10
-  13  "search"  mode=explore turns=9 clues=clue_crumbs
-  14  "inspect the pantry shelf"  mode=explore turns=8 clues=clue_jar
-  15  "look around"  mode=explore turns=7
-  16  "search the laundry basket"  mode=explore turns=6
-  17  "go to the Living Room"  mode=explore turns=5
-  18  "search"  mode=explore turns=4 clues=clue_score_sheet
-  19  "talk to bob"  mode=talk turns=3 clues=bob_alibi
-  20  "What did you see of Alice?!"  mode=talk turns=3 clues=bob_saw_apron
-  21  "tell me more"  mode=talk turns=3
-  22  "xzqv"  mode=talk turns=3
-  23  "help"  mode=talk turns=3 opens=help
-  24  "notebook"  mode=talk turns=3 opens=notebook
-  25  "who is here?"  mode=talk turns=3
-  26  "bye"  mode=explore turns=3
-  27  "move to kitchen"  mode=explore turns=2
-  28  "speak to Alice"  mode=talk turns=1 clues=alice_blames_bob,alice_flour
-  29  "Where were you at noon?"  mode=talk turns=1 clues=alice_noon
-  30  "accuse Bob"  mode=talk turns=1
-  31  "Look at this: clue_score_sheet"  mode=talk turns=1 clues=alice_takes_back
-  32  "goodbye"  mode=explore turns=1
-  33  "accuse"  mode=accuse turns=1
-  34  "help"  mode=accuse turns=1 opens=help
-  35  "notebook"  mode=accuse turns=1 opens=notebook
-  36  "back"  mode=explore turns=1
-  37  "accuse"  mode=accuse turns=1
-  38  "cancel"  mode=explore turns=1
-  39  "accuse"  mode=accuse turns=1
-  40  "never mind"  mode=explore turns=1
-  41  "accuse"  mode=accuse turns=1
-  42  "nevermind"  mode=explore turns=1
-  43  "back"  mode=explore turns=1
-  44  "accuse"  mode=accuse turns=1
-  45  "Maybe it was Bob?"  mode=accuse turns=1
-  46  "back"  mode=explore turns=1
-  47  "search the laundry basket"  mode=accuse turns=0 clues=clue_apron
-  48  "I think it was Alice, because of the empty cookie jar."  mode=ended turns=0 result=win
+  0  (start)  mode=explore actions=0
+  1  (enter)  mode=explore actions=0
+  2  "help"  mode=explore actions=0 opens=help
+  3  "notebook"  mode=explore actions=0 opens=notebook
+  4  "n"  mode=explore actions=0 opens=notebook
+  5  "locations"  mode=explore actions=0 opens=notebook/places
+  6  "characters"  mode=explore actions=0 opens=notebook/people
+  7  "dance"  mode=explore actions=0
+  8  "go"  mode=explore actions=0
+  9  "move to the moon"  mode=explore actions=0
+  10  "talk to"  mode=explore actions=0
+  11  "talk to Bob"  mode=explore actions=0
+  12  "search xzqv"  mode=explore actions=0
+  13  "search"  mode=explore actions=1 clues=clue_crumbs
+  14  "inspect the pantry shelf"  mode=explore actions=2 clues=clue_jar
+  15  "look around"  mode=explore actions=3
+  16  "search the laundry basket"  mode=explore actions=4
+  17  "go to the Living Room"  mode=explore actions=5
+  18  "search"  mode=explore actions=6 clues=clue_score_sheet
+  19  "talk to bob"  mode=talk actions=7 clues=bob_alibi
+  20  "What did you see of Alice?!"  mode=talk actions=7 clues=bob_saw_apron
+  21  "tell me more"  mode=talk actions=7
+  22  "xzqv"  mode=talk actions=7
+  23  "help"  mode=talk actions=7 opens=help
+  24  "notebook"  mode=talk actions=7 opens=notebook
+  25  "who is here?"  mode=talk actions=7
+  26  "bye"  mode=explore actions=7
+  27  "move to kitchen"  mode=explore actions=8
+  28  "speak to Alice"  mode=talk actions=9 clues=alice_blames_bob,alice_flour
+  29  "Where were you at noon?"  mode=talk actions=9 clues=alice_noon
+  30  "accuse Bob"  mode=talk actions=9
+  31  "Look at this: clue_score_sheet"  mode=talk actions=9 clues=alice_takes_back
+  32  "goodbye"  mode=explore actions=9
+  33  "accuse"  mode=accuse actions=9
+  34  "help"  mode=accuse actions=9 opens=help
+  35  "notebook"  mode=accuse actions=9 opens=notebook
+  36  "back"  mode=explore actions=9
+  37  "accuse"  mode=accuse actions=9
+  38  "cancel"  mode=explore actions=9
+  39  "accuse"  mode=accuse actions=9
+  40  "never mind"  mode=explore actions=9
+  41  "accuse"  mode=accuse actions=9
+  42  "nevermind"  mode=explore actions=9
+  43  "back"  mode=explore actions=9
+  44  "accuse"  mode=accuse actions=9
+  45  "Maybe it was Bob?"  mode=accuse actions=9
+  46  "back"  mode=explore actions=9
+  47  "search the laundry basket"  mode=explore actions=10 clues=clue_apron
+  48  "accuse"  mode=accuse actions=10
+  49  "I think it was Alice, because of the empty cookie jar."  mode=ended actions=10 result=win
 
 pages
   page 0 opening "Mock Case"
@@ -156,8 +157,9 @@ pages
   page 13 location "Location"
     step 47 | You (investigator): "search the laundry basket"
     step 47 | Narrator (narrator): "[Mock] You search the laundry basket in Kitchen and uncover a clue: Alice's apron is balled up in the laundry basket, and its pocket is full of cookie crumbs."
-    step 47 | Narrator (narrator): "[Mock] Time is up. You must make your accusation now. Who did it, and how do you know?"
-    step 47 | System (system): "You have 2 accusations left. Tell the judge who did it and why. Time is up, so there is no going back."
   page 14 accusation "The accusation"
-    step 48 | You (investigator): "I think it was Alice, because of the empty cookie jar."
-    step 48 | Narrator (narrator): "[Mock] You solved it! Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed."
+    step 48 | You (investigator): "accuse"
+    step 48 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
+    step 48 | System (system): "You have 2 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
+    step 49 | You (investigator): "I think it was Alice, because of the empty cookie jar."
+    step 49 | Narrator (narrator): "[Mock] You solved it! Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. The case took 10 actions."

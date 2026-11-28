@@ -31,7 +31,7 @@
     [
       currentLocationName,
       visibleCharacters.map((char) => char.first_name).join(", "),
-      `TIME: ${gameSessionStore.state?.time_remaining || 0}`,
+      `ACTIONS: ${gameSessionStore.state?.action_count ?? 0}`,
       `ACCUSATIONS: ${gameSessionStore.state?.accusations_left ?? 0}`,
     ]
       .filter(Boolean)

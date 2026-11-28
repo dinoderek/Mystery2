@@ -4,7 +4,7 @@ CASE: The Missing Cookies
 Mode: Exploring
 Location: Kitchen
 People here: Alice
-Turns left: 7
+Actions: 7
 Accusations left: 3 of 3
 
 == NOTEBOOK: STORY ==

@@ -81,6 +81,7 @@
             </span>
             <span class="block font-bold text-t-bright">{session.mystery_title}</span>
             <span class="block text-sm text-t-muted/90">Outcome: {formatOutcome(session.outcome)}</span>
+            <span class="block text-sm text-t-muted/90">Actions: {session.action_count}</span>
             <span class="block text-xs text-t-muted/80">Last played: {formatLastPlayed(session.last_played_at)}</span>
             {#if !session.mystery_available}
               <span class="block text-xs text-t-warning mt-2">Cannot open: mystery file is unavailable.</span>

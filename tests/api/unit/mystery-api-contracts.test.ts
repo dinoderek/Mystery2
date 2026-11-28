@@ -186,7 +186,7 @@ describe("shared mystery API contracts", () => {
   });
 
   it("accepts game state plus persisted narration events", () => {
-    const gameState = createGameState({ time_remaining: 8 });
+    const gameState = createGameState({ action_count: 8 });
     expect(
       GameStateSchema.parse(gameState),
     ).toMatchObject({
@@ -205,7 +205,7 @@ describe("shared mystery API contracts", () => {
   it("accepts session summary rows with nullable outcome", () => {
     const summary = createSessionSummary({
       mystery_title: "The Missing Honey Cakes",
-      time_remaining: 7,
+      action_count: 7,
     });
     expect(
       SessionSummarySchema.parse(summary),
@@ -224,7 +224,7 @@ describe("shared mystery API contracts", () => {
           mystery_title: "Unknown Mystery",
           mystery_available: false,
           mode: "ended",
-          time_remaining: 0,
+          action_count: 0,
           outcome: "lose",
         }),
       ],
@@ -262,7 +262,7 @@ describe("shared mystery API contracts", () => {
       visible_characters: [
         { first_name: "Alice", sex: "female" },
       ],
-      time_remaining: 8,
+      action_count: 8,
     });
     expect(
       GameEnterResponseSchema.parse(entered),

@@ -47,7 +47,7 @@ function createStore(history: NarrationEvent[]) {
     characters: [],
     discovered_clues: [],
     leads: [],
-    time_remaining: 10,
+    action_count: 10,
     accusations_left: 3,
     location: 'Kitchen',
     mode: 'explore',
@@ -190,7 +190,7 @@ describe('opening confirmation', () => {
     expect(store.pages[1].fallbackLabel).toBe('Kitchen');
     expect(store.awaitingOpeningConfirmation).toBe(false);
     // Entering the starting location is free.
-    expect(store.state?.time_remaining).toBe(10);
+    expect(store.state?.action_count).toBe(10);
   });
 
   it('does not call game-enter once the arrival exists', async () => {

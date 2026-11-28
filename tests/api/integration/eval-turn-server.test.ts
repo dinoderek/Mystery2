@@ -177,7 +177,7 @@ describe("judge turn through a throwaway server", () => {
           mode: "talk",
           location_id: "potting_shed",
           talk_character_id: "toby",
-          time_remaining: 9,
+          action_count: 9,
           history: [
             { event_type: "move", narration: "You step into the potting shed.", payload: { location_id: "potting_shed", clue_graph: { type: "move", location: "potting_shed" } } },
             { event_type: "talk", narration: "Toby looks up from the pots.", payload: { character_id: "toby", location_id: "potting_shed", clue_graph: { type: "talk", character: "toby" } } },

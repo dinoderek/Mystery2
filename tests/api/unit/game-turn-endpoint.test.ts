@@ -49,7 +49,7 @@ beforeEach(async () => {
       ai_profile_id: "mock",
       mode: "explore",
       current_location_id: "loc-kitchen",
-      time_remaining: 10,
+      action_count: 0,
       clue_graph_snapshot: readMockCaseGraph(),
     },
     events: [
@@ -127,7 +127,7 @@ describe("game-turn", () => {
     expect((await slow).status).toBe(409);
     expect(sequences()).toEqual([1, 2]);
     // The saved turn's change stands: the slower one did not land on top of it.
-    expect(await ctx.sessions.getById(gameId)).toMatchObject({ current_location_id: "loc-living-room", time_remaining: 9 });
+    expect(await ctx.sessions.getById(gameId)).toMatchObject({ current_location_id: "loc-living-room", action_count: 1 });
   });
 
   it("answers 404 for a game the player does not have", async () => {

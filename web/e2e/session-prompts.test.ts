@@ -88,7 +88,7 @@ test.describe('Session prompts and the input, with a keyboard', () => {
   test('Tab and Escape work the notebook from the end state, and any other key leaves', async ({ page }) => {
     await stubTurns(page, () =>
       playedTurn('accuse_resolved', 'Case closed.', {
-        state: { mode: 'ended', time_remaining: 0 },
+        state: { mode: 'ended', action_count: 0 },
         result: 'win',
       }),
     );

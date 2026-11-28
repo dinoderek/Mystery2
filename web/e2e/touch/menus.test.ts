@@ -67,7 +67,7 @@ test('a player starts, resumes and reviews a game by tapping only', async ({ pag
             game_id: FINISHED_GAME_ID,
             mystery_title: 'The Locked Library',
             mode: 'ended',
-            time_remaining: 0,
+            action_count: 0,
             outcome: 'win',
           }),
         ],
@@ -78,7 +78,7 @@ test('a player starts, resumes and reviews a game by tapping only', async ({ pag
   await page.route(`**/api/game-get?game_id=${FINISHED_GAME_ID}*`, async (route) => {
     await route.fulfill({
       json: createGameGetResponse({
-        state: createGameState({ mode: 'ended', time_remaining: 0 }),
+        state: createGameState({ mode: 'ended', action_count: 0 }),
         narration_events: [
           createNarrationEvent({
             sequence: 1,

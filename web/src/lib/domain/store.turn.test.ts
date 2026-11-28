@@ -40,7 +40,7 @@ function createStore(mode: 'explore' | 'talk' | 'accuse' = 'explore') {
     })),
     discovered_clues: [],
     leads: [],
-    time_remaining: 10,
+    action_count: 10,
     accusations_left: 3,
     location: 'loc-kitchen',
     mode,
@@ -134,14 +134,14 @@ describe('playing a line', () => {
     answer(
       createTurnPlayedResponse({
         events: [event('move', 'You reach the garden.', { location_id: 'loc-garden', location_name: 'Garden', input: 'go to the garden' })],
-        state: { mode: 'explore', time_remaining: 9, accusations_left: 3, location: 'loc-garden', current_talk_character: null },
+        state: { mode: 'explore', action_count: 9, accusations_left: 3, location: 'loc-garden', current_talk_character: null },
       }),
     );
 
     await store.submitInput('go to the garden');
 
     expect(typesOf(store.state?.history)).toEqual(['start', 'move', 'input', 'move']);
-    expect(store.state).toMatchObject({ mode: 'explore', time_remaining: 9, location: 'loc-garden' });
+    expect(store.state).toMatchObject({ mode: 'explore', action_count: 9, location: 'loc-garden' });
     // The echo is carried onto the page it caused, and the page is named by the saved payload.
     expect(store.pageCount).toBe(3);
     expect(store.activePage?.fallbackLabel).toBe('Garden');
@@ -168,31 +168,31 @@ describe('playing a line', () => {
     answer(
       createTurnPlayedResponse({
         events: [{ ...event('talk', 'Rosie looks up.', { character_name: 'Rosie' }), narration_parts: [{ text: 'Rosie looks up.', speaker: characterSpeaker('Rosie') }] }],
-        state: { mode: 'talk', time_remaining: 9, accusations_left: 3, location: 'loc-kitchen', current_talk_character: 'char-rosie' },
+        state: { mode: 'talk', action_count: 9, accusations_left: 3, location: 'loc-kitchen', current_talk_character: 'char-rosie' },
       }),
     );
     await store.submitInput('talk to Rosie');
-    answer(createTurnPlayedResponse({ events: [event('ask', 'She shrugs.')], state: { mode: 'talk', time_remaining: 8, accusations_left: 3, location: 'loc-kitchen', current_talk_character: 'char-rosie' } }));
+    answer(createTurnPlayedResponse({ events: [event('ask', 'She shrugs.')], state: { mode: 'talk', action_count: 8, accusations_left: 3, location: 'loc-kitchen', current_talk_character: 'char-rosie' } }));
     await store.submitInput('ask about the cake');
 
-    expect(store.state).toMatchObject({ mode: 'talk', time_remaining: 8, current_talk_character: 'char-rosie' });
+    expect(store.state).toMatchObject({ mode: 'talk', action_count: 8, current_talk_character: 'char-rosie' });
     expect(store.activePage).toMatchObject({ kind: 'conversation', fallbackLabel: 'Rosie' });
     expect(store.activePage?.events.map((entry) => entry.event_type)).toEqual(['input', 'talk', 'input', 'ask']);
   });
 
-  it('adds every event of a turn that ran out the clock, and opens the accusation', async () => {
+  it('adds every event of a turn, and takes its action count', async () => {
     const store = createStore();
     answer(
       createTurnPlayedResponse({
-        events: [event('search', 'You find nothing.'), event('forced_endgame', 'Time is up. Name the culprit.')],
-        state: { mode: 'accuse', time_remaining: 0, accusations_left: 3, location: 'loc-kitchen', current_talk_character: null },
+        events: [event('age_change', 'From now on, the story is written for age 9.'), event('search', 'You find nothing.')],
+        state: { mode: 'explore', action_count: 12, accusations_left: 3, location: 'loc-kitchen', current_talk_character: null },
       }),
     );
 
     await store.submitInput('search');
 
-    expect(typesOf(store.state?.history).slice(-3)).toEqual(['input', 'search', 'forced_endgame']);
-    expect(store.state).toMatchObject({ mode: 'accuse', time_remaining: 0 });
+    expect(typesOf(store.state?.history).slice(-3)).toEqual(['input', 'age_change', 'search']);
+    expect(store.state).toMatchObject({ mode: 'explore', action_count: 12 });
     expect(store.viewerMode).toBe('interactive');
   });
 
@@ -201,7 +201,7 @@ describe('playing a line', () => {
     answer(
       createTurnPlayedResponse({
         events: [event('accuse_failed', 'Not yet.')],
-        state: { mode: 'explore', time_remaining: 9, accusations_left: 2, location: 'loc-kitchen', current_talk_character: null },
+        state: { mode: 'explore', action_count: 9, accusations_left: 2, location: 'loc-kitchen', current_talk_character: null },
       }),
     );
 
@@ -217,7 +217,7 @@ describe('playing a line', () => {
     answer(
       createTurnPlayedResponse({
         events: [event('accuse_failed', 'Not yet.')],
-        state: { mode: 'accuse', time_remaining: 0, accusations_left: 2, location: 'loc-kitchen', current_talk_character: null },
+        state: { mode: 'accuse', action_count: 0, accusations_left: 2, location: 'loc-kitchen', current_talk_character: null },
       }),
     );
 
@@ -233,7 +233,7 @@ describe('playing a line', () => {
     answer(
       createTurnPlayedResponse({
         events: [event('accuse_resolved', 'You are right.')],
-        state: { mode: 'ended', time_remaining: 0, accusations_left: 3, location: 'loc-kitchen', current_talk_character: null },
+        state: { mode: 'ended', action_count: 0, accusations_left: 3, location: 'loc-kitchen', current_talk_character: null },
         result: 'win',
       }),
     );
@@ -267,7 +267,7 @@ describe('playing a line', () => {
 
     expect(typesOf(store.state?.history)).toEqual(['start', 'move', 'input', 'system_response']);
     expect(store.state?.history.at(-1)?.narration_parts[0].text).toBe('Where to? Try: Garden.');
-    expect(store.state).toMatchObject({ mode: 'explore', time_remaining: 10 });
+    expect(store.state).toMatchObject({ mode: 'explore', action_count: 10 });
   });
 
   it('leaves the case on quit, as it always has', async () => {
@@ -338,7 +338,7 @@ describe('a turn that fails', () => {
       expect(invokeMock).toHaveBeenCalledTimes(2);
       expect(typesOf(store.state?.history)).not.toContain('system_response');
       expect(typesOf(store.state?.history)).not.toContain('error');
-      expect(store.state?.time_remaining).toBe(9);
+      expect(store.state?.action_count).toBe(9);
     } finally {
       vi.useRealTimers();
     }
@@ -371,7 +371,7 @@ describe('a turn that fails', () => {
     expect(store.error).toContain('game-turn');
     expect(store.error).toContain('events');
     expect(store.lastFailedInput).toBeNull();
-    expect(store.state).toMatchObject({ mode: 'explore', time_remaining: 10 });
+    expect(store.state).toMatchObject({ mode: 'explore', action_count: 10 });
     expect(typesOf(store.state?.history)).toEqual(['start', 'move', 'input', 'error']);
     expect(store.state?.history.at(-1)?.narration_parts[0].text).toContain('reopen the case');
     // Logged, not swallowed.
@@ -398,6 +398,6 @@ describe('a turn that fails', () => {
     await store.submitInput('search');
 
     expect(store.error).toContain('kind');
-    expect(store.state?.time_remaining).toBe(10);
+    expect(store.state?.action_count).toBe(10);
   });
 });

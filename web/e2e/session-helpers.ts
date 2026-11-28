@@ -98,8 +98,6 @@ interface PlayedOptions {
   state?: Partial<TurnState>;
   clues?: ReturnType<typeof createRevealedClue>[];
   result?: 'win' | 'lose' | null;
-  /** Events the turn saved after the first: the accusation a spent last turn forces. */
-  after?: Array<{ event_type: string; text: string }>;
 }
 
 /** The answer to a line that played: the event the engine saved, and where the game stands. */
@@ -115,13 +113,8 @@ export function playedTurn(eventType: string, text: string, options: PlayedOptio
       ...(options.more ?? []),
     ],
   };
-  const forced = (options.after ?? []).map((event, index) => ({
-    sequence: 4 + index,
-    event_type: event.event_type,
-    narration_parts: [{ text: event.text, speaker: NARRATOR_SPEAKER }],
-  }));
   return createTurnPlayedResponse({
-    events: [first, ...forced],
+    events: [first],
     state: { ...base.state, ...options.state },
     revealed_clues: options.clues ?? [],
     result: options.result ?? null,

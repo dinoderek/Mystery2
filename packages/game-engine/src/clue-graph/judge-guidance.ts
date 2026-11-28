@@ -45,7 +45,6 @@ Answer what they just said: when they added something, say so before saying what
 When reply.lead is set, you may point toward that person or place in your own words, as somewhere they could look.
 End with one short question they can answer: what shows it, what they mean, or what they could check. They may answer you, add to their case or go and look; do not demand anything.
 When graph_accusation_context.closing is true, this is your last answer on this accusation: say what is still missing or unclear, then say kindly that you have heard it out and it stays unproven for now. Ask nothing.
-When forced_by_timeout is true, the turns are spent and there is no more looking: suggest nowhere to go and no one to talk to.
 Use only the supplied reply and cited clues. Never identify the culprit, confirm or deny the accused name, or invent a clue, explanation or alternative person. No right-name hint: every missing reply reads the same way.
 
 Return JSON:
@@ -62,6 +61,7 @@ The investigator's last words: "{{player_input}}"
 graph_accusation_context.ending is the whole truth, and now you tell all of it:
 - outcome "win": celebrate that they solved it, and the clues in showed_it (ids from held) that showed it. Outcome "lose": say kindly that this time the answer got away, never blaming them.
 - Then tell the whole account, simply and in order: who did it (culprit), what happened (what_happened), every step of timeline, and why (motive). Keep every name, time, place and object. Add nothing, and contradict none of it.
+- ending.action_count is how many actions the case took (moves, searches and conversations started). It is the one game number you may mention: say it once, plainly, as part of the celebration or the kind goodbye.
 The whole account may run past the length above: tell every step, simply. The case is over: do not end with a question.
 
 Return JSON:

@@ -118,7 +118,7 @@ interface Labels {
   judgeConfig?: Record<string, JudgeOptions>;
 }
 
-function given(story: Story, { graph, play, history }: Played, mode: "explore" | "talk" | "accuse") {
+function given(story: Story, { play, history }: Played, mode: "explore" | "talk" | "accuse") {
   return {
     blueprint: { path: story.file },
     reading_age: story.reading_age,
@@ -126,7 +126,7 @@ function given(story: Story, { graph, play, history }: Played, mode: "explore" |
       mode,
       location_id: play.at,
       ...(mode === "talk" && play.talking ? { talk_character_id: play.talking } : {}),
-      time_remaining: graph.metadata.time_budget - play.turns,
+      action_count: play.turns,
       discovered_clues: play.held,
       history,
     },
@@ -163,19 +163,17 @@ function sceneOpened(sequence: number): HistoryEntry {
     sequence,
     event_type: "accuse_start",
     actor: "player",
-    narration: `Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\n${accusationRuleLine(ACCUSATIONS, false)}`,
+    narration: `Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\n${accusationRuleLine(ACCUSATIONS)}`,
     payload: { role: "accusation_start", trigger: "player" },
   };
 }
 
 /**
  * The first accusation, typed in the scene the player opened after `steps`:
- * `reasoning` is the one line judged. Turns are left, so a failure returns to
- * exploring rather than asking again.
+ * `reasoning` is the one line judged; a failure returns to exploring.
  */
 export function accusationCase(story: Story, steps: Step[], reasoning: string, labels: Labels): TurnCase {
   const before = played(readGraph(story.file), steps);
-  if (before.play.turns >= before.graph.metadata.time_budget) throw new Error(`${labels.id}: the play leaves no turns, so the accusation is forced`);
   const history = [...before.history, sceneOpened(before.history.length + 2)];
   return { ...labels, ...given(story, { ...before, history }, "accuse"), action: { type: "accuse", player_reasoning: reasoning } };
 }

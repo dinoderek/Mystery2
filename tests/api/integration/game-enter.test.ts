@@ -38,7 +38,7 @@ describe("game-enter endpoint", () => {
     });
   }
 
-  it("narrates arrival at the starting location without spending a turn", async () => {
+  it("narrates arrival at the starting location without counting it", async () => {
     const game_id = await startGame();
 
     const res = await enter(game_id);
@@ -49,8 +49,8 @@ describe("game-enter endpoint", () => {
     expect(data.mode).toBe("explore");
     expect(data.current_location).toBe(STARTING_LOCATION_ID);
     expect(data.current_talk_character).toBeNull();
-    // game-start grants the full budget; entering must not eat into it.
-    expect(data.time_remaining).toBe(10);
+    // Entering is not counted.
+    expect(data.action_count).toBe(0);
 
     expect(data.narration_parts).toHaveLength(1);
     expect(data.narration_parts[0]).toMatchObject({

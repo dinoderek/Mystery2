@@ -470,7 +470,7 @@ describe("clue-graph sessions and turns", () => {
 
     const early = await play(opened.game_id, "search the water butt");
     expect(early.revealed_clues).toEqual([]);
-    expect(early.state.time_remaining).toBe(graph.metadata.time_budget - 3);
+    expect(early.state.action_count).toBe(3);
 
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");

@@ -55,7 +55,7 @@ export function isLastAccusation(events: AccusationEvent[]): boolean {
 
 /**
  * The open accusation's rounds, oldest first: the rounds since it opened,
- * by the `accuse` scene, the forced one, or a first round typed in one line.
+ * by the `accuse` scene or a first round typed in one line.
  * Empty when none has been played. `events` are the played ones.
  */
 export function openRounds<E extends AccusationEvent>(events: E[]): E[] {
@@ -68,7 +68,7 @@ export function openRounds<E extends AccusationEvent>(events: E[]): E[] {
 export function openAccusation<E extends AccusationEvent>(events: E[]): E[] {
   const rounds = openRounds(events);
   const before = events[events.length - rounds.length - 1];
-  const opened = before && (before.event_type === "accuse_start" || before.event_type === "forced_endgame");
+  const opened = before?.event_type === "accuse_start";
   return opened ? [before, ...rounds] : rounds;
 }
 
@@ -87,11 +87,6 @@ export function roundsHeard(events: AccusationEvent[]): number {
   return openRounds(events).length;
 }
 
-/** Out of turns, the accusation is forced: there is no way back to exploring. */
-export function accusationForced(session: { mode: string; time_remaining: number }): boolean {
-  return session.mode === "accuse" && session.time_remaining === 0;
-}
-
 function countOf(left: number): string {
   return left === 1 ? "1 accusation left" : `${left} accusations left`;
 }
@@ -107,20 +102,17 @@ export interface RoundsSoFar {
  * line the engine adds after the narrator's, so it is always right and the
  * narrator never has to state it. Without `rounds` it is the opening scene's.
  */
-export function accusationRuleLine(left: number, forced: boolean, rounds?: RoundsSoFar): string {
+export function accusationRuleLine(left: number, rounds?: RoundsSoFar): string {
   const count = `You have ${countOf(left)}.`;
-  const noBack = "Time is up, so there is no going back.";
-  if (!rounds) return `${count} Tell the judge who did it and why. ${forced ? noBack : 'Type "back" to go back: that is free.'}`;
+  if (!rounds) return `${count} Tell the judge who did it and why. Type "back" to go back: that is free.`;
   const more = ROUNDS_PER_ACCUSATION - rounds.heard;
   const hears = `The judge hears ${more === 1 ? "1 more answer" : `${more} more answers`} on this accusation.`;
-  if (forced) return `${count} ${hears} ${noBack}`;
   if (rounds.judged === 0) return `${count} ${hears} Type "back" to go back: that is free.`;
   if (left <= 1) return `This is your last accusation. ${hears} Typing "back" now ends the case.`;
   return `${count} ${hears} Type "back" to investigate more: that uses up this accusation.`;
 }
 
 /** What the player reads when the judge sets an accusation aside unproven. */
-export function accusationSpentLine(left: number, forced: boolean): string {
-  const tail = forced ? "Time is up: make your next accusation." : "Back to investigating.";
-  return `That accusation is used up. You have ${countOf(left)}. ${tail}`;
+export function accusationSpentLine(left: number): string {
+  return `That accusation is used up. You have ${countOf(left)}. Back to investigating.`;
 }

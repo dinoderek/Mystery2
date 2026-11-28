@@ -42,20 +42,14 @@ export async function resolveMove(
         clue_graph: { type: "move", location: place.id },
       },
       narration_parts: [createNarrationPart(narration, NARRATOR_SPEAKER, imageId)],
-      // Read now: a forced accusation's call would change it before the save.
       model: runtime.provider.resolvedModel,
       action: "move",
       mode: game.session.mode,
     },
-    costs_turn: true,
+    counts_action: true,
     resulting_mode: "explore",
     patch: { current_location_id: place.id, current_talk_character_id: null },
     revealed_clues: [],
     result: null,
-    endgame: {
-      scene_summary: `The investigator moved to ${place.name}, and that final movement exhausted all remaining time.`,
-      location_id: place.id,
-      payload: { location_id: place.id, location_name: place.name, location_image_id: imageId },
-    },
   };
 }

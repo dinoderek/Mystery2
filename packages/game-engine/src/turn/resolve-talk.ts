@@ -50,11 +50,10 @@ export async function resolveEndTalk(
       action: "end_talk",
       mode: session.mode,
     },
-    costs_turn: false,
+    counts_action: false,
     resulting_mode: "explore",
     patch: { current_talk_character_id: null },
     revealed_clues: [],
     result: null,
-    endgame: null,
   };
 }

@@ -45,7 +45,8 @@ At zero turns, the action that spent the last one still resolves; then the game
 moves into the accusation and stays: `back` is refused, and each failure asks
 again.
 
-Parsing is strict: an unknown command gets the commands possible.
+Parsing is strict: an unknown command gets the commands possible; `help`
+always works.
 
 ## Changing the age
 
@@ -110,7 +111,7 @@ third loses the case, kindly, without the answer, to play again.
 ## When a case ends
 
 A win briefly explains who, why, and how the clues showed it; then each line
-is a free question about the case until `done` or `Esc`, when, as after a
+is a free question until `done` or `Esc`, when, as after a
 loss or `quit`, input gives way to `[ NOTEBOOK ]` and
 `[ MYSTERY LIST ]`; `Tab` opens the notebook, any other key the list. Finished
 cases reopen read-only.

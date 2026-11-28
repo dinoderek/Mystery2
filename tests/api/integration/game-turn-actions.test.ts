@@ -329,7 +329,7 @@ describe("game-turn actions", () => {
       expect(answer.kind === "turn" && answer.result).toBeNull();
       const stored = readStoredEvents(gameId);
       expect(stored).toHaveLength(events + 1);
-      expect(stored.at(-1)).toMatchObject({ event_type: "case_question", payload: { question: "accuse Bob because I changed my mind" } });
+      expect(stored.at(-1)).toMatchObject({ event_type: "case_question", payload: { player_input: "accuse Bob because I changed my mind" } });
       expect(readStoredSession(gameId)).toMatchObject({ mode: "ended", outcome: "win" });
     });
 

@@ -212,7 +212,7 @@ export async function resolveCaseQuestion(game: TurnGame, runtime: TurnRuntime, 
     event: {
       event_type: CASE_QUESTION,
       actor: "player",
-      payload: { role: "graph_case_question", question, speaker: NARRATOR_SPEAKER },
+      payload: { role: "graph_case_question", player_input: question, speaker: NARRATOR_SPEAKER },
       narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER)],
       model: runtime.provider.resolvedModel,
       action: CASE_QUESTION,

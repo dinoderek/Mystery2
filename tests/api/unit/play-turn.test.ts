@@ -263,7 +263,7 @@ describe("playTurn, for each action", () => {
 
     // Solved, every line is a question about the case, free, until done.
     const asked = await playAction("Why did Alice take them?");
-    expect(asked.events[0]).toMatchObject({ event_type: "case_question", payload: { question: "Why did Alice take them?", role: "graph_case_question" } });
+    expect(asked.events[0]).toMatchObject({ event_type: "case_question", payload: { player_input: "Why did Alice take them?", role: "graph_case_question" } });
     expect(asked.events[0].narration_parts[0].text).toContain("[Mock]");
     expect(asked.state).toMatchObject({ mode: "ended", accusations_left: 2 });
     expect(await play("done")).toEqual({ kind: "quit" });

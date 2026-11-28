@@ -177,14 +177,11 @@ function extractPlayerInput(row: EventRow): string | null {
   }
 
   const eventType = readString(row.event_type);
-  if (eventType === "ask") {
+  if (eventType === "ask" || eventType === CASE_QUESTION) {
     return readString(row.payload.player_input);
   }
   if (eventType === ACCUSE_FAILED || eventType === ACCUSE_RESOLVED) {
     return readString(row.payload.player_reasoning);
-  }
-  if (eventType === CASE_QUESTION) {
-    return readString(row.payload.question);
   }
   if (eventType === "move") {
     // The arrival into the starting location is a move the player never typed:

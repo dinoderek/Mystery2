@@ -225,7 +225,7 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
     // Accusation events store the player's text in player_reasoning; talk/ask
     // use player_input. No event carries both, so prefer reasoning then input.
     const playerInput =
-      readField(payload, "player_reasoning") ?? readField(payload, "player_input") ?? readField(payload, "question");
+      readField(payload, "player_reasoning") ?? readField(payload, "player_input");
     const forcedByTimeout = event.event_type === "forced_endgame";
     // Resolve the scope (location/character) for this turn from the pre-state,
     // falling back to payload hints.

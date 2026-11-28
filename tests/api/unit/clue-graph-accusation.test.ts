@@ -237,6 +237,20 @@ describe("what the clue-graph accusation narrator is given", () => {
     expect(file.false_statements.every((entry) => entry.why.length > 0)).toBe(true);
     expect(() => assertRoleContextSafety("graph_ending", { ...context, role_name: "graph_ending" })).toThrow(/case file/);
   });
+
+  it("reads a question with the closing scene and the questions before it, each with its words", async () => {
+    const asked = [
+      ...found,
+      { sequence: 90, event_type: "accuse_resolved", actor: "system", narration: "You solved it!", payload: { player_reasoning: "It was Toby." } },
+      { sequence: 91, event_type: "case_question", actor: "player", narration: "He was scared.", payload: { player_input: "Why did Toby hide it?" } },
+    ];
+    const { context } = await buildRoleRequest({
+      game_id: "case", blueprint, reading_age: 10, session: { ...session, mode: "ended" },
+      role: "graph_case_question", player_input: "And why blame Mr. Thorne?", conversation_history: asked,
+    } as Parameters<typeof buildRoleRequest>[0]);
+    expect(context.conversation_history.map((entry) => entry.event_type)).toEqual(["accuse_resolved", "case_question"]);
+    expect(context.conversation_history[1].payload).toMatchObject({ player_input: "Why did Toby hide it?" });
+  });
 });
 
 

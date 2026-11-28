@@ -86,10 +86,11 @@ test.describe('Session prompts and the input, with a keyboard', () => {
   });
 
   test('Tab still toggles the notebook from the end state, and any other key leaves', async ({ page }) => {
+    // A lost case: a won one keeps the input open for questions instead.
     await stubTurns(page, () =>
       playedTurn('accuse_resolved', 'Case closed.', {
         state: { mode: 'ended', time_remaining: 0 },
-        result: 'win',
+        result: 'lose',
       }),
     );
     await startCase(page);

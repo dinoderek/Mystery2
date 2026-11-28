@@ -6,7 +6,7 @@ import {
 } from "./speaker.ts";
 import type { LogWriter } from "./logging.ts";
 import type { SaveEvent } from "./context.ts";
-import { ACCUSE_FAILED, ACCUSE_RESOLVED } from "./accusations.ts";
+import { ACCUSE_FAILED, ACCUSE_RESOLVED, CASE_QUESTION } from "./accusations.ts";
 
 export interface NarrationPart {
   text: string;
@@ -177,7 +177,7 @@ function extractPlayerInput(row: EventRow): string | null {
   }
 
   const eventType = readString(row.event_type);
-  if (eventType === "ask") {
+  if (eventType === "ask" || eventType === CASE_QUESTION) {
     return readString(row.payload.player_input);
   }
   if (eventType === ACCUSE_FAILED || eventType === ACCUSE_RESOLVED) {

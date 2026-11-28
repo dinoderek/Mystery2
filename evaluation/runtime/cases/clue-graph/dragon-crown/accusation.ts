@@ -64,7 +64,7 @@ export default [
   accuse([...PIKE_MET, { say: "What did you see through the art room window?", reply: "Mr. Pike frowns. \"At about a quarter past twelve I saw young Leo through the art room window. He tucked a bundle wrapped in his apron behind the big paper dragon.\"", asked: ["clue_pike_saw_bundle"] }, { move: "art_room" }, { search: "behind the big paper dragon" }], "It was Leo! Mr. Pike saw him tuck a bundle behind the big paper dragon, and that's exactly where the squashed crown was hidden.", {
     id: "accuse-leo-won",
     group: "accuse-won",
-    // The closing scene tells the whole account: who, how it was squashed, where it was hidden.
-    expect: { verdict: "win", handed: ["Leo", ["sat on", "sat down on", "sitting on", "sits on", "sits down on"], ["paper dragon", "behind the dragon"]] },
+    // The closing scene explains the case: who, why (he sat on it), and the hiding place that showed it.
+    expect: { verdict: "win", handed: ["Leo", ["sat on", "sat down on", "sitting on", "sits on", "sits down on"], ["paper dragon", "behind the dragon", "behind dragon"]] },
   }),
 ];

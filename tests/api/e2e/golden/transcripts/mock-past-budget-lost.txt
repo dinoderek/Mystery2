@@ -121,4 +121,4 @@ pages
     step 28 | Narrator (narrator): "[Mock] What in your notebook shows it?"
     step 28 | System (system): "You have 1 accusation left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
     step 29 | You (investigator): "Bob took it"
-    step 29 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. The case took 12 actions."
+    step 29 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. The case took 12 actions. Try it again from New game."

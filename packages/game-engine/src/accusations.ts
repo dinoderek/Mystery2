@@ -26,6 +26,8 @@ export const ACCUSE_RESOLVED = "accuse_resolved";
 export const ACCUSE_BACK = "accuse_back";
 /** The reply kind of a round that asks the investigator what they mean, judging nothing. */
 export const CLARIFY = "clarify";
+/** A question about the case, asked after a win and answered from the truth. */
+export const CASE_QUESTION = "case_question";
 
 interface AccusationEvent {
   event_type: string;

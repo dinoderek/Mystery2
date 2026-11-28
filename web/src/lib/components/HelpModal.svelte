@@ -96,6 +96,7 @@
             <li><span class="text-t-bright">age [6-11]</span> - Change the age the story is written for, from now on, in every case you play</li>
             <li><span class="text-t-bright">help</span> - Open this list of commands</li>
             <li><span class="text-t-bright">quit / exit</span> - Stop playing this case</li>
+            <li><span class="text-t-bright">&lt;a question&gt; / done</span> - Once you have solved a case, ask anything about it; type done when you have finished</li>
           </ul>
         </section>
       </div>

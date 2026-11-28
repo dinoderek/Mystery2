@@ -223,6 +223,7 @@ describe("the clue-graph prompts", () => {
     ["graph_accusation", { role: "graph_accusation", session: accusing, player_input: "It was Toby.", conversation_history: met }],
     ["graph_accusation_round", { role: "graph_accusation_round", session: accusing, player_input: "It was Toby.", verdict: "not_yet", accused: "toby", cited: [], conversation_history: met }],
     ["graph_ending.lose", { role: "graph_ending", session: accusing, player_input: "It was Mr. Thorne.", verdict: "lose", conversation_history: met }],
+    ["graph_case_question", { role: "graph_case_question", session: { ...accusing, mode: "ended" }, player_input: "Why did Toby fake the break-in?", conversation_history: met }],
   ] as const)("%s is as recorded", async (name, input) => {
     const request = await buildRoleRequest({
       game_id: "case",

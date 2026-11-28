@@ -13,6 +13,8 @@ export type AIRoleName =
   | "graph_accusation"
   | "graph_accusation_round"
   | "graph_ending"
+  // A question asked after a win, answered from the whole truth.
+  | "graph_case_question"
   // The menu: every listed case's line under its title, in one call.
   | "one_liner";
 
@@ -249,6 +251,7 @@ const ROLE_OUTPUT_SCHEMAS = {
   graph_accusation: GraphAccusationOutputSchema,
   graph_accusation_round: GraphVerdictOutputSchema,
   graph_ending: GraphVerdictOutputSchema,
+  graph_case_question: GraphVerdictOutputSchema,
   one_liner: OneLinerOutputSchema,
 } satisfies Record<AIRoleName, z.ZodTypeAny>;
 
@@ -317,6 +320,10 @@ export function parseGraphAccusationRoundOutput(value: unknown): GraphVerdictOut
 
 export function parseGraphEndingOutput(value: unknown): GraphVerdictOutput {
   return parseWithSchema("graph_ending", GraphVerdictOutputSchema, value);
+}
+
+export function parseGraphCaseQuestionOutput(value: unknown): GraphVerdictOutput {
+  return parseWithSchema("graph_case_question", GraphVerdictOutputSchema, value);
 }
 
 /**

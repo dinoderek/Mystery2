@@ -389,9 +389,13 @@ test.describe('Command Input', () => {
     await expect(page.getByTestId('accusation-end-state')).toBeVisible();
     await expect(page.getByText('[ CASE SOLVED ]')).toBeVisible();
     await expect(page.getByTestId('return-to-list-prompt')).toBeVisible();
-    await expect(input).toHaveCount(0);
-
+    // Solved, the input stays open for questions; a typed key is a letter, and Esc leaves.
+    await expect(input).toBeEnabled();
+    await expect(input).toHaveAttribute('placeholder', '> Ask about the case, or type done...');
     await page.keyboard.press('x');
+    await expect(page).toHaveURL(/\/session$/);
+
+    await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/\/$/);
 
     expect(requests.map((request) => request.input)).toEqual(['accuse mayor', 'He had crumbs on his coat.']);

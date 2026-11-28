@@ -228,22 +228,36 @@ describe('playing a line', () => {
     expect(typesOf(store.state?.history).slice(-2)).toEqual(['input', 'accuse_failed']);
   });
 
-  it('ends the case with a verdict', async () => {
+  const ENDED = { mode: 'ended', action_count: 0, accusations_left: 3, location: 'loc-kitchen', current_talk_character: null } as const;
+
+  it('opens questions about the case once it is solved, until done', async () => {
     const store = createStore('accuse');
-    answer(
-      createTurnPlayedResponse({
-        events: [event('accuse_resolved', 'You are right.')],
-        state: { mode: 'ended', action_count: 0, accusations_left: 3, location: 'loc-kitchen', current_talk_character: null },
-        result: 'win',
-      }),
-    );
+    store.state!.history.push({ sequence: 3, event_type: 'accuse_start', narration_parts: [{ text: 'Who?', speaker: NARRATOR_SPEAKER }] });
+    answer(createTurnPlayedResponse({ events: [event('accuse_resolved', 'You are right.')], state: ENDED, result: 'win' }));
+    answer(createTurnPlayedResponse({ events: [event('case_question', 'Toby hid it.')], state: ENDED, result: null }));
+    answer(createTurnQuitResponse());
+
+    await store.submitInput('because of the crumbs');
+    expect(store.state?.mode).toBe('ended');
+    expect(store).toMatchObject({ accusationOutcome: 'win', askingAboutCase: true, awaitingReturnToList: false, viewerMode: 'interactive' });
+
+    await store.submitInput('why did Toby hide it?');
+    expect(store).toMatchObject({ accusationOutcome: 'win', askingAboutCase: true });
+    expect(store.activePage?.kind).toBe('accusation');
+    expect(typesOf(store.state?.history).slice(-2)).toEqual(['input', 'case_question']);
+
+    await store.submitInput('done');
+    expect(store).toMatchObject({ accusationOutcome: 'win', askingAboutCase: false, awaitingReturnToList: true });
+    expect(store.state?.history.at(-1)?.narration_parts[0].text).not.toContain('This case is over.');
+  });
+
+  it('ends a lost case read-only, with no questions', async () => {
+    const store = createStore('accuse');
+    answer(createTurnPlayedResponse({ events: [event('accuse_resolved', 'Not this time.')], state: ENDED, result: 'lose' }));
 
     await store.submitInput('because of the crumbs');
 
-    expect(store.state?.mode).toBe('ended');
-    expect(store.accusationOutcome).toBe('win');
-    expect(store.awaitingReturnToList).toBe(true);
-    expect(store.viewerMode).toBe('read_only_completed');
+    expect(store).toMatchObject({ accusationOutcome: 'lose', askingAboutCase: false, awaitingReturnToList: true, viewerMode: 'read_only_completed' });
   });
 
   it('adds clues found by the turn to the notebook once', async () => {

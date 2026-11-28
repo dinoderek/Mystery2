@@ -4,6 +4,7 @@ import {
   parseAccusationStartOutput,
   parseGraphAccusationOutput,
   parseGraphAccusationRoundOutput,
+  parseGraphCaseQuestionOutput,
   parseGraphEndingOutput,
   parseGraphSearchOutput,
   parseGraphTalkOutput,
@@ -52,6 +53,11 @@ const MINIMAL_OUTPUTS: Record<
     fields: ["narration"],
     sample: { narration: "Case closed." },
     parse: parseGraphEndingOutput,
+  },
+  graph_case_question: {
+    fields: ["narration"],
+    sample: { narration: "Toby hid the cake." },
+    parse: parseGraphCaseQuestionOutput,
   },
   one_liner: {
     fields: ["lines"],

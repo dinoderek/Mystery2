@@ -140,13 +140,14 @@ clues, or retracted statements with speaker (flaw first); people a cited
 culprit route must still clear (not accused or culprit), with a lead; else a
 missing fact type, lead.
 Missing types follow the nearest non-confession culprit route, never its facts;
-leads avoid the culprit. Replies never confirm names. `graph_ending` tells the timeline, culprit conclusion and motive.
+leads avoid the culprit. Replies never confirm names. Won endings
+(`graph_ending`) explain, `graph_case_question` answers; losses, nothing.
 
 ## The narrator's judgement
 
 The narrator adds scenery and manner, never evidence or facts about who, when
 or where, keeping earlier narration consistent. Asked about a case fact
-beyond their clues and `knows`, a character says plainly they do not know.
+beyond their clues and `knows`, a character says plainly they don't know.
 A clue that comes out is told whole in narration and notebook; an empty search
 adds nothing.
 

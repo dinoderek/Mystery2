@@ -277,6 +277,18 @@ describe("interpretLine - hints for unrecognised lines", () => {
     expect(interpret("go to kitchen", "ended")).toMatchObject({ kind: "refused", hint: ENDED_HINT });
     expect(interpret("talk to rosie", "ended")).toMatchObject({ kind: "refused", hint: ENDED_HINT });
   });
+
+  it("takes any line after a win as a question about the case, and done as leaving", () => {
+    const solved = { ...stateFor("ended"), outcome: "win" };
+    expect(interpretLine("Why did Rosie do it?", solved)).toEqual(action({ type: "case_question", question: "Why did Rosie do it?" }));
+    expect(interpretLine("go to kitchen", solved)).toEqual(action({ type: "case_question", question: "go to kitchen" }));
+    for (const done of ["done", "Done!", "bye", "quit"]) expect(interpretLine(done, solved)).toEqual({ kind: "quit" });
+    expect(interpretLine("help", solved)).toMatchObject({ kind: "view", view: "help" });
+    expect(interpretLine("notebook", solved)).toMatchObject({ kind: "view", view: "notebook" });
+    expect(commandHint("ended", true)).toContain("done");
+    // A lost case takes no questions.
+    expect(interpretLine("Who did it?", { ...stateFor("ended"), outcome: "lose" })).toMatchObject({ kind: "refused", hint: ENDED_HINT });
+  });
 });
 
 describe("interpretLine - location resolution for the move command", () => {

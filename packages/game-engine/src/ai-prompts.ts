@@ -8,7 +8,12 @@ import {
   renderOutcomeLengthGuidance,
 } from "../../shared/src/age-profile.ts";
 import { GRAPH_SEARCH_PROMPT, GRAPH_TALK_PROMPT } from "./clue-graph/prompts.ts";
-import { GRAPH_ACCUSATION_PROMPT, GRAPH_ACCUSATION_ROUND_PROMPT, GRAPH_ENDING_PROMPT } from "./clue-graph/judge-guidance.ts";
+import {
+  GRAPH_ACCUSATION_PROMPT,
+  GRAPH_ACCUSATION_ROUND_PROMPT,
+  GRAPH_CASE_QUESTION_PROMPT,
+  GRAPH_ENDING_PROMPT,
+} from "./clue-graph/judge-guidance.ts";
 
 // Each runtime role maps to one interaction, which sets its length guidance.
 // A search whose outcome the engine does not know needs OUTCOME_LENGTH_BY_ROLE
@@ -24,6 +29,7 @@ const INTERACTION_BY_ROLE: Record<Exclude<AIPromptKey, "one_liner">, Interaction
   graph_accusation: "accusation_verdict",
   graph_accusation_round: "accusation_verdict",
   graph_ending: "accusation_verdict",
+  graph_case_question: "accusation_verdict",
 };
 
 // Roles whose word budget depends on an outcome the model itself decides, so
@@ -82,15 +88,17 @@ export function buildAgeGuidance(role: AIPromptKey, readingAge: number): string 
 
 // Narrating roles share the same voice and limits on what they can make up.
 const DIALOGUE = "- Characters always speak in direct first-person dialogue with brief action beats.";
-// The judge's rounds and the ending have no one speaking but the
-// narrator. Told the dialogue rule there, the model quotes its own words and
-// gives them to the investigator ("you say warmly"), so it is replaced. The
-// ending retells the account, where a character's words may matter as said.
+// The judge's rounds, the ending and the questions after it have no one
+// speaking but the narrator. Told the dialogue rule there, the model quotes its
+// own words and gives them to the investigator ("you say warmly"), so it is
+// replaced. An answer may tell what a character said, where their words matter
+// as said.
 const NARRATOR_VOICE =
   "- No one speaks in this scene but you, the narrator: put none of your own words in quotation marks, and never give a line to the investigator, to yourself or to a voice.";
 const NARRATOR_VOICE_BY_ROLE: Partial<Record<AIPromptKey, string>> = {
   graph_accusation_round: NARRATOR_VOICE,
-  graph_ending: `${NARRATOR_VOICE} What a character said in the account may be quoted as they said it.`,
+  graph_ending: NARRATOR_VOICE,
+  graph_case_question: `${NARRATOR_VOICE} What a character said may be quoted as they said it.`,
 };
 const NARRATION_STYLE = [
   "## Narration style",
@@ -161,6 +169,7 @@ Return JSON:
   graph_accusation: GRAPH_ACCUSATION_PROMPT,
   graph_accusation_round: GRAPH_ACCUSATION_ROUND_PROMPT,
   graph_ending: GRAPH_ENDING_PROMPT,
+  graph_case_question: GRAPH_CASE_QUESTION_PROMPT,
   one_liner: `You write the line shown under each case's title on the menu of a children's mystery game, where the reader picks a case to play.
 {{age_guidance}}
 

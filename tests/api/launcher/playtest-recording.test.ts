@@ -312,7 +312,7 @@ describe("a mock-AI playtest on prod", () => {
     const wonEnd = await ada.play(won, ["search", "inspect the pantry shelf", "go to the Living Room", "search", "accuse", "I think it was Alice, because of the empty cookie jar."]);
     expect(wonEnd.result, "Ada's game is won").toBe("win");
     const lost = await ben.startGame();
-    await ben.play(lost, ["accuse Bob took the cookies", "It was Bob"]);
+    await ben.play(lost, ["dance", "accuse Bob took the cookies", "It was Bob"]);
 
     // O2: the call log and the server's output are in the folder while it runs, and still on the terminal.
     expect(fs.existsSync(file("ai-calls.jsonl")), "O2: ai-calls.jsonl is written while the server runs").toBe(true);

@@ -543,7 +543,7 @@ class OpenRouterProvider implements AIProvider {
       parsed = JSON.parse(content);
     } catch (error) {
       throw new Error(
-        `OpenRouter returned non-JSON payload for ${request.role}`,
+        `OpenRouter returned non-JSON payload for ${request.role}: ${error instanceof Error ? error.message : String(error)}`,
         { cause: error },
       );
     }

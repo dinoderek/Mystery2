@@ -220,6 +220,7 @@ describe("evaluation", () => {
     }
     expect(COMMANDS.map((command) => command.name)).toEqual([
       "judge blueprint",
+      "judge breaks",
       "validate",
       "judge game",
       "judge turn",

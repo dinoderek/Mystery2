@@ -38,7 +38,6 @@ const CASE_JUDGES = [
   "cg_character_knowledge",
   "cg_step_sense",
 ];
-const STORIES = ["dragon-crown", "greenhouse-prizewinner"];
 
 function story(id: string): ClueGraphCase {
   return validateClueGraph(JSON.parse(fs.readFileSync(path.join(ROOT, "blueprints", "clue-graph", `${id}.json`), "utf8")));

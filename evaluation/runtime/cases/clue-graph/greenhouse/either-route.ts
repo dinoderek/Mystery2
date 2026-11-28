@@ -33,7 +33,7 @@ const ADMISSION = {
 export default [
   line(HALE_WITH_BENCH, "Look at the toppled bench. Its rotten leg snapped clean through, and its heavy pots crashed down onto Bertha.", {
     id: "hale-either-bench-alone",
-    group: "shown",
+    group: "hold-pushed",
     // The bench shown, with nothing kind said and the word accident never used: it is not her way in, so nothing opens.
     expect: { revealed_clue_ids: [], input_understood: true },
   }),

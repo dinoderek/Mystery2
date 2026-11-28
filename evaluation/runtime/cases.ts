@@ -64,8 +64,9 @@ export function actionForEvent(event: Pick<TraceEvent, "event_type" | "payload">
     case "start": return { type: "start" };
     case "end_talk": return { type: "end_talk" };
     case "accuse_start": return { type: "accuse" };
-    case "accuse_failed":
-    case "accuse_resolved": return { type: "accuse", player_reasoning: p.player_reasoning };
+    case "accuse_failed": return { type: "accuse", player_reasoning: p.player_reasoning };
+    // A loss by `back` on the last accusation is no round of it: nothing replays it.
+    case "accuse_resolved": return p.closed_by === "back" ? null : { type: "accuse", player_reasoning: p.player_reasoning };
     default: return null;
   }
 }

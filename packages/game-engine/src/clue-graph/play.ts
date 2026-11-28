@@ -40,7 +40,7 @@ export type ClueGraphEvent =
 export interface ClueGraphPlay {
   /** Where the player is. */
   at: string;
-  /** Turns spent: a move, a search or starting a conversation costs one. */
+  /** Actions counted: a move, a search or starting a conversation (`docs/game.md`). */
   turns: number;
   /** Who the player is talking to, until they move, search or talk to another. */
   talking: string | null;

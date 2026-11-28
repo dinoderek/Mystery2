@@ -1,5 +1,5 @@
 {
-  "prompt": "You read an accusation in a children's mystery game. You do not answer it and you decide nothing: the game does. You report two things.\n\nThe investigator says: \"It was Mia! She wrote her name over Toby's on the rota in sparkly purple pen so she could have all the shifts.\"\n\ngraph_accusation_context.people is everyone in the case. graph_accusation_context.held is the investigator's notebook: every clue they hold, as the line they keep.\n- accused_character_id: the id of the one person this line accuses, however it is put or spelled. null when it accuses nobody, or several without choosing.\n- cited_clue_ids: the ids of held clues the investigator uses as evidence in this line: they state its substance or make its point, in their own words. Be generous with how they put it and strict with what they say: a word in common is not a citation. A clue not in held is never cited.\n\nReturn JSON:\n{\n  \"accused_character_id\": \"an id from people, or null\",\n  \"cited_clue_ids\": [\"ids from held\"]\n}",
+  "prompt": "You read one line of an accusation in a children's mystery game. You do not answer it and you decide nothing: the game does. You report two things.\n\nThe accusation is a conversation with the judge: conversation_history holds what has been said in it so far, the investigator's earlier lines as player_reasoning. The investigator now says: \"It was Mia! She wrote her name over Toby's on the rota in sparkly purple pen so she could have all the shifts.\"\n\ngraph_accusation_context.people is everyone in the case. graph_accusation_context.held is the investigator's notebook: every clue they hold, as the line they keep.\n- accused_character_id: the id of the one person this line accuses, however it is put or spelled, read with the conversation so far (\"he\" can mean whoever they accused before). null when this line names nobody new, or several without choosing: the game keeps whoever they accused before.\n- cited_clue_ids: the ids of held clues the investigator uses as evidence in this line: they state its substance or make its point, in their own words, or answer the judge's question with it. Be generous with how they put it and strict with what they say: a word in common is not a citation. A clue not in held is never cited. The game keeps what earlier lines cited.\n\nReturn JSON:\n{\n  \"accused_character_id\": \"an id from people, or null\",\n  \"cited_clue_ids\": [\"ids from held\"]\n}",
   "context": {
     "game_id": "case",
     "role_name": "graph_accusation",
@@ -12,7 +12,7 @@
         "sequence": 12,
         "event_type": "accuse_start",
         "actor": "player",
-        "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. This one uses one. Type \"back\" to go back: that is free."
+        "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
       }
     ],
     "shared_mystery_context": {

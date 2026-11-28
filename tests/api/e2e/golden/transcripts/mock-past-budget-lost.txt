@@ -18,16 +18,25 @@ steps
   13  "move to kitchen"  mode=explore actions=12
   14  "accuse"  mode=accuse actions=12
   15  "n"  mode=accuse actions=12 opens=notebook
-  16  "I do not know"  mode=explore actions=12
-  17  "accuse"  mode=accuse actions=12
-  18  "never mind"  mode=explore actions=12
-  19  "accuse Bob took it"  mode=explore actions=12
-  20  "accuse Bob again"  mode=ended actions=12 result=lose
+  16  "I do not know"  mode=accuse actions=12
+  17  "never mind"  mode=explore actions=12
+  18  "accuse Bob took it"  mode=accuse actions=12
+  19  "Bob took it"  mode=accuse actions=12
+  20  "Bob took it"  mode=accuse actions=12
+  21  "Bob took it"  mode=explore actions=12
+  22  "accuse Bob took it"  mode=accuse actions=12
+  23  "Bob took it"  mode=accuse actions=12
+  24  "Bob took it"  mode=accuse actions=12
+  25  "Bob took it"  mode=explore actions=12
+  26  "accuse Bob took it"  mode=accuse actions=12
+  27  "Bob took it"  mode=accuse actions=12
+  28  "Bob took it"  mode=accuse actions=12
+  29  "Bob took it"  mode=ended actions=12 result=lose
 
 pages
   page 0 opening "Mock Case"
     step 0 | Narrator (narrator): "[Mock] The cookies vanished from the kitchen at noon. Alice baked the cookies this morning. Bob is a weekend guest who spent the morning in the living room."
-    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Each one you try uses one up. Type \"accuse\" when you are ready, and \"back\" if you change your mind: that is free. Type \"help\" to see what else you can do."
+    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge has weighed your case, and it is free. Type \"help\" to see what else you can do."
   page 1 location "Kitchen"
     step 1 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
   page 2 location "Living Room"
@@ -69,18 +78,47 @@ pages
   page 14 accusation "The accusation"
     step 14 | You (investigator): "accuse"
     step 14 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
-    step 14 | System (system): "You have 3 accusations left. This one uses one. Type \"back\" to go back: that is free."
+    step 14 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
     step 16 | You (investigator): "I do not know"
-    step 16 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 16 | Narrator (narrator): "[Mock] Who do you accuse?"
+    step 16 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 17 | You (investigator): "never mind"
+    step 17 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
   page 15 accusation "The accusation"
-    step 17 | You (investigator): "accuse"
-    step 17 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
-    step 17 | System (system): "You have 2 accusations left. This one uses one. Type \"back\" to go back: that is free."
-    step 18 | You (investigator): "never mind"
-    step 18 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
+    step 18 | You (investigator): "accuse Bob took it"
+    step 18 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 18 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 19 | You (investigator): "Bob took it"
+    step 19 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 19 | System (system): "You have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 20 | You (investigator): "Bob took it"
+    step 20 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 20 | System (system): "You have 3 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 21 | You (investigator): "Bob took it"
+    step 21 | Narrator (narrator): "[Mock] I have heard this accusation out: it stays unproven for now."
+    step 21 | System (system): "That accusation is used up. You have 2 accusations left. Back to investigating."
   page 16 accusation "The accusation"
-    step 19 | You (investigator): "accuse Bob took it"
-    step 19 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 22 | You (investigator): "accuse Bob took it"
+    step 22 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 22 | System (system): "You have 2 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 23 | You (investigator): "Bob took it"
+    step 23 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 23 | System (system): "You have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 24 | You (investigator): "Bob took it"
+    step 24 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 24 | System (system): "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 25 | You (investigator): "Bob took it"
+    step 25 | Narrator (narrator): "[Mock] I have heard this accusation out: it stays unproven for now."
+    step 25 | System (system): "That accusation is used up. You have 1 accusation left. Back to investigating."
   page 17 accusation "The accusation"
-    step 20 | You (investigator): "accuse Bob again"
-    step 20 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. The case took 12 actions."
+    step 26 | You (investigator): "accuse Bob took it"
+    step 26 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 26 | System (system): "You have 1 accusation left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 27 | You (investigator): "Bob took it"
+    step 27 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 27 | System (system): "You have 1 accusation left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 28 | You (investigator): "Bob took it"
+    step 28 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 28 | System (system): "You have 1 accusation left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 29 | You (investigator): "Bob took it"
+    step 29 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. The case took 12 actions."

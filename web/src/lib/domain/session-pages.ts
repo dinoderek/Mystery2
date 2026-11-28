@@ -56,8 +56,9 @@ export const PAGE_OPENING_EVENT_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * What stays on an accusation page. A failed accusation or `back` returns the
- * player to exploring, so whatever they do next there opens a location page.
+ * What stays on an accusation page: the conversation with the judge, round by
+ * round. Once it closes (`back`, or the round limit) the player is exploring
+ * again, so whatever they do next there opens a location page.
  */
 const ACCUSATION_PAGE_EVENT_TYPES: ReadonlySet<string> = new Set([
   'accuse_failed',
@@ -70,9 +71,13 @@ const ACCUSATION_PAGE_EVENT_TYPES: ReadonlySet<string> = new Set([
   'error',
 ]);
 
+/** A round of the accusation, which an accusation typed in one line opens without a scene. */
+const ACCUSATION_ROUND_EVENT_TYPES: ReadonlySet<string> = new Set(['accuse_failed', 'accuse_resolved']);
+
 function opensPage(open: SessionPage | undefined, eventType: string): boolean {
   if (!open || PAGE_OPENING_EVENT_TYPES.has(eventType)) return true;
-  return open.kind === 'accusation' && !ACCUSATION_PAGE_EVENT_TYPES.has(eventType);
+  if (open.kind !== 'accusation') return ACCUSATION_ROUND_EVENT_TYPES.has(eventType);
+  return !ACCUSATION_PAGE_EVENT_TYPES.has(eventType);
 }
 
 const KIND_BY_EVENT_TYPE: Record<string, SessionPageKind> = {
@@ -81,6 +86,8 @@ const KIND_BY_EVENT_TYPE: Record<string, SessionPageKind> = {
   end_talk: 'location',
   talk: 'conversation',
   accuse_start: 'accusation',
+  accuse_failed: 'accusation',
+  accuse_resolved: 'accusation',
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {

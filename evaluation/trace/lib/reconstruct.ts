@@ -299,6 +299,10 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
         state.mode = "accuse";
         break;
       case ACCUSE_FAILED:
+        // An unproven round keeps the accusation open; one that closes it
+        // returns to exploring.
+        state.mode = payload?.spent === true ? "explore" : "accuse";
+        break;
       case ACCUSE_BACK:
         state.mode = "explore";
         break;

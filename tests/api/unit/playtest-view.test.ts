@@ -65,7 +65,7 @@ describe('playtest player view', () => {
 		const view = (overrides: Record<string, unknown>) =>
 			buildView({ title: 'Mock Blueprint', state: state(overrides), transcript: [] });
 
-		expect(view({ mode: 'accuse' })).toContain('Mode: Making your accusation (`back` returns to exploring, free)');
+		expect(view({ mode: 'accuse' })).toContain('Mode: Making your accusation (`back` returns to exploring: free until the judge weighs your case)');
 		// A failed accusation spends one and the state says exploring again.
 		const failed = view({ mode: 'explore', accusations_left: 2 });
 		expect(failed).toContain('Mode: Exploring');

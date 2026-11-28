@@ -129,7 +129,7 @@ async function loadProvider(ctx: EngineContext, session: GameSessionRow, options
   return (options.createProvider ?? defaultProvider)(profile);
 }
 
-function resolveAction(game: TurnGame, runtime: TurnRuntime, action: PlannedAction): Promise<ActionOutcome> {
+function resolveAction(game: TurnGame, runtime: TurnRuntime, action: PlannedAction, input: string): Promise<ActionOutcome> {
   // Talk and search play from the case's graph (`resolve-clue-graph.ts`).
   switch (action.kind) {
     case "move":
@@ -145,7 +145,7 @@ function resolveAction(game: TurnGame, runtime: TurnRuntime, action: PlannedActi
     case "accuse_start":
       return resolveAccuseStart(game, runtime);
     case "accuse_back":
-      return Promise.resolve(resolveAccuseBack());
+      return resolveAccuseBack(game, runtime, input);
     case "accusation":
       return resolveAccusation(game, runtime, action.reasoning);
   }
@@ -296,7 +296,7 @@ export async function playTurn(
     logger: options.logger,
   };
 
-  const outcome = await resolveAction(game, runtime, action);
+  const outcome = await resolveAction(game, runtime, action, input);
   const tally = countAction(session.action_count, outcome.counts_action);
 
   // A change of age since the game last recorded one is saved before the narration.

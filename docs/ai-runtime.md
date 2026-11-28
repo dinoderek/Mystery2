@@ -159,6 +159,6 @@ Contract, prompt, context and provider changes update its tests.
   model; `AI_CALL_LOG` adds full prompts and outputs
   (`docs/ai-configuration.md`).
 - Each AI-narrated event stores the model of its own call in
-  `game_events.model` (a forced endgame is two calls), and the age it was
+  `game_events.model`, and the age it was
   written at in its payload's `reading_age`; the trace pipeline reads both
   from the event, not the session or its profile.

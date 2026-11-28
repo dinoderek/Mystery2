@@ -69,8 +69,8 @@ Build the case in this order; each step needs the one before it.
    which of their later statements takes it back, and what the child must do
    to get there: which clue to show, or which line to press and the tell that
    hints at it. A lie should fall to something the child can find, and a
-   clue shown to break it must contradict it, with what the child already
-   holds, and leave no innocent reading.
+   clue shown to break it must contradict it or knock out its grounds, with
+   what the child holds, leaving no innocent reading.
 6. **Prompts.** For every statement a character gives when asked, write what
    it is about and which clues prompt the question, so the child has a reason
    to ask.

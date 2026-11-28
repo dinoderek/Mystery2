@@ -82,7 +82,8 @@ Do the facts the player hears agree with what really happened, in
    explains, and is not secretly true.
 3. Where a false statement is taken back by a gate the player opens by
    showing clues (`use`), those clues, with what the player holds by then,
-   contradict it and fit no innocent reading. The statement that takes it
+   contradict it or knock out the grounds it gives, and fit no innocent
+   reading. The statement that takes it
    back does not count: the player must see why the claim was false first.
 
 ## How to judge
@@ -112,8 +113,8 @@ Not a fault:
 - `false_is_true` (major): a false statement agrees with the timeline, or its
   `why` does not fit what the character did.
 - `retraction_does_not_contradict` (major): the clues shown to take back a
-  false statement, with what the player holds, do not contradict it, or fit
-  an innocent reading as well.
+  false statement, with what the player holds, neither contradict it nor knock
+  out its grounds, or fit an innocent reading as well.
 - `detail_mismatch` (minor): a small difference from the timeline that changes
   nothing about who, what, where or when.
 

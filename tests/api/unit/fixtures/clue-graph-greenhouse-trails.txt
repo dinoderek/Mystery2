@@ -129,7 +129,7 @@ Rule: any of (all of (clue_welly_prints, mia_cleared), all of (nobody_broke_in, 
 - `toby_drops_burglar` (statement, true; Toby, The Potting Shed): Toby admits that then nobody climbed in, and says maybe it was a fox.
   - reached: show clue_glass_outside
   - takes back: `toby_blames_thorne`
-- `toby_blames_mia` (statement, false; Toby, The Potting Shed): Toby says Mia has leaf wellies too, and she had the last shifts, so it could just as well have been her.
+- `toby_blames_mia` (statement, false; Toby, The Potting Shed): Toby says Mia has leaf wellies too, and she had the last shifts. She could have slipped back to the greenhouse on Friday evening while the fair was on, so it could just as well have been her.
   - reached: show clue_welly_prints or clue_key_in_water_butt
   - why it is said: The evidence points at the club, and there are only two of them.
   - taken back by: `toby_not_mia`

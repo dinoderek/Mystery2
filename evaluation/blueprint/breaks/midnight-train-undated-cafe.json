@@ -31,6 +31,15 @@
           "ev_cafe_slipper"
         ]
       }
+    },
+    {
+      "at": [
+        "clues",
+        "dunmore_cafe_mopped",
+        "fact"
+      ],
+      "was": "Mr. Dunmore says that at nine o'clock last night, after lights out, he mopped the museum café floor and shut the café door. When he opened the café again at a quarter to seven this morning to set out breakfast, before any child had come in, the lid was already off the biscuit tin, and there were already chocolate biscuit crumbs and a dusty footprint with three claw marks at the toe under the corner table.",
+      "value": "Mr. Dunmore says that at a quarter to seven this morning he set out the breakfast cereal and jugs of milk on the tables in the museum café."
     }
   ],
   "cites": [
@@ -39,5 +48,5 @@
     "ev_cafe_tin",
     "ev_cafe_slipper"
   ],
-  "what": "Jack's alibi, that he and Oscar never got up all night, falls to the café crumbs and slipper print, but nothing in them shows they are from the night: breakfast is in the café this morning, and the tin's 'midnight feast' is said, not shown."
+  "what": "Jack's alibi, that he and Oscar never got up all night, falls to the café crumbs and slipper print, but nothing the player can hold shows they are from the night: breakfast is in the café this morning, and the tin's 'midnight feast' is said, not shown."
 }

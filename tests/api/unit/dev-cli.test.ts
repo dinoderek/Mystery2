@@ -21,9 +21,9 @@ import {
 } from "../../../scripts/lib/dev-ai.mjs";
 import {
   checkNodeVersion,
-  dependenciesStale,
   isPortFree,
 } from "../../../scripts/lib/dev-doctor.mjs";
+import { dependenciesStale } from "../../../scripts/lib/dependencies.mjs";
 import {
   DevError,
   createWorktree,
@@ -234,7 +234,7 @@ describe("./dev test and ./dev run", () => {
     const execute = (command: { args: string[]; cwd: string }) => (seen.push(command), 3);
 
     expect(await main(["test", "lint"], { root: "/r", execute })).toBe(3);
-    expect(await main(["run", "--db", "x"], { root: "/r", execute })).toBe(3);
+    expect(await main(["run", "--db", "x"], { root: "/r", execute, findDependencies: () => [] })).toBe(3);
     expect(seen.map((command) => command.args.slice(1))).toEqual([["lint"], ["--db", "x"]]);
     expect(seen.every((command) => command.cwd === "/r")).toBe(true);
   });

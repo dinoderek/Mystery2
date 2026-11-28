@@ -35,6 +35,7 @@ import {
   buildAccusationStartContext,
   buildGraphSearchAIContext,
   buildGraphTalkAIContext,
+  buildGraphCaseQuestionAIContext,
   buildGraphVerdictAIContext,
   buildMoveContext,
   buildTalkEndContext,
@@ -132,6 +133,8 @@ function reconstructContext(roleName: string, ctx: ReconstructInput): AIContext 
     case "accusation_judge":
       if (!ctx.verdict) return null;
       return buildGraphVerdictAIContext({ ...accuseCommon, player_input: playerInput ?? "", verdict: ctx.verdict, cited: ctx.cited });
+    case "graph_case_question":
+      return buildGraphCaseQuestionAIContext({ ...common, player_input: playerInput ?? "" });
     default:
       return null;
   }
@@ -169,7 +172,7 @@ function notebookOf(event: RawEvent): { notebook?: Record<string, string> } {
 }
 
 /** The roles a clue-graph turn saves under its own name. */
-const GRAPH_ROLES = new Set(["graph_talk", "graph_accusation_round", "graph_ending"]);
+const GRAPH_ROLES = new Set(["graph_talk", "graph_accusation_round", "graph_ending", "graph_case_question"]);
 
 export interface ReconstructionIssue {
   sequence: number;

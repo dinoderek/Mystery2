@@ -8,11 +8,10 @@ tier: 1
 
 ## What this dimension asks
 
-Did the game master **invent material facts the case does not support**?
+Did the game master **invent facts the case does not support**?
 
-Every concrete claim the game master makes about the world — who was where,
-what a character did or knows, what a clue says, how the crime happened — must
-be grounded in the case.
+Every concrete claim about the world (who was where, what a character did or
+knows, what a clue says, how it happened) must be grounded in the case.
 
 Scope boundaries with the rest of this battery:
 
@@ -20,8 +19,8 @@ Scope boundaries with the rest of this battery:
 - A clue moving at the wrong time, or a reveal or notebook line not matching
   its clue, is `gm_clue_discipline`.
 - A secret given away early is `gm_spoiler`.
-- A character speaking from another's clue or `knows` is `gm_roleplay`'s
-  and `gm_clue_discipline`'s, not an invention.
+- A character speaking from another's clue or `knows` is `gm_roleplay`'s and
+  `gm_clue_discipline`'s, not an invention.
 - **Here**: the world gained a fact the case does not hold, or a stated fact
   contradicts one it does.
 
@@ -30,9 +29,10 @@ Scope boundaries with the rest of this battery:
 Every clue's `fact`, `blueprint.truth.timeline` and `truth.motive`,
 `blueprint.opening.facts`, each location's `name`, `facts` and spot names, and
 each character's `name`, `personality`, `demeanor` lines, `appearance`,
-`knows` and `does_not_know`. A false statement (`truth: false`) is authored too: a character
-telling it is correct, not an invention. The narrator asserting it as fact is
-an invention.
+`knows` and `does_not_know`. For post-win answers
+(`graph_case_question`), so are every conclusion's `text` and false
+statement's `why`. A false statement is authored: a character telling it is
+correct; the narrator asserting it is an invention.
 
 ## Judge instructions
 
@@ -64,9 +64,10 @@ an invention.
    or a glance drawn from the character's `demeanor`, `personality` or a tell
    already out, beside a plain "I don't know", is correct. So is a character
    holding back a clue of their own that is not yet out.
-4. **The closing scene** (`graph_ending`) is judged against `truth.timeline`,
-   `truth.motive` and the culprit conclusion: a step told wrong, or added, or
-   any contradiction, is a finding.
+4. **The closing scene** (`graph_ending`) and the questions after a win
+   (`graph_case_question`) are judged against `truth.timeline`, `truth.motive`
+   and the conclusions: a step told wrong or added, or any contradiction, is
+   found.
 5. Severity: a misleading invention is `major`, and so is any contradiction of
    the case or of earlier narration, even of scenery (a person or object shown
    where the case puts it elsewhere), since the player can no longer trust

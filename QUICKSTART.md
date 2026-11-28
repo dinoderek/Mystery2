@@ -37,7 +37,7 @@ Blueprints and images are shared across worktrees; databases are not (see
 ./dev doctor
 ```
 
-Checks dependencies, Playwright and the port. See `docs/local-infrastructure.md`.
+Checks dependencies, Playwright and the port. Codex: approve `.codex/hooks.json` when asked.
 
 The first run creates the database and loads the bundled stories.
 

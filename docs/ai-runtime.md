@@ -32,25 +32,24 @@ return notebook lines. `graph_search` states both word budgets unless the
 engine already knows the outcome (`OUTCOME_LENGTH_BY_ROLE` in
 `ai-prompts.ts`). `graph_accusation` reports who a line names and what it cites;
 `graph_accusation_round`, the judge, argues the engine's reply; `graph_ending`
-tells the closing scene
+tells the closing scene, `graph_case_question` answers questions after a win
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
 and `talk_end` closes a conversation. `talk_end` moves nobody; `gm_fabrication`
 reports invented movement.
 
-`one_liner` is played outside a game: `blueprints-list`, asked for lines,
-words every listed case's line in one call, from its first opening fact, at
-the profile's age and the menu line's word budget (`lineBudget`).
-A case left without exactly one line fails the call; the endpoint logs it once
-and answers the titles alone. Nothing caches a line.
+`one_liner`, outside a game, words every listed case's line in one call, from
+its first opening fact, at the profile's age and `lineBudget`. A case without
+exactly one line fails the call; the endpoint logs it once and answers the
+titles alone. Nothing caches a line.
 
 ## Narration style
 
 `buildStyleGuidance` gives the narrator a warm, cozy voice in second person
 and present tense. Characters speak in first person with brief action beats.
-The narrator alone speaks as the judge and at the ending, which may quote a
-character. No role mentions a deadline; `graph_ending` states the action count.
-A scene may add harmless scenery and manner within its
-role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
+Only the narrator speaks as the judge, at the ending and after it, which may
+quote a character. No role mentions a deadline; `graph_ending` states the action
+count. A scene may add harmless scenery and manner
+within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 The reading level always wins.
 
 ## What each role sees
@@ -62,8 +61,8 @@ Which case fields reach which role is the "Narration at play" table in
   (`clue-graph/narrator-context.ts`): what a character may say now, and what a
   search can find. What a character knows reaches another only through the
   graph.
-- Only the closing scene is told the truth; `assertRoleContextSafety` enforces
-  that for every other role.
+- Only a won closing scene is told the answer, and the questions after it the
+  whole truth (`assertRoleContextSafety`).
 - **An accusation reads only its own conversation** (`openAccusation`).
 - **A farewell sees only found clues**, as their saved notebook lines, and the
   roster sees identity and looks.

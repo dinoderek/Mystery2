@@ -41,7 +41,8 @@ export type PlannedAction =
   | { kind: "end_talk"; character_id: string }
   | { kind: "accuse_start" }
   | { kind: "accuse_back" }
-  | { kind: "accusation"; reasoning: string };
+  | { kind: "accusation"; reasoning: string }
+  | { kind: "case_question"; question: string };
 
 /** The event an action saves, before the action count and diagnostics are known. */
 export interface ActionEvent {

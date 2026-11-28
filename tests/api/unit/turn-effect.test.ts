@@ -198,6 +198,13 @@ describe("planAction", () => {
     });
   });
 
+  it("asks about a case only once it is won", () => {
+    const question = { type: "case_question" as const, question: "Why?" };
+    expect(planAction(question, session({ mode: "ended", outcome: "win" }))).toEqual({ kind: "case_question", question: "Why?" });
+    expect(() => planAction(question, session({ mode: "ended", outcome: "lose" }))).toThrow(BadRequestError);
+    expect(() => planAction(question, session())).toThrow(BadRequestError);
+  });
+
   it("goes back from the accusation, and only from there", () => {
     expect(planAction({ type: "back" }, session({ mode: "accuse" }))).toEqual({ kind: "accuse_back" });
     expect(() => planAction({ type: "back" }, session())).toThrow(BadRequestError);

@@ -318,7 +318,7 @@ export const ClueGraphCaseSchema = z
       ),
     /** The public facts at the start. */
     opening: z.object({ location: id, facts: facts() }).strict(),
-    /** What the ending tells: the timeline, and why the culprit did it. */
+    /** What really happened: a won ending tells the motive, and questions after it the timeline too. */
     truth: z.object({ timeline: facts(), motive: text }).strict(),
     locations: idMap(LocationSchema),
     characters: idMap(CharacterSchema),

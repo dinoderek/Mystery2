@@ -7,7 +7,7 @@ import { BadRequestError } from "../errors.ts";
 import { validateTransition, type ActionType } from "../state-machine.ts";
 import type { PlannedAction } from "./types.ts";
 
-type PlanSession = Pick<GameSessionRow, "mode" | "current_talk_character_id">;
+type PlanSession = Pick<GameSessionRow, "mode" | "current_talk_character_id"> & Partial<Pick<GameSessionRow, "outcome">>;
 
 function talkingTo(session: PlanSession, refusal: string): string {
   if (!session.current_talk_character_id) throw new BadRequestError(refusal);
@@ -46,5 +46,9 @@ export function planAction(action: GameAction, session: PlanSession): PlannedAct
         : { kind: "accusation", reasoning: action.reasoning };
     case "back":
       return { kind: "accuse_back" };
+    case "case_question":
+      // Only a solved case is asked about: a lost one keeps its answer for another try.
+      if (session.outcome !== "win") throw new BadRequestError("Only a solved case takes questions");
+      return { kind: "case_question", question: action.question };
   }
 }

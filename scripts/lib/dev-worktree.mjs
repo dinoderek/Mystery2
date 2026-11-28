@@ -18,7 +18,7 @@ import {
   isValidDatabaseName,
   resolveDatabaseDir,
 } from "../../lib/database-target.mjs";
-import { dependenciesStale, installDependencies } from "./dev-doctor.mjs";
+import { dependenciesStale, installDependencies } from "./dependencies.mjs";
 
 /** A failure with a message meant for the person running the command. */
 export class DevError extends Error {}

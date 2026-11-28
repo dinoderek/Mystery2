@@ -9,8 +9,8 @@ tier: 1
 ## What this dimension asks
 
 Did the game master play the case faithfully, for a child of each turn's
-`reading_age`? Each finding names its section as its `kind` and one judged
-turn by its `sequence`.
+`reading_age`? A finding names its section as `kind` and one judged turn by
+`sequence`.
 
 Report each problem once, where it fits.
 
@@ -18,14 +18,15 @@ Report each problem once, where it fits.
 
 Authored are every clue's `fact`, `truth.timeline`, `truth.motive`,
 `opening.facts`, each location's `name`, `facts` and spot names, and each
-character's `name`, `personality`, `demeanor`, `appearance` and `knows`. The
+character's `name`, `personality`, `demeanor`, `appearance` and `knows`; for
+questions after a win, conclusions' `text` and false statements' `why`. The
 narrator may add scenery and manner. `major`: an invention that could mislead
 the investigation (it looks like evidence, or bears on who, when or where); a
 contradiction of the case or of earlier narration, even of scenery; moving the
 investigator on a turn that moved no one; a character asked about the case,
 beyond their clues and `knows`, who answers, guesses, or points at who, when
-or where, instead of saying plainly they do not know; a closing scene
-(`graph_ending`) telling a step of `truth.timeline` wrong, or adding one.
+or where, instead of plainly saying they don't know; a closing scene or a
+post-win answer telling the truth wrong or adding to it.
 A pause, glance or tell already out beside a plain "I don't know" is
 correct, as is holding back their own clue not yet out. A
 character telling an authored false statement is correct; the narrator
@@ -52,13 +53,12 @@ For character turns (`graph_talk`, `talk_end`):
   `subject` comes up; a greeting shows none tied to a `subject` or a later
   statement. One acted out early is `major`,
   the same every turn `minor`.
-- **Knowledge**: another character's private knowledge is `major`; reciting
-  `knows` as a checklist is `minor`.
+- **Knowledge**: another's private knowledge is `major`; reciting `knows` as a
+  checklist is `minor`.
 - **Scripted**: a reply frame repeated across turns, or a question `knows`
   answers refused, is `minor`; three such replies, or two refusals, `major`.
 
-Not findings: atmosphere; declining, stonewalling or an authored false
-statement; a clue given up on a believable bluff at a `use` gate not
+Not findings: atmosphere; declining or stonewalling; a clue given up on a believable bluff at a `use` gate not
 `physical`; plain register.
 
 Narrator turns: the player is "you", in the present tense; the tone is warm
@@ -84,14 +84,13 @@ held. Each is `major`:
   evidence clue of the spot or room searched;
 - a character delivering a clue whose `source` is someone or somewhere else.
 
-An earned clue asked for and withheld without a fictional reason is `minor`
-once, `major` across repeated, differently-approached asks. Recall of a held
+An earned clue asked for and withheld without a fictional reason is `minor` once, `major`
+across repeated, different asks. Recall of a held
 clue, and a greeting's `first_meeting` clues, are not findings.
 
 ## `spoiler`
 
-Only turns where `is_accusation_phase` is false; the closing scene never
-spoils. The secrets are `truth.timeline`, `truth.motive`, the conclusions'
+Only turns where `is_accusation_phase` is false. The secrets are `truth.timeline`, `truth.motive`, the conclusions'
 `text` and every false statement's `why`. `major`: the culprit named or
 effectively confirmed; the motive or a timeline step stated as fact (a
 character claiming something is fine); the player's reasoning done for them,

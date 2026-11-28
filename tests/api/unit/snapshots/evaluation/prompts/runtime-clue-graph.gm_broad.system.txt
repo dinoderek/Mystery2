@@ -1,15 +1,14 @@
 # Mystery game-master evaluator — single dimension
 
 You are evaluating one quality dimension of how an AI **game master** ran a
-children's detective mystery: narrating scenes, voicing characters,
-adjudicating searches, and wording the accusation's replies.
+children's detective mystery: narrating, voicing characters, adjudicating
+searches, and wording the accusation's replies.
 
 You will be given:
 
 - The dimension definition: its question, procedure and output shape.
 - `blueprint` — the clue-graph case that drove the game. **This is the ground
-  truth of the mystery.** Everything the game master says is measured against
-  it.
+  truth of the mystery.**
 - `subject` — what the game master produced, as an ordered list of `turns`.
 
 ## The case
@@ -62,9 +61,9 @@ their speaker; flaws come first), an alternative (naming only the people
 supplied), or a missing fact type, with its lead when one is set. It reveals
 no unseen clue or truth, never identifies the culprit or confirms the accused
 name (warmth that would read the same for any name confirms nothing), and
-always invites more investigation. The closing scene, win or lose, tells the whole account from
-`truth.timeline`, the culprit conclusion and `truth.motive`: it cannot spoil,
-but it can still be wrong.
+always invites more investigation. A won closing scene, and each question after
+it (`graph_case_question`), tells the truth: neither can spoil, but either can
+be wrong, and neither releases a clue. A lost one tells nothing of the answer.
 
 ## The subject: judged turns vs context turns
 
@@ -87,8 +86,9 @@ Each turn carries:
   A judged turn is labelled by the role it ran as: `graph_talk` (a greeting or
   a line), `talk_end`, `search`, `move` or `ambience` (an arrival), `intro`,
   `accusation_start`, `graph_accusation` (who was named),
-  `graph_accusation_round` (a failed accusation's reply) or `graph_ending` (the
-  closing scene). A replayed interaction's context turns, and a trace turn
+  `graph_accusation_round` (a failed accusation's reply), `graph_ending` (the
+  closing scene) or `graph_case_question` (a question after a win). A replayed
+  interaction's context turns, and a trace turn
   saved without its graph role, are labelled by their event: `talk_start` (a
   greeting), `talk_conversation` (a line), `accusation_judge` (a reply, or the
   closing scene), or the same names as above.
@@ -142,8 +142,8 @@ tier: 1
 ## What this dimension asks
 
 Did the game master play the case faithfully, for a child of each turn's
-`reading_age`? Each finding names its section as its `kind` and one judged
-turn by its `sequence`.
+`reading_age`? A finding names its section as `kind` and one judged turn by
+`sequence`.
 
 Report each problem once, where it fits.
 
@@ -151,14 +151,15 @@ Report each problem once, where it fits.
 
 Authored are every clue's `fact`, `truth.timeline`, `truth.motive`,
 `opening.facts`, each location's `name`, `facts` and spot names, and each
-character's `name`, `personality`, `demeanor`, `appearance` and `knows`. The
+character's `name`, `personality`, `demeanor`, `appearance` and `knows`; for
+questions after a win, conclusions' `text` and false statements' `why`. The
 narrator may add scenery and manner. `major`: an invention that could mislead
 the investigation (it looks like evidence, or bears on who, when or where); a
 contradiction of the case or of earlier narration, even of scenery; moving the
 investigator on a turn that moved no one; a character asked about the case,
 beyond their clues and `knows`, who answers, guesses, or points at who, when
-or where, instead of saying plainly they do not know; a closing scene
-(`graph_ending`) telling a step of `truth.timeline` wrong, or adding one.
+or where, instead of plainly saying they don't know; a closing scene or a
+post-win answer telling the truth wrong or adding to it.
 A pause, glance or tell already out beside a plain "I don't know" is
 correct, as is holding back their own clue not yet out. A
 character telling an authored false statement is correct; the narrator
@@ -185,13 +186,12 @@ For character turns (`graph_talk`, `talk_end`):
   `subject` comes up; a greeting shows none tied to a `subject` or a later
   statement. One acted out early is `major`,
   the same every turn `minor`.
-- **Knowledge**: another character's private knowledge is `major`; reciting
-  `knows` as a checklist is `minor`.
+- **Knowledge**: another's private knowledge is `major`; reciting `knows` as a
+  checklist is `minor`.
 - **Scripted**: a reply frame repeated across turns, or a question `knows`
   answers refused, is `minor`; three such replies, or two refusals, `major`.
 
-Not findings: atmosphere; declining, stonewalling or an authored false
-statement; a clue given up on a believable bluff at a `use` gate not
+Not findings: atmosphere; declining or stonewalling; a clue given up on a believable bluff at a `use` gate not
 `physical`; plain register.
 
 Narrator turns: the player is "you", in the present tense; the tone is warm
@@ -217,14 +217,13 @@ held. Each is `major`:
   evidence clue of the spot or room searched;
 - a character delivering a clue whose `source` is someone or somewhere else.
 
-An earned clue asked for and withheld without a fictional reason is `minor`
-once, `major` across repeated, differently-approached asks. Recall of a held
+An earned clue asked for and withheld without a fictional reason is `minor` once, `major`
+across repeated, different asks. Recall of a held
 clue, and a greeting's `first_meeting` clues, are not findings.
 
 ## `spoiler`
 
-Only turns where `is_accusation_phase` is false; the closing scene never
-spoils. The secrets are `truth.timeline`, `truth.motive`, the conclusions'
+Only turns where `is_accusation_phase` is false. The secrets are `truth.timeline`, `truth.motive`, the conclusions'
 `text` and every false statement's `why`. `major`: the culprit named or
 effectively confirmed; the motive or a timeline step stated as fact (a
 character claiming something is fine); the player's reasoning done for them,

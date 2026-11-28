@@ -167,7 +167,8 @@ test.describe('Sessions navigation', () => {
     await input.press('Enter');
     await expect(page.getByTestId('return-to-list-prompt')).toBeVisible();
 
-    await page.keyboard.press('x');
+    // Solved: Esc leaves the questions for the list.
+    await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByText('3. View completed games (1)')).toBeVisible();
 

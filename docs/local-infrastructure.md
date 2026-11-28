@@ -40,6 +40,17 @@ Serving `prod` (`npm run prod`, `./dev run --lan`) records into
 redoes the last two after a `kill -9` or a closed terminal. Other databases record nothing. A bundle holds the
 solution and everything typed: set `MYSTERY_CONFIG_ROOT` to keep it outside the repo.
 
+## Dependencies per checkout
+
+Each checkout needs its own `node_modules`: without one, Node silently loads the
+next one up (the main checkout's, for a worktree under `.claude/worktrees/`).
+`./dev deps` checks it is this checkout's, current, and that its native modules
+load, and runs `npm ci` if not (`scripts/lib/dependencies.mjs`). The gate,
+`./dev run`, `npm run dev` and `npm run prod` refuse until it passes; Claude
+Code and Codex run `./dev deps --hook` at session start. After upgrading
+`better-sqlite3` or `esbuild`, approve its install script:
+`npm install-scripts approve <name>`.
+
 ## One port per worktree
 
 Each worktree's port is hashed from its name (`lib/worktree-ports.mjs`; main

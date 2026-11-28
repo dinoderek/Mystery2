@@ -73,6 +73,14 @@
       return;
     }
 
+    // A solved case takes questions as typed lines; Esc leaves them for the list.
+    if (gameSessionStore.askingAboutCase) {
+      if (event.key !== 'Escape' || gameSessionStore.status === 'loading') return;
+      event.preventDefault();
+      await returnToMysteryList(gameSessionStore, goto);
+      return;
+    }
+
     if (!gameSessionStore.awaitingReturnToList && gameSessionStore.viewerMode !== 'read_only_completed') {
       return;
     }

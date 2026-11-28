@@ -25,7 +25,8 @@ export type ActionType =
   | "end_talk"
   | "accuse"
   | "accuse_reasoning"
-  | "back";
+  | "back"
+  | "case_question";
 
 export function validateTransition(
   currentMode: GameMode,
@@ -35,7 +36,7 @@ export function validateTransition(
     explore: ["move", "search", "talk", "accuse"],
     talk: ["ask", "end_talk"],
     accuse: ["accuse_reasoning", "back"],
-    ended: [],
+    ended: ["case_question"],
   };
 
   if (!validTransitions[currentMode].includes(action)) {

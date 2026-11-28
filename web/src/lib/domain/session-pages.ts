@@ -63,6 +63,7 @@ export const PAGE_OPENING_EVENT_TYPES: ReadonlySet<string> = new Set([
 const ACCUSATION_PAGE_EVENT_TYPES: ReadonlySet<string> = new Set([
   'accuse_failed',
   'accuse_resolved',
+  'case_question',
   'accuse_back',
   'no_turn_line',
   'age_change',

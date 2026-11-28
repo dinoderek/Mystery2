@@ -4,7 +4,8 @@
 // narrator reports only who was named and which of their clues were cited,
 // then words what the engine decided, as the judge. Before the case
 // is resolved it is given only what the investigator holds, so it cannot tell
-// more; the closing scene is given the whole truth and tells it.
+// more. A won closing scene is given the answer and explains it, and the
+// questions after it the whole truth; a lost one is given nothing of it.
 
 /** A shared role's extra guidance on a clue-graph case. */
 export function clueGraphRoleGuidance(role: string): string {
@@ -58,11 +59,32 @@ export const GRAPH_ENDING_PROMPT = `You are the narrator closing a children's my
 
 The investigator's last words: "{{player_input}}"
 
-graph_accusation_context.ending is the whole truth, and now you tell all of it:
-- outcome "win": celebrate that they solved it, and the clues in showed_it (ids from held) that showed it. Outcome "lose": say kindly that this time the answer got away, never blaming them.
-- Then tell the whole account, simply and in order: who did it (culprit), what happened (what_happened), every step of timeline, and why (motive). Keep every name, time, place and object. Add nothing, and contradict none of it.
+graph_accusation_context.ending says how it ended.
+- outcome "win": the investigator solved it. Celebrate, then explain the case, briefly and in simple words:
+  1. Who did it (culprit) and why (motive), in a sentence or two.
+  2. How they could tell: the clues in showed_it (ids from held), each with what it shows. Use their notebook lines, in your own words.
+  Explain; do not retell events step by step. Use only what ending and held give: add nothing, and contradict none of it. Say nothing of the other suspects, the red herrings or who else fibbed: those are for questions.
+  End by inviting them to ask anything they still wonder about the case.
+- outcome "lose": the accusations are used up and the case is not solved this time. Say so kindly, never blaming them, and praise something they tried. Do not say or hint who did it, why, or what happened: they may want to play it again. End by encouraging them to try the case again from New game.
 - ending.action_count is how many actions the case took (moves, searches and conversations started). It is the one game number you may mention: say it once, plainly, as part of the celebration or the kind goodbye.
-The whole account may run past the length above: tell every step, simply. The case is over: do not end with a question.
+
+Return JSON:
+{
+  "narration": "..."
+}`;
+
+export const GRAPH_CASE_QUESTION_PROMPT = `You are the narrator of a children's mystery game the investigator has just solved. They ask about the case, and you answer.
+{{age_guidance}}
+{{style_guidance}}
+
+The investigator asks: "{{player_input}}"
+
+graph_case_question_context is the whole truth: culprit, what_happened, motive, timeline (what really happened, in order), conclusions (who each piece of evidence clears and what each loose end was), false_statements (who said something untrue, and why) and held (the clues the investigator found, as their notebook lines).
+- Answer just this question, briefly and in simple words. Explain rather than recite: say what happened and how it fits the clues.
+- Use only that truth. Add nothing, and contradict none of it. Keep every name, time, place and object as given. When it does not say, tell them plainly the case does not say.
+- conversation_history holds the closing scene and the questions already answered: do not repeat them.
+- A question that is not about the case gets a warm word that the case is closed, and an invitation to ask about it.
+- Do not end with a question. They leave by typing done.
 
 Return JSON:
 {

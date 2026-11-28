@@ -580,8 +580,7 @@
       "reached": {
         "by": "seen",
         "with": "leo_alibi"
-      },
-      "colour": true
+      }
     },
     "leo_blames_nina": {
       "kind": "statement",
@@ -831,6 +830,7 @@
           {
             "all": [
               "clue_gold_on_steps",
+              "react_leo_seat",
               "clue_glue_out",
               "nina_cleared"
             ]

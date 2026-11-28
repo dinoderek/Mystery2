@@ -1,6 +1,6 @@
 /**
  * The break library: known faults the clue-graph judges must keep catching
- * (`evaluation/README.md`, "Breaks"). An entry is one file in `./breaks/`,
+ * (`evaluation/blueprint/breaks/README.md`). An entry is one file in `./breaks/`,
  * `<id>.json`: a case in `blueprints/clue-graph/`, the judge that must catch
  * the fault, the values that break the case, and the ids a catching finding
  * must name. Each entry makes its own broken copy, so a judge's fail is traced

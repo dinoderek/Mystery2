@@ -36,8 +36,8 @@ lead, not their wording. Ask:
 - ask: does a lead mention `about`, or make the child wonder about it, and
   point at this person?
 - show: would the child see that the lead bears on what this person said or
-  did, and bring it to them? Shown against a claim, does it contradict it on
-  its own, with no innocent reading?
+  did, and bring it to them? Shown against a claim, do the leads contradict
+  it, with no innocent reading?
 - line: does the hint show a feeling or worry the line answers, so a kind or
   curious child would say something like it?
 - after: once the earlier clues are out, is asking what really happened the

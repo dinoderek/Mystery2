@@ -22,7 +22,8 @@ loop. `node evaluation/blueprint/breaks.ts <entry> <out>` writes one copy.
 
 ## Keeping it true
 
-- A fault found in play becomes an entry.
+- A fault found in play becomes an entry. A change only replaces a value that
+  is there; to add a key, replace its parent.
 - `npm test` checks every entry still applies: each `was` is what its case
   holds there, the copy is a valid case, its `cites` exist, and every case
   judge has an entry. Editing a case where an entry breaks it fails the gate,

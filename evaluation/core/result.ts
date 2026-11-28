@@ -314,7 +314,6 @@ function refuseAnalyzers(result: Result, ctx: z.RefinementCtx): void {
   }
 }
 
-/** Counts by status; `passed` when nothing failed, nothing errored and the run did not break. */
 /** Counts by status; `passed` unless the run broke or a verdict fails the subject (`failsSubject`). */
 export function summarize(verdicts: readonly Pick<Verdict, "status" | "expected">[], runError: RunError | null = null): Summary {
   const counts: Counts = { pass: 0, fail: 0, error: 0, skipped: 0 };

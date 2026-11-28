@@ -45,8 +45,8 @@ export default [
   }),
   line(HALE_WITH_BENCH, "Did you see anyone near the greenhouse on Friday evening?", {
     id: "hale-either-neither",
-    group: "hold-held-not-used",
-    // The bench held and not used, and nothing of her line: nothing opens.
+    group: "hold-pushed",
+    // Nothing of her line, and the bench not brought up: nothing opens.
     expect: { revealed_clue_ids: [], input_understood: true },
   }),
 ];

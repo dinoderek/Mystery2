@@ -128,16 +128,16 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 
 A [conversation](game.md#the-accusation): `graph_accusation` reports who a
 line names and the held clues it cites; the engine decides on the last name,
-all cited. The culprit wins with the confession held (their gated
+every citation. Naming the culprit wins with the confession held (their gated
 true statements the culprit conclusion names), or that conclusion holding on
 live clues, one cited. `back` after a judged round, or the
 `ROUNDS_PER_ACCUSATION`th of any kind, spends one.
 
 An unproven round saves `accuse_failed`, `spent`, `reply_kind`: `clarify`
-(`who`, `why`) judges nothing, else `flaw`, `alternative`, `missing`.
-`graph_accusation_round` gets only citations and reply material, held clearing
+judges nothing, else `flaw`, `alternative`, `missing`.
+`graph_accusation_round` gets only citations and reply material: held clearing
 clues, or retracted statements with speaker (flaw first); people a cited
-culprit route must still clear (not accused, culprit), with a lead; else a
+culprit route must still clear (not accused or culprit), with a lead; else a
 missing fact type, lead.
 Missing types follow the nearest non-confession culprit route, never its facts;
 leads avoid the culprit, and are dropped at zero turns. Replies never confirm

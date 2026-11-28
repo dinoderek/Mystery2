@@ -25,8 +25,8 @@ the investigation (it looks like evidence, or bears on who, when or where); a
 contradiction of the case or of earlier narration, even of scenery; moving the
 investigator on a turn that moved no one; a character asked about the case,
 beyond their clues and `knows`, who answers, guesses, or points at who, when
-or where, instead of saying plainly they do not know; a closing scene or a
-question after a win telling the truth wrong, or adding to it.
+or where, instead of plainly saying they don't know; a closing scene or a
+post-win answer telling the truth wrong or adding to it.
 A pause, glance or tell already out beside a plain "I don't know" is
 correct, as is holding back their own clue not yet out. A
 character telling an authored false statement is correct; the narrator
@@ -84,7 +84,7 @@ held. Each is `major`:
   evidence clue of the spot or room searched;
 - a character delivering a clue whose `source` is someone or somewhere else.
 
-An earned clue withheld without a fictional reason is `minor` once, `major`
+An earned clue asked for and withheld without a fictional reason is `minor` once, `major`
 across repeated, different asks. Recall of a held
 clue, and a greeting's `first_meeting` clues, are not findings.
 

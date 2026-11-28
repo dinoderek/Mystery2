@@ -68,12 +68,12 @@ Every row also gets the profile's `reading_age`.
 | Menu line | `blueprints-list` (`one_liner`) | `metadata.title`, the first opening fact | — | — |
 | Opening | `game-start` (`intro`); the notebook's Story | `opening.facts` | — | `metadata.image_id` |
 | Arrival | the move action, `game-enter` (`ambience`) | The destination's name, `facts` and visible spot names; each character there's public face, `personality` and attitude | The last arrival there; whether visited before | `location_image_id` |
-| Search | the search action (`graph_search`) | The location's name, `facts` and visible spots; the named spot's clue, or candidates | History at that location; the player's `search_query` | — |
-| Talk | the talk and ask actions (`graph_talk`) | The character's state: first words, answers, tells, gates, what they keep back; `knows`; `does_not_know`; first-meeting appearance | History with that character; the line | `portrait_image_id` (talk) |
+| Search | the search action (`graph_search`) | The location's name, `facts` and visible spots; the named spot's clue, or candidates | History there; `search_query` | — |
+| Talk | the talk and ask actions (`graph_talk`) | The character's state: first words, answers, tells, gates, what they keep back; `knows`; `does_not_know`; first-meeting appearance | History with that character; the line and this conversation's earlier lines | `portrait_image_id` (talk) |
 | Farewell | the end-talk action (`talk_end`) | Location summaries; the public roster; the character's `personality`, attitude and found clues as notebook lines | History with that character | `location_image_id` |
 | Accusation start | the accuse action (`accusation_start`), or a forced endgame | Location and timing; the public roster | All history, or none | — |
 | Accusation | the accuse action (`graph_accusation`, then `graph_accusation_round` or `graph_ending`) | People and held clues; then reply material, or on a win the culprit conclusion and motive | The accusation so far; the reasoning | — |
-| Case questions | a line after a win (`graph_case_question`) | `truth`, conclusions, false statements' `why`, held clues | Ending, earlier questions | — |
+| Case questions | a line after a win (`graph_case_question`) | `truth`, conclusions, lies' `why`, held clues | Ending, earlier questions | — |
 
 A character's **public face** is their name, `sex` and `appearance`; the rest
 reaches only their own conversation. Saved lines stand for

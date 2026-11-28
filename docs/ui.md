@@ -9,7 +9,7 @@ Each landing-menu row, case card and session row is a numbered button,
 disabled where it cannot open; `[ BACK ]` is tappable wherever `b` goes back. A
 tap calls its key's function, not a key event.
 
-Cards show titles, then lines narrated at the profile's age (asked each visit;
+Cards show titles at once, then lines narrated at the profile's age (asked each visit;
 none on failure).
 
 ## Shape
@@ -38,9 +38,8 @@ fall back to illustrations on failure.
 
 Enter, the action key and `[ SEND ]` submit the form, never
 `keydown`; dictation arrives as plain input. The input is 16 px (iOS zooms
-below). On a coarse pointer it takes focus after a tap or a sent line only. The
-begin and end prompts are buttons that also take any key, once (after a win,
-only `Esc`). Key hints need
+below). On a coarse pointer it takes focus only after a tap or sent line. The
+begin and end prompts are buttons that also take any key, once (after a win, `Esc`). Key hints need
 `pointer: fine`.
 
 ## Layout

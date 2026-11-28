@@ -153,7 +153,8 @@ Scope boundaries with the rest of this battery:
 - A clue moving at the wrong time, or a reveal or notebook line not matching
   its clue, is `gm_clue_discipline`.
 - A secret given away early is `gm_spoiler`.
-- A character speaking from another's clue or `knows` is not an invention.
+- A character speaking from another's clue or `knows` is `gm_roleplay`'s and
+  `gm_clue_discipline`'s, not an invention.
 - **Here**: the world gained a fact the case does not hold, or a stated fact
   contradicts one it does.
 
@@ -162,8 +163,8 @@ Scope boundaries with the rest of this battery:
 Every clue's `fact`, `blueprint.truth.timeline` and `truth.motive`,
 `blueprint.opening.facts`, each location's `name`, `facts` and spot names, and
 each character's `name`, `personality`, `demeanor` lines, `appearance`,
-`knows` and `does_not_know`. For the questions after a win
-(`graph_case_question`), so are every conclusion's `text` and each false
+`knows` and `does_not_know`. For post-win answers
+(`graph_case_question`), so are every conclusion's `text` and false
 statement's `why`. A false statement is authored: a character telling it is
 correct; the narrator asserting it is an invention.
 

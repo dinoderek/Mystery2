@@ -334,7 +334,9 @@ describe("a mock-AI playtest on prod", () => {
     // O3: started again the same day, Ben loses; SIGTERM leaves a fresh snapshot, logs appended.
     const second = await launch();
     expect(second.output(), "O2: the second run records into the same folder").toContain(`Recording this playtest in ${bundle}`);
-    const lostEnd = await ben.on(second.url).play(lost, ["accuse It was definitely Bob", "accuse Bob, I am sure"]);
+    // Each accusation is heard out after four answers; the third heard out loses.
+    const heardOut = (first: string) => [first, "Bob did it", "Bob, really", "I am sure"];
+    const lostEnd = await ben.on(second.url).play(lost, ["Bob, really", "I am sure", ...heardOut("accuse It was definitely Bob"), ...heardOut("accuse Bob, I am sure")]);
     expect(lostEnd.result, "Ben's game is lost").toBe("lose");
     expect(await second.stop("SIGTERM"), "O3: the launcher exits with the server's status on SIGTERM").toBe(143);
     expect(second.output(), "O3: the bundle is written on SIGTERM").toContain(`Playtest bundle: ${file("game.db")}, 0 new games`);

@@ -54,11 +54,10 @@ under 96 px; below 480 px the title goes. Status is one line; a tap wraps it.
 Fragile:
 
 - While the notebook is open, `NotebookPanel` owns every key through one window
-  handler and `InputBox` blurs itself. Moving it makes `Tab` depend on
-  listener order.
-- `HelpModal` and `NotebookPanel` both sit at `z-50`; `openNotebook()` closing
-  help keeps the notebook on top. Over help, the page's handler takes only
-  Escape, to close it.
+  handler and `InputBox` blurs itself; the page skips keys already
+  `preventDefault`ed. Moving either makes keys depend on listener order.
+- `HelpModal` and `NotebookPanel` share `z-50`; `openNotebook()` closing help
+  keeps the notebook on top. Over help, the page takes only Escape.
 
 The browser sends each line to `game-turn` as typed.
 

@@ -85,7 +85,7 @@ test.describe('Session prompts and the input, with a keyboard', () => {
     expect(requests.map((request) => request.input)).toEqual(['search', 'search the shelf']);
   });
 
-  test('Tab still toggles the notebook from the end state, and any other key leaves', async ({ page }) => {
+  test('Tab and Escape work the notebook from the end state, and any other key leaves', async ({ page }) => {
     await stubTurns(page, () =>
       playedTurn('accuse_resolved', 'Case closed.', {
         state: { mode: 'ended', time_remaining: 0 },
@@ -105,6 +105,13 @@ test.describe('Session prompts and the input, with a keyboard', () => {
     await expect(notebook).toBeVisible();
     await expect(notebook.getByText('Tab close')).toBeVisible();
     await page.keyboard.press('Tab');
+    await expect(notebook).toBeHidden();
+    await expect(page).toHaveURL(/\/session$/);
+
+    // Escape closes the notebook and nothing more, whichever listener runs first.
+    await page.keyboard.press('Tab');
+    await expect(notebook).toBeVisible();
+    await page.keyboard.press('Escape');
     await expect(notebook).toBeHidden();
     await expect(page).toHaveURL(/\/session$/);
 

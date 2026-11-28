@@ -126,28 +126,22 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 
 ## Accusation
 
-An accusation is a conversation with the judge ([the game](game.md#the-accusation)).
-The engine decides each round; the narrator (`graph_accusation`) only says who
-the line names and which held clues it cites. The round is decided on the
-open accusation as a whole: this line's name, else the last one named, and
-every clue cited in any of its rounds. Naming the culprit wins with the
-confession held (their gated true statements the culprit conclusion names), or
-with that conclusion holding on clues not taken back, one cited. Anything
-else, a right name included, leaves the conversation open. It closes unproven,
-spending one of three accusations, on `back` after a judged round or at the
-fourth judged round (`ROUNDS_PER_ACCUSATION`); closing the last loses.
+A [conversation](game.md#the-accusation): the
+narrator (`graph_accusation`) says who a line names and which held clues it
+cites; the engine decides on all of it: the last name, every clue cited. The
+culprit named wins with the confession held (their gated true
+statements the culprit conclusion names), or that conclusion holding on live
+clues, one cited. `back` after a judged round, or the
+`ROUNDS_PER_ACCUSATION`th, spends one; the last loses.
 
-An unproven round saves `accuse_failed` with `reply_kind` and `spent`. The
-kinds are `clarify` (nobody named: `who`; or nothing cited and no flaw: `why`),
-which judges nothing and never counts towards the limit, then `flaw`,
-`alternative` or `missing`. The narrator (`graph_accusation_round`) gets only
-citations and reply material: held clearing clues, or retracted statements
-with speaker (flaw first); people a cited culprit route must still clear
-(excluding accused and culprit), with a distinguishing lead; else a missing
-fact type and lead; and `closing` on the round that sets the accusation aside.
+An unproven round saves `accuse_failed` with `spent` and `reply_kind`:
+`clarify` (`who`, `why`) judges nothing; else `flaw`, `alternative`, `missing`. The narrator (`graph_accusation_round`) gets only citations and
+reply material: held clearing clues, or retracted statements with speaker
+(flaw first); people a cited culprit route must still clear (not accused or
+culprit), with a lead; else a missing fact type and lead.
 Missing types follow the nearest non-confession culprit route, never its facts;
-leads avoid the culprit, and are dropped at zero turns. Replies never
-confirm names. The closing scene (`graph_ending`) tells the timeline, culprit
+leads avoid the culprit, and are dropped at zero turns. Replies never confirm
+names. The closing scene (`graph_ending`) tells the timeline, culprit
 conclusion and motive.
 
 ## The narrator's judgement

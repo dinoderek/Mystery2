@@ -711,7 +711,7 @@ export function buildGraphVerdictAIContext(input: {
     player_input: input.player_input,
     conversation_history: history,
     forced_by_timeout: turnsSpent,
-    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, turnsSpent, input.closing ?? false),
+    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, { turnsSpent, closing: input.closing ?? false }),
   });
 }
 

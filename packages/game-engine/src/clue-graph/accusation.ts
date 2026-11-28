@@ -371,8 +371,7 @@ export function verdictContext(
   play: ClueGraphPlay,
   verdict: AccusationVerdict,
   report: AccusationReport = { accused: null, cited: [] },
-  turnsSpent = false,
-  closing = false,
+  { turnsSpent = false, closing = false }: { turnsSpent?: boolean; closing?: boolean } = {},
 ): GraphVerdictContext {
   const { accused, cited } = report;
   const base = accusationContext(graph, play);

@@ -7,7 +7,8 @@ quality dimension** of a clue-graph mystery case. Your only job is to produce
 ## Files in this workspace
 
 - `./dimension-id` — the dimension you are judging (`cg_soundness`,
-  `cg_truth_agreement`, `cg_character_grounding` or `cg_step_sense`).
+  `cg_truth_agreement`, `cg_character_grounding`, `cg_character_knowledge`
+  or `cg_step_sense`).
 - `./dimension.md` — the dimension definition: what is asked, how to judge
   it, and the output. **Read first.**
 - `./prompts/judge-system.md` — the preamble every clue-graph judge shares: the

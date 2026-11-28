@@ -134,7 +134,51 @@
           },
           {
             "fact": "The fair will cancel the pumpkin contest unless the truth is known by noon."
+          },
+          {
+            "fact": "Ms. Hale has run the gardening club for twelve years, and she loves teaching children to grow vegetables."
+          },
+          {
+            "fact": "The gardening club meets after school in the potting shed, where the tools, seed packets and watering rota are kept.",
+            "points_at": {
+              "location": "potting_shed"
+            }
+          },
+          {
+            "fact": "Big Bertha grew in a soil bed in the middle of the greenhouse, and the greenhouse door is kept locked.",
+            "points_at": {
+              "location": "greenhouse"
+            }
+          },
+          {
+            "fact": "Toby is one of the club's two pupils. He knows the name of every plant and can be a little bossy about them.",
+            "points_at": {
+              "character": "toby"
+            }
+          },
+          {
+            "fact": "Mia is one of the club's two pupils. She is chatty, giggles a lot and always sticks up for her friends.",
+            "points_at": {
+              "character": "mia"
+            }
+          },
+          {
+            "fact": "Mr. Dobbs is the school caretaker. He keeps the spare greenhouse key in his workshop and lends it out when it is needed.",
+            "points_at": {
+              "character": "dobbs"
+            }
+          },
+          {
+            "fact": "Mr. Thorne lives next door to the school garden. He is a gruff, proud grower with a shed full of blue prize ribbons.",
+            "points_at": {
+              "character": "thorne"
+            }
           }
+        ],
+        "does_not_know": [
+          "Ms. Hale was not at the school garden on Friday night, so she did not see who went near the greenhouse.",
+          "Ms. Hale does not know where the missing greenhouse key went; she has looked all over the potting shed without finding it.",
+          "Ms. Hale does not know what Mr. Thorne does in his own garden, because the tall fence hides it from the school."
         ],
         "appearance": [
           "Ms. Hale has short grey hair and muddy knees.",
@@ -165,7 +209,42 @@
             "points_at": {
               "character": "thorne"
             }
+          },
+          {
+            "fact": "Toby has been in the school gardening club for two years, and his favourite thing is reading plant books."
+          },
+          {
+            "fact": "The gardening club keeps its trowels, flowerpots and seed packets in the potting shed.",
+            "points_at": {
+              "location": "potting_shed"
+            }
+          },
+          {
+            "fact": "Ms. Hale runs the gardening club. She is kind, and she teaches the pupils how to plant seeds and pot seedlings.",
+            "points_at": {
+              "character": "hale"
+            }
+          },
+          {
+            "fact": "Mia is the other pupil in the gardening club. She is Toby's friend, and she is chatty and giggly.",
+            "points_at": {
+              "character": "mia"
+            }
+          },
+          {
+            "fact": "Mr. Dobbs is the school caretaker. He mends things in his workshop and always has a kettle on.",
+            "points_at": {
+              "character": "dobbs"
+            }
+          },
+          {
+            "fact": "The pumpkin contest is at the town fair this Saturday."
           }
+        ],
+        "does_not_know": [
+          "Toby does not know what is written in Mr. Dobbs's key book, because he has never borrowed the spare greenhouse key.",
+          "Toby does not know what Mr. Thorne did at the fair, because Toby was not at the fair.",
+          "Toby does not know how many pumpkins are entered in the contest, because the fair has not said."
         ],
         "appearance": [
           "Toby is a boy with neat short hair.",
@@ -189,7 +268,48 @@
             "points_at": {
               "character": "toby"
             }
+          },
+          {
+            "fact": "Mia joined the gardening club last spring, and her favourite flowers are sunflowers."
+          },
+          {
+            "fact": "Mia loves singing and telling jokes."
+          },
+          {
+            "fact": "Toby is Mia's friend. He knows the name of every plant and gets a little bossy about how to look after them.",
+            "points_at": {
+              "character": "toby"
+            }
+          },
+          {
+            "fact": "Ms. Hale runs the gardening club. She is kind and fair, and she makes tea for everyone in the potting shed.",
+            "points_at": {
+              "character": "hale"
+            }
+          },
+          {
+            "fact": "Mr. Dobbs is the school caretaker. He lends out the spare greenhouse key and writes it down in his key book.",
+            "points_at": {
+              "character": "dobbs"
+            }
+          },
+          {
+            "fact": "Mr. Thorne is the grumpy neighbour next door, whose shed is covered in blue prize ribbons.",
+            "points_at": {
+              "character": "thorne"
+            }
+          },
+          {
+            "fact": "The potting shed has a row of key hooks by the window and welly pegs by the door.",
+            "points_at": {
+              "location": "potting_shed"
+            }
           }
+        ],
+        "does_not_know": [
+          "Mia does not know what happened in the greenhouse after she locked up on Friday, because she did not come back to the school garden until Saturday morning.",
+          "Mia does not know where the greenhouse key went, because it was already gone from its hook when she started her watering shifts.",
+          "Mia does not know about Mr. Dobbs's evening rounds, because she is never at school at night."
         ],
         "appearance": [
           "Mia is a girl with curly hair in a bouncy ponytail.",
@@ -211,7 +331,57 @@
           },
           {
             "fact": "A fox keeps knocking over Mr. Dobbs's bins."
+          },
+          {
+            "fact": "Mr. Dobbs has been the school caretaker for thirty years, and he likes everything tidy and written down."
+          },
+          {
+            "fact": "Every evening at eight o'clock, Mr. Dobbs walks his rounds of the school with a torch.",
+            "points_at": {
+              "location": "greenhouse"
+            }
+          },
+          {
+            "fact": "Mr. Dobbs keeps the school's spare keys in his workshop, and he writes in his key book whoever borrows one.",
+            "points_at": {
+              "location": "workshop"
+            }
+          },
+          {
+            "fact": "Mr. Dobbs's workshop window looks out over the school garden, and he likes to drink tea beside it.",
+            "points_at": {
+              "location": "workshop"
+            }
+          },
+          {
+            "fact": "Ms. Hale runs the gardening club. Mr. Dobbs has known her for years, and she gives him tomatoes from the greenhouse.",
+            "points_at": {
+              "character": "hale"
+            }
+          },
+          {
+            "fact": "Toby is a serious boy in the gardening club who can name every plant.",
+            "points_at": {
+              "character": "toby"
+            }
+          },
+          {
+            "fact": "Mia is a chatty girl in the gardening club who borrowed the spare greenhouse key for her watering shifts.",
+            "points_at": {
+              "character": "mia"
+            }
+          },
+          {
+            "fact": "Mr. Thorne is the neighbour over the fence. He grumbles a lot, and he is very proud of his prize ribbons.",
+            "points_at": {
+              "character": "thorne"
+            }
           }
+        ],
+        "does_not_know": [
+          "Mr. Dobbs does not know who was in the greenhouse on Friday night, because he did not go out again after his eight o'clock rounds.",
+          "Mr. Dobbs does not know what is on the club's watering rota, because the rota is Ms. Hale's business, not his.",
+          "Mr. Dobbs does not know what happened at the fair, because he stayed at the school all Friday evening."
         ],
         "appearance": [
           "Mr. Dobbs is an old man in brown overalls.",
@@ -238,7 +408,51 @@
             "points_at": {
               "location": "thorne_garden"
             }
+          },
+          {
+            "fact": "Mr. Thorne has lived next door to the school for twenty years, and he grows neat rows of leeks.",
+            "points_at": {
+              "location": "thorne_garden"
+            }
+          },
+          {
+            "fact": "Goliath has gone to the town fair for the pumpkin contest weigh-in.",
+            "points_at": {
+              "location": "thorne_garden"
+            }
+          },
+          {
+            "fact": "Mr. Thorne has wanted to win the pumpkin contest at the fair for years."
+          },
+          {
+            "fact": "Mr. Dobbs is the school caretaker. He and Mr. Thorne sometimes grumble together about the fox that knocks over bins.",
+            "points_at": {
+              "character": "dobbs"
+            }
+          },
+          {
+            "fact": "Ms. Hale runs the school gardening club next door. Mr. Thorne thinks her club is a fine idea, though the children can be noisy.",
+            "points_at": {
+              "character": "hale"
+            }
+          },
+          {
+            "fact": "Mia is the chatty, giggly girl from the school gardening club.",
+            "points_at": {
+              "character": "mia"
+            }
+          },
+          {
+            "fact": "Toby is the serious boy from the school gardening club who talks about plants like a grown-up.",
+            "points_at": {
+              "character": "toby"
+            }
           }
+        ],
+        "does_not_know": [
+          "Mr. Thorne does not know who smashed Bertha; he only heard about it on Saturday morning.",
+          "Mr. Thorne does not know the club's watering rota, because he has never been inside the school's potting shed.",
+          "Mr. Thorne does not know where the missing greenhouse key went, because the school's keys are nothing to do with him."
         ],
         "appearance": [
           "Mr. Thorne is a big man with a bushy grey beard.",

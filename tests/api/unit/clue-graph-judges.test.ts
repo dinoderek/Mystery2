@@ -1,4 +1,4 @@
-// The four judges of a clue-graph case (`evaluation/dimensions/cg-*.md`): which
+// The five judges of a clue-graph case (`evaluation/dimensions/cg-*.md`): which
 // blueprints get them, what each is sent, what answers they accept, the
 // player's view the step judge reads, and the broken copies they are scored on.
 // The exact prompts are pinned by the snapshot tests; no model is called.
@@ -31,7 +31,13 @@ const ANSWERS = JSON.parse(fs.readFileSync(path.join(HERE, "fixtures", "eval-sna
   string,
   Record<string, unknown>
 >;
-const CASE_JUDGES = ["cg_soundness", "cg_truth_agreement", "cg_character_grounding", "cg_step_sense"];
+const CASE_JUDGES = [
+  "cg_soundness",
+  "cg_truth_agreement",
+  "cg_character_grounding",
+  "cg_character_knowledge",
+  "cg_step_sense",
+];
 const STORIES = ["dragon-crown", "greenhouse-prizewinner"];
 
 function story(id: string): ClueGraphCase {
@@ -42,7 +48,7 @@ const greenhouse = story("greenhouse-prizewinner");
 const dragon = story("dragon-crown");
 
 describe("which blueprints get the clue-graph judges", () => {
-  it("gives a case its own check and four judges, and nothing else", () => {
+  it("gives a case its own check and five judges, and nothing else", () => {
     expect(judgesFor("blueprint", { candidates: true }).map((j) => j.id)).toEqual(CASE_JUDGES);
     expect(checksFor("blueprint").map((c) => c.id)).toEqual(["clue_graph_valid"]);
   });
@@ -110,6 +116,7 @@ describe("each judge's prompt and answer", () => {
   it.each([
     ["cg_soundness", "conclusions", "conclusion_id"],
     ["cg_character_grounding", "characters", "character_id"],
+    ["cg_character_knowledge", "characters", "character_id"],
     ["cg_step_sense", "steps", "clue_id"],
   ])("%s must cover every %s of the case", async (id, list, key) => {
     const definition = await loadJudge(id);
@@ -291,7 +298,7 @@ describe("judge blueprint on a clue-graph case", () => {
     const [resultFile] = fs.globSync("**/result.json", { cwd: path.join(dir, "out") });
     const result = await readResult(path.join(dir, "out", resultFile));
     expect(result.verdicts[0]).toMatchObject({ id: "clue_graph_valid", status: "fail" });
-    expect(result.verdicts.slice(1).map((v) => v.status)).toEqual(["error", "error", "error", "error"]);
+    expect(result.verdicts.slice(1).map((v) => v.status)).toEqual(["error", "error", "error", "error", "error"]);
     expect(result.verdicts[1].reason).toMatch(/Case failed schema validation/);
   });
 

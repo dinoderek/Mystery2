@@ -175,7 +175,48 @@
           "points_at": {
             "location": "library"
           }
+        },
+        {
+          "fact": "Mayor Bramble planned the hundredth birthday fair, and she will cut the town's birthday cake from Okafor's Bakery right after the clock strikes noon.",
+          "points_at": {
+            "location": "bakery"
+          }
+        },
+        {
+          "fact": "Mrs. Okafor runs Okafor's Bakery on the corner of the square, and her son Sam helps her there on Saturdays.",
+          "points_at": {
+            "character": "okafor"
+          }
+        },
+        {
+          "fact": "Mr. Pike leads the Fairbridge Brass Band, which will play at the bandstand during the fair.",
+          "points_at": {
+            "character": "pike"
+          }
+        },
+        {
+          "fact": "Mrs. Reed is one of the oldest people in Fairbridge, and she feeds the ducks on the river path every morning.",
+          "points_at": {
+            "character": "reed"
+          }
+        },
+        {
+          "fact": "Mayor Bramble came to the town square early this morning to hang bunting along the front of the library for the fair.",
+          "points_at": {
+            "location": "library"
+          }
+        },
+        {
+          "fact": "At half past six this morning Mr. Hobbs told Mayor Bramble that the clock had stopped and the brass winding key was missing.",
+          "points_at": {
+            "character": "hobbs"
+          }
         }
+      ],
+      "does_not_know": [
+        "Mayor Bramble does not know who went up to the clock room this morning, because she was up a ladder hanging bunting, facing the library wall.",
+        "Mayor Bramble does not know where the brass winding key is now; nobody has found it yet.",
+        "Mayor Bramble does not know whether the birthday cake is ready, because she has not been into Okafor's Bakery today."
       ],
       "appearance": [
         "Mayor Bramble is a round, rosy-cheeked woman with silver curls.",
@@ -205,7 +246,48 @@
           "points_at": {
             "location": "clock_tower"
           }
+        },
+        {
+          "fact": "The tower clock strikes the hours on its great bell, and at noon it strikes twelve times.",
+          "points_at": {
+            "location": "clock_tower"
+          }
+        },
+        {
+          "fact": "The clock room at the top of the tower is full of brass wheels, and Mr. Hobbs polishes them before every big day in Fairbridge.",
+          "points_at": {
+            "location": "clock_tower"
+          }
+        },
+        {
+          "fact": "Mayor Bramble is bustling and cheerful, and she wants the birthday fair to be perfect.",
+          "points_at": {
+            "character": "bramble"
+          }
+        },
+        {
+          "fact": "Ms. Fenn runs Fairbridge Library across the square from the clock tower, and she is very proper about rules.",
+          "points_at": {
+            "character": "fenn"
+          }
+        },
+        {
+          "fact": "Mrs. Okafor runs the bakery on the corner of the square, and her son Sam helps her there on Saturdays.",
+          "points_at": {
+            "character": "okafor"
+          }
+        },
+        {
+          "fact": "Mr. Hobbs unlocked the tower door at half past five this morning to polish the brass for the fair. At that time the brass key hung on its hook and the clock was ticking.",
+          "points_at": {
+            "location": "clock_tower"
+          }
         }
+      ],
+      "does_not_know": [
+        "Mr. Hobbs does not know who took the brass winding key or where it is now.",
+        "Mr. Hobbs does not know what is in the library's birthday display, because he has not been into the library this week.",
+        "Mr. Hobbs does not know what music the band will play at the fair; that is Mr. Pike's business."
       ],
       "appearance": [
         "Mr. Hobbs is a stooped old man with a white moustache.",
@@ -238,7 +320,48 @@
           "points_at": {
             "location": "river_path"
           }
+        },
+        {
+          "fact": "Okafor's Bakery sells fresh bread, rolls and sticky buns, and it opens early every morning.",
+          "points_at": {
+            "location": "bakery"
+          }
+        },
+        {
+          "fact": "Sam is Mrs. Okafor's son. He is eleven years old, kind, and always keen to help in the bakery on Saturdays.",
+          "points_at": {
+            "character": "sam"
+          }
+        },
+        {
+          "fact": "Mayor Bramble ordered the town's birthday cake from Okafor's Bakery, to be cut in the square at noon.",
+          "points_at": {
+            "character": "bramble"
+          }
+        },
+        {
+          "fact": "Mrs. Reed buys yesterday's bread from Okafor's Bakery to feed the ducks on the river path.",
+          "points_at": {
+            "character": "reed"
+          }
+        },
+        {
+          "fact": "Mr. Pike leads the Fairbridge Brass Band and has a booming laugh.",
+          "points_at": {
+            "character": "pike"
+          }
+        },
+        {
+          "fact": "Mrs. Okafor has been baking since before dawn this morning to get ready for the fair.",
+          "points_at": {
+            "location": "bakery"
+          }
         }
+      ],
+      "does_not_know": [
+        "Mrs. Okafor does not know what happened in the clock tower this morning, because she has been busy baking.",
+        "Mrs. Okafor does not know where the brass winding key is.",
+        "Mrs. Okafor does not know what is in the library's birthday display, because she has been too busy baking to go and see it."
       ],
       "appearance": [
         "Mrs. Okafor is a tall woman with her hair wrapped in a bright yellow headscarf.",
@@ -269,7 +392,51 @@
           "points_at": {
             "location": "bandstand"
           }
+        },
+        {
+          "fact": "Sam is eleven years old and goes to Fairbridge School."
+        },
+        {
+          "fact": "Sam likes to watch Mr. Pike's brass band practise, and he wants to learn the trumpet one day.",
+          "points_at": {
+            "character": "pike"
+          }
+        },
+        {
+          "fact": "Mr. Hobbs is the clockkeeper, and he does not like anyone touching his clock.",
+          "points_at": {
+            "character": "hobbs"
+          }
+        },
+        {
+          "fact": "Ms. Fenn reads stories to children in the library's storytime corner on Saturdays.",
+          "points_at": {
+            "character": "fenn"
+          }
+        },
+        {
+          "fact": "Mrs. Reed is the old lady who feeds the ducks on the river path, and Sam's mum saves yesterday's bread for her.",
+          "points_at": {
+            "character": "reed"
+          }
+        },
+        {
+          "fact": "Mayor Bramble will cut the town's birthday cake from Okafor's Bakery right after the clock strikes noon.",
+          "points_at": {
+            "character": "bramble"
+          }
+        },
+        {
+          "fact": "Sam was up early this morning helping his mum in the bakery for the fair.",
+          "points_at": {
+            "location": "bakery"
+          }
         }
+      ],
+      "does_not_know": [
+        "Sam does not know how the bakery till works; only his mum uses the till.",
+        "Sam does not know what is in the library's birthday display, because he has not been to the library this week.",
+        "Sam does not know what music the band will play after the birthday song; Mr. Pike chooses that."
       ],
       "appearance": [
         "Sam is a boy with short curly black hair and a gap in his front teeth.",
@@ -296,7 +463,54 @@
           "points_at": {
             "location": "library"
           }
+        },
+        {
+          "fact": "Ms. Fenn reads stories to the children of Fairbridge in the library's storytime corner every Saturday.",
+          "points_at": {
+            "location": "library"
+          }
+        },
+        {
+          "fact": "Fairbridge Library stands across the square from the clock tower, and its big front window looks onto the square.",
+          "points_at": {
+            "location": "town_square"
+          }
+        },
+        {
+          "fact": "Mayor Bramble is cheerful and busy, and she has worked hard to plan the birthday fair.",
+          "points_at": {
+            "character": "bramble"
+          }
+        },
+        {
+          "fact": "Mr. Hobbs is the clockkeeper. He is very proud of his clock and winds it every morning.",
+          "points_at": {
+            "character": "hobbs"
+          }
+        },
+        {
+          "fact": "Sam, Mrs. Okafor's son, loves adventure stories and used to come to storytime when he was younger.",
+          "points_at": {
+            "character": "sam"
+          }
+        },
+        {
+          "fact": "Mrs. Reed has lived in Fairbridge all her life and knows lots of stories about the old town.",
+          "points_at": {
+            "character": "reed"
+          }
+        },
+        {
+          "fact": "Ms. Fenn came to the library early this morning to get ready for the fair.",
+          "points_at": {
+            "location": "library"
+          }
         }
+      ],
+      "does_not_know": [
+        "Ms. Fenn does not know who stopped the clock, because she has not been up to the clock room.",
+        "Ms. Fenn does not know whether the birthday cake is ready, because she has not been into Okafor's Bakery today.",
+        "Ms. Fenn does not know what the band will play, because she has not been down to the bandstand."
       ],
       "appearance": [
         "Ms. Fenn is a thin woman with neat grey hair in a bun and half-moon glasses.",
@@ -321,7 +535,51 @@
           "points_at": {
             "location": "bandstand"
           }
+        },
+        {
+          "fact": "Mr. Pike conducts the band with a little black conducting stick."
+        },
+        {
+          "fact": "The Fairbridge Brass Band will play Happy Birthday Fairbridge when the clock strikes twelve.",
+          "points_at": {
+            "location": "bandstand"
+          }
+        },
+        {
+          "fact": "The bandstand is in the park by the river, and the river path runs past it.",
+          "points_at": {
+            "location": "river_path"
+          }
+        },
+        {
+          "fact": "Sam, Mrs. Okafor's son, often stops to watch the band practise, and he wants to learn the trumpet.",
+          "points_at": {
+            "character": "sam"
+          }
+        },
+        {
+          "fact": "Mr. Pike thinks Okafor's Bakery makes the best bread in Fairbridge.",
+          "points_at": {
+            "character": "okafor"
+          }
+        },
+        {
+          "fact": "Mayor Bramble asked the band to play at the fair for the town's hundredth birthday.",
+          "points_at": {
+            "character": "bramble"
+          }
+        },
+        {
+          "fact": "Mrs. Reed sometimes sits by the river and listens to the band practise.",
+          "points_at": {
+            "character": "reed"
+          }
         }
+      ],
+      "does_not_know": [
+        "Mr. Pike cannot see the clock tower door from the bandstand, so he does not know who went into the tower after he reached the bandstand just before six.",
+        "Mr. Pike does not know anything about the birthday cake, because he has not been into Okafor's Bakery today.",
+        "Mr. Pike does not know where the brass winding key is."
       ],
       "appearance": [
         "Mr. Pike is a big man with a curly ginger beard.",
@@ -346,7 +604,45 @@
           "points_at": {
             "location": "bandstand"
           }
+        },
+        {
+          "fact": "Mrs. Reed has lived in Fairbridge all her life."
+        },
+        {
+          "fact": "Mrs. Reed has given names to many of the ducks, and her favourite is a brown duck called Pudding.",
+          "points_at": {
+            "location": "river_path"
+          }
+        },
+        {
+          "fact": "Mrs. Reed buys yesterday's bread from Okafor's Bakery to feed the ducks.",
+          "points_at": {
+            "character": "okafor"
+          }
+        },
+        {
+          "fact": "Mrs. Reed knows Sam by sight as the baker's boy, Mrs. Okafor's son.",
+          "points_at": {
+            "character": "sam"
+          }
+        },
+        {
+          "fact": "Mrs. Reed likes to listen to Mr. Pike's brass band practise at the bandstand.",
+          "points_at": {
+            "character": "pike"
+          }
+        },
+        {
+          "fact": "Mrs. Reed came to the river path at quarter to six this morning to feed the ducks.",
+          "points_at": {
+            "location": "river_path"
+          }
         }
+      ],
+      "does_not_know": [
+        "Mrs. Reed does not know what happened in the clock tower, because she was down on the river path feeding the ducks, away from the town square.",
+        "Mrs. Reed does not know whether the birthday cake is ready, because she has not been to the bakery today.",
+        "Mrs. Reed does not know what is in the library's birthday display, because she has not been to the library this week."
       ],
       "appearance": [
         "Mrs. Reed is a small old lady in a green raincoat and a woolly hat.",

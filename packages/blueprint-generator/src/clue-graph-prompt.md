@@ -74,10 +74,8 @@ cases were written by hand, and each step needs the one before it.
    it is about and which clues prompt the question, so the child has a reason
    to ask.
 7. **Check, then finish the people.** Run the validator and fix everything it
-   names. Then write each character's `knows` (plain true facts they share
-   when asked, never a clue and never a hint at one), their `appearance` (a
-   few facts about how they look), and one demeanor line for each stance they
-   can take.
+   names. Then write each character's `knows` and `does_not_know` (below),
+   `appearance` (how they look), and a demeanor line for each stance.
 8. **The pictures.** Every portrait, place and the cover is drawn from the
    case, so write how they should look. `visual_direction` sets one style for
    all of them: the art style, palette, mood and lighting, and a
@@ -87,6 +85,18 @@ cases were written by hand, and each step needs the one before it.
    only what the opening makes public: never the culprit caught or made to
    stand out, a clue, or a hidden spot, and nothing that contradicts a clue.
    Then run the validator again.
+
+## What each person knows
+
+A character who can answer only their clues sounds like a machine. Give
+each at least six `knows` facts, shared when asked, covering: themselves
+(role, routine), the place, each other character as they see them (a teacher
+knows her pupils' hobbies), and what they did and saw that night, short of
+the clues. Each is true to the timeline and is no clue: what places someone
+at the deed, shows what a gated clue shows, or lets the child skip a step
+goes in a gated clue, or nowhere. A liar's `knows` never exposes their lie.
+Then write `does_not_know`: what they would plausibly not know, and why
+("She slept all night, so she heard nobody get up").
 
 Size the case to the brief: its `size` sets how many places, people and clues
 the case has and how long the shortest route is. `schema/clue-graph-sizes.ts`

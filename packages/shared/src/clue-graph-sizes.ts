@@ -24,6 +24,7 @@ export const SIZE_COUNTS = [
   "culprit_routes",
   "false_alibis",
   "cleared_on_every_route",
+  "knows_per_character",
 ] as const;
 export type SizeCount = (typeof SIZE_COUNTS)[number];
 
@@ -32,6 +33,9 @@ export interface CountRange {
   min: number;
   max?: number;
 }
+
+/** Enough `knows` facts for a character to talk about their role, the place, the others and the night. */
+const KNOWS_PER_CHARACTER = 6;
 
 const exactly = (count: number): CountRange => ({ min: count, max: count });
 const atLeast = (count: number): CountRange => ({ min: count });
@@ -50,6 +54,7 @@ export const SIZE_TABLE: Record<ClueGraphSize, Record<SizeCount, CountRange>> = 
     culprit_routes: atLeast(2),
     false_alibis: atLeast(0),
     cleared_on_every_route: atLeast(0),
+    knows_per_character: atLeast(KNOWS_PER_CHARACTER),
   },
   medium: {
     time_budget: exactly(12),
@@ -64,6 +69,7 @@ export const SIZE_TABLE: Record<ClueGraphSize, Record<SizeCount, CountRange>> = 
     culprit_routes: atLeast(2),
     false_alibis: atLeast(1),
     cleared_on_every_route: atLeast(0),
+    knows_per_character: atLeast(KNOWS_PER_CHARACTER),
   },
   large: {
     time_budget: exactly(16),
@@ -78,6 +84,7 @@ export const SIZE_TABLE: Record<ClueGraphSize, Record<SizeCount, CountRange>> = 
     culprit_routes: atLeast(3),
     false_alibis: atLeast(1),
     cleared_on_every_route: atLeast(1),
+    knows_per_character: atLeast(KNOWS_PER_CHARACTER),
   },
 };
 

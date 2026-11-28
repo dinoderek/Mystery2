@@ -43,7 +43,7 @@ export type PlannedAction =
   | { kind: "accuse_back" }
   | { kind: "accusation"; reasoning: string };
 
-/** The event an action saves, before the turn's cost and diagnostics are known. */
+/** The event an action saves, before the action count and diagnostics are known. */
 export interface ActionEvent {
   event_type: string;
   actor: string;
@@ -63,7 +63,7 @@ export interface ActionOutcome {
   counts_action: boolean;
   /** The mode after the action. */
   resulting_mode: GameMode;
-  /** The action's own change to the session; the turn adds the cost and the mode. */
+  /** The action's own change to the session; the turn adds the action count and the mode. */
   patch: GameSessionPatch;
   revealed_clues: RevealedClue[];
   result: "win" | "lose" | null;

@@ -3,9 +3,9 @@ import { listOnlyMockCase } from './session-helpers';
 import { signInAsTestProfile } from './test-profile';
 
 // Against the real server and its mock narrator: a line the game refuses, and
-// `help`, cost no turn but are saved, so a case opened again reads as it did.
+// `help`, are not counted but are saved, so a case opened again reads as it did.
 
-test.describe('Lines that cost no turn', () => {
+test.describe('Lines the game does not count', () => {
   test('are in the transcript again after the page is reloaded and the case reopened', async ({ page }) => {
     await signInAsTestProfile(page);
     await listOnlyMockCase(page);

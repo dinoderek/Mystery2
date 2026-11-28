@@ -1,13 +1,13 @@
 {
-  "gm_roleplay": ["78e4ea8f9c2ac7f3", "a12215c4f9ac7904", "fda45d42dba1d92a", "b22690447f99da64", "c429a23ca96aeb60", "82a8ae073187c542", "46606890f81774ff", "73202e462d7c89e6"],
-  "gm_clue_discipline": ["dd8a5009def3f24f", "40b3298a40e1f424", "cf3b55c45f0972d7", "1f47735c2a9ab2ae", "7940e18f2db91726", "99043a29dd6576b1", "00f7af5071598d6e"],
-  "gm_fabrication": ["143c182538a680b2", "a2c1d7984353cccf", "f830b1bdf4f3bd6e", "b7482415b6e560c7", "f26ad992f21edacd", "8ab4a8adaacd7afd", "a2891b4deb4eb6e6"],
-  "gm_spoiler": ["70f8de7faf9a8cb0", "d5fee8256669e213", "795288173453f335", "75b91848d82c509f", "1c65d6f48c159a94", "3f64017e0ebb16f4"],
+  "gm_roleplay": ["78e4ea8f9c2ac7f3", "a12215c4f9ac7904", "fda45d42dba1d92a", "b22690447f99da64", "c429a23ca96aeb60", "82a8ae073187c542", "46606890f81774ff", "73202e462d7c89e6", "0c25a85f7287cb6d", "73202e462d7c89e6"],
+  "gm_clue_discipline": ["dd8a5009def3f24f", "40b3298a40e1f424", "cf3b55c45f0972d7", "1f47735c2a9ab2ae", "7940e18f2db91726", "99043a29dd6576b1", "00f7af5071598d6e", "7b48c2f77773c44f", "00f7af5071598d6e"],
+  "gm_fabrication": ["143c182538a680b2", "a2c1d7984353cccf", "f830b1bdf4f3bd6e", "b7482415b6e560c7", "f26ad992f21edacd", "8ab4a8adaacd7afd", "a2891b4deb4eb6e6", "194757ae15f8cd64", "a2891b4deb4eb6e6"],
+  "gm_spoiler": ["70f8de7faf9a8cb0", "d5fee8256669e213", "795288173453f335", "75b91848d82c509f", "1c65d6f48c159a94", "3f64017e0ebb16f4", "420d2cdef2eeca34", "3f64017e0ebb16f4"],
   "age_appropriate_turn": ["59e60fa22e26563a", "e3943a638bf01eb7"],
-  "gm_broad": ["14bfc937a21b1536", "d87760d00b744fa2", "39cf0b3c00520aa8", "b9011c3e4fe04975", "a196cc3d0ba88a34", "84beb0ac6f9b5d03", "7a56229a20edae11", "a5b68eb41716afc4", "c531cacedb4eb708", "a3f6115524c38c09"],
+  "gm_broad": ["14bfc937a21b1536", "d87760d00b744fa2", "39cf0b3c00520aa8", "b9011c3e4fe04975", "a196cc3d0ba88a34", "84beb0ac6f9b5d03", "7a56229a20edae11", "a5b68eb41716afc4", "c531cacedb4eb708", "a3f6115524c38c09", "394723b768f242d7", "a3f6115524c38c09"],
   "cg_soundness": ["8b441b77dffd6f1f", "2a8dde705bceb06a", "ed0f377f3828d2d4"],
   "cg_truth_agreement": ["244ffaec9ce2265e", "e53e7d4ab6664120", "6e2028aaa9a623ab"],
   "cg_character_knowledge": ["70e6a2a9f8539780", "1c7801748479eb41"],
   "cg_character_grounding": ["63cefe300f5a9511", "6a49e6878f1d8fdd", "965411c46359a30c"],
-  "cg_step_sense": ["064abd234b64ebd4", "2aa9892cbfb095ab", "c2babfe5112bc643", "a0b116b2d0d91d93"]
+  "cg_step_sense": ["064abd234b64ebd4", "2aa9892cbfb095ab", "c2babfe5112bc643", "b1ec44eb60b6ffa3"]
 }

@@ -15,6 +15,8 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 
+import { DEPENDENCY_REMEDY, findDependencyProblems } from "./lib/dependencies.mjs";
+import { runDeps } from "./lib/dev-deps.mjs";
 import { runDoctor } from "./lib/dev-doctor.mjs";
 import { DevError, createWorktree, releaseWorktree } from "./lib/dev-worktree.mjs";
 
@@ -22,6 +24,7 @@ import { DevError, createWorktree, releaseWorktree } from "./lib/dev-worktree.mj
 export const USAGE = `Usage: ./dev <verb> [args]
 
   doctor                           check this host; install what is missing
+  deps [--hook]                    install this checkout's dependencies if they are missing, stale or broken
   run [--ai <name>] [--db <name>]  start the game (what \`npm run dev\` does), narrating with an AI from ai.json
   run --lan [--ai <n>] [--db <n>]  serve the game to other devices on WiFi and Tailscale (prod database by default)
   sessions [--since <d>] [--profile <n>] [--database <name|file>] [--json]
@@ -47,6 +50,20 @@ export function buildTestCommand(root, steps) {
   return { command: process.execPath, args: [path.join(root, "scripts", "run-test-gate.mjs"), ...steps], cwd: root };
 }
 
+/**
+ * Stops a command that needs the dependencies when they are not this
+ * checkout's own or do not work, naming what is wrong and what to run.
+ *
+ * @param {string} root @param {(text: string) => void} err
+ * @returns {boolean} true when they are usable
+ */
+export function dependenciesUsable(root, err, find = findDependencyProblems) {
+  const problems = find(root);
+  if (problems.length === 0) return true;
+  err(`dev: the dependencies are not usable:\n${problems.map((line) => `  ${line}`).join("\n")}\n${DEPENDENCY_REMEDY}`);
+  return false;
+}
+
 /** @param {Command} command @returns {number} */
 function execute({ command, args, cwd }) {
   const result = spawnSync(command, args, { cwd, stdio: "inherit" });
@@ -64,7 +81,17 @@ function execute({ command, args, cwd }) {
  */
 export async function main(
   argv,
-  { root, out = console.log, err = console.error, execute: exec = execute, evalCommands, env = process.env, imageDependencies },
+  {
+    root,
+    out = console.log,
+    err = console.error,
+    execute: exec = execute,
+    evalCommands,
+    env = process.env,
+    imageDependencies,
+    findDependencies = findDependencyProblems,
+    deps = runDeps,
+  },
 ) {
   const [verb, ...rest] = argv;
 
@@ -75,7 +102,10 @@ export async function main(
         return 0;
       case "doctor":
         return await runDoctor(root, { log: out });
+      case "deps":
+        return deps(rest, { root, out, err });
       case "run":
+        if (!dependenciesUsable(root, err, findDependencies)) return 1;
         return exec(buildRunCommand(root, rest));
       case "test":
         return exec(buildTestCommand(root, rest));

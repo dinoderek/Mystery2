@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/dev\" deps --hook",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

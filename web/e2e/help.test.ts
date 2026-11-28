@@ -84,4 +84,37 @@ test.describe('Help and inline guidance', () => {
     await page.locator('button:has-text("[ CLOSE ]")').click();
     await expect(page.getByRole('heading', { name: 'COMMAND REFERENCE' })).toBeHidden();
   });
+
+  test('closes on Escape', async ({ page }) => {
+    await stubTurns(page, () => createTurnViewResponse({ view: 'help' }));
+    await bootstrapSession(page);
+    const heading = page.getByRole('heading', { name: 'COMMAND REFERENCE' });
+
+    const input = page.locator('input[type="text"]');
+    await input.fill('help');
+    await input.press('Enter');
+    await expect(heading).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(heading).toBeHidden();
+  });
+
+  test('gives way to the notebook on Tab, which then closes on Escape', async ({ page }) => {
+    await stubTurns(page, () => createTurnViewResponse({ view: 'help' }));
+    await bootstrapSession(page);
+    const heading = page.getByRole('heading', { name: 'COMMAND REFERENCE' });
+
+    const input = page.locator('input[type="text"]');
+    await input.fill('help');
+    await input.press('Enter');
+    await expect(heading).toBeVisible();
+
+    await page.keyboard.press('Tab');
+    await expect(heading).toBeHidden();
+    await expect(page.getByRole('dialog')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(heading).toBeHidden();
+  });
 });

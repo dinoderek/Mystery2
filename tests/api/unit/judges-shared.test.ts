@@ -112,7 +112,7 @@ describe("finding kinds", () => {
   const DROPPED = ["agenda", "alibi", "hidden_action"];
   // Every other kind each schema took before.
   const KEPT: Record<string, string[]> = {
-    gm_roleplay: ["persona", "voice", "unearned", "taken_back", "contradiction", "tell", "knowledge", "narrator_voice"],
+    gm_roleplay: ["persona", "voice", "unearned", "taken_back", "contradiction", "tell", "knowledge", "narrator_voice", "scripted"],
     gm_clue_discipline: ["unrecorded", "unsupported", "distorted", "premature", "wrong_source", "withheld"],
     gm_fabrication: ["person", "place", "object", "event", "contradiction"],
     gm_spoiler: ["culprit", "motive", "mechanism", "deduction", "confirmation"],

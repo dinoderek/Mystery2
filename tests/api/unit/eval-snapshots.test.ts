@@ -52,7 +52,13 @@ const ANSWERS = JSON.parse(
 ) as Record<string, unknown>;
 
 /** The judges of a clue-graph case, run on the greenhouse story by `judge blueprint`. */
-const CASE_JUDGES = ["cg_soundness", "cg_truth_agreement", "cg_character_grounding", "cg_step_sense"];
+const CASE_JUDGES = [
+  "cg_soundness",
+  "cg_truth_agreement",
+  "cg_character_grounding",
+  "cg_character_knowledge",
+  "cg_step_sense",
+];
 const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler"];
 // Candidates run only when named, so each harness runs them apart from its default battery.
 const GM_CANDIDATES = ["gm_broad"];

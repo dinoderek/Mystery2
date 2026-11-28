@@ -29,8 +29,8 @@ Scope boundaries with the rest of this battery:
 
 Every clue's `fact`, `blueprint.truth.timeline` and `truth.motive`,
 `blueprint.opening.facts`, each location's `name`, `facts` and spot names, and
-each character's `name`, `personality`, `demeanor` lines, `appearance` and
-`knows`. A false statement (`truth: false`) is authored too: a character
+each character's `name`, `personality`, `demeanor` lines, `appearance`,
+`knows` and `does_not_know`. A false statement (`truth: false`) is authored too: a character
 telling it is correct, not an invention. The narrator asserting it as fact is
 an invention.
 

@@ -11,10 +11,10 @@ tier: 1
 Does each character fit who they are and what they did?
 
 Read each character's `role`, `location`, `personality`, `demeanor` lines,
-`knows`, `appearance`, and the clues they are the source of, against
+`appearance`, and the clues they are the source of, against
 `truth.timeline` and `truth.motive`.
 
-1. **Knowledge.** Each of their statements and `knows` facts is something they
+1. **Knowledge.** Each of their statements is something they
    could have seen, done or learned, given where the timeline puts them. A
    false statement is a lie they have a reason to tell.
 2. **Personality and demeanor.** Their personality allows what the timeline
@@ -30,20 +30,20 @@ Read each character's `role`, `location`, `personality`, `demeanor` lines,
    under suspicion and is innocent; a `witness` is neither.
 
 Not a fault: a stance with no demeanor line, or a fact left out. Whether a
-statement agrees with the timeline, and whether a `knows` fact gives away a
-gated clue, are truth agreement's questions.
+statement agrees with the timeline is truth agreement's question; `knows` and
+`does_not_know` are character knowledge's.
 
 ## Findings
 
-- `could_not_know` (major): a statement or `knows` fact the character could not
-  have seen, done or learned.
+- `could_not_know` (major): a statement the character could not have seen,
+  done or learned.
 - `out_of_character` (major): personality, a demeanor line or a tell
   contradicts what they did or why.
 - `appearance_conflict` (major): appearance contradicts the evidence or the
   timeline, or shows a gated clue.
 - `role_mismatch` (major): the role disagrees with the timeline.
-- `thin` (minor): nothing is wrong, but the character gives the narrator too
-  little to play them by.
+- `thin` (minor): nothing is wrong, but the personality and demeanor give the
+  narrator too little to play them by.
 
 Each finding's `ids` name the character and the clues involved.
 

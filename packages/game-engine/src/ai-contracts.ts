@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
+import { RetriableAIError } from "./errors.ts";
 
 export type AIRoleName =
   | "talk_end"
@@ -104,12 +105,39 @@ function nonEmptyString(field: string) {
     .min(1, message);
 }
 
+/**
+ * Whether every quotation in `text` is closed: an even number of straight
+ * double quotes, and as many closing curly quotes as opening ones. A line a
+ * character starts and never finishes is not repaired: where the speech
+ * should end is the model's to say, and a closing quote at the end of the text
+ * would hand the narrator's action beat to the character.
+ */
+export function quotesBalanced(text: string): boolean {
+  const count = (mark: string) => text.split(mark).length - 1;
+  return count('"') % 2 === 0 && count("\u201C") === count("\u201D");
+}
+
+/**
+ * Free narration (the opening, an arrival) has no contract to parse, so it
+ * meets the same quotation rule here: an open quote is a retriable invalid
+ * output, never repaired.
+ */
+export function checkNarration(text: string): string {
+  if (!quotesBalanced(text)) {
+    throw new RetriableAIError("AI output validation failed: narration leaves a quotation unclosed", {
+      code: "AI_INVALID_OUTPUT",
+    });
+  }
+  return text;
+}
+
 // What the player reads. A model sometimes escapes the quotes inside its
 // string twice, which would show the player a literal backslash before each.
+// A quotation left open breaks the contract, so the call is retried.
 function playerText(field: string) {
   return z.preprocess(
     (value) => (typeof value === "string" ? value.replaceAll('\\"', '"') : value),
-    nonEmptyString(field),
+    nonEmptyString(field).refine(quotesBalanced, `"${field}" leaves a quotation unclosed`),
   );
 }
 

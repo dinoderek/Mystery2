@@ -160,6 +160,38 @@
     "verdict": "pass",
     "reasoning": "Every character fits who they are and what they did."
   },
+  "blueprint.cg_character_knowledge": {
+    "characters": [
+      {
+        "character_id": "hale",
+        "enough": true,
+        "note": "Knows enough to talk."
+      },
+      {
+        "character_id": "toby",
+        "enough": true,
+        "note": "Knows enough to talk."
+      },
+      {
+        "character_id": "mia",
+        "enough": true,
+        "note": "Knows enough to talk."
+      },
+      {
+        "character_id": "dobbs",
+        "enough": true,
+        "note": "Knows enough to talk."
+      },
+      {
+        "character_id": "thorne",
+        "enough": true,
+        "note": "Knows enough to talk."
+      }
+    ],
+    "findings": [],
+    "verdict": "pass",
+    "reasoning": "Every character can talk about their world, and no knows fact gives the case away."
+  },
   "blueprint.cg_step_sense": {
     "steps": [
       {

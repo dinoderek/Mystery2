@@ -23,6 +23,8 @@ export interface GraphTalkContext {
     /** On the first meeting only: how they look. Later turns keep to what was said. */
     appearance?: string[];
     knows: KnownFact[];
+    /** What they would plausibly not know, and why. */
+    does_not_know: string[];
   };
   location_name: string;
   /** True when the investigator has just turned to them and said nothing yet. */
@@ -64,6 +66,7 @@ export function buildGraphTalkContext(
       personality: person.personality,
       ...(firstMeeting ? { appearance: person.appearance } : {}),
       knows: knownFacts(graph, characterId),
+      does_not_know: person.does_not_know,
     },
     location_name: graph.locations[person.location].name,
     greeting,

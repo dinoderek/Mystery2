@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { RetriableAIError } from "../../../packages/game-engine/src/errors.ts";
 import {
   parseAccusationStartOutput,
   parseGraphEndingOutput,
   parseGraphSearchOutput,
   parseGraphTalkOutput,
   parseTalkEndOutput,
+  checkNarration,
+  quotesBalanced,
 } from "../../../packages/game-engine/src/ai-contracts.ts";
 
 describe("talk AI output contracts", () => {
@@ -17,6 +20,41 @@ describe("talk AI output contracts", () => {
     expect(parseAccusationStartOutput({ narration: twice }).narration).toBe(plain);
     expect(parseGraphEndingOutput({ narration: twice }).narration).toBe(plain);
     expect(parseTalkEndOutput({ narration: plain }).narration).toBe(plain);
+  });
+
+  it("refuses narration that leaves a quotation open, in every role, so the call is retried", () => {
+    // The speech never closes, so the action beat after it reads as the
+    // character's words.
+    const open = 'Mr. Okafor stops rinsing and frowns. "I do not know where they waited," he says. "I was busy with the tubs. Bubbles drip from his apron as he shrugs.';
+    const reason = /"narration" leaves a quotation unclosed/;
+    expect(() => parseTalkEndOutput({ narration: open })).toThrow(reason);
+    expect(() => parseGraphTalkOutput({ narration: open })).toThrow(reason);
+    expect(() => parseGraphSearchOutput({ narration: open })).toThrow(reason);
+    expect(() => parseAccusationStartOutput({ narration: open })).toThrow(reason);
+    expect(() => parseGraphEndingOutput({ narration: open })).toThrow(reason);
+    // Escaped twice and open is still open.
+    expect(() => parseGraphTalkOutput({ narration: 'He says, \\"Well spotted.' })).toThrow(reason);
+  });
+
+  it("holds free narration, the opening and arrivals, to the same rule", () => {
+    expect(checkNarration('Alice waves. "Come in," she says.')).toBe('Alice waves. "Come in," she says.');
+    let failure: unknown;
+    try {
+      checkNarration('Alice waves. "Come in, the kettle is on. She smiles.');
+    } catch (error) {
+      failure = error;
+    }
+    expect(failure).toBeInstanceOf(RetriableAIError);
+    expect(failure).toMatchObject({ details: { code: "AI_INVALID_OUTPUT", retriable: true } });
+  });
+
+  it("counts straight and curly quotation marks each on their own", () => {
+    expect(quotesBalanced('"Hello," she says. "Come in."')).toBe(true);
+    expect(quotesBalanced("\u201CHello,\u201D she says.")).toBe(true);
+    expect(quotesBalanced("No one speaks. It's Tilly's towel.")).toBe(true);
+    expect(quotesBalanced('"Hello," she says. "Come in.')).toBe(false);
+    expect(quotesBalanced("\u201CHello, she says.")).toBe(false);
+    expect(quotesBalanced("Hello,\u201D she says.")).toBe(false);
   });
 
   it("accepts a talk line with nothing earned, defaulting its lists", () => {

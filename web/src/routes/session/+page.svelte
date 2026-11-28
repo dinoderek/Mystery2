@@ -35,6 +35,16 @@
       return;
     }
 
+    // Help is an overlay too: Escape closes it, and the page's own keys do not
+    // run under it. Tab still opens the notebook (NotebookPanel), which closes help.
+    if (gameSessionStore.showHelp) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        gameSessionStore.closeHelp();
+      }
+      return;
+    }
+
     // Page through the transcript. Plain arrows are left alone so they can still
     // move the caret in the command input; PageUp/PageDown are the ergonomic
     // pair, since Alt+arrow is a word-jump in a macOS text field.

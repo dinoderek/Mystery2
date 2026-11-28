@@ -131,6 +131,7 @@ function writeBlueprintJudge(): string {
      const answer = { findings: [], verdict: "pass", reasoning: "Sound." };
      if (message.dimension_id === "cg_soundness") answer.conclusions = Object.keys(graph.conclusions).map((conclusion_id) => ({ conclusion_id, follows: "yes", note: "Follows." }));
      if (message.dimension_id === "cg_character_grounding") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, fits: true, note: "Fits." }));
+     if (message.dimension_id === "cg_character_knowledge") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, enough: true, note: "Enough." }));
      if (message.dimension_id === "cg_step_sense") answer.steps = message.player_view.steps.map((step) => ({ clue_id: step.clue_id, leads: "yes", note: "Leads." }));
      process.stdout.write(JSON.stringify({ result: JSON.stringify(answer) }));`,
   );

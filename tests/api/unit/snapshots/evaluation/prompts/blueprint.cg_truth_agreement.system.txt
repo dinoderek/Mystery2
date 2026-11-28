@@ -83,8 +83,8 @@ Do the facts the player hears agree with what really happened, in
 3. Where a false statement is taken back by a gate the player opens by
    showing clues (`use`), those clues, with what the player holds by then,
    contradict it or knock out the grounds it gives, and fit no innocent
-   reading. The statement that takes it
-   back does not count: the player must see why the claim was false first.
+   reading. Read them as the player does, without the timeline; the
+   statement that takes it back does not count.
 
 ## How to judge
 

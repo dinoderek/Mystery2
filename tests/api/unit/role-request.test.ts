@@ -45,7 +45,7 @@ function session(overrides: Record<string, unknown> = {}) {
     mode: "explore",
     current_location_id: "loc-kitchen",
     current_talk_character_id: null,
-    time_remaining: 10,
+    action_count: 10,
     ...overrides,
   };
 }

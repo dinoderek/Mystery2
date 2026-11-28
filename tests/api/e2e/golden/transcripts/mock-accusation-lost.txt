@@ -2,27 +2,61 @@ game: mock-accusation-lost
 blueprint: mock-case
 
 steps
-  0  (start)  mode=explore turns=10
-  1  (enter)  mode=explore turns=10
-  2  "accuse Bob took the cookies"  mode=explore turns=10
-  3  "It was Bob"  mode=explore turns=10
-  4  "accuse It was definitely Bob"  mode=explore turns=10
-  5  "accuse Bob, I am sure"  mode=ended turns=10 result=lose
+  0  (start)  mode=explore actions=0
+  1  (enter)  mode=explore actions=0
+  2  "accuse Bob took the cookies"  mode=accuse actions=0
+  3  "back"  mode=explore actions=0
+  4  "search the pantry shelf"  mode=explore actions=1 clues=clue_jar
+  5  "accuse Bob took the cookies: the cookie jar is empty"  mode=accuse actions=1
+  6  "He was hungry"  mode=accuse actions=1
+  7  "back"  mode=explore actions=1
+  8  "accuse It was definitely Bob, the empty cookie jar"  mode=accuse actions=1
+  9  "Bob, I am sure"  mode=accuse actions=1
+  10  "Bob!"  mode=accuse actions=1
+  11  "Bob, really"  mode=explore actions=1
+  12  "accuse Bob, because of the empty cookie jar"  mode=accuse actions=1
+  13  "back"  mode=ended actions=1 result=lose
 
 pages
   page 0 opening "Mock Case"
     step 0 | Narrator (narrator): "[Mock] The cookies vanished from the kitchen at noon. Alice baked the cookies this morning. Bob is a weekend guest who spent the morning in the living room."
-    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Each one you try uses one up. Type \"accuse\" when you are ready, and \"back\" if you change your mind: that is free. Type \"help\" to see what else you can do."
+    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge has weighed your case, and it is free. Type \"help\" to see what else you can do."
   page 1 location "Kitchen"
     step 1 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
   page 2 accusation "The accusation"
     step 2 | You (investigator): "accuse Bob took the cookies"
-    step 2 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
-    step 3 | You (investigator): "It was Bob"
-    step 3 | System (system): "Commands: move to/go to <location>, talk to <character>, search, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details."
-  page 3 accusation "The accusation"
-    step 4 | You (investigator): "accuse It was definitely Bob"
-    step 4 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 2 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 2 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 3 | You (investigator): "back"
+    step 3 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
+  page 3 location "Location"
+    step 4 | You (investigator): "search the pantry shelf"
+    step 4 | Narrator (narrator): "[Mock] You search the pantry shelf in Kitchen and uncover a clue: The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints."
   page 4 accusation "The accusation"
-    step 5 | You (investigator): "accuse Bob, I am sure"
-    step 5 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed."
+    step 5 | You (investigator): "accuse Bob took the cookies: the cookie jar is empty"
+    step 5 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 5 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 6 | You (investigator): "He was hungry"
+    step 6 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 6 | System (system): "You have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 7 | You (investigator): "back"
+    step 7 | System (system): "You put the accusation aside and go back to investigating. That accusation is used up: you have 2 accusations left."
+  page 5 accusation "The accusation"
+    step 8 | You (investigator): "accuse It was definitely Bob, the empty cookie jar"
+    step 8 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 8 | System (system): "You have 2 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 9 | You (investigator): "Bob, I am sure"
+    step 9 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 9 | System (system): "You have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 10 | You (investigator): "Bob!"
+    step 10 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 10 | System (system): "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 11 | You (investigator): "Bob, really"
+    step 11 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. I have heard this accusation out: it stays unproven for now."
+    step 11 | System (system): "That accusation is used up. You have 1 accusation left. Back to investigating."
+  page 6 accusation "The accusation"
+    step 12 | You (investigator): "accuse Bob, because of the empty cookie jar"
+    step 12 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
+    step 12 | System (system): "This is your last accusation. The judge hears 3 more answers on this accusation. Typing \"back\" now ends the case."
+    step 13 | You (investigator): "back"
+    step 13 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. The case took 1 action."

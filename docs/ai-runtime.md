@@ -30,9 +30,9 @@ The roles and their output contracts are `ai-contracts.ts`. `graph_talk` plays
 a greeting and every line of a conversation, and `graph_search` a search; both
 return notebook lines. `graph_search` states both word budgets unless the
 engine already knows the outcome (`OUTCOME_LENGTH_BY_ROLE` in
-`ai-prompts.ts`). `graph_accusation` reports who was named and what was cited;
-`graph_accusation_round` words the engine's flaw, alternative or missing-fact
-reply, from only its supplied material, and `graph_ending` the closing scene
+`ai-prompts.ts`). `graph_accusation` reports who a line names and what it cites;
+`graph_accusation_round`, the judge, argues the engine's reply; `graph_ending`
+tells the closing scene
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
 and `talk_end` closes a conversation. `talk_end` moves nobody; `gm_fabrication`
 reports invented movement.
@@ -47,8 +47,9 @@ and answers the titles alone. Nothing caches a line.
 
 `buildStyleGuidance` gives the narrator a warm, cozy voice in second person
 and present tense. Characters speak in first person with brief action beats.
-The narrator alone speaks after a failed accusation or at the ending, which may
-quote a character. A scene may add harmless scenery and manner within its
+The narrator alone speaks as the judge and at the ending, which may quote a
+character. No role mentions a deadline; `graph_ending` states the action count.
+A scene may add harmless scenery and manner within its
 role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 The reading level always wins.
 
@@ -63,6 +64,7 @@ Which case fields reach which role is the "Narration at play" table in
   graph.
 - Only the closing scene is told the truth; `assertRoleContextSafety` enforces
   that for every other role.
+- **An accusation reads only its own conversation** (`openAccusation`).
 - **A farewell sees only found clues**, as their saved notebook lines, and the
   roster sees identity and looks.
 - **Arrival gets only what an arrival can use.** Each present character comes
@@ -94,7 +96,7 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
   are not exactly the clues that came out, fail the turn before anything is
   saved.
 - When the model reports `input_understood: false` (gibberish), the parser
-  empties what the turn earned, and a search costs no turn.
+  empties what the turn earned; nothing is counted.
 - Rules that span fields are the parser's, never asked of the model.
 
 ## Clue discovery
@@ -131,10 +133,10 @@ parsed from narration.
 
 ## Entering the first location
 
-`game-enter` narrates arrival at the starting location once, after the player
+`game-enter` narrates arrival at the start once, uncounted, after the player
 confirms the opening: the same `ambience` call a move makes, as a first visit
 with no clues held. It is refused unless the session's only event is `start`,
-so a double confirmation cannot narrate twice. It costs no turn, and its
+so a double confirmation cannot narrate twice. Its
 `move` event carries `role: "enter"` so a replayed transcript does not invent a
 `move to …` line the player never typed.
 
@@ -158,6 +160,6 @@ Contract, prompt, context and provider changes update its tests.
   model; `AI_CALL_LOG` adds full prompts and outputs
   (`docs/ai-configuration.md`).
 - Each AI-narrated event stores the model of its own call in
-  `game_events.model` (a forced endgame is two calls), and the age it was
+  `game_events.model`, and the age it was
   written at in its payload's `reading_age`; the trace pipeline reads both
   from the event, not the session or its profile.

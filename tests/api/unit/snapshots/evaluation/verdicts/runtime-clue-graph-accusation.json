@@ -8,7 +8,7 @@
       "cited": [],
       "verdict": "not_yet"
     },
-    "reply_kind": "missing"
+    "reply_kind": "clarify"
   },
   "narrator_calls": 2,
   "verdicts": [
@@ -37,7 +37,7 @@
           },
           "reply_kind": {
             "expected": "flaw",
-            "actual": "missing"
+            "actual": "clarify"
           }
         },
         "missing_handed": [

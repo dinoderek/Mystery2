@@ -1,7 +1,7 @@
 # The game
 
 A children's text mystery that makes reading and writing a challenge worth
-taking: explore, question, find clues, accuse before time runs out. Player-facing
+taking: explore, question, find clues, accuse, with no time limit. Player-facing
 contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
 
 ## Who is who
@@ -11,7 +11,8 @@ contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
   judges what searches and questions earn, never contradicting the blueprint.
 - **The blueprint** is the case: who did what, why, and where the clues are
   ([clue graph](clue-graph.md)).
-- **The turn budget** (`metadata.time_budget`) bounds the investigation.
+- **The action count** (below) is shown and limits nothing;
+  `metadata.time_budget` is unused in play.
 - **The reading age** is the profile's: chosen at creation, changed in settings
   or by `age <n>` (below), read on every request, and recorded on each narrated
   event. A profile without one is asked for it before its next game.
@@ -22,9 +23,9 @@ The player picks a mystery, each with a line written at their age. The
 opening has a page of its own, with a pointer to the notebook, until a
 keypress or tap; then the narrator describes arrival at the start.
 
-## Commands and what they cost
+## Commands and what they count
 
-| Command | Effect | Turns |
+| Command | Effect | Actions |
 |---|---|---|
 | `move to <place>`, `go <place>` | Arrive somewhere; see who is there | 1 |
 | `search` | Search the place itself | 1 |
@@ -33,17 +34,15 @@ keypress or tap; then the narrator describes arrival at the start.
 | any line while talking | Ask the character | 0 |
 | `bye`, `goodbye`, `see you`, `leave`, `end` | End the conversation | 0 |
 | `accuse` | Open the accusation | 0 |
-| `accuse <who> because <why>`, or a line in it | One accusation, judged | 0 |
-| `back`, `cancel`, `never mind`, `nevermind` | Leave it, spending none | 0 |
+| `accuse <who> because <why>`, or a line in it | A round with the judge | 0 |
+| `back`, `cancel`, `never mind`, `nevermind` | Leave it; spends it once judged | 0 |
 | `notebook`, `n`, `Tab` | Open the case notebook | 0 |
 | `locations`, `characters` | Open the notebook at Places or People | 0 |
 | `age <n>` | Set the reading age, 6 to 11 | 0 |
 | `help` | Help | 0 |
 | `quit`, `exit` | Leave the case | — |
 
-At zero turns, the action that spent the last one still resolves; then the game
-moves into the accusation and stays: `back` is refused, and each failure asks
-again.
+Nothing forces the accusation, and no narration mentions a deadline.
 
 Parsing is strict: an unknown command gets a friendly error and the commands
 possible; `help` always works.
@@ -78,7 +77,7 @@ hidden one, unmentioned until a clue points to it.
 
 - `search` searches the place itself; `search <anything>` searches the spot it
   names, judged with a game master's leeway. Each search gives at most one
-  clue, and a nonsensical one costs no turn.
+  clue, and a nonsensical one is not counted.
 - A hidden spot finds nothing until its clue is held, whatever the words.
 - Once everything is found, searches still narrate but reveal nothing new.
 
@@ -99,14 +98,15 @@ line of reasoning they serve, which would tell the child which are dead ends.
 
 ## The accusation
 
-The investigator says who did it and why, and the engine decides
-([rule](clue-graph.md#accusation)): naming the true culprit wins only with
-the case to back it, the confession or the culprit's conclusion holding on
-what they found, citing one of it. A lucky guess is not a win.
+A conversation with the judge: `accuse` sets the scene; `accuse <who> because
+<why>` is its first round. The judge weighs all of it
+([rule](clue-graph.md#accusation)); a lucky guess is not a win. Otherwise the
+judge argues back: what stands against the case, who is not ruled out, or what
+fact is missing, never confirming a name; or asks who, or why.
 
-A game has three accusations. A failed one spends one, encourages, says what
-is wrong or missing without confirming any name, and returns to exploring. The
-third failure loses the case, with a gentle reveal.
+Of three accusations, `back` after a judged round, or any fourth
+round, spends one. Spending the last loses, with a gentle reveal. Either
+ending says how many actions it took.
 
 ## When a case ends
 

@@ -54,7 +54,7 @@ function addGame(file: string, id: string, outcome: string | null = "solved", st
   const db = openDatabase({ path: file });
   try {
     db.prepare(
-      `insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, time_remaining, outcome,
+      `insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, action_count, outcome,
                                    created_at, updated_at, clue_graph_snapshot)
        values (?, 'player-1', 'case-b', 'explore', 'loc', 5, ?, ?, ?, ?)`,
     ).run(id, outcome, startedAt, startedAt, JSON.stringify({ metadata: { title: "The Second Case" } }));

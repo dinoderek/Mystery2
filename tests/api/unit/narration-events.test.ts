@@ -15,7 +15,7 @@ describe("narration event helpers", () => {
   it("preserves ordered narration parts when reading persisted events", () => {
     const event = readNarrationEvent({
       sequence: 3,
-      event_type: "forced_endgame",
+      event_type: "accuse_start",
       narration: "First line\n\nSecond line",
       narration_parts: [
         createNarrationPart("First line", NARRATOR_SPEAKER),
@@ -224,22 +224,18 @@ describe("narration event helpers", () => {
       action: "move",
       event_category: "move",
       mode: "explore",
-      resulting_mode: "accuse",
-      time_before: 1,
-      time_after: 0,
-      time_consumed: true,
-      forced_endgame: true,
+      resulting_mode: "explore",
+      action_count: 4,
+      counted: true,
       trigger: "player",
       related_sequence: 8,
     })).toEqual({
       action: "move",
       event_category: "move",
       mode: "explore",
-      resulting_mode: "accuse",
-      time_before: 1,
-      time_after: 0,
-      time_consumed: true,
-      forced_endgame: true,
+      resulting_mode: "explore",
+      action_count: 4,
+      counted: true,
       trigger: "player",
       related_sequence: 8,
     });

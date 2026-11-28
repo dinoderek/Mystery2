@@ -67,7 +67,7 @@ export interface Db {
  * always the current end state, and the steps below only exist to carry files
  * that already exist up to it.
  */
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 /**
  * The oldest schema a database is brought forward from. Nothing reads or
@@ -94,6 +94,16 @@ export interface Migration {
  */
 export const MIGRATIONS: ReadonlyArray<Migration> = [
   { to: 8, sql: "alter table game_events add column request_id text" },
+  {
+    // A session counts its actions up from zero: a saved game's count is the
+    // turns its case allowed less the turns it had left.
+    to: 9,
+    sql: `
+      alter table game_sessions add column action_count integer not null default 0;
+      update game_sessions
+        set action_count = max(0, coalesce(json_extract(clue_graph_snapshot, '$.metadata.time_budget'), time_remaining) - time_remaining);
+      alter table game_sessions drop column time_remaining;`,
+  },
 ];
 
 /** A database older than `OLDEST_UPGRADABLE_VERSION`: it is deleted and started again. */

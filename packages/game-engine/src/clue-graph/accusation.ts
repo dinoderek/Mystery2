@@ -1,7 +1,8 @@
-// The accusation on a clue-graph case (`docs/clue-graph.md`, "Accusation").
-// The engine decides it from the graph and the clues held; the narrator only
-// reports who the investigator named and which of their clues they cited, then
-// words what the engine decided. Before the case is resolved the narrator is
+// The accusation on a clue-graph case (`docs/clue-graph.md`, "Accusation"): a
+// conversation with the judge. The engine decides each round from the graph,
+// the clues held and everything the conversation has said; the narrator only
+// reports who this line names and which of their clues it cites, then words
+// what the engine decided as the judge. Before the case is resolved the narrator is
 // given only what the investigator holds; the closing scene gets the truth.
 
 import { ruleMet } from "../../../shared/src/clue-graph-reach.ts";
@@ -13,7 +14,7 @@ import {
   type GraphAccusationOutput,
   type GraphVerdictOutput,
 } from "../ai-contracts.ts";
-import { isLastAccusation } from "../accusations.ts";
+import { CLARIFY, isLastAccusation, openRounds, roundsHeard, ROUNDS_PER_ACCUSATION } from "../accusations.ts";
 import { playOf } from "./history.ts";
 import { currentLeads, notebook, type NotebookEntry } from "./leads.ts";
 import { isLive, searchKey, sourceCharacter, supportedConclusions, type ClueGraphPlay } from "./play.ts";
@@ -25,8 +26,8 @@ export interface AccusationReport {
 }
 
 /**
- * What the engine decided: `win`; `not_yet`, a failure that spends one
- * accusation; `lose`, a failure on the last one.
+ * What the engine decided on a round: `win`; `not_yet`, unproven, the
+ * conversation going on or set aside; `lose`, the last accusation closed unproven.
  */
 export const ACCUSATION_VERDICTS = ["win", "not_yet", "lose"] as const;
 export type AccusationVerdict = (typeof ACCUSATION_VERDICTS)[number];
@@ -85,9 +86,25 @@ export function confessionClues(graph: ClueGraphCase): string[] {
 
 /**
  * The rule. The true culprit named wins when the player holds the confession,
- * or a culprit conclusion holds and they cited one of its clues. Anything else,
- * a right name without support included, is a failure, which loses on the last
- * accusation.
+ * or a culprit conclusion holds and they cited one of its clues. Anything
+ * else, a right name without support included, leaves the case unproven.
+ */
+function proves(graph: ClueGraphCase, play: ClueGraphPlay, report: AccusationReport): boolean {
+  if (report.accused !== culpritOf(graph).character) return false;
+  if (confessionClues(graph).some((id) => isLive(play, id))) return true;
+  const support = new Set(supportingClues(graph, play));
+  return report.cited.some((id) => support.has(id));
+}
+
+/** Whether an unproven round closes the open accusation: the judge has now heard as many as one gets. */
+export function closesAccusation(history: HistoryRow[]): boolean {
+  return roundsHeard(history) + 1 >= ROUNDS_PER_ACCUSATION;
+}
+
+/**
+ * One round of the accusation, decided on everything the conversation has
+ * said (`report` is cumulative): a win, or unproven, which loses only when it
+ * closes the last accusation.
  */
 export function decideAccusation(
   graph: ClueGraphCase,
@@ -95,12 +112,23 @@ export function decideAccusation(
   history: HistoryRow[],
   report: AccusationReport,
 ): AccusationVerdict {
-  if (report.accused === culpritOf(graph).character) {
-    if (confessionClues(graph).some((id) => isLive(play, id))) return "win";
-    const support = new Set(supportingClues(graph, play));
-    if (report.cited.some((id) => support.has(id))) return "win";
-  }
-  return isLastAccusation(history) ? "lose" : "not_yet";
+  if (proves(graph, play, report)) return "win";
+  return closesAccusation(history) && isLastAccusation(history) ? "lose" : "not_yet";
+}
+
+/**
+ * The accusation so far as one report: whoever was last named, this line's
+ * name first, and every clue cited in any of its rounds.
+ */
+export function conversationReport(history: HistoryRow[], report: AccusationReport): AccusationReport {
+  const earlier = openRounds(history)
+    .map((event) => event.payload?.clue_graph_accusation as AccusationReport | undefined)
+    .filter((saved): saved is AccusationReport => saved !== undefined);
+  const named = earlier.map((saved) => saved.accused).filter((id): id is string => id !== null);
+  return {
+    accused: report.accused ?? named.at(-1) ?? null,
+    cited: [...new Set([...earlier.flatMap((saved) => saved.cited), ...report.cited])],
+  };
 }
 
 /** What the engine makes of the narrator's report: the accusation it saves, and the cited clues it dropped as not held. */
@@ -110,9 +138,10 @@ export interface SettledAccusation {
 }
 
 /**
- * Settles a report the game accepted (its accused is in the case, or null): a
- * clue the player does not hold cannot be cited, so it is dropped, and the
- * engine decides on what is left.
+ * Settles a report the game accepted (its accused is in the case, or null):
+ * it joins what the open accusation has already said, a clue the player does
+ * not hold cannot be cited, so it is dropped, and the engine decides on what
+ * is left.
  */
 export function settleAccusation(
   graph: ClueGraphCase,
@@ -120,9 +149,9 @@ export function settleAccusation(
   history: HistoryRow[],
   report: AccusationReport,
 ): SettledAccusation {
-  const cited = report.cited.filter((id) => play.held.includes(id));
   const notHeld = report.cited.filter((id) => !play.held.includes(id));
-  const accusation = { accused: report.accused, cited };
+  const joined = conversationReport(history, { accused: report.accused, cited: report.cited.filter((id) => play.held.includes(id)) });
+  const accusation = { accused: joined.accused, cited: joined.cited.filter((id) => play.held.includes(id)) };
   return { saved: { ...accusation, verdict: decideAccusation(graph, play, history, accusation) }, notHeld };
 }
 
@@ -130,8 +159,10 @@ export function settleAccusation(
 export interface JudgedReport extends SettledAccusation {
   /** The verdict when it ends the case, else null. */
   result: "win" | "lose" | null;
+  /** The round closes the open accusation unproven, spending it, without ending the case. */
+  spent: boolean;
   /** The role that words it, and what its request adds to the report's. */
-  reply: SavedAccusation & { role: ReturnType<typeof accusationRole> };
+  reply: SavedAccusation & { role: ReturnType<typeof accusationRole>; closing: boolean };
   /** The parser for the narrator's wording. */
   parse: (value: unknown) => GraphVerdictOutput;
 }
@@ -145,13 +176,16 @@ export interface JudgedReport extends SettledAccusation {
 export function judgeReport(graph: ClueGraphCase, history: HistoryRow[], report: GraphAccusationOutput): JudgedReport | null {
   const accused = report.accused_character_id;
   if (accused !== null && !Object.hasOwn(graph.characters, accused)) return null;
-  const settled = settleAccusation(graph, playOf(graph, history), history, { accused, cited: report.cited_clue_ids });
+  const play = playOf(graph, history);
+  const settled = settleAccusation(graph, play, history, { accused, cited: report.cited_clue_ids });
   const { verdict } = settled.saved;
   const ended = resolves(verdict);
+  const closing = !ended && closesAccusation(history);
   return {
     ...settled,
     result: ended ? verdict : null,
-    reply: { role: accusationRole(verdict), ...settled.saved },
+    spent: closing,
+    reply: { role: accusationRole(verdict), ...settled.saved, closing },
     parse: ended ? parseGraphEndingOutput : parseGraphAccusationRoundOutput,
   };
 }
@@ -168,7 +202,7 @@ function leadClues(graph: ClueGraphCase, key: string): string[] {
 }
 
 /**
- * The lead a failed accusation points at: of the notebook's leads, the first whose
+ * The lead an unproven round points at: of the notebook's leads, the first whose
  * person or spot holds a clue not yet held on a way to the culprit other than
  * the confession, else the first lead; null when there is none. It names who
  * or where, as every lead does.
@@ -191,15 +225,17 @@ export interface AccusablePerson {
   name: string;
 }
 
-/** The kinds of reply a failed accusation gets, saved as its `reply_kind`. */
-export const REPLY_KINDS = ["flaw", "alternative", "missing"] as const;
+/** The kinds of reply an unproven round gets, saved as its `reply_kind`. */
+export const REPLY_KINDS = ["flaw", "alternative", "missing", CLARIFY] as const;
 
 /** Only the material needed to explain this failed case, never a correctness flag. */
 export type AccusationReply =
   | { kind: "flaw"; cleared_by: NotebookEntry[] }
   | { kind: "flaw"; retracted: Array<{ statement: NotebookEntry; taken_back_by: string }> }
   | { kind: "alternative"; people: AccusablePerson[]; lead: string | null }
-  | { kind: "missing"; fact_kind: string; lead: string | null };
+  | { kind: "missing"; fact_kind: string; lead: string | null }
+  /** Nothing to judge yet: the investigator has not said who (`who`), or what shows it (`why`). */
+  | { kind: typeof CLARIFY; need: "who" | "why" };
 
 /** Choose the closest unfinished non-confession branch, preserving authored order on ties. */
 function missingOnRoute(graph: ClueGraphCase, play: ClueGraphPlay, rule: ClueGraphRule): string[] {
@@ -254,8 +290,13 @@ function alternativePeople(graph: ClueGraphCase, play: ClueGraphPlay, report: Ac
     .map(([id, person]) => ({ id, name: person.name }));
 }
 
-/** Flaws take priority; alternatives follow the graph's elimination routes. */
+/**
+ * Who comes first: with nobody named there is nothing to judge. Then flaws;
+ * then, with nothing cited, the question what shows it; then alternatives,
+ * which follow the graph's elimination routes; else what is missing.
+ */
 export function accusationReply(graph: ClueGraphCase, play: ClueGraphPlay, report: AccusationReport): AccusationReply {
+  if (report.accused === null) return { kind: CLARIFY, need: "who" };
   const entries = notebook(graph, play);
   const cited = report.cited.filter((id) => play.held.includes(id));
   const retracted = entries.filter((entry) => entry.taken_back && cited.includes(entry.id))
@@ -268,8 +309,9 @@ export function accusationReply(graph: ClueGraphCase, play: ClueGraphPlay, repor
       supportOf(graph, conclusion.rule, (id) => isLive(play, id), clearing);
   }
   if (clearing.size) return { kind: "flaw", cleared_by: entries.filter((entry) => clearing.has(entry.id)) };
+  if (!cited.length) return { kind: CLARIFY, need: "why" };
 
-  if (report.accused !== null && report.accused !== culpritOf(graph).character && cited.length) {
+  if (report.accused !== culpritOf(graph).character) {
     const people = alternativePeople(graph, play, { ...report, cited });
     const toward = new Set(Object.values(graph.conclusions).filter((conclusion) => people.some((person) => person.id === conclusion.clears))
       .flatMap((conclusion) => [...relevantClues(graph, conclusion.rule)]));
@@ -295,6 +337,8 @@ export interface GraphEnding {
   motive: string;
   /** On a win, the held clues that showed it: the confession, or the supporting clues cited. */
   showed_it: string[];
+  /** How many actions the case took (`docs/game.md`, "Commands and what they count"). */
+  action_count: number;
 }
 
 /**
@@ -307,6 +351,8 @@ export interface GraphVerdictContext extends GraphAccusationContext {
   /** Before resolution: the reported name and the engine's reply material. Held contains only citations. */
   accused?: string | null;
   reply?: AccusationReply;
+  /** Before resolution: this is the judge's last answer on the open accusation, which it sets aside. */
+  closing?: boolean;
   /** Set only once the case is resolved. */
   ending?: GraphEnding;
 }
@@ -323,7 +369,7 @@ export function verdictContext(
   play: ClueGraphPlay,
   verdict: AccusationVerdict,
   report: AccusationReport = { accused: null, cited: [] },
-  turnsSpent = false,
+  { closing = false, actionCount = 0 }: { closing?: boolean; actionCount?: number } = {},
 ): GraphVerdictContext {
   const { accused, cited } = report;
   const base = accusationContext(graph, play);
@@ -333,8 +379,8 @@ export function verdictContext(
       people: base.people.filter((person) => person.id === accused),
       held: base.held.filter((entry) => cited.includes(entry.id)),
       accused,
-      // Out of turns there is no more looking, so a lead could not be followed.
-      reply: turnsSpent && "lead" in reply ? { ...reply, lead: null } : reply,
+      reply,
+      closing,
     };
   }
   const { conclusion, character } = culpritOf(graph);
@@ -350,6 +396,7 @@ export function verdictContext(
       timeline: graph.truth.timeline,
       motive: graph.truth.motive,
       showed_it: verdict === "win" ? showed : [],
+      action_count: actionCount,
     },
   };
 }
@@ -359,14 +406,14 @@ export function resolves(verdict: AccusationVerdict): verdict is "win" | "lose" 
   return verdict === "win" || verdict === "lose";
 }
 
-/** The role that words a decided accusation: the closing scene, or the failure's reply. */
+/** The role that words a decided round: the closing scene, or the judge's reply. */
 function accusationRole(verdict: AccusationVerdict): "graph_ending" | "graph_accusation_round" {
   return resolves(verdict) ? "graph_ending" : "graph_accusation_round";
 }
 
-/** The kind of reply a failure's context hands the narrator, as its event saves it. */
+/** The kind of reply an unproven round's context hands the narrator, as its event saves it. */
 export function replyKindOf(context: { graph_accusation_context?: unknown }): AccusationReply["kind"] {
   const reply = (context.graph_accusation_context as GraphVerdictContext | undefined)?.reply;
-  if (!reply) throw new Error("a failed accusation's context carries no reply");
+  if (!reply) throw new Error("an unproven round's context carries no reply");
   return reply.kind;
 }

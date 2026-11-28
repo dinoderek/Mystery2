@@ -211,7 +211,7 @@ describe("the runtime harness on a clue-graph case", () => {
 
   it("replays a clue-graph talk, line and search through the graph roles, and labels them as the game saves them", async () => {
     const { blueprint } = await readBlueprint(GREENHOUSE_FILE, ROOT);
-    const given = { mode: "explore", location_id: "potting_shed", time_remaining: 8 };
+    const given = { mode: "explore", location_id: "potting_shed", action_count: 8 };
     expect(resolveRoleName("talk", given, { type: "talk", character_id: "toby" }, blueprint, [])).toBe("graph_talk");
     expect(resolveRoleName("ask", { ...given, mode: "talk", talk_character_id: "toby" }, { type: "ask", player_input: "Hi" }, blueprint, [])).toBe("graph_talk");
     expect(resolveRoleName("search", given, { type: "search", search_query: "the pegs" }, blueprint, [])).toBe("search");
@@ -255,7 +255,7 @@ describe("the runtime harness on a clue-graph case", () => {
       const gameId = seedSessionWithHistory({
         databaseFile,
         blueprint,
-        given: { mode: "explore", location_id: "greenhouse", time_remaining: 12, history: [] },
+        given: { mode: "explore", location_id: "greenhouse", action_count: 12, history: [] },
         aiProfile: "mock",
         playerName: "seeded",
       });

@@ -53,7 +53,7 @@ function newSession(playerId: string): NewGameSession {
     ai_profile_id: "default",
     mode: "explore",
     current_location_id: "loc_hall",
-    time_remaining: 20,
+    action_count: 20,
   };
 }
 
@@ -89,7 +89,7 @@ describe("local database client", () => {
   });
 
   it("creates a fresh database at the current version, holding the AI choice as one value", () => {
-    expect(SCHEMA_VERSION).toBe(8);
+    expect(SCHEMA_VERSION).toBe(9);
     expect(db.prepare("pragma user_version").get()).toEqual({ user_version: SCHEMA_VERSION });
     expect(
       db.prepare("pragma table_info(app_settings)").all().map((column) => column.name),
@@ -111,9 +111,12 @@ describe("local database client", () => {
     expect(createPlayerStore(db).list().map((p) => p.name)).toEqual(["Ada"]);
   });
 
-  it("keeps no MSF snapshot on a session, and one migration to run", () => {
-    expect(db.prepare("pragma table_info(game_sessions)").all().map((column) => column.name)).not.toContain("msf_snapshot");
-    expect(MIGRATIONS.map((migration) => migration.to)).toEqual([8]);
+  it("keeps no MSF snapshot and no time left on a session, and two migrations to run", () => {
+    const columns = db.prepare("pragma table_info(game_sessions)").all().map((column) => column.name);
+    expect(columns).not.toContain("msf_snapshot");
+    expect(columns).not.toContain("time_remaining");
+    expect(columns).toContain("action_count");
+    expect(MIGRATIONS.map((migration) => migration.to)).toEqual([8, 9]);
   });
 
   it("applies the connection pragmas the schema depends on", () => {
@@ -166,7 +169,7 @@ create table game_sessions (
     mode                      text not null,
     current_location_id       text not null,
     current_talk_character_id text,
-    time_remaining            integer not null,
+    action_count            integer not null,
     discovered_clues          text not null default '[]',
     outcome                   text,
     created_at                text not null,
@@ -294,12 +297,26 @@ function shapeOf(database: Db): unknown {
   }));
 }
 
+/** A session table's column for the time left, where versions before 9 kept it, in place of the action count. */
+const TIME_LEFT_COLUMN = `
+  alter table game_sessions drop column action_count;
+  alter table game_sessions add column time_remaining integer not null default 0;`;
+
+/** A database as version 8 left it: the current one with the time left in place of the action count. */
+function versionEight(dir: string): string {
+  const file = path.join(tempDir, dir, "game.db");
+  const earlier = openDatabase({ path: file });
+  earlier.exec(`${TIME_LEFT_COLUMN} pragma user_version = 8;`);
+  earlier.close();
+  return file;
+}
+
 describe("the step to schema version 8", () => {
-  /** A database as version 7 left it: the current one without the event's request id. */
+  /** A database as version 7 left it: version 8 without the event's request id. */
   function versionSeven(): string {
     const file = path.join(tempDir, "v7", "game.db");
     const earlier = openDatabase({ path: file });
-    earlier.exec("alter table game_events drop column request_id; pragma user_version = 7;");
+    earlier.exec(`alter table game_events drop column request_id; ${TIME_LEFT_COLUMN} pragma user_version = 7;`);
     earlier.close();
     return file;
   }
@@ -326,6 +343,39 @@ describe("the step to schema version 8", () => {
 
   it("leaves an upgraded database the shape of a fresh one", () => {
     const upgraded = openDatabase({ path: versionSeven() });
+    try {
+      expect(shapeOf(upgraded)).toEqual(shapeOf(db));
+    } finally {
+      upgraded.close();
+    }
+  });
+});
+
+describe("the step to schema version 9", () => {
+  it("gives each saved game the actions it has taken: its case's turns less those it had left", () => {
+    const file = versionEight("v8");
+    const raw = new (createRequire(import.meta.url)("better-sqlite3"))(file);
+    raw.exec(`
+      insert into players (id, name, created_at, updated_at) values ('p1', 'Ada', 'now', 'now');
+      insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, time_remaining, created_at, updated_at, clue_graph_snapshot)
+        values ('played', 'p1', 'b', 'explore', 'loc', 3, 'now', 'now', '{"metadata":{"time_budget":12}}'),
+               ('no-snapshot', 'p1', 'b', 'accuse', 'loc', 4, 'now', 'now', null);`);
+    raw.close();
+
+    const upgraded = openDatabase({ path: file });
+    try {
+      expect(upgraded.prepare("pragma user_version").get()).toEqual({ user_version: SCHEMA_VERSION });
+      expect(upgraded.prepare("select id, mode, action_count from game_sessions order by id").all()).toEqual([
+        { id: "no-snapshot", mode: "accuse", action_count: 0 },
+        { id: "played", mode: "explore", action_count: 9 },
+      ]);
+    } finally {
+      upgraded.close();
+    }
+  });
+
+  it("leaves an upgraded database the shape of a fresh one", () => {
+    const upgraded = openDatabase({ path: versionEight("v8-shape") });
     try {
       expect(shapeOf(upgraded)).toEqual(shapeOf(db));
     } finally {
@@ -469,7 +519,7 @@ describe("session store", () => {
       mode: "explore",
       current_location_id: "loc_hall",
       current_talk_character_id: null,
-      time_remaining: 20,
+      action_count: 20,
       discovered_clues: [],
       outcome: null,
     });
@@ -479,7 +529,7 @@ describe("session store", () => {
       mode: "talk",
       current_talk_character_id: "char_mara",
       discovered_clues: ["clue_a", "clue_b"],
-      time_remaining: 18,
+      action_count: 18,
       updated_at: "2026-06-01T10:00:00.000Z",
     });
 
@@ -487,7 +537,7 @@ describe("session store", () => {
       mode: "talk",
       current_talk_character_id: "char_mara",
       discovered_clues: ["clue_a", "clue_b"],
-      time_remaining: 18,
+      action_count: 18,
       updated_at: "2026-06-01T10:00:00.000Z",
       // untouched by the patch
       current_location_id: "loc_hall",

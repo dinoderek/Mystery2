@@ -82,7 +82,7 @@ export function buildAgeGuidance(role: AIPromptKey, readingAge: number): string 
 
 // Narrating roles share the same voice and limits on what they can make up.
 const DIALOGUE = "- Characters always speak in direct first-person dialogue with brief action beats.";
-// A failed accusation and the ending have no one speaking but the
+// The judge's rounds and the ending have no one speaking but the
 // narrator. Told the dialogue rule there, the model quotes its own words and
 // gives them to the investigator ("you say warmly"), so it is replaced. The
 // ending retells the account, where a character's words may matter as said.
@@ -99,6 +99,7 @@ const NARRATION_STYLE = [
   "- Prefer concrete, sensory detail over summary; one vivid touch beats three vague ones.",
   DIALOGUE,
   "- Never mention game mechanics, prompts, JSON, or that you are an AI.",
+  "- The investigation has no deadline: never say that time is short, running out or up, or hurry the investigator.",
   "- Use only the characters, places and facts you are given. Each is a fact to put in your own words, keeping every name, time, place and object. Choose pronouns from each character's sex, never by guessing.",
 ].join("\n");
 const INVENTION = [
@@ -146,8 +147,6 @@ Return JSON:
 
 Task:
 - Frame a dramatic accusation scene and ask for the player's accusation.
-- If the accusation is forced by time pressure, make that urgency explicit.
-- Context to incorporate when relevant: {{forced_context}}
 - The people listed in accusation_start_context.characters are the only
   characters in this mystery. Use only those names.
 - End the narration with one short, direct question asking who they accuse and

@@ -2,7 +2,6 @@
   "game_id": "case",
   "role_name": "graph_accusation_round",
   "mode": "accuse",
-  "forced_by_timeout": false,
   "location_id": "thorne_garden",
   "character_id": null,
   "player_input": "It was Toby.",
@@ -23,9 +22,9 @@
     "held": [],
     "accused": "toby",
     "reply": {
-      "kind": "missing",
-      "fact_kind": "something you can see or touch that links someone to what happened",
-      "lead": "You have not talked to Ms. Hale yet."
-    }
+      "kind": "clarify",
+      "need": "why"
+    },
+    "closing": false
   }
 }

@@ -12,6 +12,7 @@ import { createAIProviderFromProfile, type AIProvider } from "../../../packages/
 import type { EngineAIProfile, EngineContext } from "../../../packages/game-engine/src/context.ts";
 import { createLocalEngine, type LocalEngine } from "../../../packages/game-engine/src/context-local.ts";
 import { RetriableAIError, SaveConflictError } from "../../../packages/game-engine/src/errors.ts";
+import { ROUNDS_PER_ACCUSATION } from "../../../packages/game-engine/src/accusations.ts";
 import { playTurn, type TurnOptions } from "../../../packages/game-engine/src/turn/play-turn.ts";
 import { NARRATOR_SPEAKER } from "../../testkit/src/fixtures.ts";
 import { MOCK_CASE_ID, readMockCaseGraph } from "../../testkit/src/mock-case.ts";
@@ -69,7 +70,7 @@ async function startGame() {
       ai_profile_id: "default",
       mode: "explore",
       current_location_id: "loc-kitchen",
-      time_remaining: 10,
+      action_count: 0,
       clue_graph_snapshot: readMockCaseGraph(),
     },
     events: [
@@ -184,12 +185,12 @@ describe("playTurn, for a line that plays nothing", () => {
 });
 
 describe("playTurn, for each action", () => {
-  it("moves: a turn spent, the place changed, the line stored as typed", async () => {
+  it("moves: an action counted, the place changed, the line stored as typed", async () => {
     const answer = await playAction("  go to the Living Room  ");
 
     expect(answer.state).toEqual({
       mode: "explore",
-      time_remaining: 9,
+      action_count: 1,
       accusations_left: 3,
       location: "loc-living-room",
       current_talk_character: null,
@@ -204,57 +205,70 @@ describe("playTurn, for each action", () => {
       ],
     });
     expect(storedEvents().at(-1)).toMatchObject({ sequence: 2, event_type: "move", payload: { input: "go to the Living Room" } });
-    expect(await ctx.sessions.getById(gameId)).toMatchObject({ current_location_id: "loc-living-room", time_remaining: 9 });
+    expect(await ctx.sessions.getById(gameId)).toMatchObject({ current_location_id: "loc-living-room", action_count: 1 });
   });
 
-  it("searches: the clue found is recorded and costs a turn", async () => {
+  it("searches: the clue found is recorded and the search counted", async () => {
     const answer = await playAction("search");
 
-    expect(answer.state.time_remaining).toBe(9);
+    expect(answer.state.action_count).toBe(1);
     expect(answer.revealed_clues).toEqual([
       expect.objectContaining({ id: "clue_crumbs", source: "search", origin: expect.objectContaining({ kind: "location", location_id: "loc-kitchen" }) }),
     ]);
     expect((await ctx.sessions.getById(gameId))?.discovered_clues).toEqual(["clue_crumbs"]);
   });
 
-  it("talks, asks and says goodbye: only walking up costs a turn", async () => {
+  it("talks, asks and says goodbye: only walking up is counted", async () => {
     const talk = await playAction("talk to Alice");
-    expect(talk.state).toMatchObject({ mode: "talk", time_remaining: 9, current_talk_character: "char-alice" });
+    expect(talk.state).toMatchObject({ mode: "talk", action_count: 1, current_talk_character: "char-alice" });
 
     const ask = await playAction("Where were you at noon?");
-    expect(ask.state).toMatchObject({ mode: "talk", time_remaining: 9 });
+    expect(ask.state).toMatchObject({ mode: "talk", action_count: 1 });
     expect(ask.events[0]).toMatchObject({ event_type: "ask", payload: { player_input: "Where were you at noon?", input: "Where were you at noon?" } });
     expect(ask.revealed_clues.map((clue) => [clue.id, clue.source])).toEqual([["alice_noon", "talk"]]);
 
     const bye = await playAction("bye");
-    expect(bye.state).toMatchObject({ mode: "explore", time_remaining: 9, current_talk_character: null });
+    expect(bye.state).toMatchObject({ mode: "explore", action_count: 1, current_talk_character: null });
     expect(bye.events[0]).toMatchObject({ event_type: "end_talk", payload: { input: "bye" } });
   });
 
-  it("accuses: the scene, back for nothing, a failure that spends one and returns to exploring, then a win", async () => {
+  it("accuses: the scene, back for nothing, a conversation the judge keeps open, back that spends it, then a win", async () => {
     const start = await playAction("accuse");
     expect(start.events[0].event_type).toBe("accuse_start");
     expect(start.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
 
     const back = await playAction("back");
     expect(back.events[0]).toMatchObject({ event_type: "accuse_back", payload: { input: "back" } });
-    expect(back.state).toMatchObject({ mode: "explore", time_remaining: 10, accusations_left: 3 });
+    expect(back.state).toMatchObject({ mode: "explore", action_count: 0, accusations_left: 3 });
 
+    // Nothing cited: the judge asks what shows it, judging nothing, so going back is still free.
     await playAction("accuse");
-    const failed = await playAction("Maybe it was Bob?");
-    expect(failed.events[0]).toMatchObject({
+    const asked = await playAction("Maybe it was Bob?");
+    expect(asked.events[0]).toMatchObject({
       event_type: "accuse_failed",
-      payload: { player_reasoning: "Maybe it was Bob?", judge_result: "continue", reply_kind: "missing" },
+      payload: { player_reasoning: "Maybe it was Bob?", judge_result: "continue", reply_kind: "clarify", spent: false },
     });
-    expect(failed.result).toBeNull();
-    expect(failed.state).toMatchObject({ mode: "explore", time_remaining: 10, accusations_left: 2 });
+    expect(asked.result).toBeNull();
+    expect(asked.state).toMatchObject({ mode: "accuse", action_count: 0, accusations_left: 3 });
+    expect((await playAction("back")).state).toMatchObject({ mode: "explore", accusations_left: 3 });
 
     // One route to the culprit: the empty jar, and the score sheet that clears Bob.
-    const searched = await playAction("search the pantry shelf");
-    expect(searched.state).toMatchObject({ mode: "explore", accusations_left: 2 });
+    await playAction("search the pantry shelf");
+    // A line typed with `accuse` is the conversation's first round.
+    const argued = await playAction("accuse Bob, because of the empty cookie jar.");
+    expect(argued.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { spent: false } });
+    expect(argued.events[0].payload?.reply_kind).not.toBe("clarify");
+    expect(argued.events[0].narration_parts.at(-1)?.text).toContain('Type "back" to investigate more: that uses up this accusation.');
+    expect(argued.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+    // The judge holds the conversation together: Bob still stands accused on the jar.
+    const more = await playAction("He was hungry.");
+    expect(more.events[0].payload).toMatchObject({ clue_graph_accusation: { accused: "char-bob", cited: ["clue_jar"] } });
+    const spentBack = await playAction("back");
+    expect(spentBack.events[0]).toMatchObject({ event_type: "accuse_back", payload: { spent: true } });
+    expect(spentBack.state).toMatchObject({ mode: "explore", accusations_left: 2 });
+
     await playAction("go to the Living Room");
     await playAction("search");
-
     const verdict = await playAction("accuse Alice, because of the empty cookie jar.");
     expect(verdict.events[0]).toMatchObject({ event_type: "accuse_resolved", payload: { judge_result: "win" } });
     expect(verdict.result).toBe("win");
@@ -262,21 +276,29 @@ describe("playTurn, for each action", () => {
     expect((await ctx.sessions.getById(gameId))?.outcome).toBe("win");
   });
 
-  it("ends the case lost on the third failure, each accusation judged once", async () => {
-    const first = await playAction("accuse Bob because he was here");
-    expect(first.events.map((event) => event.event_type)).toEqual(["accuse_failed"]);
-    expect(first.state).toMatchObject({ mode: "explore", accusations_left: 2 });
-    expect((await playAction("accuse Bob, again")).state).toMatchObject({ mode: "explore", accusations_left: 1 });
-
-    const last = await playAction("accuse Bob for the last time");
-    expect(last.events[0]).toMatchObject({ event_type: "accuse_resolved", payload: { judge_result: "lose" } });
+  it("ends the case lost when the last accusation closes unproven", async () => {
+    await playAction("search the pantry shelf");
+    for (const left of [2, 1]) {
+      expect((await playAction("accuse Bob because of the empty cookie jar")).state).toMatchObject({ mode: "accuse", accusations_left: left + 1 });
+      expect((await playAction("back")).state).toMatchObject({ mode: "explore", accusations_left: left });
+    }
+    const final = await playAction("accuse Bob because of the empty cookie jar");
+    expect(final.events[0].narration_parts.at(-1)?.text).toContain('This is your last accusation.');
+    const last = await playAction("never mind");
+    expect(last.events[0]).toMatchObject({
+      event_type: "accuse_resolved",
+      payload: { judge_result: "lose", role: "graph_ending", player_reasoning: "never mind", closed_by: "back" },
+    });
     expect(last.result).toBe("lose");
     expect(last.state).toMatchObject({ mode: "ended", accusations_left: 0 });
-    expect(storedEvents().map((event) => event.event_type)).toEqual(["start", "accuse_failed", "accuse_failed", "accuse_resolved"]);
+    expect(storedEvents().map((event) => event.event_type)).toEqual([
+      "start", "search", "accuse_failed", "accuse_back", "accuse_failed", "accuse_back", "accuse_failed", "accuse_resolved",
+    ]);
   });
 
-  it("out of turns, refuses the way back and asks again after each failure", async () => {
-    await ctx.sessions.update(gameId, { mode: "accuse", time_remaining: 0 });
+  it("never forces the accusation: however many actions, back works and the round limit closes it back to exploring", async () => {
+    await playAction("search the pantry shelf");
+    await ctx.sessions.update(gameId, { action_count: 40 });
     const judged: Array<Record<string, unknown>> = [];
     const watching = (profile: EngineAIProfile): AIProvider => {
       const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
@@ -293,29 +315,24 @@ describe("playTurn, for each action", () => {
       };
     };
 
-    expect(await play("back")).toMatchObject({ kind: "refused", reason: "no-way-back" });
-    const failed = await playAction("It was Bob", { createProvider: watching });
-    // The narrator is told there is no more looking, and that this is not yet the last accusation.
-    expect(judged[0]).toMatchObject({ role: "graph_accusation_round", forced_by_timeout: true });
-    expect(failed.events[0].event_type).toBe("accuse_failed");
-    expect(failed.state).toMatchObject({ mode: "accuse", time_remaining: 0, accusations_left: 2 });
-    expect(await play("never mind")).toMatchObject({ kind: "refused", reason: "no-way-back" });
-    expect((await playAction("It was Bob, truly")).state).toMatchObject({ mode: "accuse", accusations_left: 1 });
-    expect((await playAction("Bob!", { createProvider: watching })).result).toBe("lose");
-    expect(judged[1]).toMatchObject({ role: "graph_ending" });
-  });
+    const moved = await playAction("move to living room");
+    expect(moved.state).toMatchObject({ mode: "explore", action_count: 41 });
+    expect(moved.events.map((event) => event.event_type)).toEqual(["move"]);
+    await playAction("accuse");
+    expect((await playAction("back")).state).toMatchObject({ mode: "explore", action_count: 41 });
 
-  it("forces the accusation when the last turn is spent, in the same save", async () => {
-    await ctx.sessions.update(gameId, { time_remaining: 1 });
-
-    const answer = await playAction("move to living room");
-
-    expect(answer.state).toMatchObject({ mode: "accuse", time_remaining: 0 });
-    expect(answer.events.map((event) => [event.sequence, event.event_type])).toEqual([
-      [2, "move"],
-      [3, "forced_endgame"],
-    ]);
-    expect(storedEvents().map((event) => event.event_type)).toEqual(["start", "move", "forced_endgame"]);
+    const first = await playAction("accuse Bob, because of the empty cookie jar", { createProvider: watching });
+    expect(judged[0]).toMatchObject({ role: "graph_accusation_round", graph_accusation_context: { closing: false } });
+    expect(judged[0]).not.toHaveProperty("forced_by_timeout");
+    expect(first.state).toMatchObject({ mode: "accuse", action_count: 41, accusations_left: 3 });
+    for (let round = 2; round < ROUNDS_PER_ACCUSATION; round += 1) {
+      expect((await playAction("It was Bob")).state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+    }
+    const closed = await playAction("It was Bob", { createProvider: watching });
+    expect(judged.at(-1)).toMatchObject({ graph_accusation_context: { closing: true } });
+    expect(closed.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { spent: true } });
+    expect(closed.events[0].narration_parts.at(-1)?.text).toBe("That accusation is used up. You have 2 accusations left. Back to investigating.");
+    expect(closed.state).toMatchObject({ mode: "explore", action_count: 41, accusations_left: 2 });
   });
 });
 
@@ -390,7 +407,7 @@ describe("playTurn, when it cannot finish", () => {
     const refused = results.find((result) => result.status === "rejected") as PromiseRejectedResult;
     expect(refused.reason).toBeInstanceOf(SaveConflictError);
     expect(storedEvents().map((event) => event.sequence)).toEqual([1, 2]);
-    expect((await ctx.sessions.getById(gameId))?.time_remaining).toBe(9);
+    expect((await ctx.sessions.getById(gameId))?.action_count).toBe(1);
   });
 
   it("refuses a game the player cannot see", async () => {

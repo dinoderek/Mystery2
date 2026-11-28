@@ -130,7 +130,7 @@ const askCase: TurnCase = {
     mode: "talk",
     location_id: "loc-kitchen",
     talk_character_id: "char-alice",
-    time_remaining: 7,
+    action_count: 7,
     discovered_clues: ["clue_crumbs"],
     history: [
       { event_type: "talk", narration: "You step closer.", payload: { character_id: "char-alice" } },
@@ -177,7 +177,7 @@ describe("replaying through a throwaway server", () => {
       mode: "talk",
       current_location_id: "loc-kitchen",
       current_talk_character_id: "char-alice",
-      time_remaining: 7,
+      action_count: 7,
     });
     // The clue graph plays from its snapshot, seeded as game-start would save it.
     expect(JSON.parse(String(session.clue_graph_snapshot))).toEqual(blueprint.clue_graph);
@@ -391,7 +391,7 @@ describe("seedSessionWithHistory", () => {
   it("names the profile it could not find", () => {
     const databaseFile = path.join(scratch, "empty", "game.db");
     expect(() =>
-      seedSessionWithHistory({ databaseFile, blueprint, given: { mode: "explore", location_id: "l", time_remaining: 1 }, aiProfile: "mock", playerName: "ghost" }),
+      seedSessionWithHistory({ databaseFile, blueprint, given: { mode: "explore", location_id: "l", action_count: 1 }, aiProfile: "mock", playerName: "ghost" }),
     ).toThrow(/no profile named ghost/);
   });
 });

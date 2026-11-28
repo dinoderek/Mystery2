@@ -4,7 +4,7 @@
  * A trace (from `judge game` or the trace extractor) bundles the full
  * blueprint, the final session and the ordered event stream. Every event's
  * payload self-describes the exact state it was generated from
- * (diagnostics.mode, diagnostics.time_before, location_id, character_id,
+ * (diagnostics.mode, diagnostics.action_count, location_id, character_id,
  * player_input, revealed_clue_ids), so each target event becomes one case:
  *
  *   given  = that pre-event state and ALL prior events as fixed history
@@ -64,8 +64,9 @@ export function actionForEvent(event: Pick<TraceEvent, "event_type" | "payload">
     case "start": return { type: "start" };
     case "end_talk": return { type: "end_talk" };
     case "accuse_start": return { type: "accuse" };
-    case "accuse_failed":
-    case "accuse_resolved": return { type: "accuse", player_reasoning: p.player_reasoning };
+    case "accuse_failed": return { type: "accuse", player_reasoning: p.player_reasoning };
+    // A loss by `back` on the last accusation is no round of it: nothing replays it.
+    case "accuse_resolved": return p.closed_by === "back" ? null : { type: "accuse", player_reasoning: p.player_reasoning };
     default: return null;
   }
 }
@@ -88,7 +89,8 @@ export function buildCase(event: TraceEvent, priorEvents: TraceEvent[], blueprin
     mode: (diag.mode as string | undefined) ?? "explore",
     location_id: (p.location_id ?? place?.location_id ?? place?.destination_id ?? place?.destination) as string | undefined,
     ...(p.character_id ? { talk_character_id: p.character_id as string } : {}),
-    time_remaining: ((diag.time_before ?? p.time_remaining ?? 0) as number),
+    // The count before this event: the one after it, less the action it counted.
+    action_count: Math.max(0, ((diag.action_count ?? 0) as number) - (diag.counted === true ? 1 : 0)),
     history: priorEvents.map(toFragment),
   };
   return {

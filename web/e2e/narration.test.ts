@@ -254,7 +254,7 @@ test.describe('US2/US3 - Narration Rendering', () => {
               game_id: '00000000-0000-0000-0000-000000000001',
               blueprint_id: '00000000-0000-0000-0000-000000000002',
               mystery_title: 'B1',
-              time_remaining: 4,
+              action_count: 4,
               last_played_at: '2026-03-16T10:00:00.000Z',
               created_at: '2026-03-16T09:00:00.000Z',
             }),

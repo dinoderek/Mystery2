@@ -33,12 +33,12 @@ export async function playScriptedGame(options: PlayOptions): Promise<Screen> {
     body: JSON.stringify({ blueprint_id: blueprintId }),
   });
   const gameId = started.game_id as string;
-  const state = started.state as StartState & { time_remaining: number };
+  const state = started.state as StartState & { action_count: number };
 
   const screen = new Screen({
     mysteryTitle: blueprint.title,
     mode: state.mode,
-    time_remaining: state.time_remaining,
+    action_count: state.action_count,
     events: (started.narration_events as Array<{ event_type: string; narration_parts: never[] }>).map((event) => ({
       event_type: event.event_type,
       narration_parts: event.narration_parts,

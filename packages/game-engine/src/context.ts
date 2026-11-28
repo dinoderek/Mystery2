@@ -37,7 +37,7 @@ export interface GameSessionRow {
   mode: GameMode;
   current_location_id: string;
   current_talk_character_id: string | null;
-  time_remaining: number;
+  action_count: number;
   discovered_clues: string[];
   outcome: string | null;
   created_at: string;
@@ -50,7 +50,7 @@ export interface GameSessionSummaryRow {
   id: string;
   blueprint_id: string;
   mode: GameMode;
-  time_remaining: number;
+  action_count: number;
   outcome: string | null;
   created_at: string;
   updated_at: string;
@@ -63,7 +63,7 @@ export interface NewGameSession {
   ai_profile_id: string;
   mode: GameMode;
   current_location_id: string;
-  time_remaining: number;
+  action_count: number;
 }
 
 /**
@@ -74,7 +74,7 @@ export interface GameSessionPatch {
   mode?: GameMode;
   current_location_id?: string;
   current_talk_character_id?: string | null;
-  time_remaining?: number;
+  action_count?: number;
   discovered_clues?: string[];
   outcome?: string | null;
   updated_at?: string;

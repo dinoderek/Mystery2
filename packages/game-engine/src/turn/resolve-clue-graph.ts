@@ -160,15 +160,11 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
       action: "talk",
       mode: session.mode,
     },
-    costs_turn: true,
+    counts_action: true,
     resulting_mode: "talk",
     patch: { current_talk_character_id: character.id, discovered_clues: discoveredAfter(game, kept) },
     revealed_clues: recordsFor(game, step),
     result: null,
-    endgame: {
-      scene_summary: `The investigator approached ${character.first_name} to talk, and that last moment used up all remaining time.`,
-      payload: { character_id: character.id, character_name: character.first_name, location_id: session.current_location_id },
-    },
   };
 }
 
@@ -272,12 +268,11 @@ export async function resolveGraphLine(
       action: "ask",
       mode: session.mode,
     },
-    costs_turn: false,
+    counts_action: false,
     resulting_mode: "talk",
     patch: { discovered_clues: discoveredAfter(game, kept) },
     revealed_clues: accepted ? recordsFor(game, accepted.step) : [],
     result: null,
-    endgame: null,
   };
 }
 
@@ -287,7 +282,7 @@ const NO_SPOT = "";
 /**
  * The search event to fold, from the narrator's report: the spot the engine
  * resolved, or for words that name no spot, the candidate the narrator chose.
- * Words that name nothing and find nothing search `NO_SPOT`: no clue, a turn spent.
+ * Words that name nothing and find nothing search `NO_SPOT`: no clue, the search counted.
  */
 function searchEvent(
   runtime: TurnRuntime,
@@ -356,7 +351,7 @@ export async function resolveGraphSearch(game: TurnGame, runtime: TurnRuntime, q
         revealed_clue_text: clueId ? lineOf(graph, accepted!.step.play, clueId) : null,
         revealed_clue_ids: kept,
         revealed_off_script: [],
-        costs_turn: event !== null,
+        counts_action: event !== null,
         input_understood: output.input_understood,
         speaker: NARRATOR_SPEAKER,
         ...(event ? { clue_graph: event } : {}),
@@ -366,14 +361,10 @@ export async function resolveGraphSearch(game: TurnGame, runtime: TurnRuntime, q
       action: "search",
       mode: session.mode,
     },
-    costs_turn: event !== null,
+    counts_action: event !== null,
     resulting_mode: session.mode,
     patch: { current_talk_character_id: null, discovered_clues: discoveredAfter(game, kept) },
     revealed_clues: accepted ? recordsFor(game, accepted.step) : [],
     result: null,
-    endgame: {
-      scene_summary: `The investigator just searched ${place.name}, and this action exhausted the remaining time.`,
-      payload: { location_id: play.at, location_name: place.name },
-    },
   };
 }

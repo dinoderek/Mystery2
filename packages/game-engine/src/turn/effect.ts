@@ -1,36 +1,28 @@
-// What a resolved action does to the game: the turn it spends, the accusation
-// that running out of turns forces, the session change and the events to save.
+// What a resolved action does to the game: the action it counts, the session
+// change and the events to save.
 // Pure: it takes data and returns data, so every rule here is unit-tested.
 
 import type { TurnState } from "../../../shared/src/mystery-api-contracts.ts";
 import { accusationsLeft } from "../accusations.ts";
 import type { GameEventRow, GameSessionPatch, GameSessionRow, SaveEvent } from "../context.ts";
-import { forcedEndgameEvent } from "../forced-endgame.ts";
 import {
   buildNarrationEvent,
   createNarrationDiagnostics,
   type InsertNarrationEventInput,
 } from "../narration.ts";
 import type { GameMode } from "../state-machine.ts";
-import type { ActionOutcome, ForcedEndgame } from "./types.ts";
+import type { ActionOutcome } from "./types.ts";
 
-export interface TurnCost {
-  time_before: number;
-  time_after: number;
-  time_consumed: boolean;
-  /** The action spent the last turn, so the accusation starts now. */
-  forced_endgame: boolean;
+export interface ActionTally {
+  /** The game's count of actions once this one is played. */
+  action_count: number;
+  /** Whether this action is one the game counts. */
+  counted: boolean;
 }
 
-/** A turn costs one, never below zero; spending the last one forces the accusation. */
-export function spendTurn(timeRemaining: number, costsTurn: boolean): TurnCost {
-  const timeAfter = costsTurn ? Math.max(timeRemaining - 1, 0) : timeRemaining;
-  return {
-    time_before: timeRemaining,
-    time_after: timeAfter,
-    time_consumed: costsTurn,
-    forced_endgame: costsTurn && timeAfter === 0,
-  };
+/** A move, a search or starting a conversation adds one to the count (`docs/game.md`). */
+export function countAction(actionCount: number, counts: boolean): ActionTally {
+  return { action_count: counts ? actionCount + 1 : actionCount, counted: counts };
 }
 
 /** One event as the save writes it, with what logging it needs. */
@@ -53,9 +45,7 @@ export interface TurnEffectInput {
   /** The events played before this turn, which count the accusations spent. */
   history: Pick<GameEventRow, "event_type" | "payload">[];
   outcome: ActionOutcome;
-  cost: TurnCost;
-  /** The forced accusation's narration, when `cost.forced_endgame`. */
-  forced: ForcedEndgame | null;
+  tally: ActionTally;
   /** The line as the player typed it. */
   input: string;
   /** The age the turn's narration was written at, recorded on each narrated event. */
@@ -69,7 +59,7 @@ function planEvent(record: InsertNarrationEventInput, sequence: number): Planned
   return { sequence, record, event: buildNarrationEvent(record, sequence) };
 }
 
-function actionRecord(input: TurnEffectInput, resultingMode: GameMode): InsertNarrationEventInput {
+function actionRecord(input: TurnEffectInput): InsertNarrationEventInput {
   const { event } = input.outcome;
   return {
     session_id: input.game_id,
@@ -83,42 +73,24 @@ function actionRecord(input: TurnEffectInput, resultingMode: GameMode): InsertNa
       action: event.action,
       event_category: event.event_type,
       mode: event.mode,
-      resulting_mode: resultingMode,
-      time_before: input.cost.time_before,
-      time_after: input.cost.time_after,
-      time_consumed: input.cost.time_consumed,
-      forced_endgame: input.cost.forced_endgame,
+      resulting_mode: input.outcome.resulting_mode,
+      action_count: input.tally.action_count,
+      counted: input.tally.counted,
       trigger: "player",
     }),
   };
-}
-
-function forcedRecord(input: TurnEffectInput, forced: ForcedEndgame): InsertNarrationEventInput {
-  if (!input.outcome.endgame) {
-    throw new Error(`Action ${input.outcome.event.action} spent the last turn but sets no accusation scene`);
-  }
-  return forcedEndgameEvent({
-    session_id: input.game_id,
-    action: input.outcome.event.action,
-    action_sequence: input.expected_sequence,
-    payload: input.outcome.endgame.payload,
-    narration_parts: forced.narration_parts,
-    model: forced.model,
-    reading_age: input.reading_age,
-    time_after: input.cost.time_after,
-  });
 }
 
 function stateAfter(
   session: GameSessionRow,
   patch: GameSessionPatch,
   mode: GameMode,
-  time: number,
+  actionCount: number,
   accusations: number,
 ): TurnState {
   return {
     mode,
-    time_remaining: time,
+    action_count: actionCount,
     accusations_left: accusations,
     location: patch.current_location_id ?? session.current_location_id,
     current_talk_character:
@@ -130,25 +102,17 @@ function stateAfter(
 
 /** The whole of one turn's write, and where the game stands after it. */
 export function turnEffect(input: TurnEffectInput): TurnEffect {
-  const { outcome, cost } = input;
-  if (cost.forced_endgame && !input.forced) {
-    throw new Error("A turn that forces the accusation needs its narration");
-  }
-  const resultingMode: GameMode = cost.forced_endgame ? "accuse" : outcome.resulting_mode;
+  const { outcome, tally } = input;
+  const resultingMode = outcome.resulting_mode;
 
   const patch: GameSessionPatch = {
     ...outcome.patch,
     mode: resultingMode,
-    time_remaining: cost.time_after,
-    // Nobody is being talked to once the accusation has begun.
-    ...(cost.forced_endgame ? { current_talk_character_id: null } : {}),
+    action_count: tally.action_count,
     updated_at: input.now,
   };
 
-  const events = [planEvent(actionRecord(input, resultingMode), input.expected_sequence)];
-  if (cost.forced_endgame && input.forced) {
-    events.push(planEvent(forcedRecord(input, input.forced), input.expected_sequence + 1));
-  }
+  const events = [planEvent(actionRecord(input), input.expected_sequence)];
 
   return {
     patch,
@@ -157,7 +121,7 @@ export function turnEffect(input: TurnEffectInput): TurnEffect {
       input.session,
       patch,
       resultingMode,
-      cost.time_after,
+      tally.action_count,
       accusationsLeft([...input.history, ...events.map(({ event }) => event)]),
     ),
     resulting_mode: resultingMode,

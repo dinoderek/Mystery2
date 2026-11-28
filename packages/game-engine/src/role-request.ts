@@ -162,12 +162,10 @@ export type GameRoleInput =
   | ({ role: "graph_search"; location_id: string; search_query: string | null } & SessionInput)
   // An accusation: the judge, then what the engine decided, worded.
   | ({ role: "graph_accusation"; player_input: string } & SessionInput)
-  | ({ role: "graph_accusation_round"; player_input: string; verdict: AccusationVerdict; accused: string | null; cited: string[] } & SessionInput)
+  | ({ role: "graph_accusation_round"; player_input: string; verdict: AccusationVerdict; accused: string | null; cited: string[]; closing?: boolean } & SessionInput)
   | ({ role: "graph_ending"; player_input: string; verdict: AccusationVerdict; cited: string[] } & SessionInput)
   | ({
     role: "accusation_start";
-    forced_by_timeout?: boolean;
-    forced_context?: string;
     history_mode?: "all" | "none";
   } & SessionInput);
 
@@ -342,13 +340,10 @@ const REGISTRY: Record<RoleRequestName, any> = {
         session: input.session,
         blueprint: input.blueprint,
         reading_age: input.reading_age,
-        forced_by_timeout: input.forced_by_timeout,
         conversation_history: input.conversation_history,
         history_mode: input.history_mode,
       }),
-    vars: (input: InputFor<"accusation_start">) => ({
-      forced_context: input.forced_context ?? "",
-    }),
+    vars: () => ({}),
   } satisfies TemplateRoleSpec<"accusation_start">,
 
   graph_accusation: {

@@ -84,14 +84,14 @@ describe.each(STORIES)("the generated story $file", ({ file, brief }) => {
       return turn;
     };
     const found = new Set<string>();
-    let last = started.state.time_remaining;
+    let last = started.state.action_count;
     for (const line of lines) {
       const turn = await play(line);
       for (const clue of turn.revealed_clues) found.add(clue.id);
-      last = turn.state.time_remaining;
+      last = turn.state.action_count;
     }
-    // The engine charged the turns the plan says, and no more.
-    expect(last).toBe(graph.metadata.time_budget - route.turns);
+    // The engine counted the actions the plan says, and no more.
+    expect(last).toBe(route.turns);
     expect([...found]).toEqual(expect.arrayContaining(route.clues));
     // Won on the route, not on a confession that came out along the way.
     expect([...found].filter((id) => confessionClues(graph).includes(id))).toEqual([]);

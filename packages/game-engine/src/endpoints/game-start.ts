@@ -44,8 +44,9 @@ import {
 const NOTEBOOK_GUIDANCE =
   'Tip: type "notebook" (or "n") to open your case notebook. ' +
   "It holds what you know, who you have met, and every clue you have found. " +
-  `You have ${ACCUSATIONS} accusations. Each one you try uses one up. ` +
-  'Type "accuse" when you are ready, and "back" if you change your mind: that is free. ' +
+  `You have ${ACCUSATIONS} accusations. ` +
+  'Type "accuse" when you are ready, and tell the judge who did it and why. ' +
+  'Type "back" before the judge has weighed your case, and it is free. ' +
   'Type "help" to see what else you can do.';
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
@@ -87,10 +88,8 @@ function startDiagnostics(blueprint: PlayableCase, relatedSequence?: number) {
     event_category: "start",
     mode: "explore",
     resulting_mode: "explore",
-    time_before: blueprint.metadata.time_budget,
-    time_after: blueprint.metadata.time_budget,
-    time_consumed: false,
-    forced_endgame: false,
+    action_count: 0,
+    counted: false,
     trigger: "player",
     ...(relatedSequence === undefined ? {} : { related_sequence: relatedSequence }),
   });
@@ -163,7 +162,7 @@ async function openCase(
         ai_profile_id: profile.id,
         mode: "explore",
         current_location_id: blueprint.world.starting_location_id,
-        time_remaining: blueprint.metadata.time_budget,
+        action_count: 0,
         clue_graph_snapshot: blueprint.clue_graph,
       },
       events: [buildNarrationEvent(startEvent, 1)],
@@ -191,7 +190,7 @@ function startResponse(
     discovered_clues: [],
     // Before anything is played, every lead is new.
     leads: notebookMarks(blueprint.clue_graph, []).leads,
-    time_remaining: blueprint.metadata.time_budget,
+    action_count: 0,
     accusations_left: ACCUSATIONS,
     location: blueprint.world.starting_location_id,
     mode: "explore",

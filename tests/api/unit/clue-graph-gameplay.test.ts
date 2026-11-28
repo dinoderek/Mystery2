@@ -470,7 +470,7 @@ describe("clue-graph sessions and turns", () => {
 
     const early = await play(opened.game_id, "search the water butt");
     expect(early.revealed_clues).toEqual([]);
-    expect(early.state.time_remaining).toBe(graph.metadata.time_budget - 3);
+    expect(early.state.action_count).toBe(3);
 
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");
@@ -540,7 +540,8 @@ describe("clue-graph sessions and turns", () => {
       player_reasoning: "It was Toby: the welly prints",
       judge_result: "continue",
       clue_graph_accusation: { accused: "toby", cited: [], verdict: "not_yet" },
-      reply_kind: "missing",
+      // With nothing it holds cited, the judge asks what shows it.
+      reply_kind: "clarify",
     });
   });
 

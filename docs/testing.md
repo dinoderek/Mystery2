@@ -6,12 +6,14 @@ Unit tests cover logic; integration, against the built server under the mock
 provider, covers endpoints, ownership, profiles, schema, content; E2E covers
 journeys, over HTTP (`tests/api/e2e`), through the launcher on `prod`
 (`tests/api/launcher`) and in the browser (`web/e2e`). Prefer
-integration for backend behaviour; Playwright is for browser journeys. A change updates every suite it affects. Helpers: `tests/testkit`.
+integration for backend behaviour. A change updates every suite it affects; helpers: `tests/testkit`.
 
 **Browser projects.** `chromium` is Desktop Chrome and runs everything except
 `web/e2e/touch/`. `phone` and `tablet` are Chromium with touch emulation
 (`hasTouch`, `isMobile`) and run only `web/e2e/touch/`: those journeys `tap`,
-never `click` or press a key.
+never `click` or press a key. The browser runs without 3D; a file
+proving a scene opts in at its top level
+(`graphical-cases.test.ts`, `touch/scene-resize.test.ts`).
 
 ## The gate
 
@@ -47,10 +49,9 @@ file or path, untracked included, names a retired case format.
   paths and harness templates are skipped.
 - `check:word-budgets` fails when a Markdown file is over its row in
   `docs/word-budgets.tsv`, has no row, or a row names a missing file. Every
-  `.md` counts, untracked too, by `wc -w`.
+  `.md` counts, by `wc -w`.
   Symlinks such as `CLAUDE.md` answer to their target's row. Budgets sit at
-  each count rounded up to 50. Raising one is the operator's decision: trim the
-  doc, or ask.
+  each count rounded up to 50; raising one is the operator's decision.
 
 A documentation-only change needs the doc checks green and its commands checked
 by hand; the code suites are optional locally.
@@ -68,8 +69,7 @@ and call only an AI they are named, from `ai.json`
 
 Each `npm test` writes `test-results/<timestamp>/`: a log per step,
 `summary.log` and `coverage.log`. The `Total` line in `summary.log` is the
-verdict. For a failure, also read the server's stdout, `readStoredSession()`,
-`readStoredEvents()` (`tests/api/integration/helpers.ts`) and Playwright's report.
+verdict. For a failure, also read the server's stdout and Playwright's report.
 
 ## Coverage
 
@@ -87,8 +87,7 @@ components read 0%; act on a low file only when its boundary is unit. Every `./d
 `eval-snapshots.test.ts` runs each evaluation harness with its model CLI
 swapped for a stub that keeps what it is sent, and compares every prompt and
 the verdicts on fixed stub answers with
-`tests/api/unit/snapshots/evaluation/`. Moving code changes no snapshot.
-Re-record with `npm run test:snapshots:record` and read the diff; judge
+`tests/api/unit/snapshots/evaluation/`. Re-record with `npm run test:snapshots:record` and read the diff; judge
 content is the operator's call.
 
 ## Golden transcripts

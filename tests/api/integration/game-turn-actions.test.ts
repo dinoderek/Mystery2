@@ -2,13 +2,14 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { GameTurnResponseSchema, SessionTranscriptResponseSchema } from "@my2/shared";
 import { NARRATOR_SPEAKER, characterSpeaker } from "../../testkit/src/fixtures";
+import { ROUNDS_PER_ACCUSATION } from "../../../packages/game-engine/src/accusations.ts";
 import {
   API_URL,
   playLine,
   readStoredEvents,
   readStoredSession,
   sendLine,
-  setStoredTimeRemaining,
+  setStoredActionCount,
   setupApiTestAuth,
   startMockGame,
   type ApiAuthContext,
@@ -38,12 +39,12 @@ describe("game-turn actions", () => {
   }
 
   describe("moving", () => {
-    it("moves the player, spends a turn, and narrates the arrival as the narrator", async () => {
+    it("moves the player, counts it, and narrates the arrival as the narrator", async () => {
       const gameId = await startMockGame(auth);
 
       const move = await play(gameId, "go to the Living Room");
 
-      expect(move.state).toMatchObject({ mode: "explore", location: "loc-living-room", time_remaining: 9 });
+      expect(move.state).toMatchObject({ mode: "explore", location: "loc-living-room", action_count: 1 });
       expect(move.events).toHaveLength(1);
       expect(move.events[0].narration_parts[0]).toMatchObject({
         text: "[Mock] You arrive at Living Room. The living room is cosy, with a sofa and a tall bookshelf. A board game is laid out on the low table. Bob is here.",
@@ -57,36 +58,12 @@ describe("game-turn actions", () => {
       await play(gameId, "go to the Living Room");
 
       const kitchen = await play(gameId, "go to the Kitchen");
-      expect(kitchen.state).toMatchObject({ location: "loc-kitchen", time_remaining: 8 });
+      expect(kitchen.state).toMatchObject({ location: "loc-kitchen", action_count: 2 });
       expect(kitchen.events[0].narration_parts[0].speaker.kind).toBe("narrator");
       expect(kitchen.events[0].narration_parts[0].text).toContain("Alice is here");
 
       const back = await play(gameId, "go to the Living Room");
-      expect(back.state).toMatchObject({ location: "loc-living-room", time_remaining: 7 });
-    });
-
-    it("persists the forced accusation when the last turn is a move", async () => {
-      const gameId = await startMockGame(auth);
-      setStoredTimeRemaining(gameId, 1);
-
-      const move = await play(gameId, "go to the Living Room");
-
-      expect(move.state).toMatchObject({ mode: "accuse", time_remaining: 0 });
-      expect(move.events).toHaveLength(2);
-      expect(move.events.map((event) => event.narration_parts[0].speaker.kind)).toEqual(["narrator", "narrator"]);
-
-      const events = readStoredEvents(gameId);
-      const moveEvent = events.find((event) => event.event_type === "move");
-      const forced = events.find((event) => event.event_type === "forced_endgame");
-      expect(moveEvent).toBeDefined();
-      expect(forced).toBeDefined();
-      // Each narrated event records the model that produced it: the mock profile's.
-      expect(moveEvent?.model).toBe("mock/runtime-default");
-      expect(forced?.model).toBe("mock/runtime-default");
-      expect(forced!.sequence).toBeGreaterThan(moveEvent!.sequence);
-      expect(forced?.payload?.trigger).toBe("timeout");
-      expect(moveEvent?.narration_parts).toHaveLength(1);
-      expect(forced?.narration_parts).toHaveLength(2); // the scene, then the rule
+      expect(back.state).toMatchObject({ location: "loc-living-room", action_count: 3 });
     });
   });
 
@@ -96,7 +73,7 @@ describe("game-turn actions", () => {
       await play(gameId, "go to the Living Room");
 
       const first = await play(gameId, "search");
-      expect(first.state).toMatchObject({ mode: "explore", time_remaining: 8 });
+      expect(first.state).toMatchObject({ mode: "explore", action_count: 2 });
       expect(first.events[0].narration_parts[0].text).toContain(SCORE_SHEET);
       expect(first.events[0].narration_parts[0].speaker).toMatchObject(NARRATOR_SPEAKER);
       expect(first.revealed_clues).toHaveLength(1);
@@ -111,11 +88,11 @@ describe("game-turn actions", () => {
       expect(first.revealed_clues[0]).not.toHaveProperty("threads");
 
       const second = await play(gameId, "search behind the bookshelf");
-      expect(second.state.time_remaining).toBe(7);
+      expect(second.state.action_count).toBe(3);
       expect(second.events[0].narration_parts[0].text).toContain(TOY_MOUSE);
 
       const third = await play(gameId, "search");
-      expect(third.state.time_remaining).toBe(6);
+      expect(third.state.action_count).toBe(4);
       expect(third.events[0].narration_parts[0].text).toContain("find nothing new");
       expect(third.revealed_clues).toEqual([]);
 
@@ -163,36 +140,15 @@ describe("game-turn actions", () => {
       const { state } = SessionTranscriptResponseSchema.parse(await read.json());
       expect(state.discovered_clues?.map((clue) => clue.id)).toEqual(["clue_jar", "clue_crumbs"]);
     });
-
-    it("persists the forced accusation when the last turn is a search", async () => {
-      const gameId = await startMockGame(auth);
-      setStoredTimeRemaining(gameId, 1);
-
-      const search = await play(gameId, "search");
-
-      expect(search.state).toMatchObject({ mode: "accuse", time_remaining: 0 });
-      expect(search.events).toHaveLength(2);
-      expect(search.events.map((event) => event.narration_parts[0].speaker.kind)).toEqual(["narrator", "narrator"]);
-
-      const events = readStoredEvents(gameId);
-      const searchEvent = events.find((event) => event.event_type === "search");
-      const forced = events.find((event) => event.event_type === "forced_endgame");
-      expect(searchEvent).toBeDefined();
-      expect(forced).toBeDefined();
-      expect(forced!.sequence).toBeGreaterThan(searchEvent!.sequence);
-      expect(forced?.payload?.trigger).toBe("timeout");
-      expect(searchEvent?.narration_parts).toHaveLength(1);
-      expect(forced?.narration_parts).toHaveLength(2); // the scene, then the rule
-    });
   });
 
   describe("talking", () => {
-    it("starts a conversation as the narrator and spends a turn", async () => {
+    it("starts a conversation as the narrator and counts it", async () => {
       const gameId = await startMockGame(auth);
 
       const talk = await play(gameId, "talk to Alice");
 
-      expect(talk.state).toMatchObject({ mode: "talk", current_talk_character: "char-alice", time_remaining: 9 });
+      expect(talk.state).toMatchObject({ mode: "talk", current_talk_character: "char-alice", action_count: 1 });
       const part = talk.events[0].narration_parts[0];
       expect(part.text).toContain("[Mock]");
       expect(part.text).toContain("she");
@@ -205,54 +161,33 @@ describe("game-turn actions", () => {
       });
     });
 
-    it("persists the forced accusation, with its diagnostics, when the last turn starts a conversation", async () => {
+    it("counts the conversation it starts in the event's diagnostics, past the case's budget", async () => {
       const gameId = await startMockGame(auth);
-      setStoredTimeRemaining(gameId, 1);
+      setStoredActionCount(gameId, 40);
 
       const talk = await play(gameId, "talk to Alice");
 
-      expect(talk.state).toMatchObject({ mode: "accuse", time_remaining: 0 });
-      expect(talk.events).toHaveLength(2);
-      expect(talk.events.map((event) => event.narration_parts[0].speaker.kind)).toEqual(["narrator", "narrator"]);
-
-      const events = readStoredEvents(gameId);
-      const talkEvent = events.find((event) => event.event_type === "talk");
-      const forced = events.find((event) => event.event_type === "forced_endgame");
+      expect(talk.state).toMatchObject({ mode: "talk", action_count: 41 });
+      expect(talk.events).toHaveLength(1);
+      const talkEvent = readStoredEvents(gameId).find((event) => event.event_type === "talk");
       expect(talkEvent?.payload?.diagnostics).toMatchObject({
         event_type: "talk",
         action: "talk",
         event_category: "talk",
         mode: "explore",
-        resulting_mode: "accuse",
-        time_before: 1,
-        time_after: 0,
-        time_consumed: true,
-        forced_endgame: true,
+        resulting_mode: "talk",
+        action_count: 41,
+        counted: true,
       });
-      expect(forced?.payload?.diagnostics).toMatchObject({
-        event_type: "forced_endgame",
-        action: "talk",
-        event_category: "forced_endgame",
-        mode: "accuse",
-        resulting_mode: "accuse",
-        time_before: 0,
-        time_after: 0,
-        time_consumed: false,
-        forced_endgame: true,
-        related_sequence: talkEvent?.sequence,
-      });
-      expect(forced!.sequence).toBeGreaterThan(talkEvent!.sequence);
-      expect(talkEvent?.narration_parts).toHaveLength(1);
-      expect(forced?.narration_parts).toHaveLength(2); // the scene, then the rule
     });
 
-    it("answers a question in the character's voice and spends no turn", async () => {
+    it("answers a question in the character's voice and counts nothing", async () => {
       const gameId = await startMockGame(auth);
       await play(gameId, "talk to Alice");
 
       const ask = await play(gameId, "Where were you when the cookies disappeared?");
 
-      expect(ask.state).toMatchObject({ mode: "talk", current_talk_character: "char-alice", time_remaining: 9 });
+      expect(ask.state).toMatchObject({ mode: "talk", current_talk_character: "char-alice", action_count: 1 });
       const part = ask.events[0].narration_parts[0];
       expect(part.text).toContain("[Mock]");
       expect(part.image_id ?? undefined).toBeUndefined();
@@ -260,7 +195,7 @@ describe("game-turn actions", () => {
       expect(Array.isArray(ask.revealed_clues)).toBe(true);
 
       const askEvent = readStoredEvents(gameId).find((event) => event.event_type === "ask");
-      expect(askEvent?.payload?.diagnostics).toMatchObject({ time_consumed: false, forced_endgame: false });
+      expect(askEvent?.payload?.diagnostics).toMatchObject({ counted: false });
     });
 
     it("never records a clue the player already holds", async () => {
@@ -278,13 +213,13 @@ describe("game-turn actions", () => {
       expect(new Set(recorded).size).toBe(recorded.length);
     });
 
-    it("ends the conversation as the narrator, back in explore mode, with the turns as they were", async () => {
+    it("ends the conversation as the narrator, back in explore mode, with the count as it was", async () => {
       const gameId = await startMockGame(auth);
       await play(gameId, "talk to Alice");
 
       const bye = await play(gameId, "goodbye");
 
-      expect(bye.state).toMatchObject({ mode: "explore", current_talk_character: null, time_remaining: 9 });
+      expect(bye.state).toMatchObject({ mode: "explore", current_talk_character: null, action_count: 1 });
       expect(bye.events[0].narration_parts[0]).toMatchObject({ speaker: NARRATOR_SPEAKER });
       expect(bye.events[0].narration_parts[0].text).toContain("[Mock]");
     });
@@ -348,34 +283,37 @@ describe("game-turn actions", () => {
       expect(won.events[0].narration_parts[0].speaker.kind).toBe("narrator");
     });
 
-    it("stays in the accusation after a failure once the turns run out and force it", async () => {
+    it("keeps the way back open past the case's budget, the judge setting an accusation aside after its rounds", async () => {
       const gameId = await startMockGame(auth);
-
-      let mode = "explore";
-      for (let turn = 0; turn < 10 && mode !== "accuse"; turn += 1) {
-        mode = (await play(gameId, "search")).state.mode;
+      await play(gameId, "search the pantry shelf");
+      for (let turn = 0; turn < 12; turn += 1) {
+        expect((await play(gameId, "search")).state.mode).toBe("explore");
       }
-      expect(mode).toBe("accuse");
-      expect(readStoredSession(gameId)).toMatchObject({ mode: "accuse", time_remaining: 0 });
+      expect(readStoredSession(gameId)).toMatchObject({ mode: "explore", action_count: 13 });
 
-      const failed = await play(gameId, "I accuse Bob because he was near the scene.");
-
-      expect(failed.state).toMatchObject({ mode: "accuse", accusations_left: 2 });
-      expect(failed.events[0].narration_parts[0].speaker.kind).toBe("narrator");
+      for (let round = 1; round < ROUNDS_PER_ACCUSATION; round += 1) {
+        const argued = await play(gameId, "accuse Bob because of the empty cookie jar.");
+        expect(argued.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+        expect(argued.events[0].narration_parts[0].speaker.kind).toBe("narrator");
+      }
+      const closed = await play(gameId, "Bob, because of the empty cookie jar.");
+      expect(closed.state).toMatchObject({ mode: "explore", accusations_left: 2 });
     });
 
-    it("turns a wrong suspect away with encouragement, then loses on the third failure", async () => {
+    it("argues with a wrong suspect, then loses when the last accusation closes unproven", async () => {
       const gameId = await startMockGame(auth);
+      await play(gameId, "search the pantry shelf");
 
-      // The first two wrong accusations each spend one and return to exploring.
+      // Each accusation stays open while the judge argues; going back spends it.
       for (const left of [2, 1]) {
-        const answer = await play(gameId, "accuse Bob because he was near the scene.");
-        expect(answer.state).toMatchObject({ mode: "explore", accusations_left: left });
+        const answer = await play(gameId, "accuse Bob because of the empty cookie jar.");
+        expect(answer.state).toMatchObject({ mode: "accuse", accusations_left: left + 1 });
         expect(answer.result).toBeNull();
+        expect((await play(gameId, "back")).state).toMatchObject({ mode: "explore", accusations_left: left });
       }
 
-      // The third still-wrong accusation resolves to lose.
-      const verdict = await play(gameId, "accuse Bob: final reasoning, Bob is guilty.");
+      await play(gameId, "accuse Bob because of the empty cookie jar.");
+      const verdict = await play(gameId, "back");
       expect(verdict.state).toMatchObject({ mode: "ended", accusations_left: 0 });
       expect(verdict.result).toBe("lose");
       expect(verdict.events[0].narration_parts[0].speaker.kind).toBe("narrator");

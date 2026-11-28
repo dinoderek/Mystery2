@@ -67,7 +67,7 @@ describe("createLocalEngine", () => {
         ai_profile_id: profile!.id,
         mode: "explore",
         current_location_id: blueprint!.world.starting_location_id,
-        time_remaining: blueprint!.metadata.time_budget,
+        action_count: blueprint!.metadata.time_budget,
       });
 
       await ctx.events.insert({
@@ -111,7 +111,7 @@ describe("createLocalEngine", () => {
         ai_profile_id: "default",
         mode: "explore",
         current_location_id: "loc-kitchen",
-        time_remaining: 12,
+        action_count: 12,
       });
 
       expect(await graceCtx.sessions.getById(gameId)).toBeNull();

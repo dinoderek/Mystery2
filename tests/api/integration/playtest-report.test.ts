@@ -36,7 +36,8 @@ const INPUTS = [
 	'go to living room',
 	'search',
 	'accuse',
-	'Bob did it, he was in the living room.',
+	'Bob did it: the cookie jar is empty.',
+	'back',
 	'accuse Alice took the cookies: the cookie crumbs and the empty cookie jar both point to her.'
 ];
 

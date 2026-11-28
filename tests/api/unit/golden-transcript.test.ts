@@ -14,7 +14,7 @@ const START = {
   characters: [{ id: "c-1", first_name: "Cleo", location_id: "loc-a" }],
   location: "loc-a",
   mode: "explore" as const,
-  time_remaining: 5,
+  action_count: 5,
 };
 
 /** A driver that answers each line with the outcome queued for it. */
@@ -32,7 +32,7 @@ function newScreen() {
   return new Screen({
     mysteryTitle: "The Case",
     mode: "explore",
-    time_remaining: 5,
+    action_count: 0,
     events: [{ event_type: "start", narration_parts: [line("Premise.")] }],
   });
 }
@@ -63,24 +63,24 @@ describe("describeTranscriptDiff", () => {
 });
 
 describe("Screen", () => {
-  it("echoes lines, builds pages and keeps the turns left after each step", async () => {
+  it("echoes lines, builds pages and keeps the action count after each step", async () => {
     const screen = newScreen();
     await screen.play(
       scripted([
-        { kind: "turn", mode: "explore", time_remaining: 5, clues: [], result: null, events: [{ event_type: "move", payload: { location_name: "Attic" }, narration_parts: [line("You arrive.")] }] },
+        { kind: "turn", mode: "explore", action_count: 0, clues: [], result: null, events: [{ event_type: "move", payload: { location_name: "Attic" }, narration_parts: [line("You arrive.")] }] },
         { kind: "refused", hint: "Try again." },
         { kind: "view", overlay: "notebook", section: "places", echo: false, note: null },
-        { kind: "turn", mode: "explore", time_remaining: 4, clues: [{ id: "k1", text: "A key" }], result: null, events: [{ event_type: "search", narration_parts: [line("A key!")] }] },
-        { kind: "turn", mode: "explore", time_remaining: 3, clues: [{ id: "k1", text: "A key" }], result: null, events: [{ event_type: "search", narration_parts: [line("Again.")] }] },
+        { kind: "turn", mode: "explore", action_count: 1, clues: [{ id: "k1", text: "A key" }], result: null, events: [{ event_type: "search", narration_parts: [line("A key!")] }] },
+        { kind: "turn", mode: "explore", action_count: 2, clues: [{ id: "k1", text: "A key" }], result: null, events: [{ event_type: "search", narration_parts: [line("Again.")] }] },
       ]),
       [{ enter: true }, "dance", "locations", "search", "search"],
     );
 
     const text = screen.render("g", "bp");
-    expect(text).toContain('  3  "locations"  mode=explore turns=5 opens=notebook/places');
-    expect(text).toContain('  4  "search"  mode=explore turns=4 clues=k1');
+    expect(text).toContain('  3  "locations"  mode=explore actions=0 opens=notebook/places');
+    expect(text).toContain('  4  "search"  mode=explore actions=1 clues=k1');
     // A clue already found is not reported again.
-    expect(text).toContain('  5  "search"  mode=explore turns=3\n');
+    expect(text).toContain('  5  "search"  mode=explore actions=2\n');
     expect(text).toContain('  page 0 opening "The Case"');
     expect(text).toContain('  page 1 location "Attic"');
     // The echo of the line that opened the page sits on it, and a notebook leaves none.
@@ -97,7 +97,7 @@ describe("Screen", () => {
 
     const won = newScreen();
     await won.play(
-      scripted([{ kind: "turn", mode: "ended", time_remaining: 2, clues: [], result: "win", events: [{ event_type: "accuse_resolved", narration_parts: [line("Yes.")] }] }]),
+      scripted([{ kind: "turn", mode: "ended", action_count: 2, clues: [], result: "win", events: [{ event_type: "accuse_resolved", narration_parts: [line("Yes.")] }] }]),
       ["Cleo"],
     );
     expect(won.render("g", "bp")).toContain("result=win");
@@ -120,7 +120,7 @@ describe("TurnDriver", () => {
 
   const state = (overrides: Record<string, unknown> = {}) => ({
     mode: "explore",
-    time_remaining: 4,
+    action_count: 4,
     accusations_left: 3,
     location: "loc-a",
     current_talk_character: null,
@@ -154,10 +154,10 @@ describe("TurnDriver", () => {
     answering({
       kind: "turn",
       events: [
-        { sequence: 3, event_type: "move", payload: { location_name: "Barn" }, narration_parts: [line("You arrive.")] },
-        { sequence: 4, event_type: "forced_endgame", payload: {}, narration_parts: [line("Time is up.")] },
+        { sequence: 3, event_type: "age_change", payload: {}, narration_parts: [line("From now on, the story is written for age 9.")] },
+        { sequence: 4, event_type: "move", payload: { location_name: "Barn" }, narration_parts: [line("You arrive.")] },
       ],
-      state: state({ mode: "accuse", time_remaining: 0, location: "loc-b" }),
+      state: state({ mode: "explore", action_count: 5, location: "loc-b" }),
       revealed_clues: [],
       leads: [],
       taken_back: [],
@@ -166,13 +166,13 @@ describe("TurnDriver", () => {
 
     expect(await driver().submit("go to barn")).toEqual({
       kind: "turn",
-      mode: "accuse",
-      time_remaining: 0,
+      mode: "explore",
+      action_count: 5,
       clues: [],
       result: null,
       events: [
+        { event_type: "age_change", payload: undefined, narration_parts: [line("From now on, the story is written for age 9.")] },
         { event_type: "move", payload: { location_name: "Barn" }, narration_parts: [line("You arrive.")] },
-        { event_type: "forced_endgame", payload: undefined, narration_parts: [line("Time is up.")] },
       ],
     });
   });
@@ -181,18 +181,16 @@ describe("TurnDriver", () => {
     const failed = (mode: string) => ({
       kind: "turn",
       events: [{ sequence: 5, event_type: "accuse_failed", payload: null, narration_parts: [line("Not yet.")] }],
-      state: state({ mode, time_remaining: 0 }),
+      state: state({ mode }),
       revealed_clues: [],
       leads: [],
       taken_back: [],
       result: null,
     });
-    // Out of turns, a failure stays in the accusation.
-    answering(failed("accuse"), failed("accuse"));
-    const d = driver();
+    answering(failed("explore"), failed("explore"));
 
-    expect(await d.submit("accuse Cleo")).toMatchObject({ events: [{ event_type: "accuse_start" }] });
-    expect(await d.submit("because of the key")).toMatchObject({ events: [{ event_type: "accuse_failed" }] });
+    expect(await driver().submit("accuse Cleo")).toMatchObject({ events: [{ event_type: "accuse_start" }] });
+    expect(await driver("accuse").submit("because of the key")).toMatchObject({ events: [{ event_type: "accuse_failed" }] });
   });
 
   it("reports the clues found and the result", async () => {

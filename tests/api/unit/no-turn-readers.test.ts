@@ -86,7 +86,7 @@ function traceOf(events: TraceEventRow[]) {
   });
 }
 
-describe("readers of a game's events, with lines that cost no turn saved", () => {
+describe("readers of a game's events, with uncounted lines saved", () => {
   const without = makeEvents();
   const withLines = withLinesThatCostNoTurn();
 
@@ -164,7 +164,7 @@ describe("runtime cases cut from a trace", () => {
     return fs.readFileSync(path.join(dir, "cases", "trace.cases.json"), "utf8").replace(/"path": "[^"]*"/g, '"path": ""');
   }
 
-  it("has no line that cost no turn in any case's history", async () => {
+  it("has no uncounted line in any case's history", async () => {
     const text = await cutCases(withLinesThatCostNoTurn());
 
     expect(text).not.toContain(NO_TURN_EVENT_TYPE);

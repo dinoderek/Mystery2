@@ -10,7 +10,7 @@ interface SessionSummary {
   mystery_title: string;
   mystery_available: boolean;
   mode: GameSessionSummaryRow["mode"];
-  time_remaining: number;
+  action_count: number;
   outcome: SessionOutcome;
   last_played_at: string;
   created_at: string;
@@ -69,8 +69,8 @@ function toSummary(
     mystery_title: title ?? "Unknown Mystery",
     mystery_available,
     mode: session.mode,
-    time_remaining: Number.isFinite(session.time_remaining)
-      ? Math.max(0, Math.trunc(session.time_remaining))
+    action_count: Number.isFinite(session.action_count)
+      ? Math.max(0, Math.trunc(session.action_count))
       : 0,
     outcome: readOutcome(session.outcome),
     last_played_at: readTimestamp(session.updated_at),

@@ -3,6 +3,7 @@
   import type { WebGPURenderer } from 'three/webgpu';
   import type { buildScene } from '$lib/domain/scene-world';
   import type { SceneRecipe } from '@my2/shared';
+  import { webgpuAvailable } from '$lib/domain/webgpu-support';
 
   let { children, recipe, animated = true }: { children: Snippet; recipe: SceneRecipe; animated?: boolean } = $props();
   let canvas: HTMLCanvasElement;
@@ -57,11 +58,12 @@
 
     async function start() {
       try {
-        const [three, { buildScene }] = await Promise.all([
-          import('three/webgpu'), import('$lib/domain/scene-world'),
+        const [three, { buildScene }, webgpu] = await Promise.all([
+          import('three/webgpu'), import('$lib/domain/scene-world'), webgpuAvailable(),
         ]);
         if (cancelled) return;
-        renderer = new three.WebGPURenderer({ canvas, antialias: true, alpha: false });
+        // Without WebGPU, start on WebGL2 rather than ask for an adapter again (`webgpu-support.ts`).
+        renderer = new three.WebGPURenderer({ canvas, antialias: true, alpha: false, forceWebGL: !webgpu });
         renderer.onDeviceLost = fail;
         renderer.onError = fail;
         await renderer.init();

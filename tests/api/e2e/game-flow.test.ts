@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   API_URL,
-  setStoredTimeRemaining,
+  setStoredActionCount,
   MOCK_BLUEPRINT_ID,
   setupApiTestAuth,
   type ApiAuthContext,
@@ -47,7 +47,7 @@ describe("Full E2E API Investigation Flow", () => {
     return (await res.json()) as {
       kind: string;
       events: Array<{ event_type: string; narration_parts: Array<{ text: string; speaker: { kind: string } }> }>;
-      state: { mode: string; time_remaining: number };
+      state: { mode: string; action_count: number };
       result: string | null;
     };
   }
@@ -140,27 +140,27 @@ describe("Full E2E API Investigation Flow", () => {
     expect(lastParts.some((p: { speaker: { kind: string } }) => p.speaker.kind === "narrator")).toBe(true);
   });
 
-  const lastTurnCases = [
-    { action: "move", input: "go to the Kitchen", events: ["move", "forced_endgame"] },
-    { action: "search", input: "search", events: ["search", "forced_endgame"] },
-    { action: "conversation start", input: "talk to Alice", events: ["talk", "forced_endgame"] },
+  const countedCases = [
+    { action: "move", input: "go to the Kitchen", events: ["move"] },
+    { action: "search", input: "search", events: ["search"] },
+    { action: "conversation start", input: "talk to Alice", events: ["talk"] },
   ];
 
-  for (const { action, input, events } of lastTurnCases) {
-    it(`forces endgame when the final ${action} consumes the last turn`, async () => {
+  for (const { action, input, events } of countedCases) {
+    it(`counts a ${action} past the case's turn budget and forces nothing`, async () => {
       const headers = auth.headers;
       const gameId = await startGameSession(headers);
-      setStoredTimeRemaining(gameId, 1);
+      setStoredActionCount(gameId, 40);
 
       const answer = await line(headers, gameId, input);
 
-      expect(answer.state.mode).toBe("accuse");
-      expect(answer.state.time_remaining).toBe(0);
+      expect(answer.state.mode).not.toBe("accuse");
+      expect(answer.state.action_count).toBe(41);
       expect(answer.events.map((event) => event.event_type)).toEqual(events);
-      expect(speakers(answer)).toEqual(["narrator", "narrator"]);
+      expect(speakers(answer)).toEqual(["narrator"]);
 
       const narrationEvents = await loadNarrationEvents(gameId, headers);
-      const tail = narrationEvents.slice(-2);
+      const tail = narrationEvents.slice(-1);
       expect(tail.map((event) => event.event_type)).toEqual(events);
 
       // The turn's event reads back with the player's own line before the narration.

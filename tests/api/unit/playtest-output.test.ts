@@ -50,7 +50,7 @@ function game(overrides: Partial<PlayedGame> = {}): PlayedGame {
 			{
 				step: 1,
 				mode_before: 'explore',
-				time_before: 10,
+				actions_before: 0,
 				input: 'search kitchen',
 				plan: '',
 				checkpoint: CHECKPOINT,
@@ -62,7 +62,7 @@ function game(overrides: Partial<PlayedGame> = {}): PlayedGame {
 			{
 				step: 2,
 				mode_before: 'explore',
-				time_before: 9,
+				actions_before: 1,
 				input: 'serch',
 				plan: '',
 				checkpoint: CHECKPOINT,
@@ -74,7 +74,7 @@ function game(overrides: Partial<PlayedGame> = {}): PlayedGame {
 			{
 				step: 3,
 				mode_before: 'explore',
-				time_before: 9,
+				actions_before: 1,
 				input: 'look',
 				plan: '',
 				checkpoint: CHECKPOINT,
@@ -84,7 +84,7 @@ function game(overrides: Partial<PlayedGame> = {}): PlayedGame {
 				view: ''
 			}
 		],
-		finalState: { mode: 'ended', time_remaining: 6, discovered_clues: [{ id: 'clue-a' }, { id: 'clue-b' }] } as never,
+		finalState: { mode: 'ended', action_count: 4, discovered_clues: [{ id: 'clue-a' }, { id: 'clue-b' }] } as never,
 		...overrides
 	};
 }
@@ -120,7 +120,7 @@ describe('summarizing a game', () => {
 			stop_reason: 'ended',
 			final_mode: 'ended',
 			steps: 3,
-			turns_used: 4,
+			action_count: 4,
 			time_budget: 10,
 			parser_rejections: 1,
 			failed_calls: 1,
@@ -141,7 +141,7 @@ describe('summarizing a game', () => {
 			...FOLDER,
 			game: game({
 				result: null,
-				finalState: { mode: 'explore', time_remaining: 10 } as never,
+				finalState: { mode: 'explore', action_count: 0 } as never,
 				steps: [{ ...game().steps[2] }]
 			}),
 			calls: []
@@ -152,35 +152,39 @@ describe('summarizing a game', () => {
 
 // A played turn as the server answered it, with the events it saved.
 function turn(...eventTypes: string[]): PlayedGame['steps'][number] {
-	return {
-		...game().steps[0],
-		response: { ok: true, status: 200, body: { kind: 'turn', events: eventTypes.map((event_type) => ({ event_type })) } }
-	};
+	return withEvents(eventTypes.map((event_type) => ({ event_type })));
+}
+function withEvents(events: Array<{ event_type: string; payload?: Record<string, unknown> }>): PlayedGame['steps'][number] {
+	return { ...game().steps[0], response: { ok: true, status: 200, body: { kind: 'turn', events } } };
 }
 const refused = { ...game().steps[1] };
+const round = (spent: boolean) => ({ event_type: 'accuse_failed', payload: { spent } });
+const lost = { event_type: 'accuse_resolved', payload: { judge_result: 'lose' } };
+const won = { event_type: 'accuse_resolved', payload: { judge_result: 'win' } };
 
 describe('counting accusations', () => {
 	it('counts none for a game that never accused', () => {
 		expect(countAccusations([turn('search'), refused], null)).toEqual({ accusations_spent: 0, won_on_third_accusation: false });
 	});
 
-	it('spends one for a failure, and none for the win that follows', () => {
-		const steps = [turn('accuse_start'), turn('accuse_failed'), turn('search'), turn('accuse_resolved')];
-		expect(countAccusations(steps, 'win')).toEqual({ accusations_spent: 1, won_on_third_accusation: false });
+	it('spends nothing for rounds the conversation kept open, nor for the win', () => {
+		const steps = [turn('accuse_start'), withEvents([round(false)]), withEvents([round(false)]), withEvents([won])];
+		expect(countAccusations(steps, 'win')).toEqual({ accusations_spent: 0, won_on_third_accusation: false });
 	});
 
-	it('counts a win on the third accusation', () => {
-		const steps = [turn('accuse_failed'), turn('search'), turn('accuse_failed'), turn('accuse_resolved')];
+	it('spends one for each accusation closed unproven, by back or the round limit', () => {
+		const back = { event_type: 'accuse_back', payload: { spent: true } };
+		const steps = [withEvents([round(false)]), withEvents([back]), turn('search'), withEvents([round(true)]), withEvents([won])];
 		expect(countAccusations(steps, 'win')).toEqual({ accusations_spent: 2, won_on_third_accusation: true });
 	});
 
-	it('counts the third failure, which ends the case, as spent', () => {
-		const steps = [turn('accuse_failed'), turn('accuse_failed'), turn('accuse_resolved')];
+	it('counts the loss that closes the last accusation as spent', () => {
+		const steps = [withEvents([round(true)]), withEvents([round(true)]), withEvents([lost])];
 		expect(countAccusations(steps, 'lose')).toEqual({ accusations_spent: 3, won_on_third_accusation: false });
 	});
 
 	it('goes into the summary', () => {
-		const played = game({ steps: [turn('accuse_failed'), turn('accuse_failed'), turn('accuse_resolved')] });
+		const played = game({ steps: [withEvents([round(true)]), withEvents([round(true)]), withEvents([won])] });
 		const summary = summarizeGame({ ...FOLDER, game: played, calls: [] });
 		expect(summary).toMatchObject({ accusations_spent: 2, won_on_third_accusation: true });
 	});
@@ -208,7 +212,7 @@ describe('writing the game folder', () => {
 		expect(transcript).toContain(`# ${BLUEPRINT.metadata.title}: detective`);
 		expect(transcript).toContain('*(look for crumbs)*\n**> search kitchen**');
 		expect(transcript).toContain('- Outcome: win (stopped: ended)');
-		expect(transcript).toContain('- Turns used: 4 of 10; steps: 3 (1 not understood by the parser, 1 failed calls)');
+		expect(transcript).toContain("- Actions: 4 (the case's budget: 10); steps: 3 (1 not understood by the parser, 1 failed calls)");
 		expect(transcript).toContain(`- Clues found: 2 of ${CLUES}`);
 		expect(transcript).toContain('- Cost: narrator $0.050, investigator $0.750');
 		expect(transcript).toContain('- Wall time: 12s');

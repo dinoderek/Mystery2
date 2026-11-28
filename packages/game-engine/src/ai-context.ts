@@ -3,7 +3,7 @@ import { buildDiscoveredClueIdSet } from "./clue-discovery.ts";
 import { type ClueRef, mapClueIdsToClues } from "./clues.ts";
 import type { ClueGraphCase } from "../../shared/src/clue-graph-schema.ts";
 import type { ClueGraphWorld } from "../../shared/src/clue-graph-case.ts";
-import { ACCUSE_FAILED } from "./accusations.ts";
+import { openAccusation } from "./accusations.ts";
 import { playOf } from "./clue-graph/history.ts";
 import { lineOf, supportedConclusions } from "./clue-graph/play.ts";
 import {
@@ -27,7 +27,7 @@ export interface SessionSnapshot {
   mode: "explore" | "talk" | "accuse" | "ended";
   current_location_id: string;
   current_talk_character_id: string | null;
-  time_remaining: number;
+  action_count: number;
 }
 
 export interface ConversationFragment {
@@ -130,7 +130,6 @@ export type AIContext = {
   game_id: string;
   role_name: ContextRoleName;
   mode: SessionSnapshot["mode"];
-  forced_by_timeout: boolean;
   location_id: string | null;
   character_id: string | null;
   player_input: string | null;
@@ -150,7 +149,6 @@ interface BuildContextInput {
   game_id: string;
   role_name: ContextRoleName;
   session: SessionSnapshot;
-  forced_by_timeout?: boolean;
   blueprint: BlueprintContext;
   reading_age: number;
   location_id?: string | null;
@@ -223,6 +221,7 @@ function sanitizePayload(
     "location_name",
     "destination",
     "player_input",
+    "player_reasoning",
     "revealed_clue_text",
     "revealed_clue_id",
   ];
@@ -429,8 +428,6 @@ export function selectLocationConversationHistory(
   );
 }
 
-const ACCUSATION_HISTORY = new Set(["accuse_start", "forced_endgame", ACCUSE_FAILED]);
-
 function selectConversationHistoryForRole(
   input: BuildContextInput,
 ): ConversationFragment[] {
@@ -459,14 +456,14 @@ function selectConversationHistoryForRole(
     return selectLocationConversationHistory(conversationHistory, locationId);
   }
 
-  // An accusation reads only the accusation so far: what it may tell is in its
-  // own context (`clue-graph/accusation.ts`).
+  // An accusation reads only the open conversation with the judge: what it may
+  // tell is in its own context (`clue-graph/accusation.ts`).
   if (
     input.role_name === "graph_accusation" ||
     input.role_name === "graph_accusation_round" ||
     input.role_name === "graph_ending"
   ) {
-    return sanitizeConversationHistory(conversationHistory.filter((entry) => ACCUSATION_HISTORY.has(entry.event_type)));
+    return sanitizeConversationHistory(openAccusation(conversationHistory));
   }
 
   if (input.role_name === "accusation_start" && input.accusation_history_mode === "none") {
@@ -486,7 +483,6 @@ function buildContext(input: BuildContextInput): AIContext {
     game_id: input.game_id,
     role_name: input.role_name,
     mode: input.session.mode,
-    forced_by_timeout: input.forced_by_timeout ?? false,
     location_id: resolvedLocationId,
     character_id: resolvedCharacterId,
     player_input: input.player_input ?? null,
@@ -616,7 +612,6 @@ export function buildAccusationStartContext(input: {
   session: SessionSnapshot;
   blueprint: BlueprintContext;
   reading_age: number;
-  forced_by_timeout?: boolean;
   player_input?: string | null;
   conversation_history?: ConversationFragment[];
   history_mode?: "all" | "none";
@@ -630,7 +625,6 @@ export function buildAccusationStartContext(input: {
     game_id: input.game_id,
     role_name: "accusation_start",
     session: input.session,
-    forced_by_timeout: input.forced_by_timeout ?? false,
     blueprint: input.blueprint,
     reading_age: input.reading_age,
     player_input: input.player_input ?? null,
@@ -681,7 +675,7 @@ export function buildGraphAccusationAIContext(input: {
 }
 
 /**
- * The narration of what the engine decided: a failed accusation before the case is
+ * The narration of what the engine decided: the judge's round before the case is
  * resolved, given only what the investigator holds, or the closing scene,
  * given the whole truth.
  */
@@ -695,12 +689,13 @@ export function buildGraphVerdictAIContext(input: {
   /** The held clues the judge found cited in this accusation. */
   cited?: string[];
   accused?: string | null;
+  /** The judge's last answer on the open accusation, which it sets aside. */
+  closing?: boolean;
   conversation_history?: ConversationFragment[];
 }): AIContext {
   const graph = graphOf(input.blueprint);
   const history = input.conversation_history ?? [];
   const resolved = input.verdict === "win" || input.verdict === "lose";
-  const turnsSpent = !resolved && input.session.time_remaining === 0;
   return buildContext({
     game_id: input.game_id,
     role_name: resolved ? "graph_ending" : "graph_accusation_round",
@@ -709,8 +704,7 @@ export function buildGraphVerdictAIContext(input: {
     reading_age: input.reading_age,
     player_input: input.player_input,
     conversation_history: history,
-    forced_by_timeout: turnsSpent,
-    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, turnsSpent),
+    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, { closing: input.closing ?? false, actionCount: input.session.action_count }),
   });
 }
 

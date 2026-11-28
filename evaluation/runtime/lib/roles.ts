@@ -104,7 +104,7 @@ export function snapshotFromGiven(given: Given) {
     mode: given.mode,
     current_location_id: given.location_id,
     current_talk_character_id: given.talk_character_id ?? null,
-    time_remaining: given.time_remaining,
+    action_count: given.action_count,
   };
 }
 

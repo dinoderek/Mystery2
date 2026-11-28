@@ -3,7 +3,7 @@
 // A scripted investigator stands in for the model one, so this runs offline
 // and deterministically. It proves the pieces a real playtest relies on: the
 // engine decides what each line does and answers with one of four kinds,
-// refused lines and views cost no turn, free text in accuse mode becomes
+// refused lines and views are not counted, free text in accuse mode becomes
 // reasoning, the loop stops when the case ends, the run folder records it all,
 // and a recorded game replays until the game no longer matches the recording.
 
@@ -35,8 +35,9 @@ const INPUTS = [
 	'bye',
 	'go to living room',
 	'accuse',
-	// A failed accusation returns to exploring; the next is made in one line.
-	'Bob did it, he was in the living room.',
+	// The judge weighs the jar against Bob; going back spends the accusation, and the next is made in one line.
+	'Bob did it: the cookie jar is empty.',
+	'back',
 	'search',
 	'accuse Alice took the cookies: the cookie crumbs and the empty cookie jar both point to her.',
 	'this line is never reached'
@@ -82,9 +83,9 @@ describe('playtest loop', () => {
 		const steps = game.steps;
 		const byInput = Object.fromEntries(steps.map((step) => [step.input, step]));
 
-		// A refused line prints the engine's hint and costs no turn.
+		// A refused line prints the engine's hint and is not counted.
 		expect(byInput['serch the pantry'].action).toMatchObject({ kind: 'refused', reason: 'unrecognized' });
-		expect(byInput['serch the pantry'].time_before).toBe(byInput['serch the pantry'].time_after);
+		expect(byInput['serch the pantry'].actions_before).toBe(byInput['serch the pantry'].actions_after);
 		expect(byInput['talk to Zed'].action).toEqual({
 			kind: 'refused',
 			reason: 'invalid-target',
@@ -97,7 +98,7 @@ describe('playtest loop', () => {
 			view: 'help',
 			text: 'Help menu opened.'
 		});
-		expect(byInput['help'].time_before).toBe(byInput['help'].time_after);
+		expect(byInput['help'].actions_before).toBe(byInput['help'].actions_after);
 
 		// Each played line is one turn, whatever the engine took it to mean.
 		const played = (input: string) => byInput[input].action;
@@ -107,24 +108,25 @@ describe('playtest loop', () => {
 		expect(played('bye')).toEqual({ kind: 'turn', event_type: 'end_talk' });
 		expect(played('go to living room')).toEqual({ kind: 'turn', event_type: 'move' });
 		expect(played('accuse')).toEqual({ kind: 'turn', event_type: 'accuse_start' });
-		// Free text in accuse mode is reasoning.
-		expect(played('Bob did it, he was in the living room.')).toEqual({
+		// Free text in accuse mode answers the judge.
+		expect(played('Bob did it: the cookie jar is empty.')).toEqual({
 			kind: 'turn',
 			event_type: 'accuse_failed'
 		});
+		expect(played('back')).toEqual({ kind: 'turn', event_type: 'accuse_back' });
 		expect(played('accuse Alice took the cookies: the cookie crumbs and the empty cookie jar both point to her.')).toEqual({
 			kind: 'turn',
 			event_type: 'accuse_resolved'
 		});
-		// The failed accusation left the game exploring with two accusations; the view says so,
+		// Going back after the judge weighed it left the game exploring with two accusations; the view says so,
 		// and the next line is a turn played in explore mode.
-		const afterFailure = steps[PLAYED.indexOf('Bob did it, he was in the living room.') + 1];
+		const afterFailure = steps[PLAYED.indexOf('back') + 1];
 		expect(afterFailure.mode_before).toBe('explore');
 		expect(afterFailure.action).toEqual({ kind: 'turn', event_type: 'search' });
 		expect(afterFailure.view).toContain('Mode: Exploring');
 		expect(afterFailure.view).toContain('Accusations left: 2 of 3');
 		expect(steps[PLAYED.indexOf('accuse')].view).toContain('Accusations left: 3 of 3');
-		expect(steps[PLAYED.indexOf('Bob did it, he was in the living room.')].view).toContain('`back` returns to exploring');
+		expect(steps[PLAYED.indexOf('Bob did it: the cookie jar is empty.')].view).toContain('`back` returns to exploring');
 		// Every line was posted as typed.
 		expect(steps.map((step) => step.input)).toEqual(PLAYED);
 
@@ -169,7 +171,7 @@ describe('playtest loop', () => {
 			parser_rejections: 4,
 			failed_calls: 0,
 			time_budget: MOCK_BLUEPRINT.metadata.time_budget,
-			// One accusation failed, the player explored again and then won.
+			// One accusation closed unproven, the player explored again and then won.
 			accusations_spent: 1,
 			won_on_third_accusation: false,
 			narrator_cost_usd: null,
@@ -245,7 +247,7 @@ describe('playtest loop', () => {
 			differences: { mode: { expected: 'accuse', actual: 'ended' } }
 		});
 
-		// ...or the script runs out before the game is settled: after a failed accusation, exploring again.
+		// ...or the script runs out before the game is settled: after an accusation closed unproven, exploring again.
 		const accusing = original.script.length - 1;
 		const unsettled = await playGame({
 			api: await signIn(BASE_URL, 'playtest-replay-unsettled', 8),

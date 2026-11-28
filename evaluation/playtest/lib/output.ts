@@ -13,7 +13,7 @@ import fs from "node:fs";
 import type { ClueGraphCase } from "../../../packages/shared/src/clue-graph-schema.ts";
 import path from "node:path";
 
-import { ACCUSATIONS } from "../../../packages/game-engine/src/accusations.ts";
+import { ACCUSATIONS, accusationsSpent } from "../../../packages/game-engine/src/accusations.ts";
 import type { PlayedEvent } from "./database.ts";
 import type { PlayedGame } from "./game.ts";
 import type { Divergence } from "./investigator.ts";
@@ -55,11 +55,11 @@ export interface GameSummary {
   clue_drift: ReplayInfo["clueDrift"];
   final_mode: string;
   steps: number;
-  turns_used: number;
+  action_count: number;
   time_budget: number;
-  /** Judged accusations that did not win: each spent one of the game's three. */
+  /** Accusations that closed unproven: each spent one of the game's three. */
   accusations_spent: number;
-  /** The game was won by its third accusation, after two failures. */
+  /** The game was won on its third accusation, after two closed unproven. */
   won_on_third_accusation: boolean;
   parser_rejections: number;
   failed_calls: number;
@@ -73,22 +73,19 @@ export interface GameSummary {
   grades?: unknown;
 }
 
-/** The accusations the game judged, from the events its played turns saved. */
+/** The accusations the game spent, from the events its played turns saved. */
 export function countAccusations(steps: PlayedGame["steps"], result: PlayedGame["result"]): {
   accusations_spent: number;
   won_on_third_accusation: boolean;
 } {
-  let judged = 0;
+  const events: Array<{ event_type: string; payload?: Record<string, unknown> | null }> = [];
   for (const step of steps) {
-    const body = step.response.body as { kind?: string; events?: Array<{ event_type?: string }> } | null;
+    const body = step.response.body as { kind?: string; events?: Array<{ event_type?: string; payload?: Record<string, unknown> | null }> } | null;
     if (body?.kind !== "turn") continue;
-    judged += (body.events ?? []).filter((event) =>
-      event.event_type === "accuse_failed" || event.event_type === "accuse_resolved"
-    ).length;
+    for (const event of body.events ?? []) events.push({ event_type: event.event_type ?? "", payload: event.payload ?? null });
   }
-  const won = result === "win";
-  // A win is the one judged accusation that spends nothing.
-  return { accusations_spent: judged - (won && judged > 0 ? 1 : 0), won_on_third_accusation: won && judged === 3 };
+  const spent = accusationsSpent(events);
+  return { accusations_spent: spent, won_on_third_accusation: result === "win" && spent === ACCUSATIONS - 1 };
 }
 
 /** Every clue the case defines: the notebook's, tells included. */
@@ -148,7 +145,7 @@ export function summarizeGame({
     clue_drift: replay?.clueDrift ?? null,
     final_mode: game.finalState.mode,
     steps: game.steps.length,
-    turns_used: blueprint.metadata.time_budget - game.finalState.time_remaining,
+    action_count: game.finalState.action_count,
     time_budget: blueprint.metadata.time_budget,
     ...countAccusations(game.steps, game.result),
     parser_rejections: game.steps.filter((step) => step.action.kind === "refused" || step.action.kind === "view").length,
@@ -194,7 +191,7 @@ function renderTranscript(game: PlayedGame, summary: GameSummary): string {
     ...(summary.clue_drift
       ? [`- Clues first differed before step ${summary.clue_drift.step} (\`${summary.clue_drift.input}\`)`]
       : []),
-    `- Turns used: ${summary.turns_used} of ${summary.time_budget}; steps: ${summary.steps}` +
+    `- Actions: ${summary.action_count} (the case's budget: ${summary.time_budget}); steps: ${summary.steps}` +
       ` (${summary.parser_rejections} not understood by the parser, ${summary.failed_calls} failed calls)`,
     `- Accusations spent: ${summary.accusations_spent} of ${ACCUSATIONS}` +
       (summary.won_on_third_accusation ? " (won on the third accusation)" : ""),

@@ -138,11 +138,11 @@ describe("reconstructTrace — accusation fidelity", () => {
     expect(turnBySeq(turns, 6).player_input).toBe("No, it was Alice. Her fingerprints are on the jar.");
   });
 
-  it("words a failed accusation from the engine's saved decision", () => {
+  it("words an unproven round from the engine's saved decision", () => {
     const failed = turnBySeq(turns, 5);
     expect(failed.role_name).toBe("graph_accusation_round");
     expect(failed.context_error).toBeNull();
-    expect(failed.reconstructed_context?.graph_accusation_context?.reply?.kind).toBe("missing");
+    expect(failed.reconstructed_context?.graph_accusation_context?.reply?.kind).toBe("clarify");
   });
 
   it("rebuilds no context for an accusation saved before the engine decided it, and reports no error", () => {
@@ -154,25 +154,17 @@ describe("reconstructTrace — accusation fidelity", () => {
     expect(failed.context_error).toBeNull();
   });
 
-  it("folds a failed accusation back to exploring", () => {
+  it("keeps the accusation open after an unproven round, and folds one that closed it back to exploring", () => {
     expect(turnBySeq(turns, 5).pre_state).toMatchObject({ mode: "accuse" });
-    expect(turnBySeq(turns, 6).pre_state).toMatchObject({ mode: "explore" });
+    expect(turnBySeq(turns, 6).pre_state).toMatchObject({ mode: "accuse" });
+    const closed = makeMultiStepEvents().map((event) =>
+      event.sequence === 5 ? { ...event, payload: { ...event.payload, spent: true } } : event,
+    );
+    expect(turnBySeq(reconstructTrace(makeRawTrace({ events: closed })).turns, 6).pre_state).toMatchObject({ mode: "explore" });
   });
 });
 
 describe("reconstructTrace — context mode & revisit fidelity", () => {
-  it("forces accusation contexts into accuse mode even when entered from explore", () => {
-    // forced_endgame and immediate-accusation both build context in accuse mode
-    // at runtime, even though the pre-state is still explore.
-    const events: TraceEventRow[] = [
-      moveEvent(1, "loc-living-room"),
-      { id: "fe", sequence: 2, event_type: "forced_endgame", actor: "narrator", payload: { reading_age: PLAYED_AT }, narration: "Time is up — name the culprit.", narration_parts: [], clues_revealed: [], model: "mock", created_at: "2026-06-01T10:01:00Z" },
-    ];
-    const forced = turnBySeq(reconstructTrace(makeRawTrace({ events })).turns, 2);
-    expect(forced.pre_state.mode).toBe("explore");
-    expect(forced.reconstructed_context?.mode).toBe("accuse");
-  });
-
   it("computes has_visited_before from prior location history, not a visited set", () => {
     const events: TraceEventRow[] = [moveEvent(1, "loc-living-room"), moveEvent(2, "loc-living-room")];
     const { turns } = reconstructTrace(makeRawTrace({ events }));

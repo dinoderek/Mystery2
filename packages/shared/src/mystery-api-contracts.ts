@@ -91,7 +91,7 @@ export const DiscoveredClueSchema = z.object({
 
 export const TurnResponseBaseSchema = z.object({
   narration_parts: z.array(NarrationPartSchema).min(1),
-  time_remaining: z.number().int().nonnegative(),
+  action_count: z.number().int().nonnegative(),
   mode: ModeSchema,
   current_talk_character: z.string().nullable().optional(),
   result: OutcomeSchema.nullable().optional(),
@@ -166,7 +166,7 @@ export const NotebookLeadSchema = z.object({
 /** Where the game stands once a turn is saved. */
 export const TurnStateSchema = z.object({
   mode: ModeSchema,
-  time_remaining: z.number().int().nonnegative(),
+  action_count: z.number().int().nonnegative(),
   /** The accusations the game has left, derived from its events. */
   accusations_left: z.number().int().nonnegative(),
   location: z.string().min(1),
@@ -187,7 +187,7 @@ export const TurnPlayedResponseSchema = z.object({
   result: OutcomeSchema.nullable(),
 });
 
-export const RefusalReasonSchema = z.enum(["missing-target", "invalid-target", "unrecognized", "no-way-back"]);
+export const RefusalReasonSchema = z.enum(["missing-target", "invalid-target", "unrecognized"]);
 
 export const TurnRefusedResponseSchema = z.object({
   kind: z.literal("refused"),
@@ -230,11 +230,11 @@ export const GameTurnResponseSchema = z.discriminatedUnion("kind", [
   TurnAgeResponseSchema,
 ]);
 
-// --- lines that cost no turn ---
+// --- lines the game does not count ---
 //
 // A refused line, and `help`, are saved as one event of this type: the line as
 // typed, and the answer the player read as its one narration part. Saving one
-// spends no turn and changes nothing in the session, so a resumed game shows
+// is not counted and changes nothing in the session, so a resumed game shows
 // what the live game showed. Readers that follow what the game master did skip
 // it.
 
@@ -253,7 +253,7 @@ export const NoTurnLinePayloadSchema = z.object({
 //
 // When the profile's age differs from the last one the game recorded, the
 // engine saves one `age_change` before narrating anything: a fixed line, the
-// same for every age, that costs no turn and is no part of what the game
+// same for every age, that is not counted and is no part of what the game
 // master did. Earlier events are never rewritten.
 
 export const AGE_CHANGE_EVENT_TYPE = "age_change";
@@ -289,7 +289,7 @@ export const GameStateSchema = z.object({
   discovered_clues: z.array(RevealedClueSchema).optional(),
   // What to do next.
   leads: z.array(NotebookLeadSchema),
-  time_remaining: z.number().int().nonnegative(),
+  action_count: z.number().int().nonnegative(),
   /** The accusations the game has left, derived from its events. */
   accusations_left: z.number().int().nonnegative(),
   location: z.string(),
@@ -333,7 +333,7 @@ export const SessionSummarySchema = z.object({
   mystery_title: z.string().min(1),
   mystery_available: z.boolean(),
   mode: ModeSchema,
-  time_remaining: z.number().int().nonnegative(),
+  action_count: z.number().int().nonnegative(),
   outcome: OutcomeSchema.nullable().optional(),
   last_played_at: z.string().datetime(),
   created_at: z.string().datetime(),

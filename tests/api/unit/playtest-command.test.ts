@@ -377,7 +377,7 @@ describe('report on a committed run folder', () => {
 		expect(game.turns[1]).toMatchObject({
 			clues: [{ id: 'clue_crumbs', text: '[Mock] A trail of cookie crumbs runs from the pantry to the back of the kitchen, not towards the living room.' }],
 			grade: { value: 8, pass: false },
-			turnsLeft: 5
+			actions: 2
 		});
 		expect(game.turns[2].note).toEqual({ kind: 'feedback', text: 'Try: search' });
 		expect(game.turns[3]).toMatchObject({ asDialogue: true, parts: [{ speaker: 'Alice', character: true }] });

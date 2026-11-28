@@ -126,23 +126,22 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 
 ## Accusation
 
-A [conversation](game.md#the-accusation): the
-narrator (`graph_accusation`) says who a line names and which held clues it
-cites; the engine decides on all of it: the last name, every clue cited. The
-culprit named wins with the confession held (their gated true
-statements the culprit conclusion names), or that conclusion holding on live
-clues, one cited. `back` after a judged round, or the
+A [conversation](game.md#the-accusation): `graph_accusation` reports who a
+line names and the held clues it cites; the engine decides on the last name,
+all cited. The culprit wins with the confession held (their gated
+true statements the culprit conclusion names), or that conclusion holding on
+live clues, one cited. `back` after a judged round, or the
 `ROUNDS_PER_ACCUSATION`th of any kind, spends one.
 
-An unproven round saves `accuse_failed` with `spent` and `reply_kind`:
-`clarify` (`who`, `why`) judges nothing; else `flaw`, `alternative`, `missing`. The narrator (`graph_accusation_round`) gets only citations and
-reply material: held clearing clues, or retracted statements with speaker
-(flaw first); people a cited culprit route must still clear (not accused or
-culprit), with a lead; else a missing fact type and lead.
+An unproven round saves `accuse_failed`, `spent`, `reply_kind`: `clarify`
+(`who`, `why`) judges nothing, else `flaw`, `alternative`, `missing`.
+`graph_accusation_round` gets only citations and reply material, held clearing
+clues, or retracted statements with speaker (flaw first); people a cited
+culprit route must still clear (not accused, culprit), with a lead; else a
+missing fact type, lead.
 Missing types follow the nearest non-confession culprit route, never its facts;
 leads avoid the culprit, and are dropped at zero turns. Replies never confirm
-names. The closing scene (`graph_ending`) tells the timeline, culprit
-conclusion and motive.
+names. `graph_ending` tells the timeline, culprit conclusion and motive.
 
 ## The narrator's judgement
 

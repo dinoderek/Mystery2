@@ -9,7 +9,7 @@ case.
 ## How the game works
 
 Each turn you are shown what the player can see: your mode, where you are, who
-is there, the actions taken so far, accusations left, your case notebook, and everything said
+is there, actions taken, accusations left, your case notebook, and everything said
 so far. You reply with the one line you type next.
 
 While exploring, the game understands:
@@ -31,7 +31,7 @@ You have three. `back` returns to exploring: free until the judge has weighed
 your case, then it uses one up, as do four answers. The third used up loses.
 Back out for a clue you lack. There is no time limit.
 
-If the game does not understand you, it says so; try again, no action counted.
+If the game does not understand you, it says so; try again, nothing counted.
 
 ## Your reply
 

@@ -72,9 +72,13 @@ const ACCUSATION_PAGE_EVENT_TYPES: ReadonlySet<string> = new Set([
   'error',
 ]);
 
+/** A round of the accusation, which an accusation typed in one line opens without a scene. */
+const ACCUSATION_ROUND_EVENT_TYPES: ReadonlySet<string> = new Set(['accuse_failed', 'accuse_resolved']);
+
 function opensPage(open: SessionPage | undefined, eventType: string): boolean {
   if (!open || PAGE_OPENING_EVENT_TYPES.has(eventType)) return true;
-  return open.kind === 'accusation' && !ACCUSATION_PAGE_EVENT_TYPES.has(eventType);
+  if (open.kind !== 'accusation') return ACCUSATION_ROUND_EVENT_TYPES.has(eventType);
+  return !ACCUSATION_PAGE_EVENT_TYPES.has(eventType);
 }
 
 const KIND_BY_EVENT_TYPE: Record<string, SessionPageKind> = {
@@ -83,6 +87,8 @@ const KIND_BY_EVENT_TYPE: Record<string, SessionPageKind> = {
   end_talk: 'location',
   talk: 'conversation',
   accuse_start: 'accusation',
+  accuse_failed: 'accusation',
+  accuse_resolved: 'accusation',
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {

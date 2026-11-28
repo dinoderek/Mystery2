@@ -1,6 +1,7 @@
 // The clue-graph cases played start to finish over HTTP on the mock narrator:
-// the greenhouse to a win after a failed accusation, to a loss on the third
-// failure told in full, and to its last accusations out of turns; the kid-7
+// the greenhouse to a win after the judge asks what shows it, to a loss on
+// three accusations heard out, told in full, and to its last accusations out
+// of turns; the kid-7
 // self-play loss replayed into a win, and the dragon crown to a win through a
 // retracted alibi and a hidden spot.
 
@@ -44,11 +45,14 @@ async function playThrough(
   return { last, clues, takenBack, narration, gameId, answers };
 }
 
+/** Four answers naming `who` and citing nothing: the judge hears one accusation out. */
+const HEARD_OUT = (who: string) => [`It was ${who}`, "Because I say so", `${who}, really`, `I am sure it was ${who}`];
+
 const greenhouse = () =>
   validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/greenhouse-prizewinner.json", "utf8")));
 
 describe("the greenhouse clue-graph case", () => {
-  it("is won on the welly prints with Mia cleared, after a failed accusation and more exploring", async () => {
+  it("is won on the welly prints with Mia cleared, after the judge asks what shows it, a free back and more exploring", async () => {
     const { last, clues, answers } = await playThrough("clue-graph-win", [
       "search the smashed pumpkin",
       "go to the workshop",
@@ -57,27 +61,32 @@ describe("the greenhouse clue-graph case", () => {
       "bye",
       "accuse",
       "It was Toby.",
+      "back",
       "go to the garden",
       "talk to Mr. Thorne",
       "bye",
       "accuse Toby did it: his welly prints are in the pumpkin.",
     ]);
-    const failed = answers[6];
-    expect(failed.kind === "turn" && failed.events[0].event_type).toBe("accuse_failed");
-    expect(failed.kind === "turn" && failed.state).toMatchObject({ mode: "explore", accusations_left: 2 });
+    const asked = answers[6];
+    expect(asked.kind === "turn" && asked.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { reply_kind: "clarify" } });
+    expect(asked.kind === "turn" && asked.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+    expect(answers[7].kind === "turn" && answers[7].state).toMatchObject({ mode: "explore", accusations_left: 3 });
     expect(clues).toEqual(expect.arrayContaining(["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"]));
     expect(last?.kind === "turn" && last.result).toBe("win");
-    expect(last?.kind === "turn" && last.state).toMatchObject({ mode: "ended", accusations_left: 2 });
+    expect(last?.kind === "turn" && last.state).toMatchObject({ mode: "ended", accusations_left: 3 });
   });
 
-  it("is lost on the third failed accusation, and the ending tells the whole account", async () => {
+  it("is lost when the judge has heard out the third accusation, and the ending tells the whole account", async () => {
     const { last, narration, answers } = await playThrough("clue-graph-loss", [
       "accuse",
-      "It was Toby",
+      ...HEARD_OUT("Toby"),
       "accuse Toby, because I say so",
+      ...HEARD_OUT("Toby").slice(1),
       "accuse Mr. Thorne, I am sure",
+      ...HEARD_OUT("Mr. Thorne").slice(1),
     ]);
-    expect(answers.map((answer) => answer.kind === "turn" && answer.state.accusations_left)).toEqual([3, 2, 1, 0]);
+    // The scene, then four rounds an accusation: the fourth sets it aside, spent.
+    expect(answers.map((answer) => answer.kind === "turn" && answer.state.accusations_left)).toEqual([3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0]);
     expect(last?.kind === "turn" && last.result).toBe("lose");
     const { truth, conclusions } = greenhouse();
     for (const told of [conclusions.culprit_toby.text, truth.motive, ...truth.timeline]) expect(narration).toContain(told);
@@ -86,20 +95,21 @@ describe("the greenhouse clue-graph case", () => {
   it("out of turns, refuses the way back and spends the accusations left back to back", async () => {
     const { last, answers } = await playThrough(
       "clue-graph-out-of-turns",
-      ["search", "back", "It was Mia", "It was Mr. Thorne", "It was Mr. Dobbs"],
+      ["search", "back", ...HEARD_OUT("Mia"), ...HEARD_OUT("Mr. Thorne"), ...HEARD_OUT("Mr. Dobbs")],
       "greenhouse-prizewinner",
       (gameId) => setStoredTimeRemaining(gameId, 1),
     );
     expect(answers[0].kind === "turn" && answers[0].state).toMatchObject({ mode: "accuse", time_remaining: 0, accusations_left: 3 });
     expect(answers[1]).toMatchObject({ kind: "refused", reason: "no-way-back" });
-    expect(answers.slice(2, 4).map((answer) => answer.kind === "turn" && answer.state)).toEqual([
-      expect.objectContaining({ mode: "accuse", accusations_left: 2 }),
-      expect.objectContaining({ mode: "accuse", accusations_left: 1 }),
+    const rounds = answers.slice(2, -1);
+    expect(rounds.map((answer) => answer.kind === "turn" && [answer.state.mode, answer.state.accusations_left])).toEqual([
+      ...[3, 3, 3, 2].map((left) => ["accuse", left]),
+      ...[2, 2, 2, 1].map((left) => ["accuse", left]),
+      ...[1, 1, 1].map((left) => ["accuse", left]),
     ]);
-    // With nowhere left to look, each failed reply asks for another try and points at no lead.
-    for (const answer of answers.slice(2, 4)) {
+    // With nowhere left to look, no reply points at a lead.
+    for (const answer of rounds) {
       const reply = answer.kind === "turn" ? answer.events.flatMap((event) => event.narration_parts.map((part) => part.text)).join(" ") : "";
-      expect(reply).toContain("Try your accusation again.");
       expect(reply).not.toContain("Think about this");
     }
     expect(last?.kind === "turn" && last.result).toBe("lose");
@@ -197,7 +207,7 @@ describe("the dragon-crown clue-graph case", () => {
   it("is lost on Nina, whom the alibi never really cleared", async () => {
     const { last } = await playThrough(
       "clue-graph-dragon-crown-loss",
-      ["accuse", "It was Nina", "accuse Nina, because I say so", "accuse Sam, I am sure"],
+      ["accuse", ...HEARD_OUT("Nina"), "accuse Nina, because I say so", ...HEARD_OUT("Nina").slice(1), "accuse Sam, I am sure", ...HEARD_OUT("Sam").slice(1)],
       "dragon-crown",
     );
     expect(last?.kind === "turn" && last.result).toBe("lose");

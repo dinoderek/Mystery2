@@ -76,10 +76,10 @@ test.describe('Help and inline guidance', () => {
     await expect(page.getByText(/travel to/)).toBeVisible();
     await expect(page.getByText(/where can i go/)).toBeVisible();
     await expect(page.getByText(/quit \/ exit/)).toBeVisible();
-    // The rule: three accusations, each one tried uses one up, and back is free.
-    await expect(page.getByRole('listitem').filter({ hasText: /three accusations:\s+each one you\s+try uses one up/ })).toBeVisible();
+    // The rule: three accusations, argued with the judge, and back free until the judge weighs the case.
+    await expect(page.getByRole('listitem').filter({ hasText: /Tell the judge who did it.*three accusations/s })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'ACCUSE MODE' })).toBeVisible();
-    await expect(page.getByRole('listitem').filter({ hasText: /Leave without\s+accusing:\s+this is free/ })).toBeVisible();
+    await expect(page.getByRole('listitem').filter({ hasText: /free until the judge has weighed\s+your case/ })).toBeVisible();
 
     await page.locator('button:has-text("[ CLOSE ]")').click();
     await expect(page.getByRole('heading', { name: 'COMMAND REFERENCE' })).toBeHidden();

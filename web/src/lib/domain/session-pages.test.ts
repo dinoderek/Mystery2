@@ -214,6 +214,25 @@ describe('buildSessionPages', () => {
     ]);
   });
 
+  it('opens the accusation page for a first round typed in one line, and keeps its later rounds there', () => {
+    const pages = buildSessionPages([
+      ...opening(),
+      event('search', [{ text: 'You find a jar.' }]),
+      event('input', [{ text: 'accuse Bob because of the jar' }]),
+      event('accuse_failed', [{ text: 'What else shows it?' }]),
+      event('input', [{ text: 'He was hungry.' }]),
+      event('accuse_failed', [{ text: 'Nothing rules out Alice.' }]),
+      event('accuse_back', [{ text: 'You put it aside.' }]),
+      event('search', [{ text: 'Nothing new.' }]),
+    ]);
+
+    expect(pages.slice(2).map((page) => [page.kind, page.events.map((e) => e.event_type)])).toEqual([
+      ['location', ['search']],
+      ['accusation', ['input', 'accuse_failed', 'input', 'accuse_failed', 'accuse_back']],
+      ['location', ['search']],
+    ]);
+  });
+
   it('keeps a change of age on the page it falls in, an accusation page included', () => {
     const pages = buildSessionPages([
       ...opening(),

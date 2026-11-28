@@ -45,8 +45,7 @@
             </li>
             <li>
               <span class="text-t-bright">accuse [statement]</span>
-              - Say who did it, and why you think so. You have three accusations: each one you
-              try uses one up
+              - Tell the judge who did it, and why you think so. You have three accusations
             </li>
             <li>
               <span class="text-t-bright">locations / where can i go</span>
@@ -76,12 +75,14 @@
           <h3 class="text-t-primary font-bold mb-1">ACCUSE MODE</h3>
           <ul class="list-disc list-inside pl-4 space-y-1">
             <li>
-              <span class="text-t-bright">[who did it and why]</span> - One accusation. If it is
-              wrong, it is used up and you go back to investigating
+              <span class="text-t-bright">[who did it and why]</span> - Answer the judge. Add
+              clues from your notebook. After four answers the judge sets the accusation aside, and
+              it is used up
             </li>
             <li>
-              <span class="text-t-bright">back / cancel / never mind</span> - Leave without
-              accusing: this is free. Not allowed once time is up
+              <span class="text-t-bright">back / cancel / never mind</span> - Go back to
+              investigating: free until the judge has weighed your case, then it uses the accusation
+              up. Not allowed once time is up
             </li>
           </ul>
         </section>

@@ -14,7 +14,7 @@ import {
   type GraphAccusationOutput,
   type GraphVerdictOutput,
 } from "../ai-contracts.ts";
-import { CLARIFY, isLastAccusation, judgedRounds, openRounds, ROUNDS_PER_ACCUSATION } from "../accusations.ts";
+import { CLARIFY, isLastAccusation, openRounds, roundsHeard, ROUNDS_PER_ACCUSATION } from "../accusations.ts";
 import { playOf } from "./history.ts";
 import { currentLeads, notebook, type NotebookEntry } from "./leads.ts";
 import { isLive, searchKey, sourceCharacter, supportedConclusions, type ClueGraphPlay } from "./play.ts";
@@ -26,8 +26,8 @@ export interface AccusationReport {
 }
 
 /**
- * What the engine decided: `win`; `not_yet`, a failure that spends one
- * accusation; `lose`, a failure on the last one.
+ * What the engine decided on a round: `win`; `not_yet`, unproven, the
+ * conversation going on or set aside; `lose`, the last accusation closed unproven.
  */
 export const ACCUSATION_VERDICTS = ["win", "not_yet", "lose"] as const;
 export type AccusationVerdict = (typeof ACCUSATION_VERDICTS)[number];
@@ -96,13 +96,9 @@ function proves(graph: ClueGraphCase, play: ClueGraphPlay, report: AccusationRep
   return report.cited.some((id) => support.has(id));
 }
 
-/**
- * Whether an unproven round closes the open accusation: it is judged (not a
- * question back) and the judge has now heard as many as one accusation gets.
- */
-export function closesAccusation(graph: ClueGraphCase, play: ClueGraphPlay, history: HistoryRow[], report: AccusationReport): boolean {
-  if (accusationReply(graph, play, report).kind === CLARIFY) return false;
-  return judgedRounds(history) + 1 >= ROUNDS_PER_ACCUSATION;
+/** Whether an unproven round closes the open accusation: the judge has now heard as many as one gets. */
+export function closesAccusation(history: HistoryRow[]): boolean {
+  return roundsHeard(history) + 1 >= ROUNDS_PER_ACCUSATION;
 }
 
 /**
@@ -117,7 +113,7 @@ export function decideAccusation(
   report: AccusationReport,
 ): AccusationVerdict {
   if (proves(graph, play, report)) return "win";
-  return closesAccusation(graph, play, history, report) && isLastAccusation(history) ? "lose" : "not_yet";
+  return closesAccusation(history) && isLastAccusation(history) ? "lose" : "not_yet";
 }
 
 /**
@@ -184,7 +180,7 @@ export function judgeReport(graph: ClueGraphCase, history: HistoryRow[], report:
   const settled = settleAccusation(graph, play, history, { accused, cited: report.cited_clue_ids });
   const { verdict } = settled.saved;
   const ended = resolves(verdict);
-  const closing = !ended && closesAccusation(graph, play, history, settled.saved);
+  const closing = !ended && closesAccusation(history);
   return {
     ...settled,
     result: ended ? verdict : null,

@@ -16,6 +16,7 @@ import {
   isLastAccusation,
   CLARIFY,
   judgedRounds,
+  roundsHeard,
 } from "../accusations.ts";
 import { conversationReport, judgeReport, replyKindOf } from "../clue-graph/accusation.ts";
 import { createNarrationPart } from "../narration.ts";
@@ -181,7 +182,7 @@ function judgedOutcome(
 function roundLine(game: TurnGame, judged: boolean, spent: boolean): string {
   const forced = game.session.time_remaining === 0;
   if (spent) return accusationSpentLine(accusationsLeft(game.history) - 1, forced);
-  const rounds = judgedRounds(game.history) + (judged ? 1 : 0);
+  const rounds = { heard: roundsHeard(game.history) + 1, judged: judgedRounds(game.history) + (judged ? 1 : 0) };
   return accusationRuleLine(accusationsLeft(game.history), forced, rounds);
 }
 

@@ -2,9 +2,10 @@
 //
 // Together they play every command in docs/game.md under every alias, every
 // refusal, `help`, the turn budget running out by each kind of last turn and the
-// last accusations spent back to back, a failed accusation explored past into a
-// win, and three failures into a loss, on the mock case; and the greenhouse
-// clue-graph case played to a win and to a loss.
+// accusations then heard out back to back, a question back left for free and
+// explored past into a win, and accusations argued with the judge and closed
+// by `back` and by the round limit into a loss, on the mock case; and the
+// greenhouse clue-graph case played to a win and to a loss.
 
 import type { ScriptStep } from "../../../testkit/src/golden/screen";
 
@@ -26,8 +27,8 @@ const ENTER = { enter: true } as const;
 export const GOLDEN_GAMES: GoldenGame[] = [
   {
     // Every refusal, the views, searching a room, a spot, an empty spot and a
-    // hidden one, talking, the ways back, a failed accusation, and a win once
-    // the budget runs out.
+    // hidden one, talking, the ways back, the judge asking what shows it, and a
+    // win once the budget runs out.
     name: "mock-investigation-won",
     blueprint: "mock-case",
     script: [
@@ -76,21 +77,33 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "back",
       "accuse",
       "Maybe it was Bob?",
-      // Back to exploring; the hidden spot is in view now, the search spends the last turn, and the accusation is forced.
+      // Nothing was judged, so going back is free.
+      "back",
+      // The hidden spot is in view now, the search spends the last turn, and the accusation is forced.
       "search the laundry basket",
       "I think it was Alice, because of the empty cookie jar.",
     ],
   },
   {
-    // Accusations given with the command, failed three times into a loss.
+    // A question back and a free `back`; then accusations given with the
+    // command and argued: one spent by `back`, one heard out by the judge, and
+    // the last closed by `back` into a loss.
     name: "mock-accusation-lost",
     blueprint: "mock-case",
     script: [
       ENTER,
       "accuse Bob took the cookies",
-      "It was Bob",
-      "accuse It was definitely Bob",
-      "accuse Bob, I am sure",
+      "back",
+      "search the pantry shelf",
+      "accuse Bob took the cookies: the cookie jar is empty",
+      "He was hungry",
+      "back",
+      "accuse It was definitely Bob, the empty cookie jar",
+      "Bob, I am sure",
+      "Bob!",
+      "Bob, really",
+      "accuse Bob, because of the empty cookie jar",
+      "back",
     ],
   },
   {
@@ -120,7 +133,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
     ],
   },
   {
-    // Ten turns, the last one a move, then the three accusations back to back into a loss.
+    // Ten turns, the last one a move, then the three accusations heard out back to back into a loss.
     name: "mock-budget-ends-in-move",
     blueprint: "mock-case",
     script: [
@@ -138,8 +151,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "n",
       "I do not know",
       "never mind",
-      "Bob took it",
-      "Bob again",
+      ...Array.from({ length: 11 }, () => "Bob took it"),
     ],
   },
   {
@@ -215,13 +227,32 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "notebook",
       "accuse",
       "It was Toby.",
-      "accuse Toby did it: his welly prints are in the pumpkin, and Mia was at the cake tent.",
+      "Toby did it: his welly prints are in the pumpkin, and Mia was at the cake tent.",
     ],
   },
   {
-    // The culprit named twice with nothing to support it, then the wrong suspect, into a loss.
+    // The culprit argued twice with nothing to support it, each heard out by the
+    // judge, then the wrong suspect, into a loss.
     name: "clue-graph-lost",
     blueprint: "greenhouse-clue-graph",
-    script: [ENTER, "talk to Ms. Hale", "What about the missing key?", "bye", "accuse", "It was Toby", "accuse Toby, because I say so", "accuse Mr. Thorne, I am sure"],
+    script: [
+      ENTER,
+      "talk to Ms. Hale",
+      "What about the missing key?",
+      "bye",
+      "accuse",
+      "It was Toby",
+      "Because I say so",
+      "Toby, really",
+      "I am sure it was Toby",
+      "accuse Toby, because I say so",
+      "He did it",
+      "Honestly",
+      "Toby!",
+      "accuse Mr. Thorne, I am sure",
+      "Mr. Thorne did it",
+      "Really him",
+      "Mr. Thorne!",
+    ],
   },
 ];

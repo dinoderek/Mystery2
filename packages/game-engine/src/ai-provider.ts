@@ -164,6 +164,7 @@ function mockGraphVerdict(context: GraphVerdictContext, turnsSpent = false): str
   const reply = context.reply;
   if (!reply) throw new Error("Mock AI unproven round requires reply material");
   if (reply.kind === "clarify") {
+    if (context.closing) return "[Mock] I have heard this accusation out: it stays unproven for now.";
     return reply.need === "who"
       ? "[Mock] Who do you accuse?"
       : "[Mock] What in your notebook shows it?";

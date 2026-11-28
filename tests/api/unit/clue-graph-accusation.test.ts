@@ -83,12 +83,14 @@ describe("the clue-graph accusation rule", () => {
     const play = holding(WELLY_ROUTE);
     const atLimit = [...spent(2), ...rounds(ROUNDS_PER_ACCUSATION - 1)];
     expect(decideAccusation(graph, play, [], { accused: "dobbs", cited: ["clue_welly_prints"] })).toBe("not_yet");
-    expect(closesAccusation(graph, play, rounds(ROUNDS_PER_ACCUSATION - 2), { accused: "mia", cited: ["clue_welly_prints"] })).toBe(false);
-    expect(closesAccusation(graph, play, rounds(ROUNDS_PER_ACCUSATION - 1), { accused: "mia", cited: ["clue_welly_prints"] })).toBe(true);
+    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 2))).toBe(false);
+    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 1))).toBe(true);
     expect(decideAccusation(graph, play, atLimit, { accused: "mia", cited: ["clue_welly_prints"] })).toBe("lose");
-    // A question back judges nothing, so it never closes the accusation or counts towards the limit.
-    expect(decideAccusation(graph, play, atLimit, { accused: null, cited: [] })).toBe("not_yet");
-    expect(closesAccusation(graph, play, rounds(ROUNDS_PER_ACCUSATION - 1, null, [], CLARIFY), { accused: "mia", cited: ["clue_welly_prints"] })).toBe(false);
+    // Questions back count too, so an accusation with nothing to cite still ends.
+    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 1, null, [], CLARIFY))).toBe(true);
+    expect(decideAccusation(graph, play, atLimit, { accused: null, cited: [] })).toBe("lose");
+    // A closed accusation's rounds do not count towards the next.
+    expect(closesAccusation([...rounds(ROUNDS_PER_ACCUSATION - 1), ...spent(1)])).toBe(false);
     // A win is decided as before, on the last accusation too.
     expect(decideAccusation(graph, play, atLimit, { accused: "toby", cited: ["clue_welly_prints"] })).toBe("win");
   });

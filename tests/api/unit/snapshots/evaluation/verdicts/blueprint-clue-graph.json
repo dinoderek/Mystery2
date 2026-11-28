@@ -66,6 +66,19 @@
       "findings": []
     },
     {
+      "id": "cg_character_knowledge",
+      "tier": "judge",
+      "status": "pass",
+      "details": {
+        "reasoning": "Every character can talk about their world, and no knows fact gives the case away.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "findings": []
+    },
+    {
       "id": "cg_step_sense",
       "tier": "judge",
       "status": "pass",
@@ -81,7 +94,7 @@
   ],
   "summary": {
     "counts": {
-      "pass": 4,
+      "pass": 5,
       "fail": 1,
       "error": 0,
       "skipped": 0

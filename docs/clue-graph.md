@@ -42,10 +42,10 @@ One JSON file, `"format": "clue-graph/2"`, maps keyed by ID; unknown fields
 and formats are rejected by name. It holds facts, not narration. Each states every name, time, place
 and object. Beyond the schema:
 
-- A spot with `revealed_by` is hidden until that clue, whose line names it,
-  is held.
+- A spot with `revealed_by` is hidden until the clue naming it is held.
 - `personality` and `demeanor` (by stance) direct the narrator; `knows`:
-  true facts shared when asked, never clues.
+  true facts on themselves, the place, others and the time, never clues;
+  `does_not_know`: what they would not know, and why.
 - `colour: true`: a clue nothing depends on.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
@@ -97,7 +97,7 @@ exact, clues a range, the rest floors.
 |---|---|---|---|
 | Turns, locations, suspects, witnesses | 8, 3, 1, 2 | 12, 4, 2, 2 | 16, 6, 3, 3 |
 | Clues | 15–20 | 25–35 | 40–55 |
-| Gated, false, hidden spots, routes | 3, 1, 0, 2 | 5, 2, 1, 2 | 8, 4, 2, 3 |
+| Gated, false, hidden spots, routes, `knows` each | 3, 1, 0, 2, 6 | 5, 2, 1, 2, 6 | 8, 4, 2, 3, 6 |
 | Without the confession: shortest route, false alibis, suspects always cleared | 3, 0, 0 | 4, 1, 0 | 5, 1, 1 |
 
 The shortest counts its rule's clues. A false alibi clears someone else and
@@ -108,8 +108,8 @@ is false; such a route draws on it or its retraction.
 Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns without story checks. Each turn that counts saves its event in
 `payload.clue_graph`; all else derives from it.
 
-- **Talk** (`graph_talk`): the narrator gets `talkState`, `knows` and
-  first-meeting appearance, and reports what the line `opened` and
+- **Talk** (`graph_talk`): the narrator gets `talkState`, `knows`,
+  `does_not_know` and first-meeting appearance, and reports what the line `opened` and
   `answered`. A report not offered fails the turn, unsaved; one already held,
   or a tell seen with what came out, is dropped; gibberish records nothing.
 - **Search** (`graph_search`) gives one clue. The engine names the spot from

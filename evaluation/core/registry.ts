@@ -216,6 +216,19 @@ export const REGISTRY: readonly RegistryEntry[] = [
       CASE_FINDING_IDS,
     ],
   }),
+  clueGraphJudge("cg_character_knowledge", {
+    idChecks: [
+      {
+        kind: "ref",
+        at: "characters[].character_id",
+        set: "case_character_ids",
+        label: "case character id",
+        unique: true,
+        covers: true,
+      },
+      CASE_FINDING_IDS,
+    ],
+  }),
   clueGraphJudge("cg_step_sense", {
     playerView: true,
     idChecks: [

@@ -260,6 +260,7 @@ export function measureCase(graph: ClueGraphCase, routes = culpritRoutes(graph))
       plain.length === 0
         ? 0
         : suspects.filter((suspect) => plain.every((route) => clearedOn(suspect, route))).length,
+    knows_per_character: Math.min(...people.map((person) => person.knows.length)),
   };
 }
 
@@ -276,11 +277,20 @@ const COUNT_WORDS: Record<SizeCount, string> = {
   culprit_routes: "routes to the culprit within the turn budget",
   false_alibis: "false alibis for someone else on a culprit route",
   cleared_on_every_route: "suspects cleared on every culprit route but the confession",
+  knows_per_character: "knows facts for its least-known character",
 };
 
 function bounds({ min, max }: CountRange): string {
   if (max === undefined) return `at least ${min}`;
   return max === min ? `exactly ${min}` : `${min} to ${max}`;
+}
+
+/** The character with the fewest `knows` facts, the first such by key order. */
+function leastKnown(graph: ClueGraphCase): string {
+  const ids = Object.keys(graph.characters);
+  return ids.reduce((least, id) =>
+    graph.characters[id].knows.length < graph.characters[least].knows.length ? id : least,
+  );
 }
 
 function checkSize(graph: ClueGraphCase, routes: CulpritRoute[], report: Report) {
@@ -300,6 +310,7 @@ function checkSize(graph: ClueGraphCase, routes: CulpritRoute[], report: Report)
     culprit_routes: ["conclusions", conclusion, "rule"],
     false_alibis: ["clues"],
     cleared_on_every_route: ["conclusions", conclusion, "rule"],
+    knows_per_character: ["characters", leastKnown(graph), "knows"],
   };
   const measured = measureCase(graph, routes);
   const wanted = sizeBounds(size, overrides);

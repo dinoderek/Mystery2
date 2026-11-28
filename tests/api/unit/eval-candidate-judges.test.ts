@@ -91,7 +91,7 @@ afterEach(() => {
 
 describe("the default battery", () => {
   it("of each subject is the list it had, with no candidate in it", () => {
-    expect(judgesFor("blueprint").map((j) => j.id)).toEqual(["cg_soundness", "cg_truth_agreement", "cg_character_grounding", "cg_step_sense"]);
+    expect(judgesFor("blueprint").map((j) => j.id)).toEqual(["cg_soundness", "cg_truth_agreement", "cg_character_grounding", "cg_character_knowledge", "cg_step_sense"]);
     expect(judgesFor("game").map((j) => j.id)).toEqual(["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler"]);
     expect(judgesFor("turn").map((j) => j.id)).toEqual([
       "gm_roleplay",

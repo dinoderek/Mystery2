@@ -10,7 +10,6 @@ export const schema = z
             "contradicts_timeline",
             "false_is_true",
             "retraction_does_not_contradict",
-            "knows_gives_away",
             "detail_mismatch",
           ]),
           ids: z.array(z.string()).min(1),

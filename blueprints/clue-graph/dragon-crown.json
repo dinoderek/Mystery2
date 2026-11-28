@@ -630,6 +630,10 @@
             "any": [
               "clue_gold_on_steps"
             ]
+          },
+          "line": {
+            "text": "They ask Leo about the gold glitter sparkling on the back of his trousers.",
+            "hinted_by": "react_leo_seat"
           }
         }
       },

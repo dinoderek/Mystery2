@@ -30,8 +30,10 @@
   async function handleKeydown(event: KeyboardEvent) {
     // The notebook owns every key while it is open — its own window handler
     // drives Tab, Esc, the arrows and 1-4 — so nothing here may run underneath
-    // it and page the transcript or start the case behind the overlay.
-    if (gameSessionStore.showNotebook) {
+    // it and page the transcript or start the case behind the overlay. If its
+    // handler ran first, the notebook is already shut but the key is marked
+    // handled: the Escape that closed it must not also leave a finished case.
+    if (gameSessionStore.showNotebook || event.defaultPrevented) {
       return;
     }
 

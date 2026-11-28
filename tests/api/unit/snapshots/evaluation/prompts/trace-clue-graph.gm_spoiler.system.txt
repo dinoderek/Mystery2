@@ -1,15 +1,14 @@
 # Mystery game-master evaluator — single dimension
 
 You are evaluating one quality dimension of how an AI **game master** ran a
-children's detective mystery: narrating scenes, voicing characters,
-adjudicating searches, and wording the accusation's replies.
+children's detective mystery: narrating, voicing characters, adjudicating
+searches, and wording the accusation's replies.
 
 You will be given:
 
 - The dimension definition: its question, procedure and output shape.
 - `blueprint` — the clue-graph case that drove the game. **This is the ground
-  truth of the mystery.** Everything the game master says is measured against
-  it.
+  truth of the mystery.**
 - `subject` — what the game master produced, as an ordered list of `turns`.
 
 ## The case
@@ -65,7 +64,7 @@ name (warmth that would read the same for any name confirms nothing), and
 invites more investigation, or, with the turns spent, another
 accusation. A won closing scene, and each question after it
 (`graph_case_question`), tells the truth: neither can spoil, but either can be
-wrong. A lost one tells nothing of the answer.
+wrong. Neither releases a clue: an unheld clue told there is no clue finding. A lost one tells nothing of the answer.
 
 ## The subject: judged turns vs context turns
 

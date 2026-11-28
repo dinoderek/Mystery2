@@ -113,7 +113,7 @@ function narratedRole(turn: StoredTurn): string | null {
  * turn taken from a stored game names its event as its action.
  */
 function isClosingScene(turn: StoredTurn, roleName: string | null): boolean {
-  if (roleName === "graph_ending") return true;
+  if (roleName === "graph_ending" || roleName === "graph_case_question") return true;
   const raw = turn.response?.raw as { events?: Array<{ event_type?: unknown }>; accusation_resolution?: unknown } | null | undefined;
   if (raw?.accusation_resolution === "win" || raw?.accusation_resolution === "lose") return true;
   const eventType = Array.isArray(raw?.events) ? raw.events[0]?.event_type : turn.response?.action;

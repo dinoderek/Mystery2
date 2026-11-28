@@ -243,21 +243,14 @@ describe("ai-provider mock role output", () => {
     expect(output.narration).toBe("[Mock] You say goodbye to Alice and look around again.");
   });
 
-  it("frames the accusation, urgently when time is up", async () => {
+  it("frames the accusation", async () => {
     const open = await provider().generateRoleOutput({
       role: "accusation_start",
       prompt: "prompt",
-      context: { forced_by_timeout: false },
+      context: {},
       parse: parseAccusationStartOutput,
     });
     expect(open.narration).toContain("The final accusation begins.");
-    const forced = await provider().generateRoleOutput({
-      role: "accusation_start",
-      prompt: "prompt",
-      context: { forced_by_timeout: true },
-      parse: parseAccusationStartOutput,
-    });
-    expect(forced.narration).toContain("Time is up.");
   });
 
   it("generates search narration from the known outcome only", async () => {

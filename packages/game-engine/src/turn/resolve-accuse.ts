@@ -40,7 +40,7 @@ function accusing(game: TurnGame) {
 
 /** The rule, told on the scene a player opens with `accuse`, where `back` is free. */
 function ruleLine(game: TurnGame) {
-  return createNarrationPart(accusationRuleLine(accusationsLeft(game.history), false), SYSTEM_SPEAKER);
+  return createNarrationPart(accusationRuleLine(accusationsLeft(game.history)), SYSTEM_SPEAKER);
 }
 
 export async function resolveAccuseStart(game: TurnGame, runtime: TurnRuntime): Promise<ActionOutcome> {
@@ -73,12 +73,11 @@ export async function resolveAccuseStart(game: TurnGame, runtime: TurnRuntime): 
       action: "accuse_start",
       mode: game.session.mode,
     },
-    costs_turn: false,
+    counts_action: false,
     resulting_mode: "accuse",
     patch: { current_talk_character_id: null },
     revealed_clues: [],
     result: null,
-    endgame: null,
   };
 }
 
@@ -107,12 +106,11 @@ export async function resolveAccuseBack(game: TurnGame, runtime: TurnRuntime, in
       action: "accuse_back",
       mode: "accuse",
     },
-    costs_turn: false,
+    counts_action: false,
     resulting_mode: "explore",
     patch: { current_talk_character_id: null },
     revealed_clues: [],
     result: null,
-    endgame: null,
   });
   if (!spent) return back({}, BACK_LINE);
   if (!isLastAccusation(game.history)) return back({ spent: true }, spentBackLine(accusationsLeft(game.history) - 1));
@@ -132,7 +130,7 @@ export async function resolveAccuseBack(game: TurnGame, runtime: TurnRuntime, in
     conversation_history: game.history,
   });
   const output = await askRole(runtime, "accuse_back", { role: "graph_ending", prompt, context, parse: parseGraphEndingOutput });
-  return judgedOutcome(game, "lose", false, {
+  return judgedOutcome("lose", false, {
     payload: {
       role: "graph_ending",
       player_reasoning: input,
@@ -147,14 +145,10 @@ export async function resolveAccuseBack(game: TurnGame, runtime: TurnRuntime, in
   }, "accuse_back");
 }
 
-/**
- * How the game goes on after a round: ended; still in the accusation while
- * it is open, or out of turns; else back to exploring.
- */
-function afterRound(game: TurnGame, result: "win" | "lose" | null, spent: boolean): GameMode {
+/** How the game goes on after a round: ended; still in the accusation while it is open; else back to exploring. */
+function afterRound(result: "win" | "lose" | null, spent: boolean): GameMode {
   if (result) return "ended";
-  if (!spent) return "accuse";
-  return game.session.time_remaining === 0 ? "accuse" : "explore";
+  return spent ? "explore" : "accuse";
 }
 
 /**
@@ -163,7 +157,6 @@ function afterRound(game: TurnGame, result: "win" | "lose" | null, spent: boolea
  * accusation; a win or a loss is `accuse_resolved`.
  */
 function judgedOutcome(
-  game: TurnGame,
   result: "win" | "lose" | null,
   spent: boolean,
   event: Omit<ActionEvent, "event_type" | "actor" | "action" | "mode">,
@@ -178,21 +171,19 @@ function judgedOutcome(
       action,
       mode: "accuse",
     },
-    costs_turn: false,
-    resulting_mode: afterRound(game, result, spent),
+    counts_action: false,
+    resulting_mode: afterRound(result, spent),
     patch: { outcome: result, current_talk_character_id: null },
     revealed_clues: [],
     result,
-    endgame: null,
   };
 }
 
 /** The engine's line after an unproven round: where the accusation stands. */
 function roundLine(game: TurnGame, judged: boolean, spent: boolean): string {
-  const forced = game.session.time_remaining === 0;
-  if (spent) return accusationSpentLine(accusationsLeft(game.history) - 1, forced);
+  if (spent) return accusationSpentLine(accusationsLeft(game.history) - 1);
   const rounds = { heard: roundsHeard(game.history) + 1, judged: judgedRounds(game.history) + (judged ? 1 : 0) };
-  return accusationRuleLine(accusationsLeft(game.history), forced, rounds);
+  return accusationRuleLine(accusationsLeft(game.history), rounds);
 }
 
 /**
@@ -245,7 +236,7 @@ export async function resolveAccusation(game: TurnGame, runtime: TurnRuntime, re
   const narration = [createNarrationPart(output.narration, NARRATOR_SPEAKER)];
   if (!result) narration.push(createNarrationPart(roundLine(game, replyKind !== CLARIFY, spent), SYSTEM_SPEAKER));
 
-  return judgedOutcome(game, result, spent, {
+  return judgedOutcome(result, spent, {
     payload: {
       role: reply.role,
       player_reasoning: reasoning,
@@ -259,7 +250,7 @@ export async function resolveAccusation(game: TurnGame, runtime: TurnRuntime, re
   });
 }
 
-/** A question about a solved case: it costs nothing and the case stays over. */
+/** A question about a solved case: it counts as no action and the case stays over. */
 export async function resolveCaseQuestion(game: TurnGame, runtime: TurnRuntime, question: string): Promise<ActionOutcome> {
   const { prompt, context } = await buildRoleRequest({
     role: "graph_case_question",
@@ -287,11 +278,10 @@ export async function resolveCaseQuestion(game: TurnGame, runtime: TurnRuntime, 
       action: CASE_QUESTION,
       mode: "ended",
     },
-    costs_turn: false,
+    counts_action: false,
     resulting_mode: "ended",
     patch: {},
     revealed_clues: [],
     result: null,
-    endgame: null,
   };
 }

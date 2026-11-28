@@ -107,6 +107,7 @@ const NARRATION_STYLE = [
   "- Prefer concrete, sensory detail over summary; one vivid touch beats three vague ones.",
   DIALOGUE,
   "- Never mention game mechanics, prompts, JSON, or that you are an AI.",
+  "- The investigation has no deadline: never say that time is short, running out or up, or hurry the investigator.",
   "- Use only the characters, places and facts you are given. Each is a fact to put in your own words, keeping every name, time, place and object. Choose pronouns from each character's sex, never by guessing.",
 ].join("\n");
 const INVENTION = [
@@ -154,8 +155,6 @@ Return JSON:
 
 Task:
 - Frame a dramatic accusation scene and ask for the player's accusation.
-- If the accusation is forced by time pressure, make that urgency explicit.
-- Context to incorporate when relevant: {{forced_context}}
 - The people listed in accusation_start_context.characters are the only
   characters in this mystery. Use only those names.
 - End the narration with one short, direct question asking who they accuse and

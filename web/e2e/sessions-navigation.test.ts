@@ -14,7 +14,7 @@ import {
   createTurnQuitResponse,
 } from '../../tests/testkit/src/fixtures';
 
-const baseGameState = createGameState({ time_remaining: 8 });
+const baseGameState = createGameState({ action_count: 8 });
 
 test.describe('Sessions navigation', () => {
   test.beforeEach(async ({ page }) => {
@@ -39,7 +39,7 @@ test.describe('Sessions navigation', () => {
               game_id: '00000000-0000-0000-0000-000000000011',
               blueprint_id: '00000000-0000-0000-0000-000000000002',
               mystery_title: 'The Missing Honey Cakes',
-              time_remaining: 8,
+              action_count: 8,
               last_played_at: '2026-03-10T10:00:00.000Z',
               created_at: '2026-03-10T09:50:00.000Z',
             }),
@@ -114,7 +114,7 @@ test.describe('Sessions navigation', () => {
               blueprint_id: '00000000-0000-0000-0000-000000000003',
               mystery_title: 'The Locked Library',
               mode: 'ended',
-              time_remaining: 0,
+              action_count: 14,
               outcome: 'win',
               last_played_at: '2026-03-10T10:00:00.000Z',
               created_at: '2026-03-10T09:40:00.000Z',
@@ -147,7 +147,7 @@ test.describe('Sessions navigation', () => {
 
     await stubTurns(page, () =>
       playedTurn('accuse_resolved', 'Case closed. Excellent reasoning.', {
-        state: { mode: 'ended', time_remaining: 0 },
+        state: { mode: 'ended', action_count: 0 },
         result: 'win',
       }),
     );
@@ -195,7 +195,7 @@ test.describe('Sessions navigation', () => {
               game_id: '00000000-0000-0000-0000-000000000013',
               blueprint_id: '00000000-0000-0000-0000-000000000002',
               mystery_title: 'The Missing Honey Cakes',
-              time_remaining: 8,
+              action_count: 8,
               last_played_at: '2026-03-10T10:00:00.000Z',
               created_at: '2026-03-10T09:50:00.000Z',
             }),
@@ -222,7 +222,7 @@ test.describe('Sessions navigation', () => {
               game_id: '00000000-0000-0000-0000-000000000014',
               blueprint_id: '00000000-0000-0000-0000-000000000002',
               mystery_title: 'The Missing Honey Cakes',
-              time_remaining: 8,
+              action_count: 8,
               last_played_at: '2026-03-10T10:00:00.000Z',
               created_at: '2026-03-09T10:00:00.000Z',
             }),
@@ -254,7 +254,7 @@ test.describe('Sessions navigation', () => {
     });
 
     await stubTurns(page, () =>
-      playedTurn('search', 'You inspect the room and spot fresh crumbs.', { state: { time_remaining: 7 } }),
+      playedTurn('search', 'You inspect the room and spot fresh crumbs.', { state: { action_count: 7 } }),
     );
 
     await page.goto('/');
@@ -264,7 +264,7 @@ test.describe('Sessions navigation', () => {
     await expect(page).toHaveURL(/\/sessions\/in-progress$/);
 
     await expect(page.getByText('The Missing Honey Cakes')).toBeVisible();
-    await expect(page.getByText(/Turns left: 8/)).toBeVisible();
+    await expect(page.getByText(/Actions: 8/)).toBeVisible();
 
     await page.keyboard.press('b');
     await expect(page).toHaveURL(/\/$/);
@@ -290,7 +290,7 @@ test.describe('Sessions navigation', () => {
               blueprint_id: '00000000-0000-0000-0000-000000000003',
               mystery_title: 'The Locked Library',
               mode: 'ended',
-              time_remaining: 0,
+              action_count: 14,
               outcome: 'win',
               last_played_at: '2026-03-11T10:00:00.000Z',
               created_at: '2026-03-09T10:00:00.000Z',
@@ -308,7 +308,7 @@ test.describe('Sessions navigation', () => {
           state: {
             ...baseGameState,
             mode: 'ended',
-            time_remaining: 0,
+            action_count: 0,
           },
           narration_events: [
             createNarrationEvent({
@@ -334,6 +334,7 @@ test.describe('Sessions navigation', () => {
 
     await expect(page.getByText('The Locked Library')).toBeVisible();
     await expect(page.getByText(/Outcome: Solved/)).toBeVisible();
+    await expect(page.getByText('Actions: 14')).toBeVisible();
 
     await page.keyboard.press('1');
     await expect(page).toHaveURL(/\/session$/);
@@ -356,7 +357,7 @@ test.describe('Sessions navigation', () => {
               mystery_title: 'Unknown Mystery',
               mystery_available: false,
               mode: 'ended',
-              time_remaining: 0,
+              action_count: 0,
               outcome: null,
               last_played_at: '2026-03-11T10:00:00.000Z',
               created_at: '2026-03-09T10:00:00.000Z',

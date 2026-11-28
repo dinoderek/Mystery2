@@ -342,8 +342,13 @@ export type GraphEnding =
     motive: string;
     /** The held clues that showed it: the confession, or the supporting clues cited. */
     showed_it: string[];
+    /** How many actions the case took (`docs/game.md`, "Commands and what they count"). */
+    action_count: number;
   }
-  | { outcome: "lose" };
+  | {
+    outcome: "lose";
+    action_count: number;
+  };
 
 /** The whole truth, for the questions asked after a win. */
 export interface GraphCaseFile {
@@ -387,7 +392,7 @@ export function verdictContext(
   play: ClueGraphPlay,
   verdict: AccusationVerdict,
   report: AccusationReport = { accused: null, cited: [] },
-  { turnsSpent = false, closing = false }: { turnsSpent?: boolean; closing?: boolean } = {},
+  { closing = false, actionCount = 0 }: { closing?: boolean; actionCount?: number } = {},
 ): GraphVerdictContext {
   const { accused, cited } = report;
   const base = accusationContext(graph, play);
@@ -397,12 +402,11 @@ export function verdictContext(
       people: base.people.filter((person) => person.id === accused),
       held: base.held.filter((entry) => cited.includes(entry.id)),
       accused,
-      // Out of turns there is no more looking, so a lead could not be followed.
-      reply: turnsSpent && "lead" in reply ? { ...reply, lead: null } : reply,
+      reply,
       closing,
     };
   }
-  if (verdict === "lose") return { ...base, ending: { outcome: "lose" } };
+  if (verdict === "lose") return { ...base, ending: { outcome: "lose", action_count: actionCount } };
   const { conclusion, character } = culpritOf(graph);
   const confession = confessionClues(graph).filter((id) => isLive(play, id));
   const support = new Set(supportingClues(graph, play));
@@ -415,6 +419,7 @@ export function verdictContext(
       what_happened: graph.conclusions[conclusion].text,
       motive: graph.truth.motive,
       showed_it: showed,
+      action_count: actionCount,
     },
   };
 }

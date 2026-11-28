@@ -2,7 +2,6 @@
   "game_id": "case",
   "role_name": "graph_ending",
   "mode": "accuse",
-  "forced_by_timeout": false,
   "location_id": "thorne_garden",
   "character_id": null,
   "player_input": "It was Mr. Thorne.",
@@ -67,7 +66,8 @@
       }
     ],
     "ending": {
-      "outcome": "lose"
+      "outcome": "lose",
+      "action_count": 9
     }
   }
 }

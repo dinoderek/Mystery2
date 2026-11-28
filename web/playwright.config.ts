@@ -55,6 +55,12 @@ export default defineConfig({
 
     /* Collect trace on failure (no retry needed). See https://playwright.dev/docs/trace-viewer */
     trace: 'retain-on-failure',
+
+    // No 3D: scenes fall back to their illustrations. Software rendering in
+    // every journey starves the browser's one GPU process under load and fails
+    // unrelated waits. The files that prove a scene replace these at their top
+    // level (`docs/testing.md`, "Browser projects").
+    launchOptions: { args: ['--disable-webgl', '--disable-webgpu'] },
   },
 
   /* Configure projects for major browsers */

@@ -65,7 +65,6 @@ const ACCUSATION_PAGE_EVENT_TYPES: ReadonlySet<string> = new Set([
   'accuse_resolved',
   'case_question',
   'accuse_back',
-  'forced_endgame',
   'no_turn_line',
   'age_change',
   'input',

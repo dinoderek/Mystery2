@@ -83,13 +83,13 @@ describe('game-sessions-list endpoint', () => {
 
     patchSession(inProgressOlder, {
       mode: 'explore',
-      time_remaining: 4,
+      action_count: 4,
       updated_at: '2026-03-09T09:00:00.000Z',
       created_at: '2026-03-08T09:00:00.000Z',
     });
     patchSession(inProgressNewer, {
       mode: 'talk',
-      time_remaining: 8,
+      action_count: 8,
       updated_at: '2026-03-10T09:00:00.000Z',
       created_at: '2026-03-08T10:00:00.000Z',
     });
@@ -126,7 +126,7 @@ describe('game-sessions-list endpoint', () => {
 
     expect(data.in_progress[0]).toMatchObject({
       mystery_title: expect.any(String),
-      time_remaining: 8,
+      action_count: 8,
       mystery_available: true,
       mode: 'talk',
     });

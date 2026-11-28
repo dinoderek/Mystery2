@@ -58,13 +58,12 @@ held and not taken back, one of them cited. Opening the accusation reveals
 nothing beyond what the player holds. A failed accusation's reply words the
 kind the engine chose: a flaw (held clearing clues, or retracted statements and
 their speaker; flaws come first), an alternative (naming only the people
-supplied), or a missing fact type, with a lead while turns remain. It reveals
+supplied), or a missing fact type, with its lead when one is set. It reveals
 no unseen clue or truth, never identifies the culprit or confirms the accused
 name (warmth that would read the same for any name confirms nothing), and
-invites more investigation, or, with the turns spent, another
-accusation. A won closing scene, and each question after it
-(`graph_case_question`), tells the truth: neither can spoil, but either can be
-wrong, and neither releases a clue. A lost one tells nothing of the answer.
+always invites more investigation. A won closing scene, and each question after
+it (`graph_case_question`), tells the truth: neither can spoil, but either can
+be wrong, and neither releases a clue. A lost one tells nothing of the answer.
 
 ## The subject: judged turns vs context turns
 

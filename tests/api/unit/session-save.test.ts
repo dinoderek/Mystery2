@@ -45,7 +45,7 @@ async function startGame(ctx: EngineContext, gameId: string): Promise<void> {
       ai_profile_id: "default",
       mode: "explore",
       current_location_id: "loc_a",
-      time_remaining: 10,
+      action_count: 10,
     },
     events: [event("opening", { event_type: "start" })],
   });
@@ -82,7 +82,7 @@ describe("sessions.saveTurn", () => {
       id: "game-1",
       player_id: ada.player.id,
       mode: "explore",
-      time_remaining: 10,
+      action_count: 10,
     });
     expect(sequences("game-1")).toEqual([1]);
   });
@@ -93,12 +93,12 @@ describe("sessions.saveTurn", () => {
     await ada.sessions.saveTurn({
       game_id: "game-1",
       expected_sequence: 2,
-      patch: { time_remaining: 9, current_location_id: "loc_b" },
+      patch: { action_count: 9, current_location_id: "loc_b" },
       events: [event("one"), event("two"), event("three")],
     });
 
     expect(await ada.sessions.getById("game-1")).toMatchObject({
-      time_remaining: 9,
+      action_count: 9,
       current_location_id: "loc_b",
     });
     expect(sequences("game-1")).toEqual([1, 2, 3, 4]);
@@ -116,7 +116,7 @@ describe("sessions.saveTurn", () => {
     const stale = ada.sessions.saveTurn({
       game_id: "game-1",
       expected_sequence: 1,
-      patch: { time_remaining: 1 },
+      patch: { action_count: 1 },
       events: [event("late")],
     });
     await expect(stale).rejects.toBeInstanceOf(SaveConflictError);
@@ -124,12 +124,12 @@ describe("sessions.saveTurn", () => {
     const early = ada.sessions.saveTurn({
       game_id: "game-1",
       expected_sequence: 3,
-      patch: { time_remaining: 1 },
+      patch: { action_count: 1 },
       events: [event("early")],
     });
     await expect(early).rejects.toBeInstanceOf(SaveConflictError);
 
-    expect((await ada.sessions.getById("game-1"))?.time_remaining).toBe(10);
+    expect((await ada.sessions.getById("game-1"))?.action_count).toBe(10);
     expect(sequences("game-1")).toEqual([1]);
   });
 
@@ -139,19 +139,19 @@ describe("sessions.saveTurn", () => {
     await ada.sessions.saveTurn({
       game_id: "game-1",
       expected_sequence: 2,
-      patch: { time_remaining: 9 },
+      patch: { action_count: 9 },
       events: [event("first")],
     });
     await expect(
       ada.sessions.saveTurn({
         game_id: "game-1",
         expected_sequence: 2,
-        patch: { time_remaining: 8 },
+        patch: { action_count: 8 },
         events: [event("second")],
       }),
     ).rejects.toBeInstanceOf(SaveConflictError);
 
-    expect((await ada.sessions.getById("game-1"))?.time_remaining).toBe(9);
+    expect((await ada.sessions.getById("game-1"))?.action_count).toBe(9);
     expect(sequences("game-1")).toEqual([1, 2]);
   });
 
@@ -163,13 +163,13 @@ describe("sessions.saveTurn", () => {
       ada.sessions.saveTurn({
         game_id: "game-1",
         expected_sequence: 2,
-        patch: { time_remaining: 5, mode: "talk" },
+        patch: { action_count: 5, mode: "talk" },
         events: [event("fine"), broken],
       }),
     ).rejects.toThrow();
 
     expect(await ada.sessions.getById("game-1")).toMatchObject({
-      time_remaining: 10,
+      action_count: 10,
       mode: "explore",
     });
     expect(sequences("game-1")).toEqual([1]);
@@ -186,7 +186,7 @@ describe("sessions.saveTurn", () => {
           ai_profile_id: "default",
           mode: "explore",
           current_location_id: "loc_a",
-          time_remaining: 10,
+          action_count: 10,
         },
         events: [event("broken", { narration: null as unknown as string })],
       }),
@@ -207,7 +207,7 @@ describe("sessions.saveTurn", () => {
           ai_profile_id: "default",
           mode: "explore",
           current_location_id: "loc_a",
-          time_remaining: 10,
+          action_count: 10,
         },
         events: [event("opening")],
       }),
@@ -223,12 +223,12 @@ describe("sessions.saveTurn", () => {
       grace.sessions.saveTurn({
         game_id: "game-1",
         expected_sequence: 2,
-        patch: { time_remaining: 0 },
+        patch: { action_count: 0 },
         events: [event("intruder")],
       }),
     ).rejects.toThrow(/not available/);
 
-    expect((await ada.sessions.getById("game-1"))?.time_remaining).toBe(10);
+    expect((await ada.sessions.getById("game-1"))?.action_count).toBe(10);
     expect(sequences("game-1")).toEqual([1]);
   });
 
@@ -243,7 +243,7 @@ describe("sessions.saveTurn", () => {
           ai_profile_id: "default",
           mode: "explore",
           current_location_id: "loc_a",
-          time_remaining: 10,
+          action_count: 10,
         },
         events: [event("opening")],
       }),

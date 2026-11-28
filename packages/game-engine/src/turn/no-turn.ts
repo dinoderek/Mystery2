@@ -1,4 +1,4 @@
-// Lines that cost no turn: a refused line, and `help` (a change of age is saved
+// Lines the game does not count: a refused line, and `help` (a change of age is saved
 // beside them, `age-change.ts`). Each is saved as one
 // event holding the line as typed and the answer the player read, so a resumed
 // game shows what the live game showed. The save changes nothing in the

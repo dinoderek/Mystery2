@@ -83,7 +83,7 @@
             <li>
               <span class="text-t-bright">back / cancel / never mind</span> - Go back to
               investigating: free until the judge has weighed your case, then it uses the accusation
-              up. Not allowed once time is up
+              up
             </li>
           </ul>
         </section>

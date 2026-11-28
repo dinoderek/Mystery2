@@ -12,7 +12,6 @@ const EXPLORE_HINT =
   "Commands: move to/go to <location>, talk to <character>, search, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details.";
 const TALK_HINT = "Commands: <question>, bye, notebook, age <number>, help, quit. Type 'help' for details.";
 const ACCUSE_HINT = "Commands: <who did it and why>, back, notebook, age <number>, help, quit. Type 'help' for details.";
-const FORCED_ACCUSE_HINT = "Commands: <who did it and why>, notebook, age <number>, help, quit. Type 'help' for details.";
 const ENDED_HINT = "Commands: notebook, age <number>, help, quit. Type 'help' for details.";
 
 const MODES: GameMode[] = ["explore", "talk", "accuse", "ended"];
@@ -111,24 +110,15 @@ describe("interpretLine - aliases and modes", () => {
     );
   });
 
-  it("leaves the accusation on back, unless the turns have run out", () => {
+  it("always leaves the accusation on back", () => {
     for (const word of ["back", "Back!", "cancel", "never mind", "nevermind"]) {
       expect(interpret(word, "accuse")).toEqual(action({ type: "back" }));
-      expect(interpretLine(word, { ...stateFor("accuse"), accusation_forced: true })).toMatchObject({
-        kind: "refused",
-        reason: "no-way-back",
-      });
     }
     // The end-talk words and `go back` keep their own meaning: said in the accusation, they are reasoning.
     expect(interpret("leave", "accuse")).toEqual(action({ type: "ask", question: "leave" }));
     expect(interpret("go back", "accuse")).toEqual(action({ type: "ask", question: "go back" }));
     expect(interpret("back", "explore")).toMatchObject({ kind: "refused", reason: "unrecognized" });
     expect(interpret("back", "talk")).toEqual(action({ type: "ask", question: "back" }));
-    expect(interpretLine("", { ...stateFor("accuse"), accusation_forced: true })).toEqual({
-      kind: "refused",
-      reason: "unrecognized",
-      hint: FORCED_ACCUSE_HINT,
-    });
   });
 
   it("treats command-like input as reasoning while in accuse mode", () => {
@@ -275,7 +265,6 @@ describe("interpretLine - hints for unrecognised lines", () => {
     expect(commandHint("explore")).toBe(EXPLORE_HINT);
     expect(commandHint("talk")).toBe(TALK_HINT);
     expect(commandHint("accuse")).toBe(ACCUSE_HINT);
-    expect(commandHint("accuse", true)).toBe(FORCED_ACCUSE_HINT);
     expect(commandHint("ended")).toBe(ENDED_HINT);
   });
 
@@ -296,7 +285,7 @@ describe("interpretLine - hints for unrecognised lines", () => {
     for (const done of ["done", "Done!", "bye", "quit"]) expect(interpretLine(done, solved)).toEqual({ kind: "quit" });
     expect(interpretLine("help", solved)).toMatchObject({ kind: "view", view: "help" });
     expect(interpretLine("notebook", solved)).toMatchObject({ kind: "view", view: "notebook" });
-    expect(commandHint("ended", false, true)).toContain("done");
+    expect(commandHint("ended", true)).toContain("done");
     // A lost case takes no questions.
     expect(interpretLine("Who did it?", { ...stateFor("ended"), outcome: "lose" })).toMatchObject({ kind: "refused", hint: ENDED_HINT });
   });

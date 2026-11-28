@@ -11,7 +11,7 @@
     "mode": "ended",
     "current_location_id": "loc_garden",
     "current_talk_character_id": null,
-    "time_remaining": 16,
+    "action_count": 4,
     "discovered_clues": [
       "clue_hall_1",
       "clue_mara_1",
@@ -197,7 +197,7 @@
           "clue_hall_1"
         ],
         "diagnostics": {
-          "time_after": 19
+          "action_count": 1
         },
         "reading_age": 9
       },
@@ -236,7 +236,7 @@
           "clue_mara_1"
         ],
         "diagnostics": {
-          "time_after": 18
+          "action_count": 2
         },
         "reading_age": 9
       },
@@ -269,7 +269,7 @@
       "payload": {
         "location_id": "loc_garden",
         "diagnostics": {
-          "time_after": 17
+          "action_count": 3
         },
         "reading_age": 9
       },
@@ -292,7 +292,7 @@
           "clue_garden_1"
         ],
         "diagnostics": {
-          "time_after": 16
+          "action_count": 4
         },
         "reading_age": 9
       },

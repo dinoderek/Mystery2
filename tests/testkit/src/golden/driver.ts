@@ -30,7 +30,7 @@ export type LineOutcome =
       kind: "turn";
       events: OutcomeEvent[];
       mode: GameMode;
-      time_remaining: number;
+      action_count: number;
       clues: ClueFound[];
       result: "win" | "lose" | null;
     }
@@ -56,7 +56,7 @@ export interface StartState {
   characters: Array<{ id: string; first_name: string; location_id: string }>;
   location: string;
   mode: GameMode;
-  time_remaining: number;
+  action_count: number;
 }
 
 export interface DriverOptions {
@@ -119,7 +119,7 @@ export class TurnDriver implements GameDriver {
       kind: "turn",
       events: [{ event_type: "move", payload: this.pagePayload("move"), narration_parts: readParts(payload) }],
       mode: this.mode,
-      time_remaining: typeof payload.time_remaining === "number" ? payload.time_remaining : this.options.start.time_remaining,
+      action_count: typeof payload.action_count === "number" ? payload.action_count : this.options.start.action_count,
       clues: [],
       result: null,
     };
@@ -152,7 +152,7 @@ export class TurnDriver implements GameDriver {
           kind: "turn",
           events: answer.events.map((event, index) => this.eventOutcome(event, index === 0 ? playedIn : null)),
           mode: answer.state.mode,
-          time_remaining: answer.state.time_remaining,
+          action_count: answer.state.action_count,
           clues: answer.revealed_clues.map((clue) => ({ id: clue.id, text: clue.text })),
           result: answer.result,
         };

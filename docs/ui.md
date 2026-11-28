@@ -5,7 +5,7 @@ profile picker, settings and game input are forms; prefer commands to widgets.
 
 ## Menus
 
-Each landing-menu row, case card and session row is a numbered button,
+Each landing-menu row, case card and session row (showing actions) is a numbered button,
 disabled where it cannot open; `[ BACK ]` is tappable wherever `b` goes back. A
 tap calls its key's function, not a key event.
 
@@ -38,8 +38,8 @@ fall back to illustrations on failure.
 
 Enter, the action key and `[ SEND ]` submit the form, never
 `keydown`; dictation arrives as plain input. The input is 16 px (iOS zooms
-below). On a coarse pointer it takes focus only after a tap or sent line. The
-begin and end prompts are buttons also taking any key, once (after a win, only
+below). On a coarse pointer it takes focus only after a tap or sent line. Begin
+and end prompts are buttons taking any key, once (after a win, only
 `Esc`). Key hints need `pointer: fine`.
 
 ## Layout
@@ -49,7 +49,8 @@ control is at least 44 px on its shorter side. Full-height
 screens use `dvh`, never `h-screen` or `vh`. Below `lg:` art stacks above text.
 The session screen follows the visual viewport (`domain/viewport.ts`), keeping
 input and narration visible under the keyboard: art shrinks then vanishes
-under 96 px; below 480 px the title goes. Status is one line; a tap wraps it.
+under 96 px; below 480 px the title goes. Status (`ACTIONS`) is one line; tap wraps
+it.
 
 Fragile:
 

@@ -169,8 +169,6 @@ export type GameRoleInput =
   | ({ role: "graph_case_question"; player_input: string } & SessionInput)
   | ({
     role: "accusation_start";
-    forced_by_timeout?: boolean;
-    forced_context?: string;
     history_mode?: "all" | "none";
   } & SessionInput);
 
@@ -345,13 +343,10 @@ const REGISTRY: Record<RoleRequestName, any> = {
         session: input.session,
         blueprint: input.blueprint,
         reading_age: input.reading_age,
-        forced_by_timeout: input.forced_by_timeout,
         conversation_history: input.conversation_history,
         history_mode: input.history_mode,
       }),
-    vars: (input: InputFor<"accusation_start">) => ({
-      forced_context: input.forced_context ?? "",
-    }),
+    vars: () => ({}),
   } satisfies TemplateRoleSpec<"accusation_start">,
 
   graph_accusation: {

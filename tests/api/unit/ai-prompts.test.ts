@@ -38,7 +38,6 @@ describe("ai-prompts", () => {
         character_name: "Alice",
         location_name: "Kitchen",
         player_input: "Where were you?",
-        forced_context: "",
       });
       expect(rendered).toContain("10 years old");
     }

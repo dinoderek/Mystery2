@@ -2,7 +2,6 @@
   "game_id": "case",
   "role_name": "graph_accusation_round",
   "mode": "accuse",
-  "forced_by_timeout": false,
   "location_id": "thorne_garden",
   "character_id": null,
   "player_input": "It was Toby.",

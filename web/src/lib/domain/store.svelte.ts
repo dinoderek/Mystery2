@@ -568,7 +568,7 @@ export class GameSessionStore {
 
     this.applyPosition({
       mode: answer.mode,
-      time_remaining: answer.time_remaining,
+      action_count: answer.action_count,
       location: answer.current_location,
       current_talk_character: answer.current_talk_character ?? null,
     });
@@ -585,13 +585,13 @@ export class GameSessionStore {
     });
   }
 
-  private applyPosition(position: Pick<GameState, 'mode' | 'time_remaining' | 'location' | 'current_talk_character'>) {
+  private applyPosition(position: Pick<GameState, 'mode' | 'action_count' | 'location' | 'current_talk_character'>) {
     if (!this.state) {
       return;
     }
 
     this.state.mode = position.mode;
-    this.state.time_remaining = position.time_remaining;
+    this.state.action_count = position.action_count;
     this.state.location = position.location;
     this.state.current_talk_character = position.current_talk_character;
   }

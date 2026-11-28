@@ -55,7 +55,6 @@ create table game_sessions (
     mode                      text not null,
     current_location_id       text not null,
     current_talk_character_id text,
-    time_remaining            integer not null,
     discovered_clues          text not null default '[]',
     outcome                   text,
     created_at                text not null,
@@ -63,7 +62,9 @@ create table game_sessions (
     clue_graph_snapshot       text,
     -- No longer read or written: the age is the profile's, and each narrated
     -- event records the one it was written at.
-    reading_age               integer
+    reading_age               integer,
+    -- The moves, searches and conversations started so far (docs/game.md).
+    action_count              integer not null default 0
 );
 
 create index game_sessions_player_id_idx on game_sessions(player_id);

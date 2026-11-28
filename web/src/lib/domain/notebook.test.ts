@@ -36,7 +36,7 @@ function makeState(overrides: Partial<GameState> = {}): GameState {
     ],
     discovered_clues: [],
     leads: [],
-    time_remaining: 10,
+    action_count: 10,
     accusations_left: 3,
     location: 'Kitchen',
     mode: 'explore',

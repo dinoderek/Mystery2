@@ -13,8 +13,6 @@ export interface GrammarState {
   mode: GameMode;
   /** How the case ended, once it has: after a win, a line is a question about it. */
   outcome?: string | null;
-  /** Out of turns, the accusation is forced and `back` is refused. */
-  accusation_forced?: boolean;
   /** The current place, as a name or an id. */
   location: string;
   locations: Array<{ id: string; name: string }>;
@@ -35,7 +33,7 @@ export type GameAction =
   | { type: "end_talk" }
   | { type: "case_question"; question: string };
 
-export type RefusalKind = "missing-target" | "invalid-target" | "unrecognized" | "no-way-back";
+export type RefusalKind = "missing-target" | "invalid-target" | "unrecognized";
 
 export type GrammarView = "help" | "notebook" | "locations" | "characters";
 
@@ -83,15 +81,8 @@ const WHITESPACE = /\s+/g;
 
 type Character = GrammarState["characters"][number];
 
-/** What a forced accusation offers: no way back. */
-const FORCED_ACCUSE_HINT = "Commands: <who did it and why>, notebook, age <number>, help, quit. Type 'help' for details.";
-
-/** What `back` is told once the turns have run out. */
-export const NO_WAY_BACK_HINT = "Time is up, so there is no going back now. Who did it, and how do you know?";
-
 /** The command list a mode offers, as shown for an unrecognised line and in help. */
-export function commandHint(mode: GameMode, accusationForced = false, solved = false): string {
-  if (mode === "accuse" && accusationForced) return FORCED_ACCUSE_HINT;
+export function commandHint(mode: GameMode, solved = false): string {
   if (mode === "ended" && solved) return SOLVED_HINT;
   return MODE_HINTS[mode] ?? MODE_HINTS.explore;
 }
@@ -358,9 +349,9 @@ function interpretTalkMode(text: string, rawInput: string): Interpretation {
   return act({ type: "ask", question: rawInput.trim() });
 }
 
-function interpretAccuseMode(text: string, rawInput: string, forced: boolean): Interpretation {
+function interpretAccuseMode(text: string, rawInput: string): Interpretation {
   if (text === "") {
-    return refuse("unrecognized", commandHint("accuse", forced));
+    return refuse("unrecognized", commandHint("accuse"));
   }
   if (isAliasExact(text, HELP_ALIASES)) {
     return { kind: "view", view: "help", section: null };
@@ -369,7 +360,7 @@ function interpretAccuseMode(text: string, rawInput: string, forced: boolean): I
     return { kind: "quit" };
   }
   if (isAliasExact(text, BACK_ALIASES)) {
-    return forced ? refuse("no-way-back", NO_WAY_BACK_HINT) : act({ type: "back" });
+    return act({ type: "back" });
   }
   return act({ type: "ask", question: rawInput.trim() });
 }
@@ -383,7 +374,7 @@ function interpretEnded(text: string, rawInput: string, solved: boolean): Interp
     return { kind: "quit" };
   }
   if (solved && text !== "") return act({ type: "case_question", question: rawInput.trim() });
-  return refuse("unrecognized", commandHint("ended", false, solved));
+  return refuse("unrecognized", commandHint("ended", solved));
 }
 
 /** Decides what a typed line means in the given state. */
@@ -405,7 +396,7 @@ export function interpretLine(rawInput: string, state: GrammarState): Interpreta
     case "talk":
       return interpretTalkMode(text, rawInput);
     case "accuse":
-      return interpretAccuseMode(text, rawInput, state.accusation_forced === true);
+      return interpretAccuseMode(text, rawInput);
     case "ended":
       return interpretEnded(text, rawInput, state.outcome === "win");
     default:

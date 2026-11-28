@@ -54,7 +54,7 @@ export function createGameDatabase(dir: string, { profileId = "mock", eventModel
     );
     db.prepare(
       `insert into game_sessions (id, player_id, blueprint_id, ai_profile_id, mode, current_location_id,
-                                   time_remaining, discovered_clues, outcome, created_at, updated_at, clue_graph_snapshot)
+                                   action_count, discovered_clues, outcome, created_at, updated_at, clue_graph_snapshot)
        values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).run(SESSION_ID, "player-1", blueprintId, profileId, "explore", "loc-kitchen", 9, "[]", null, NOW, NOW, snapshot);
     const insertEvent = db.prepare(

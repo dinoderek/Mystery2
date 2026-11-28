@@ -89,7 +89,7 @@ test.describe('Session prompts and the input, with a keyboard', () => {
     // A lost case: a won one keeps the input open for questions instead.
     await stubTurns(page, () =>
       playedTurn('accuse_resolved', 'Case closed.', {
-        state: { mode: 'ended', time_remaining: 0 },
+        state: { mode: 'ended', action_count: 0 },
         result: 'lose',
       }),
     );

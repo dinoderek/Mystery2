@@ -2,7 +2,6 @@
   "game_id": "case",
   "role_name": "graph_case_question",
   "mode": "ended",
-  "forced_by_timeout": false,
   "location_id": "thorne_garden",
   "character_id": null,
   "player_input": "Why did Toby fake the break-in?",

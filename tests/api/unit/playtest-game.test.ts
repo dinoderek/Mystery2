@@ -20,7 +20,7 @@ function state(overrides: Record<string, unknown> = {}): GameState {
 		locations: [{ id: 'loc-kitchen', name: 'Kitchen', summary: null }],
 		characters: [],
 		discovered_clues: [],
-		time_remaining: 5,
+		action_count: 5,
 		location: 'loc-kitchen',
 		mode: 'explore',
 		current_talk_character: null,
@@ -132,7 +132,7 @@ describe('what each answer to a typed line does', () => {
 	it('records a played turn: narration, the step, and the state after it, with the win', async () => {
 		const { api, posted } = fakeApi({
 			turns: [played('You find a crumb.', { result: 'win' })],
-			states: [state(), state({ time_remaining: 4, mode: 'ended' })]
+			states: [state(), state({ action_count: 4, mode: 'ended' })]
 		});
 		const seen: number[] = [];
 
@@ -147,9 +147,9 @@ describe('what each answer to a typed line does', () => {
 		expect(game.steps[0]).toMatchObject({
 			step: 1,
 			mode_before: 'explore',
-			time_before: 5,
+			actions_before: 5,
 			mode_after: 'ended',
-			time_after: 4,
+			actions_after: 4,
 			input: 'search kitchen',
 			investigator: { model: 'stub-model', cost_usd: 0.5, attempts: 2 },
 			action: { kind: 'turn', event_type: 'search' }
@@ -174,7 +174,7 @@ describe('what each answer to a typed line does', () => {
 			{ kind: 'feedback', text: 'Try: search <thing>' }
 		]);
 		expect(game.steps[0].action).toEqual({ kind: 'refused', reason: 'unknown', text: 'Try: search <thing>' });
-		expect(game.steps[0].time_after).toBe(5);
+		expect(game.steps[0].actions_after).toBe(5);
 	});
 
 	it('echoes help, but opens the notebook without echoing the line', async () => {
@@ -212,12 +212,12 @@ describe('what each answer to a typed line does', () => {
 	it('records a failed call as an error line and reads the game again, since it may have saved', async () => {
 		const { api } = fakeApi({
 			turns: [() => failed(500, 'narrator timed out'), played('You look.')],
-			states: [state(), state({ time_remaining: 4 })]
+			states: [state(), state({ action_count: 4 })]
 		});
 		const game = await playGame({ api, blueprint: BLUEPRINT, investigator: typing('look', 'look') });
 		expect(game.transcript).toContainEqual({ kind: 'error', text: 'Request failed: narrator timed out' });
 		expect(game.steps[0]).toMatchObject({ action: { kind: 'failed', status: 500 }, response: { ok: false, status: 500 } });
-		expect(game.steps[0].time_after).toBe(4);
+		expect(game.steps[0].actions_after).toBe(4);
 		// The next played turn clears the count, so two failures apart are not a run.
 		expect(game.error).toBeNull();
 	});
@@ -287,8 +287,8 @@ describe('when the game stops', () => {
 describe('replaying a recording', () => {
 	it('plays a recording that still matches to its end', async () => {
 		const start = checkpointOf(state());
-		const end = checkpointOf(state({ mode: 'ended', time_remaining: 4 }));
-		const { api } = fakeApi({ turns: [played('You look.')], states: [state(), state({ mode: 'ended', time_remaining: 4 })] });
+		const end = checkpointOf(state({ mode: 'ended', action_count: 4 }));
+		const { api } = fakeApi({ turns: [played('You look.')], states: [state(), state({ mode: 'ended', action_count: 4 })] });
 		const game = await playGame({ api, blueprint: BLUEPRINT, investigator: scriptedInvestigator(['look'], { checkpoints: [start], end }) });
 		expect(game).toMatchObject({ stopReason: 'ended', divergence: null, script: ['look'] });
 	});

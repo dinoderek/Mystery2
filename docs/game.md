@@ -1,7 +1,7 @@
 # The game
 
 A children's text mystery that makes reading and writing a challenge worth
-taking: explore, question, find clues, accuse before time runs out. Player-facing
+taking: explore, question, find clues, accuse, with no time limit. Player-facing
 contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
 
 ## Who is who
@@ -11,7 +11,8 @@ contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
   judges what searches and questions earn, never contradicting the blueprint.
 - **The blueprint** is the case: who did what, why, and where the clues are
   ([clue graph](clue-graph.md)).
-- **The turn budget** (`metadata.time_budget`) bounds the investigation.
+- **The action count** (below) is shown and limits nothing;
+  `metadata.time_budget` is unused in play.
 - **The reading age** is the profile's: chosen at creation, changed in settings
   or by `age <n>`, read on every request and recorded on each narrated event; a
   profile without one is asked before its next game.
@@ -22,9 +23,9 @@ The player picks a mystery, each with a line at their age. The opening has its
 own page, pointing to the notebook, until a key or tap; then the narrator
 describes the arrival.
 
-## Commands and what they cost
+## Commands and what they count
 
-| Command | Effect | Turns |
+| Command | Effect | Actions |
 |---|---|---|
 | `move to <place>`, `go <place>` | Arrive somewhere; see who is there | 1 |
 | `search` | Search the place itself | 1 |
@@ -41,8 +42,7 @@ describes the arrival.
 | `help` | Help | 0 |
 | `quit`, `exit` | Leave the case | — |
 
-At zero turns, the action that spent the last one still resolves; then the game
-moves into the accusation and stays: `back` is refused.
+Nothing forces the accusation, and no narration mentions a deadline.
 
 Parsing is strict: an unknown command gets the commands possible; `help`
 always works.
@@ -77,7 +77,7 @@ hidden one, unmentioned until a clue points to it.
 
 - `search` searches the place itself; `search <anything>` searches the spot it
   names, judged with a game master's leeway. Each search gives at most one
-  clue, and a nonsensical one costs no turn.
+  clue, and a nonsensical one is not counted.
 - A hidden spot finds nothing until its clue is held, whatever the words.
 - Once everything is found, searches still narrate but reveal nothing new.
 
@@ -105,8 +105,7 @@ judge argues back: what stands against the case, who is not ruled out, or what
 fact is missing, never confirming a name; or asks who, or why.
 
 Of three accusations, `back` after a judged round, or any fourth
-round, spends one. Spending the last loses, kindly, without the answer, to play
-again.
+round, spends one. Spending the last loses, kindly, without the answer, to replay. Either ending says how many actions it took.
 
 ## When a case ends
 

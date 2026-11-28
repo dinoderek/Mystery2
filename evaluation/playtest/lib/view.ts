@@ -1,7 +1,7 @@
 // What the investigator is shown each turn: what a player of the web game can
 // see, and nothing more.
 //
-// The status line (place, people here, turns left) and the notebook's
+// The status line (place, people here, actions taken) and the notebook's
 // sections, built with the web app's own notebook helpers (a clue-graph case
 // adds its leads, and marks a clue taken back or noticed), then the story so
 // far. The blueprint never appears here — only what the game's API hands the
@@ -50,10 +50,7 @@ function modeLine(state: NotebookState): string {
     case "talk":
       return `Talking with ${nameOfCharacter(state, state.current_talk_character)}`;
     case "accuse":
-      // Out of turns there is no way back.
-      return state.time_remaining > 0
-        ? "Making your accusation (`back` returns to exploring: free until the judge weighs your case)"
-        : "Making your accusation (no way back: the turns are spent)";
+      return "Making your accusation (`back` returns to exploring: free until the judge weighs your case)";
     case "ended":
       return "The case is over";
     default:
@@ -102,7 +99,7 @@ export function buildView({
     `Mode: ${modeLine(normalized)}`,
     `Location: ${here?.name ?? normalized.location}`,
     `People here: ${here && here.people.length > 0 ? here.people.join(", ") : "nobody"}`,
-    `Turns left: ${normalized.time_remaining}`,
+    `Actions: ${normalized.action_count}`,
     `Accusations left: ${state.accusations_left} of ${ACCUSATIONS}`,
     "",
     "== NOTEBOOK: STORY ==",

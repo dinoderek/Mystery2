@@ -2,24 +2,24 @@ game: clue-graph-lost
 blueprint: greenhouse-clue-graph
 
 steps
-  0  (start)  mode=explore turns=24
-  1  (enter)  mode=explore turns=24
-  2  "talk to Ms. Hale"  mode=talk turns=23 clues=hale_found_locked
-  3  "What about the missing key?"  mode=talk turns=23 clues=clue_hale_key_last_seen
-  4  "bye"  mode=explore turns=23
-  5  "accuse"  mode=accuse turns=23
-  6  "It was Toby"  mode=accuse turns=23
-  7  "Because I say so"  mode=accuse turns=23
-  8  "Toby, really"  mode=accuse turns=23
-  9  "I am sure it was Toby"  mode=explore turns=23
-  10  "accuse Toby, because I say so"  mode=accuse turns=23
-  11  "He did it"  mode=accuse turns=23
-  12  "Honestly"  mode=accuse turns=23
-  13  "Toby!"  mode=explore turns=23
-  14  "accuse Mr. Thorne, I am sure"  mode=accuse turns=23
-  15  "Mr. Thorne did it"  mode=accuse turns=23
-  16  "Really him"  mode=accuse turns=23
-  17  "Mr. Thorne!"  mode=ended turns=23 result=lose
+  0  (start)  mode=explore actions=0
+  1  (enter)  mode=explore actions=0
+  2  "talk to Ms. Hale"  mode=talk actions=1 clues=hale_found_locked
+  3  "What about the missing key?"  mode=talk actions=1 clues=clue_hale_key_last_seen
+  4  "bye"  mode=explore actions=1
+  5  "accuse"  mode=accuse actions=1
+  6  "It was Toby"  mode=accuse actions=1
+  7  "Because I say so"  mode=accuse actions=1
+  8  "Toby, really"  mode=accuse actions=1
+  9  "I am sure it was Toby"  mode=explore actions=1
+  10  "accuse Toby, because I say so"  mode=accuse actions=1
+  11  "He did it"  mode=accuse actions=1
+  12  "Honestly"  mode=accuse actions=1
+  13  "Toby!"  mode=explore actions=1
+  14  "accuse Mr. Thorne, I am sure"  mode=accuse actions=1
+  15  "Mr. Thorne did it"  mode=accuse actions=1
+  16  "Really him"  mode=accuse actions=1
+  17  "Mr. Thorne!"  mode=ended actions=1 result=lose
 
 pages
   page 0 opening "The Smashed Prize Pumpkin"
@@ -75,4 +75,4 @@ pages
     step 16 | Narrator (narrator): "[Mock] What in your notebook shows it?"
     step 16 | System (system): "You have 1 accusation left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
     step 17 | You (investigator): "Mr. Thorne!"
-    step 17 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Try it again from New game."
+    step 17 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. The case took 1 action. Try it again from New game."

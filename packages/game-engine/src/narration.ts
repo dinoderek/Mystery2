@@ -27,10 +27,10 @@ export interface NarrationDiagnostics {
   event_category: string;
   mode: string;
   resulting_mode: string;
-  time_before: number | null;
-  time_after: number | null;
-  time_consumed: boolean;
-  forced_endgame: boolean;
+  /** The game's count of actions once this event is played. */
+  action_count: number | null;
+  /** Whether the event's action added one to the count. */
+  counted: boolean;
   trigger: string | null;
   related_sequence?: number | null;
 }

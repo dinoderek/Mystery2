@@ -208,7 +208,7 @@ describe("the clue-graph search outcome and mock", () => {
 describe("the clue-graph prompts", () => {
   const graph = greenhouse();
   const blueprint = buildClueGraphWorld(graph);
-  const talking = { mode: "talk" as const, current_location_id: "thorne_garden", current_talk_character_id: "thorne", time_remaining: 9 };
+  const talking = { mode: "talk" as const, current_location_id: "thorne_garden", current_talk_character_id: "thorne", action_count: 9 };
   const met = history([
     { type: "move", location: "thorne_garden" },
     { type: "talk", character: "thorne" },

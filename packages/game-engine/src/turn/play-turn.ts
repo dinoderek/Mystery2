@@ -4,13 +4,13 @@
 //    the profile's reading age.
 // 2. Parse the line against the session's mode, place and the people present.
 // 3. Answer a line that is not an action at once: a refusal, a view, quit, or
-//    a change of age. A refusal and `help` are saved, as lines that cost no
-//    turn; so is the `age_change` when the age differs from the last one the
+//    a change of age. A refusal and `help` are saved, as lines the game does
+//    not count; so is the `age_change` when the age differs from the last one the
 //    game recorded.
 // 4. Check the action is allowed in this mode.
 // 5. Resolve it: load the narrator and call the model.
-// 6. Work out the effect: the session change, the events, the turn spent and
-//    the accusation forced when the last turn runs out. An age that changed
+// 6. Work out the effect: the session change, the events and the action
+//    counted. An age that changed
 //    since the game last recorded one is saved first, before the narration.
 // 7. Save once.
 // 8. Answer from what was saved.
@@ -25,14 +25,11 @@ import { createAIProviderFromProfile, type AIProvider } from "../ai-provider.ts"
 import { HELP_NOTE, interpretLine, type GrammarState, type Interpretation } from "../command-grammar.ts";
 import type { EngineAIProfile, EngineContext, GameSessionRow, SaveEvent } from "../context.ts";
 import { RequestRejectedError, SaveConflictError } from "../errors.ts";
-import { logTimeoutTransition } from "../forced-endgame.ts";
 import type { LogWriter } from "../logging.ts";
 import { logNarrationEventSaved } from "../narration.ts";
-import { spendTurn, turnEffect, type TurnEffect } from "./effect.ts";
-import { narrateForcedEndgame } from "./narrator.ts";
+import { countAction, turnEffect, type TurnEffect } from "./effect.ts";
 import { nextSequenceAfter, noTurnEvent, playedEvents } from "./no-turn.ts";
 import { planAction } from "./plan.ts";
-import { accusationForced } from "../accusations.ts";
 import { ageChange, lastRecordedAge } from "./age-change.ts";
 import { resolveAccusation, resolveAccuseBack, resolveAccuseStart, resolveCaseQuestion } from "./resolve-accuse.ts";
 import { resolveMove } from "./resolve-move.ts";
@@ -62,7 +59,6 @@ export function grammarStateOf(session: GameSessionRow, blueprint: PlayableCase)
   return {
     mode: session.mode,
     outcome: session.outcome,
-    accusation_forced: accusationForced(session),
     location: session.current_location_id,
     locations: blueprint.world.locations.map((location) => ({ id: location.id, name: location.name })),
     characters: blueprint.world.characters.map((character) => ({
@@ -158,21 +154,9 @@ function resolveAction(game: TurnGame, runtime: TurnRuntime, action: PlannedActi
   }
 }
 
-function logSaved(runtime: TurnRuntime, game: TurnGame, outcome: ActionOutcome, effect: TurnEffect): void {
+function logSaved(runtime: TurnRuntime, effect: TurnEffect): void {
   for (const planned of effect.events) {
     logNarrationEventSaved({ ...planned.record, logger: runtime.logger }, planned.sequence);
-  }
-  const [action, forced] = effect.events;
-  if (forced) {
-    logTimeoutTransition(runtime.logger, {
-      game_id: game.game_id,
-      action: outcome.event.action,
-      time_before: game.session.time_remaining,
-      time_after: effect.state.time_remaining,
-      resulting_mode: effect.resulting_mode,
-      action_sequence: action.sequence,
-      forced_endgame_sequence: forced.sequence,
-    });
   }
 }
 
@@ -316,11 +300,7 @@ export async function playTurn(
   };
 
   const outcome = await resolveAction(game, runtime, action, input);
-  const cost = spendTurn(session.time_remaining, outcome.costs_turn);
-  const forced =
-    cost.forced_endgame && outcome.endgame
-      ? await narrateForcedEndgame(runtime, game, outcome.endgame, cost.time_after)
-      : null;
+  const tally = countAction(session.action_count, outcome.counts_action);
 
   // A change of age since the game last recorded one is saved before the narration.
   const change = ageChange(game.recorded_age, game.reading_age);
@@ -331,8 +311,7 @@ export async function playTurn(
     session,
     history: game.history,
     outcome,
-    cost,
-    forced,
+    tally,
     input,
     reading_age: game.reading_age,
     expected_sequence: expectedSequence,
@@ -347,7 +326,7 @@ export async function playTurn(
     events: [...(change ? [change] : []), ...effect.events.map((planned) => planned.event)],
   });
   if (ageLine) logAgeChangeSaved(game, ageLine, options);
-  logSaved(runtime, game, outcome, effect);
+  logSaved(runtime, effect);
 
   return answerFromSave(game, outcome, effect, ageLine);
 }

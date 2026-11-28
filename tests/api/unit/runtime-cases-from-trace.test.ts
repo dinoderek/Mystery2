@@ -96,10 +96,10 @@ it("reconstructs identical messages from engine-folded clue-graph history", asyn
   const file = "blueprints/clue-graph/greenhouse-prizewinner.json";
   const graph = readGraph(file);
   const before = played(graph, [{ search: "the broken side window" }, { move: "potting_shed" }, { talk: "toby", narration: "Toby says he was at home." }, { say: "The glass fell outside, so nobody climbed in.", reply: "Toby drops the burglar story.", opened: ["toby_drops_burglar"] }]);
-  const time = graph.metadata.time_budget - before.play.turns;
-  const source = { mode: "talk", location_id: before.play.at, talk_character_id: "toby", time_remaining: time, history: before.history };
+  const count = before.play.turns;
+  const source = { mode: "talk", location_id: before.play.at, talk_character_id: "toby", action_count: count, history: before.history };
   const action = { type: "ask", player_input: "What happened next?" };
-  const exported = buildCase({ sequence: 99, event_type: "ask", payload: { role: "graph_talk", character_id: "toby", location_id: before.play.at, player_input: action.player_input, reading_age: 10, diagnostics: { mode: "talk", time_before: time } } }, before.history.map((row, i) => ({ ...row, sequence: i + 1 })), file, []);
+  const exported = buildCase({ sequence: 99, event_type: "ask", payload: { role: "graph_talk", character_id: "toby", location_id: before.play.at, player_input: action.player_input, reading_age: 10, diagnostics: { mode: "talk", action_count: count, counted: false } } }, before.history.map((row, i) => ({ ...row, sequence: i + 1 })), file, []);
   const { blueprint } = await readBlueprint(file, process.cwd());
   const messages = (given: typeof exported.given) => buildRoleRequest({ ...getAction("ask").roleInput(given, action, blueprint, normalizeHistory(given.history)), reading_age: exported.reading_age } as unknown as TemplateRoleInput);
   // Compare the request after export with the original recorded state, including sequence.
@@ -134,7 +134,7 @@ describe("buildCase", () => {
         character_id: "c1",
         location_id: "l1",
         reading_age: 8,
-        diagnostics: { mode: "talk", time_before: 42 },
+        diagnostics: { mode: "talk", action_count: 42, counted: false },
       },
     };
     const prior = [
@@ -158,7 +158,7 @@ describe("buildCase", () => {
         mode: "talk",
         location_id: "l1",
         talk_character_id: "c1",
-        time_remaining: 42,
+        action_count: 42,
         history: [
           {
             sequence: 1,
@@ -176,7 +176,7 @@ describe("buildCase", () => {
     });
   });
 
-  it("falls back to explore mode and a zero clock when diagnostics are absent", () => {
+  it("falls back to explore mode and a zero count when diagnostics are absent", () => {
     const target = {
       sequence: 3,
       event_type: "search",
@@ -187,21 +187,19 @@ describe("buildCase", () => {
 
     expect(id).toBe("s3-search");
     expect(given.mode).toBe("explore");
-    expect(given.time_remaining).toBe(0);
+    expect(given.action_count).toBe(0);
     expect(given.history).toEqual([]);
     // No character on a search event -> no talk_character_id key at all.
     expect(given).not.toHaveProperty("talk_character_id");
   });
 
-  it("prefers the payload's own time_remaining when diagnostics has none", () => {
+  it("gives a counted action the count from before it", () => {
     const target = {
       sequence: 4,
       event_type: "talk",
-      payload: { location_id: "l1", character_id: "c2", time_remaining: 99, reading_age: 7 },
+      payload: { location_id: "l1", character_id: "c2", reading_age: 7, diagnostics: { mode: "explore", action_count: 5, counted: true } },
     };
-    const { given } = buildCase(target, [], blueprintPath, ["flesch"]);
-    expect(given.time_remaining).toBe(99);
-    expect(given.talk_character_id).toBe("c2");
+    expect(buildCase(target, [], blueprintPath, ["flesch"]).given.action_count).toBe(4);
   });
 
   it("refuses an event recorded without its reading age, by name", () => {

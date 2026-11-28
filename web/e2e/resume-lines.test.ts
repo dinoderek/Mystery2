@@ -3,9 +3,9 @@ import { listOnlyMockCase } from './session-helpers';
 import { signInAsTestProfile } from './test-profile';
 
 // Against the real server and its mock narrator: a line the game refuses, and
-// `help`, cost no turn but are saved, so a case opened again reads as it did.
+// `help`, are not counted but are saved, so a case opened again reads as it did.
 
-test.describe('Lines that cost no turn', () => {
+test.describe('Lines the game does not count', () => {
   test('are in the transcript again after the page is reloaded and the case reopened', async ({ page }) => {
     await signInAsTestProfile(page);
     await listOnlyMockCase(page);
@@ -22,8 +22,8 @@ test.describe('Lines that cost no turn', () => {
 
     const input = page.locator('input[type="text"]');
     const transcript = page.getByTestId('page-narration');
-    const turnsLeft = page.getByText(/TIME:/);
-    const timeBefore = await turnsLeft.innerText();
+    const actionCount = page.getByText(/ACTIONS:/);
+    const countBefore = await actionCount.innerText();
 
     await input.fill('dance a little');
     await input.press('Enter');
@@ -35,7 +35,7 @@ test.describe('Lines that cost no turn', () => {
     await page.locator('button:has-text("[ CLOSE ]")').click();
     await expect(transcript.getByText('Help menu opened.')).toBeVisible();
 
-    await expect(turnsLeft).toHaveText(timeBefore);
+    await expect(actionCount).toHaveText(countBefore);
     const seen = await transcript.innerText();
     expect(seen).toContain('dance a little');
 
@@ -50,6 +50,6 @@ test.describe('Lines that cost no turn', () => {
 
     await expect(transcript.getByText('Help menu opened.')).toBeVisible();
     expect(await transcript.innerText()).toBe(seen);
-    await expect(turnsLeft).toHaveText(timeBefore);
+    await expect(actionCount).toHaveText(countBefore);
   });
 });

@@ -212,12 +212,12 @@ describe.each(STORIES)("the clue-graph $name accusation cases", async (story) =>
   const graph = readGraph(story.file);
   const accusations = (await loadCasesFrom(story.library)).filter((turnCase) => turnCase.action.type === "accuse");
 
-  it("has a case per kind of accusation, each opened in the scene with turns left", () => {
+  it("has a case per kind of accusation, each opened in the scene", () => {
     expect(new Set(accusations.map((turnCase) => turnCase.group))).toEqual(new Set(ACCUSE_GROUPS));
     for (const turnCase of accusations) {
       expect(turnCase.given.mode, turnCase.id).toBe("accuse");
       expect(turnCase.given.history!.at(-1)!.event_type, turnCase.id).toBe("accuse_start");
-      expect(turnCase.given.time_remaining, turnCase.id).toBeGreaterThan(0);
+      expect(turnCase.given.action_count, turnCase.id).toBeGreaterThan(0);
     }
   });
 

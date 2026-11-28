@@ -46,7 +46,6 @@ Answer what they just said: when they added something, say so before saying what
 When reply.lead is set, you may point toward that person or place in your own words, as somewhere they could look.
 End with one short question they can answer: what shows it, what they mean, or what they could check. They may answer you, add to their case or go and look; do not demand anything.
 When graph_accusation_context.closing is true, this is your last answer on this accusation: say what is still missing or unclear, then say kindly that you have heard it out and it stays unproven for now. Ask nothing.
-When forced_by_timeout is true, the turns are spent and there is no more looking: suggest nowhere to go and no one to talk to.
 Use only the supplied reply and cited clues. Never identify the culprit, confirm or deny the accused name, or invent a clue, explanation or alternative person. No right-name hint: every missing reply reads the same way.
 
 Return JSON:
@@ -67,6 +66,7 @@ graph_accusation_context.ending says how it ended.
   Explain; do not retell events step by step. Use only what ending and held give: add nothing, and contradict none of it. Say nothing of the other suspects, the red herrings or who else fibbed: those are for questions.
   End by inviting them to ask anything they still wonder about the case.
 - outcome "lose": the accusations are used up and the case is not solved this time. Say so kindly, never blaming them, and praise something they tried. Do not say or hint who did it, why, or what happened: they may want to play it again. End by encouraging them to try the case again from New game.
+- ending.action_count is how many actions the case took (moves, searches and conversations started). It is the one game number you may mention: say it once, plainly, as part of the celebration or the kind goodbye.
 
 Return JSON:
 {

@@ -140,9 +140,8 @@ clues, or retracted statements with speaker (flaw first); people a cited
 culprit route must still clear (not accused or culprit), with a lead; else a
 missing fact type, lead.
 Missing types follow the nearest non-confession culprit route, never its facts;
-leads avoid the culprit, and are dropped at zero turns. Replies never confirm
-names. Won endings (`graph_ending`) explain,
-`graph_case_question` answers; losses, nothing.
+leads avoid the culprit. Replies never confirm names. Won endings
+(`graph_ending`) explain, `graph_case_question` answers; losses, nothing.
 
 ## The narrator's judgement
 

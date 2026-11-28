@@ -16,7 +16,7 @@
   "clue_drift": null,
   "final_mode": "ended",
   "steps": 3,
-  "turns_used": 3,
+  "action_count": 3,
   "time_budget": 7,
   "parser_rejections": 1,
   "failed_calls": 0,

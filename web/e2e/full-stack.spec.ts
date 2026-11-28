@@ -54,14 +54,14 @@ test.describe('Full stack browser flow', () => {
       input === 'talk to mayor'
         ? playedTurn('talk', '[Mock] You approach Mayor in Town Hall.', {
             payload: { character_name: 'Mayor' },
-            state: { mode: 'talk', time_remaining: 9, current_talk_character: 'char-mayor' },
+            state: { mode: 'talk', action_count: 9, current_talk_character: 'char-mayor' },
           })
         : playedTurn(
             'ask',
             '[Mock] Mayor responds thoughtfully to: Where were you when the cakes disappeared?',
             {
               speaker: characterSpeaker('Mayor'),
-              state: { mode: 'talk', time_remaining: 9, current_talk_character: 'char-mayor' },
+              state: { mode: 'talk', action_count: 9, current_talk_character: 'char-mayor' },
             },
           ),
     );

@@ -35,7 +35,7 @@ export function setupApiTestAuth(tag: string): Promise<ApiAuthContext> {
 export interface StoredSession {
 	mode: string;
 	outcome: string | null;
-	time_remaining: number;
+	action_count: number;
 	ai_profile_id: string;
 	current_location_id: string;
 	current_talk_character_id: string | null;
@@ -52,7 +52,7 @@ export function readStoredSession(gameId: string, db: Db = testDatabase()): Stor
 	return {
 		mode: String(row.mode),
 		outcome: row.outcome === null ? null : String(row.outcome),
-		time_remaining: Number(row.time_remaining),
+		action_count: Number(row.action_count),
 		ai_profile_id: String(row.ai_profile_id),
 		current_location_id: String(row.current_location_id),
 		current_talk_character_id:
@@ -67,7 +67,7 @@ const PATCHABLE = new Set([
 	'blueprint_id',
 	'mode',
 	'outcome',
-	'time_remaining',
+	'action_count',
 	'current_location_id',
 	'current_talk_character_id',
 	'clue_graph_snapshot',
@@ -97,9 +97,9 @@ export function patchStoredSession(
 		.run(...columns.map((c) => patch[c]), gameId);
 }
 
-/** Forces a session close to its time limit, which no endpoint will do. */
-export function setStoredTimeRemaining(gameId: string, timeRemaining: number): void {
-	patchStoredSession(gameId, { time_remaining: timeRemaining });
+/** Sets a session's action count, as a long game would leave it. */
+export function setStoredActionCount(gameId: string, actionCount: number): void {
+	patchStoredSession(gameId, { action_count: actionCount });
 }
 
 export interface StoredEvent {

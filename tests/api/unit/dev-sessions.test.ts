@@ -47,7 +47,7 @@ function seed({ id, player, startedAt, outcome = null, events }: SessionSeed): v
   try {
     db.prepare("insert or ignore into players (id, name, created_at, updated_at) values (?, ?, ?, ?)").run(player, player, startedAt, startedAt);
     db.prepare(
-      `insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, time_remaining, outcome,
+      `insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, action_count, outcome,
                                    created_at, updated_at, clue_graph_snapshot)
        values (?, ?, 'case-b', 'explore', 'loc', 5, ?, ?, ?, ?)`,
     ).run(id, player, outcome, startedAt, startedAt, SNAPSHOT);
@@ -200,7 +200,7 @@ describe("listSessions", () => {
   it("reads a game being played, and leaves its files alone", async () => {
     const writer = openDatabase({ path: file });
     try {
-      writer.prepare("insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, time_remaining, created_at, updated_at) values ('s-live', 'player-1', 'b', 'explore', 'l', 1, '2026-09-01T00:00:00.000Z', '2026-09-01T00:00:00.000Z')").run();
+      writer.prepare("insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, action_count, created_at, updated_at) values ('s-live', 'player-1', 'b', 'explore', 'l', 1, '2026-09-01T00:00:00.000Z', '2026-09-01T00:00:00.000Z')").run();
       const before = fs.readdirSync(path.dirname(file)).sort();
 
       expect((await listSessions(file)).map((row: Row) => row.session_id)).toContain("s-live");
@@ -223,7 +223,7 @@ describe("listSessions", () => {
     db.exec("alter table game_sessions drop column reading_age");
     db.prepare("insert into players (id, name, created_at, updated_at) values ('p', 'Ada', 't', 't')").run();
     db.prepare(
-      `insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, time_remaining, created_at, updated_at)
+      `insert into game_sessions (id, player_id, blueprint_id, mode, current_location_id, action_count, created_at, updated_at)
        values ('s-old', 'p', 'b', 'explore', 'l', 1, '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')`,
     ).run();
     db.close();

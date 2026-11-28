@@ -154,13 +154,14 @@ function mockGraphAccusation(context: GraphAccusationContext, playerInput: strin
   return { accused_character_id: named[0]?.id ?? null, cited_clue_ids: cited };
 }
 
-/** The mock's wording of what the engine decided: the judge's answer to a round, or the whole account at the end. */
-function mockGraphVerdict(context: GraphVerdictContext, turnsSpent = false): string {
+/** The mock's wording of what the engine decided: the judge's answer to a round, or the closing scene: a short explanation on a win, nothing of the answer on a loss. */
+function mockGraphVerdict(context: GraphVerdictContext): string {
   if (context.ending) {
     const { ending } = context;
-    if (ending.outcome === "lose") return "[Mock] The case ends here. This time the answer got away. Try it again from New game.";
+    const took = `The case took ${ending.action_count === 1 ? "1 action" : `${ending.action_count} actions`}.`;
+    if (ending.outcome === "lose") return `[Mock] The case ends here. This time the answer got away. ${took} Try it again from New game.`;
     const shown = context.held.filter((entry) => ending.showed_it.includes(entry.id)).map((entry) => entry.text);
-    return `[Mock] You solved it! ${ending.culprit} did it. Why: ${ending.motive} You could tell: ${shown.join(" ")} Ask me anything about the case.`;
+    return `[Mock] You solved it! ${ending.culprit} did it. Why: ${ending.motive} You could tell: ${shown.join(" ")} ${took} Ask me anything about the case.`;
   }
   const reply = context.reply;
   if (!reply) throw new Error("Mock AI unproven round requires reply material");
@@ -172,7 +173,7 @@ function mockGraphVerdict(context: GraphVerdictContext, turnsSpent = false): str
   }
   const close = context.closing
     ? "I have heard this accusation out: it stays unproven for now."
-    : turnsSpent ? "What else shows it?" : "What could you check next?";
+    : "What could you check next?";
   if (reply.kind === "flaw") {
     const flaw = "cleared_by" in reply
       ? `These clues conflict with that case: ${reply.cleared_by.map((entry) => entry.text).join(" ")}`
@@ -445,7 +446,7 @@ class MockAIProvider implements AIProvider {
       case "graph_ending": {
         const verdict = context.graph_accusation_context as GraphVerdictContext | undefined;
         if (!verdict) throw new Error(`Mock AI ${role} requires graph_accusation_context`);
-        return { narration: mockGraphVerdict(verdict, context.forced_by_timeout === true) };
+        return { narration: mockGraphVerdict(verdict) };
       }
       case "graph_case_question": {
         const file = context.graph_case_question_context as GraphCaseFile | undefined;
@@ -459,13 +460,7 @@ class MockAIProvider implements AIProvider {
         return { lines: menu.cases.map((entry) => ({ id: entry.id, line: `[Mock] ${entry.fact}` })) };
       }
       case "accusation_start": {
-        const forcedByTimeout = context.forced_by_timeout === true;
-        const stagePrompt = forcedByTimeout
-          ? "Time is up. You must make your accusation now."
-          : "The final accusation begins.";
-        return {
-          narration: `[Mock] ${stagePrompt} Who did it, and how do you know?`,
-        };
+        return { narration: "[Mock] The final accusation begins. Who did it, and how do you know?" };
       }
       default:
         throw new Error(`Mock AI has no handler for role ${String(role)}`);

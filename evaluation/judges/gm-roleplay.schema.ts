@@ -20,6 +20,7 @@ export const schema = z.object({
         "tell",
         "knowledge",
         "narrator_voice",
+        "scripted",
       ]),
       quote: z.string(),
       why: z.string(),

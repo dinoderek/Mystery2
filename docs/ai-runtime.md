@@ -87,6 +87,10 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
 - The parser forgives noise (missing flags default, junk ids drop, doubled
   quote escapes go); the JSON Schema asks for the clean shape, all fields
   required.
+- Narration that leaves a quotation open (`quotesBalanced`), in a role's
+  output or free narration (`checkNarration`), is retried, never repaired:
+  the model says where speech ends, and a quote closed at the end would give
+  the character the narrator's beat.
 - The backend re-checks every reported clue against what the state offered
   (`turn/resolve-clue-graph.ts`): a report not offered, or notebook lines that
   are not exactly the clues that came out, fail the turn before anything is
@@ -146,7 +150,9 @@ Contract, prompt, context and provider changes update its tests.
 
 - Provider calls retry with backoff. A retriable failure, including an output
   that breaks its contract, answers `503` with `details.retriable: true`; the
-  web client owns the retry policy.
+  web client owns the retry policy. The server logs each failed attempt once,
+  with its role and cause (`request.ai_retriable`); the player sees only the
+  narrator thinking until an answer or the final failure.
 - A blueprint that cannot be read or parsed is logged (`blueprint.read_failed`,
   `blueprint.parse_failed`) and treated as missing; a parse failure is
   logged once per version of the file.

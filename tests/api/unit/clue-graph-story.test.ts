@@ -208,6 +208,7 @@ const PATHS: Record<SizeCount, string> = {
   culprit_routes: "conclusions.culprit_named.rule",
   false_alibis: "clues",
   cleared_on_every_route: "conclusions.culprit_named.rule",
+  knows_per_character: "characters.culprit.knows",
 };
 
 describe.each(["small", "medium", "large"] as ClueGraphSize[])("a %s case", (size) => {

@@ -117,6 +117,7 @@ export async function handle(
 
     return new Response(JSON.stringify({
       blueprint_id: session.blueprint_id,
+      mystery_title: blueprint.metadata.title,
       state: gameState,
       narration_events: narrationEvents,
       reading_age: readingAge,

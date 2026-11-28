@@ -22,7 +22,7 @@ export function floors(size: ClueGraphSize): Shape {
   ) as Shape;
 }
 
-function person(name: string, role: "culprit" | "suspect" | "witness") {
+function person(name: string, role: "culprit" | "suspect" | "witness", knows: number) {
   return {
     name,
     location: "place_0",
@@ -30,7 +30,8 @@ function person(name: string, role: "culprit" | "suspect" | "witness") {
     sex: "female" as const,
     personality: "Calm.",
     demeanor: { open: "Friendly." },
-    knows: [],
+    knows: Array.from({ length: knows }, (_, index) => ({ fact: `${name} knows harmless fact ${index + 1}.` })),
+    does_not_know: [`${name} does not know who took it.`],
     appearance: [`${name} is tall.`, `${name} wears a red coat.`],
   };
 }
@@ -141,9 +142,9 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
     ]),
   );
   const characters = Object.fromEntries([
-    ["culprit", person("Culprit", "culprit")],
-    ...suspects.map((id) => [id, person(id, "suspect")]),
-    ...witnesses.map((id) => [id, person(id, "witness")]),
+    ["culprit", person("Culprit", "culprit", shape.knows_per_character)],
+    ...suspects.map((id) => [id, person(id, "suspect", shape.knows_per_character)]),
+    ...witnesses.map((id) => [id, person(id, "witness", shape.knows_per_character)]),
   ]);
   return {
     format: "clue-graph/2",

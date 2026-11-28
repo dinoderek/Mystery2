@@ -1,6 +1,7 @@
 // The turn's calls to the narrator. Each call says which action it served;
 // a role's failure reaches the player as the retriable 503 it always has been.
 
+import { checkNarration } from "../ai-contracts.ts";
 import {
   createAIRequestMetadata,
   type AIRequestMetadata,
@@ -31,10 +32,13 @@ function logRetriable(runtime: TurnRuntime, action: string, error: RetriableAIEr
   });
 }
 
-/** Free narration, as an arrival uses. A failure is passed on as it came. */
+/**
+ * Free narration, as an arrival uses. A failure is passed on as it came; a
+ * narration that leaves a quotation open becomes a retriable invalid output.
+ */
 export async function narrate(runtime: TurnRuntime, action: string, prompt: string): Promise<string> {
   try {
-    return await runtime.provider.generateNarration(prompt, metadataFor(runtime, action));
+    return checkNarration(await runtime.provider.generateNarration(prompt, metadataFor(runtime, action)));
   } catch (error) {
     if (error instanceof RetriableAIError) logRetriable(runtime, action, error);
     throw error;
@@ -58,7 +62,12 @@ export async function askRole<T>(
       logRetriable(runtime, action, error);
       throw error;
     }
-    return rejectOutput(runtime, action, "AI output validation failed");
+    // The cause is what the log needs: a reply that was not JSON, or which
+    // rule of the role's contract it broke.
+    return rejectOutput(runtime, action, "AI output validation failed", {
+      role: request.role,
+      cause: error instanceof Error ? error.message : String(error),
+    });
   }
 }
 

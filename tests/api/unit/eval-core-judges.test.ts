@@ -60,6 +60,7 @@ describe("registry entries", () => {
       "cg_soundness",
       "cg_truth_agreement",
       "cg_character_grounding",
+      "cg_character_knowledge",
       "cg_step_sense",
     ]);
     expect(judgesFor("game").map((j) => j.id)).toEqual([
@@ -83,6 +84,7 @@ describe("registry entries", () => {
       "cg_soundness",
       "cg_truth_agreement",
       "cg_character_grounding",
+      "cg_character_knowledge",
       "cg_step_sense",
       "clue_accounting",
       "spoiler_leak",

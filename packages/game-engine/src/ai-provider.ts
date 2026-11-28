@@ -257,7 +257,7 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   return {
     narration: spoken.length > 0
       ? `[Mock] ${character.name} says: ${spoken.join(" ")}`
-      : `[Mock] ${character.name} says: "I don't know."`,
+      : `[Mock] ${character.name} says: "I don't know." ${character.does_not_know[0]}`,
     opened: gates.map((gate) => gate.id),
     answered: [...answers, ...tells].map((entry) => entry.id),
     notebook,
@@ -537,7 +537,7 @@ class OpenRouterProvider implements AIProvider {
       parsed = JSON.parse(content);
     } catch (error) {
       throw new Error(
-        `OpenRouter returned non-JSON payload for ${request.role}`,
+        `OpenRouter returned non-JSON payload for ${request.role}: ${error instanceof Error ? error.message : String(error)}`,
         { cause: error },
       );
     }

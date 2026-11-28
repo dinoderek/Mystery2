@@ -94,3 +94,11 @@ describe("game-get's Story", () => {
     expect(logged[0]).toMatchObject({ reason: "start_event_missing", game_id: gameId, events_loaded: 0 });
   });
 });
+
+describe("game-get's title", () => {
+  it("is the case's own, so a resumed game is named without the case list", async () => {
+    const response = await handle(new Request(`http://test/api/game-get?game_id=${gameId}`), ctx);
+    expect(response.status).toBe(200);
+    expect((await response.json()).mystery_title).toBe(readMockCaseGraph().metadata.title);
+  });
+});

@@ -310,6 +310,8 @@ export const GameStartResponseSchema = SessionTranscriptResponseSchema.extend({
 
 export const GameGetResponseSchema = SessionTranscriptResponseSchema.extend({
   blueprint_id: z.string().uuid(),
+  /** The case's title, so a resumed game is named without the case list. */
+  mystery_title: z.string().min(1),
 });
 
 export const BlueprintSummarySchema = z.object({

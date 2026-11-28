@@ -492,7 +492,7 @@ test.describe('Command Input', () => {
     await expect(page.getByTestId('terminal-spinner')).toHaveCount(0);
   });
 
-  test('retries transient backend failures and succeeds', async ({ page }) => {
+  test('retries transient backend failures out of sight, and succeeds', async ({ page }) => {
     const requests = await stubTurns(page, (_request, count) =>
       count < 3
         ? { status: 503, body: { message: 'Temporary outage' } }
@@ -505,9 +505,11 @@ test.describe('Command Input', () => {
     await input.fill('search');
     await input.press('Enter');
 
-    await expect(page.getByText(/Something went wrong\. Trying again/)).toBeVisible();
+    // While it retries, the player sees only the narrator thinking.
+    await expect(page.getByTestId('terminal-spinner')).toBeVisible();
     await expect(page.getByText('Recovered after retry.')).toBeVisible();
     expect(requests).toHaveLength(3);
+    await expect(page.getByText(/went wrong|Trying again|Retrying/)).toHaveCount(0);
   });
 
   test('shows manual retry affordance after retry exhaustion', async ({ page }) => {

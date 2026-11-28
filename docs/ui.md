@@ -9,7 +9,7 @@ Each landing-menu row, case card and session row (showing actions) is a numbered
 disabled where it cannot open; `[ BACK ]` is tappable wherever `b` goes back. A
 tap calls its key's function, never a synthetic key event.
 
-Cards show titles at once, then lines narrated at the profile's age (asked anew
+Cards show titles at once, then lines narrated at the profile's age (asked
 each visit; none on failure).
 
 ## Shape
@@ -38,27 +38,28 @@ fall back to illustrations on failure.
 
 Enter, the keyboard's action key and `[ SEND ]` submit the input's form, never
 `keydown`; dictation arrives as plain input. The input is 16 px (iOS zooms
-below). On a coarse pointer it takes focus after a tap or a sent line only. The
-begin and end prompts are buttons that also take any key, once. Key hints need
+below). On a coarse pointer it takes focus only after a tap or sent line. Begin
+and end prompts are buttons that also take any key, once. Key hints need
 `pointer: fine`.
 
 ## Layout
 
-From 360 px wide, in either orientation, nothing scrolls sideways and every
+From 360 px wide, either way up, nothing scrolls sideways; every
 control is at least 44 px on its shorter side. Full-height
 screens use `dvh`, never `h-screen` or `vh`. Below `lg:` art stacks above text.
 The session screen follows the visual viewport (`domain/viewport.ts`), keeping
 input and narration visible under the keyboard: art shrinks then vanishes
-under 96 px; below 480 px the title goes. Status (`ACTIONS`) is one line; tap
-wraps it.
+under 96 px; below 480 px the title goes. Status (`ACTIONS`) is one line; tap wraps
+it.
 
-Two easy-to-break rules:
+Fragile:
 
 - While the notebook is open, `NotebookPanel` owns every key through one window
-  handler and `InputBox` blurs itself. Moving the handler makes the `Tab`
-  toggle depend on listener order.
+  handler and `InputBox` blurs itself. Moving it makes `Tab` depend on
+  listener order.
 - `HelpModal` and `NotebookPanel` both sit at `z-50`; `openNotebook()` closing
-  help keeps the notebook on top.
+  help keeps the notebook on top. Over help, the page's handler takes only
+  Escape, to close it.
 
 The browser sends each line to `game-turn` as typed.
 
@@ -69,7 +70,7 @@ statement is struck through, a noticed tell labelled.
 
 - Tailwind utilities; a scoped `<style>` only where they fall short.
 - Colours only through tokens (`text-t-primary`, `bg-t-bg`), never palette
-  colours; borders, hovers and subtle backgrounds are opacity modifiers
+  colours; borders, hovers and tints are opacity modifiers
   (`border-t-muted/30`). Tokens live in `src/routes/layout.css`.
 - No shared form-control: copy text inputs from `ProfilePicker.svelte`, the
   selected state (`aria-pressed`) from `AgePicker.svelte`. Buttons read `[ START ]`.

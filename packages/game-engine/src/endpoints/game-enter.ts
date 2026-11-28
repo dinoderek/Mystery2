@@ -12,6 +12,7 @@
  * is not counted and writes no session state: the player has not gone anywhere.
  */
 import { GameEnterRequestSchema } from "../../../shared/src/mystery-api-contracts.ts";
+import { checkNarration } from "../ai-contracts.ts";
 import { AIConfigError } from "../ai-config.ts";
 import type { EngineAIProfile, EngineContext } from "../context.ts";
 import {
@@ -153,7 +154,7 @@ export async function handle(
       conversation_history: [],
     });
     const aiMetadata = createAIRequestMetadata(req, { request_id: requestId, endpoint: "game-enter", action: "enter", game_id: gameId });
-    const narration = await aiProvider.generateNarration(aiPrompt, aiMetadata);
+    const narration = checkNarration(await aiProvider.generateNarration(aiPrompt, aiMetadata));
 
     const narrationParts = [
       createNarrationPart(

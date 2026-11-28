@@ -18,7 +18,8 @@ each fact for the child's age. Judge what the facts say, not their style.
   `revealed_by` is hidden until that clue is held.
 - `characters`: `role` (`culprit`, `suspect` or `witness`), `location`,
   `personality`, `demeanor` lines by stance, `knows` (plain true facts they
-  share when asked, never clues) and `appearance`.
+  share when asked, never clues), `does_not_know` (what they would not know,
+  and why) and `appearance`.
 - `clues`, by `kind`. Evidence is found by searching its source, and is
   always true. A statement is what a character claims: `truth: false`, with
   its `why`, is a lie the case means them to tell. A tell is what is observed
@@ -42,7 +43,9 @@ from the opening without a bluff; that an asked clue has a prompt and a
 worded gate a hinting tell; that every false statement is taken back, by a
 clue not reached before it; that every conclusion is reached and every suspect
 cleared by one; that the culprit has a route within the turn budget; that no
-spot or plain search holds two clues; and that `after` links have no cycle.
+spot or plain search holds two clues; that `after` links have no cycle; and,
+for a case with a size, its counts, among them six `knows` facts for every
+character.
 Do not re-judge any of these: judge what the facts mean.
 
 ## Your job

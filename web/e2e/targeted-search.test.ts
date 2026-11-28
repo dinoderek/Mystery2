@@ -46,7 +46,7 @@ async function bootstrapSession(page: Page) {
 test.describe('Targeted Search', () => {
   // What a search means is the engine's to decide; the page sends the words.
   test('bare search sends just the line', async ({ page }) => {
-    const requests = await stubTurns(page, () => playedTurn('search', 'You look around but find nothing special.', { state: { time_remaining: 9 } }));
+    const requests = await stubTurns(page, () => playedTurn('search', 'You look around but find nothing special.', { state: { action_count: 9 } }));
 
     await bootstrapSession(page);
 

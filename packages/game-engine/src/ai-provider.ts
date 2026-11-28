@@ -155,15 +155,15 @@ function mockGraphAccusation(context: GraphAccusationContext, playerInput: strin
 }
 
 /** The mock's wording of what the engine decided: a failed accusation, or the whole account at the end. */
-function mockGraphVerdict(context: GraphVerdictContext, turnsSpent = false): string {
+function mockGraphVerdict(context: GraphVerdictContext): string {
   if (context.ending) {
-    const { outcome, culprit, what_happened, timeline, motive } = context.ending;
+    const { outcome, culprit, what_happened, timeline, motive, action_count } = context.ending;
     const opening = outcome === "win" ? "You solved it!" : "The case ends here. This time the answer got away.";
-    return `[Mock] ${opening} ${culprit} did it. ${what_happened} ${timeline.join(" ")} Why: ${motive}`;
+    return `[Mock] ${opening} ${culprit} did it. ${what_happened} ${timeline.join(" ")} Why: ${motive} The case took ${action_count === 1 ? "1 action" : `${action_count} actions`}.`;
   }
   const reply = context.reply;
   if (!reply) throw new Error("Mock AI failed accusation requires reply material");
-  const close = turnsSpent ? "Try your accusation again." : "What could you check next?";
+  const close = "What could you check next?";
   if (reply.kind === "flaw") {
     const flaw = "cleared_by" in reply
       ? `These clues conflict with that case: ${reply.cleared_by.map((entry) => entry.text).join(" ")}`
@@ -436,7 +436,7 @@ class MockAIProvider implements AIProvider {
       case "graph_ending": {
         const verdict = context.graph_accusation_context as GraphVerdictContext | undefined;
         if (!verdict) throw new Error(`Mock AI ${role} requires graph_accusation_context`);
-        return { narration: mockGraphVerdict(verdict, context.forced_by_timeout === true) };
+        return { narration: mockGraphVerdict(verdict) };
       }
       case "one_liner": {
         const menu = context.one_liner_context as OneLinerContext["one_liner_context"] | undefined;
@@ -445,13 +445,7 @@ class MockAIProvider implements AIProvider {
         return { lines: menu.cases.map((entry) => ({ id: entry.id, line: `[Mock] ${entry.fact}` })) };
       }
       case "accusation_start": {
-        const forcedByTimeout = context.forced_by_timeout === true;
-        const stagePrompt = forcedByTimeout
-          ? "Time is up. You must make your accusation now."
-          : "The final accusation begins.";
-        return {
-          narration: `[Mock] ${stagePrompt} Who did it, and how do you know?`,
-        };
+        return { narration: "[Mock] The final accusation begins. Who did it, and how do you know?" };
       }
       default:
         throw new Error(`Mock AI has no handler for role ${String(role)}`);

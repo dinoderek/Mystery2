@@ -11,7 +11,7 @@ import {
   createGameGetResponse,
 } from '../../tests/testkit/src/fixtures';
 
-const baseState = createGameState({ time_remaining: 7 });
+const baseState = createGameState({ action_count: 7 });
 
 async function setupResumeSession(page: Page, narrationEvents: unknown[]) {
   await signInAsTestProfile(page);
@@ -30,7 +30,7 @@ async function setupResumeSession(page: Page, narrationEvents: unknown[]) {
             game_id: '00000000-0000-0000-0000-000000000001',
             blueprint_id: '00000000-0000-0000-0000-000000000002',
             mystery_title: 'Cookie Mystery',
-            time_remaining: 7,
+            action_count: 7,
             last_played_at: '2026-01-01T00:00:00.000Z',
             created_at: '2026-01-01T00:00:00.000Z',
           }),

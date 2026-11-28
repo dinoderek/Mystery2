@@ -183,16 +183,14 @@ export async function handle(
         event_category: "move",
         mode: session.mode,
         resulting_mode: session.mode,
-        time_before: session.time_remaining,
-        time_after: session.time_remaining,
-        time_consumed: false,
-        forced_endgame: false,
+        action_count: session.action_count,
+        counted: false,
         trigger: "player",
       }),
       logger: narrationLogger,
     };
 
-    // The arrival costs no turn, so the session patch is empty; the save still
+    // The arrival is not counted, so the session patch is empty; the save still
     // refuses a second arrival that raced this one.
     // If the profile's age changed since the opening was written, that is
     // recorded first, so the arrival is narrated at an age the game has said.
@@ -212,7 +210,7 @@ export async function handle(
         narration_parts: narrationParts,
         current_location: location.id,
         visible_characters: visibleCharacters(blueprint, location.id),
-        time_remaining: session.time_remaining,
+        action_count: session.action_count,
         mode: session.mode,
         current_talk_character: null,
         age_change: ageLine

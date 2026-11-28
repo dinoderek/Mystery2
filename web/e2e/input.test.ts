@@ -75,7 +75,7 @@ test.describe('Command Input', () => {
         : playedTurn('talk', 'Bob greets you by the flower beds.', {
             image: 'mock-blueprint.character-bob.png',
             payload: { character_name: 'Bob' },
-            state: { mode: 'talk', time_remaining: 8, location: 'loc-garden', current_talk_character: 'char-bob' },
+            state: { mode: 'talk', action_count: 8, location: 'loc-garden', current_talk_character: 'char-bob' },
           }),
     );
 
@@ -209,7 +209,7 @@ test.describe('Command Input', () => {
           })
         : playedTurn('ask', 'Mayor Fox answers your question.', {
             speaker: characterSpeaker('Mayor'),
-            state: { mode: 'talk', time_remaining: 8, current_talk_character: 'char-mayor' },
+            state: { mode: 'talk', action_count: 8, current_talk_character: 'char-mayor' },
           }),
     );
 
@@ -290,7 +290,7 @@ test.describe('Command Input', () => {
           })
         : playedTurn('end_talk', 'You say goodbye to Mayor Fox.', {
             payload: { location_name: 'Kitchen' },
-            state: { mode: 'explore', time_remaining: 8, current_talk_character: null },
+            state: { mode: 'explore', action_count: 8, current_talk_character: null },
           }),
     );
 
@@ -322,13 +322,13 @@ test.describe('Command Input', () => {
         case 'bye':
           return playedTurn('end_talk', 'Conversation ended.', {
             payload: { location_name: 'Kitchen' },
-            state: { mode: 'explore', time_remaining: 8, current_talk_character: null },
+            state: { mode: 'explore', action_count: 8, current_talk_character: null },
           });
         default: {
           const name = input === 'What did you see?' ? 'Rosie' : 'Mayor';
           return playedTurn('ask', `${name} responds to your question.`, {
             speaker: characterSpeaker(name),
-            state: { mode: 'talk', time_remaining: 8, current_talk_character: name === 'Rosie' ? 'char-rosie' : 'char-mayor' },
+            state: { mode: 'talk', action_count: 8, current_talk_character: name === 'Rosie' ? 'char-rosie' : 'char-mayor' },
           });
         }
       }
@@ -368,10 +368,10 @@ test.describe('Command Input', () => {
     const requests = await stubTurns(page, (_request, count) =>
       count === 1
         ? playedTurn('accuse_start', 'You accuse Mayor Fox. Explain your reasoning.', {
-            state: { mode: 'accuse', time_remaining: 8 },
+            state: { mode: 'accuse', action_count: 8 },
           })
         : playedTurn('accuse_resolved', 'Case closed.', {
-            state: { mode: 'ended', time_remaining: 8 },
+            state: { mode: 'ended', action_count: 8 },
             result: 'win',
           }),
     );
@@ -401,10 +401,10 @@ test.describe('Command Input', () => {
     await stubTurns(page, (_request, count) =>
       count === 1
         ? playedTurn('accuse_start', 'You accuse Mayor Fox. Explain your reasoning.', {
-            state: { mode: 'accuse', time_remaining: 8 },
+            state: { mode: 'accuse', action_count: 8 },
           })
         : playedTurn('accuse_resolved', 'The accusation fails.', {
-            state: { mode: 'ended', time_remaining: 8 },
+            state: { mode: 'ended', action_count: 8 },
             result: 'lose',
           }),
     );
@@ -444,69 +444,15 @@ test.describe('Command Input', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('shows both narration parts for final-turn ask and switches to accuse-mode', async ({ page }) => {
-    const requests = await stubTurns(page, ({ input }) => {
-      switch (input) {
-        case 'talk to mayor':
-          return playedTurn('talk', 'Mayor Fox greets you with a wry smile.', {
-            payload: { character_name: 'Mayor' },
-            state: { mode: 'talk', time_remaining: 1, current_talk_character: 'char-mayor' },
-          });
-        case 'Where were you?':
-          return playedTurn('ask', 'Mayor Fox answers, but a nagging doubt remains.', {
-            speaker: characterSpeaker('Mayor'),
-            state: { mode: 'accuse', time_remaining: 0, current_talk_character: null },
-            after: [{ event_type: 'forced_endgame', text: 'Time is up; accusation begins now.' }],
-          });
-        default:
-          return playedTurn('accuse_failed', 'Your reasoning is noted.', {
-            state: { mode: 'accuse', time_remaining: 0, current_talk_character: null },
-          });
-      }
-    });
-
-    await bootstrapSession(page);
-
-    const input = page.locator('input[type="text"]');
-    await input.fill('talk to mayor');
-    await input.press('Enter');
-    await input.fill('Where were you?');
-    await input.press('Enter');
-
-    await expect(page.getByText('Time is up; accusation begins now.')).toBeVisible();
-
-    const historyLines = await page.locator('.terminal-message').allTextContents();
-    const tail = historyLines.slice(-2);
-    expect(tail).toEqual([
-      'Mayor: Mayor Fox answers, but a nagging doubt remains.',
-      'Narrator: Time is up; accusation begins now.',
-    ]);
-
-    await input.fill('Mayor Fox hid the crumbs.');
-    await input.press('Enter');
-    await expect(page.getByText('Your reasoning is noted.')).toBeVisible();
-    expect(requests.map((request) => request.input)).toEqual([
-      'talk to mayor',
-      'Where were you?',
-      'Mayor Fox hid the crumbs.',
-    ]);
-  });
-
   test('sends every line in the accusation as typed, even one that reads like a command', async ({ page }) => {
     const requests = await stubTurns(page, (_request, count) => {
       if (count === 1) {
         return playedTurn('accuse_start', 'You accuse Mayor Fox. Explain your reasoning.', {
-          state: { mode: 'accuse', time_remaining: 0 },
-        });
-      }
-      if (count === 2) {
-        // Out of turns, a failed accusation stays in the accusation.
-        return playedTurn('accuse_failed', 'I need stronger evidence. Keep explaining.', {
-          state: { mode: 'accuse', time_remaining: 0 },
+          state: { mode: 'accuse', action_count: 0 },
         });
       }
       return playedTurn('accuse_resolved', 'Final verdict reached.', {
-        state: { mode: 'ended', time_remaining: 0 },
+        state: { mode: 'ended', action_count: 0 },
         result: 'win',
       });
     });
@@ -520,16 +466,11 @@ test.describe('Command Input', () => {
 
     await input.fill('go to kitchen because he hid the tray there');
     await input.press('Enter');
-    await expect(page.getByText('I need stronger evidence. Keep explaining.')).toBeVisible();
-
-    await input.fill('talk to rosie confirms he was lying');
-    await input.press('Enter');
     await expect(page.getByText('Final verdict reached.')).toBeVisible();
 
     expect(requests.map((request) => request.input)).toEqual([
       'accuse mayor',
       'go to kitchen because he hid the tray there',
-      'talk to rosie confirms he was lying',
     ]);
   });
 

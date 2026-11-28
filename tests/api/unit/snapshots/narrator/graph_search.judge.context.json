@@ -2,7 +2,6 @@
   "game_id": "case",
   "role_name": "search",
   "mode": "talk",
-  "forced_by_timeout": false,
   "location_id": "thorne_garden",
   "character_id": "thorne",
   "player_input": null,

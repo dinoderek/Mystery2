@@ -22,8 +22,8 @@ test.describe('Lines that cost no turn', () => {
 
     const input = page.locator('input[type="text"]');
     const transcript = page.getByTestId('page-narration');
-    const turnsLeft = page.getByText(/TIME:/);
-    const timeBefore = await turnsLeft.innerText();
+    const actionCount = page.getByText(/ACTIONS:/);
+    const countBefore = await actionCount.innerText();
 
     await input.fill('dance a little');
     await input.press('Enter');
@@ -35,7 +35,7 @@ test.describe('Lines that cost no turn', () => {
     await page.locator('button:has-text("[ CLOSE ]")').click();
     await expect(transcript.getByText('Help menu opened.')).toBeVisible();
 
-    await expect(turnsLeft).toHaveText(timeBefore);
+    await expect(actionCount).toHaveText(countBefore);
     const seen = await transcript.innerText();
     expect(seen).toContain('dance a little');
 
@@ -50,6 +50,6 @@ test.describe('Lines that cost no turn', () => {
 
     await expect(transcript.getByText('Help menu opened.')).toBeVisible();
     expect(await transcript.innerText()).toBe(seen);
-    await expect(turnsLeft).toHaveText(timeBefore);
+    await expect(actionCount).toHaveText(countBefore);
   });
 });

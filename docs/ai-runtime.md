@@ -48,7 +48,8 @@ and answers the titles alone. Nothing caches a line.
 `buildStyleGuidance` gives the narrator a warm, cozy voice in second person
 and present tense. Characters speak in first person with brief action beats.
 The narrator alone speaks after a failed accusation or at the ending, which may
-quote a character. A scene may add harmless scenery and manner within its
+quote a character. Play has no deadline, so no role says time is short or up;
+`graph_ending` is given the action count to say once. A scene may add harmless scenery and manner within its
 role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 The reading level always wins.
 
@@ -90,7 +91,7 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
   are not exactly the clues that came out, fail the turn before anything is
   saved.
 - When the model reports `input_understood: false` (gibberish), the parser
-  empties what the turn earned, and a search costs no turn.
+  empties what the turn earned, and the search is not counted.
 - Rules that span fields are the parser's, never asked of the model.
 
 ## Clue discovery
@@ -130,7 +131,7 @@ parsed from narration.
 `game-enter` narrates arrival at the starting location once, after the player
 confirms the opening: the same `ambience` call a move makes, as a first visit
 with no clues held. It is refused unless the session's only event is `start`,
-so a double confirmation cannot narrate twice. It costs no turn, and its
+so a double confirmation cannot narrate twice. It is not counted, and its
 `move` event carries `role: "enter"` so a replayed transcript does not invent a
 `move to …` line the player never typed.
 

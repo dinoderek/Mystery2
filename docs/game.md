@@ -1,7 +1,7 @@
 # The game
 
 A children's text mystery that makes reading and writing a challenge worth
-taking: explore, question, find clues, accuse before time runs out. Player-facing
+taking: explore, question, find clues, accuse, with no time limit. Player-facing
 contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
 
 ## Who is who
@@ -11,7 +11,8 @@ contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
   judges what searches and questions earn, never contradicting the blueprint.
 - **The blueprint** is the case: who did what, why, and where the clues are
   ([clue graph](clue-graph.md)).
-- **The turn budget** (`metadata.time_budget`) bounds the investigation.
+- **The action count** (below) is shown and limits nothing;
+  `metadata.time_budget` is unused in play.
 - **The reading age** is the profile's: chosen at creation, changed in settings
   or by `age <n>` (below), read on every request, and recorded on each narrated
   event. A profile without one is asked for it before its next game.
@@ -22,9 +23,9 @@ The player picks a mystery, each with a line written at their age. The
 opening has a page of its own, with a pointer to the notebook, until a
 keypress or tap; then the narrator describes arrival at the start.
 
-## Commands and what they cost
+## Commands and what they count
 
-| Command | Effect | Turns |
+| Command | Effect | Actions |
 |---|---|---|
 | `move to <place>`, `go <place>` | Arrive somewhere; see who is there | 1 |
 | `search` | Search the place itself | 1 |
@@ -41,9 +42,8 @@ keypress or tap; then the narrator describes arrival at the start.
 | `help` | Help | 0 |
 | `quit`, `exit` | Leave the case | — |
 
-At zero turns, the action that spent the last one still resolves; then the game
-moves into the accusation and stays: `back` is refused, and each failure asks
-again.
+Nothing forces the accusation, `back` always works, and no narration mentions a
+deadline.
 
 Parsing is strict: an unknown command gets a friendly error and the commands
 possible; `help` always works.
@@ -78,7 +78,7 @@ hidden one, unmentioned until a clue points to it.
 
 - `search` searches the place itself; `search <anything>` searches the spot it
   names, judged with a game master's leeway. Each search gives at most one
-  clue, and a nonsensical one costs no turn.
+  clue, and a nonsensical one is not counted.
 - A hidden spot finds nothing until its clue is held, whatever the words.
 - Once everything is found, searches still narrate but reveal nothing new.
 
@@ -106,7 +106,8 @@ what they found, citing one of it. A lucky guess is not a win.
 
 A game has three accusations. A failed one spends one, encourages, says what
 is wrong or missing without confirming any name, and returns to exploring. The
-third failure loses the case, with a gentle reveal.
+third failure loses the case, with a gentle reveal. Either ending says how many
+actions it took.
 
 ## When a case ends
 

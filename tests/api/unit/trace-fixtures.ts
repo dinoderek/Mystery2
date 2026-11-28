@@ -61,7 +61,7 @@ export function playedRows(steps: Step[], narrate: Record<number, string> = {}):
       entry.sequence ?? index + 2,
       entry.event_type,
       entry.event_type === "ask" ? "char-alice" : "system",
-      { ...entry.payload, diagnostics: { time_after: 9 - index } },
+      { ...entry.payload, diagnostics: { action_count: index + 1 } },
       narrate[index] ?? entry.narration ?? "",
     ),
   );
@@ -149,7 +149,7 @@ export function makeSession() {
     mode: "ended",
     current_location_id: "loc-living-room",
     current_talk_character_id: null,
-    time_remaining: 5,
+    action_count: 5,
     discovered_clues: ["clue_crumbs", "alice_blames_bob", "alice_noon", "clue_bookshelf_toy"],
     outcome: "win",
     created_at: "2026-06-01T10:00:00Z",

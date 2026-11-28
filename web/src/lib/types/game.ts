@@ -59,7 +59,7 @@ export interface GameState {
   }[];
   discovered_clues: DiscoveredClue[];
   leads: NotebookLead[];
-  time_remaining: number;
+  action_count: number;
   accusations_left: number;
   location: string;
   mode: 'explore' | 'talk' | 'accuse' | 'ended';
@@ -84,7 +84,7 @@ export interface SessionSummary {
   mystery_title: string;
   mystery_available: boolean;
   mode: SessionMode;
-  time_remaining: number;
+  action_count: number;
   outcome: SessionOutcome;
   last_played_at: string;
   created_at: string;

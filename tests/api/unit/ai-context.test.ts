@@ -22,7 +22,7 @@ const session: SessionSnapshot = {
   mode: "talk",
   current_location_id: "loc-kitchen",
   current_talk_character_id: "char-alice",
-  time_remaining: 8,
+  action_count: 8,
 };
 
 /** Greeting Alice: her first words, and the tell that rides on them, each with its notebook line. */
@@ -307,7 +307,6 @@ describe("ai-context guardrails", () => {
       game_id: "game-1",
       role_name: role,
       mode: "accuse",
-      forced_by_timeout: false,
       location_id: "loc-kitchen",
       character_id: null,
       player_input: "It was Alice.",

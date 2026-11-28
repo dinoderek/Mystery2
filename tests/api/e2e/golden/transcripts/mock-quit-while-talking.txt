@@ -2,10 +2,10 @@ game: mock-quit-while-talking
 blueprint: mock-case
 
 steps
-  0  (start)  mode=explore turns=10
-  1  (enter)  mode=explore turns=10
-  2  "talk to Alice"  mode=talk turns=9 clues=alice_blames_bob,alice_flour
-  3  "quit"  mode=ended turns=9
+  0  (start)  mode=explore actions=0
+  1  (enter)  mode=explore actions=0
+  2  "talk to Alice"  mode=talk actions=1 clues=alice_blames_bob,alice_flour
+  3  "quit"  mode=ended actions=1
 
 pages
   page 0 opening "Mock Case"

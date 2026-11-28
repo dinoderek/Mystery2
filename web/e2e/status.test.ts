@@ -29,7 +29,7 @@ test.describe('US2 - Status Bar', () => {
                             { id: 'char-bob', first_name: 'Bob', location_id: 'loc-kitchen', location_name: 'kitchen', sex: 'male' },
                             { id: 'char-alice', first_name: 'Alice', location_id: 'loc-garden', location_name: 'garden', sex: 'female' },
                         ],
-                        time_remaining: 8,
+                        action_count: 8,
                         location: 'loc-kitchen',
                     }),
                     narration_events: [
@@ -50,9 +50,9 @@ test.describe('US2 - Status Bar', () => {
 
         // Verify header/status elements
         await expect(page.getByTestId('status-line')).toContainText(/^kitchen · /);
-        await expect(page.locator('text=TIME: 8')).toBeVisible();
+        await expect(page.locator('text=ACTIONS: 8')).toBeVisible();
         // Labelled for what it counts, so it cannot be misread as a page or
-        // turn number sitting next to TIME.
+        // turn number sitting next to ACTIONS.
         await expect(page.locator('text=CLUES: 0')).toBeVisible();
         // Only characters in the current location should be shown.
         await expect(page.getByTestId('status-line')).toContainText(' · Bob · ');
@@ -79,7 +79,7 @@ test.describe('US2 - Status Bar', () => {
             });
         });
         await stubTurns(page, ({ input }) => {
-            const where = { location: 'loc-kitchen', time_remaining: 9 };
+            const where = { location: 'loc-kitchen', action_count: 9 };
             if (input === 'talk to Bob') {
                 return playedTurn('talk', 'Bob nods.', { state: { ...where, mode: 'talk', current_talk_character: 'char-bob', accusations_left: 3 } });
             }
@@ -122,6 +122,6 @@ test.describe('US2 - Status Bar', () => {
         await say('Maybe Bob?');
         await expect(page.getByText('Not quite.')).toBeVisible();
         await expect(page.locator('text=ACCUSATIONS: 2')).toBeVisible();
-        await expect(page.locator('text=TIME: 9')).toBeVisible();
+        await expect(page.locator('text=ACTIONS: 9')).toBeVisible();
     });
 });

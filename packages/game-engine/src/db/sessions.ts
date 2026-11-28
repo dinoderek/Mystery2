@@ -21,7 +21,7 @@ import { clueGraphCaseId } from "../../../shared/src/clue-graph-case.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 
 export const SUMMARY_COLUMNS =
-  "id, blueprint_id, mode, time_remaining, outcome, updated_at, created_at, json_extract(clue_graph_snapshot, '$.metadata.title') as clue_graph_title";
+  "id, blueprint_id, mode, action_count, outcome, updated_at, created_at, json_extract(clue_graph_snapshot, '$.metadata.title') as clue_graph_title";
 
 /**
  * How each patchable column is written. `discovered_clues` is a JSON array in
@@ -36,7 +36,7 @@ const PATCH_ENCODERS: Record<
   mode: (value) => String(value),
   current_location_id: (value) => String(value),
   current_talk_character_id: (value) => (value === null ? null : String(value)),
-  time_remaining: (value) => Number(value),
+  action_count: (value) => Number(value),
   discovered_clues: (value) => JSON.stringify(value ?? []),
   outcome: (value) => (value === null ? null : String(value)),
   updated_at: (value) => String(value),
@@ -75,7 +75,7 @@ function toSessionRow(row: Record<string, unknown>): GameSessionRow {
       row.current_talk_character_id === null
         ? null
         : String(row.current_talk_character_id),
-    time_remaining: Number(row.time_remaining),
+    action_count: Number(row.action_count),
     discovered_clues: readJsonArray(row.discovered_clues),
     outcome: row.outcome === null ? null : String(row.outcome),
     created_at: String(row.created_at),
@@ -89,7 +89,7 @@ function toSummaryRow(row: Record<string, unknown>): GameSessionSummaryRow {
     id: String(row.id),
     blueprint_id: String(row.blueprint_id),
     mode: readGameMode(row.mode),
-    time_remaining: Number(row.time_remaining),
+    action_count: Number(row.action_count),
     outcome: row.outcome === null ? null : String(row.outcome),
     created_at: String(row.created_at),
     updated_at: String(row.updated_at),
@@ -103,7 +103,7 @@ function insertSessionRow(db: Db, id: string, session: NewGameSession): void {
   db.prepare(
     `insert into game_sessions (
        id, player_id, blueprint_id, ai_profile_id, mode,
-       current_location_id, time_remaining, created_at, updated_at,
+       current_location_id, action_count, created_at, updated_at,
        clue_graph_snapshot
      ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
@@ -113,7 +113,7 @@ function insertSessionRow(db: Db, id: string, session: NewGameSession): void {
     session.ai_profile_id,
     session.mode,
     session.current_location_id,
-    session.time_remaining,
+    session.action_count,
     now,
     now,
     session.clue_graph_snapshot ? JSON.stringify(validateClueGraph(session.clue_graph_snapshot, { story: false })) : null,

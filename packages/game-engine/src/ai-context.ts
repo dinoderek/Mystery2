@@ -27,7 +27,7 @@ export interface SessionSnapshot {
   mode: "explore" | "talk" | "accuse" | "ended";
   current_location_id: string;
   current_talk_character_id: string | null;
-  time_remaining: number;
+  action_count: number;
 }
 
 export interface ConversationFragment {
@@ -130,7 +130,6 @@ export type AIContext = {
   game_id: string;
   role_name: ContextRoleName;
   mode: SessionSnapshot["mode"];
-  forced_by_timeout: boolean;
   location_id: string | null;
   character_id: string | null;
   player_input: string | null;
@@ -150,7 +149,6 @@ interface BuildContextInput {
   game_id: string;
   role_name: ContextRoleName;
   session: SessionSnapshot;
-  forced_by_timeout?: boolean;
   blueprint: BlueprintContext;
   reading_age: number;
   location_id?: string | null;
@@ -429,7 +427,7 @@ export function selectLocationConversationHistory(
   );
 }
 
-const ACCUSATION_HISTORY = new Set(["accuse_start", "forced_endgame", ACCUSE_FAILED]);
+const ACCUSATION_HISTORY = new Set(["accuse_start", ACCUSE_FAILED]);
 
 function selectConversationHistoryForRole(
   input: BuildContextInput,
@@ -486,7 +484,6 @@ function buildContext(input: BuildContextInput): AIContext {
     game_id: input.game_id,
     role_name: input.role_name,
     mode: input.session.mode,
-    forced_by_timeout: input.forced_by_timeout ?? false,
     location_id: resolvedLocationId,
     character_id: resolvedCharacterId,
     player_input: input.player_input ?? null,
@@ -616,7 +613,6 @@ export function buildAccusationStartContext(input: {
   session: SessionSnapshot;
   blueprint: BlueprintContext;
   reading_age: number;
-  forced_by_timeout?: boolean;
   player_input?: string | null;
   conversation_history?: ConversationFragment[];
   history_mode?: "all" | "none";
@@ -630,7 +626,6 @@ export function buildAccusationStartContext(input: {
     game_id: input.game_id,
     role_name: "accusation_start",
     session: input.session,
-    forced_by_timeout: input.forced_by_timeout ?? false,
     blueprint: input.blueprint,
     reading_age: input.reading_age,
     player_input: input.player_input ?? null,
@@ -700,7 +695,6 @@ export function buildGraphVerdictAIContext(input: {
   const graph = graphOf(input.blueprint);
   const history = input.conversation_history ?? [];
   const resolved = input.verdict === "win" || input.verdict === "lose";
-  const turnsSpent = !resolved && input.session.time_remaining === 0;
   return buildContext({
     game_id: input.game_id,
     role_name: resolved ? "graph_ending" : "graph_accusation_round",
@@ -709,8 +703,7 @@ export function buildGraphVerdictAIContext(input: {
     reading_age: input.reading_age,
     player_input: input.player_input,
     conversation_history: history,
-    forced_by_timeout: turnsSpent,
-    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, turnsSpent),
+    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, input.session.action_count),
   });
 }
 

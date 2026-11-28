@@ -4,7 +4,6 @@
     "game_id": "case",
     "role_name": "graph_accusation",
     "mode": "accuse",
-    "forced_by_timeout": false,
     "location_id": "potting_shed",
     "character_id": null,
     "player_input": "It was Mia! She wrote her name over Toby's on the rota in sparkly purple pen so she could have all the shifts.",

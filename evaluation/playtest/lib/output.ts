@@ -55,7 +55,7 @@ export interface GameSummary {
   clue_drift: ReplayInfo["clueDrift"];
   final_mode: string;
   steps: number;
-  turns_used: number;
+  action_count: number;
   time_budget: number;
   /** Judged accusations that did not win: each spent one of the game's three. */
   accusations_spent: number;
@@ -148,7 +148,7 @@ export function summarizeGame({
     clue_drift: replay?.clueDrift ?? null,
     final_mode: game.finalState.mode,
     steps: game.steps.length,
-    turns_used: blueprint.metadata.time_budget - game.finalState.time_remaining,
+    action_count: game.finalState.action_count,
     time_budget: blueprint.metadata.time_budget,
     ...countAccusations(game.steps, game.result),
     parser_rejections: game.steps.filter((step) => step.action.kind === "refused" || step.action.kind === "view").length,
@@ -194,7 +194,7 @@ function renderTranscript(game: PlayedGame, summary: GameSummary): string {
     ...(summary.clue_drift
       ? [`- Clues first differed before step ${summary.clue_drift.step} (\`${summary.clue_drift.input}\`)`]
       : []),
-    `- Turns used: ${summary.turns_used} of ${summary.time_budget}; steps: ${summary.steps}` +
+    `- Actions: ${summary.action_count} (the case's budget: ${summary.time_budget}); steps: ${summary.steps}` +
       ` (${summary.parser_rejections} not understood by the parser, ${summary.failed_calls} failed calls)`,
     `- Accusations spent: ${summary.accusations_spent} of ${ACCUSATIONS}` +
       (summary.won_on_third_accusation ? " (won on the third accusation)" : ""),

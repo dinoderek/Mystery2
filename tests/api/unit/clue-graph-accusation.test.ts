@@ -109,7 +109,7 @@ function history(events: ClueGraphEvent[], after: Array<{ event_type: string; pa
 
 describe("what the clue-graph accusation narrator is given", () => {
   const blueprint = buildClueGraphWorld(graph);
-  const session = { mode: "accuse" as const, current_location_id: "greenhouse", current_talk_character_id: null, time_remaining: 4 };
+  const session = { mode: "accuse" as const, current_location_id: "greenhouse", current_talk_character_id: null, action_count: 4 };
   const found = history(
     [
       { type: "search", spot: "the smashed pumpkin", notebook: { clue_welly_prints: "Saved: tiny welly prints." } },
@@ -132,12 +132,12 @@ describe("what the clue-graph accusation narrator is given", () => {
     ...held.map((id) => graph.clues[id].fact),
   ];
 
-  async function request(role: "graph_accusation" | "graph_accusation_round" | "graph_ending", verdict?: AccusationVerdict, turnsLeft = session.time_remaining) {
+  async function request(role: "graph_accusation" | "graph_accusation_round" | "graph_ending", verdict?: AccusationVerdict, actionCount = session.action_count) {
     return buildRoleRequest({
       game_id: "case",
       blueprint,
       reading_age: 10,
-      session: { ...session, time_remaining: turnsLeft },
+      session: { ...session, action_count: actionCount },
       role,
       player_input: "It was Toby.",
       accused: "toby",
@@ -169,18 +169,19 @@ describe("what the clue-graph accusation narrator is given", () => {
     expect(notYet.context.graph_accusation_context).toMatchObject({ reply: { kind: "missing", lead: expect.stringMatching(/^You have not talked to /) } });
   });
 
-  it("gives a failure no lead once the turns are spent, and tells the narrator so", async () => {
-    const spent = await request("graph_accusation_round", "not_yet", 0);
-    expect(spent.context.forced_by_timeout).toBe(true);
-    expect(spent.context.graph_accusation_context).toMatchObject({ reply: { kind: "missing", lead: null } });
-    expect(spent.prompt).toContain("When forced_by_timeout is true");
-    expect((await request("graph_accusation_round", "not_yet")).context.forced_by_timeout).toBe(false);
-    // The closing scene is the truth, whatever the turns.
-    expect((await request("graph_ending", "lose", 0)).context.forced_by_timeout).toBe(false);
+  it("keeps a failure's lead however many actions the case has taken", async () => {
+    const late = await request("graph_accusation_round", "not_yet", 40);
+    expect(late.context.graph_accusation_context).toMatchObject({ reply: { kind: "missing", lead: expect.stringMatching(/^You have not talked to /) } });
+    expect(late.context).not.toHaveProperty("forced_by_timeout");
+  });
+
+  it("gives the closing scene the action count to say", async () => {
+    const ending = await request("graph_ending", "win", 12);
+    expect((ending.context.graph_accusation_context as { ending: { action_count: number } }).ending.action_count).toBe(12);
+    expect(ending.prompt).toContain("ending.action_count is how many actions the case took");
     const mock = createAIProviderFromProfile({ provider: "mock", model: "mock" });
-    const worded = await mock.generateRoleOutput({ role: "graph_accusation_round", prompt: spent.prompt, context: spent.context, parse: parseGraphAccusationRoundOutput });
-    expect(worded.narration).toContain("Try your accusation again.");
-    expect(worded.narration).not.toContain("Think about this");
+    const worded = await mock.generateRoleOutput({ role: "graph_ending", prompt: ending.prompt, context: ending.context, parse: parseGraphAccusationRoundOutput });
+    expect(worded.narration).toContain("The case took 12 actions.");
   });
 
   it("tells the closing scene of a win which clues showed it, and of a loss none", () => {

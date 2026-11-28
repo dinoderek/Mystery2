@@ -50,7 +50,6 @@ export const EVENT_ROLE: Readonly<Record<string, string>> = {
   [ACCUSE_FAILED]: "accusation_judge",
   [LEGACY_ACCUSE_ROUND]: "accusation_judge",
   [ACCUSE_RESOLVED]: "accusation_judge",
-  forced_endgame: "accusation_start",
 };
 
 // Only the closing scene tells the truth. Opening the accusation, and a failed

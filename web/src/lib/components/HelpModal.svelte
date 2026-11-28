@@ -81,7 +81,7 @@
             </li>
             <li>
               <span class="text-t-bright">back / cancel / never mind</span> - Leave without
-              accusing: this is free. Not allowed once time is up
+              accusing: this is free
             </li>
           </ul>
         </section>

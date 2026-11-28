@@ -50,10 +50,7 @@ function modeLine(state: NotebookState): string {
     case "talk":
       return `Talking with ${nameOfCharacter(state, state.current_talk_character)}`;
     case "accuse":
-      // Out of turns there is no way back.
-      return state.time_remaining > 0
-        ? "Making your accusation (`back` returns to exploring, free)"
-        : "Making your accusation (no way back: the turns are spent)";
+      return "Making your accusation (`back` returns to exploring, free)";
     case "ended":
       return "The case is over";
     default:
@@ -102,7 +99,7 @@ export function buildView({
     `Mode: ${modeLine(normalized)}`,
     `Location: ${here?.name ?? normalized.location}`,
     `People here: ${here && here.people.length > 0 ? here.people.join(", ") : "nobody"}`,
-    `Turns left: ${normalized.time_remaining}`,
+    `Actions: ${normalized.action_count}`,
     `Accusations left: ${state.accusations_left} of ${ACCUSATIONS}`,
     "",
     "== NOTEBOOK: STORY ==",

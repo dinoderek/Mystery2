@@ -50,7 +50,7 @@ export type StepAction =
 export interface Step {
   step: number;
   mode_before: string;
-  time_before: number;
+  actions_before: number;
   input: string;
   plan: string;
   checkpoint: Checkpoint;
@@ -59,7 +59,7 @@ export interface Step {
   response: { ok: boolean; status: number; body: unknown };
   view: string;
   mode_after?: string;
-  time_after?: number;
+  actions_after?: number;
 }
 
 export interface PlayedGame {
@@ -288,7 +288,7 @@ export async function playGame({
     const step: Step = {
       step: number,
       mode_before: run.state.mode,
-      time_before: run.state.time_remaining,
+      actions_before: run.state.action_count,
       input: decision.input,
       plan: decision.plan,
       checkpoint,
@@ -301,7 +301,7 @@ export async function playGame({
 
     if (run.stopReason !== "quit") {
       step.mode_after = run.state.mode;
-      step.time_after = run.state.time_remaining;
+      step.actions_after = run.state.action_count;
     }
     run.steps.push(step);
     onStep(step);

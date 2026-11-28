@@ -30,7 +30,7 @@ function state(overrides: Record<string, unknown> = {}): GameState {
 			{ id: 'char-bob', first_name: 'Bob', location_id: 'loc-living-room', sex: 'male' }
 		],
 		discovered_clues: [{ id: 'clue-crumb', text: 'A crumb.', source: 'search' }],
-		time_remaining: 7,
+		action_count: 7,
 		location: 'loc-kitchen',
 		mode: 'explore',
 		current_talk_character: null,

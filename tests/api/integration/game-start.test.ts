@@ -39,7 +39,7 @@ describe("game-start endpoint", () => {
     expect(data.game_id).toBeDefined();
     expect(data.state).toBeDefined();
     expect(data.state.mode).toBe("explore");
-    expect(data.state.time_remaining).toBe(10);
+    expect(data.state.action_count).toBe(0);
     expect(data.state.current_talk_character).toBeNull();
     expect(data.state.characters).toContainEqual({
       id: "char-alice",

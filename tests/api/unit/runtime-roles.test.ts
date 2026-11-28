@@ -28,24 +28,24 @@ describe("snapshotFromGiven", () => {
         mode: "talk",
         location_id: "l1",
         talk_character_id: "c1",
-        time_remaining: 30,
+        action_count: 30,
       }),
     ).toEqual({
       mode: "talk",
       current_location_id: "l1",
       current_talk_character_id: "c1",
-      time_remaining: 30,
+      action_count: 30,
     });
   });
 
   it("defaults the talk character to null when none is in play", () => {
     expect(
-      snapshotFromGiven({ mode: "explore", location_id: "l2", time_remaining: 10 }),
+      snapshotFromGiven({ mode: "explore", location_id: "l2", action_count: 10 }),
     ).toEqual({
       mode: "explore",
       current_location_id: "l2",
       current_talk_character_id: null,
-      time_remaining: 10,
+      action_count: 10,
     });
   });
 });
@@ -127,7 +127,7 @@ describe("ACTIONS registry", () => {
   });
 
   it("builds the request from the game id and the typed line", () => {
-    const given = { mode: "explore", location_id: "l1", time_remaining: 9 };
+    const given = { mode: "explore", location_id: "l1", action_count: 9 };
     expect(ACTIONS.move.endpoint.body(given, { type: "move", destination: "l2" }, "g1")).toEqual({
       game_id: "g1",
       input: "move to l2",
@@ -160,7 +160,7 @@ describe("ACTIONS local-replay mapping", () => {
   };
 
   it("names the role and hands over the handler's fields for talk", () => {
-    const given = { mode: "explore", location_id: "l1", time_remaining: 20 };
+    const given = { mode: "explore", location_id: "l1", action_count: 20 };
     const action = { type: "talk", character_id: "c1" };
 
     const input = ACTIONS.talk.roleInput(given, action, blueprint, ["H"] as never);
@@ -187,7 +187,7 @@ describe("ACTIONS local-replay mapping", () => {
   });
 
   it("resolves the graph talk role and character speaker for ask", () => {
-    const given = { mode: "talk", location_id: "l1", talk_character_id: "c1", time_remaining: 20 };
+    const given = { mode: "talk", location_id: "l1", talk_character_id: "c1", action_count: 20 };
     const action = { type: "ask", player_input: "who?" };
 
     const input = ACTIONS.ask.roleInput(given, action, blueprint, []);
@@ -202,7 +202,7 @@ describe("ACTIONS local-replay mapping", () => {
   });
 
   it("plays a search through the graph role, with or without a query", () => {
-    const given = { mode: "explore", location_id: "l1", time_remaining: 20 };
+    const given = { mode: "explore", location_id: "l1", action_count: 20 };
     const bare = ACTIONS.search.roleInput(given, { type: "search" }, blueprint, []);
     expect(bare.role).toBe("graph_search");
     expect(bare.search_query).toBeNull();
@@ -212,7 +212,7 @@ describe("ACTIONS local-replay mapping", () => {
   });
 
   it("picks the accusation role from the presence of reasoning", () => {
-    const given = { mode: "accuse", location_id: "l1", time_remaining: 5 };
+    const given = { mode: "accuse", location_id: "l1", action_count: 5 };
     expect(
       ACTIONS.accuse.roleInput(given, { type: "accuse" }, blueprint, []).role,
     ).toBe("accusation_start");
@@ -257,7 +257,7 @@ describe("typed lines for structured actions", () => {
   const readBack = (given: { mode: GameMode; location_id: string }, action: Record<string, unknown>) =>
     interpretLine(lineFor(given, action), grammarState(given.mode, given.location_id));
 
-  const explore = { mode: "explore" as const, location_id: "loc-kitchen", time_remaining: 9 };
+  const explore = { mode: "explore" as const, location_id: "loc-kitchen", action_count: 9 };
   const talking = { ...explore, mode: "talk" as const, talk_character_id: "char-alice" };
   const accusing = { ...explore, mode: "accuse" as const };
 
@@ -357,12 +357,12 @@ describe("what a game-turn answer must be for a case", () => {
 describe("narration parts of an answer", () => {
   const part = (text: string) => ({ text, speaker: { kind: "narrator" } });
 
-  it("takes only the action's event from a played turn, not a forced ending", () => {
+  it("takes only the action's event from a played turn, not an age change before it", () => {
     const data = {
       kind: "turn",
       events: [
+        { event_type: "age_change", narration_parts: [part("From now on, the story is written for age 9.")] },
         { event_type: "search", narration_parts: [part("You search.")] },
-        { event_type: "forced_endgame", narration_parts: [part("Time is up.")] },
       ],
     };
     expect(extractNarrationParts("search", data)).toEqual([part("You search.")]);

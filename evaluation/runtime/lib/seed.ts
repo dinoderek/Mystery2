@@ -30,8 +30,8 @@ export interface SeedRequest {
 
 /** Inserts a session matching `given` plus its history rows, and returns its id. */
 export function seedSessionWithHistory({ databaseFile, blueprint, given, aiProfile, playerName }: SeedRequest): string {
-  if (given.mode === undefined || given.location_id === undefined || given.time_remaining === undefined) {
-    throw new Error("a case replayed through the server needs given.mode, given.location_id and given.time_remaining");
+  if (given.mode === undefined || given.location_id === undefined || given.action_count === undefined) {
+    throw new Error("a case replayed through the server needs given.mode, given.location_id and given.action_count");
   }
   const db = openDatabase({ path: databaseFile });
   try {
@@ -43,7 +43,7 @@ export function seedSessionWithHistory({ databaseFile, blueprint, given, aiProfi
     db.prepare(
       `insert into game_sessions (
          id, player_id, blueprint_id, ai_profile_id, mode, current_location_id,
-         current_talk_character_id, time_remaining, discovered_clues,
+         current_talk_character_id, action_count, discovered_clues,
          created_at, updated_at, clue_graph_snapshot
        ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).run(
@@ -54,7 +54,7 @@ export function seedSessionWithHistory({ databaseFile, blueprint, given, aiProfi
       given.mode,
       given.location_id,
       given.talk_character_id ?? null,
-      given.time_remaining,
+      given.action_count,
       JSON.stringify(given.discovered_clues ?? []),
       now,
       now,

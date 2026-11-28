@@ -15,14 +15,14 @@ export type ScriptStep = string | { enter: true };
 export interface Opening {
   mysteryTitle: string;
   mode: GameMode;
-  time_remaining: number;
+  action_count: number;
   events: OutcomeEvent[];
 }
 
 interface StepRecord {
   label: string;
   mode: GameMode;
-  time_remaining: number;
+  action_count: number;
   overlay: string | null;
   clues: string[];
   result: "win" | "lose" | null;
@@ -38,13 +38,13 @@ export class Screen {
   private readonly knownClues = new Set<string>();
   private readonly mysteryTitle: string;
   private mode: GameMode;
-  private timeRemaining: number;
+  private actionCount: number;
   private caseOver = false;
 
   constructor(opening: Opening) {
     this.mysteryTitle = opening.mysteryTitle;
     this.mode = opening.mode;
-    this.timeRemaining = opening.time_remaining;
+    this.actionCount = opening.action_count;
     this.record("(start)", null, [], null);
     for (const event of opening.events) this.append(event.event_type, event.narration_parts, event.payload);
   }
@@ -97,7 +97,7 @@ export class Screen {
         break;
       case "turn":
         this.mode = outcome.mode;
-        this.timeRemaining = outcome.time_remaining;
+        this.actionCount = outcome.action_count;
         clues = outcome.clues.filter((clue) => !this.knownClues.has(clue.id)).map((clue) => clue.id);
         for (const id of clues) this.knownClues.add(id);
         result = outcome.result;
@@ -111,7 +111,7 @@ export class Screen {
   }
 
   private record(label: string, overlay: string | null, clues: string[], result: "win" | "lose" | null): void {
-    this.steps.push({ label, mode: this.mode, time_remaining: this.timeRemaining, overlay, clues, result });
+    this.steps.push({ label, mode: this.mode, action_count: this.actionCount, overlay, clues, result });
   }
 
   private append(
@@ -140,7 +140,7 @@ export class Screen {
         step.result ? `result=${step.result}` : null,
       ].filter((note): note is string => note !== null);
       lines.push(
-        `  ${index}  ${step.label}  mode=${step.mode} turns=${step.time_remaining}${notes.length ? ` ${notes.join(" ")}` : ""}`,
+        `  ${index}  ${step.label}  mode=${step.mode} actions=${step.action_count}${notes.length ? ` ${notes.join(" ")}` : ""}`,
       );
     });
 

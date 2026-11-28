@@ -161,18 +161,6 @@ describe("reconstructTrace — accusation fidelity", () => {
 });
 
 describe("reconstructTrace — context mode & revisit fidelity", () => {
-  it("forces accusation contexts into accuse mode even when entered from explore", () => {
-    // forced_endgame and immediate-accusation both build context in accuse mode
-    // at runtime, even though the pre-state is still explore.
-    const events: TraceEventRow[] = [
-      moveEvent(1, "loc-living-room"),
-      { id: "fe", sequence: 2, event_type: "forced_endgame", actor: "narrator", payload: { reading_age: PLAYED_AT }, narration: "Time is up — name the culprit.", narration_parts: [], clues_revealed: [], model: "mock", created_at: "2026-06-01T10:01:00Z" },
-    ];
-    const forced = turnBySeq(reconstructTrace(makeRawTrace({ events })).turns, 2);
-    expect(forced.pre_state.mode).toBe("explore");
-    expect(forced.reconstructed_context?.mode).toBe("accuse");
-  });
-
   it("computes has_visited_before from prior location history, not a visited set", () => {
     const events: TraceEventRow[] = [moveEvent(1, "loc-living-room"), moveEvent(2, "loc-living-room")];
     const { turns } = reconstructTrace(makeRawTrace({ events }));

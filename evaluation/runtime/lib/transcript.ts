@@ -42,9 +42,9 @@ type Loose = Record<string, unknown> | null | undefined;
  * game-get nest parts under narration_events[], game-turn under events[].
  */
 export function extractNarrationParts(action: string, data: Loose): NarrationPart[] {
-  // A played turn lists the action's event first; anything after it (the
-  // narration of a forced ending) is not the action under test.
-  const events = Array.isArray(data?.events) ? data.events.slice(0, 1) : data?.narration_events;
+  // A played turn lists the action's event last; an age change saved before
+  // it is not the action under test.
+  const events = Array.isArray(data?.events) ? data.events.slice(-1) : data?.narration_events;
   if (Array.isArray(events)) {
     return events.flatMap((event: Loose) =>
       Array.isArray(event?.narration_parts) ? (event.narration_parts as NarrationPart[]) : [],

@@ -295,6 +295,8 @@ export interface GraphEnding {
   motive: string;
   /** On a win, the held clues that showed it: the confession, or the supporting clues cited. */
   showed_it: string[];
+  /** How many actions the case took (`docs/game.md`, "Commands and what they count"). */
+  action_count: number;
 }
 
 /**
@@ -323,7 +325,7 @@ export function verdictContext(
   play: ClueGraphPlay,
   verdict: AccusationVerdict,
   report: AccusationReport = { accused: null, cited: [] },
-  turnsSpent = false,
+  actionCount = 0,
 ): GraphVerdictContext {
   const { accused, cited } = report;
   const base = accusationContext(graph, play);
@@ -333,8 +335,7 @@ export function verdictContext(
       people: base.people.filter((person) => person.id === accused),
       held: base.held.filter((entry) => cited.includes(entry.id)),
       accused,
-      // Out of turns there is no more looking, so a lead could not be followed.
-      reply: turnsSpent && "lead" in reply ? { ...reply, lead: null } : reply,
+      reply,
     };
   }
   const { conclusion, character } = culpritOf(graph);
@@ -350,6 +351,7 @@ export function verdictContext(
       timeline: graph.truth.timeline,
       motive: graph.truth.motive,
       showed_it: verdict === "win" ? showed : [],
+      action_count: actionCount,
     },
   };
 }

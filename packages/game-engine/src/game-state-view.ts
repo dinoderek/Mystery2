@@ -7,7 +7,7 @@ import type { NarrationEventRecord } from "./narration.ts";
 
 export type GameStanding = Pick<
   GameState,
-  "discovered_clues" | "leads" | "time_remaining" | "accusations_left" | "location" | "mode" | "current_talk_character"
+  "discovered_clues" | "leads" | "action_count" | "accusations_left" | "location" | "mode" | "current_talk_character"
 >;
 
 /** What the notebook reads of a case. */

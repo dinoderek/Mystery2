@@ -156,7 +156,7 @@ export interface ReportTurn {
   input: string | null;
   plan: string | null;
   asDialogue: boolean;
-  turnsLeft: number | null;
+  actions: number | null;
   parts: Array<{ speaker: string; character: boolean; text: string }>;
   clues: Array<{ id: string; text: string | null }>;
   grade: { value: number | null; pass: boolean } | null;
@@ -183,7 +183,7 @@ interface Reading {
 
 function eventTurn(event: PlayedEvent, step: Step | null, clueText: Record<string, string>, reading: Reading | null): ReportTurn {
   const grade = reading?.narrations?.find((entry) => entry.sequence === event.sequence);
-  const payload = event.payload as Json & { diagnostics?: { time_after?: number } };
+  const payload = event.payload as Json & { diagnostics?: { action_count?: number } };
   const ids = event.type === "search"
     ? (payload.revealed_clue_id ? [payload.revealed_clue_id as string] : [])
     : ((payload.revealed_clue_ids ?? []) as string[]);
@@ -191,7 +191,7 @@ function eventTurn(event: PlayedEvent, step: Step | null, clueText: Record<strin
     seq: event.sequence,
     type: event.type,
     ...(step ? stepRow(step) : { input: null, plan: null, asDialogue: false }),
-    turnsLeft: payload.diagnostics?.time_after ?? null,
+    actions: payload.diagnostics?.action_count ?? null,
     parts: event.parts.map((part) => ({
       speaker: part.speaker?.label ?? "Narrator",
       character: part.speaker?.kind === "character",
@@ -217,7 +217,7 @@ function noteTurn(step: Step): ReportTurn {
     seq: null,
     type: note.kind,
     ...stepRow(step),
-    turnsLeft: step.time_after ?? null,
+    actions: step.actions_after ?? null,
     parts: [],
     clues: [],
     grade: null,
@@ -265,7 +265,7 @@ export interface ReportGame {
   stopReason: string | null;
   error: string | null;
   replayOf: string | null;
-  turnsUsed: number | null;
+  actionCount: number | null;
   timeBudget: number | null;
   accusationsSpent: number | null;
   wonOnThird: boolean;
@@ -312,7 +312,7 @@ function buildGame(number: number, dir: string, summary: GameSummary, clueText: 
     stopReason: summary.stop_reason ?? null,
     error: summary.error ?? grades?.error ?? null,
     replayOf: summary.replay_of ?? null,
-    turnsUsed: summary.turns_used ?? null,
+    actionCount: summary.action_count ?? null,
     timeBudget: summary.time_budget ?? null,
     accusationsSpent: summary.accusations_spent ?? null,
     wonOnThird: summary.won_on_third_accusation ?? false,

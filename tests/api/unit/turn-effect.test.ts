@@ -1,10 +1,10 @@
-// The turn's arithmetic and the action a line plays, from fixed inputs.
+// The action count and the action a line plays, from fixed inputs.
 
 import { describe, expect, it } from "vitest";
 
 import type { GameSessionRow } from "../../../packages/game-engine/src/context.ts";
 import { BadRequestError } from "../../../packages/game-engine/src/errors.ts";
-import { spendTurn, turnEffect } from "../../../packages/game-engine/src/turn/effect.ts";
+import { countAction, turnEffect } from "../../../packages/game-engine/src/turn/effect.ts";
 import { planAction } from "../../../packages/game-engine/src/turn/plan.ts";
 import type { ActionOutcome } from "../../../packages/game-engine/src/turn/types.ts";
 import { NARRATOR_SPEAKER } from "../../testkit/src/fixtures.ts";
@@ -20,7 +20,7 @@ function session(overrides: Partial<GameSessionRow> = {}): GameSessionRow {
     mode: "explore",
     current_location_id: "loc-kitchen",
     current_talk_character_id: null,
-    time_remaining: 5,
+    action_count: 5,
     discovered_clues: [],
     outcome: null,
     created_at: NOW,
@@ -40,28 +40,24 @@ function outcome(overrides: Partial<ActionOutcome> = {}): ActionOutcome {
       action: "move",
       mode: "explore",
     },
-    costs_turn: true,
+    counts_action: true,
     resulting_mode: "explore",
     patch: { current_location_id: "loc-hall", current_talk_character_id: null },
     revealed_clues: [],
     result: null,
-    endgame: { scene_summary: "Out of time in the hall.", location_id: "loc-hall", payload: { location_id: "loc-hall" } },
     ...overrides,
   };
 }
 
-const FORCED = { narration_parts: [{ text: "Time is up.", speaker: NARRATOR_SPEAKER }], model: "mock/model" };
-
 type HistoryRow = { event_type: string; payload: Record<string, unknown> | null };
 
-function effectOf(game: GameSessionRow, played: ActionOutcome, forced = false, history: HistoryRow[] = []) {
+function effectOf(game: GameSessionRow, played: ActionOutcome, history: HistoryRow[] = []) {
   return turnEffect({
     game_id: "g1",
     session: game,
     history,
     outcome: played,
-    cost: spendTurn(game.time_remaining, played.costs_turn),
-    forced: forced ? FORCED : null,
+    tally: countAction(game.action_count, played.counts_action),
     input: "go to the hall",
     reading_age: 9,
     expected_sequence: 7,
@@ -69,27 +65,23 @@ function effectOf(game: GameSessionRow, played: ActionOutcome, forced = false, h
   });
 }
 
-describe("spendTurn", () => {
-  it("spends one turn and never goes below zero", () => {
-    expect(spendTurn(5, true)).toEqual({ time_before: 5, time_after: 4, time_consumed: true, forced_endgame: false });
-    expect(spendTurn(0, true)).toMatchObject({ time_after: 0, forced_endgame: true });
-  });
-
-  it("forces the accusation only when this action spent the last turn", () => {
-    expect(spendTurn(1, true).forced_endgame).toBe(true);
-    expect(spendTurn(1, false)).toEqual({ time_before: 1, time_after: 1, time_consumed: false, forced_endgame: false });
+describe("countAction", () => {
+  it("adds one for an action the game counts, and nothing otherwise", () => {
+    expect(countAction(5, true)).toEqual({ action_count: 6, counted: true });
+    expect(countAction(0, true)).toEqual({ action_count: 1, counted: true });
+    expect(countAction(5, false)).toEqual({ action_count: 5, counted: false });
   });
 });
 
 describe("turnEffect", () => {
-  it("saves the action's change with the turn spent, and its event with the typed line", () => {
+  it("saves the action's change with the action counted, and its event with the typed line", () => {
     const effect = effectOf(session(), outcome());
 
     expect(effect.patch).toEqual({
       current_location_id: "loc-hall",
       current_talk_character_id: null,
       mode: "explore",
-      time_remaining: 4,
+      action_count: 6,
       updated_at: NOW,
     });
     expect(effect.events).toHaveLength(1);
@@ -100,71 +92,49 @@ describe("turnEffect", () => {
       location_name: "Hall",
       input: "go to the hall",
       reading_age: 9,
-      diagnostics: { sequence: 7, time_before: 5, time_after: 4, time_consumed: true, forced_endgame: false },
+      diagnostics: { sequence: 7, action_count: 6, counted: true },
     });
     expect(effect.state).toEqual({
       mode: "explore",
-      time_remaining: 4,
+      action_count: 6,
       accusations_left: 3,
       location: "loc-hall",
       current_talk_character: null,
     });
   });
 
-  it("keeps the turns and the conversation when the action costs nothing", () => {
+  it("keeps the count and the conversation for an action the game does not count", () => {
     const talking = session({ mode: "talk", current_talk_character_id: "char-alice" });
     const ask = outcome({
       event: { ...outcome().event, event_type: "ask", action: "ask", mode: "talk" },
-      costs_turn: false,
+      counts_action: false,
       resulting_mode: "talk",
       patch: { discovered_clues: ["clue-1"] },
-      endgame: null,
     });
 
     const effect = effectOf(talking, ask);
 
-    expect(effect.patch).toMatchObject({ discovered_clues: ["clue-1"], mode: "talk", time_remaining: 5 });
+    expect(effect.patch).toMatchObject({ discovered_clues: ["clue-1"], mode: "talk", action_count: 5 });
     expect(effect.state).toEqual({
       mode: "talk",
-      time_remaining: 5,
+      action_count: 5,
       accusations_left: 3,
       location: "loc-kitchen",
       current_talk_character: "char-alice",
     });
   });
 
-  it("moves into the accusation when the last turn is spent, after the action's own event", () => {
-    const talk = outcome({
-      event: { ...outcome().event, event_type: "talk", action: "talk" },
-      resulting_mode: "talk",
-      patch: { current_talk_character_id: "char-alice" },
-      endgame: { scene_summary: "Out of time.", payload: { character_id: "char-alice" } },
-    });
+  it("goes on counting with no limit, and never forces the accusation", () => {
+    const effect = effectOf(session({ action_count: 99 }), outcome());
 
-    const effect = effectOf(session({ time_remaining: 1 }), talk, true);
-
-    expect(effect.patch).toMatchObject({ mode: "accuse", time_remaining: 0, current_talk_character_id: null });
-    expect(effect.events.map((planned) => [planned.sequence, planned.event.event_type])).toEqual([
-      [7, "talk"],
-      [8, "forced_endgame"],
-    ]);
-    const forced = effect.events[1].event.payload;
-    expect(forced).toMatchObject({
-      character_id: "char-alice",
-      trigger: "timeout",
-      reading_age: 9,
-      diagnostics: { related_sequence: 7, forced_endgame: true },
-    });
-    // The player typed only the action's line.
-    expect(forced).not.toHaveProperty("input");
-    expect(effect.state.current_talk_character).toBeNull();
+    expect(effect.patch).toMatchObject({ mode: "explore", action_count: 100 });
+    expect(effect.events.map((planned) => planned.event.event_type)).toEqual(["move"]);
   });
 
   it("records no age on an event the narrator did not write", () => {
     const back = outcome({
       event: { ...outcome().event, event_type: "accuse_back", action: "accuse_back", mode: "accuse", model: null },
-      costs_turn: false,
-      endgame: null,
+      counts_action: false,
     });
 
     expect(effectOf(session({ mode: "accuse" }), back).events[0].event.payload).not.toHaveProperty("reading_age");
@@ -173,16 +143,15 @@ describe("turnEffect", () => {
   it("ends the case with the accusation's result", () => {
     const resolved = outcome({
       event: { ...outcome().event, event_type: "accuse_resolved", action: "accuse_reasoning", mode: "accuse" },
-      costs_turn: false,
+      counts_action: false,
       resulting_mode: "ended",
       patch: { outcome: "win", current_talk_character_id: null },
       result: "win",
-      endgame: null,
     });
 
     const effect = effectOf(session({ mode: "accuse" }), resolved);
 
-    expect(effect.patch).toMatchObject({ mode: "ended", outcome: "win", time_remaining: 5 });
+    expect(effect.patch).toMatchObject({ mode: "ended", outcome: "win", action_count: 5 });
     expect(effect.events[0].event.payload).toMatchObject({ diagnostics: { mode: "accuse", resulting_mode: "ended" } });
     expect(effect.state.accusations_left).toBe(3);
   });
@@ -191,14 +160,13 @@ describe("turnEffect", () => {
     const failed = (): HistoryRow => ({ event_type: "accuse_failed", payload: { judge_result: "continue" } });
     const failure = outcome({
       event: { ...outcome().event, event_type: "accuse_failed", payload: { judge_result: "continue" }, action: "accuse_reasoning", mode: "accuse" },
-      costs_turn: false,
+      counts_action: false,
       resulting_mode: "explore",
       patch: { outcome: null, current_talk_character_id: null },
-      endgame: null,
     });
     expect(effectOf(session(), outcome()).state.accusations_left).toBe(3);
     expect(effectOf(session({ mode: "accuse" }), failure).state).toMatchObject({ mode: "explore", accusations_left: 2 });
-    expect(effectOf(session({ mode: "accuse" }), failure, false, [failed()]).state.accusations_left).toBe(1);
+    expect(effectOf(session({ mode: "accuse" }), failure, [failed()]).state.accusations_left).toBe(1);
 
     const lost = outcome({
       event: { ...failure.event, event_type: "accuse_resolved", payload: { judge_result: "lose" } },
@@ -206,14 +174,10 @@ describe("turnEffect", () => {
       patch: { outcome: "lose", current_talk_character_id: null },
       result: "lose",
     });
-    expect(effectOf(session({ mode: "accuse" }), lost, false, [failed(), failed()]).state).toMatchObject({
+    expect(effectOf(session({ mode: "accuse" }), lost, [failed(), failed()]).state).toMatchObject({
       mode: "ended",
       accusations_left: 0,
     });
-  });
-
-  it("refuses to force the accusation without its narration", () => {
-    expect(() => effectOf(session({ time_remaining: 1 }), outcome())).toThrow(/needs its narration/);
   });
 });
 

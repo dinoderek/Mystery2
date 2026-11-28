@@ -13,14 +13,14 @@ explain your reasoning with those clues.
 ## How the game works
 
 Each turn you are shown what the player can see: your mode, where you are, who
-is there, turns left, accusations left, your case notebook, and everything said
+is there, the actions taken so far, accusations left, your case notebook, and everything said
 so far. You reply with the one line you type next.
 
 While exploring, the game understands:
 
-- `go to <place>` or `move to <place>` — walk somewhere (costs a turn)
-- `search`, or `search <what or where>` — look for clues here (costs a turn)
-- `talk to <person>` — start talking to someone who is here (costs a turn)
+- `go to <place>` or `move to <place>` — walk somewhere (counts as an action)
+- `search`, or `search <what or where>` — look for clues here (counts as an action)
+- `talk to <person>` — start talking to someone who is here (counts as an action)
 - `accuse` or `accuse <name> because <reason>` — accuse (free)
 - `help` — list the commands
 
@@ -33,9 +33,9 @@ The third wrong one loses.
 
 After a bare `accuse`, `back` returns to exploring, free. Back out when your
 clues do not yet point to one person. After a failure, explore again unless the
-reply shows what to fix. When the turns run out you must accuse: no way back.
+reply shows what to fix. There is no time limit.
 
-If the game does not understand you, it says so; try again, no turn lost.
+If the game does not understand you, it says so; try again, no action counted.
 
 ## Your reply
 

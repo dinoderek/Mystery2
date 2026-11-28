@@ -2,27 +2,27 @@ game: mock-aliases
 blueprint: mock-case
 
 steps
-  0  (start)  mode=explore turns=10
-  1  (enter)  mode=explore turns=10
-  2  "where can i go"  mode=explore turns=10 opens=notebook/places
-  3  "who is here"  mode=explore turns=10 opens=notebook/people
-  4  "look"  mode=explore turns=9 clues=clue_crumbs
-  5  "search the pantry shelf"  mode=explore turns=8 clues=clue_jar
-  6  "speak to Alice"  mode=talk turns=7 clues=alice_blames_bob,alice_flour
-  7  "Where were you at noon?"  mode=talk turns=7 clues=alice_noon
-  8  "see you"  mode=explore turns=7
-  9  "travel to the living room"  mode=explore turns=6
-  10  "inspect"  mode=explore turns=5 clues=clue_score_sheet
-  11  "speak with Bob"  mode=talk turns=4 clues=bob_alibi
-  12  "leave"  mode=explore turns=4
-  13  "talk to bob"  mode=talk turns=3
-  14  "end"  mode=explore turns=3
-  15  "go home"  mode=explore turns=3
-  16  "head towards the kitchen"  mode=explore turns=2
-  17  "talk to alice"  mode=talk turns=1
-  18  "bye"  mode=explore turns=1
-  19  "go living room"  mode=accuse turns=0
-  20  "exit"  mode=ended turns=0
+  0  (start)  mode=explore actions=0
+  1  (enter)  mode=explore actions=0
+  2  "where can i go"  mode=explore actions=0 opens=notebook/places
+  3  "who is here"  mode=explore actions=0 opens=notebook/people
+  4  "look"  mode=explore actions=1 clues=clue_crumbs
+  5  "search the pantry shelf"  mode=explore actions=2 clues=clue_jar
+  6  "speak to Alice"  mode=talk actions=3 clues=alice_blames_bob,alice_flour
+  7  "Where were you at noon?"  mode=talk actions=3 clues=alice_noon
+  8  "see you"  mode=explore actions=3
+  9  "travel to the living room"  mode=explore actions=4
+  10  "inspect"  mode=explore actions=5 clues=clue_score_sheet
+  11  "speak with Bob"  mode=talk actions=6 clues=bob_alibi
+  12  "leave"  mode=explore actions=6
+  13  "talk to bob"  mode=talk actions=7
+  14  "end"  mode=explore actions=7
+  15  "go home"  mode=explore actions=7
+  16  "head towards the kitchen"  mode=explore actions=8
+  17  "talk to alice"  mode=talk actions=9
+  18  "bye"  mode=explore actions=9
+  19  "go living room"  mode=explore actions=10
+  20  "exit"  mode=ended actions=10
 
 pages
   page 0 opening "Mock Case"
@@ -73,7 +73,5 @@ pages
   page 12 location "Living Room"
     step 19 | You (investigator): "go living room"
     step 19 | Narrator (narrator): "[Mock] You arrive at Living Room. The living room is cosy, with a sofa and a tall bookshelf. A board game is laid out on the low table. Bob is here."
-    step 19 | Narrator (narrator): "[Mock] Time is up. You must make your accusation now. Who did it, and how do you know?"
-    step 19 | System (system): "You have 3 accusations left. This one uses one. Time is up, so there is no going back."
     step 20 | You (investigator): "exit"
     step 20 | System (system): "This case is over. Press Tab to review your notebook, or any other key to go back to the list of mysteries."

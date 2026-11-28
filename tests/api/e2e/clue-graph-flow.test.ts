@@ -1,13 +1,13 @@
 // The clue-graph cases played start to finish over HTTP on the mock narrator:
 // the greenhouse to a win after a failed accusation, to a loss on the third
-// failure told in full, and to its last accusations out of turns; the kid-7
+// failure told in full, and past its turn budget with nothing forced; the kid-7
 // self-play loss replayed into a win, and the dragon crown to a win through a
 // retracted alibi and a hidden spot.
 
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import { clueGraphCaseId, GameTurnResponseSchema, validateClueGraph } from "@my2/shared";
-import { API_URL, readStoredEvents, sendLine, setStoredTimeRemaining, setupApiTestAuth } from "../integration/helpers";
+import { API_URL, readStoredEvents, sendLine, setStoredActionCount, setupApiTestAuth } from "../integration/helpers";
 
 async function playThrough(
   tag: string,
@@ -83,26 +83,18 @@ describe("the greenhouse clue-graph case", () => {
     for (const told of [conclusions.culprit_toby.text, truth.motive, ...truth.timeline]) expect(narration).toContain(told);
   });
 
-  it("out of turns, refuses the way back and spends the accusations left back to back", async () => {
-    const { last, answers } = await playThrough(
-      "clue-graph-out-of-turns",
-      ["search", "back", "It was Mia", "It was Mr. Thorne", "It was Mr. Dobbs"],
+  it("past its turn budget, keeps the way back and each failure's lead", async () => {
+    const { answers } = await playThrough(
+      "clue-graph-past-budget",
+      ["search", "accuse", "back", "accuse It was Mia"],
       "greenhouse-prizewinner",
-      (gameId) => setStoredTimeRemaining(gameId, 1),
+      (gameId) => setStoredActionCount(gameId, 40),
     );
-    expect(answers[0].kind === "turn" && answers[0].state).toMatchObject({ mode: "accuse", time_remaining: 0, accusations_left: 3 });
-    expect(answers[1]).toMatchObject({ kind: "refused", reason: "no-way-back" });
-    expect(answers.slice(2, 4).map((answer) => answer.kind === "turn" && answer.state)).toEqual([
-      expect.objectContaining({ mode: "accuse", accusations_left: 2 }),
-      expect.objectContaining({ mode: "accuse", accusations_left: 1 }),
-    ]);
-    // With nowhere left to look, each failed reply asks for another try and points at no lead.
-    for (const answer of answers.slice(2, 4)) {
-      const reply = answer.kind === "turn" ? answer.events.flatMap((event) => event.narration_parts.map((part) => part.text)).join(" ") : "";
-      expect(reply).toContain("Try your accusation again.");
-      expect(reply).not.toContain("Think about this");
-    }
-    expect(last?.kind === "turn" && last.result).toBe("lose");
+    expect(answers[0].kind === "turn" && answers[0].state).toMatchObject({ mode: "explore", action_count: 41, accusations_left: 3 });
+    expect(answers[2].kind === "turn" && answers[2].state).toMatchObject({ mode: "explore", action_count: 41 });
+    expect(answers[3].kind === "turn" && answers[3].state).toMatchObject({ mode: "explore", accusations_left: 2 });
+    const reply = answers[3].kind === "turn" ? answers[3].events.flatMap((event) => event.narration_parts.map((part) => part.text)).join(" ") : "";
+    expect(reply).toContain("What could you check next?");
   });
 
   // A self-play game lost when the narrator judged the accusation: kid-7 accused

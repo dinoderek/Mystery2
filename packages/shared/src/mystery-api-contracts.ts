@@ -91,7 +91,7 @@ export const DiscoveredClueSchema = z.object({
 
 export const TurnResponseBaseSchema = z.object({
   narration_parts: z.array(NarrationPartSchema).min(1),
-  time_remaining: z.number().int().nonnegative(),
+  action_count: z.number().int().nonnegative(),
   mode: ModeSchema,
   current_talk_character: z.string().nullable().optional(),
   result: OutcomeSchema.nullable().optional(),
@@ -166,7 +166,7 @@ export const NotebookLeadSchema = z.object({
 /** Where the game stands once a turn is saved. */
 export const TurnStateSchema = z.object({
   mode: ModeSchema,
-  time_remaining: z.number().int().nonnegative(),
+  action_count: z.number().int().nonnegative(),
   /** The accusations the game has left, derived from its events. */
   accusations_left: z.number().int().nonnegative(),
   location: z.string().min(1),
@@ -187,7 +187,7 @@ export const TurnPlayedResponseSchema = z.object({
   result: OutcomeSchema.nullable(),
 });
 
-export const RefusalReasonSchema = z.enum(["missing-target", "invalid-target", "unrecognized", "no-way-back"]);
+export const RefusalReasonSchema = z.enum(["missing-target", "invalid-target", "unrecognized"]);
 
 export const TurnRefusedResponseSchema = z.object({
   kind: z.literal("refused"),
@@ -289,7 +289,7 @@ export const GameStateSchema = z.object({
   discovered_clues: z.array(RevealedClueSchema).optional(),
   // What to do next.
   leads: z.array(NotebookLeadSchema),
-  time_remaining: z.number().int().nonnegative(),
+  action_count: z.number().int().nonnegative(),
   /** The accusations the game has left, derived from its events. */
   accusations_left: z.number().int().nonnegative(),
   location: z.string(),
@@ -331,7 +331,7 @@ export const SessionSummarySchema = z.object({
   mystery_title: z.string().min(1),
   mystery_available: z.boolean(),
   mode: ModeSchema,
-  time_remaining: z.number().int().nonnegative(),
+  action_count: z.number().int().nonnegative(),
   outcome: OutcomeSchema.nullable().optional(),
   last_played_at: z.string().datetime(),
   created_at: z.string().datetime(),

@@ -84,7 +84,7 @@ describe('playtest loop', () => {
 
 		// A refused line prints the engine's hint and costs no turn.
 		expect(byInput['serch the pantry'].action).toMatchObject({ kind: 'refused', reason: 'unrecognized' });
-		expect(byInput['serch the pantry'].time_before).toBe(byInput['serch the pantry'].time_after);
+		expect(byInput['serch the pantry'].actions_before).toBe(byInput['serch the pantry'].actions_after);
 		expect(byInput['talk to Zed'].action).toEqual({
 			kind: 'refused',
 			reason: 'invalid-target',
@@ -97,7 +97,7 @@ describe('playtest loop', () => {
 			view: 'help',
 			text: 'Help menu opened.'
 		});
-		expect(byInput['help'].time_before).toBe(byInput['help'].time_after);
+		expect(byInput['help'].actions_before).toBe(byInput['help'].actions_after);
 
 		// Each played line is one turn, whatever the engine took it to mean.
 		const played = (input: string) => byInput[input].action;

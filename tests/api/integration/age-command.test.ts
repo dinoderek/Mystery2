@@ -72,7 +72,7 @@ describe("changing the reading age mid-game", () => {
         narration_parts: [{ text: LINE(9), speaker: { kind: "system" } }],
       });
       expect(await profileAge()).toBe(9);
-      expect(readStoredSession(gameId)?.time_remaining).toBe(before?.time_remaining);
+      expect(readStoredSession(gameId)?.action_count).toBe(before?.action_count);
       expect(trail(gameId)).toEqual([["start", 8], ["search", 8], ["age_change", { from: 8, to: 9 }]]);
     });
 
@@ -105,7 +105,7 @@ describe("changing the reading age mid-game", () => {
       expect(readStoredSession(gameId)).toMatchObject({
         mode: "talk",
         current_talk_character_id: "char-alice",
-        time_remaining: talking?.time_remaining,
+        action_count: talking?.action_count,
       });
       const asked = await playLine(auth, gameId, "What did you see?");
       expect(asked.events[0].payload?.reading_age).toBe(7);
@@ -159,21 +159,6 @@ describe("changing the reading age mid-game", () => {
       expect(turn.events[0].narration_parts[0].text).toBe(LINE(6));
       expect(turn.events[1].payload?.reading_age).toBe(6);
       expect(trail(gameId)).toEqual([["start", 8], ["search", 8], ["age_change", { from: 8, to: 6 }], ["move", 6]]);
-    });
-
-    it("keeps the forced accusation's sequences straight when the same turn ends the game's time", async () => {
-      const gameId = await startMockGame(auth);
-      for (let turn = 0; turn < 9; turn += 1) await playLine(auth, gameId, "search");
-      await setAgeInSettings(11);
-
-      const last = await playLine(auth, gameId, "search");
-
-      expect(last.events.map((event) => event.event_type)).toEqual(["age_change", "search", "forced_endgame"]);
-      const stored = readStoredEvents(gameId);
-      expect(stored.slice(-3).map((event) => event.sequence)).toEqual(last.events.map((event) => event.sequence));
-      const search = stored.at(-2);
-      expect(stored.at(-1)?.payload).toMatchObject({ reading_age: 11 });
-      expect(JSON.stringify(stored.at(-1)?.payload)).toContain(String(search?.sequence));
     });
 
     it("is recorded when the game is resumed, once, and not again on the next turn", async () => {

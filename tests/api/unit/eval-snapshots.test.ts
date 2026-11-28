@@ -181,7 +181,7 @@ function graphTurnCase(blueprintFile: string, judges: string[]) {
       mode: "talk",
       location_id: "potting_shed",
       talk_character_id: "toby",
-      time_remaining: 9,
+      action_count: 9,
       history: [
         { event_type: "move", actor: "system", narration: "You step into the potting shed.", payload: { location_id: "potting_shed", clue_graph: { type: "move", location: "potting_shed" } } },
         {
@@ -460,7 +460,7 @@ async function composeInvestigatorPrompts() {
             origin: { kind: "location", location_id: "kitchen", location_name: "Kitchen" },
           },
         ],
-        time_remaining: 7,
+        action_count: 7,
         accusations_left: 3,
         location: "kitchen",
         mode: "explore",

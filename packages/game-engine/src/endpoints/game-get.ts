@@ -108,7 +108,7 @@ export async function handle(
     const gameState = buildGameState(blueprint, story, {
       discovered_clues: markClues(blueprint.clue_graph, records, marks),
       leads: marks.leads,
-      time_remaining: session.time_remaining,
+      action_count: session.action_count,
       accusations_left: accusationsLeft(events ?? []),
       location: session.current_location_id,
       mode: session.mode,

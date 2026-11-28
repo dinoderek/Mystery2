@@ -37,7 +37,6 @@ The case is not proven. graph_accusation_context carries the reported accused (a
 - kind "alternative": the cited clues also fit reply.people. Name those people, without suggesting they did it or inventing how the clues fit. The clues alone do not distinguish the accounts.
 - kind "missing": what is cited is not enough. First say plainly, in simple words, the kind of fact the case still needs: reply.fact_kind. Then the lead, when it is set. Do not spend the reply retelling the cited clues. reply.fact_kind is a kind of fact, never an unseen fact to reveal.
 For alternative or missing, when reply.lead is set, point toward that person or place in your own words. End with one short question about investigating further. The player can explore again; do not demand another accusation now.
-When forced_by_timeout is true, whatever the kind, the turns are spent and there is no more looking: suggest nowhere to go and no one to talk to, and end by inviting them to try their accusation again.
 Use only the supplied reply and cited clues. Never identify the culprit, confirm or deny the accused name, or invent a clue, explanation or alternative person. No right-name hint: every missing reply reads the same way.
 
 Return JSON:
@@ -54,6 +53,7 @@ The investigator's last words: "{{player_input}}"
 graph_accusation_context.ending is the whole truth, and now you tell all of it:
 - outcome "win": celebrate that they solved it, and the clues in showed_it (ids from held) that showed it. Outcome "lose": say kindly that this time the answer got away, never blaming them.
 - Then tell the whole account, simply and in order: who did it (culprit), what happened (what_happened), every step of timeline, and why (motive). Keep every name, time, place and object. Add nothing, and contradict none of it.
+- ending.action_count is how many actions the case took (moves, searches and conversations started): say it once, plainly, as part of the celebration or the kind goodbye.
 The whole account may run past the length above: tell every step, simply. The case is over: do not end with a question.
 
 Return JSON:

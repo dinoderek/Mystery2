@@ -38,7 +38,7 @@ export interface Given {
   mode?: string;
   location_id?: string;
   talk_character_id?: string;
-  time_remaining?: number;
+  action_count?: number;
   discovered_clues?: string[];
   revealed_clue_ids?: string[];
   history?: HistoryEntry[];

@@ -49,7 +49,7 @@ function catalogWith(inProgress: number, completed: number) {
       createSessionSummary({
         game_id: `00000000-0000-0000-0000-0000000${mode === 'ended' ? 'e' : 'a'}000${index}`,
         mode,
-        time_remaining: mode === 'ended' ? 0 : 5,
+        action_count: mode === 'ended' ? 0 : 5,
         outcome: mode === 'ended' ? 'win' : null,
       }) as SessionSummary,
     );
@@ -115,7 +115,7 @@ describe('session catalog helpers', () => {
 
   it('groups sessions by mode and derives counts from the lists', () => {
     const inProgress: SessionSummary[] = [
-      createSessionSummary({ mystery_title: 'Mystery 1', time_remaining: 7 }) as SessionSummary,
+      createSessionSummary({ mystery_title: 'Mystery 1', action_count: 7 }) as SessionSummary,
     ];
     const completed: SessionSummary[] = [
       createSessionSummary({
@@ -123,7 +123,7 @@ describe('session catalog helpers', () => {
         blueprint_id: '00000000-0000-0000-0000-000000000004',
         mystery_title: 'Mystery 2',
         mode: 'ended',
-        time_remaining: 0,
+        action_count: 0,
         outcome: 'win',
         last_played_at: '2026-03-11T12:00:00.000Z',
         created_at: '2026-03-08T12:00:00.000Z',
@@ -150,7 +150,7 @@ describe('session catalog helpers', () => {
         state: createGameState({
           locations: [{ id: 'loc-kitchen', name: 'Kitchen' }],
           characters: [],
-          time_remaining: 3,
+          action_count: 3,
         }),
         narration_events: [
           createNarrationEvent({
@@ -191,7 +191,7 @@ describe('session catalog helpers', () => {
             location_name: 'Kitchen',
             sex: 'female' as const,
           }],
-          time_remaining: 0,
+          action_count: 0,
           mode: 'ended',
         }),
         narration_events: [
@@ -200,14 +200,14 @@ describe('session catalog helpers', () => {
             event_type: 'ask',
             narration_parts: [
               { text: 'Alice says she heard the clock strike nine.', speaker: aliceSpeaker, image_id: 'portrait-alice' },
-              { text: 'The room falls silent as time runs out.', speaker: NARRATOR_SPEAKER },
+              { text: 'The room falls silent.', speaker: NARRATOR_SPEAKER },
             ],
           }),
           createNarrationEvent({
             sequence: 2,
-            event_type: 'forced_endgame',
+            event_type: 'accuse_start',
             narration_parts: [
-              { text: 'You must make your accusation now.', speaker: NARRATOR_SPEAKER },
+              { text: 'Who do you think did it?', speaker: NARRATOR_SPEAKER },
             ],
           }),
         ],
@@ -230,16 +230,16 @@ describe('session catalog helpers', () => {
             image_id: 'portrait-alice',
           },
           {
-            text: 'The room falls silent as time runs out.',
+            text: 'The room falls silent.',
             speaker: NARRATOR_SPEAKER,
           },
         ],
       },
       {
         sequence: 2,
-        event_type: 'forced_endgame',
+        event_type: 'accuse_start',
         narration_parts: [
-          { text: 'You must make your accusation now.', speaker: NARRATOR_SPEAKER },
+          { text: 'Who do you think did it?', speaker: NARRATOR_SPEAKER },
         ],
       },
     ]);

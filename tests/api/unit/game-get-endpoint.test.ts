@@ -56,7 +56,7 @@ beforeEach(async () => {
       ai_profile_id: "mock",
       mode: "explore",
       current_location_id: "loc-kitchen",
-      time_remaining: 10,
+      action_count: 10,
       clue_graph_snapshot: readMockCaseGraph(),
     },
     events: [{ ...start, narration_parts: [...start.narration_parts, { text: "Tip: type notebook.", speaker: NARRATOR_SPEAKER }] }],

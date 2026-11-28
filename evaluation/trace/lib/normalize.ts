@@ -44,7 +44,7 @@ export interface RawSession {
   mode: string;
   current_location_id: string | null;
   current_talk_character_id: string | null;
-  time_remaining: number | null;
+  action_count: number | null;
   discovered_clues: unknown[];
   outcome: string | null;
   created_at: string | null;
@@ -134,7 +134,7 @@ function normalizeSession(session: Record<string, unknown>): RawSession {
     mode: session.mode as string,
     current_location_id: (session.current_location_id as string | undefined) ?? null,
     current_talk_character_id: (session.current_talk_character_id as string | undefined) ?? null,
-    time_remaining: (session.time_remaining as number | undefined) ?? null,
+    action_count: (session.action_count as number | undefined) ?? null,
     discovered_clues: Array.isArray(session.discovered_clues) ? session.discovered_clues : [],
     outcome: (session.outcome as string | undefined) ?? null,
     created_at: (session.created_at as string | undefined) ?? null,

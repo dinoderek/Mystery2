@@ -42,7 +42,7 @@ async function seedSessionLists(page: Page) {
             game_id: '00000000-0000-0000-0000-000000000043',
             mystery_title: LONG_TITLE,
             mode: 'ended',
-            time_remaining: 0,
+            action_count: 0,
             outcome: 'win',
           }),
         ],

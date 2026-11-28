@@ -1,7 +1,7 @@
 // The accusation (`docs/game.md`, "The accusation"): the narrator sets the
 // scene, `back` leaves it for nothing, and each line of reasoning is one
 // accusation, judged once. A win or the last failure ends the case; any other
-// failure spends one and returns to exploring, or, out of turns, asks again.
+// failure spends one and returns to exploring.
 // The engine decides each accusation from the case's graph.
 
 import { parseAccusationStartOutput, parseGraphAccusationOutput } from "../ai-contracts.ts";
@@ -27,7 +27,7 @@ function accusing(game: TurnGame) {
 
 /** The rule, told on the scene a player opens with `accuse`, where `back` is free. */
 function ruleLine(game: TurnGame) {
-  return createNarrationPart(accusationRuleLine(accusationsLeft(game.history), false), SYSTEM_SPEAKER);
+  return createNarrationPart(accusationRuleLine(accusationsLeft(game.history)), SYSTEM_SPEAKER);
 }
 
 export async function resolveAccuseStart(game: TurnGame, runtime: TurnRuntime): Promise<ActionOutcome> {
@@ -60,12 +60,11 @@ export async function resolveAccuseStart(game: TurnGame, runtime: TurnRuntime): 
       action: "accuse_start",
       mode: game.session.mode,
     },
-    costs_turn: false,
+    counts_action: false,
     resulting_mode: "accuse",
     patch: { current_talk_character_id: null },
     revealed_clues: [],
     result: null,
-    endgame: null,
   };
 }
 
@@ -84,19 +83,17 @@ export function resolveAccuseBack(): ActionOutcome {
       action: "accuse_back",
       mode: "accuse",
     },
-    costs_turn: false,
+    counts_action: false,
     resulting_mode: "explore",
     patch: { current_talk_character_id: null },
     revealed_clues: [],
     result: null,
-    endgame: null,
   };
 }
 
-/** How the game goes on after a judged accusation: ended, or back to exploring unless out of turns. */
-function afterAccusation(game: TurnGame, result: "win" | "lose" | null): GameMode {
-  if (result) return "ended";
-  return game.session.time_remaining === 0 ? "accuse" : "explore";
+/** How the game goes on after a judged accusation: ended, or back to exploring. */
+function afterAccusation(result: "win" | "lose" | null): GameMode {
+  return result ? "ended" : "explore";
 }
 
 /**
@@ -109,7 +106,7 @@ function judgedOutcome(
   result: "win" | "lose" | null,
   event: Omit<ActionEvent, "event_type" | "actor" | "action" | "mode">,
 ): ActionOutcome {
-  const mode = afterAccusation(game, result);
+  const mode = afterAccusation(result);
   return {
     event: {
       ...event,
@@ -119,12 +116,11 @@ function judgedOutcome(
       action: "accuse_reasoning",
       mode: "accuse",
     },
-    costs_turn: false,
+    counts_action: false,
     resulting_mode: mode,
     patch: { outcome: result, current_talk_character_id: null },
     revealed_clues: [],
     result,
-    endgame: null,
   };
 }
 

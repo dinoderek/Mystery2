@@ -43,15 +43,6 @@ export type PlannedAction =
   | { kind: "accuse_back" }
   | { kind: "accusation"; reasoning: string };
 
-/** How the narrator sets the accusation scene when this action spends the last turn. */
-export interface EndgameScene {
-  scene_summary: string;
-  /** Where the investigator stands once the action has happened, when it moved them. */
-  location_id?: string;
-  /** What the forced accusation's event records about where it happened. */
-  payload: Record<string, unknown>;
-}
-
 /** The event an action saves, before the turn's cost and diagnostics are known. */
 export interface ActionEvent {
   event_type: string;
@@ -68,19 +59,12 @@ export interface ActionEvent {
 /** What resolving one action produced: the narration and the action's own change. */
 export interface ActionOutcome {
   event: ActionEvent;
-  costs_turn: boolean;
-  /** The mode after the action, unless spending the last turn forces the accusation. */
+  /** Whether the game counts this action (`docs/game.md`, "Commands and what they count"). */
+  counts_action: boolean;
+  /** The mode after the action. */
   resulting_mode: GameMode;
   /** The action's own change to the session; the turn adds the cost and the mode. */
   patch: GameSessionPatch;
   revealed_clues: RevealedClue[];
   result: "win" | "lose" | null;
-  /** Present for the actions that cost a turn. */
-  endgame: EndgameScene | null;
-}
-
-/** The narration of an accusation forced by the last turn running out. */
-export interface ForcedEndgame {
-  narration_parts: NarrationPart[];
-  model: string | null;
 }

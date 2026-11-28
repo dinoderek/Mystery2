@@ -255,7 +255,7 @@ document.getElementById("matrix").innerHTML =
   (graded.length ? row("reading level", (g) => (g.readability ? `${g.readability.pass}/${g.readability.total}` : "—")) : "") +
   row("outcome", (g) => esc(g.outcome ?? g.stopReason ?? "—")) +
   row("clues found", (g) => (g.cluesFound != null ? `${g.cluesFound}/${g.cluesTotal}` : "—")) +
-  row("turns used", (g) => (g.turnsUsed != null ? `${g.turnsUsed}/${g.timeBudget}` : "—")) +
+  row("actions", (g) => (g.actionCount != null ? `${g.actionCount}/${g.timeBudget}` : "—")) +
   row("accusations spent", (g) => (g.accusationsSpent != null ? `${g.accusationsSpent}${g.wonOnThird ? " · won on the third" : ""}` : "—")) +
   row("cost", (g) => money(gameCost(g))) +
   `</tbody>`;
@@ -272,7 +272,7 @@ tabs.innerHTML = GAMES.map((g) => {
   const status = g.outcome === "win" ? "pass" : g.outcome ? "fail" : "";
   return `<button class="tab" role="tab" aria-controls="transcript" data-game="${g.number}">
     <span class="t1"><strong>Game ${g.number}</strong>${pill(status, g.outcome ?? g.stopReason ?? "")}</span>
-    <span class="t2">${g.cluesFound ?? "?"}/${g.cluesTotal ?? "?"} clues · ${g.turnsUsed ?? "?"}/${g.timeBudget ?? "?"} turns${g.judges ? ` · ${majorCount} major` : ""}</span>
+    <span class="t2">${g.cluesFound ?? "?"}/${g.cluesTotal ?? "?"} clues · ${g.actionCount ?? "?"} actions${g.judges ? ` · ${majorCount} major` : ""}</span>
     <span class="chips">${fails.map((id) => `<span class="pill fail">${esc(id.replace(/^gm_/, ""))}</span>`).join("")}</span>
   </button>`;
 }).join("");
@@ -293,7 +293,7 @@ function renderTurn(g, t, bySeq, seen) {
     return `<div class="part"><div class="speaker${p.character ? " character" : ""}">${esc(p.speaker)}${grade}</div><div class="narr">${narration(p.text)}</div></div>`;
   }).join("");
   return `<article class="turn${fs.length ? ` flagged flag-${fs[0].severity}` : ""}"${id}>
-    <div class="gutter">${gutter}${t.turnsLeft != null ? `<span title="Turns left after this">${t.turnsLeft} left</span>` : ""}</div>
+    <div class="gutter">${gutter}${t.actions != null ? `<span title="Actions after this">${t.actions} actions</span>` : ""}</div>
     <div class="body">
       ${t.plan ? `<div class="plan">${esc(t.plan)}</div>` : ""}
       ${t.input ? `<div class="input">${esc(t.input)}${t.asDialogue ? `<span class="route">sent to the character as dialogue</span>` : ""}</div>` : ""}

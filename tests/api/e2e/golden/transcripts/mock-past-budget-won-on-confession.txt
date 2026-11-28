@@ -1,26 +1,31 @@
-game: mock-budget-ends-in-talk
+game: mock-past-budget-won-on-confession
 blueprint: mock-case
 
 steps
-  0  (start)  mode=explore turns=10
-  1  (enter)  mode=explore turns=10
-  2  "go to living room"  mode=explore turns=9
-  3  "search"  mode=explore turns=8 clues=clue_score_sheet
-  4  "go to kitchen"  mode=explore turns=7
-  5  "search the pantry shelf"  mode=explore turns=6 clues=clue_jar
-  6  "talk to alice"  mode=talk turns=5 clues=alice_blames_bob,alice_flour
-  7  "Where were you?"  mode=talk turns=5
-  8  "Look at this: clue_score_sheet"  mode=talk turns=5 clues=alice_takes_back
-  9  "And this jar: clue_jar"  mode=talk turns=5 clues=alice_confession
-  10  "see you"  mode=explore turns=5
-  11  "search"  mode=explore turns=4 clues=clue_crumbs
-  12  "search under the kitchen sink"  mode=explore turns=3
-  13  "move to living room"  mode=explore turns=2
-  14  "look behind the bookshelf"  mode=explore turns=1 clues=clue_bookshelf_toy
-  15  "talk to Bob"  mode=accuse turns=0 clues=bob_alibi
-  16  "help"  mode=accuse turns=0 opens=help
-  17  "back"  mode=accuse turns=0
-  18  "Alice did it"  mode=ended turns=0 result=win
+  0  (start)  mode=explore actions=0
+  1  (enter)  mode=explore actions=0
+  2  "go to living room"  mode=explore actions=1
+  3  "search"  mode=explore actions=2 clues=clue_score_sheet
+  4  "go to kitchen"  mode=explore actions=3
+  5  "search the pantry shelf"  mode=explore actions=4 clues=clue_jar
+  6  "talk to alice"  mode=talk actions=5 clues=alice_blames_bob,alice_flour
+  7  "Where were you?"  mode=talk actions=5
+  8  "Look at this: clue_score_sheet"  mode=talk actions=5 clues=alice_takes_back
+  9  "And this jar: clue_jar"  mode=talk actions=5 clues=alice_confession
+  10  "see you"  mode=explore actions=5
+  11  "search"  mode=explore actions=6 clues=clue_crumbs
+  12  "search under the kitchen sink"  mode=explore actions=7
+  13  "move to living room"  mode=explore actions=8
+  14  "look behind the bookshelf"  mode=explore actions=9 clues=clue_bookshelf_toy
+  15  "talk to Bob"  mode=talk actions=10 clues=bob_alibi
+  16  "help"  mode=talk actions=10 opens=help
+  17  "bye"  mode=explore actions=10
+  18  "talk to Bob"  mode=talk actions=11
+  19  "bye"  mode=explore actions=11
+  20  "accuse"  mode=accuse actions=11
+  21  "back"  mode=explore actions=11
+  22  "accuse"  mode=accuse actions=11
+  23  "Alice did it"  mode=ended actions=11 result=win
 
 pages
   page 0 opening "Mock Case"
@@ -59,14 +64,29 @@ pages
     step 13 | Narrator (narrator): "[Mock] You arrive at Living Room. The living room is cosy, with a sofa and a tall bookshelf. A board game is laid out on the low table. Bob is here."
     step 14 | You (investigator): "look behind the bookshelf"
     step 14 | Narrator (narrator): "[Mock] You search behind the bookshelf in Living Room and uncover a clue: A toy mouse is wedged behind the bookshelf, covered in dust."
-  page 7 conversation "Conversation"
+  page 7 conversation "Bob"
     step 15 | You (investigator): "talk to Bob"
     step 15 | Narrator (narrator): "[Mock] Bob is here in Living Room. Bob is a small boy with round glasses. He wears a green jumper. Bob says: Bob says he was playing a board game in the living room all morning."
-    step 15 | Narrator (narrator): "[Mock] Time is up. You must make your accusation now. Who did it, and how do you know?"
-    step 15 | System (system): "You have 3 accusations left. This one uses one. Time is up, so there is no going back."
     step 16 | You (investigator): "help"
     step 16 | System (system): "Help menu opened."
-    step 17 | You (investigator): "back"
-    step 17 | System (system): "Time is up, so there is no going back now. Who did it, and how do you know?"
-    step 18 | You (investigator): "Alice did it"
-    step 18 | Narrator (narrator): "[Mock] You solved it! Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed."
+  page 8 location "Living Room"
+    step 17 | You (investigator): "bye"
+    step 17 | Narrator (narrator): "[Mock] You say goodbye to Bob and look around again."
+  page 9 conversation "Bob"
+    step 18 | You (investigator): "talk to Bob"
+    step 18 | Narrator (narrator): "[Mock] Bob is here in Living Room."
+  page 10 location "Living Room"
+    step 19 | You (investigator): "bye"
+    step 19 | Narrator (narrator): "[Mock] You say goodbye to Bob and look around again."
+  page 11 accusation "The accusation"
+    step 20 | You (investigator): "accuse"
+    step 20 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
+    step 20 | System (system): "You have 3 accusations left. This one uses one. Type \"back\" to go back: that is free."
+    step 21 | You (investigator): "back"
+    step 21 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
+  page 12 accusation "The accusation"
+    step 22 | You (investigator): "accuse"
+    step 22 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
+    step 22 | System (system): "You have 3 accusations left. This one uses one. Type \"back\" to go back: that is free."
+    step 23 | You (investigator): "Alice did it"
+    step 23 | Narrator (narrator): "[Mock] You solved it! Alice did it. Alice ate the cookies and blamed Bob. 11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf. 11:30: Bob starts a board game against himself in the living room and writes down every move. Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar. Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. The case took 11 actions."

@@ -226,8 +226,9 @@ describe('buildSessionPages', () => {
       event('search', [{ text: 'Nothing new.' }]),
     ]);
 
+    // The search stays on the location page already open; the round opens the accusation's.
+    expect(pages[1].events.at(-1)?.event_type).toBe('search');
     expect(pages.slice(2).map((page) => [page.kind, page.events.map((e) => e.event_type)])).toEqual([
-      ['location', ['search']],
       ['accusation', ['input', 'accuse_failed', 'input', 'accuse_failed', 'accuse_back']],
       ['location', ['search']],
     ]);

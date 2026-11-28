@@ -16,6 +16,7 @@ describe('webgpuAvailable', () => {
     expect(await webgpuAvailable(gpu)).toBe(true);
     expect(await Promise.all([webgpuAvailable(gpu), webgpuAvailable(gpu)])).toEqual([true, true]);
     expect(requestAdapter).toHaveBeenCalledTimes(1);
+    expect(requestAdapter).toHaveBeenCalledWith({ featureLevel: 'compatibility' });
   });
 
   it('is false without WebGPU, or when the browser has no adapter', async () => {

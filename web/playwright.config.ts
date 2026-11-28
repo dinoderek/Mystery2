@@ -58,8 +58,8 @@ export default defineConfig({
 
     // No 3D: scenes fall back to their illustrations. Software rendering in
     // every journey starves the browser's one GPU process under load and fails
-    // unrelated waits. `graphical-cases.test.ts` replaces these with its own
-    // flags, so the scenes themselves are still proved there.
+    // unrelated waits. The files that prove a scene replace these at their top
+    // level (`docs/testing.md`, "Browser projects").
     launchOptions: { args: ['--disable-webgl', '--disable-webgpu'] },
   },
 

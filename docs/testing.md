@@ -50,8 +50,8 @@ file or path, untracked included, names a retired case format.
 - `check:word-budgets` fails when a Markdown file is over its row in
   `docs/word-budgets.tsv`, has no row, or a row names a missing file. Every
   `.md` counts, by `wc -w`.
-  Symlinks such as `CLAUDE.md` answer to their target's row. Raising a budget
-  is the operator's decision: trim the doc, or ask.
+  Symlinks such as `CLAUDE.md` answer to their target's row. Budgets sit at
+  each count rounded up to 50; raising one is the operator's decision.
 
 A documentation-only change needs the doc checks green and its commands checked
 by hand; the code suites are optional locally.
@@ -87,8 +87,7 @@ components read 0%; act on a low file only when its boundary is unit. Every `./d
 `eval-snapshots.test.ts` runs each evaluation harness with its model CLI
 swapped for a stub that keeps what it is sent, and compares every prompt and
 the verdicts on fixed stub answers with
-`tests/api/unit/snapshots/evaluation/`. Moving code changes no snapshot.
-Re-record with `npm run test:snapshots:record` and read the diff; judge
+`tests/api/unit/snapshots/evaluation/`. Re-record with `npm run test:snapshots:record` and read the diff; judge
 content is the operator's call.
 
 ## Golden transcripts

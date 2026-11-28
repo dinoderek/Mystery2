@@ -9,7 +9,7 @@
 export const ADAPTER_DEADLINE_MS = 3000;
 
 interface GpuLike {
-  requestAdapter(): Promise<unknown>;
+  requestAdapter(options?: { featureLevel?: string }): Promise<unknown>;
 }
 
 let answer: Promise<boolean> | null = null;
@@ -22,7 +22,8 @@ async function askForAdapter(gpu: GpuLike | undefined, deadlineMs: number): Prom
     timer = setTimeout(() => resolve('unanswered'), deadlineMs);
   });
   try {
-    const adapter = await Promise.race([gpu.requestAdapter(), deadline]);
+    // The same level three asks for, so the answer is the one a renderer would get.
+    const adapter = await Promise.race([gpu.requestAdapter({ featureLevel: 'compatibility' }), deadline]);
     if (adapter === 'unanswered') {
       console.warn('[scene] The WebGPU adapter request did not answer; rendering with WebGL2', { deadline_ms: deadlineMs });
       return false;

@@ -20,6 +20,7 @@ import { loadCasesFrom, readBlueprint, type TurnCase } from "../../../evaluation
 import { validateExpect } from "../../../evaluation/runtime/lib/expect.ts";
 import { getAction, normalizeHistory } from "../../../evaluation/runtime/lib/roles.ts";
 import { played, readGraph } from "../../../evaluation/runtime/cases/clue-graph/support/play.ts";
+import { CLARIFY } from "../../../packages/game-engine/src/accusations.ts";
 import { judgeReport, type AccusationReport, type GraphVerdictContext } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
 import { parseGraphAccusationRoundOutput, parseGraphEndingOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import { playOf } from "../../../packages/game-engine/src/clue-graph/history.ts";
@@ -249,8 +250,10 @@ describe.each(STORIES)("the clue-graph $name accusation cases", async (story) =>
       }
       // A field's name says what it holds: `taken_back_by` hands that a statement was taken back.
       const handed = JSON.stringify(ended ? verdictContext.ending : verdictContext.reply).toLowerCase().replace(/_/g, " ");
-      expect(turnCase.expect!.handed!.length, turnCase.id).toBeGreaterThan(0);
-      for (const detail of turnCase.expect!.handed!) {
+      // A question back hands nothing to state; every other reply hands what it must say.
+      if (turnCase.expect!.reply_kind === CLARIFY) expect(turnCase.expect!.handed, turnCase.id).toBeUndefined();
+      else expect(turnCase.expect!.handed!.length, turnCase.id).toBeGreaterThan(0);
+      for (const detail of turnCase.expect!.handed ?? []) {
         const spellings = typeof detail === "string" ? [detail] : detail;
         expect(spellings.some((spelling) => handed.includes(spelling.toLowerCase())), `${turnCase.id}: ${spellings[0]} is not handed`).toBe(true);
       }
@@ -275,8 +278,8 @@ describe.each(STORIES)("the clue-graph $name accusation spellings", async (story
   const accusations = (await loadCasesFrom(story.library)).filter((turnCase) => turnCase.action.type === "accuse");
 
   it("withhold a kind of fact or a retraction from a reply that gives everything else and a closing question", () => {
-    const stating = accusations.filter((turnCase) => turnCase.expect!.handed!.some((detail) => STATED.includes(detail as string[])));
-    expect(stating.length, "a missing case and a retracted case at least").toBeGreaterThanOrEqual(3);
+    const stating = accusations.filter((turnCase) => (turnCase.expect!.handed ?? []).some((detail) => STATED.includes(detail as string[])));
+    expect(stating.length, "a missing case and a retracted case at least").toBeGreaterThanOrEqual(2);
     for (const turnCase of stating) {
       const { verdict, reply_kind, handed } = turnCase.expect!;
       const named = handed!.filter((detail) => !STATED.includes(detail as string[])).map((detail) => (typeof detail === "string" ? detail : detail[0]));

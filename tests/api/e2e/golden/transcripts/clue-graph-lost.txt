@@ -8,14 +8,23 @@ steps
   3  "What about the missing key?"  mode=talk turns=23 clues=clue_hale_key_last_seen
   4  "bye"  mode=explore turns=23
   5  "accuse"  mode=accuse turns=23
-  6  "It was Toby"  mode=explore turns=23
-  7  "accuse Toby, because I say so"  mode=explore turns=23
-  8  "accuse Mr. Thorne, I am sure"  mode=ended turns=23 result=lose
+  6  "It was Toby"  mode=accuse turns=23
+  7  "Because I say so"  mode=accuse turns=23
+  8  "Toby, really"  mode=accuse turns=23
+  9  "I am sure it was Toby"  mode=explore turns=23
+  10  "accuse Toby, because I say so"  mode=accuse turns=23
+  11  "He did it"  mode=accuse turns=23
+  12  "Honestly"  mode=accuse turns=23
+  13  "Toby!"  mode=explore turns=23
+  14  "accuse Mr. Thorne, I am sure"  mode=accuse turns=23
+  15  "Mr. Thorne did it"  mode=accuse turns=23
+  16  "Really him"  mode=accuse turns=23
+  17  "Mr. Thorne!"  mode=ended turns=23 result=lose
 
 pages
   page 0 opening "The Smashed Prize Pumpkin"
     step 0 | Narrator (narrator): "[Mock] Big Bertha, the prize pumpkin, was smashed overnight. A greenhouse window is broken. The greenhouse key has been missing for days. Mr. Dobbs saw Bertha whole on his 8pm rounds. Ms. Hale found Bertha smashed at 7:30. Toby and Mia are the club's two pupils. Mr. Thorne is the rival grower next door, and he is being blamed."
-    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Each one you try uses one up. Type \"accuse\" when you are ready, and \"back\" if you change your mind: that is free. Type \"help\" to see what else you can do."
+    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge has weighed your case, and it is free. Type \"help\" to see what else you can do."
   page 1 location "The Greenhouse"
     step 1 | Narrator (narrator): "[Mock] You arrive at The Greenhouse. The greenhouse air is warm and damp, and it smells of soil and squashed pumpkin. Big Bertha lies split open in her soil bed, under a toppled bench and broken pots. A smashed side window lets in a chilly breeze. Ms. Hale is here."
   page 2 conversation "Ms. Hale"
@@ -29,12 +38,41 @@ pages
   page 4 accusation "The accusation"
     step 5 | You (investigator): "accuse"
     step 5 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
-    step 5 | System (system): "You have 3 accusations left. This one uses one. Type \"back\" to go back: that is free."
+    step 5 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
     step 6 | You (investigator): "It was Toby"
-    step 6 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Mr. Dobbs yet. What could you check next?"
+    step 6 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 6 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 7 | You (investigator): "Because I say so"
+    step 7 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 7 | System (system): "You have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 8 | You (investigator): "Toby, really"
+    step 8 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 8 | System (system): "You have 3 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 9 | You (investigator): "I am sure it was Toby"
+    step 9 | Narrator (narrator): "[Mock] I have heard this accusation out: it stays unproven for now."
+    step 9 | System (system): "That accusation is used up. You have 2 accusations left. Back to investigating."
   page 5 accusation "The accusation"
-    step 7 | You (investigator): "accuse Toby, because I say so"
-    step 7 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Mr. Dobbs yet. What could you check next?"
+    step 10 | You (investigator): "accuse Toby, because I say so"
+    step 10 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 10 | System (system): "You have 2 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 11 | You (investigator): "He did it"
+    step 11 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 11 | System (system): "You have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 12 | You (investigator): "Honestly"
+    step 12 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 12 | System (system): "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 13 | You (investigator): "Toby!"
+    step 13 | Narrator (narrator): "[Mock] I have heard this accusation out: it stays unproven for now."
+    step 13 | System (system): "That accusation is used up. You have 1 accusation left. Back to investigating."
   page 6 accusation "The accusation"
-    step 8 | You (investigator): "accuse Mr. Thorne, I am sure"
-    step 8 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Try it again from New game."
+    step 14 | You (investigator): "accuse Mr. Thorne, I am sure"
+    step 14 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 14 | System (system): "You have 1 accusation left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 15 | You (investigator): "Mr. Thorne did it"
+    step 15 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 15 | System (system): "You have 1 accusation left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 16 | You (investigator): "Really him"
+    step 16 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 16 | System (system): "You have 1 accusation left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 17 | You (investigator): "Mr. Thorne!"
+    step 17 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. Try it again from New game."

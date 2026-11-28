@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { GameTurnResponseSchema, SessionTranscriptResponseSchema } from "@my2/shared";
 import { NARRATOR_SPEAKER, characterSpeaker } from "../../testkit/src/fixtures";
+import { ROUNDS_PER_ACCUSATION } from "../../../packages/game-engine/src/accusations.ts";
 import {
   API_URL,
   playLine,
@@ -349,34 +350,39 @@ describe("game-turn actions", () => {
       expect(won.events[0].narration_parts[0].speaker.kind).toBe("narrator");
     });
 
-    it("stays in the accusation after a failure once the turns run out and force it", async () => {
+    it("stays in the accusation once the turns run out, the judge setting each aside after its rounds", async () => {
       const gameId = await startMockGame(auth);
 
-      let mode = "explore";
+      let mode = (await play(gameId, "search the pantry shelf")).state.mode;
       for (let turn = 0; turn < 10 && mode !== "accuse"; turn += 1) {
         mode = (await play(gameId, "search")).state.mode;
       }
       expect(mode).toBe("accuse");
       expect(readStoredSession(gameId)).toMatchObject({ mode: "accuse", time_remaining: 0 });
 
-      const failed = await play(gameId, "I accuse Bob because he was near the scene.");
-
-      expect(failed.state).toMatchObject({ mode: "accuse", accusations_left: 2 });
-      expect(failed.events[0].narration_parts[0].speaker.kind).toBe("narrator");
+      for (let round = 1; round < ROUNDS_PER_ACCUSATION; round += 1) {
+        const argued = await play(gameId, "I accuse Bob because of the empty cookie jar.");
+        expect(argued.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+        expect(argued.events[0].narration_parts[0].speaker.kind).toBe("narrator");
+      }
+      const closed = await play(gameId, "I accuse Bob because of the empty cookie jar.");
+      expect(closed.state).toMatchObject({ mode: "accuse", accusations_left: 2 });
     });
 
-    it("turns a wrong suspect away with encouragement, then loses on the third failure", async () => {
+    it("argues with a wrong suspect, then loses when the last accusation closes unproven", async () => {
       const gameId = await startMockGame(auth);
+      await play(gameId, "search the pantry shelf");
 
-      // The first two wrong accusations each spend one and return to exploring.
+      // Each accusation stays open while the judge argues; going back spends it.
       for (const left of [2, 1]) {
-        const answer = await play(gameId, "accuse Bob because he was near the scene.");
-        expect(answer.state).toMatchObject({ mode: "explore", accusations_left: left });
+        const answer = await play(gameId, "accuse Bob because of the empty cookie jar.");
+        expect(answer.state).toMatchObject({ mode: "accuse", accusations_left: left + 1 });
         expect(answer.result).toBeNull();
+        expect((await play(gameId, "back")).state).toMatchObject({ mode: "explore", accusations_left: left });
       }
 
-      // The third still-wrong accusation resolves to lose.
-      const verdict = await play(gameId, "accuse Bob: final reasoning, Bob is guilty.");
+      await play(gameId, "accuse Bob because of the empty cookie jar.");
+      const verdict = await play(gameId, "back");
       expect(verdict.state).toMatchObject({ mode: "ended", accusations_left: 0 });
       expect(verdict.result).toBe("lose");
       expect(verdict.events[0].narration_parts[0].speaker.kind).toBe("narrator");

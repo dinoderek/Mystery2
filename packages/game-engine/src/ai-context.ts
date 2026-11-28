@@ -3,7 +3,7 @@ import { buildDiscoveredClueIdSet } from "./clue-discovery.ts";
 import { type ClueRef, mapClueIdsToClues } from "./clues.ts";
 import type { ClueGraphCase } from "../../shared/src/clue-graph-schema.ts";
 import type { ClueGraphWorld } from "../../shared/src/clue-graph-case.ts";
-import { ACCUSE_FAILED, ACCUSE_RESOLVED, CASE_QUESTION } from "./accusations.ts";
+import { ACCUSE_RESOLVED, CASE_QUESTION, openAccusation } from "./accusations.ts";
 import { playOf } from "./clue-graph/history.ts";
 import { lineOf, supportedConclusions } from "./clue-graph/play.ts";
 import {
@@ -228,6 +228,7 @@ function sanitizePayload(
     "location_name",
     "destination",
     "player_input",
+    "player_reasoning",
     "revealed_clue_text",
     "revealed_clue_id",
   ];
@@ -434,7 +435,6 @@ export function selectLocationConversationHistory(
   );
 }
 
-const ACCUSATION_HISTORY = new Set(["accuse_start", "forced_endgame", ACCUSE_FAILED]);
 /** A question after a win reads the closing scene and the questions before it. */
 const CASE_QUESTION_HISTORY = new Set([ACCUSE_RESOLVED, CASE_QUESTION]);
 
@@ -466,14 +466,14 @@ function selectConversationHistoryForRole(
     return selectLocationConversationHistory(conversationHistory, locationId);
   }
 
-  // An accusation reads only the accusation so far: what it may tell is in its
-  // own context (`clue-graph/accusation.ts`).
+  // An accusation reads only the open conversation with the judge: what it may
+  // tell is in its own context (`clue-graph/accusation.ts`).
   if (
     input.role_name === "graph_accusation" ||
     input.role_name === "graph_accusation_round" ||
     input.role_name === "graph_ending"
   ) {
-    return sanitizeConversationHistory(conversationHistory.filter((entry) => ACCUSATION_HISTORY.has(entry.event_type)));
+    return sanitizeConversationHistory(openAccusation(conversationHistory));
   }
 
   if (input.role_name === "graph_case_question") {
@@ -693,7 +693,7 @@ export function buildGraphAccusationAIContext(input: {
 }
 
 /**
- * The narration of what the engine decided: a failed accusation before the case is
+ * The narration of what the engine decided: the judge's round before the case is
  * resolved, given only what the investigator holds, or the closing scene,
  * given the answer on a win and nothing of it on a loss.
  */
@@ -707,6 +707,8 @@ export function buildGraphVerdictAIContext(input: {
   /** The held clues the judge found cited in this accusation. */
   cited?: string[];
   accused?: string | null;
+  /** The judge's last answer on the open accusation, which it sets aside. */
+  closing?: boolean;
   conversation_history?: ConversationFragment[];
 }): AIContext {
   const graph = graphOf(input.blueprint);
@@ -722,7 +724,7 @@ export function buildGraphVerdictAIContext(input: {
     player_input: input.player_input,
     conversation_history: history,
     forced_by_timeout: turnsSpent,
-    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, turnsSpent),
+    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, { turnsSpent, closing: input.closing ?? false }),
   });
 }
 

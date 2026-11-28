@@ -312,7 +312,7 @@ describe("a mock-AI playtest on prod", () => {
     const wonEnd = await ada.play(won, ["search", "inspect the pantry shelf", "go to the Living Room", "search", "accuse", "I think it was Alice, because of the empty cookie jar."]);
     expect(wonEnd.result, "Ada's game is won").toBe("win");
     const lost = await ben.startGame();
-    await ben.play(lost, ["accuse Bob took the cookies", "It was Bob"]);
+    await ben.play(lost, ["dance", "accuse Bob took the cookies", "It was Bob"]);
 
     // O2: the call log and the server's output are in the folder while it runs, and still on the terminal.
     expect(fs.existsSync(file("ai-calls.jsonl")), "O2: ai-calls.jsonl is written while the server runs").toBe(true);
@@ -334,7 +334,9 @@ describe("a mock-AI playtest on prod", () => {
     // O3: started again the same day, Ben loses; SIGTERM leaves a fresh snapshot, logs appended.
     const second = await launch();
     expect(second.output(), "O2: the second run records into the same folder").toContain(`Recording this playtest in ${bundle}`);
-    const lostEnd = await ben.on(second.url).play(lost, ["accuse It was definitely Bob", "accuse Bob, I am sure"]);
+    // Each accusation is heard out after four answers; the third heard out loses.
+    const heardOut = (first: string) => [first, "Bob did it", "Bob, really", "I am sure"];
+    const lostEnd = await ben.on(second.url).play(lost, ["Bob, really", "I am sure", ...heardOut("accuse It was definitely Bob"), ...heardOut("accuse Bob, I am sure")]);
     expect(lostEnd.result, "Ben's game is lost").toBe("lose");
     expect(await second.stop("SIGTERM"), "O3: the launcher exits with the server's status on SIGTERM").toBe(143);
     expect(second.output(), "O3: the bundle is written on SIGTERM").toContain(`Playtest bundle: ${file("game.db")}, 0 new games`);

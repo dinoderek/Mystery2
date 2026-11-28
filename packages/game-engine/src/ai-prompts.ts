@@ -88,7 +88,7 @@ export function buildAgeGuidance(role: AIPromptKey, readingAge: number): string 
 
 // Narrating roles share the same voice and limits on what they can make up.
 const DIALOGUE = "- Characters always speak in direct first-person dialogue with brief action beats.";
-// A failed accusation, the ending and the questions after it have no one
+// The judge's rounds, the ending and the questions after it have no one
 // speaking but the narrator. Told the dialogue rule there, the model quotes its
 // own words and gives them to the investigator ("you say warmly"), so it is
 // replaced. An answer may tell what a character said, where their words matter

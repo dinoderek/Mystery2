@@ -30,10 +30,9 @@ The roles and their output contracts are `ai-contracts.ts`. `graph_talk` plays
 a greeting and every line of a conversation, and `graph_search` a search; both
 return notebook lines. `graph_search` states both word budgets unless the
 engine already knows the outcome (`OUTCOME_LENGTH_BY_ROLE` in
-`ai-prompts.ts`). `graph_accusation` reports who was named and what was cited;
-`graph_accusation_round` words the engine's flaw, alternative or missing-fact
-reply, from only its supplied material, `graph_ending` the closing scene and
-`graph_case_question` each question after a win
+`ai-prompts.ts`). `graph_accusation` reports who a line names and what it cites;
+`graph_accusation_round`, the judge, argues the engine's reply; `graph_ending`
+tells the closing scene, `graph_case_question` answers questions after a win
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
 and `talk_end` closes a conversation. `talk_end` moves nobody; `gm_fabrication`
 reports invented movement.
@@ -47,9 +46,9 @@ titles alone. Nothing caches a line.
 
 `buildStyleGuidance` gives the narrator a warm, cozy voice in second person
 and present tense. Characters speak in first person with brief action beats.
-Only the narrator speaks after a failed accusation, at the ending and in the
-answers after it, which may quote a character. A scene may add harmless
-scenery and manner within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
+Only the narrator speaks as the judge, at the ending and after it, which may
+quote a character. A scene may add harmless scenery and manner
+within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 The reading level always wins.
 
 ## What each role sees
@@ -63,6 +62,7 @@ Which case fields reach which role is the "Narration at play" table in
   graph.
 - Only a won closing scene is told the answer, and the questions after it the
   whole truth (`assertRoleContextSafety`).
+- **An accusation reads only its own conversation** (`openAccusation`).
 - **A farewell sees only found clues**, as their saved notebook lines, and the
   roster sees identity and looks.
 - **Arrival gets only what an arrival can use.** Each present character comes

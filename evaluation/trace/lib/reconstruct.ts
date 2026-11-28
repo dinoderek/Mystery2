@@ -308,8 +308,9 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
         state.mode = "accuse";
         break;
       case ACCUSE_FAILED:
-        // A failed accusation returns to exploring, unless the turns are spent.
-        state.mode = state.time_remaining === 0 ? "accuse" : "explore";
+        // An unproven round keeps the accusation open; one that closes it
+        // returns to exploring, unless the turns are spent.
+        state.mode = payload?.spent === true && state.time_remaining !== 0 ? "explore" : "accuse";
         break;
       case ACCUSE_BACK:
         state.mode = "explore";

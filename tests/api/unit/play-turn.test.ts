@@ -12,6 +12,7 @@ import { createAIProviderFromProfile, type AIProvider } from "../../../packages/
 import type { EngineAIProfile, EngineContext } from "../../../packages/game-engine/src/context.ts";
 import { createLocalEngine, type LocalEngine } from "../../../packages/game-engine/src/context-local.ts";
 import { RetriableAIError, SaveConflictError } from "../../../packages/game-engine/src/errors.ts";
+import { ROUNDS_PER_ACCUSATION } from "../../../packages/game-engine/src/accusations.ts";
 import { playTurn, type TurnOptions } from "../../../packages/game-engine/src/turn/play-turn.ts";
 import { NARRATOR_SPEAKER } from "../../testkit/src/fixtures.ts";
 import { MOCK_CASE_ID, readMockCaseGraph } from "../../testkit/src/mock-case.ts";
@@ -231,7 +232,7 @@ describe("playTurn, for each action", () => {
     expect(bye.events[0]).toMatchObject({ event_type: "end_talk", payload: { input: "bye" } });
   });
 
-  it("accuses: the scene, back for nothing, a failure that spends one and returns to exploring, then a win", async () => {
+  it("accuses: the scene, back for nothing, a conversation the judge keeps open, back that spends it, then a win", async () => {
     const start = await playAction("accuse");
     expect(start.events[0].event_type).toBe("accuse_start");
     expect(start.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
@@ -240,21 +241,34 @@ describe("playTurn, for each action", () => {
     expect(back.events[0]).toMatchObject({ event_type: "accuse_back", payload: { input: "back" } });
     expect(back.state).toMatchObject({ mode: "explore", time_remaining: 10, accusations_left: 3 });
 
+    // Nothing cited: the judge asks what shows it, judging nothing, so going back is still free.
     await playAction("accuse");
-    const failed = await playAction("Maybe it was Bob?");
-    expect(failed.events[0]).toMatchObject({
+    const asked = await playAction("Maybe it was Bob?");
+    expect(asked.events[0]).toMatchObject({
       event_type: "accuse_failed",
-      payload: { player_reasoning: "Maybe it was Bob?", judge_result: "continue", reply_kind: "missing" },
+      payload: { player_reasoning: "Maybe it was Bob?", judge_result: "continue", reply_kind: "clarify", spent: false },
     });
-    expect(failed.result).toBeNull();
-    expect(failed.state).toMatchObject({ mode: "explore", time_remaining: 10, accusations_left: 2 });
+    expect(asked.result).toBeNull();
+    expect(asked.state).toMatchObject({ mode: "accuse", time_remaining: 10, accusations_left: 3 });
+    expect((await playAction("back")).state).toMatchObject({ mode: "explore", accusations_left: 3 });
 
     // One route to the culprit: the empty jar, and the score sheet that clears Bob.
-    const searched = await playAction("search the pantry shelf");
-    expect(searched.state).toMatchObject({ mode: "explore", accusations_left: 2 });
+    await playAction("search the pantry shelf");
+    // A line typed with `accuse` is the conversation's first round.
+    const argued = await playAction("accuse Bob, because of the empty cookie jar.");
+    expect(argued.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { spent: false } });
+    expect(argued.events[0].payload?.reply_kind).not.toBe("clarify");
+    expect(argued.events[0].narration_parts.at(-1)?.text).toContain('Type "back" to investigate more: that uses up this accusation.');
+    expect(argued.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+    // The judge holds the conversation together: Bob still stands accused on the jar.
+    const more = await playAction("He was hungry.");
+    expect(more.events[0].payload).toMatchObject({ clue_graph_accusation: { accused: "char-bob", cited: ["clue_jar"] } });
+    const spentBack = await playAction("back");
+    expect(spentBack.events[0]).toMatchObject({ event_type: "accuse_back", payload: { spent: true } });
+    expect(spentBack.state).toMatchObject({ mode: "explore", accusations_left: 2 });
+
     await playAction("go to the Living Room");
     await playAction("search");
-
     const verdict = await playAction("accuse Alice, because of the empty cookie jar.");
     expect(verdict.events[0]).toMatchObject({ event_type: "accuse_resolved", payload: { judge_result: "win" } });
     expect(verdict.result).toBe("win");
@@ -262,30 +276,38 @@ describe("playTurn, for each action", () => {
     expect((await ctx.sessions.getById(gameId))?.outcome).toBe("win");
 
     // Solved, every line is a question about the case, free, until done.
-    const asked = await playAction("Why did Alice take them?");
-    expect(asked.events[0]).toMatchObject({ event_type: "case_question", payload: { player_input: "Why did Alice take them?", role: "graph_case_question" } });
-    expect(asked.events[0].narration_parts[0].text).toContain("[Mock]");
-    expect(asked.state).toMatchObject({ mode: "ended", accusations_left: 2 });
+    const question = await playAction("Why did Alice take them?");
+    expect(question.events[0]).toMatchObject({ event_type: "case_question", payload: { player_input: "Why did Alice take them?", role: "graph_case_question" } });
+    expect(question.events[0].narration_parts[0].text).toContain("[Mock]");
+    expect(question.state).toMatchObject({ mode: "ended", accusations_left: 2 });
     expect(await play("done")).toEqual({ kind: "quit" });
   });
 
-  it("ends the case lost on the third failure, each accusation judged once", async () => {
-    const first = await playAction("accuse Bob because he was here");
-    expect(first.events.map((event) => event.event_type)).toEqual(["accuse_failed"]);
-    expect(first.state).toMatchObject({ mode: "explore", accusations_left: 2 });
-    expect((await playAction("accuse Bob, again")).state).toMatchObject({ mode: "explore", accusations_left: 1 });
-
-    const last = await playAction("accuse Bob for the last time");
-    expect(last.events[0]).toMatchObject({ event_type: "accuse_resolved", payload: { judge_result: "lose" } });
+  it("ends the case lost when the last accusation closes unproven", async () => {
+    await playAction("search the pantry shelf");
+    for (const left of [2, 1]) {
+      expect((await playAction("accuse Bob because of the empty cookie jar")).state).toMatchObject({ mode: "accuse", accusations_left: left + 1 });
+      expect((await playAction("back")).state).toMatchObject({ mode: "explore", accusations_left: left });
+    }
+    const final = await playAction("accuse Bob because of the empty cookie jar");
+    expect(final.events[0].narration_parts.at(-1)?.text).toContain('This is your last accusation.');
+    const last = await playAction("never mind");
+    expect(last.events[0]).toMatchObject({
+      event_type: "accuse_resolved",
+      payload: { judge_result: "lose", role: "graph_ending", player_reasoning: "never mind", closed_by: "back" },
+    });
     expect(last.result).toBe("lose");
     expect(last.state).toMatchObject({ mode: "ended", accusations_left: 0 });
-    expect(storedEvents().map((event) => event.event_type)).toEqual(["start", "accuse_failed", "accuse_failed", "accuse_resolved"]);
+    expect(storedEvents().map((event) => event.event_type)).toEqual([
+      "start", "search", "accuse_failed", "accuse_back", "accuse_failed", "accuse_back", "accuse_failed", "accuse_resolved",
+    ]);
 
     // Lost, the case keeps its answer: a question is refused.
     expect(await play("Who did it?")).toMatchObject({ kind: "refused" });
   });
 
-  it("out of turns, refuses the way back and asks again after each failure", async () => {
+  it("out of turns, refuses the way back, and the round limit closes each accusation", async () => {
+    await playAction("search the pantry shelf");
     await ctx.sessions.update(gameId, { mode: "accuse", time_remaining: 0 });
     const judged: Array<Record<string, unknown>> = [];
     const watching = (profile: EngineAIProfile): AIProvider => {
@@ -304,15 +326,26 @@ describe("playTurn, for each action", () => {
     };
 
     expect(await play("back")).toMatchObject({ kind: "refused", reason: "no-way-back" });
-    const failed = await playAction("It was Bob", { createProvider: watching });
-    // The narrator is told there is no more looking, and that this is not yet the last accusation.
-    expect(judged[0]).toMatchObject({ role: "graph_accusation_round", forced_by_timeout: true });
-    expect(failed.events[0].event_type).toBe("accuse_failed");
-    expect(failed.state).toMatchObject({ mode: "accuse", time_remaining: 0, accusations_left: 2 });
+    const first = await playAction("It was Bob, because of the empty cookie jar", { createProvider: watching });
+    // The narrator is told there is no more looking.
+    expect(judged[0]).toMatchObject({ role: "graph_accusation_round", forced_by_timeout: true, graph_accusation_context: { closing: false } });
+    expect(first.state).toMatchObject({ mode: "accuse", time_remaining: 0, accusations_left: 3 });
     expect(await play("never mind")).toMatchObject({ kind: "refused", reason: "no-way-back" });
-    expect((await playAction("It was Bob, truly")).state).toMatchObject({ mode: "accuse", accusations_left: 1 });
-    expect((await playAction("Bob!", { createProvider: watching })).result).toBe("lose");
-    expect(judged[1]).toMatchObject({ role: "graph_ending" });
+    for (let round = 2; round < ROUNDS_PER_ACCUSATION; round += 1) {
+      expect((await playAction("It was Bob")).state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+    }
+    const closed = await playAction("It was Bob", { createProvider: watching });
+    expect(judged.at(-1)).toMatchObject({ graph_accusation_context: { closing: true } });
+    expect(closed.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { spent: true } });
+    expect(closed.events[0].narration_parts.at(-1)?.text).toContain("That accusation is used up.");
+    expect(closed.state).toMatchObject({ mode: "accuse", accusations_left: 2 });
+
+    // The next accusation starts afresh: its first round needs the jar again.
+    for (let round = 0; round < ROUNDS_PER_ACCUSATION; round += 1) await playAction("Bob, because of the empty cookie jar");
+    expect((await ctx.sessions.getById(gameId))?.mode).toBe("accuse");
+    for (let round = 1; round < ROUNDS_PER_ACCUSATION; round += 1) await playAction("Bob, because of the empty cookie jar");
+    expect((await playAction("Bob, because of the empty cookie jar", { createProvider: watching })).result).toBe("lose");
+    expect(judged.at(-1)).toMatchObject({ role: "graph_ending" });
   });
 
   it("forces the accusation when the last turn is spent, in the same save", async () => {

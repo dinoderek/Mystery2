@@ -163,7 +163,7 @@ export type GameRoleInput =
   | ({ role: "graph_search"; location_id: string; search_query: string | null } & SessionInput)
   // An accusation: the judge, then what the engine decided, worded.
   | ({ role: "graph_accusation"; player_input: string } & SessionInput)
-  | ({ role: "graph_accusation_round"; player_input: string; verdict: AccusationVerdict; accused: string | null; cited: string[] } & SessionInput)
+  | ({ role: "graph_accusation_round"; player_input: string; verdict: AccusationVerdict; accused: string | null; cited: string[]; closing?: boolean } & SessionInput)
   | ({ role: "graph_ending"; player_input: string; verdict: AccusationVerdict; cited: string[] } & SessionInput)
   // A question asked after a win.
   | ({ role: "graph_case_question"; player_input: string } & SessionInput)

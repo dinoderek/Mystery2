@@ -33,7 +33,7 @@ played, 2 when a judge failed a game.
 - **The investigator sees what a player sees, and no more.** Its view comes from
   the session state the API returns to the browser, never from the blueprint. A
   clue-graph view adds leads, and taken-back and noticed marks. It shows
-  accusations left, and the mode: after a failed accusation, exploring.
+  accusations left and the mode.
 - **The engine reads every line.** Each line is posted as typed to `game-turn`,
   which answers `turn` (played), `refused` (its hint, no turn), `view` (help or
   the notebook, no turn) or `quit`. Failed calls are retried by the web store's

@@ -284,8 +284,11 @@ describe("playTurn, for each action", () => {
     }
     const final = await playAction("accuse Bob because of the empty cookie jar");
     expect(final.events[0].narration_parts.at(-1)?.text).toContain('This is your last accusation.');
-    const last = await playAction("back");
-    expect(last.events[0]).toMatchObject({ event_type: "accuse_resolved", payload: { judge_result: "lose", role: "graph_ending" } });
+    const last = await playAction("never mind");
+    expect(last.events[0]).toMatchObject({
+      event_type: "accuse_resolved",
+      payload: { judge_result: "lose", role: "graph_ending", player_reasoning: "never mind", closed_by: "back" },
+    });
     expect(last.result).toBe("lose");
     expect(last.state).toMatchObject({ mode: "ended", accusations_left: 0 });
     expect(storedEvents().map((event) => event.event_type)).toEqual([

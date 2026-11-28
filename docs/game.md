@@ -104,8 +104,8 @@ A conversation with the judge: `accuse` sets the scene; `accuse <who> because
 judge argues back: what stands against the case, who is not ruled out, or what
 fact is missing, never confirming a name; or asks who, or why.
 
-Of three accusations, `back` after a judged round, or a fourth judged round,
-spends one. Spending the last loses, with a gentle reveal.
+Of three accusations, `back` after a judged round, or any fourth
+round, spends one. Spending the last loses, with a gentle reveal.
 
 ## When a case ends
 

@@ -53,6 +53,9 @@ describe("actionForEvent", () => {
   it("retains a targeted search query and an accusation's reasoning", () => {
     expect(actionForEvent({ event_type: "search", payload: { search_query: "the water butt" } })).toEqual({ type: "search", search_query: "the water butt" });
     expect(actionForEvent({ event_type: "accuse_failed", payload: { player_reasoning: "It was Toby." } })).toEqual({ type: "accuse", player_reasoning: "It was Toby." });
+    expect(actionForEvent({ event_type: "accuse_resolved", payload: { player_reasoning: "It was Toby." } })).toEqual({ type: "accuse", player_reasoning: "It was Toby." });
+    // Lost by going back on the last accusation: no round to replay.
+    expect(actionForEvent({ event_type: "accuse_resolved", payload: { player_reasoning: "never mind", closed_by: "back" } })).toBeNull();
   });
   it("maps an ask event to an ask action carrying the player input", () => {
     expect(

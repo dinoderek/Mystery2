@@ -88,7 +88,7 @@ export function spentBackLine(left: number): string {
  * After one, the accusation closes unproven and spends one; on the last, that
  * ends the case, and the narrator tells the closing scene.
  */
-export async function resolveAccuseBack(game: TurnGame, runtime: TurnRuntime, input = "back"): Promise<ActionOutcome> {
+export async function resolveAccuseBack(game: TurnGame, runtime: TurnRuntime, input: string): Promise<ActionOutcome> {
   const spent = judgedRounds(game.history) > 0;
   const back = (payload: Record<string, unknown>, line: string): ActionOutcome => ({
     event: {
@@ -129,6 +129,8 @@ export async function resolveAccuseBack(game: TurnGame, runtime: TurnRuntime, in
     payload: {
       role: "graph_ending",
       player_reasoning: input,
+      // Lost by leaving, not by a round: a replay does not play it as one.
+      closed_by: "back",
       judge_result: "lose",
       clue_graph_accusation: saved,
       speaker: NARRATOR_SPEAKER,

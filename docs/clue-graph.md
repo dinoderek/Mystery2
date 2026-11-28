@@ -132,7 +132,7 @@ cites; the engine decides on all of it: the last name, every clue cited. The
 culprit named wins with the confession held (their gated true
 statements the culprit conclusion names), or that conclusion holding on live
 clues, one cited. `back` after a judged round, or the
-`ROUNDS_PER_ACCUSATION`th, spends one; the last loses.
+`ROUNDS_PER_ACCUSATION`th of any kind, spends one.
 
 An unproven round saves `accuse_failed` with `spent` and `reply_kind`:
 `clarify` (`who`, `why`) judges nothing; else `flaw`, `alternative`, `missing`. The narrator (`graph_accusation_round`) gets only citations and

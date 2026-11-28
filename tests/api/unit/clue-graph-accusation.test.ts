@@ -5,8 +5,11 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildClueGraphWorld, validateClueGraph, type ClueGraphCase } from "@my2/shared";
+import { CLARIFY, ROUNDS_PER_ACCUSATION } from "../../../packages/game-engine/src/accusations.ts";
 import {
+  closesAccusation,
   confessionClues,
+  conversationReport,
   accusationReply,
   culpritOf,
   decideAccusation,
@@ -34,11 +37,16 @@ function holding(held: string[], retracted: string[] = []): ClueGraphPlay {
   return { ...startPlay(graph), held, retracted };
 }
 
-/** Earlier failed accusations, each saved with its decision. */
-function failures(count: number) {
+/** Earlier accusations closed unproven, each by `back` after a judged round. */
+function spent(count: number) {
+  return Array.from({ length: count }, () => ({ event_type: "accuse_back", payload: { spent: true } }));
+}
+
+/** Rounds of the open accusation, judged unless `replyKind` says it asked a question back. */
+function rounds(count: number, accused: string | null = "mia", cited: string[] = [], replyKind = "missing") {
   return Array.from({ length: count }, () => ({
     event_type: "accuse_failed",
-    payload: { judge_result: "continue", clue_graph_accusation: { accused: null, cited: [], verdict: "not_yet" } },
+    payload: { judge_result: "continue", spent: false, reply_kind: replyKind, clue_graph_accusation: { accused, cited, verdict: "not_yet" } },
   }));
 }
 
@@ -62,21 +70,39 @@ describe("the clue-graph accusation rule", () => {
     expect(decideAccusation(graph, holding(["clue_thorne_mia_cake"]), [], { accused: "toby", cited: ["clue_thorne_mia_cake"] })).toBe("not_yet");
   });
 
-  it("fails a right name with no support, with no question of its own, and loses it on the last accusation", () => {
+  it("leaves a right name with no support unproven, losing only when it closes the last accusation", () => {
     const play = holding(["clue_hale_key_last_seen"]);
-    expect(decideAccusation(graph, play, [], { accused: "toby", cited: ["clue_hale_key_last_seen"] })).toBe("not_yet");
-    expect(decideAccusation(graph, play, failures(1), { accused: "toby", cited: [] })).toBe("not_yet");
-    expect(decideAccusation(graph, play, failures(2), { accused: "toby", cited: [] })).toBe("lose");
+    const cited = ["clue_hale_key_last_seen"];
+    expect(decideAccusation(graph, play, [], { accused: "toby", cited })).toBe("not_yet");
+    // On the last accusation an unproven round keeps the conversation open.
+    expect(decideAccusation(graph, play, spent(2), { accused: "toby", cited })).toBe("not_yet");
+    expect(decideAccusation(graph, play, [...spent(2), ...rounds(ROUNDS_PER_ACCUSATION - 1)], { accused: "toby", cited })).toBe("lose");
   });
 
-  it("spends one accusation on each failure, and the third failure loses", () => {
+  it("keeps an unproven accusation open until the round limit closes it", () => {
     const play = holding(WELLY_ROUTE);
+    const atLimit = [...spent(2), ...rounds(ROUNDS_PER_ACCUSATION - 1)];
     expect(decideAccusation(graph, play, [], { accused: "dobbs", cited: ["clue_welly_prints"] })).toBe("not_yet");
-    expect(decideAccusation(graph, play, failures(1), { accused: "mia", cited: [] })).toBe("not_yet");
-    expect(decideAccusation(graph, play, failures(2), { accused: "mia", cited: [] })).toBe("lose");
-    expect(decideAccusation(graph, play, [], { accused: null, cited: [] })).toBe("not_yet");
+    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 2))).toBe(false);
+    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 1))).toBe(true);
+    expect(decideAccusation(graph, play, atLimit, { accused: "mia", cited: ["clue_welly_prints"] })).toBe("lose");
+    // Questions back count too, so an accusation with nothing to cite still ends.
+    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 1, null, [], CLARIFY))).toBe(true);
+    expect(decideAccusation(graph, play, atLimit, { accused: null, cited: [] })).toBe("lose");
+    // A closed accusation's rounds do not count towards the next.
+    expect(closesAccusation([...rounds(ROUNDS_PER_ACCUSATION - 1), ...spent(1)])).toBe(false);
     // A win is decided as before, on the last accusation too.
-    expect(decideAccusation(graph, play, failures(2), { accused: "toby", cited: ["clue_welly_prints"] })).toBe("win");
+    expect(decideAccusation(graph, play, atLimit, { accused: "toby", cited: ["clue_welly_prints"] })).toBe("win");
+  });
+
+  it("decides each round on the whole conversation: the last name given, and every clue cited", () => {
+    const history = [{ event_type: "move", payload: {} }, ...rounds(1, "toby", ["clue_welly_prints"])];
+    // "Because of the cake, too": nobody named, so Toby stands, and the prints still count.
+    expect(conversationReport(history, { accused: null, cited: ["clue_thorne_mia_cake"] })).toEqual({ accused: "toby", cited: ["clue_welly_prints", "clue_thorne_mia_cake"] });
+    expect(conversationReport(history, { accused: "mia", cited: [] })).toEqual({ accused: "mia", cited: ["clue_welly_prints"] });
+    // A closed accusation is not part of the open one.
+    expect(conversationReport([...history, ...spent(1)], { accused: null, cited: [] })).toEqual({ accused: null, cited: [] });
+    expect(decideAccusation(graph, holding(WELLY_ROUTE), [], conversationReport(history, { accused: null, cited: [] }))).toBe("win");
   });
 
   it("never counts a clue taken back as support", () => {
@@ -179,7 +205,7 @@ describe("what the clue-graph accusation narrator is given", () => {
     expect((await request("graph_ending", "lose", 0)).context.forced_by_timeout).toBe(false);
     const mock = createAIProviderFromProfile({ provider: "mock", model: "mock" });
     const worded = await mock.generateRoleOutput({ role: "graph_accusation_round", prompt: spent.prompt, context: spent.context, parse: parseGraphAccusationRoundOutput });
-    expect(worded.narration).toContain("Try your accusation again.");
+    expect(worded.narration).toContain("What else shows it?");
     expect(worded.narration).not.toContain("Think about this");
   });
 
@@ -234,7 +260,7 @@ describe.each(STORIES)("failed accusation replies on $file", (story) => {
       kind: "flaw", cleared_by: notebook(caseGraph, state).filter((entry) => story.clear.includes(entry.id)),
     });
     expect(reply(story.clear, story.other, [])).toMatchObject({ kind: "flaw" });
-    expect(reply(story.clear, story.other, [], [story.clear[0]]).kind).toBe("missing");
+    expect(reply(story.clear, story.other, [], [story.clear[0]]).kind).toBe(CLARIFY);
   });
 
   it("explains a cited retraction, with its speaker, ahead of other replies", () => {
@@ -243,7 +269,7 @@ describe.each(STORIES)("failed accusation replies on $file", (story) => {
       kind: "flaw", retracted: [{ statement: notebook(caseGraph, state).at(-1), taken_back_by: story.speaker }],
     });
     // Merely holding a retraction is not a flaw in an accusation that does not cite it.
-    expect(reply([story.statement], culprit, [], [story.statement]).kind).toBe("missing");
+    expect(reply([story.statement], culprit, [], [story.statement]).kind).toBe(CLARIFY);
   });
 
   it("names only graph-linked alternatives, excluding the accused and culprit", () => {
@@ -262,18 +288,23 @@ describe.each(STORIES)("failed accusation replies on $file", (story) => {
     });
   });
 
-  it("falls to missing when no alternative remains, including no name or no citation", () => {
+  it("asks who, before anything else, and what shows it, when nothing stands against the name", () => {
+    expect(reply([story.cited], null, [story.cited])).toEqual({ kind: CLARIFY, need: "who" });
+    expect(reply([...story.clear, story.cited], null, [])).toEqual({ kind: CLARIFY, need: "who" });
+    expect(reply([story.cited], story.accused, [])).toEqual({ kind: CLARIFY, need: "why" });
+    expect(reply([], culprit, [])).toEqual(reply([], story.accused, []));
+    expect(reply([], story.accused, [story.cited])).toEqual({ kind: CLARIFY, need: "why" });
+  });
+
+  it("falls to missing when no alternative remains", () => {
     expect(reply([story.cited], story.other, [story.cited]).kind).toBe("missing");
     expect(reply([story.unrelated], story.accused, [story.unrelated]).kind).toBe("missing");
-    expect(reply([story.cited], story.accused, []).kind).toBe("missing");
-    expect(reply([story.cited], null, [story.cited]).kind).toBe("missing");
-    expect(reply([], story.accused, [story.cited]).kind).toBe("missing");
     expect(reply([...story.clear, story.cited], story.accused, [story.cited]).kind).toBe("missing");
   });
 
   it("asks for a broad missing fact, identically for unsupported right and wrong names", () => {
-    const right = reply([], culprit, []);
-    expect(right).toEqual(reply([], story.accused, []));
+    const right = reply([story.unrelated], culprit, [story.unrelated]);
+    expect(right).toEqual(reply([story.unrelated], story.accused, [story.unrelated]));
     expect(right).toEqual({ kind: "missing", fact_kind: "something you can see or touch that links someone to what happened", lead: expect.any(String) });
     expect(JSON.stringify(right)).not.toContain(caseGraph.characters[culprit].name);
   });
@@ -282,7 +313,8 @@ describe.each(STORIES)("failed accusation replies on $file", (story) => {
     { name: "cleared", state: play(story.clear), accused: story.other, cited: [] },
     { name: "retracted", state: play([story.statement], [story.statement]), accused: story.accused, cited: [story.statement] },
     { name: "alternative", state: play([story.cited]), accused: story.accused, cited: [story.cited] },
-    { name: "missing", state: play([]), accused: culprit, cited: [] },
+    { name: "missing", state: play([story.unrelated]), accused: culprit, cited: [story.unrelated] },
+    { name: "clarify", state: play([]), accused: culprit, cited: [] },
   ];
 
   it("records each reply's narrator prompt and minimal context, and the mock words its items", async () => {
@@ -291,7 +323,7 @@ describe.each(STORIES)("failed accusation replies on $file", (story) => {
       const context = verdictContext(caseGraph, scenario.state, "not_yet", { cited: scenario.cited, accused: scenario.accused });
       expect(context.people).toEqual([{ id: scenario.accused, name: caseGraph.characters[scenario.accused].name }]);
       expect(context.held.map((entry) => entry.id)).toEqual(scenario.cited);
-      expect(Object.keys(context).sort()).toEqual(["accused", "held", "people", "reply"]);
+      expect(Object.keys(context).sort()).toEqual(["accused", "closing", "held", "people", "reply"]);
       expect(JSON.stringify(context)).not.toMatch(/"(truth|rule|culprit|verdict|timeline|motive)"/);
       for (const clue of Object.values(caseGraph.clues)) expect(JSON.stringify(context)).not.toContain(clue.fact);
       const prompt = (await loadPromptTemplate("graph_accusation_round", 8)).replace("{{player_input}}", "My case.");

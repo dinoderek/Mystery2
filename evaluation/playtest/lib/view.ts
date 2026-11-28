@@ -52,7 +52,7 @@ function modeLine(state: NotebookState): string {
     case "accuse":
       // Out of turns there is no way back.
       return state.time_remaining > 0
-        ? "Making your accusation (`back` returns to exploring, free)"
+        ? "Making your accusation (`back` returns to exploring: free until the judge weighs your case)"
         : "Making your accusation (no way back: the turns are spent)";
     case "ended":
       return "The case is over";

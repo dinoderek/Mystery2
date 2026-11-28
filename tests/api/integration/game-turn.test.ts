@@ -111,11 +111,19 @@ describe("game-turn endpoint", () => {
       "accuse",
       "Maybe it was Bob?",
     ]);
-    expect(readStoredSession(gameId)).toMatchObject({ mode: "explore", time_remaining: 7 });
+    // The judge asked what shows it: the conversation is still open.
+    expect(readStoredSession(gameId)).toMatchObject({ mode: "accuse", time_remaining: 7 });
   });
 
+  /** Spends one accusation on the mock case: a round the judge weighs, then `back`. */
+  async function spendOne(gameId: string) {
+    await played(gameId, "search the pantry shelf");
+    expect((await played(gameId, "accuse Bob because of the empty cookie jar")).state.mode).toBe("accuse");
+    await played(gameId, "back");
+  }
+
   describe("three accusations", () => {
-    it("starts with three, spends none on back, one on a failure, and keeps the count on resume", async () => {
+    it("starts with three, spends none on back or a question back, one on back after a judged round, and keeps the count on resume", async () => {
       const started = await startCase(MOCK_BLUEPRINT_ID);
       const gameId = started.game_id;
       expect(started.state.accusations_left).toBe(3);
@@ -124,8 +132,12 @@ describe("game-turn endpoint", () => {
       const back = await played(gameId, "back");
       expect(back.state).toMatchObject({ mode: "explore", time_remaining: 10, accusations_left: 3 });
 
-      const failed = await played(gameId, "accuse Bob because he was in the living room");
-      expect(failed.state).toMatchObject({ mode: "explore", time_remaining: 10, accusations_left: 2 });
+      // Nothing cited: the judge asks, and the conversation stays open.
+      const asked = await played(gameId, "accuse Bob because he was in the living room");
+      expect(asked.state).toMatchObject({ mode: "accuse", time_remaining: 10, accusations_left: 3 });
+      expect((await played(gameId, "back")).state).toMatchObject({ mode: "explore", accusations_left: 3 });
+
+      await spendOne(gameId);
       expect((await getGame(gameId)).state).toMatchObject({ mode: "explore", accusations_left: 2 });
 
       expect(readStoredEvents(gameId).map((event) => [event.event_type, event.payload?.judge_result ?? null])).toEqual([
@@ -133,29 +145,35 @@ describe("game-turn endpoint", () => {
         ["accuse_start", null],
         ["accuse_back", null],
         ["accuse_failed", "continue"],
+        ["accuse_back", null],
+        ["search", null],
+        ["accuse_failed", "continue"],
+        ["accuse_back", null],
       ]);
-      expect(readStoredEvents(gameId).at(-1)?.payload).toMatchObject({
+      expect(readStoredEvents(gameId)[3]?.payload).toMatchObject({
         player_reasoning: "Bob because he was in the living room",
-        reply_kind: "missing",
+        reply_kind: "clarify",
+        spent: false,
       });
+      expect(readStoredEvents(gameId).at(-1)?.payload).toMatchObject({ spent: true });
       expect(readStoredSession(gameId)).toMatchObject({ mode: "explore", outcome: null });
     });
 
-    it("plays the same flow on a clue-graph case, a right name without support failing like any other", async () => {
+    it("plays the same flow on a clue-graph case, a right name without support argued like any other", async () => {
       const { game_id: gameId, state } = await startCase(clueGraphCaseId("greenhouse-prizewinner"));
       expect(state.accusations_left).toBe(3);
       await played(gameId, "accuse");
       expect((await played(gameId, "never mind")).state).toMatchObject({ mode: "explore", accusations_left: 3 });
 
-      const failed = await played(gameId, "accuse Toby");
-      expect(failed.events[0]).toMatchObject({
+      const asked = await played(gameId, "accuse Toby");
+      expect(asked.events[0]).toMatchObject({
         event_type: "accuse_failed",
-        payload: { judge_result: "continue", reply_kind: "missing", clue_graph_accusation: { accused: "toby", verdict: "not_yet" } },
+        payload: { judge_result: "continue", reply_kind: "clarify", clue_graph_accusation: { accused: "toby", verdict: "not_yet" } },
       });
-      expect(failed.state).toMatchObject({ mode: "explore", accusations_left: 2 });
-      expect((await getGame(gameId)).state).toMatchObject({ mode: "explore", accusations_left: 2 });
-      expect(readStoredEvents(gameId).at(-1)?.payload?.reply_kind).toBe("missing");
-      expect((await getGame(gameId)).narration_events.find((event) => event.event_type === "accuse_failed")?.payload?.reply_kind).toBe("missing");
+      expect(asked.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+      expect((await getGame(gameId)).state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+      expect(readStoredEvents(gameId).at(-1)?.payload?.reply_kind).toBe("clarify");
+      expect((await getGame(gameId)).narration_events.find((event) => event.event_type === "accuse_failed")?.payload?.reply_kind).toBe("clarify");
     });
   });
 
@@ -163,27 +181,27 @@ describe("game-turn endpoint", () => {
     const partsOf = (answer: { events: Array<{ narration_parts: Array<{ text: string; speaker: { kind: string } }> }> }) =>
       answer.events.flatMap((event) => event.narration_parts);
 
-    it("says how many accusations are left, that this uses one, and that back is free", async () => {
+    it("says how many accusations are left, and that back is free", async () => {
       const gameId = (await startCase(MOCK_BLUEPRINT_ID)).game_id;
 
       const scene = partsOf(await played(gameId, "accuse"));
       expect(scene.at(-1)).toMatchObject({
-        text: 'You have 3 accusations left. This one uses one. Type "back" to go back: that is free.',
+        text: 'You have 3 accusations left. Tell the judge who did it and why. Type "back" to go back: that is free.',
         speaker: { kind: "system" },
       });
 
       await played(gameId, "back");
-      await played(gameId, "accuse Bob because he was in the living room");
+      await spendOne(gameId);
       const again = partsOf(await played(gameId, "accuse"));
       expect(again.at(-1)?.text).toBe(
-        'You have 2 accusations left. This one uses one. Type "back" to go back: that is free.',
+        'You have 2 accusations left. Tell the judge who did it and why. Type "back" to go back: that is free.',
       );
     });
 
     it("counts the last accusation in the singular", async () => {
       const gameId = (await startCase(MOCK_BLUEPRINT_ID)).game_id;
-      await played(gameId, "accuse Bob because he was in the living room");
-      await played(gameId, "accuse Bob because he was in the living room");
+      await spendOne(gameId);
+      await spendOne(gameId);
       const scene = partsOf(await played(gameId, "accuse"));
       expect(scene.at(-1)?.text).toContain("You have 1 accusation left.");
     });
@@ -195,7 +213,7 @@ describe("game-turn endpoint", () => {
       const forced = await played(gameId, "search");
       const scene = forced.events.find((event) => event.event_type === "forced_endgame")!.narration_parts;
       expect(scene.at(-1)).toMatchObject({
-        text: "You have 3 accusations left. This one uses one. Time is up, so there is no going back.",
+        text: "You have 3 accusations left. Tell the judge who did it and why. Time is up, so there is no going back.",
         speaker: { kind: "system" },
       });
       expect(scene.at(-1)?.text).not.toContain("back\"");

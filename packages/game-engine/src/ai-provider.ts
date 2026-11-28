@@ -154,7 +154,7 @@ function mockGraphAccusation(context: GraphAccusationContext, playerInput: strin
   return { accused_character_id: named[0]?.id ?? null, cited_clue_ids: cited };
 }
 
-/** The mock's wording of what the engine decided: a failed accusation, or the whole account at the end. */
+/** The mock's wording of what the engine decided: the judge's answer to a round, or the whole account at the end. */
 function mockGraphVerdict(context: GraphVerdictContext, turnsSpent = false): string {
   if (context.ending) {
     const { outcome, culprit, what_happened, timeline, motive } = context.ending;
@@ -162,8 +162,16 @@ function mockGraphVerdict(context: GraphVerdictContext, turnsSpent = false): str
     return `[Mock] ${opening} ${culprit} did it. ${what_happened} ${timeline.join(" ")} Why: ${motive}`;
   }
   const reply = context.reply;
-  if (!reply) throw new Error("Mock AI failed accusation requires reply material");
-  const close = turnsSpent ? "Try your accusation again." : "What could you check next?";
+  if (!reply) throw new Error("Mock AI unproven round requires reply material");
+  if (reply.kind === "clarify") {
+    if (context.closing) return "[Mock] I have heard this accusation out: it stays unproven for now.";
+    return reply.need === "who"
+      ? "[Mock] Who do you accuse?"
+      : "[Mock] What in your notebook shows it?";
+  }
+  const close = context.closing
+    ? "I have heard this accusation out: it stays unproven for now."
+    : turnsSpent ? "What else shows it?" : "What could you check next?";
   if (reply.kind === "flaw") {
     const flaw = "cleared_by" in reply
       ? `These clues conflict with that case: ${reply.cleared_by.map((entry) => entry.text).join(" ")}`

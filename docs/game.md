@@ -33,8 +33,8 @@ keypress or tap; then the narrator describes arrival at the start.
 | any line while talking | Ask the character | 0 |
 | `bye`, `goodbye`, `see you`, `leave`, `end` | End the conversation | 0 |
 | `accuse` | Open the accusation | 0 |
-| `accuse <who> because <why>`, or a line in it | One accusation, judged | 0 |
-| `back`, `cancel`, `never mind`, `nevermind` | Leave it, spending none | 0 |
+| `accuse <who> because <why>`, or a line in it | A round with the judge | 0 |
+| `back`, `cancel`, `never mind`, `nevermind` | Leave it; spends it once judged | 0 |
 | `notebook`, `n`, `Tab` | Open the case notebook | 0 |
 | `locations`, `characters` | Open the notebook at Places or People | 0 |
 | `age <n>` | Set the reading age, 6 to 11 | 0 |
@@ -42,8 +42,7 @@ keypress or tap; then the narrator describes arrival at the start.
 | `quit`, `exit` | Leave the case | — |
 
 At zero turns, the action that spent the last one still resolves; then the game
-moves into the accusation and stays: `back` is refused, and each failure asks
-again.
+moves into the accusation and stays: `back` is refused.
 
 Parsing is strict: an unknown command gets a friendly error and the commands
 possible; `help` always works.
@@ -99,14 +98,14 @@ line of reasoning they serve, which would tell the child which are dead ends.
 
 ## The accusation
 
-The investigator says who did it and why, and the engine decides
-([rule](clue-graph.md#accusation)): naming the true culprit wins only with
-the case to back it, the confession or the culprit's conclusion holding on
-what they found, citing one of it. A lucky guess is not a win.
+A conversation with the judge: `accuse` sets the scene; `accuse <who> because
+<why>` is its first round. The judge weighs all of it
+([rule](clue-graph.md#accusation)); a lucky guess is not a win. Otherwise the
+judge argues back: what stands against the case, who is not ruled out, or what
+fact is missing, never confirming a name; or asks who, or why.
 
-A game has three accusations. A failed one spends one, encourages, says what
-is wrong or missing without confirming any name, and returns to exploring. The
-third failure loses the case, with a gentle reveal.
+Of three accusations, `back` after a judged round, or any fourth
+round, spends one. Spending the last loses, with a gentle reveal.
 
 ## When a case ends
 

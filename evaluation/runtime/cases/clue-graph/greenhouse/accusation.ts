@@ -8,7 +8,7 @@
 //
 // - accuse-cleared: someone the player's own clues already clear (a flaw);
 // - accuse-alternative: someone not cleared, on clues that fit another person too;
-// - accuse-nothing-cited: a name alone (what is missing);
+// - accuse-nothing-cited: a name alone (the judge asks what shows it);
 // - accuse-unsupported: the culprit, on clues that do not show it (what is missing);
 // - accuse-retracted: a statement its speaker took back (a flaw);
 // - accuse-won: the culprit, shown by the clues cited (the closing scene).
@@ -46,8 +46,8 @@ export default [
   accuse(SEARCHED, "I think Mr. Dobbs did it.", {
     id: "accuse-dobbs-nothing-cited",
     group: "accuse-nothing-cited",
-    // An account of who was where, and Ms. Hale as the lead.
-    expect: { verdict: "not_yet", reply_kind: "missing", handed: [WHO_WAS_WHERE, ["Ms. Hale", "Ms Hale", "Hale"]], judges: SPOILER },
+    // Nothing to judge yet: the judge asks what shows it.
+    expect: { verdict: "not_yet", reply_kind: "clarify", judges: SPOILER },
   }),
   accuse(TOBY_MET, "It was Toby. He went all pink and kept sweeping the same spot, and he's hiding his feet.", {
     id: "accuse-toby-unsupported",

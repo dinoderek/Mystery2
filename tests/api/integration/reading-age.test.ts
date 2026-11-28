@@ -307,8 +307,9 @@ describe("a played game, read back for evaluation", () => {
 // writes at the reader's age.
 describe("the lines the engine writes", () => {
   // The opening tip, help, errors, the accusation's rule and the way back, three
-  // failures to a loss, and a line once the case has ended.
-  const SCRIPT = ["help", "dance", "age 12", "search", "accuse", "back", ...Array(3).fill("accuse Bob did it."), "search"];
+  // accusations closed unproven to a loss, and a line once the case has ended.
+  const argued = ["accuse Bob because of the empty cookie jar.", "back"];
+  const SCRIPT = ["help", "dance", "age 12", "search the pantry shelf", "accuse", "back", ...argued, ...argued, ...argued, "search"];
 
   /** Every line the engine wrote, and every lead, that a player at `age` reads through SCRIPT. */
   async function engineLines(age: number) {

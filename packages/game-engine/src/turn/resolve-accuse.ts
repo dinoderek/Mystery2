@@ -1,18 +1,24 @@
-// The accusation (`docs/game.md`, "The accusation"): the narrator sets the
-// scene, `back` leaves it for nothing, and each line of reasoning is one
-// accusation, judged once. A win or the last failure ends the case; any other
-// failure spends one and returns to exploring, or, out of turns, asks again.
-// The engine decides each accusation from the case's graph.
+// The accusation (`docs/game.md`, "The accusation"): a conversation with the
+// judge. The narrator sets the scene, or a line typed with `accuse` is its
+// first round; every line in it is a round the engine decides on everything
+// the conversation has said. A round that does not win leaves the
+// conversation open, until `back` or the round limit closes it unproven,
+// spending one accusation. A win, or closing the last, ends the case.
 
-import { parseAccusationStartOutput, parseGraphAccusationOutput } from "../ai-contracts.ts";
+import { parseAccusationStartOutput, parseGraphAccusationOutput, parseGraphEndingOutput } from "../ai-contracts.ts";
 import {
   ACCUSE_BACK,
   ACCUSE_FAILED,
   ACCUSE_RESOLVED,
   accusationRuleLine,
+  accusationSpentLine,
   accusationsLeft,
+  isLastAccusation,
+  CLARIFY,
+  judgedRounds,
+  roundsHeard,
 } from "../accusations.ts";
-import { judgeReport, replyKindOf } from "../clue-graph/accusation.ts";
+import { conversationReport, judgeReport, replyKindOf } from "../clue-graph/accusation.ts";
 import { createNarrationPart } from "../narration.ts";
 import { buildRoleRequest } from "../role-request.ts";
 import type { GameMode } from "../state-machine.ts";
@@ -69,17 +75,27 @@ export async function resolveAccuseStart(game: TurnGame, runtime: TurnRuntime): 
   };
 }
 
-/** What the player reads on `back`: the engine's line, not the narrator's. */
+/** What the player reads on `back` before anything was judged: the engine's line, not the narrator's. */
 export const BACK_LINE = "You put the accusation aside and go back to investigating. Nothing is spent.";
 
-/** `back` out of the scene: nothing is spent and play returns to exploring. */
-export function resolveAccuseBack(): ActionOutcome {
-  return {
+/** What the player reads on `back` after a judged round, with accusations left. */
+export function spentBackLine(left: number): string {
+  return `You put the accusation aside and go back to investigating. That accusation is used up: you have ${left === 1 ? "1 accusation" : `${left} accusations`} left.`;
+}
+
+/**
+ * `back` out of the accusation. Before any round was judged nothing is spent.
+ * After one, the accusation closes unproven and spends one; on the last, that
+ * ends the case, and the narrator tells the closing scene.
+ */
+export async function resolveAccuseBack(game: TurnGame, runtime: TurnRuntime, input: string): Promise<ActionOutcome> {
+  const spent = judgedRounds(game.history) > 0;
+  const back = (payload: Record<string, unknown>, line: string): ActionOutcome => ({
     event: {
       event_type: ACCUSE_BACK,
       actor: "player",
-      payload: { trigger: "player", speaker: SYSTEM_SPEAKER },
-      narration_parts: [createNarrationPart(BACK_LINE, SYSTEM_SPEAKER)],
+      payload: { trigger: "player", speaker: SYSTEM_SPEAKER, ...payload },
+      narration_parts: [createNarrationPart(line, SYSTEM_SPEAKER)],
       model: null,
       action: "accuse_back",
       mode: "accuse",
@@ -90,37 +106,73 @@ export function resolveAccuseBack(): ActionOutcome {
     revealed_clues: [],
     result: null,
     endgame: null,
-  };
+  });
+  if (!spent) return back({}, BACK_LINE);
+  if (!isLastAccusation(game.history)) return back({ spent: true }, spentBackLine(accusationsLeft(game.history) - 1));
+
+  // Closing the last accusation unproven loses the case.
+  const report = conversationReport(game.history, { accused: null, cited: [] });
+  const saved = { ...report, verdict: "lose" as const };
+  const { prompt, context } = await buildRoleRequest({
+    role: "graph_ending",
+    verdict: "lose",
+    cited: report.cited,
+    game_id: game.game_id,
+    session: accusing(game),
+    blueprint: game.blueprint,
+    reading_age: game.reading_age,
+    player_input: input,
+    conversation_history: game.history,
+  });
+  const output = await askRole(runtime, "accuse_back", { role: "graph_ending", prompt, context, parse: parseGraphEndingOutput });
+  return judgedOutcome(game, "lose", false, {
+    payload: {
+      role: "graph_ending",
+      player_reasoning: input,
+      // Lost by leaving, not by a round: a replay does not play it as one.
+      closed_by: "back",
+      judge_result: "lose",
+      clue_graph_accusation: saved,
+      speaker: NARRATOR_SPEAKER,
+    },
+    narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER)],
+    model: runtime.provider.resolvedModel,
+  }, "accuse_back");
 }
 
-/** How the game goes on after a judged accusation: ended, or back to exploring unless out of turns. */
-function afterAccusation(game: TurnGame, result: "win" | "lose" | null): GameMode {
+/**
+ * How the game goes on after a round: ended; still in the accusation while
+ * it is open, or out of turns; else back to exploring.
+ */
+function afterRound(game: TurnGame, result: "win" | "lose" | null, spent: boolean): GameMode {
   if (result) return "ended";
+  if (!spent) return "accuse";
   return game.session.time_remaining === 0 ? "accuse" : "explore";
 }
 
 /**
- * One judged accusation, as saved: a failure is `accuse_failed`, with the kind
- * of reply it gave (null until a format picks one); a win or a loss is
- * `accuse_resolved`.
+ * One round, as saved: a round that leaves the case unproven is
+ * `accuse_failed`, with the kind of reply it gave and whether it closed the
+ * accusation; a win or a loss is `accuse_resolved`.
  */
 function judgedOutcome(
   game: TurnGame,
   result: "win" | "lose" | null,
+  spent: boolean,
   event: Omit<ActionEvent, "event_type" | "actor" | "action" | "mode">,
+  action = "accuse_reasoning",
 ): ActionOutcome {
-  const mode = afterAccusation(game, result);
   return {
     event: {
       ...event,
       event_type: result ? ACCUSE_RESOLVED : ACCUSE_FAILED,
       actor: "system",
-      payload: result ? event.payload : { reply_kind: null, ...event.payload },
-      action: "accuse_reasoning",
+      payload: result ? event.payload : { reply_kind: null, spent, ...event.payload },
+      action,
       mode: "accuse",
     },
     costs_turn: false,
-    resulting_mode: mode,
+    resulting_mode: afterRound(game, result, spent),
     patch: { outcome: result, current_talk_character_id: null },
     revealed_clues: [],
     result,
@@ -128,12 +180,21 @@ function judgedOutcome(
   };
 }
 
+/** The engine's line after an unproven round: where the accusation stands. */
+function roundLine(game: TurnGame, judged: boolean, spent: boolean): string {
+  const forced = game.session.time_remaining === 0;
+  if (spent) return accusationSpentLine(accusationsLeft(game.history) - 1, forced);
+  const rounds = { heard: roundsHeard(game.history) + 1, judged: judgedRounds(game.history) + (judged ? 1 : 0) };
+  return accusationRuleLine(accusationsLeft(game.history), forced, rounds);
+}
+
 /**
- * An accusation (`clue-graph/accusation.ts`): the narrator reports who was
- * named and what was cited, the engine decides, and the narrator words it, as
- * a failure given only what the investigator holds or as the closing scene. A
- * report naming someone the case does not hold fails the turn; a cited clue
- * the player does not hold is dropped.
+ * One round of the accusation (`clue-graph/accusation.ts`): the narrator
+ * reports who this line names and what it cites, the engine decides on the
+ * whole conversation, and the narrator words it as the judge, given only what
+ * the investigator holds, or as the closing scene. A report naming someone the
+ * case does not hold fails the turn; a cited clue the player does not hold is
+ * dropped.
  */
 export async function resolveAccusation(game: TurnGame, runtime: TurnRuntime, reasoning: string): Promise<ActionOutcome> {
   const session = accusing(game);
@@ -162,7 +223,7 @@ export async function resolveAccusation(game: TurnGame, runtime: TurnRuntime, re
   if (judged.notHeld.length > 0) {
     runtime.logger.log("accusation.cited_not_held", { game_id: game.game_id, clue_ids: judged.notHeld });
   }
-  const { saved, result, reply, parse } = judged;
+  const { saved, result, spent, reply, parse } = judged;
   const { prompt, context } = await buildRoleRequest({
     ...reply,
     game_id: game.game_id,
@@ -173,17 +234,20 @@ export async function resolveAccusation(game: TurnGame, runtime: TurnRuntime, re
     conversation_history: game.history,
   });
   const output = await askRole(runtime, "accuse_reasoning", { role: reply.role, prompt, context, parse });
+  const replyKind = result ? null : replyKindOf(context);
+  const narration = [createNarrationPart(output.narration, NARRATOR_SPEAKER)];
+  if (!result) narration.push(createNarrationPart(roundLine(game, replyKind !== CLARIFY, spent), SYSTEM_SPEAKER));
 
-  return judgedOutcome(game, result, {
+  return judgedOutcome(game, result, spent, {
     payload: {
       role: reply.role,
       player_reasoning: reasoning,
       judge_result: result ?? "continue",
       clue_graph_accusation: saved,
-      ...(result ? {} : { reply_kind: replyKindOf(context) }),
+      ...(result ? {} : { reply_kind: replyKind }),
       speaker: NARRATOR_SPEAKER,
     },
-    narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER)],
+    narration_parts: narration,
     model: runtime.provider.resolvedModel,
   });
 }

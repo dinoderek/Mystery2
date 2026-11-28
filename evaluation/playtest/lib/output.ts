@@ -13,7 +13,7 @@ import fs from "node:fs";
 import type { ClueGraphCase } from "../../../packages/shared/src/clue-graph-schema.ts";
 import path from "node:path";
 
-import { ACCUSATIONS } from "../../../packages/game-engine/src/accusations.ts";
+import { ACCUSATIONS, accusationsSpent } from "../../../packages/game-engine/src/accusations.ts";
 import type { PlayedEvent } from "./database.ts";
 import type { PlayedGame } from "./game.ts";
 import type { Divergence } from "./investigator.ts";
@@ -57,9 +57,9 @@ export interface GameSummary {
   steps: number;
   turns_used: number;
   time_budget: number;
-  /** Judged accusations that did not win: each spent one of the game's three. */
+  /** Accusations that closed unproven: each spent one of the game's three. */
   accusations_spent: number;
-  /** The game was won by its third accusation, after two failures. */
+  /** The game was won on its third accusation, after two closed unproven. */
   won_on_third_accusation: boolean;
   parser_rejections: number;
   failed_calls: number;
@@ -73,22 +73,19 @@ export interface GameSummary {
   grades?: unknown;
 }
 
-/** The accusations the game judged, from the events its played turns saved. */
+/** The accusations the game spent, from the events its played turns saved. */
 export function countAccusations(steps: PlayedGame["steps"], result: PlayedGame["result"]): {
   accusations_spent: number;
   won_on_third_accusation: boolean;
 } {
-  let judged = 0;
+  const events: Array<{ event_type: string; payload?: Record<string, unknown> | null }> = [];
   for (const step of steps) {
-    const body = step.response.body as { kind?: string; events?: Array<{ event_type?: string }> } | null;
+    const body = step.response.body as { kind?: string; events?: Array<{ event_type?: string; payload?: Record<string, unknown> | null }> } | null;
     if (body?.kind !== "turn") continue;
-    judged += (body.events ?? []).filter((event) =>
-      event.event_type === "accuse_failed" || event.event_type === "accuse_resolved"
-    ).length;
+    for (const event of body.events ?? []) events.push({ event_type: event.event_type ?? "", payload: event.payload ?? null });
   }
-  const won = result === "win";
-  // A win is the one judged accusation that spends nothing.
-  return { accusations_spent: judged - (won && judged > 0 ? 1 : 0), won_on_third_accusation: won && judged === 3 };
+  const spent = accusationsSpent(events);
+  return { accusations_spent: spent, won_on_third_accusation: result === "win" && spent === ACCUSATIONS - 1 };
 }
 
 /** Every clue the case defines: the notebook's, tells included. */

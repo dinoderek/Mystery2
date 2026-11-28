@@ -78,7 +78,7 @@ statement counts with it.
 
 An accusation chains the game's steps: the narrator reports the name and
 citations, the engine decides, the narrator words the reply. `verdict`
-(`win`, `not_yet`, `lose`) and `reply_kind` (`flaw`, `alternative`, `missing`)
+(`win`, `not_yet`, `lose`) and `reply_kind` (`flaw`, `alternative`, `missing`, `clarify`)
 grade the decision; the narration must hold each `handed` detail.
 
 It runs `--samples` times per narrator (default 5): `<case>__<narrator>__s<n>`.

@@ -28,7 +28,7 @@ const HELP = formatHelp({
     "Runs flagged not comparable, or without suite attributes, are shown apart. Reads only the index; calls no model.",
   ].join("\n"),
   options: [
-    ["--loop <name>", `only one loop: ${LOOPS.join(" or ")} (default: both)`],
+    ["--loop <name>", `only one loop: ${LOOPS.join(" or ")} (default: all)`],
     ["--suite <name>", "only runs of the suite with this name"],
     ["--match <attributes>", `attributes runs must share to be on one line, comma-separated (default: all of ${ATTRIBUTE_NAMES.join(", ")})`],
     ["--since <date>", "only runs that started on or after this date, YYYY-MM-DD (UTC)"],

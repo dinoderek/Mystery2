@@ -29,16 +29,17 @@ import type { RunRecord } from "./record.ts";
 
 export const INDEX_FILE = "perf.db";
 
-export const LOOPS = ["blueprint", "narration"] as const;
+export const LOOPS = ["blueprint", "narration", "breaks"] as const;
 export type Loop = (typeof LOOPS)[number];
 
 /** Where a record was read from; `both` when the run's folder is here and its record is in the data repository too. */
 export type RecordSource = "local" | "shared" | "both";
 
-/** The loop a command belongs to; null for a command that is in neither. */
+/** The loop a command belongs to; null for a command that is in none. */
 export function loopOf(command: string): Loop | null {
   if (command === "generate" || command === "judge blueprint") return "blueprint";
   if (command === "judge turn" || command === "play" || command === "judge game") return "narration";
+  if (command === "judge breaks") return "breaks";
   return null;
 }
 

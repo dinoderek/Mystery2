@@ -1,0 +1,43 @@
+{
+  "id": "midnight-train-undated-cafe",
+  "case": "midnight-train",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "ev_cafe_tin",
+        "fact"
+      ],
+      "was": "The lid is off the biscuit tin on the café counter, and half the chocolate biscuits are gone.",
+      "value": "The lid is off the biscuit tin on the café counter, and half the chocolate biscuits are gone. Someone had a midnight feast."
+    },
+    {
+      "at": [
+        "clues",
+        "jack_admits",
+        "reached",
+        "gate",
+        "use"
+      ],
+      "was": {
+        "any": [
+          "dunmore_cafe_mopped"
+        ]
+      },
+      "value": {
+        "any": [
+          "ev_cafe_tin",
+          "ev_cafe_slipper"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "jack_admits",
+    "jack_together",
+    "ev_cafe_tin",
+    "ev_cafe_slipper"
+  ],
+  "what": "Jack's alibi, that he and Oscar never got up all night, falls to the café crumbs and slipper print, but nothing in them shows they are from the night: breakfast is in the café this morning, and the tin's 'midnight feast' is said, not shown."
+}

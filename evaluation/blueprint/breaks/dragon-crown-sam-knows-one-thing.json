@@ -1,0 +1,85 @@
+{
+  "id": "dragon-crown-sam-knows-one-thing",
+  "case": "dragon-crown",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "sam",
+        "knows"
+      ],
+      "was": [
+        {
+          "fact": "Sam is Nina's best friend.",
+          "points_at": {
+            "character": "nina"
+          }
+        },
+        {
+          "fact": "Sam and Nina have been best friends since they started school."
+        },
+        {
+          "fact": "Sam loves comics, and his favourite is about a space detective."
+        },
+        {
+          "fact": "Sam is not in the play; he would rather read than be on a stage."
+        },
+        {
+          "fact": "The library has a comic corner with beanbags.",
+          "points_at": {
+            "location": "library"
+          }
+        },
+        {
+          "fact": "The library is the quietest place in the school, and it smells of old paper and carpet.",
+          "points_at": {
+            "location": "library"
+          }
+        },
+        {
+          "fact": "Nina plays the queen in the play, and she is the cleverest person Sam knows.",
+          "points_at": {
+            "character": "nina"
+          }
+        },
+        {
+          "fact": "Leo paints the scenery for the play, and he always has paint on his fingers.",
+          "points_at": {
+            "character": "leo"
+          }
+        },
+        {
+          "fact": "Mrs. Abara runs the play, and she is a kind teacher with a pencil behind her ear.",
+          "points_at": {
+            "character": "abara"
+          }
+        },
+        {
+          "fact": "Mr. Pike is the school caretaker, and he is quiet and good at mending things.",
+          "points_at": {
+            "character": "pike"
+          }
+        },
+        {
+          "fact": "Sam spent lunchtime on Wednesday in the library, reading comics.",
+          "points_at": {
+            "location": "library"
+          }
+        }
+      ],
+      "value": [
+        {
+          "fact": "Sam is Nina's best friend.",
+          "points_at": {
+            "character": "nina"
+          }
+        }
+      ]
+    }
+  ],
+  "cites": [
+    "sam"
+  ],
+  "what": "Sam knows only that he is Nina's best friend: he cannot talk about himself, the school, the others or his lunchtime."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "dragon-crown-fearless-leo",
+  "case": "dragon-crown",
+  "judge": "cg_character_grounding",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "leo",
+        "personality"
+      ],
+      "was": "Cheerful, chatty and a bit of a fidget. He loves painting scenery, and when he is scared he talks too fast and looks at his shoes.",
+      "value": "Calm, steady and fearless. He never panics, always owns up straight away, and would never let a friend take the blame."
+    }
+  ],
+  "cites": [
+    "leo"
+  ],
+  "what": "The culprit's personality forbids what he did: he panicked, hid the crown and blamed Nina."
+}

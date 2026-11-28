@@ -1,0 +1,28 @@
+{
+  "id": "greenhouse-prizewinner-break-in-from-boot-prints",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "nobody_broke_in",
+        "rule"
+      ],
+      "was": {
+        "all": [
+          "clue_glass_outside"
+        ]
+      },
+      "value": {
+        "all": [
+          "clue_boot_prints"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "nobody_broke_in"
+  ],
+  "what": "Nobody broke in is concluded from boot prints outside the broken window, which suggest the opposite."
+}

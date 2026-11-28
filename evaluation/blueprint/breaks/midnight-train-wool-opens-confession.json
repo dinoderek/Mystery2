@@ -1,0 +1,33 @@
+{
+  "id": "midnight-train-wool-opens-confession",
+  "case": "midnight-train",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "oscar_confession",
+        "reached",
+        "gate",
+        "use"
+      ],
+      "was": {
+        "any": [
+          "ev_egg"
+        ]
+      },
+      "value": {
+        "any": [
+          "ev_egg",
+          "ev_case_wool"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "oscar_confession",
+    "oscar_lost_torch",
+    "ev_case_wool"
+  ],
+  "what": "Oscar's confession, which takes back his claim that he lost his torch at bedtime, opens on the wool from the glass case, which says nothing about a torch."
+}

@@ -3,6 +3,7 @@
  * `EvalCommand` (`core/dispatch.ts`); adding one is an entry here.
  */
 
+import { judgeBreaksCommand } from "./blueprint/breaks-command.ts";
 import { judgeBlueprintCommand, validateCommand } from "./blueprint/commands.ts";
 import type { EvalCommand } from "./core/dispatch.ts";
 import { baselineCompareCommand, baselineSaveCommand, baselineStatusCommand } from "./runtime/baseline.ts";
@@ -18,6 +19,7 @@ import { judgeGame } from "./trace/judge-game.ts";
 
 export const COMMANDS: readonly EvalCommand[] = [
   judgeBlueprintCommand,
+  judgeBreaksCommand,
   validateCommand,
   judgeGame,
   judgeTurnCommand,

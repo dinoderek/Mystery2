@@ -21,8 +21,8 @@ clue back is a gate. `docs/clue-graph.md` explains the model and
 In short:
 
 - The **opening** is what everyone knows at the start.
-- **Evidence** is found by searching a place or a spot in it. It is always
-  true.
+- **Evidence** is found by searching a place or a spot in it. What it shows
+  is true, and it proves only what it shows.
 - A **statement** is what a character says. It is true, or false with a
   reason (`why`). The child is never told which.
 - A **tell** is what a character does that shows there is more to learn, such
@@ -46,8 +46,7 @@ direction for the narrator, not lines for the child.
 
 ## The order of work
 
-Build the case in this order. It is the order that worked when the example
-cases were written by hand, and each step needs the one before it.
+Build the case in this order; each step needs the one before it.
 
 1. **The truth.** Decide what happened, minute by minute, and why the culprit
    did it. Write `truth.timeline` and `truth.motive`. Everything later must
@@ -69,10 +68,9 @@ cases were written by hand, and each step needs the one before it.
 5. **Every lie.** For each false statement, write why the character says it,
    which of their later statements takes it back, and what the child must do
    to get there: which clue to show, or which line to press and the tell that
-   hints at it. A lie should fall to something the child can find. A clue
-   shown to break a lie must contradict it on its own facts and rule out the
-   innocent reading: a print that fits this morning as well as last night
-   does not break "I was in bed all night".
+   hints at it. A lie should fall to something the child can find, and a
+   clue shown to break it must contradict it on its own facts, with no
+   innocent reading.
 6. **Prompts.** For every statement a character gives when asked, write what
    it is about and which clues prompt the question, so the child has a reason
    to ask.
@@ -142,8 +140,7 @@ holds the numbers.
 before a school play, the girl everyone suspects was practising her speech in
 secret, and the boy who squashed the crown by accident blames her. Read it
 with its trails (`node scripts/print-clue-graph-trails.mjs
-examples/dragon-crown.json`) to see each step of the order of work above: the
-timeline, the clearing that survives when the first alibi falls, two routes
-to the culprit beside his confession, and lies taken back by gated
-statements. `examples/greenhouse-prizewinner.json` is a larger one. Learn the
+examples/dragon-crown.json`) to see each step of the order of work above:
+the clearing that survives when the first alibi falls, and lies taken back.
+`examples/greenhouse-prizewinner.json` is a larger one. Learn the
 shape from them; do not copy their stories.

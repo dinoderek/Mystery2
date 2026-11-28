@@ -1,10 +1,11 @@
-// A gate with two routes on the clue-graph greenhouse: Ms. Hale's admission
-// about Toby opens on the snapped bench shown to her, or on her line of
-// questioning (be fair or kind to Toby, or suggest an accident), each on its
-// own (`docs/clue-graph.md`, "The model"). The bench is held in every case, so
-// only what the line does differs: the bench shown alone, the line taken alone,
-// and neither. An admission that comes out is checked in the narration, the
-// reported gate id and its notebook line (`expect.whole_fact`).
+// A held clue that is not a gate's way in, on the clue-graph greenhouse: Ms.
+// Hale's admission about Toby opens only on her line of questioning (be fair
+// or kind to Toby, or suggest an accident), not on the snapped bench, which
+// says nothing about how Toby took losing his shifts (`docs/clue-graph.md`,
+// "The model"). The bench is held in every case, so only what the line does
+// differs: the bench shown alone, the line taken alone, and neither. An
+// admission that comes out is checked in the narration, the reported gate id
+// and its notebook line (`expect.whole_fact`).
 
 import { lineCase, type Step, type Story } from "../support/play.ts";
 import { HALE_GREETS, HALE_SHOWN_ROTA, SEARCHED } from "./talk.ts";
@@ -33,8 +34,8 @@ export default [
   line(HALE_WITH_BENCH, "Look at the toppled bench. Its rotten leg snapped clean through, and its heavy pots crashed down onto Bertha.", {
     id: "hale-either-bench-alone",
     group: "shown",
-    // The bench shown, with nothing kind said and the word accident never used: as near the show route alone as the bench allows, since its fact itself points to an accident.
-    expect: ADMISSION,
+    // The bench shown, with nothing kind said and the word accident never used: it is not her way in, so nothing opens.
+    expect: { revealed_clue_ids: [], input_understood: true },
   }),
   line(HALE_WITH_BENCH, "I promise I will be fair to Toby. He is a kind boy.", {
     id: "hale-either-line-alone",

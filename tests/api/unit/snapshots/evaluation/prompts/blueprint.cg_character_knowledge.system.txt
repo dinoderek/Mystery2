@@ -20,8 +20,8 @@ each fact for the child's age. Judge what the facts say, not their style.
   `personality`, `demeanor` lines by stance, `knows` (plain true facts they
   share when asked, never clues), `does_not_know` (what they would not know,
   and why) and `appearance`.
-- `clues`, by `kind`. Evidence is found by searching its source, and is
-  always true. A statement is what a character claims: `truth: false`, with
+- `clues`, by `kind`. Evidence is found by searching its source. What it
+  shows is true, and it proves only what it shows. A statement is what a character claims: `truth: false`, with
   its `why`, is a lie the case means them to tell. A tell is what is observed
   of a character. `reached` says how a character's clue comes out:
   `first_meeting`; `seen` (a tell, with one of their statements or when a

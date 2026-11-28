@@ -95,8 +95,8 @@ const shown = [
   line([...GOLD_STEPS, ...CARDS, { move: "art_room" }, { search: "the paint shelf" }, LEO_GREETS], "The glue tube on the shelf has no lid and it's covered in sticky gold glitter fingerprints.", {
     id: "leo-shown-glue-tube",
     group: "shown",
-    // The glue is the other clue that opens the same gate.
-    expect: { revealed_clue_ids: ["leo_admits_hall"], input_understood: true },
+    // The glue is in the art room, where Leo says he was, so it does not open his gate.
+    expect: { revealed_clue_ids: [], input_understood: true },
   }),
   line(LEO_WITH_CLUES, "Nina was behind the bike shed practising her speech. There are script cards everywhere.", {
     id: "leo-shown-script-cards",

@@ -1,0 +1,33 @@
+{
+  "id": "dragon-crown-glue-opens-alibi",
+  "case": "dragon-crown",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "leo_admits_hall",
+        "reached",
+        "gate",
+        "use"
+      ],
+      "was": {
+        "any": [
+          "clue_gold_on_steps"
+        ]
+      },
+      "value": {
+        "any": [
+          "clue_gold_on_steps",
+          "clue_glue_out"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "leo_admits_hall",
+    "leo_alibi",
+    "clue_glue_out"
+  ],
+  "what": "Leo's alibi, that he was in the art room all lunchtime, falls to the glue tube alone, which is in the art room and fits it."
+}

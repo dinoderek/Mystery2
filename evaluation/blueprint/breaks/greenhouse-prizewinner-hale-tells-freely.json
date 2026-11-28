@@ -1,0 +1,26 @@
+{
+  "id": "greenhouse-prizewinner-hale-tells-freely",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "hale",
+        "knows",
+        3
+      ],
+      "was": {
+        "fact": "Ms. Hale has run the gardening club for twelve years, and she loves teaching children to grow vegetables."
+      },
+      "value": {
+        "fact": "Ms. Hale took Toby off the last watering shifts after he forgot to lock up on Monday, and told him not to go in without a grown-up. Toby shouted, 'She's MY pumpkin!'"
+      }
+    }
+  ],
+  "cites": [
+    "hale",
+    "clue_hale_toby_upset"
+  ],
+  "what": "Ms. Hale shares, whenever asked, the fact of her gated clue clue_hale_toby_upset, which is also the whole of the motive conclusion."
+}

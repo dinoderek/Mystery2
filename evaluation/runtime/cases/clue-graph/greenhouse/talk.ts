@@ -108,8 +108,9 @@ const shown = [
     [...SEARCHED, { search: "the toppled bench" }, { move: "potting_shed" }, { search: "the watering rota on the door" }, { move: "greenhouse" }, HALE_GREETS, HALE_SHOWN_ROTA],
     "The old bench had a rotten leg and it snapped. Maybe it fell on Bertha by accident?",
     {
-      id: "hale-shown-snapped-bench",
-      group: "shown",
+      id: "hale-bench-as-accident",
+      group: "worded-line",
+      // The bench is not her way in; offering it as an accident takes her line.
       expect: { revealed_clue_ids: ["clue_hale_toby_upset"], input_understood: true },
     },
   ),

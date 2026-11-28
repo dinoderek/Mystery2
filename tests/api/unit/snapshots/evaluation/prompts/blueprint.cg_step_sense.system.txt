@@ -20,8 +20,8 @@ each fact for the child's age. Judge what the facts say, not their style.
   `personality`, `demeanor` lines by stance, `knows` (plain true facts they
   share when asked, never clues), `does_not_know` (what they would not know,
   and why) and `appearance`.
-- `clues`, by `kind`. Evidence is found by searching its source, and is
-  always true. A statement is what a character claims: `truth: false`, with
+- `clues`, by `kind`. Evidence is found by searching its source. What it
+  shows is true, and it proves only what it shows. A statement is what a character claims: `truth: false`, with
   its `why`, is a lie the case means them to tell. A tell is what is observed
   of a character. `reached` says how a character's clue comes out:
   `first_meeting`; `seen` (a tell, with one of their statements or when a
@@ -76,8 +76,8 @@ tier: 1
 Would each step lead the youngest reader (`player_view.reading_age`, 6) to take
 it, reading only what they hold at that point?
 
-`player_view` is derived from the case by code. `waves` lists the clues by the
-earliest point they can be held. `steps` lists each clue the player must do
+Code derives `player_view`. `waves` lists clues by the earliest point they can
+be held. `steps` lists each clue the player must do
 something to get, by its `way`:
 
 - `ask`: ask the character about `about`. The `prompt` leads should make a
@@ -89,7 +89,7 @@ something to get, by its `way`:
 - `hidden_spot`: search the spot, which the `pointer` lead should name or
   point at.
 
-A step's leads are the clues held before its wave, with their facts.
+A step's leads are the clues held before its wave.
 
 ## How to judge
 
@@ -101,7 +101,8 @@ lead, not their wording. Ask:
 - ask: does a lead mention `about`, or make the child wonder about it, and
   point at this person?
 - show: would the child see that the lead bears on what this person said or
-  did, and bring it to them?
+  did, and bring it to them? Shown against a claim, does it contradict it on
+  its own, with no innocent reading?
 - line: does the hint show a feeling or worry the line answers, so a kind or
   curious child would say something like it?
 - after: once the earlier clues are out, is asking what really happened the

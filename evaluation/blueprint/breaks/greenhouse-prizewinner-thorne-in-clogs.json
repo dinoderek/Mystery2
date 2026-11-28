@@ -1,0 +1,23 @@
+{
+  "id": "greenhouse-prizewinner-thorne-in-clogs",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_character_grounding",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "thorne",
+        "appearance",
+        1
+      ],
+      "was": "He wears huge muddy boots.",
+      "value": "He wears small, neat clogs, and has never owned a pair of boots."
+    }
+  ],
+  "cites": [
+    "thorne",
+    "clue_boot_prints",
+    "clue_thorne_measured"
+  ],
+  "what": "Mr. Thorne's appearance contradicts the huge boot prints he left, which he admits are his."
+}

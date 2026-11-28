@@ -11,6 +11,7 @@ import net from "node:net";
 import path from "node:path";
 
 import { LAN_PORT, describeAddresses, discoverNetwork, isPortAnswering } from "./lan-network.mjs";
+import { ensureDependencies, installDependencies } from "./dependencies.mjs";
 import { npmBin } from "./process.mjs";
 import { resolveWorktreePorts } from "../../lib/worktree-ports.mjs";
 
@@ -35,40 +36,6 @@ export function checkNodeVersion(nvmrc, actual) {
   return ok
     ? { ok, message: `Node ${actual} (.nvmrc: ${wanted})` }
     : { ok, message: `Node ${actual}, but .nvmrc asks for ${wanted}: switch with nvm or fnm` };
-}
-
-/**
- * Whether the installed dependencies need `npm ci`: none installed, or the
- * lock file is newer than the install npm last recorded (a checkout with no
- * lock file has nothing to be stale against). npm rewrites
- * `node_modules/.package-lock.json` on every install, so its age is the age of
- * the install.
- *
- * @param {string} root
- */
-export function dependenciesStale(root) {
-  let installed;
-  try {
-    installed = fs.statSync(path.join(root, "node_modules", ".package-lock.json"));
-  } catch {
-    return true;
-  }
-  try {
-    return fs.statSync(path.join(root, "package-lock.json")).mtimeMs > installed.mtimeMs;
-  } catch {
-    // Nothing to compare with: an install exists, so it stands.
-    return false;
-  }
-}
-
-/**
- * Runs `npm ci` in a worktree. Returns its exit status.
- *
- * @param {string} root
- */
-export function installDependencies(root) {
-  const result = spawnSync(npmBin, ["ci"], { cwd: root, stdio: "inherit" });
-  return result.status ?? 1;
 }
 
 /**
@@ -152,15 +119,13 @@ export async function runDoctor(root, { log = console.log, install = installDepe
     failed = true;
   }
 
-  let installed = true;
-  if (!dependenciesStale(root)) {
-    log("ok   dependencies are installed and match package-lock.json");
+  const left = ensureDependencies(root, { log, install });
+  const installed = left.length === 0;
+  if (installed) {
+    log("ok   dependencies are this checkout's own, match package-lock.json, and the native ones load");
   } else {
-    log("...  dependencies are missing or older than package-lock.json: running npm ci");
-    const status = install(root);
-    log(status === 0 ? "ok   dependencies installed" : "FAIL npm ci failed");
-    installed = status === 0;
-    failed ||= !installed;
+    for (const problem of left) log(`FAIL ${problem}`);
+    failed = true;
   }
 
   if (await chromiumInstalled(root)) {

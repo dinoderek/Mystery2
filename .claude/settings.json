@@ -1,5 +1,18 @@
 {
   "attribution": {
     "pr": "🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/dev\" deps --hook",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
   }
 }

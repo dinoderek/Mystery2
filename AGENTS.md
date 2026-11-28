@@ -47,6 +47,7 @@ clue graph (`docs/clue-graph.md`). Detail: `docs/architecture.md`.
 
 - Any workflow ending in a green gate and PR works.
 - Worktrees: `./dev worktree create <branch>`, `./dev worktree release <branch>`.
+- "dependencies are not usable": run `./dev deps`.
 - PRs use `.github/pull_request_template.md` and merge by squash.
 
 ## The gate

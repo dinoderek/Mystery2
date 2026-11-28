@@ -27,6 +27,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { GATE_STEPS, formatOptInSuites, selectSteps } from "./lib/gate-steps.mjs";
+import { DEPENDENCY_REMEDY, findDependencyProblems } from "./lib/dependencies.mjs";
 import { npmBin } from "./lib/process.mjs";
 import {
   clearCoverageReports,
@@ -46,6 +47,17 @@ try {
 } catch (error) {
   console.error(error.message);
   process.exit(2);
+}
+
+// A worktree with no dependencies of its own runs against another checkout's
+// code, and fails in ways that look like bugs in this one.
+const dependencyProblems = findDependencyProblems(process.cwd());
+if (dependencyProblems.length > 0) {
+  console.error(
+    `Total: FAIL before any step ran. The dependencies are not usable:\n` +
+      `${dependencyProblems.map((line) => `  ${line}`).join("\n")}\n${DEPENDENCY_REMEDY}`,
+  );
+  process.exit(1);
 }
 
 // ---------------------------------------------------------------------------

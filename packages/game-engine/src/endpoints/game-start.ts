@@ -1,4 +1,5 @@
 import { GameStartRequestSchema } from "../../../shared/src/mystery-api-contracts.ts";
+import { checkNarration } from "../ai-contracts.ts";
 import type { PlayableCase } from "../../../shared/src/playable-case.ts";
 import {
   DEFAULT_AI_PROFILE_ID,
@@ -125,7 +126,7 @@ async function openCase(
   const provider = createAIProviderFromProfile(profile, {
     openrouterApiKey: profile.openrouter_api_key,
   });
-  const narration = await provider.generateNarration(
+  const narration = checkNarration(await provider.generateNarration(
     buildNarrationPrompt({ role: "intro", game_id: gameId, blueprint, reading_age: readingAge }),
     createAIRequestMetadata(req, {
       request_id: logger.requestId,
@@ -133,7 +134,7 @@ async function openCase(
       action: "start",
       game_id: gameId,
     }),
-  );
+  ));
   const narrationParts = [
     createNarrationPart(narration, NARRATOR_SPEAKER, blueprint.metadata.image_id ?? null),
     createNarrationPart(NOTEBOOK_GUIDANCE, NARRATOR_SPEAKER),

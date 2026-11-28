@@ -126,12 +126,6 @@
       [ <span class="pointer-fine:hidden">TAP</span><span class="hidden pointer-fine:inline">PRESS ANY KEY</span> TO BEGIN ]
     </button>
   {:else}
-    {#if gameSessionStore.isRetrying}
-      <div class="mb-2 text-xs text-t-warning" data-testid="retry-indicator">
-        Retrying request ({gameSessionStore.retryCount}/3)...
-      </div>
-    {/if}
-
     <form class="flex items-center gap-2" onsubmit={submit}>
       <!-- text-base is 16px: below it iOS zooms the page on focus. -->
       <input

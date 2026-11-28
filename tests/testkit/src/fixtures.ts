@@ -238,6 +238,7 @@ export function createGameGetResponse(
 ): GameGetResponse {
   const response = {
     blueprint_id: "00000000-0000-0000-0000-000000000002",
+    mystery_title: "The Stolen Cake",
     state: BASE_GAME_STATE,
     narration_events: [
       createNarrationEvent({ sequence: 1, event_type: "start" }),

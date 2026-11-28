@@ -442,62 +442,37 @@ describe('answers that fail their schema', () => {
   });
 });
 
-describe('mystery title from blueprint lookup', () => {
-  /**
-   * Mirrors the derived logic in Header.svelte:
-   *   blueprint_id → blueprints.find() → title
-   */
-  function getMysteryTitle(store: GameSessionStore): string {
-    const blueprintId = store.blueprint_id;
-    if (!blueprintId) return 'Unknown Mystery';
-    const blueprint = store.blueprints.find((b) => b.id === blueprintId);
-    return blueprint?.title || 'Unknown Mystery';
-  }
-
-  it('resolves title from blueprints even when session catalog is empty', () => {
+describe('the open game\'s title', () => {
+  it('is the case title game-get sends, on a resume with no case list loaded', async () => {
     const store = new GameSessionStore();
-    store.blueprint_id = 'bp-1';
-    store.blueprints = [
-      { id: 'bp-1', title: 'The Haunted Manor', one_liner: '', blueprint_image_id: null },
-    ];
-    // Session catalog has no rows — this was the original bug scenario
-    expect(store.sessionCatalog.in_progress).toHaveLength(0);
-    expect(store.sessionCatalog.completed).toHaveLength(0);
-    expect(getMysteryTitle(store)).toBe('The Haunted Manor');
+    getMock.mockResolvedValue({ error: null, data: createGameGetResponse({ mystery_title: 'The Haunted Manor' }) });
+
+    await store.resumeSession('game-1');
+
+    expect(store.blueprints).toHaveLength(0);
+    expect(store.mysteryTitle).toBe('The Haunted Manor');
   });
 
-  it('resolves title for a newly started game before catalog refresh', () => {
+  it('is the chosen case\'s title on a new game', async () => {
     const store = new GameSessionStore();
-    store.game_id = 'game-new';
-    store.blueprint_id = 'bp-2';
     store.blueprints = [
       { id: 'bp-1', title: 'The Haunted Manor', one_liner: '', blueprint_image_id: null },
       { id: 'bp-2', title: 'Murder at Midnight', one_liner: '', blueprint_image_id: null },
     ];
-    // game-new doesn't exist in the catalog yet (startGame doesn't refresh it)
-    expect(getMysteryTitle(store)).toBe('Murder at Midnight');
+    invokeMock.mockResolvedValue({ error: null, data: createGameStartResponse() });
+
+    await store.startGame('bp-2');
+
+    expect(store.mysteryTitle).toBe('Murder at Midnight');
   });
 
-  it('returns fallback when no blueprint_id is set', () => {
+  it('goes with the game when the player returns to the list', async () => {
     const store = new GameSessionStore();
-    expect(getMysteryTitle(store)).toBe('Unknown Mystery');
-  });
+    getMock.mockResolvedValue({ error: null, data: createGameGetResponse() });
+    await store.resumeSession('game-1');
 
-  it('returns fallback when blueprint_id does not match any loaded blueprint', () => {
-    const store = new GameSessionStore();
-    store.blueprint_id = 'bp-missing';
-    store.blueprints = [
-      { id: 'bp-1', title: 'The Haunted Manor', one_liner: '', blueprint_image_id: null },
-    ];
-    expect(getMysteryTitle(store)).toBe('Unknown Mystery');
-  });
+    store.clearSessionForMysteryList();
 
-  it('returns fallback when matching blueprint has an empty title', () => {
-    const store = new GameSessionStore();
-    store.blueprint_id = 'bp-1';
-    store.blueprints = [
-      { id: 'bp-1', title: '', one_liner: '', blueprint_image_id: null },
-    ];
-    expect(getMysteryTitle(store)).toBe('Unknown Mystery');
+    expect(store.mysteryTitle).toBeNull();
   });
 });

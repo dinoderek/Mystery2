@@ -56,27 +56,26 @@ describe('callWithRetry', () => {
   });
 
   it('returns the first answer without waiting', async () => {
-    const result = await callWithRetry(async () => ({ data: 'ok', error: null }), () => {}, 3, wait);
+    const result = await callWithRetry(async () => ({ data: 'ok', error: null }), 3, wait);
 
     expect(result).toEqual({ ok: true, data: 'ok' });
     expect(waits).toEqual([]);
   });
 
-  it('backs off between transient failures and reports each one', async () => {
-    const retried: number[] = [];
+  it('backs off between transient failures', async () => {
     const call = vi.fn().mockResolvedValueOnce(failing(503)).mockResolvedValueOnce(failing(503)).mockResolvedValueOnce({ data: 'ok', error: null });
 
-    const result = await callWithRetry(call, (attempt) => retried.push(attempt), 3, wait);
+    const result = await callWithRetry(call, 3, wait);
 
     expect(result).toEqual({ ok: true, data: 'ok' });
-    expect(retried).toEqual([1, 2]);
+    expect(call).toHaveBeenCalledTimes(3);
     expect(waits).toEqual([getBackoffDelayMs(1), getBackoffDelayMs(2)]);
   });
 
   it('stops at once on a failure that retrying cannot fix', async () => {
     const call = vi.fn().mockResolvedValue(failing(409));
 
-    const result = await callWithRetry(call, () => {}, 3, wait);
+    const result = await callWithRetry(call, 3, wait);
 
     expect(result).toEqual({ ok: false, failure: { message: 'HTTP 409', status: 409, exhausted: false } });
     expect(call).toHaveBeenCalledTimes(1);
@@ -85,7 +84,7 @@ describe('callWithRetry', () => {
   it('gives up after the last attempt', async () => {
     const call = vi.fn().mockResolvedValue(failing(500));
 
-    const result = await callWithRetry(call, () => {}, 3, wait);
+    const result = await callWithRetry(call, 3, wait);
 
     expect(result).toMatchObject({ ok: false, failure: { status: 500, exhausted: true } });
     expect(call).toHaveBeenCalledTimes(3);
@@ -95,7 +94,7 @@ describe('callWithRetry', () => {
   it('treats a thrown network failure as transient', async () => {
     const call = vi.fn().mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce({ data: 1, error: null });
 
-    const result = await callWithRetry(call, () => {}, 3, wait);
+    const result = await callWithRetry(call, 3, wait);
 
     expect(result).toEqual({ ok: true, data: 1 });
   });

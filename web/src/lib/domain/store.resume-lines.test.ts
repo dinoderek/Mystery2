@@ -124,7 +124,7 @@ describe('resuming a game that holds lines which cost no turn', () => {
     expect(shown(resumed)).toEqual(shown(live));
     expect(resumed.pageCount).toBe(live.pageCount);
     // The lines do not open a page of their own: the kitchen holds the first two, the garden the rest.
-    expect(shown(resumed).map((page) => page.label)).toEqual(['The case', 'Kitchen', 'Garden']);
+    expect(shown(resumed).map((page) => page.label)).toEqual(['The Stolen Cake', 'Kitchen', 'Garden']);
     expect(shown(resumed)[1].lines.slice(-4)).toEqual([
       ['investigator', 'dance'],
       ['system', HINT],

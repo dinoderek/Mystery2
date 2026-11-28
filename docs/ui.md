@@ -39,8 +39,8 @@ fall back to illustrations on failure.
 Enter, the action key and `[ SEND ]` submit the form, never
 `keydown`; dictation arrives as plain input. The input is 16 px (iOS zooms
 below). On a coarse pointer it takes focus only after a tap or sent line. The
-begin and end prompts are buttons that also take any key, once (after a win, `Esc`). Key hints need
-`pointer: fine`.
+begin and end prompts are buttons also taking any key, once (after a win, only
+`Esc`). Key hints need `pointer: fine`.
 
 ## Layout
 

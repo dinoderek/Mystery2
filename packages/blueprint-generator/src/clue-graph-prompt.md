@@ -69,7 +69,10 @@ cases were written by hand, and each step needs the one before it.
 5. **Every lie.** For each false statement, write why the character says it,
    which of their later statements takes it back, and what the child must do
    to get there: which clue to show, or which line to press and the tell that
-   hints at it. A lie should fall to something the child can find.
+   hints at it. A lie should fall to something the child can find. A clue
+   shown to break a lie must contradict it on its own facts and rule out the
+   innocent reading: a print that fits this morning as well as last night
+   does not break "I was in bed all night".
 6. **Prompts.** For every statement a character gives when asked, write what
    it is about and which clues prompt the question, so the child has a reason
    to ask.

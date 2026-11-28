@@ -15,9 +15,10 @@ Do the facts the player hears agree with what really happened, in
    the timeline on who, what, where and when.
 2. Every statement with `truth: false` disagrees with it, in the way its `why`
    explains, and is not secretly true.
-3. Where a false statement is taken back, the gated statement that
-   `takes_back` it, or the clues the player shows to open that gate (`use`),
-   contradict it, so the player can see why the first claim was false.
+3. Where a false statement is taken back by a gate the player opens by
+   showing clues (`use`), those clues contradict it on their own facts and
+   fit no innocent reading, so the player can see why the claim was false
+   before the truth comes out.
 
 ## How to judge
 
@@ -45,8 +46,9 @@ Not a fault:
   the timeline on who, what, where or when.
 - `false_is_true` (major): a false statement agrees with the timeline, or its
   `why` does not fit what the character did.
-- `retraction_does_not_contradict` (major): neither the taking-back statement
-  nor its shown clues contradict the false statement.
+- `retraction_does_not_contradict` (major): the clues shown to take back a
+  false statement do not contradict it on their own facts, or fit an
+  innocent reading as well.
 - `detail_mismatch` (minor): a small difference from the timeline that changes
   nothing about who, what, where or when.
 

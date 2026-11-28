@@ -29,6 +29,7 @@
       "Friday 7:30pm: on the museum tour, Mr. Dunmore winds up the Silver Lark in the Railway Room and says, 'Have a good look, because on Monday the little train is going away.' He means it is going to Mr. Penhallow the clock-mender to be cleaned and will be back in two weeks, but the children rush off to the dinosaurs before he can finish. Oscar looks back over his shoulder at the train, very worried, as he goes. Oscar, whose great-grandad Bert drove the real Silver Lark, thinks the train is going away for ever.",
       "Friday 7:40pm: Maisie drops her grey toy rabbit, Button, under the bench by the window in the Railway Room during the tour, and does not notice.",
       "Friday 9:00pm: lights out. The children are in their sleeping bags under the T. rex skeleton in the Dinosaur Hall. Oscar's sleeping bag is next to Jack's. Ms. Okafor sleeps on a camp bed in the corner of the Dinosaur Hall and does not wake until 6:30am.",
+      "Friday 9:05pm: Mr. Dunmore mops the museum café floor and shuts the café door. The biscuit tin on the counter is full, with its lid on.",
       "Midnight: on his night round, Mr. Dunmore sees the Silver Lark still in its glass case.",
       "12:55am: Oscar creeps out of his sleeping bag with his torch and goes to the Railway Room.",
       "12:58am: Oscar opens the brass catch on the glass case, which has no lock, and lifts out the Silver Lark. He pulls off one of his green football socks with a white stripe and wraps the train in it so it will not get scratched. A thread of green wool catches on the brass catch.",
@@ -39,6 +40,7 @@
       "1:20am: Maisie finds Button under the bench. She shines her torch at the glass case and sees it is empty, and thinks the grown-ups have put the train away for the night. Mr. Dunmore, on his round, finds her standing by the case with her torch in one hand and Button in the other. He does not look closely at the case in the dark. He walks her straight back to her sleeping bag.",
       "1:30am: Jack goes back to his sleeping bag. Oscar is in his, pretending to be asleep.",
       "6:30am: Ms. Okafor wakes and sees a faint light glowing through the crack in the lid of the big dinosaur egg. She thinks the egg lights up as part of the display.",
+      "6:45am: Mr. Dunmore opens the museum café to set out breakfast, before any child has come in. The lid is off the biscuit tin, and there are chocolate biscuit crumbs and a dusty claw-marked footprint under the corner table. He thinks a child had a nibble and gets on with breakfast.",
       "7:00am: Mr. Dunmore opens the Railway Room curtains and finds the glass case empty. He remembers seeing Maisie by the case. Ms. Okafor asks every child to hang their torch on its named peg in the torch basket in the Front Hall. Oscar's peg stays empty.",
       "7:10am: Oscar asks Jack to say they were together all night. Jack agrees, because he does not want anyone to find out about the biscuits.",
       "End: the Silver Lark is found inside the big dinosaur egg, wrapped in Oscar's sock, not broken at all."
@@ -496,7 +498,7 @@
     },
     "ev_cafe_tin": {
       "kind": "evidence",
-      "fact": "The lid is off the biscuit tin on the café counter, and half the chocolate biscuits are gone. Someone had a midnight feast.",
+      "fact": "The lid is off the biscuit tin on the café counter, and half the chocolate biscuits are gone.",
       "source": {
         "location": "cafe",
         "spot": "the biscuit tin on the counter"
@@ -604,8 +606,7 @@
         "gate": {
           "use": {
             "any": [
-              "ev_cafe_tin",
-              "ev_cafe_slipper"
+              "dunmore_cafe_mopped"
             ]
           },
           "line": {
@@ -703,8 +704,7 @@
           ],
           "use": {
             "any": [
-              "ev_egg",
-              "ev_case_wool"
+              "ev_egg"
             ]
           }
         }
@@ -765,6 +765,22 @@
         "prompted_by": [
           "opening",
           "ev_clock_letter"
+        ]
+      }
+    },
+    "dunmore_cafe_mopped": {
+      "kind": "statement",
+      "fact": "Mr. Dunmore says that at nine o'clock last night, after lights out, he mopped the museum café floor and shut the café door. When he opened the café again at a quarter to seven this morning to set out breakfast, before any child had come in, the lid was already off the biscuit tin, and there were already chocolate biscuit crumbs and a dusty footprint with three claw marks at the toe under the corner table.",
+      "source": {
+        "character": "dunmore"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked",
+        "about": "the museum café last night and this morning",
+        "prompted_by": [
+          "ev_cafe_slipper",
+          "ev_cafe_tin"
         ]
       }
     },
@@ -830,6 +846,7 @@
         "all": [
           "jack_admits",
           "ev_cafe_slipper",
+          "dunmore_cafe_mopped",
           "ev_torch_basket",
           "ev_egg"
         ]

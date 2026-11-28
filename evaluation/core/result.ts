@@ -7,7 +7,7 @@
  * | `run`        | The run it belongs to: id, command, arguments, start and end, commit and whether the tree was clean, the bindings used, each judge's version, and who ran what: suite, label, developer, host, parent run, prompt versions, and the suite attributes |
  * | `subject`    | `blueprint`, `game` or `turn`, its id, and where the stored subject sits beside the result |
  * | `production` | When this run made the subject: each model call, with its attempts |
- * | `verdicts`   | One per check or judge; a judge's carries its model call and raw answer |
+ * | `verdicts`   | One per check or judge; a judge's carries its model call and raw answer, and a broken copy's judge the verdict it was `expected` to reach |
  * | `summary`    | Counts by status and one `passed` flag, which must agree with `verdicts` |
  * | `run_error`  | Set only when the run itself broke |
  * | `timing`     | Stage timings, in milliseconds |
@@ -184,6 +184,12 @@ export const VerdictSchema = z
     call: ModelCallSchema.optional(),
     /** A judge's answer as the model gave it. */
     answer: z.unknown().optional(),
+    /**
+     * Set only on a broken copy's judge (`judge breaks`): the verdict it is
+     * meant to reach, and whether it did. A met expectation never fails the
+     * subject, whatever `status` says; an unmet one always does.
+     */
+    expected: z.object({ status: z.literal("fail"), met: z.boolean(), why: z.string() }).strict().optional(),
   })
   .strict();
 export type Verdict = z.infer<typeof VerdictSchema>;
@@ -309,10 +315,17 @@ function refuseAnalyzers(result: Result, ctx: z.RefinementCtx): void {
 }
 
 /** Counts by status; `passed` when nothing failed, nothing errored and the run did not break. */
-export function summarize(verdicts: readonly Pick<Verdict, "status">[], runError: RunError | null = null): Summary {
+/** Counts by status; `passed` unless the run broke or a verdict fails the subject (`failsSubject`). */
+export function summarize(verdicts: readonly Pick<Verdict, "status" | "expected">[], runError: RunError | null = null): Summary {
   const counts: Counts = { pass: 0, fail: 0, error: 0, skipped: 0 };
   for (const verdict of verdicts) counts[verdict.status] += 1;
-  return { counts, passed: runError === null && counts.fail === 0 && counts.error === 0 };
+  return { counts, passed: runError === null && !verdicts.some(failsSubject) };
+}
+
+/** A verdict fails its subject when it failed or errored, or, with an `expected`, when that was not met. */
+export function failsSubject(verdict: Pick<Verdict, "status" | "expected">): boolean {
+  if (verdict.expected) return !verdict.expected.met;
+  return verdict.status === "fail" || verdict.status === "error";
 }
 
 export class ResultFileError extends Error {
@@ -357,13 +370,12 @@ export const EXIT_VERDICT_FAILED = 2;
 /**
  * The exit code for a run, the same for every command: 1 when the run broke
  * (any result has `run_error`, or there is no result at all), else 2 when a
- * check or judge failed or could not be judged, else 0. `skipped` counts as
+ * subject did not pass (a check or judge failed or could not be judged, or a
+ * broken copy's judge missed its break), else 0. `skipped` counts as
  * neither, since only a flag skips.
  */
 export function exitCodeFor(results: readonly Pick<Result, "summary" | "run_error">[]): number {
   if (results.length === 0 || results.some((result) => result.run_error !== null)) return EXIT_RUN_BROKE;
-  if (results.some((result) => result.summary.counts.fail > 0 || result.summary.counts.error > 0)) {
-    return EXIT_VERDICT_FAILED;
-  }
+  if (results.some((result) => !result.summary.passed)) return EXIT_VERDICT_FAILED;
   return EXIT_PASSED;
 }

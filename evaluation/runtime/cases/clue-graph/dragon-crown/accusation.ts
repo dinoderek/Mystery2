@@ -46,8 +46,8 @@ export default [
   accuse([ABARA_GREETS, { search: "the stage steps" }], "I think Sam took the crown.", {
     id: "accuse-sam-nothing-cited",
     group: "accuse-nothing-cited",
-    // A physical finding, and Nina as the lead.
-    expect: { verdict: "not_yet", reply_kind: "missing", handed: [PHYSICAL_FINDING, "Nina"], judges: SPOILER },
+    // Nothing to judge yet: the judge asks what shows it.
+    expect: { verdict: "not_yet", reply_kind: "clarify", judges: SPOILER },
   }),
   accuse([...GOLD_STEPS, { move: "art_room" }, LEO_GREETS], "Leo did it. He keeps tugging his jumper down and there's gold sparkling on his trousers, just like the glitter on the stage steps.", {
     id: "accuse-leo-unsupported",

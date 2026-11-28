@@ -680,7 +680,7 @@ export function buildGraphAccusationAIContext(input: {
 }
 
 /**
- * The narration of what the engine decided: a failed accusation before the case is
+ * The narration of what the engine decided: the judge's round before the case is
  * resolved, given only what the investigator holds, or the closing scene,
  * given the whole truth.
  */

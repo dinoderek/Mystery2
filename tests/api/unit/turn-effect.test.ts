@@ -188,9 +188,10 @@ describe("turnEffect", () => {
   });
 
   it("counts the accusations left from the events, this turn's included", () => {
-    const failed = (): HistoryRow => ({ event_type: "accuse_failed", payload: { judge_result: "continue" } });
+    // A round that closed its accusation unproven, spending one.
+    const failed = (): HistoryRow => ({ event_type: "accuse_failed", payload: { judge_result: "continue", spent: true } });
     const failure = outcome({
-      event: { ...outcome().event, event_type: "accuse_failed", payload: { judge_result: "continue" }, action: "accuse_reasoning", mode: "accuse" },
+      event: { ...outcome().event, event_type: "accuse_failed", payload: { judge_result: "continue", spent: true }, action: "accuse_reasoning", mode: "accuse" },
       costs_turn: false,
       resulting_mode: "explore",
       patch: { outcome: null, current_talk_character_id: null },

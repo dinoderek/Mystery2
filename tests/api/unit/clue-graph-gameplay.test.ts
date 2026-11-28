@@ -540,7 +540,8 @@ describe("clue-graph sessions and turns", () => {
       player_reasoning: "It was Toby: the welly prints",
       judge_result: "continue",
       clue_graph_accusation: { accused: "toby", cited: [], verdict: "not_yet" },
-      reply_kind: "missing",
+      // With nothing it holds cited, the judge asks what shows it.
+      reply_kind: "clarify",
     });
   });
 

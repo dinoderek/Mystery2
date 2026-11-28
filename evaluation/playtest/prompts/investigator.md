@@ -23,13 +23,17 @@ While exploring, the game understands:
 While talking to someone, whatever you type is said to them (questions are
 free). Type `bye` to stop talking. `accuse` is just said to them: `bye` first.
 
-You have three accusations, each judged once. A right one wins. A wrong one
-uses one up and sends you back to exploring, with a reply on what is wrong.
-The third wrong one loses.
+An accusation is a conversation with the judge. `accuse <name> because
+<reason>` is its first line; after a bare `accuse`, say who and why. The judge
+answers each line: a case your clues prove wins; otherwise the judge says what
+is wrong or missing, or asks what you mean, and you answer, adding clues from
+your notebook. Everything said in the accusation counts together.
 
-After a bare `accuse`, `back` returns to exploring, free. Back out when your
-clues do not yet point to one person. After a failure, explore again unless the
-reply shows what to fix. When the turns run out you must accuse: no way back.
+You have three accusations. `back` returns to exploring: free until the judge
+has weighed your case, after that it uses one up. The judge also sets one
+aside, used up, after four answers. Using up the third loses. Back out to
+explore when the judge's reply needs a clue you do not have yet. When the turns
+run out you must accuse: no way back.
 
 If the game does not understand you, it says so; try again, no turn lost.
 

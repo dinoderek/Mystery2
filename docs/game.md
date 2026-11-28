@@ -33,8 +33,9 @@ keypress or tap; then the narrator describes arrival at the start.
 | any line while talking | Ask the character | 0 |
 | `bye`, `goodbye`, `see you`, `leave`, `end` | End the conversation | 0 |
 | `accuse` | Open the accusation | 0 |
-| `accuse <who> because <why>`, or a line in it | One accusation, judged | 0 |
-| `back`, `cancel`, `never mind`, `nevermind` | Leave it, spending none | 0 |
+| `accuse <who> because <why>` | Open it, with this as the first round | 0 |
+| any line while accusing | Answer the judge | 0 |
+| `back`, `cancel`, `never mind`, `nevermind` | Leave it; spends it once judged | 0 |
 | `notebook`, `n`, `Tab` | Open the case notebook | 0 |
 | `locations`, `characters` | Open the notebook at Places or People | 0 |
 | `age <n>` | Set the reading age, 6 to 11 | 0 |
@@ -42,8 +43,8 @@ keypress or tap; then the narrator describes arrival at the start.
 | `quit`, `exit` | Leave the case | — |
 
 At zero turns, the action that spent the last one still resolves; then the game
-moves into the accusation and stays: `back` is refused, and each failure asks
-again.
+moves into the accusation and stays: `back` is refused, and an accusation the
+judge sets aside is followed by the next.
 
 Parsing is strict: an unknown command gets a friendly error and the commands
 possible; `help` always works.
@@ -99,14 +100,29 @@ line of reasoning they serve, which would tell the child which are dead ends.
 
 ## The accusation
 
-The investigator says who did it and why, and the engine decides
-([rule](clue-graph.md#accusation)): naming the true culprit wins only with
-the case to back it, the confession or the culprit's conclusion holding on
-what they found, citing one of it. A lucky guess is not a win.
+An accusation is a conversation between the investigator and the judge. It
+opens with `accuse`, which sets the scene, or with `accuse <who> because
+<why>`, which skips the scene and is its first round. Every line after that
+answers the judge, who weighs everything said in the conversation so far: the
+last person named, and every clue cited in any round.
 
-A game has three accusations. A failed one spends one, encourages, says what
-is wrong or missing without confirming any name, and returns to exploring. The
-third failure loses the case, with a gentle reveal.
+Each round the engine decides ([rule](clue-graph.md#accusation)): naming the
+true culprit wins only with the case to back it, the confession or the
+culprit's conclusion holding on what they found, citing one of it. A lucky
+guess is not a win.
+
+Otherwise the judge argues back and the conversation stays open. The judge says
+plainly what stands against the case (a clue that clears the accused, a
+statement taken back), who it has not ruled out, or what kind of fact it still
+lacks, without confirming any name or saying which clue would fill the gap.
+With nobody named, or nothing from the notebook cited, the judge asks who, or
+what shows it, and judges nothing.
+
+A game has three accusations. One is spent when its conversation closes
+unproven: `back` after a judged round, or the judge's fourth judged round,
+after which the judge sets it aside. A fixed line after each round says where
+the accusation stands. Closing the last one unproven loses the case, with a
+gentle reveal.
 
 ## When a case ends
 

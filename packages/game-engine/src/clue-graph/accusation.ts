@@ -206,7 +206,7 @@ function leadClues(graph: ClueGraphCase, key: string): string[] {
 }
 
 /**
- * The lead a failed accusation points at: of the notebook's leads, the first whose
+ * The lead an unproven round points at: of the notebook's leads, the first whose
  * person or spot holds a clue not yet held on a way to the culprit other than
  * the confession, else the first lead; null when there is none. It names who
  * or where, as every lead does.

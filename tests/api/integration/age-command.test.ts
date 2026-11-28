@@ -57,7 +57,7 @@ describe("changing the reading age mid-game", () => {
   };
 
   describe("the age command", () => {
-    it("sets the profile's age, saves one age_change, and costs no turn", async () => {
+    it("sets the profile's age, saves one age_change, and is not counted", async () => {
       const gameId = await startMockGame(auth);
       await playLine(auth, gameId, "search");
       const before = readStoredSession(gameId);

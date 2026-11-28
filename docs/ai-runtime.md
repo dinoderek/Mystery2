@@ -49,8 +49,9 @@ and answers the titles alone. Nothing caches a line.
 and present tense. Characters speak in first person with brief action beats.
 The narrator alone speaks after a failed accusation or at the ending, which may
 quote a character. Play has no deadline, so no role says time is short or up;
-`graph_ending` is given the action count to say once. A scene may add harmless scenery and manner within its
-role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
+`graph_ending` is given the action count to say once. A scene may add harmless
+scenery and manner within its role's limits
+([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 The reading level always wins.
 
 ## What each role sees

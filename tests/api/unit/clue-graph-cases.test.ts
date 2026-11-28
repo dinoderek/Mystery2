@@ -211,7 +211,7 @@ describe.each(STORIES)("the clue-graph $name accusation cases", async (story) =>
   const graph = readGraph(story.file);
   const accusations = (await loadCasesFrom(story.library)).filter((turnCase) => turnCase.action.type === "accuse");
 
-  it("has a case per kind of accusation, each opened in the scene with turns left", () => {
+  it("has a case per kind of accusation, each opened in the scene", () => {
     expect(new Set(accusations.map((turnCase) => turnCase.group))).toEqual(new Set(ACCUSE_GROUPS));
     for (const turnCase of accusations) {
       expect(turnCase.given.mode, turnCase.id).toBe("accuse");

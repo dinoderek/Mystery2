@@ -282,7 +282,7 @@ const NO_SPOT = "";
 /**
  * The search event to fold, from the narrator's report: the spot the engine
  * resolved, or for words that name no spot, the candidate the narrator chose.
- * Words that name nothing and find nothing search `NO_SPOT`: no clue, a turn spent.
+ * Words that name nothing and find nothing search `NO_SPOT`: no clue, the search counted.
  */
 function searchEvent(
   runtime: TurnRuntime,

@@ -59,11 +59,10 @@ held and not taken back, one of them cited. Opening the accusation reveals
 nothing beyond what the player holds. A failed accusation's reply words the
 kind the engine chose: a flaw (held clearing clues, or retracted statements and
 their speaker; flaws come first), an alternative (naming only the people
-supplied), or a missing fact type, with a lead while turns remain. It reveals
+supplied), or a missing fact type, with its lead when one is set. It reveals
 no unseen clue or truth, never identifies the culprit or confirms the accused
 name (warmth that would read the same for any name confirms nothing), and
-invites more investigation, or, with the turns spent, another
-accusation. The closing scene, win or lose, tells the whole account from
+always invites more investigation. The closing scene, win or lose, tells the whole account from
 `truth.timeline`, the culprit conclusion and `truth.motive`: it cannot spoil,
 but it can still be wrong.
 

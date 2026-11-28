@@ -5,7 +5,7 @@ profile picker, settings and game input are forms; prefer commands to widgets.
 
 ## Menus
 
-Each landing-menu row, case card and session row (`Actions`) is a numbered button,
+Each landing-menu row, case card and session row (showing actions) is a numbered button,
 disabled where it cannot open; `[ BACK ]` is tappable wherever `b` goes back. A
 tap calls its key's function, never a synthetic key event.
 

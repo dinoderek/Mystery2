@@ -61,7 +61,7 @@ function savedTurn(sequence: number, eventType: string, input: string, text: str
   });
 }
 
-/** A line that cost no turn, as `game-get` returns it. */
+/** A line the game did not count, as `game-get` returns it. */
 function savedLine(sequence: number, input: string, answer: string): NarrationEvent {
   return createNarrationEvent({
     sequence,
@@ -81,7 +81,7 @@ function opened(events: NarrationEvent[]) {
   });
 }
 
-describe('resuming a game that holds lines which cost no turn', () => {
+describe('resuming a game that holds lines the game did not count', () => {
   beforeEach(() => {
     invokeMock.mockReset();
     getMock.mockReset();

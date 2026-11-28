@@ -9,7 +9,7 @@
  * It emits a regular `move` event, so everything downstream — the client's page
  * model, `selectLocationConversationHistory`'s "have I been here before" check,
  * the trace tooling — treats it as the arrival it is. Unlike a move it
- * costs no turn and writes no session state: the player has not gone anywhere.
+ * is not counted and writes no session state: the player has not gone anywhere.
  */
 import { GameEnterRequestSchema } from "../../../shared/src/mystery-api-contracts.ts";
 import { AIConfigError } from "../ai-config.ts";

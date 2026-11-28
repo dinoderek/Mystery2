@@ -1,6 +1,6 @@
 // What the player sees, built from a driver's outcomes the way the browser
 // builds it: the lines of the transcript, grouped into pages, with the mode and
-// the turns left after each step. Rendering it as text gives the golden file.
+// the action count after each step. Rendering it as text gives the golden file.
 
 import { INVESTIGATOR_SPEAKER, SYSTEM_SPEAKER } from "../../../../web/src/lib/domain/speaker.ts";
 import { ageUnchangedNote } from "@my2/shared";

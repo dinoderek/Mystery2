@@ -230,11 +230,11 @@ export const GameTurnResponseSchema = z.discriminatedUnion("kind", [
   TurnAgeResponseSchema,
 ]);
 
-// --- lines that cost no turn ---
+// --- lines the game does not count ---
 //
 // A refused line, and `help`, are saved as one event of this type: the line as
 // typed, and the answer the player read as its one narration part. Saving one
-// spends no turn and changes nothing in the session, so a resumed game shows
+// is not counted and changes nothing in the session, so a resumed game shows
 // what the live game showed. Readers that follow what the game master did skip
 // it.
 
@@ -253,7 +253,7 @@ export const NoTurnLinePayloadSchema = z.object({
 //
 // When the profile's age differs from the last one the game recorded, the
 // engine saves one `age_change` before narrating anything: a fixed line, the
-// same for every age, that costs no turn and is no part of what the game
+// same for every age, that is not counted and is no part of what the game
 // master did. Earlier events are never rewritten.
 
 export const AGE_CHANGE_EVENT_TYPE = "age_change";

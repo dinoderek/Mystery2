@@ -217,7 +217,7 @@ describe("game-turn endpoint", () => {
     return SessionTranscriptResponseSchema.parse(await res.json());
   }
 
-  it("saves a refused line and help as lines that cost no turn", async () => {
+  it("saves a refused line and help as lines the game does not count", async () => {
     const gameId = await startGame();
     const before = readStoredSession(gameId);
 
@@ -280,7 +280,7 @@ describe("game-turn endpoint", () => {
     expect(game.state).toMatchObject({ mode: "explore", action_count: 2, location: "loc-living-room" });
   });
 
-  it("lets the player step into the case after a line that costs no turn", async () => {
+  it("lets the player step into the case after a line the game does not count", async () => {
     const gameId = await startGame();
     await turn(gameId, "help");
 

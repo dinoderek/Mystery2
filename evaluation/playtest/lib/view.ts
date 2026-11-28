@@ -1,7 +1,7 @@
 // What the investigator is shown each turn: what a player of the web game can
 // see, and nothing more.
 //
-// The status line (place, people here, turns left) and the notebook's
+// The status line (place, people here, actions taken) and the notebook's
 // sections, built with the web app's own notebook helpers (a clue-graph case
 // adds its leads, and marks a clue taken back or noticed), then the story so
 // far. The blueprint never appears here — only what the game's API hands the

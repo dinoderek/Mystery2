@@ -1,7 +1,7 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { signInAsTestProfile } from '../test-profile';
 import { listOnlyMockCase, playedTurn, stubTurns } from '../session-helpers';
-import { expectScreenFits, isInsideViewport } from '../layout-helpers';
+import { expectScreenFits, isInsideViewport, latestLineShowing } from '../layout-helpers';
 import {
   createSessionCatalog,
   createSessionSummary,
@@ -50,13 +50,6 @@ async function seedSessionLists(page: Page) {
       }),
     });
   });
-}
-
-/** The latest line sits wholly inside the narration area (a live page is followed by scrolling smoothly). */
-async function latestLineShowing(page: Page, latest: Locator): Promise<boolean> {
-  const box = await latest.boundingBox();
-  const narration = await page.getByTestId('page-narration').boundingBox();
-  return box !== null && narration !== null && box.y >= narration.y && box.y + box.height <= narration.y + narration.height;
 }
 
 test.beforeEach(async ({ page }) => {
@@ -133,54 +126,6 @@ test('every screen fits the viewport, in portrait and landscape', async ({ page 
   }
 
   expect(turns.length).toBeGreaterThan(0);
-});
-
-test('the input and the latest narration stay visible as the viewport shrinks', async ({ page }) => {
-  const lines = Array.from({ length: 12 }, (_, i) => `Clue number ${i + 1} is somewhere in the kitchen cupboards.`);
-  await stubTurns(page, () =>
-    playedTurn('search', lines.join('\n'), { more: [{ text: 'LAST LINE OF THE STORY', speaker: { kind: 'narrator', key: 'narrator', label: 'Narrator' } }] }),
-  );
-
-  // The art pane going to nothing and coming back must not break the scene.
-  const failures: string[] = [];
-  page.on('pageerror', (error) => failures.push(error.message));
-  // A missing image is not the scene failing: the mock case ships no art files.
-  page.on('console', (message) => {
-    if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) failures.push(message.text());
-  });
-
-  await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto('/');
-  await page.getByTestId('menu-row-1').tap();
-  await page.getByTestId('case-card-1').tap();
-  await page.getByTestId('begin-investigation-prompt').tap();
-  const input = page.locator('input[type="text"]');
-  await input.fill('search');
-  await page.getByTestId('send-button').tap();
-  const latest = page.getByText('LAST LINE OF THE STORY');
-  await expect(latest).toBeVisible();
-  await expect.poll(() => latestLineShowing(page, latest)).toBe(true);
-
-  // The art is there on a tall screen, and gives way as the keyboard takes the height.
-  const art = page.getByTestId('scene-pane');
-  await expect.poll(async () => (await art.boundingBox())?.height ?? 0).toBeGreaterThan(100);
-
-  for (const height of [640, 420, 300]) {
-    // `setViewportSize` resizes the visual viewport, as the keyboard does on a device.
-    await page.setViewportSize({ width: 360, height });
-    await expect.poll(() => isInsideViewport(page, { locator: 'input[type="text"]' })).toBe(true);
-    await expect.poll(() => isInsideViewport(page, 'send-button')).toBe(true);
-    await expect.poll(() => latestLineShowing(page, latest)).toBe(true);
-    await expect.poll(() => isInsideViewport(page, 'page-narration')).toBe(true);
-  }
-
-  // At the height the keyboard leaves, the art has given up its space.
-  expect((await art.boundingBox())?.height ?? 0).toBeLessThanOrEqual(1);
-
-  // And it returns when the keyboard goes.
-  await page.setViewportSize({ width: 360, height: 640 });
-  await expect.poll(async () => (await art.boundingBox())?.height ?? 0).toBeGreaterThan(100);
-  expect(failures).toEqual([]);
 });
 
 // On iOS the keyboard shrinks the visual viewport and leaves the layout

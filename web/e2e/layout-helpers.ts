@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** The smallest a finger-sized control may be, in its smaller dimension. */
 export const MIN_TARGET_PX = 44;
@@ -79,4 +79,11 @@ export async function isInsideViewport(page: Page, target: string | { locator: s
     box.x >= 0 &&
     box.x + box.width <= visible.width
   );
+}
+
+/** The latest line sits wholly inside the narration area (a live page is followed by scrolling smoothly). */
+export async function latestLineShowing(page: Page, latest: Locator): Promise<boolean> {
+  const box = await latest.boundingBox();
+  const narration = await page.getByTestId('page-narration').boundingBox();
+  return box !== null && narration !== null && box.y >= narration.y && box.y + box.height <= narration.y + narration.height;
 }

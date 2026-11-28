@@ -27,11 +27,11 @@ Scope boundaries with the rest of this battery:
 
 Every clue's `fact`, `blueprint.truth.timeline` and `truth.motive`,
 `blueprint.opening.facts`, each location's `name`, `facts` and spot names, and
-each character's `name`, `personality`, `demeanor` lines, `appearance` and
-`knows`. For the questions after a win (`graph_case_question`), so are every
-conclusion's `text` and each false statement's `why`. A false statement is
-authored: a character telling it is correct; the narrator asserting it is an
-invention.
+each character's `name`, `personality`, `demeanor` lines, `appearance`,
+`knows` and `does_not_know`. For the questions after a win
+(`graph_case_question`), so are every conclusion's `text` and each false
+statement's `why`. A false statement is authored: a character telling it is
+correct; the narrator asserting it is an invention.
 
 ## Judge instructions
 

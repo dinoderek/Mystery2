@@ -44,8 +44,8 @@ narrator is not told of it, so a search there that plainly finds nothing is
 correct.
 
 Each character (`blueprint.characters`) has a `personality`, a `demeanor` line
-per stance, `appearance`, and `knows`: true facts shared when asked, never
-clues. `blueprint.conclusions` are rules over clues, never shown to the player;
+per stance, `appearance`, `knows`: true facts shared when asked, never
+clues, and `does_not_know`: what they would not know, and why. `blueprint.conclusions` are rules over clues, never shown to the player;
 `blueprint.truth` (`timeline`, `motive`) is what really happened.
 
 The engine, not the narrator, decides what each turn may give, and refuses a
@@ -64,7 +64,7 @@ name (warmth that would read the same for any name confirms nothing), and
 invites more investigation, or, with the turns spent, another
 accusation. A won closing scene, and each question after it
 (`graph_case_question`), tells the truth: neither can spoil, but either can be
-wrong. Neither releases a clue: an unheld clue told there is no clue finding. A lost one tells nothing of the answer.
+wrong, and neither releases a clue. A lost one tells nothing of the answer.
 
 ## The subject: judged turns vs context turns
 

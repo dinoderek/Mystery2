@@ -70,12 +70,12 @@ interface CallResult<T> {
 
 /**
  * Runs `call` up to `maxAttempts` times, backing off between tries while the
- * failure is transient. `onRetry` is told which attempt just failed, before the
- * wait, so the screen can say so.
+ * failure is transient. A retry is not the player's business: the server has
+ * logged the failed attempt, and the screen goes on showing the narrator
+ * thinking until an answer or a final failure comes back.
  */
 export async function callWithRetry<T>(
   call: () => Promise<CallResult<T>>,
-  onRetry: (attempt: number) => void,
   maxAttempts = 3,
   wait: (ms: number) => Promise<void> = sleep,
 ): Promise<AttemptResult<T>> {
@@ -90,7 +90,6 @@ export async function callWithRetry<T>(
       return { ok: false, failure: { ...result.failure, exhausted } };
     }
 
-    onRetry(attempt);
     await wait(getBackoffDelayMs(attempt));
   }
 }

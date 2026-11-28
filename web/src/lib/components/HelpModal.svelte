@@ -1,8 +1,9 @@
 <script lang="ts">
   import { gameSessionStore } from "$lib/domain/store.svelte";
 
+  // Escape closes help too: the session page's key handler owns it.
   function close() {
-    gameSessionStore.showHelp = false;
+    gameSessionStore.closeHelp();
   }
 
   function handleBackdropClick(e: MouseEvent) {
@@ -103,7 +104,7 @@
         class="mt-6 min-h-11 w-full border border-t-muted/50 hover:bg-t-muted/10 text-t-primary transition-colors cursor-pointer shrink-0"
         onclick={close}
       >
-        [ CLOSE ]
+        [ CLOSE ]<span class="hidden pointer-fine:inline text-t-muted/60"> (Esc)</span>
       </button>
     </div>
   </div>

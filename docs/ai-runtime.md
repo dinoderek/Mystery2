@@ -38,19 +38,18 @@ reply, from only its supplied material, `graph_ending` the closing scene and
 and `talk_end` closes a conversation. `talk_end` moves nobody; `gm_fabrication`
 reports invented movement.
 
-`one_liner` is played outside a game: `blueprints-list`, asked for lines,
-words every listed case's line in one call, from its first opening fact, at
-the profile's age and the menu line's word budget (`lineBudget`).
-A case left without exactly one line fails the call; the endpoint logs it once
-and answers the titles alone. Nothing caches a line.
+`one_liner`, outside a game, words every listed case's line in one call, from
+its first opening fact, at the profile's age and `lineBudget`. A case without
+exactly one line fails the call; the endpoint logs it once and answers the
+titles alone. Nothing caches a line.
 
 ## Narration style
 
 `buildStyleGuidance` gives the narrator a warm, cozy voice in second person
 and present tense. Characters speak in first person with brief action beats.
-The narrator alone speaks after a failed accusation, at the ending and in the
-answers after it, which may quote a character. A scene may add harmless scenery and manner within its
-role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
+Only the narrator speaks after a failed accusation, at the ending and in the
+answers after it, which may quote a character. A scene may add harmless
+scenery and manner within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 The reading level always wins.
 
 ## What each role sees
@@ -62,8 +61,8 @@ Which case fields reach which role is the "Narration at play" table in
   (`clue-graph/narrator-context.ts`): what a character may say now, and what a
   search can find. What a character knows reaches another only through the
   graph.
-- Only a won closing scene is told the answer, and only the questions after it
-  the whole truth; `assertRoleContextSafety` enforces that for every other role.
+- Only a won closing scene is told the answer, and the questions after it the
+  whole truth (`assertRoleContextSafety`).
 - **A farewell sees only found clues**, as their saved notebook lines, and the
   roster sees identity and looks.
 - **Arrival gets only what an arrival can use.** Each present character comes
@@ -86,6 +85,10 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
 - The parser forgives noise (missing flags default, junk ids drop, doubled
   quote escapes go); the JSON Schema asks for the clean shape, all fields
   required.
+- Narration that leaves a quotation open (`quotesBalanced`), in a role's
+  output or free narration (`checkNarration`), is retried, never repaired:
+  the model says where speech ends, and a quote closed at the end would give
+  the character the narrator's beat.
 - The backend re-checks every reported clue against what the state offered
   (`turn/resolve-clue-graph.ts`): a report not offered, or notebook lines that
   are not exactly the clues that came out, fail the turn before anything is
@@ -145,7 +148,9 @@ Contract, prompt, context and provider changes update its tests.
 
 - Provider calls retry with backoff. A retriable failure, including an output
   that breaks its contract, answers `503` with `details.retriable: true`; the
-  web client owns the retry policy.
+  web client owns the retry policy. The server logs each failed attempt once,
+  with its role and cause (`request.ai_retriable`); the player sees only the
+  narrator thinking until an answer or the final failure.
 - A blueprint that cannot be read or parsed is logged (`blueprint.read_failed`,
   `blueprint.parse_failed`) and treated as missing; a parse failure is
   logged once per version of the file.

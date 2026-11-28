@@ -244,13 +244,18 @@ describe("what a clue-graph narrator is handed", () => {
   const atThorne: ClueGraphEvent[] = [{ type: "move", location: "thorne_garden" }];
   const metThorne: ClueGraphEvent[] = [...atThorne, { type: "talk", character: "thorne" }];
 
-  it("carries what a character knows on every talk, with what each fact points at", () => {
-    const knows = [
-      { fact: graph.characters.thorne.knows[0].fact },
-      { fact: graph.characters.thorne.knows[1].fact, about: "Mr. Thorne's Garden" },
-    ];
-    expect(buildGraphTalkContext(graph, replay(graph, atThorne), "thorne", true).character.knows).toEqual(knows);
-    expect(buildGraphTalkContext(graph, replay(graph, metThorne), "thorne", false).character.knows).toEqual(knows);
+  it("carries what a character knows and does not know on every talk, with what each fact points at", () => {
+    const thorne = graph.characters.thorne;
+    const greeting = buildGraphTalkContext(graph, replay(graph, atThorne), "thorne", true).character;
+    const later = buildGraphTalkContext(graph, replay(graph, metThorne), "thorne", false).character;
+    expect(greeting.knows.slice(0, 2)).toEqual([
+      { fact: thorne.knows[0].fact },
+      { fact: thorne.knows[1].fact, about: "Mr. Thorne's Garden" },
+    ]);
+    expect(greeting.knows.map((known) => known.fact)).toEqual(thorne.knows.map((known) => known.fact));
+    expect(later.knows).toEqual(greeting.knows);
+    expect(greeting.does_not_know).toEqual(thorne.does_not_know);
+    expect(later.does_not_know).toEqual(thorne.does_not_know);
   });
 
   it("carries how a character looks on the first meeting only", () => {

@@ -101,7 +101,12 @@ const DemeanorSchema = z
     "At least one stance needs a demeanor line",
   );
 
-/** A plain true fact a character shares when asked; never a clue. It may point at a place or a person. */
+/**
+ * A plain true fact a character shares when asked, so they can talk about
+ * their world: who they are and their routine, the place, the others as they
+ * see them, and what they did and saw that night short of the clues. Never a
+ * clue. It may point at a place or a person.
+ */
 const KnowsSchema = z
   .object({
     fact: text,
@@ -125,6 +130,8 @@ const CharacterSchema = z
     personality: text,
     demeanor: DemeanorSchema,
     knows: z.array(KnowsSchema),
+    /** What they would plausibly not know, and why, so "I don't know" is in character. */
+    does_not_know: facts(),
     /** What the character looks like, for the narrator and the artwork. */
     appearance: facts(2),
     portrait_image_id: text.optional(),

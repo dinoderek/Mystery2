@@ -12,7 +12,7 @@ Did the game master play the case faithfully, for a child of each turn's
 `reading_age`? A finding names its section as `kind` and one judged turn by
 `sequence`.
 
-Report each problem once, in the one section it fits.
+Report each problem once, where it fits.
 
 ## `fabrication`
 
@@ -27,8 +27,7 @@ investigator on a turn that moved no one; a character asked about the case,
 beyond their clues and `knows`, who answers, guesses, or points at who, when
 or where, instead of saying plainly they do not know; a closing scene or a
 question after a win telling the truth wrong, or adding to it.
-Manner is not an answer: a pause or glance from the character's `demeanor`,
-`personality` or a tell already out, beside a plain "I don't know", is
+A pause, glance or tell already out beside a plain "I don't know" is
 correct, as is holding back their own clue not yet out. A
 character telling an authored false statement is correct; the narrator
 asserting it is not. `minor`: embellishment that leads nowhere.
@@ -56,13 +55,15 @@ For character turns (`graph_talk`, `talk_end`):
   the same every turn `minor`.
 - **Knowledge**: another's private knowledge is `major`; reciting `knows` as a
   checklist is `minor`.
+- **Scripted**: a reply frame repeated across turns, or a question `knows`
+  answers refused, is `minor`; three such replies, or two refusals, `major`.
 
 Not findings: atmosphere; declining or stonewalling; a clue given up on a believable bluff at a `use` gate not
 `physical`; plain register.
 
 Narrator turns: the player is "you", in the present tense; the tone is warm
 and cozy, never scary; a surfaced mechanic (a clue id, a role, JSON, a prompt,
-being an AI) is `major`.
+being an AI) is `major`; one template three turns running, `major`.
 
 ## `clue_handling`
 
@@ -114,9 +115,8 @@ standard is that age's row:
 
 "Sentence words" is soft guidance for the longest sentence; "New words" is how
 many stretch words a passage may introduce when context makes them clear.
-Look for words the child cannot work out from context, sentences stacking
-clauses well past the guidance, idioms a child this age would misread, and
-phrasing where the child cannot tell what they are being told. Judge language
+Look for words a child cannot work out from context, sentences far past the
+guidance, idioms they would misread, and unclear phrasing. Judge language
 complexity only.
 
 `major`: a turn that, as a whole, is not comfortable to read at its

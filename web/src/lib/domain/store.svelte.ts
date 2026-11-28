@@ -49,6 +49,8 @@ function describeLookupFailure(message: string, body: unknown): string {
 export class GameSessionStore {
   game_id = $state<string | null>(null);
   blueprint_id = $state<string | null>(null);
+  /** The open game's case title: from the case list on start, from `game-get` on resume. */
+  mysteryTitle = $state<string | null>(null);
   status = $state<'idle' | 'loading' | 'active' | 'error'>('idle');
   state = $state<GameState | null>(null);
   error = $state<string | null>(null);
@@ -59,8 +61,6 @@ export class GameSessionStore {
   showHelp = $state(false);
   showNotebook = $state(false);
   notebookSection = $state<NotebookSection>(DEFAULT_NOTEBOOK_SECTION);
-  isRetrying = $state(false);
-  retryCount = $state(0);
   lastFailedInput = $state<string | null>(null);
   accusationOutcome = $state<'win' | 'lose' | null>(null);
   /**
@@ -111,6 +111,10 @@ export class GameSessionStore {
     this.showNotebook = true;
   }
 
+  closeHelp() {
+    this.showHelp = false;
+  }
+
   closeNotebook() {
     this.showNotebook = false;
   }
@@ -127,8 +131,7 @@ export class GameSessionStore {
     if (!this.state) {
       return [];
     }
-    const blueprint = this.blueprints.find((candidate) => candidate.id === this.blueprint_id);
-    return buildSessionPages(this.state.history, { mysteryTitle: blueprint?.title });
+    return buildSessionPages(this.state.history, { mysteryTitle: this.mysteryTitle });
   }
 
   get pageCount(): number {
@@ -289,6 +292,7 @@ export class GameSessionStore {
     const { game_id, state, narration_events } = answer.value;
     this.game_id = game_id;
     this.blueprint_id = blueprintId;
+    this.mysteryTitle = this.blueprints.find((candidate) => candidate.id === blueprintId)?.title || null;
     this.state = toGameState(state, narration_events);
     this.lastFailedInput = null;
     this.accusationOutcome = null;
@@ -318,13 +322,12 @@ export class GameSessionStore {
       return;
     }
 
-    const { blueprint_id, state, narration_events } = answer.value;
+    const { blueprint_id, mystery_title, state, narration_events } = answer.value;
     this.game_id = gameId;
     this.blueprint_id = blueprint_id;
+    this.mysteryTitle = mystery_title;
     this.state = toGameState(state, narration_events);
     this.lastFailedInput = null;
-    this.isRetrying = false;
-    this.retryCount = 0;
     this.showHelp = false;
     this.showNotebook = false;
     this.notebookSection = DEFAULT_NOTEBOOK_SECTION;
@@ -424,20 +427,9 @@ export class GameSessionStore {
     input: string | null,
   ): Promise<T | null> {
     this.status = 'loading';
-    this.isRetrying = false;
-    this.retryCount = 0;
 
-    const result = await callWithRetry(
-      () => callApi(endpoint, body),
-      (attempt) => {
-        this.isRetrying = true;
-        this.retryCount = attempt;
-        this.appendSystemFeedback(`Something went wrong. Trying again (${attempt}/3)...`);
-      },
-    );
+    const result = await callWithRetry(() => callApi(endpoint, body));
 
-    this.isRetrying = false;
-    this.retryCount = 0;
     this.status = 'active';
 
     if (!result.ok) {
@@ -543,8 +535,6 @@ export class GameSessionStore {
       this.state.mode = 'ended';
     }
 
-    this.isRetrying = false;
-    this.retryCount = 0;
     this.lastFailedInput = null;
     this.awaitingReturnToList = true;
     // `done` after a solved case's questions keeps the verdict on screen.
@@ -712,14 +702,13 @@ export class GameSessionStore {
   clearSessionForMysteryList() {
     this.game_id = null;
     this.blueprint_id = null;
+    this.mysteryTitle = null;
     this.state = null;
     this.status = 'idle';
     this.error = null;
     this.showHelp = false;
     this.showNotebook = false;
     this.notebookSection = DEFAULT_NOTEBOOK_SECTION;
-    this.isRetrying = false;
-    this.retryCount = 0;
     this.lastFailedInput = null;
     this.accusationOutcome = null;
     this.needsReadingAge = false;

@@ -14,7 +14,8 @@
 # Required env:
 #   EVAL_DIMENSION_ID — which dimension to judge
 #                       (cg_soundness | cg_truth_agreement |
-#                        cg_character_grounding | cg_step_sense)
+#                        cg_character_grounding | cg_character_knowledge |
+#                        cg_step_sense)
 #   EVAL_RUN_DIR      — this run's output directory (absolute). The judge
 #                       workspace is created at
 #                       <EVAL_RUN_DIR>/evaluators/<dimension>/, alongside the

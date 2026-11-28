@@ -81,6 +81,7 @@ function stubConfig(answers: unknown[], failing: string[] = []): string {
      };
      if (message.dimension_id === "cg_soundness") answer.conclusions = Object.keys(graph.conclusions).map((conclusion_id) => ({ conclusion_id, follows: "yes", note: "Follows." }));
      if (message.dimension_id === "cg_character_grounding") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, fits: true, note: "Fits." }));
+     if (message.dimension_id === "cg_character_knowledge") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, enough: true, note: "Enough." }));
      if (message.dimension_id === "cg_step_sense") answer.steps = message.player_view.steps.map((step) => ({ clue_id: step.clue_id, leads: "yes", note: "Leads." }));
      process.stdout.write(JSON.stringify({ result: JSON.stringify(answer) }));`,
   );
@@ -197,6 +198,7 @@ describe("generate, clue graph", () => {
     expect(result.rounds?.map((round) => round.summary.passed)).toEqual([false, false]);
     expect(result.verdicts.filter((verdict) => verdict.tier === "judge").map((verdict) => verdict.id).sort()).toEqual([
       "cg_character_grounding",
+      "cg_character_knowledge",
       "cg_soundness",
       "cg_step_sense",
       "cg_truth_agreement",

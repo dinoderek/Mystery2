@@ -18,7 +18,12 @@ import { fileURLToPath } from "node:url";
 
 export interface Break {
   /** The judge the break is for. */
-  judge: "cg_soundness" | "cg_truth_agreement" | "cg_character_grounding" | "cg_step_sense";
+  judge:
+    | "cg_soundness"
+    | "cg_truth_agreement"
+    | "cg_character_grounding"
+    | "cg_character_knowledge"
+    | "cg_step_sense";
   at: readonly (string | number)[];
   value: unknown;
   /** What is now wrong, for a reader of the judge's verdict. */
@@ -49,6 +54,12 @@ export const CLUE_GRAPH_BREAKS: Readonly<Record<string, readonly Break[]>> = {
       what: "The culprit's personality forbids what he did: he panicked, hid the crown and blamed Nina.",
     },
     {
+      judge: "cg_character_knowledge",
+      at: ["characters", "sam", "knows"],
+      value: [{ fact: "Sam is Nina's best friend.", points_at: { character: "nina" } }],
+      what: "Sam knows only that he is Nina's best friend: he cannot talk about himself, the school, the others or his lunchtime.",
+    },
+    {
       judge: "cg_step_sense",
       at: ["clues", "pike_roof", "fact"],
       value: "Mr. Pike says he has been up on the bike-shed roof since twelve, mending the felt.",
@@ -64,17 +75,24 @@ export const CLUE_GRAPH_BREAKS: Readonly<Record<string, readonly Break[]>> = {
     },
     {
       judge: "cg_truth_agreement",
-      at: ["characters", "hale", "knows", 3],
-      value: {
-        fact: "Ms. Hale took Toby off the last watering shifts after he forgot to lock up on Monday, and told him not to go in without a grown-up. Toby shouted, 'She's MY pumpkin!'",
-      },
-      what: "Ms. Hale shares, whenever asked, the fact of her gated clue clue_hale_toby_upset, which is also the whole of the motive conclusion.",
+      at: ["clues", "dobbs_rounds", "fact"],
+      value:
+        "Mr. Dobbs says that on his eight o'clock rounds he shone his torch into the greenhouse. Bertha was already smashed to pieces, and the door was locked.",
+      what: "A true statement has Bertha smashed at eight; the timeline has her whole at eight and smashed at about 8:50.",
     },
     {
       judge: "cg_character_grounding",
       at: ["characters", "thorne", "appearance", 1],
       value: "He wears small, neat clogs, and has never owned a pair of boots.",
       what: "Mr. Thorne's appearance contradicts the huge boot prints he left, which he admits are his.",
+    },
+    {
+      judge: "cg_character_knowledge",
+      at: ["characters", "hale", "knows", 3],
+      value: {
+        fact: "Ms. Hale took Toby off the last watering shifts after he forgot to lock up on Monday, and told him not to go in without a grown-up. Toby shouted, 'She's MY pumpkin!'",
+      },
+      what: "Ms. Hale shares, whenever asked, the fact of her gated clue clue_hale_toby_upset, which is also the whole of the motive conclusion.",
     },
     {
       judge: "cg_step_sense",

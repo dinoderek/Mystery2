@@ -104,6 +104,26 @@ describe("narrate", () => {
     });
   });
 
+  it("refuses an arrival that leaves a quotation open, as a retriable invalid output logged once", async () => {
+    const { runtime, log } = runtimeWith({
+      generateNarration: vi.fn().mockResolvedValue('Alice waves. "Come in, the kettle is on. She smiles.'),
+    });
+
+    const failure = await narrate(runtime, "move", "prompt").catch((e: unknown) => e);
+
+    expect(failure).toBeInstanceOf(RetriableAIError);
+    expect(failure).toMatchObject({ details: { code: "AI_INVALID_OUTPUT" } });
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(log).toHaveBeenCalledWith(
+      "request.ai_retriable",
+      expect.objectContaining({
+        action: "move",
+        code: "AI_INVALID_OUTPUT",
+        error: "AI output validation failed: narration leaves a quotation unclosed",
+      }),
+    );
+  });
+
   it("passes on any other failure without logging it as retriable", async () => {
     const failure = new Error("bug");
     const { runtime, log } = runtimeWith({
@@ -174,11 +194,11 @@ describe("askRole", () => {
     );
   });
 
-  it("turns an output that did not parse into a retriable invalid-output failure", async () => {
+  it("turns an output that did not parse into a retriable invalid-output failure, logged once with its cause", async () => {
     const { runtime, log } = runtimeWith({
       generateRoleOutput: vi
         .fn()
-        .mockRejectedValue(new SyntaxError("bad json")),
+        .mockRejectedValue(new Error("OpenRouter returned non-JSON payload for graph_search")),
     });
 
     const failure = await askRole(runtime, "search", request).catch(
@@ -190,9 +210,15 @@ describe("askRole", () => {
       message: "AI output validation failed",
       details: { code: "AI_INVALID_OUTPUT" },
     });
+    expect(log).toHaveBeenCalledTimes(1);
     expect(log).toHaveBeenCalledWith(
       "request.ai_retriable",
-      expect.objectContaining({ code: "AI_INVALID_OUTPUT", action: "search" }),
+      expect.objectContaining({
+        code: "AI_INVALID_OUTPUT",
+        action: "search",
+        role: request.role,
+        cause: "OpenRouter returned non-JSON payload for graph_search",
+      }),
     );
   });
 });

@@ -334,7 +334,7 @@ describe('a turn that fails', () => {
     expect(store.lastFailedInput).toBeNull();
   });
 
-  it('retries a transient failure, then plays the turn', async () => {
+  it('retries a transient failure out of sight, then plays the turn', async () => {
     vi.useFakeTimers();
     try {
       const store = createStore();
@@ -342,12 +342,16 @@ describe('a turn that fails', () => {
       answer(createTurnPlayedResponse());
 
       const pending = store.submitInput('search');
+      // Waiting to retry, the screen still shows the narrator thinking.
+      await vi.advanceTimersByTimeAsync(0);
+      expect(invokeMock).toHaveBeenCalledTimes(1);
+      expect(store.status).toBe('loading');
       await vi.runAllTimersAsync();
       await pending;
 
       expect(invokeMock).toHaveBeenCalledTimes(2);
-      expect(store.state?.history.some((entry) => entry.narration_parts[0].text.includes('Trying again (1/3)'))).toBe(true);
-      expect(store.isRetrying).toBe(false);
+      expect(typesOf(store.state?.history)).not.toContain('system_response');
+      expect(typesOf(store.state?.history)).not.toContain('error');
       expect(store.state?.time_remaining).toBe(9);
     } finally {
       vi.useRealTimers();

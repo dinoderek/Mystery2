@@ -136,12 +136,6 @@
       [ <span class="pointer-fine:hidden">TAP</span><span class="hidden pointer-fine:inline">PRESS ANY KEY</span> TO BEGIN ]
     </button>
   {:else}
-    {#if gameSessionStore.isRetrying}
-      <div class="mb-2 text-xs text-t-warning" data-testid="retry-indicator">
-        Retrying request ({gameSessionStore.retryCount}/3)...
-      </div>
-    {/if}
-
     {#if gameSessionStore.askingAboutCase}
       <div class="mb-2">{@render endState()}</div>
     {/if}

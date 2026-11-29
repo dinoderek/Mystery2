@@ -1,8 +1,8 @@
 # Shared game-master judges
 
-These judges ask whether the AI **game master** honored the case. That
-question does not depend on how the narration was produced, so the briefs and
-schemas live here, outside both harnesses. Each harness projects its own
+These judges ask whether the AI **game master** honored the case, however
+the narration was produced, so their briefs and schemas live here, outside
+both harnesses. Each harness projects its own
 data into one shared subject, and sends the clue-graph case itself as
 `blueprint` (`judgedCase` in `index.ts`):
 
@@ -26,7 +26,8 @@ boundaries so no defect is reported twice. The preamble
 (`prompts/judge-system.md`) states the clue graph's rules once
 ([`docs/clue-graph.md`](../../docs/clue-graph.md)); each brief adds its own,
 and the candidate `gm_broad` holds them all, one section per finding kind.
-The open candidate `gm_open` has its own short preamble and a free-text `kind`.
+The open candidates `gm_open`, `cg_open_solver` and `cg_open_editor` (case
+judges) each have their own short preamble and a free-text `kind`.
 Each judge must keep catching the known faults in the narration break library,
 [`breaks/README.md`](breaks/README.md).
 

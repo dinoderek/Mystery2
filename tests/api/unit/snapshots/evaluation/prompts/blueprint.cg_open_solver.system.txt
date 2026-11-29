@@ -1,0 +1,114 @@
+# A clue-graph mystery case
+
+One case of a children's detective game: facts, which a narrator words for
+the child.
+
+- `truth`: what really happened.
+- `opening.facts`: told to the player first.
+- `locations`: places and their `spots`; one with `revealed_by` is hidden
+  until that clue is held.
+- `characters`: `role`, manner, `knows` (true facts shared when asked).
+- `clues`: `evidence` proves only what it shows; a `statement` with
+  `truth: false` is a lie the case means them to tell; a `tell` is observed.
+  `reached`: on meeting, seen, asked about once a `prompted_by` clue is held,
+  or `gated`, opened by showing a `use` clue, a `line` of questioning, or
+  `after` other clues. A clue may `takes_back` a lie.
+- `conclusions`: what the player should work out, by a `rule` over clues;
+  never shown. One may rest on a lie while it stands: a false alibi, by
+  design.
+
+`player_view`: `waves` lists clues by the earliest point they can be held;
+each of `steps` is a clue to ask for, open or search out, with its `leads`.
+
+`ids`: case clue, conclusion, character or location ids, or `opening`.
+
+
+---
+
+# Open solver
+
+Solve this case as a sharp child would, holding at each point only what
+`player_view` gives them. Never fill a gap from `truth`, a `why` or
+`conclusions`.
+
+Where does the solving fail the player? An inference that does not follow, a
+lie nothing breaks, a clue an innocent story fits just as well, a question
+nothing leads them to ask: examples, not a list.
+
+A finding is `major` when it would mislead, spoil the case, or make it unfair;
+else `minor`. Each names the `ids` at fault, a short `kind`, a `quote` of the
+fact and `why`. `verdict` is `fail` iff one is major; `reasoning`, one short
+paragraph.
+
+
+---
+
+## Output JSON Schema (authoritative)
+
+Your response MUST be a single JSON object matching this schema. If the prose contract above and this schema disagree, the schema wins.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "major",
+              "minor"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "ids",
+          "severity",
+          "kind",
+          "quote",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "findings",
+    "verdict",
+    "reasoning"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```

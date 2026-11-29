@@ -102,7 +102,8 @@ export type RegistryEntry = CheckEntry | JudgeEntry;
 
 const DIMENSIONS = "evaluation/dimensions";
 const JUDGES = "evaluation/judges";
-const CLUE_GRAPH_PREAMBLE = "evaluation/prompts/clue-graph-judge-system.md";
+const PROMPTS = "evaluation/prompts";
+const CLUE_GRAPH_PREAMBLE = `${PROMPTS}/clue-graph-judge-system.md`;
 const GAME_MASTER_PREAMBLE = "evaluation/judges/prompts/judge-system.md";
 const OPEN_GAME_MASTER_PREAMBLE = "evaluation/judges/prompts/gm-open-system.md";
 
@@ -145,8 +146,11 @@ function candidateJudge(id: string, subjects: readonly SubjectKind[], preamble: 
   };
 }
 
+/** What sets one clue-graph judge apart: its id checks, the player's view, and, for a candidate, the flag and its own preamble. */
+type ClueGraphOptions = Pick<JudgeEntry, "idChecks" | "playerView" | "candidate"> & { preamble?: string };
+
 /** A judge of a clue-graph case: each finding is `major` or `minor`, and it fails on a major one. */
-function clueGraphJudge(id: string, extra: Pick<JudgeEntry, "idChecks" | "playerView"> = {}): JudgeEntry {
+function clueGraphJudge(id: string, { preamble = CLUE_GRAPH_PREAMBLE, ...extra }: ClueGraphOptions = {}): JudgeEntry {
   const slug = id.replaceAll("_", "-");
   return {
     type: "judge",
@@ -156,12 +160,22 @@ function clueGraphJudge(id: string, extra: Pick<JudgeEntry, "idChecks" | "player
       kind: "files",
       brief: `${DIMENSIONS}/${slug}.md`,
       schema: `${DIMENSIONS}/${slug}.schema.ts`,
-      preamble: CLUE_GRAPH_PREAMBLE,
+      preamble,
     },
     verdict: "major_findings",
     format: "clue_graph",
     ...extra,
   };
+}
+
+/** An open clue-graph candidate: a stance, not a checklist, on its own preamble beside the battery's. */
+function openClueGraphJudge(id: string, extra: Pick<JudgeEntry, "playerView"> = {}): JudgeEntry {
+  return clueGraphJudge(id, {
+    candidate: true,
+    preamble: `${PROMPTS}/${id.replaceAll("_", "-")}-system.md`,
+    idChecks: [CASE_FINDING_IDS],
+    ...extra,
+  });
 }
 
 function gameCheck(id: string, context?: Readonly<Record<string, unknown>>): CheckEntry {
@@ -269,6 +283,8 @@ export const REGISTRY: readonly RegistryEntry[] = [
 
   candidateJudge("gm_broad", ["game", "turn"], GAME_MASTER_PREAMBLE),
   candidateJudge("gm_open", ["game", "turn"], OPEN_GAME_MASTER_PREAMBLE),
+  openClueGraphJudge("cg_open_solver", { playerView: true }),
+  openClueGraphJudge("cg_open_editor"),
 ];
 
 export function isSubjectKind(value: unknown): value is SubjectKind {

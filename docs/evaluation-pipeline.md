@@ -85,11 +85,11 @@ kind each applies to (`blueprint`, `game`, `turn`). A
 `candidate` judge runs only when named.
 
 A case judge is two files and a registry entry. The brief,
-`evaluation/dimensions/<id>.md` (underscores become hyphens), states the
-judge's questions. The Zod schema,
-`<id>.schema.ts`, is appended to the prompt as JSON Schema and validates the
-answer; it wins over the brief. The entry gives the verdict rule and
-`idChecks`, the case ids the answer may cite.
+`evaluation/dimensions/<id>.md` (underscores become hyphens), asks its
+questions. The Zod schema, `<id>.schema.ts`, is appended as JSON Schema and
+validates the answer; it wins over the brief. The entry gives the verdict
+rule, `idChecks` (the case ids the answer may cite) and, for a candidate, its
+own preamble.
 
 ## Deliberately not done yet
 

@@ -14,9 +14,11 @@ import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { z } from "zod";
 
+import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import { COMMANDS } from "../../../evaluation/commands.ts";
 import { runEval } from "../../../evaluation/core/dispatch.ts";
 import { loadJudge } from "../../../evaluation/core/judge-loader.ts";
+import { validateJudgeAnswer } from "../../../evaluation/core/judge-output.ts";
 import { getJudgeEntry, judgesFor, REGISTRY, SUBJECT_KINDS } from "../../../evaluation/core/registry.ts";
 import { readResult } from "../../../evaluation/core/result.ts";
 import type { Result, Verdict } from "../../../evaluation/core/result.ts";
@@ -40,6 +42,9 @@ const FREE_KIND = "named the culprit early";
 function kindOf(id: string): string {
   return CANDIDATE_KINDS[id]?.[0] ?? FREE_KIND;
 }
+
+/** The open case candidates: a stance each, whose findings name a free-text kind. */
+const OPEN_CASE_CANDIDATES = ["cg_open_solver", "cg_open_editor"];
 
 let dir = "";
 let out: string[] = [];
@@ -117,10 +122,10 @@ describe("the default battery", () => {
       judgesFor(subject, { candidates: true })
         .map((j) => j.id)
         .filter((id) => !judgesFor(subject).some((j) => j.id === id));
-    expect(named("blueprint")).toEqual([]);
+    expect(named("blueprint")).toEqual(OPEN_CASE_CANDIDATES);
     expect(named("game")).toEqual(["gm_broad", "gm_open"]);
     expect(named("turn")).toEqual(["gm_broad", "gm_open"]);
-    for (const id of CANDIDATES) {
+    for (const id of [...CANDIDATES, ...OPEN_CASE_CANDIDATES]) {
       expect(getJudgeEntry(id)).toMatchObject({ candidate: true, verdict: "major_findings" });
     }
   });
@@ -185,7 +190,7 @@ describe("a candidate named on its command", () => {
     expect(out.join("\n")).toMatch(/--judges takes game judge ids from: .*gm_broad, gm_open \(not: cg_soundness\)/);
     const blueprint = ["judge", "blueprint", path.join(dir, "blueprint.json")];
     expect(await refused([...blueprint, "--judges", "gm_broad"])).toBe(1);
-    expect(out.join("\n")).toMatch(/--judges needs judge ids from: .*cg_step_sense \(got gm_broad\)/);
+    expect(out.join("\n")).toMatch(/--judges needs judge ids from: .*cg_step_sense.*cg_open_editor \(got gm_broad\)/);
   });
 });
 
@@ -194,6 +199,56 @@ describe("the candidates' schemas", () => {
     const { schema } = await loadJudge(id);
     const kindEnum = (schema as z.AnyZodObject).shape.findings.element.shape.kind as z.ZodEnum<[string, ...string[]]>;
     expect([...kindEnum.options].sort()).toEqual([...CANDIDATE_KINDS[id]].sort());
+  });
+});
+
+describe("the open case candidates", () => {
+  const greenhouse = validateClueGraph(
+    JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "blueprints", "clue-graph", "greenhouse-prizewinner.json"), "utf8")),
+  );
+  const finding = { ids: ["clue_boot_prints", "opening"], severity: "major", kind: "a clue an innocent story fits", quote: "q", why: "w" };
+
+  it("are blueprint candidates on their own preambles, and only the solver is sent the player's view", () => {
+    for (const id of OPEN_CASE_CANDIDATES) {
+      const entry = getJudgeEntry(id);
+      expect(entry).toMatchObject({
+        subjects: ["blueprint"],
+        verdict: "major_findings",
+        format: "clue_graph",
+        candidate: true,
+        prompt: { preamble: `evaluation/prompts/${id.replaceAll("_", "-")}-system.md` },
+        idChecks: [{ kind: "ref", at: "findings[].ids[]", set: "case_ids" }],
+      });
+      expect(entry.playerView === true, id).toBe(id === "cg_open_solver");
+    }
+  });
+
+  it.each(OPEN_CASE_CANDIDATES)("%s takes a free-text kind and case ids, with no list to cover", async (id) => {
+    const definition = await loadJudge(id);
+    const answer = { findings: [finding, { ...finding, ids: ["toby"], severity: "minor", kind: "thin" }], verdict: "fail", reasoning: "r" };
+    expect(validateJudgeAnswer(definition, answer, greenhouse)).toEqual({ ok: true, data: answer });
+    expect(validateJudgeAnswer(definition, { findings: [], verdict: "pass", reasoning: "r" }, greenhouse)).toMatchObject({ ok: true });
+  });
+
+  it.each(OPEN_CASE_CANDIDATES)("%s refuses an id not in the case, a finding with no ids or kind, and a stray field", async (id) => {
+    const definition = await loadJudge(id);
+    const answer = (f: Record<string, unknown>) => ({ findings: [f], verdict: "fail", reasoning: "r" });
+    const madeUp = validateJudgeAnswer(definition, answer({ ...finding, ids: ["no_such_clue"] }), greenhouse);
+    expect(madeUp).toMatchObject({ ok: false, stage: "ids" });
+    expect((madeUp as { messages: string[] }).messages.join("\n")).toMatch(/no_such_clue/);
+    for (const bad of [{ ...finding, ids: [] }, { ...finding, kind: "" }, { ...finding, explanation: "x" }]) {
+      expect(validateJudgeAnswer(definition, answer(bad), greenhouse)).toMatchObject({ ok: false, stage: "shape" });
+    }
+  });
+
+  it.each(OPEN_CASE_CANDIDATES)("%s runs on judge-stub when named, and fails on a major finding whatever it says", async (id) => {
+    vi.stubEnv("RUNTIME_JUDGE_STUB_VERDICT", JSON.stringify({ findings: [finding], verdict: "pass", reasoning: "r" }));
+    const { code, result } = await judge("blueprint", ["--judges", id]);
+    expect(code).toBe(2);
+    const verdict = result.verdicts.find((v) => v.id === id) as Verdict;
+    expect(verdict.status).toBe("fail");
+    expect(verdict.details).toMatchObject({ major_count: 1, model_verdict: "pass", verdict_disagreement: true });
+    expect(result.verdicts.filter((v) => v.tier === "judge" && v.id !== id).every((v) => v.status === "skipped")).toBe(true);
   });
 });
 

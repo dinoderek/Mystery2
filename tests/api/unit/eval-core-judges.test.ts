@@ -96,6 +96,8 @@ describe("registry entries", () => {
       "age_appropriate_turn",
       "gm_broad",
       "gm_open",
+      "cg_open_solver",
+      "cg_open_editor",
     ]);
   });
 

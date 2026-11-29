@@ -59,6 +59,8 @@ const CASE_JUDGES = [
   "cg_character_knowledge",
   "cg_step_sense",
 ];
+/** The open case candidates, named on `judge blueprint` apart from the case judges. */
+const CASE_CANDIDATES = ["cg_open_solver", "cg_open_editor"];
 const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler"];
 // Candidates run only when named, so each harness runs them apart from its default battery.
 const GM_CANDIDATES = ["gm_broad", "gm_open"];
@@ -73,9 +75,17 @@ const PROMPT_IDS = [
   "runtime-clue-graph-accusation.gm_spoiler",
   "runtime-clue-graph-accusation.report",
   "runtime-clue-graph-accusation.reply",
-  ...CASE_JUDGES.map((id) => `blueprint.${id}`),
+  ...[...CASE_JUDGES, ...CASE_CANDIDATES].map((id) => `blueprint.${id}`),
 ];
-const VERDICT_NAMES = ["trace-clue-graph", "runtime-clue-graph", "playtest-judging", "candidates", "blueprint-clue-graph", "runtime-clue-graph-accusation"];
+const VERDICT_NAMES = [
+  "trace-clue-graph",
+  "runtime-clue-graph",
+  "playtest-judging",
+  "candidates",
+  "blueprint-clue-graph",
+  "blueprint-candidates",
+  "runtime-clue-graph-accusation",
+];
 
 type Json = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -365,9 +375,13 @@ async function runClueGraphAccusation(answersFile: string) {
   }
 }
 
-/** `judge blueprint` on the greenhouse case: its check, and the four judges a clue-graph case gets. */
-async function runClueGraphBlueprint(answersFile: string) {
-  const dir = path.join(scratch, "blueprint-clue-graph");
+/**
+ * `judge blueprint` on the greenhouse case, once as it runs by default (its
+ * check and the case judges) and once naming the open candidates, which run
+ * only when named. `verdictName` is the verdict set it is stored as.
+ */
+async function runClueGraphBlueprint(answersFile: string, verdictName: string, judges: string[], named: string[] = []) {
+  const dir = path.join(scratch, verdictName);
   const caseFile = path.join(dir, "greenhouse-prizewinner.json");
   const config = path.join(dir, "config.json");
   fs.mkdirSync(dir, { recursive: true });
@@ -377,11 +391,12 @@ async function runClueGraphBlueprint(answersFile: string) {
     JSON.stringify({ "blueprint-judge": stubBinding(answersFile, "blueprint.{id}", path.join(scratch, "captured-case")) }),
   );
   const outputRoot = path.join(dir, "out");
+  const selection = named.length > 0 ? ["--judges", named.join(",")] : [];
   const result = (await runForResult(
-    ["dev", "eval", "judge", "blueprint", caseFile, "--config", config, "--output-root", outputRoot, "--quiet"],
+    ["dev", "eval", "judge", "blueprint", caseFile, ...selection, "--config", config, "--output-root", outputRoot, "--quiet"],
     outputRoot,
   )) as Result;
-  verdicts.set("blueprint-clue-graph", {
+  verdicts.set(verdictName, {
     verdicts: result.verdicts.map((verdict) => ({
       id: verdict.id,
       tier: verdict.tier,
@@ -392,7 +407,7 @@ async function runClueGraphBlueprint(answersFile: string) {
     summary: result.summary,
     run_error: result.run_error,
   });
-  for (const id of CASE_JUDGES) prompts.set(`blueprint.${id}`, capturedPrompt(`blueprint.${id}`, "captured-case"));
+  for (const id of judges) prompts.set(`blueprint.${id}`, capturedPrompt(`blueprint.${id}`, "captured-case"));
 }
 
 /** A judge's verdict as the candidate snapshot records it: what it reached and from which findings. */
@@ -515,7 +530,8 @@ beforeAll(async () => {
     runCandidates(answersFile),
     runClueGraphHarnesses(answersFile),
     runClueGraphAccusation(answersFile),
-    runClueGraphBlueprint(answersFile),
+    runClueGraphBlueprint(answersFile, "blueprint-clue-graph", CASE_JUDGES),
+    runClueGraphBlueprint(answersFile, "blueprint-candidates", CASE_CANDIDATES, CASE_CANDIDATES),
   ]);
   await composeInvestigatorPrompts();
   snapshot = promptSnapshot(prompts);
@@ -619,6 +635,23 @@ describe("what the game-master judges are sent", () => {
       expect(RETIRED_SUBJECT_FIELDS.filter((field) => field in turn), `turn ${turn.sequence}`).toEqual([]);
     }
     expect(user).not.toMatch(/format_guidance|recorded_use|revealed_off_script/);
+  });
+});
+
+// What the open case candidates are sent, held apart from the stored bytes:
+// each its own short preamble, never the case judges', and the player's view
+// only for the solver.
+describe("what the open case candidates are sent", () => {
+  it.each(CASE_CANDIDATES)("%s is its brief on its own preamble, sent the case", async (id) => {
+    const parts = prompts.get(`blueprint.${id}`);
+    if (!parts) throw new Error(`blueprint.${id} was not composed`);
+    const definition = await loadJudge(id);
+    expect(definition.entry.prompt).toMatchObject({ preamble: `evaluation/prompts/${id.replaceAll("_", "-")}-system.md` });
+    expect(parts.system.startsWith(`${definition.preamble}\n\n---\n\n${definition.text}`)).toBe(true);
+    expect(parts.system).not.toContain("Clue-graph case evaluator");
+    const message = JSON.parse(parts.user);
+    expect(Object.keys(message)).toEqual(["dimension_id", "context", "case", ...(id === "cg_open_solver" ? ["player_view"] : [])]);
+    expect(message.case).toEqual(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "blueprints", "clue-graph", "greenhouse-prizewinner.json"), "utf8")));
   });
 });
 

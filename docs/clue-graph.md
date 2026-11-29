@@ -147,9 +147,9 @@ leads avoid the culprit. Replies never confirm names. Won endings
 
 A character answers from their own life. Talk and search may invent what
 contradicts nothing, misleads nobody and plays no part in the mystery, as
-lore; other scenes, only scenery and manner. Who, when and where are never
-invented; "I didn't see" is said only when true. A clue that comes out is
-told whole in narration and notebook.
+lore; other scenes, only scenery and manner. Earlier narration stays. Who,
+when and where are never invented, nor "I didn't see" unless true. A clue
+that comes out is told whole in narration and notebook.
 
 Talk is generous on wording, strict on deeds; a clue shown and dodged opens
 on a follow-up. Cases:

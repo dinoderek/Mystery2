@@ -3,6 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { FAULT_IDS } from "../../../evaluation/blueprint/breaks.ts";
+import { findEntry } from "../../../evaluation/core/registry.ts";
+import { NARRATION_BREAKS_DIR } from "../../../evaluation/judges/breaks.ts";
+
 // The open-judge scorecard is a report someone reruns: it must hold a
 // recommendation for each candidate, and every command it lists must still be
 // one the CLI accepts, so a rerun does not stop on a renamed flag.
@@ -46,12 +50,22 @@ describe("the open-judge scorecard", () => {
 
   it("holds one recommendation per candidate: replace, or the fault types it misses", () => {
     const text = scorecard();
+    // A miss is named by a blueprint fault id, or by a narration entry, which has none.
+    const entries = fs
+      .readdirSync(path.join(ROOT, NARRATION_BREAKS_DIR))
+      .filter((file) => file.endsWith(".json"))
+      .map((file) => path.basename(file, ".json"));
+    const known = new Set<string>([...FAULT_IDS, ...entries]);
     for (const id of CANDIDATES) {
       const lines = text.split("\n").filter((line) => line.startsWith(`Recommendation for \`${id}\`:`));
       expect(lines, id).toHaveLength(1);
       const verdict = lines[0].slice(`Recommendation for \`${id}\`:`.length).trim();
+      if (verdict === "replace.") continue;
       const missed = /^keep the battery; it misses (.+)\.$/.exec(verdict);
-      expect(verdict === "replace." || (missed !== null && missed[1].trim().length > 0), verdict).toBe(true);
+      expect(missed, verdict).not.toBeNull();
+      const ids = missed?.[1].match(/\b[a-z]+(?:-[a-z]+)+\b/g) ?? [];
+      expect(ids.length, verdict).toBeGreaterThan(0);
+      for (const named of ids) expect(known.has(named), `${id}: ${named}`).toBe(true);
     }
   });
 
@@ -67,6 +81,9 @@ describe("the open-judge scorecard", () => {
       if (!known.has(key)) known.set(key, helpFlags(words));
       for (const flag of command.match(/(?<=\s)--[a-z][a-z-]*/g) ?? []) {
         expect(known.get(key)?.has(flag), `${command}: ${flag}`).toBe(true);
+      }
+      for (const [, judges] of command.matchAll(/--(?:judge-as|judges) (\S+)/g)) {
+        for (const judge of judges.split(",")) expect(findEntry(judge)?.type, `${command}: ${judge}`).toBe("judge");
       }
     }
   });

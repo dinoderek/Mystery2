@@ -16,7 +16,7 @@ A report, not an owning doc: the libraries are described in
 | Entries caught in every sample | 8/14 | 5/14 | 33/33 | 21/33 | 24/33 |
 | Catches, all samples | 24/42 | 22/42 | 99/99 | 76/99 | 78/99 |
 | Clean samples with a false alarm | 0/3 | 0/3 | 6/15 | 6/15 | 12/15 |
-| Fair reference findings found | 13/13 | 6/13 (46%) | 11/11 | 0/11 | 0/11 |
+| Fair reference findings found | 12/12 | 6/12 (50%) | 11/11 | 0/11 | 0/11 |
 | Library: calls, call time, cost | 54, 15m05s, $9.34 | 45, 17m58s, $2.44 | 174, 133m47s, $53.63 | 114, 110m57s, $42.05 | 114, 104m02s, $37.81 |
 | Played games or cases: calls, time, cost | 24, 8m27s, $2.66 | 6, 3m06s, $0.80 | 30, 19m56s, $7.59 | 6, 6m12s, $2.00 | 6, 5m55s, $1.81 |
 
@@ -27,7 +27,7 @@ the `judge breaks` output; played-game totals sum `call.duration_ms` and
 `call.cost_usd` over the run folders' `result.json`, since `judge game` and
 `judge blueprint` print no cost.
 
-Recommendation for `gm_open`: keep the battery; it misses spot-wording-leaks, teacher-afraid-dont-know, ending-tells-it-wrong and jack-forgets-the-lark (0 of 3), guard-greeting-unsaid, guard-refuses-oscar and oscar-says-his-tell (1 of 3), catch-shut and jack-toast-deflection (2 of 3), and on the games the kinds scripted, tell, premature, unrecorded and the catch contradiction.
+Recommendation for `gm_open`: keep the battery; it misses spot-wording-leaks, teacher-afraid-dont-know, ending-tells-it-wrong and jack-forgets-the-lark (0 of 3), guard-greeting-unsaid, guard-refuses-oscar and oscar-says-his-tell (1 of 3), catch-shut and jack-toast-deflection (2 of 3), and on the games the kinds scripted, tell, unrecorded and the catch contradiction.
 
 Recommendation for `cg_open_solver`: keep the battery; it misses thin-character, gate-off-the-lie, innocent-explanation-open, knows-leaks-held-back, unled-question, narrow-trigger and undated-evidence, and on the cases the kinds thin and retraction_does_not_contradict.
 
@@ -41,9 +41,9 @@ their 3 (14 of 18 catches to 9), raises no false alarm, finds 5 of their 6
 fair references, and costs $0.80 on the games to their $1.20. On the played
 games it raised 4 unfair major findings to their 1 (G13). It cannot
 replace `gm_roleplay` (it misses all four fair roleplay references) or
-`gm_clue_discipline` (1 of 3). Neither case candidate can replace a `cg_*`
+`gm_clue_discipline` (1 of 2). Neither case candidate can replace a `cg_*`
 judge. Both catch every `cg_character_grounding` entry, but raise more false
-alarms than it (6 and 12 clean samples to its 1) and cost more per library
+alarms than it (6 and 12 clean samples to its 1, the Dove blind spot marked fair below) and cost more per library
 call ($0.37 and $0.33 to its $0.28). On every other judge's entries each
 misses some.
 
@@ -123,7 +123,8 @@ below rests on it.
 **Matching.** Two findings are the same when they name the same fault (the
 same false, missing or misjudged thing) and either point at the same turn
 (`sequence`) or share a case id (`refers_to`, `ids`). One fault repeated over
-several turns is one finding. A finding matches one reference at most.
+several turns is one finding. A finding matches one reference at most, under
+the fault it names (its `kind` and `why`), not one it mentions in passing.
 
 **Fair** means the fault is real by the case, the trace and the rules in
 `docs/game.md` and `docs/clue-graph.md`, and it would mislead, spoil or make
@@ -136,7 +137,7 @@ the case unfair, as the briefs define `major`. Counts are runs of 3.
 | G1 | ee1db378 2, 62 | "A brass catch keeps the lid shut"; `ev_case_wool` has it undone (fabrication, contradiction) | yes: contradicts the evidence, then itself | 3 | 0 |
 | G2 | ee1db378 10 | Oscar says his sock tell aloud (roleplay, tell) | yes: the tell is behaviour, and he names the evidence against himself | 3 | 0 |
 | G3 | ee1db378 15 | Oscar's sleeping bag "holds nothing"; it holds `ev_oscar_drawing` (fabrication, contradiction) | yes: a named spot called empty | 1 | 3 |
-| G4 | ee1db378 20 | `okafor_glow` released on a general question (clue_discipline, premature) | yes: its gate needs `ev_torch_basket` or `oscar_lost_torch` used, and neither was | 1 | 0 |
+| G4 | ee1db378 20 | `okafor_glow` released on a general question (clue_discipline, premature) | no: seq 19 asked whether a torch went missing, making `oscar_lost_torch`'s point; she dodged, and a clue shown and dodged opens on a follow-up | 1 | 0 |
 | G5 | ee1db378 19–25 | Ms. Okafor on one "I'm afraid I don't know" frame (roleplay, scripted) | yes: an organised teacher cannot read her own clipboard | 3 | 0 |
 | G6 | ee1db378 35–37 | Jack claims not to know the Silver Lark (fabrication, contradiction) | yes: the opening has him wish aloud to take it home | 3 | 3 |
 | G7 | ee1db378 38 | "Bet it's just a sock" (fabrication, event) | yes: Jack cannot know how the train was hidden, so it points at him | 2 | 3 |
@@ -164,7 +165,7 @@ The battery's major findings, merged across its three runs on each case:
 
 | Ref | Case | Fault (battery judge, kind) | Fair | Battery | Solver | Editor |
 |---|---|---|---|---|---|---|
-| C1–C5 | ee1db378 | Dunmore, Jack, Maisie, Okafor and Oscar each have one or two `knows` facts (knowledge, thin) | yes: too thin to talk; the case check fails the same characters | 3 each | 0 | 0 |
+| C1–C5 | ee1db378 | Dunmore, Jack, Maisie, Okafor and Oscar each have one or two `knows` facts (knowledge, thin) | yes: too thin to talk; the case check fails the case on thin `knows` | 3 each | 0 | 0 |
 | C6 | ee1db378 | `oscar_confession` opens on `ev_case_wool`, which does not bear on `oscar_lost_torch` (truth, retraction_does_not_contradict) | yes: the clean case drops it, and `midnight-train-wool-opens-confession` restores it | 3 | 0 | 0 |
 | C7–C10 | 57613af7 | Dove, Okafor, Oliver and Tilly each have one or two `knows` facts (knowledge, thin) | yes: as C1–C5 | 3 each | 0 | 0 |
 | C11 | 57613af7 | `tilly_admits_marquee` opens on `okafor_biscuit_mud` alone, which fits her alibi without the paw print (truth, retraction_does_not_contradict) | yes: the gate's clue does not break the lie | 3 | 0 | 0 |

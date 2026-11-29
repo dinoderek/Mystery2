@@ -17,6 +17,7 @@ Its layout mirrors the repo root:
 ```text
 $MYSTERY_CONFIG_ROOT/
   ai.json
+  eval.json
   .env.local
   .env.images.local
   database/
@@ -183,6 +184,11 @@ See the [pipeline design](docs/evaluation-pipeline.md) and runbooks:
 
 `./dev eval` reads its model bindings from one file; to change one, copy
 `evaluation/config.example.json` to `evaluation/config.json`.
+
+To share run records, set the data repository once per machine in
+`$MYSTERY_CONFIG_ROOT/eval.json`, `{ "perf": { "remote": "<git URL>" } }`;
+every checkout and worktree then `perf push`es to it
+([`evaluation/perf/README.md`](evaluation/perf/README.md)).
 
 ## Image Generation
 

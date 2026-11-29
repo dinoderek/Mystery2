@@ -235,7 +235,7 @@ export function createPerfBaselineCommand(deps: PerfBaselineDeps = {}): EvalComm
         context.err(`[perf baseline] not pushed: ${(error as Error).message}. The records stay in their run folders; ./dev eval perf push sends them`);
       let remote: string;
       try {
-        remote = requirePerfRemote({ root: context.root, configPath: common.configPath });
+        remote = requirePerfRemote({ root: context.root, configPath: common.configPath, env: context.env });
       } catch (error) {
         // With no push to report them, an unreadable record is said here.
         for (const folder of folders) {

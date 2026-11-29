@@ -21,8 +21,9 @@ import { relativeTo, runFolders } from "./run-folders.ts";
 const HELP = formatHelp({
   usage: "perf push [<run>...]",
   summary: [
-    "Commits run records not yet in the shared data repository (perf.remote in the eval config) and pushes",
-    "them, one file per run at records/<yyyy>/<mm>/<developer>/<run>.json. With no <run> it sends every run under the",
+    "Commits run records not yet in the shared data repository (perf.remote in the eval config, else in",
+    "$MYSTERY_CONFIG_ROOT/eval.json) and pushes them, one file per run at records/<yyyy>/<mm>/<developer>/<run>.json.",
+    "With no <run> it sends every run under the",
     "output root that has a record.json; a <run> is a run folder, or its id (<date>/<time>-<command>) under the output",
     "root, and sends only it. A run whose model calls all went to stubs measures nothing and is never sent; neither is a",
     "record the repository already holds. The clone is <output root>/.perf/data. Calls no model.",
@@ -40,11 +41,11 @@ function namedFolder(name: string, outputRoot: string): string {
 }
 
 /** The data repository's URL from the eval config; a usage error naming the setting when it has none. */
-export function requirePerfRemote(options: { root: string; configPath: string | undefined }): string {
+export function requirePerfRemote(options: { root: string; configPath: string | undefined; env: NodeJS.ProcessEnv }): string {
   const remote = configuredPerfRemote(options);
   if (!remote) {
     throw new UsageError(
-      'perf.remote is not set: give the data repository\'s git URL as "remote" under the top-level "perf" key of the eval config (the committed example shows where)',
+      'perf.remote is not set: give the data repository\'s git URL as "remote" under a top-level "perf" key, in $MYSTERY_CONFIG_ROOT/eval.json for every checkout on this machine, or in the eval config (the committed example shows where)',
     );
   }
   return remote;
@@ -126,7 +127,7 @@ export const perfPushCommand: EvalCommand = {
       context.out(HELP);
       return 0;
     }
-    const remote = requirePerfRemote({ root: context.root, configPath: common.configPath });
+    const remote = requirePerfRemote({ root: context.root, configPath: common.configPath, env: context.env });
     const outputRoot = resolveOutputRoot(common.outputRoot, context.env);
     const folders = positionals.length > 0 ? positionals.map((name) => namedFolder(name, outputRoot)) : runFolders(outputRoot);
     return pushFolders(folders, { root: context.root, configPath: common.configPath, outputRoot, remote, context });

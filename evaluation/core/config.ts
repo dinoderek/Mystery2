@@ -9,8 +9,10 @@
  * address; null, as in the committed example, leaves it to the OS user name.
  * `perf.remote` is the git URL (or path) of the shared data repository
  * `perf push` sends run records to and `perf sync` fetches them from
- * (`configuredPerfRemote`); null, as in the committed example, means none:
- * `perf push` stops naming this setting, and `perf sync` indexes only this machine.
+ * (`configuredPerfRemote`). The committed example leaves it null, so a machine
+ * normally sets it once in `$MYSTERY_CONFIG_ROOT/eval.json`, which every clone
+ * and worktree reads; with neither, `perf push` stops naming the setting and
+ * `perf sync` indexes only this machine.
  * A binding says how to start the wrapper that makes one model call:
  *
  * - `cmd`, `args`: the wrapper and its arguments. A `cmd` containing a `/` is
@@ -111,17 +113,7 @@ function parseBindings(file: string, raw: unknown): Record<string, Binding> {
 /** The config file a run reads, parsed as JSON. */
 function readConfigFile({ root, configPath }: Pick<LoadConfigOptions, "root" | "configPath">): { file: string; raw: unknown } {
   const file = chooseConfigFile(root, configPath);
-  let text: string;
-  try {
-    text = fs.readFileSync(file, "utf8");
-  } catch (error) {
-    throw new ConfigError(`cannot read config ${file}: ${(error as Error).message}`);
-  }
-  try {
-    return { file, raw: JSON.parse(text) };
-  } catch (error) {
-    throw new ConfigError(`config ${file} is not JSON: ${(error as Error).message}`);
-  }
+  return { file, raw: readJson(file) };
 }
 
 /** Reads the config file and applies this run's model overrides. */
@@ -154,14 +146,58 @@ export function configuredDeveloper(options: Pick<LoadConfigOptions, "root" | "c
   return developer.trim();
 }
 
+/** This machine's eval settings, beside its other local config: `$MYSTERY_CONFIG_ROOT/eval.json`. */
+export const HOST_EVAL_FILE = "eval.json";
+
 /**
- * The config's `perf.remote`, or null when it has none (or there is no config
- * file): where the shared data repository is, as `git clone` is told it: a URL, or a
- * path (resolved from the repo root). Never a binding; a value that is not a non-blank string is a config error.
+ * Where the shared data repository is, as `git clone` is told it: a URL, or a
+ * path. Never a binding; a value that is not a non-blank string is a config error.
+ *
+ * The run's config (`--config`, else `evaluation/config.json`, else the
+ * committed example) is read first, a path in it resolved from the repo root.
+ * When it sets none and no `--config` was given, `perf.remote` in this
+ * machine's `$MYSTERY_CONFIG_ROOT/eval.json` is used, a path in it resolved
+ * from that folder: every clone and worktree on the machine shares it. Null
+ * when neither sets one.
  */
-export function configuredPerfRemote(options: Pick<LoadConfigOptions, "root" | "configPath">): string | null {
-  if (!fs.existsSync(chooseConfigFile(options.root, options.configPath))) return null;
-  const { file, raw } = readConfigFile(options);
+export function configuredPerfRemote(
+  options: Pick<LoadConfigOptions, "root" | "configPath"> & { env?: NodeJS.ProcessEnv },
+): string | null {
+  if (fs.existsSync(chooseConfigFile(options.root, options.configPath))) {
+    const { file, raw } = readConfigFile(options);
+    const own = perfRemoteIn(file, raw, options.root);
+    if (own) return own;
+  }
+  if (options.configPath) return null;
+  const hostFile = hostEvalFile(options.env ?? {});
+  if (!hostFile || !fs.existsSync(hostFile)) return null;
+  return perfRemoteIn(hostFile, readJson(hostFile), path.dirname(hostFile));
+}
+
+/** `$MYSTERY_CONFIG_ROOT/eval.json`, or null when no config root is set. */
+function hostEvalFile(env: NodeJS.ProcessEnv): string | null {
+  const configRoot = env.MYSTERY_CONFIG_ROOT?.trim();
+  if (!configRoot) return null;
+  if (!path.isAbsolute(configRoot)) throw new ConfigError(`MYSTERY_CONFIG_ROOT must be an absolute path (received: "${configRoot}")`);
+  return path.join(configRoot, HOST_EVAL_FILE);
+}
+
+function readJson(file: string): unknown {
+  let text: string;
+  try {
+    text = fs.readFileSync(file, "utf8");
+  } catch (error) {
+    throw new ConfigError(`cannot read config ${file}: ${(error as Error).message}`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new ConfigError(`config ${file} is not JSON: ${(error as Error).message}`);
+  }
+}
+
+/** `perf.remote` in one parsed file, a path in it resolved from `base`; null when it sets none. */
+function perfRemoteIn(file: string, raw: unknown, base: string): string | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const perf = (raw as Record<string, unknown>)[PERF_KEY];
   if (perf === undefined || perf === null) return null;
@@ -169,8 +205,8 @@ export function configuredPerfRemote(options: Pick<LoadConfigOptions, "root" | "
   const remote = (perf as Record<string, unknown>).remote;
   if (remote === undefined || remote === null) return null;
   if (typeof remote !== "string" || remote.trim() === "") throw new ConfigError(`${file}: "${PERF_KEY}.remote" must be a git URL or path, not blank`);
-  // A path is taken from the repo root, whatever folder git later runs in; a URL is not a file there.
-  const asPath = path.resolve(options.root, remote.trim());
+  // A path is taken from its base, whatever folder git later runs in; a URL is not a file there.
+  const asPath = path.resolve(base, remote.trim());
   return fs.existsSync(asPath) ? asPath : remote.trim();
 }
 

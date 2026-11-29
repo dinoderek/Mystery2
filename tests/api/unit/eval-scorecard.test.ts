@@ -39,7 +39,9 @@ const helpFlags = (words: string[]): Set<string> => {
     encoding: "utf8",
   });
   expect(ran.status, `./dev eval ${words.join(" ")} --help`).toBe(0);
-  return new Set(ran.stdout.match(/--[a-z][a-z-]*/g) ?? []);
+  // Only an option line declares a flag: `  --name <value>  what it does`.
+  const declared = ran.stdout.split("\n").map((line) => /^\s+(?:-[a-z], )?(--[a-z][a-z-]*)/.exec(line)?.[1]);
+  return new Set(declared.filter((flag): flag is string => flag !== undefined));
 };
 
 describe("the open-judge scorecard", () => {

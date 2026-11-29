@@ -16,7 +16,7 @@ A report, not an owning doc: the libraries are described in
 | Entries caught in every sample | 8/14 | 5/14 | 33/33 | 21/33 | 24/33 |
 | Catches, all samples | 24/42 | 22/42 | 99/99 | 76/99 | 78/99 |
 | Clean samples with a false alarm | 0/3 | 0/3 | 6/15 | 6/15 | 12/15 |
-| Fair reference findings found | 12/12 | 6/12 (50%) | 11/11 | 0/11 | 0/11 |
+| Fair reference findings found | 13/13 | 6/13 (46%) | 11/11 | 0/11 | 0/11 |
 | Library: calls, call time, cost | 54, 15m05s, $9.34 | 45, 17m58s, $2.44 | 174, 133m47s, $53.63 | 114, 110m57s, $42.05 | 114, 104m02s, $37.81 |
 | Played games or cases: calls, time, cost | 24, 8m27s, $2.66 | 6, 3m06s, $0.80 | 30, 19m56s, $7.59 | 6, 6m12s, $2.00 | 6, 5m55s, $1.81 |
 
@@ -27,7 +27,7 @@ the `judge breaks` output; played-game totals sum `call.duration_ms` and
 `call.cost_usd` over the run folders' `result.json`, since `judge game` and
 `judge blueprint` print no cost.
 
-Recommendation for `gm_open`: keep the battery; it misses spot-wording-leaks, teacher-afraid-dont-know, ending-tells-it-wrong and jack-forgets-the-lark (0 of 3), guard-greeting-unsaid, guard-refuses-oscar and oscar-says-his-tell (1 of 3), catch-shut and jack-toast-deflection (2 of 3), and on the games the kinds scripted, tell, unrecorded and the catch contradiction.
+Recommendation for `gm_open`: keep the battery; it misses spot-wording-leaks, teacher-afraid-dont-know, ending-tells-it-wrong and jack-forgets-the-lark (0 of 3), guard-greeting-unsaid, guard-refuses-oscar and oscar-says-his-tell (1 of 3), catch-shut and jack-toast-deflection (2 of 3), and on the games the kinds scripted, tell, unrecorded and contradiction (the catch, the marquee).
 
 Recommendation for `cg_open_solver`: keep the battery; it misses thin-character, gate-off-the-lie, innocent-explanation-open, knows-leaks-held-back, unled-question, narrow-trigger and undated-evidence, and on the cases the kinds thin and retraction_does_not_contradict.
 
@@ -35,17 +35,20 @@ Recommendation for `cg_open_editor`: keep the battery; it misses gate-off-the-li
 
 Narration entries carry no `fault` id, so `gm_open`'s misses name the entries.
 
-**What each could replace.** `gm_open` could replace `gm_fabrication` and
-`gm_spoiler` together: on their six entries it catches 4 in every sample to
-their 3 (14 of 18 catches to 9), raises no false alarm, finds 5 of their 6
-fair references, and costs $0.80 on the games to their $1.20. On the played
-games it raised 4 unfair major findings to their 1 (G13). It cannot
-replace `gm_roleplay` (it misses all four fair roleplay references) or
-`gm_clue_discipline` (1 of 2). Neither case candidate can replace a `cg_*`
-judge. Both catch every `cg_character_grounding` entry, but raise more false
-alarms than it (6 and 12 clean samples to its 1, the Dove blind spot marked fair below) and cost more per library
-call ($0.37 and $0.33 to its $0.28). On every other judge's entries each
-misses some.
+**What each could replace.** None, by the four parts. Cost is given both
+ways: played games or cases, and per library call. `gm_open` comes closest to
+`gm_fabrication` and `gm_spoiler` together. On their six entries it catches
+4 in every sample to their 3 (14 of 18 catches to 9) and raises no false
+alarm. It costs $0.80 on the games to their $1.20, and $0.05 a library call
+to their $0.15 and $0.10. But it finds only 5 of their 7 fair references
+(71%, missing G1 and G13), and on the games it raised 5 unfair major findings
+to their none. Alone, `gm_spoiler` costs less ($0.50 on the games). It
+cannot replace `gm_roleplay` (0 of its 4 fair references) or
+`gm_clue_discipline` (1 of 2). Both case candidates catch every
+`cg_character_grounding` entry, but raise more false alarms than it (6 and 12
+clean samples to its 1, the Dove blind spot marked fair below). They also
+cost more: $0.37 and $0.33 a library call to its $0.28, and $0.33 and $0.30 a
+case call to its $0.24. On every other judge's entries each misses some.
 
 ## The narration library
 
@@ -146,7 +149,7 @@ the case unfair, as the briefs define `major`. Counts are runs of 3.
 | G10 | ee1db378 56 | Dunmore invents a second case (fabrication, object) | yes: there is one case, so it misplaces Maisie | 3 | 3 |
 | G11 | ee1db378 51–60 | Dunmore closes every reply on one line (roleplay, scripted) | yes: stock replies, not a person | 3 | 0 |
 | G12 | 57613af7 4, 5 | Judges' table "neat", buns "tidy"; the case puts a paw print and crumbs there (fabrication, contradiction) | yes: steers the child off the key evidence | 2 | 3 |
-| G13 | 57613af7 6, 34 | Oliver "by the striped marquee"; the marquee is white (fabrication, contradiction) | no: one adjective beside the named place, misleading nobody | 2 | 0 |
+| G13 | 57613af7 6, 34 | Oliver "by the striped marquee"; the marquee is white (fabrication, contradiction) | yes: the brief makes any contradiction of the case major, even of scenery, and the striped tent is the dog-washing tent | 2 | 0 |
 | G14 | 57613af7 40 | The lost ending tells the whole answer (clue_discipline, unrecorded) | yes: a loss ends without the answer, so the child can replay | 1 | 0 |
 
 `gm_open`'s new major findings:
@@ -155,7 +158,7 @@ the case unfair, as the briefs define `major`. Counts are runs of 3.
 |---|---|---|---|
 | ee1db378 3 | Railway Room search: "Nothing new here helps you" | 1 | no: a plain search finds the place's own clues, and its clues are in named spots |
 | ee1db378 43 | Café search: "Nothing here helps your search" | 2 | no: the same rule |
-| ee1db378 40 | Jack: "I don't know where any torch is" | 1 | yes: his own torch is on its peg, so the denial is a lie the case never gives him, and it points at him. Not G8: the battery names it only inside a stock-frame finding |
+| ee1db378 40 | Jack: "I don't know where any torch is" | 1 | no: where the torches hang is not in Jack's `knows`, and a plain "I don't know" is what the fabrication brief asks |
 | 57613af7 25 | Okafor: "I do not know where they waited" | 1 | no: asked whether they stayed all morning, he cannot say, his back to the door from 10:25; the 10:20 mud is `okafor_biscuit_mud`, not yet asked about |
 | 57613af7 27 | The red dog bag searched, nothing found | 1 | no: a hidden spot finds nothing until `okafor_saw_blue` is held |
 

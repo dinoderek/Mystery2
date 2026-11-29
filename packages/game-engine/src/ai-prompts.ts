@@ -294,7 +294,7 @@ export function buildGameMovePrompt(input: {
   destination_sub_locations_json?: string;
   /** The place's facts, which the arrival words. */
   destination_facts: string[];
-  /** Details already told in this game about the place. */
+  /** Details already told in this game about the place and who stands there. */
   lore?: ToldLore[];
 }): string {
   const revisitInstruction = input.has_visited_before

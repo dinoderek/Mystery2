@@ -300,7 +300,7 @@ export function mockGraphSearch(context: GraphSearchContext): Record<string, unk
   const { outcome } = context;
   const where = outcome.kind === "known" && outcome.spot ? `${outcome.spot} in ${place}` : place;
   const found = outcome.kind === "known" ? outcome.finds : null;
-  const described = (context.lore ?? []).some((entry) => entry.about.includes(place));
+  const described = (context.lore ?? []).some((entry) => entry.about.split(", ").includes(place));
   const lore = context.search_query === null && !described
     ? [{ about: { location: context.location_id }, fact: `A small round clock ticks on the wall of ${place}.` }]
     : [];

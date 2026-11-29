@@ -108,6 +108,8 @@ describe("the lore a turn is handed", () => {
     const hyphened = { ...graph, locations: { ...graph.locations, greenhouse: { ...graph.locations.greenhouse, name: "The Glass-House" } } };
     expect([...namedInLine(hyphened, "Was it in the glass-house?").locations]).toEqual(["greenhouse"]);
     expect([...namedInLine(hyphened, "the glass house").locations]).toEqual(["greenhouse"]);
+    const marybeth = { ...graph, characters: { ...graph.characters, mia: { ...graph.characters.mia, name: "Mary-Beth Cole" } } };
+    expect([...namedInLine(marybeth, "Where is Mary-Beth?").characters]).toEqual(["mia"]);
   });
 
   it("picks the entries about where the turn is, who is being talked to, or what the line names", () => {
@@ -178,6 +180,9 @@ describe("the mock narrator's lore", () => {
     expect(look.narration).toContain(look.lore[0].fact);
     const described = [{ about: "Mr. Thorne's Garden", fact: look.lore[0].fact }];
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, null, described))).lore).toEqual([]);
+    // Lore about someone whose name holds the room's does not describe the room.
+    const namesake = [{ about: "Mr. Thorne's Gardener", fact: "He whistles." }];
+    expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, null, namesake))).lore).toHaveLength(1);
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, "the ladder"))).lore).toEqual([]);
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, "xzqv"))).lore).toEqual([]);
   });

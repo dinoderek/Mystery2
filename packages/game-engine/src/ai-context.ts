@@ -59,7 +59,7 @@ export interface MoveContext {
   // What the last arrival here said about the place, so a return stays consistent.
   last_arrival_narration: string | null;
   destination_characters: ArrivalCharacterContext[];
-  // Details already told in this game about the place (`clue-graph/lore.ts`).
+  // Details already told in this game about the place and who stands there (`clue-graph/lore.ts`).
   lore: ToldLore[];
 }
 

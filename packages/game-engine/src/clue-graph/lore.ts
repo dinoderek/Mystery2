@@ -2,7 +2,8 @@
 // tells them the same way (`docs/ai-runtime.md`). A talk or search reply may
 // carry up to `LORE_PER_TURN` entries, each tied to a place or a person of the
 // case; the turn saves those it keeps in its event's `payload.lore`, and every
-// later talk, search and arrival is handed the session's lore that applies.
+// later talk, search, farewell and arrival is handed the session's lore that
+// applies.
 // Pure: the turn, the prompt builders and the eval harness all read it.
 
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
@@ -131,7 +132,7 @@ function placeTerms(id: string, name: string): string[] {
 
 /** As for a place, and each word of the name but a title: "Dobbs" names Mr. Dobbs. */
 function personTerms(id: string, name: string): string[] {
-  const words = name.toLowerCase().split(/[\s.]+/).filter((word) => word.length >= 3 && !TITLES.has(word));
+  const words = plain(name).split(/[\s.]+/).filter((word) => word.length >= 3 && !TITLES.has(word));
   return [...placeTerms(id, name), ...words];
 }
 

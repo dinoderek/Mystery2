@@ -233,7 +233,7 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   if (playerInput === null) {
     const { said, notebook } = mockSaid(firstWords);
     const looks = character.appearance ? ` ${character.appearance.join(" ")}` : "";
-    const lore = character.appearance ? [{ about: { character: character.id }, fact: `${character.name} keeps a stubby yellow pencil behind one ear.` }] : [];
+    const lore = character.appearance ? [{ about: { character: character.id }, fact: `${character.name} hums the same little tune when thinking.` }] : [];
     const detail = lore.map((entry) => ` ${entry.fact}`).join("");
     const greeting = said.length > 0 ? ` ${character.name} says: ${said.join(" ")}` : "";
     return {

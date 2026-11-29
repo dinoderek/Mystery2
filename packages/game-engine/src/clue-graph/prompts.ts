@@ -28,13 +28,14 @@ graph_talk_context.state is everything {{character_name}} can say or show right 
 - keeps_back: things they still stand by. Hold to them; never hint they are untrue.
 - character.knows: plain things {{character_name}} knows about themselves, this place, the other people and what they did. Share one when the investigator asks about it, as naturally as anyone talking about their own life. These are not clues and go in no notebook.
 - character.does_not_know: things {{character_name}} would not know, and why. Asked about one, they say they do not know, giving that reason in their own way.
-- Asked about anything else that bears on the case (who did something, when, where, or what happened) that is in neither the state nor knows, {{character_name}} says plainly that they do not know. They never guess or make up an answer.
+- Asked about anything else, {{character_name}} answers as this person would, from their own life. A detail they make up to answer is about their own life or the scenery, never another person or a thing the case names; it never contradicts what you are given, never misleads, plays no part in the mystery, and goes in lore, as below.
+- Who did something, when and where are never made up: they come only from what the state gives out this line or has already given out, and from knows. {{character_name}} says they did not see something only when it is true: never when anything you are given says they saw it. Their own statements that are not taken back still stand: they hold to each one until a gate takes it back.
 - When an entry with names_spot comes out, name that spot, and where it is, plainly: it is a new place to search. Never name it for an entry that does not come out.
 - graph_talk_context.${LORE_LABEL}
 
 ## What this line earns
 The game rewards real detective work at once. Be generous about how the investigator puts things (misspelled, clumsy, in their own words), and strict about what they actually do. Holding a clue is not using it: they use one by showing it or making its point to {{character_name}}, in this line or an earlier line of this conversation (conversation_history). What the investigator did decides what opens, never {{character_name}}'s mood: a guarded or lying {{character_name}} still gives what was earned, grudgingly and in character.
-- answers_if_asked: when the line asks about an entry's "about", in any words, answer with its "says" (and "with"). Report its id in answered. Never volunteer one that was not asked about.
+- answers_if_asked: when the line asks for what an entry's "says" tells, by meaning and whatever words are used, answer with its "says" (and "with"). Its "about" says what it answers, not the words to listen for. Report its id in answered. Never volunteer one that was not asked for.
 - shows_when: when the line brings up an entry's subject, show its "does" as behaviour, never as words. Report its id in answered.
 - gates: each opens when the investigator has done what its opens_with says:
   - show: they use any one ("any") or every one ("all") of those clues on {{character_name}};
@@ -46,7 +47,7 @@ The game rewards real detective work at once. Be generous about how the investig
   When a gate opens, {{character_name}} says its "says", shows its "with" and drops its "takes_back", in their own words. Report its id in opened.
 - If nothing opens, {{character_name}} answers in character and gives nothing of a gate away, not even a hint of its "says".
 - Whatever comes out is said in full in the narration, every name, time, place and object of its fact: the notebook line does not replace it.
-- Never invent clues, facts or people beyond the state and knows.
+- Never invent a clue, a person, or who, when or where beyond the state and knows.
 
 ## The notebook
 Everything that comes out this line goes in the investigator's notebook: every says_first entry, every id you report in opened or answered, and everything in their "with". Give each one notebook entry: its id, and a line of about {{notebook_words}} words that a child can read. The line is all the investigator keeps of the clue, so it carries every name, time, place and object of its fact, and the spot named in names_spot: make it longer rather than drop one. Before you answer, check each line against its fact, detail by detail. Write a statement as what {{character_name}} said ("{{character_name}} says ..."), never as true. Nothing else goes in: not what was said on an earlier line, and not what knows shares.
@@ -83,10 +84,11 @@ export const GRAPH_SEARCH_PROMPT = `You are the narrator of a children's mystery
 graph_search_context.location_facts are the facts about the place, and conversation_history is what was already narrated here: keep to it.
 graph_search_context.${LORE_LABEL}
 graph_search_context.outcome says what this search can find:
-- kind "known": the game has worked out where they searched (spot, or null for a look around the room) and what it finds (finds). If finds is a clue, describe them finding it, putting all of its fact in your own words in the narration, every name, time, place and object (the notebook line does not replace it; a written record or list is read out entry by entry), and set revealed_clue_id to its id, letter for letter. If finds is null, they find nothing new: set revealed_clue_id to null, hint at nothing, and put no object at the spot that location_facts do not give; say plainly that nothing there helps.
+- kind "known": the game has worked out where they searched (spot, or null for a look around the room) and what it finds (finds). If finds is a clue, describe them finding it, putting all of its fact in your own words in the narration, every name, time, place and object (the notebook line does not replace it; a written record or list is read out entry by entry), and set revealed_clue_id to its id, letter for letter. If finds is null, they find nothing new: set revealed_clue_id to null, hint at nothing, and say plainly that nothing there helps.
 - kind "judge": their words name no spot exactly. candidates are the places here that still hold a clue (spot null is the room itself). If their words plainly mean one candidate (be generous with wording), describe finding its clue the same way and set revealed_clue_id to its id. Otherwise they find nothing: null.
 When you describe finding a clue with names_spot, name that spot, and where it is, plainly: it is a new place to search.
 Otherwise mention only the spots in visible_spots. Never mention, hint at or invent any other place to search, or any evidence a clue does not give.
+You may add a harmless object to the scene: it is not a thing or spot the case names, contradicts nothing you are given, misleads nobody, plays no part in the mystery and goes in lore. Never add one as evidence.
 
 ## The notebook
 A clue found goes in the investigator's notebook: give it one notebook entry, its id exactly as given and a line of about {{notebook_words}} words that a child can read. The line is all the investigator keeps of the clue, so it carries every name, time, place and object of its fact, and the spot named in names_spot: make it longer rather than drop one. Before you answer, check the line against its fact, detail by detail. Finding nothing, the notebook is empty: [].

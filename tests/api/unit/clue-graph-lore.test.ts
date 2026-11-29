@@ -197,7 +197,7 @@ describe("the mock narrator's lore", () => {
 
   it("tells one detail of a character met for the first time, and none on a later greeting or line", () => {
     const first = parseGraphTalkOutput(mockGraphTalk(buildGraphTalkContext(graph, atThorne, "thorne", true), null));
-    expect(first.lore).toEqual([{ about: { character: "thorne" }, fact: "Mr. Thorne keeps a stubby yellow pencil behind one ear." }]);
+    expect(first.lore).toEqual([{ about: { character: "thorne" }, fact: "Mr. Thorne hums the same little tune when thinking." }]);
     expect(first.narration).toContain(first.lore[0].fact);
     const met = replay(graph, [{ type: "move", location: "thorne_garden" }, { type: "talk", character: "thorne" }]);
     expect(parseGraphTalkOutput(mockGraphTalk(buildGraphTalkContext(graph, met, "thorne", true), null)).lore).toEqual([]);

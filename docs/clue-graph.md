@@ -145,11 +145,11 @@ leads avoid the culprit. Replies never confirm names. Won endings
 
 ## The narrator's judgement
 
-The narrator adds scenery and manner, never evidence or facts about who, when
-or where, keeping earlier narration consistent. Asked about a case fact
-beyond their clues and `knows`, a character says plainly they don't know.
-A clue that comes out is told whole in narration and notebook; an empty search
-adds nothing.
+A character answers from their own life. Talk and search may invent harmless
+lore, contradicting nothing and adding only manner to people or things the case
+names; other scenes, only scenery and manner. Earlier narration stays. Who, when
+and where are never invented, nor "I didn't see" unless true. A clue that
+comes out is told whole in narration and notebook.
 
 Talk is generous on wording, strict on deeds; a clue shown and dodged opens
 on a follow-up. Cases:

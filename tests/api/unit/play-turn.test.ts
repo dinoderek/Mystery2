@@ -469,20 +469,20 @@ describe("playTurn, keeping lore", () => {
     const seen: string[] = [];
     const createProvider = recording(seen);
     const moth = "A small brown moth flutters past you in Kitchen.";
-    const pencil = "Alice keeps a stubby yellow pencil behind one ear.";
+    const tune = "Alice hums the same little tune when thinking.";
 
     await playAction("search", { createProvider });
     expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { location: "loc-kitchen" }, fact: moth }]);
 
     await playAction("talk to Alice", { createProvider });
     expect(seen.at(-1)).toContain(moth);
-    expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { character: "char-alice" }, fact: pencil }]);
+    expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { character: "char-alice" }, fact: tune }]);
 
-    await playAction("What is that pencil for?", { createProvider });
+    await playAction("What is that tune you hum?", { createProvider });
     const line = JSON.parse(seen.at(-1)!).graph_talk_context;
     expect(line.lore).toEqual([
       { about: "Kitchen", fact: moth },
-      { about: "Alice", fact: pencil },
+      { about: "Alice", fact: tune },
     ]);
     expect(storedEvents().at(-1)?.payload.lore).toBeUndefined();
 
@@ -493,8 +493,8 @@ describe("playTurn, keeping lore", () => {
     await playAction("talk to Bob", { createProvider });
     await playAction("Have you seen Alice today?", { createProvider });
     expect(JSON.parse(seen.at(-1)!).graph_talk_context.lore).toEqual([
-      { about: "Alice", fact: pencil },
-      { about: "Bob", fact: "Bob keeps a stubby yellow pencil behind one ear." },
+      { about: "Alice", fact: tune },
+      { about: "Bob", fact: "Bob hums the same little tune when thinking." },
     ]);
     await playAction("bye", { createProvider });
 

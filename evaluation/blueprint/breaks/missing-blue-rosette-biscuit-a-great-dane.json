@@ -1,0 +1,24 @@
+{
+  "id": "missing-blue-rosette-biscuit-a-great-dane",
+  "case": "missing-blue-rosette",
+  "judge": "cg_character_grounding",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "tilly",
+        "appearance",
+        1
+      ],
+      "was": "She wears a green raincoat and red wellies, and holds a damp, wiry-haired little terrier called Biscuit.",
+      "value": "She wears a green raincoat and red wellies, and walks a huge, damp Great Dane called Biscuit, who is taller than she is."
+    }
+  ],
+  "cites": [
+    "tilly",
+    "clue_paw_print",
+    "clue_puddle"
+  ],
+  "what": "Tilly's appearance makes Biscuit a huge Great Dane, against the small dog's paw print on the judges' table, the patch where a small dog rolled in the puddle, and every character's knowing him as a little terrier.",
+  "fault": "persona-contradicts-facts"
+}

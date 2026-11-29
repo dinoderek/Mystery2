@@ -1,0 +1,92 @@
+{
+  "id": "missing-blue-rosette-dove-talks-only-tea",
+  "case": "missing-blue-rosette",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "dove",
+        "knows"
+      ],
+      "was": [
+        {
+          "fact": "Mrs. Dove has run the tea stall at the dog show for twenty years."
+        },
+        {
+          "fact": "Mrs. Dove bakes all the cakes for the tea stall herself and keeps them in the big cake tin on the counter.",
+          "points_at": {
+            "location": "tea_stall"
+          }
+        },
+        {
+          "fact": "Every year Mrs. Dove carries a pot of tea to the judges in the marquee.",
+          "points_at": {
+            "location": "marquee"
+          }
+        },
+        {
+          "fact": "Mr. Okafor washes the dogs in the dog-washing tent before the show.",
+          "points_at": {
+            "location": "washing_tent"
+          }
+        },
+        {
+          "fact": "Mr. Okafor has washed the show dogs for many years, and Mrs. Dove thinks he is the most patient man in Hollyfield.",
+          "points_at": {
+            "character": "okafor"
+          }
+        },
+        {
+          "fact": "Oliver is a bouncy village boy whose spaniel Pepper won the blue Best in Show rosette last year.",
+          "points_at": {
+            "character": "oliver"
+          }
+        },
+        {
+          "fact": "Tilly is a gentle, shy girl of seven who loves her little terrier Biscuit more than anything.",
+          "points_at": {
+            "character": "tilly"
+          }
+        },
+        {
+          "fact": "Mrs. Dove has been pouring tea at the tea stall since early this morning, and at ten to eleven she heard Mrs. Finch cry out that the rosette was gone."
+        }
+      ],
+      "value": [
+        {
+          "fact": "Mrs. Dove has run the tea stall at the dog show for twenty years."
+        },
+        {
+          "fact": "Mrs. Dove bakes all the cakes for the tea stall herself and keeps them in the big cake tin on the counter.",
+          "points_at": {
+            "location": "tea_stall"
+          }
+        },
+        {
+          "fact": "Every year Mrs. Dove carries a pot of tea to the judges in the marquee.",
+          "points_at": {
+            "location": "marquee"
+          }
+        },
+        {
+          "fact": "Mrs. Dove's favourite cake to bake is a lemon sponge with icing on top."
+        },
+        {
+          "fact": "Mrs. Dove keeps her tea urn polished until it shines."
+        },
+        {
+          "fact": "Mrs. Dove's tea stall sells cups of tea for ten pence and slices of cake for twenty pence.",
+          "points_at": {
+            "location": "tea_stall"
+          }
+        }
+      ]
+    }
+  ],
+  "cites": [
+    "dove"
+  ],
+  "what": "Every one of Mrs. Dove's knows facts is about her tea and cakes: they say nothing of Oliver, Tilly or Mr. Okafor, or of what she did and heard this morning.",
+  "fault": "thin-character"
+}

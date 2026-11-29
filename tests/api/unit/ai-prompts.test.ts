@@ -52,7 +52,7 @@ describe("ai-prompts", () => {
         // Talk and search keep what they make up as lore, so they may add harmless things.
         expect(template).toContain("Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery");
         expect(template).toContain("who, when and where are never made up");
-        expect(template).toContain("A thing you add goes in lore.");
+        expect(template).toContain("harmless things");
       } else {
         // A role that keeps no lore could not tell an invented object the same way again.
         expect(template).toContain("Nothing you add looks like evidence or bears on who, when or where: no marks, objects to examine");

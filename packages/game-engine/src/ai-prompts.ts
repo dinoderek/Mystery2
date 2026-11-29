@@ -126,7 +126,7 @@ const INVENTION_KEPT_AS_LORE = [
   "",
   "## What you may make up",
   "You may add scenery, manner and harmless things to bring the scene to life, under two rules:",
-  "- Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery, and who, when and where are never made up: no marks, times, sightings, people or places to search beyond what you are given. A thing you add goes in lore.",
+  "- Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery, and who, when and where are never made up: no marks, times, sightings, people or places to search beyond what you are given.",
   KEPT,
 ].join("\n");
 const LORE_ROLES: ReadonlySet<AIPromptKey> = new Set(["graph_talk", "graph_search"]);

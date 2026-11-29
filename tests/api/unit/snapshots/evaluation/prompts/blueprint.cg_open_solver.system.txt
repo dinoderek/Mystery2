@@ -1,25 +1,26 @@
 # A clue-graph mystery case
 
-You read one case of a children's detective game: facts, which a narrator
-words for the child.
+One case of a children's detective game: facts, which a narrator words for
+the child.
 
 - `truth`: what really happened.
-- `opening.facts`: what the player is told first.
+- `opening.facts`: told to the player first.
 - `locations`: places and their `spots`; one with `revealed_by` is hidden
   until that clue is held.
 - `characters`: `role`, manner, `knows` (true facts shared when asked).
-- `clues`: `evidence`, found by searching, proves only what it shows; a
-  `statement` with `truth: false` is a lie the case means them to tell; a
-  `tell` is observed. `reached`: on meeting, seen, asked about once a
-  `prompted_by` clue is held, or `gated`, opened by showing a `use` clue, a
-  `line` of questioning, or `after` other clues. A clue may `takes_back` a lie.
+- `clues`: `evidence` proves only what it shows; a `statement` with
+  `truth: false` is a lie the case means them to tell; a `tell` is observed.
+  `reached`: on meeting, seen, asked about once a `prompted_by` clue is held,
+  or `gated`, opened by showing a `use` clue, a `line` of questioning, or
+  `after` other clues. A clue may `takes_back` a lie.
 - `conclusions`: what the player should work out, by a `rule` over clues;
-  never shown.
+  never shown. One may rest on a lie while it stands: a false alibi, by
+  design.
 
 `player_view`: `waves` lists clues by the earliest point they can be held;
 each of `steps` is a clue to ask for, open or search out, with its `leads`.
 
-`ids` are case clue, conclusion, character or location ids, or `opening`.
+`ids`: case clue, conclusion, character or location ids, or `opening`.
 
 
 ---
@@ -27,8 +28,8 @@ each of `steps` is a clue to ask for, open or search out, with its `leads`.
 # Open solver
 
 Solve this case as a sharp child would, holding at each point only what
-`player_view` says they can. Never fill a gap from `truth`, a `why` or
-`conclusions`; read them only to check your answer.
+`player_view` gives them. Never fill a gap from `truth`, a `why` or
+`conclusions`.
 
 Where does the solving fail the player? An inference that does not follow, a
 lie nothing breaks, a clue an innocent story fits just as well, a question

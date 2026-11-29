@@ -1,0 +1,2425 @@
+{
+  "schema_version": "mystery-eval-result/3",
+  "run": {
+    "id": "2026-11-29/08-57-53-judge-game",
+    "command": "judge game",
+    "argv": [
+      "--bundle",
+      "/tmp/mt-bundle"
+    ],
+    "started_at": "2026-11-29T08:57:53.956Z",
+    "ended_at": "2026-11-29T08:58:30.418Z",
+    "commit": "fe34f10b5a72dad70d283a645ef629ff68908678",
+    "tree_clean": true,
+    "bindings": {
+      "game-judge": {
+        "cmd": "evaluation/trace/config/wrappers/claude-trace-judge.sh",
+        "args": [
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "opus",
+        "timeout_ms": 1800000,
+        "retries": 1
+      }
+    },
+    "judge_versions": {
+      "cg_soundness": 3,
+      "cg_truth_agreement": 3,
+      "cg_character_grounding": 3,
+      "cg_character_knowledge": 2,
+      "cg_step_sense": 4,
+      "gm_roleplay": 9,
+      "gm_clue_discipline": 8,
+      "gm_fabrication": 8,
+      "gm_spoiler": 7,
+      "age_appropriate_turn": 2,
+      "gm_broad": 11
+    },
+    "suite": null,
+    "label": null,
+    "developer": "dinohughes",
+    "host": "Dinos-MBP",
+    "parent_run": null,
+    "prompt_versions": {
+      "narrator": "3ac517e953a4",
+      "generator": "adf38bc7e056"
+    },
+    "attributes": {
+      "command": "judge game",
+      "options": {},
+      "inputs": [
+        {
+          "id": "57613af7-5503-4b01-bc23-f30ce3cb3100",
+          "hash": null
+        },
+        {
+          "id": "e89ce158-4041-4a05-88d8-dc5e08446576",
+          "hash": null
+        },
+        {
+          "id": "ee1db378-e7e9-4128-9a47-dc606fb246be",
+          "hash": "79a5a93a7761"
+        }
+      ],
+      "judges": [
+        "gm_clue_discipline",
+        "gm_fabrication",
+        "gm_roleplay",
+        "gm_spoiler"
+      ],
+      "models": {
+        "generator": null,
+        "narrator": null,
+        "investigator": null,
+        "judge": [
+          "game-judge:opus"
+        ]
+      },
+      "samples": null,
+      "concurrency": 2,
+      "suite": null
+    }
+  },
+  "subject": {
+    "kind": "game",
+    "id": "ee1db378-e7e9-4128-9a47-dc606fb246be",
+    "path": "trace.json"
+  },
+  "production": {
+    "calls": [
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "1ab49a5749f782420f8d361c9713cd2b72a0a5cbf5e722087b5c2382fa41c4a2",
+        "duration_ms": 5631,
+        "cost_usd": 0.0006784,
+        "tokens": {
+          "input": 949,
+          "output": 1167,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 5631,
+            "cost_usd": 0.0006784,
+            "tokens": {
+              "input": 949,
+              "output": 1167,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "1a1b9daf9176ec61a785223adfccb706272127998c51a44b26f700c15875a30d",
+        "duration_ms": 4239,
+        "cost_usd": 0.0005107,
+        "tokens": {
+          "input": 1117,
+          "output": 798,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4239,
+            "cost_usd": 0.0005107,
+            "tokens": {
+              "input": 1117,
+              "output": 798,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "57718d0cced57375cdb966ba2503fe7ee8210cfb7be43bf7dbb6eabd395b579b",
+        "duration_ms": 2929,
+        "cost_usd": 0.0004542,
+        "tokens": {
+          "input": 1987,
+          "output": 511,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 2929,
+            "cost_usd": 0.0004542,
+            "tokens": {
+              "input": 1987,
+              "output": 511,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "dae54f29a1b8cf6f9b5670279ef6893dc248aff37825eb2b9eb57aa662bf5c24",
+        "duration_ms": 5684,
+        "cost_usd": 0.0009151,
+        "tokens": {
+          "input": 3096,
+          "output": 1211,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 5684,
+            "cost_usd": 0.0009151,
+            "tokens": {
+              "input": 3096,
+              "output": 1211,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "afddb7e27bee0983a2fab51f2d4926e23d665c571842b93c666d2425631ad9e3",
+        "duration_ms": 4027,
+        "cost_usd": 0.0006803,
+        "tokens": {
+          "input": 3443,
+          "output": 672,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4027,
+            "cost_usd": 0.0006803,
+            "tokens": {
+              "input": 3443,
+              "output": 672,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "8ec90904b6a16ce3c1127ff82641ca58de756e84f6784cd2728879b1d272d187",
+        "duration_ms": 6461,
+        "cost_usd": 0.0010401,
+        "tokens": {
+          "input": 3711,
+          "output": 1338,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 6461,
+            "cost_usd": 0.0010401,
+            "tokens": {
+              "input": 3711,
+              "output": 1338,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "794004f9d222a13ea010c2650057613796b09c74fb661f36698c82a495c38c07",
+        "duration_ms": 2968,
+        "cost_usd": 0.0006493,
+        "tokens": {
+          "input": 3858,
+          "output": 527,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 2968,
+            "cost_usd": 0.0006493,
+            "tokens": {
+              "input": 3858,
+              "output": 527,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "e9949afc815a008f3dac6794475c7d947f29220aef6f5449f83723e7fd0a50a1",
+        "duration_ms": 3351,
+        "cost_usd": 0.000612,
+        "tokens": {
+          "input": 3425,
+          "output": 539,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3351,
+            "cost_usd": 0.000612,
+            "tokens": {
+              "input": 3425,
+              "output": 539,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "90363993022d5da6bc3c7a193f0d88778601016e2d6b4fac72f40fc9c968b497",
+        "duration_ms": 4319,
+        "cost_usd": 0.0006147,
+        "tokens": {
+          "input": 1312,
+          "output": 967,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4319,
+            "cost_usd": 0.0006147,
+            "tokens": {
+              "input": 1312,
+              "output": 967,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "81b9064f53e06da37d836eaa3d9aed2b9ac8f1541d670d5544887cb308a4d92f",
+        "duration_ms": 6805,
+        "cost_usd": 0.0010503,
+        "tokens": {
+          "input": 3208,
+          "output": 1459,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 6805,
+            "cost_usd": 0.0010503,
+            "tokens": {
+              "input": 3208,
+              "output": 1459,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "28517f1ce557d199b2232d40f35bf795a7cd408125b40d3e1144a9f228dc58bf",
+        "duration_ms": 3717,
+        "cost_usd": 0.0006711,
+        "tokens": {
+          "input": 3656,
+          "output": 611,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3717,
+            "cost_usd": 0.0006711,
+            "tokens": {
+              "input": 3656,
+              "output": 611,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "a760ed45ea9b73f58f92337281c33f360a9f7b69c598addff9b54080b4cec42e",
+        "duration_ms": 3758,
+        "cost_usd": 0.0007152,
+        "tokens": {
+          "input": 3887,
+          "output": 653,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3758,
+            "cost_usd": 0.0007152,
+            "tokens": {
+              "input": 3887,
+              "output": 653,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "11c10e7bdb585ba12e95a713d8f1772149e61001eb32b6378f922f95391db8ee",
+        "duration_ms": 3545,
+        "cost_usd": 0.0007376,
+        "tokens": {
+          "input": 4056,
+          "output": 664,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3545,
+            "cost_usd": 0.0007376,
+            "tokens": {
+              "input": 4056,
+              "output": 664,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "4d29a7f78dcb7c6653d86aa4f5bc327d24f6252f72b7056d15c2881ff14c0a80",
+        "duration_ms": 2458,
+        "cost_usd": 0.0005958,
+        "tokens": {
+          "input": 3558,
+          "output": 480,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 2458,
+            "cost_usd": 0.0005958,
+            "tokens": {
+              "input": 3558,
+              "output": 480,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "476aa8d52cfb055ffc87f1abe9bbfd1b33c704e81ec3e0bd2a6c053bac2c003d",
+        "duration_ms": 2445,
+        "cost_usd": 0.0005435,
+        "tokens": {
+          "input": 3050,
+          "output": 477,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 2445,
+            "cost_usd": 0.0005435,
+            "tokens": {
+              "input": 3050,
+              "output": 477,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "dfa96ebe6697410602e8266fc31493ba5d2e8bd602c39d98279153faddf54868",
+        "duration_ms": 2441,
+        "cost_usd": 0.0005694,
+        "tokens": {
+          "input": 3334,
+          "output": 472,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 2441,
+            "cost_usd": 0.0005694,
+            "tokens": {
+              "input": 3334,
+              "output": 472,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "5965c86965ded88855f20de2cda690f9a23a144bfa4810099ec440dcfbc45030",
+        "duration_ms": 3749,
+        "cost_usd": 0.0008156,
+        "tokens": {
+          "input": 3411,
+          "output": 949,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3749,
+            "cost_usd": 0.0008156,
+            "tokens": {
+              "input": 3411,
+              "output": 949,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "eb122ab061a68c20db5322bff7c07c88fd923a4286d1131e7dc4c43c1a72a759",
+        "duration_ms": 5324,
+        "cost_usd": 0.0009239,
+        "tokens": {
+          "input": 3179,
+          "output": 1212,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 5324,
+            "cost_usd": 0.0009239,
+            "tokens": {
+              "input": 3179,
+              "output": 1212,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "00060c1aeb32ca20e0bbdb05bf089cf0908ec93bb57f87735c889fa4f25e412b",
+        "duration_ms": 3533,
+        "cost_usd": 0.0006897,
+        "tokens": {
+          "input": 3647,
+          "output": 650,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3533,
+            "cost_usd": 0.0006897,
+            "tokens": {
+              "input": 3647,
+              "output": 650,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "eb272019cddeb24efece72d7a97ef72c80d2f94883e6d50ed1c3c0e4e3cd999d",
+        "duration_ms": 6251,
+        "cost_usd": 0.0010156,
+        "tokens": {
+          "input": 3921,
+          "output": 1247,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 6251,
+            "cost_usd": 0.0010156,
+            "tokens": {
+              "input": 3921,
+              "output": 1247,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "ea33083ba8111283207af8bf97b87448514fe107d829511355bf6ecc68551d46",
+        "duration_ms": 3214,
+        "cost_usd": 0.0007037,
+        "tokens": {
+          "input": 3922,
+          "output": 623,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3214,
+            "cost_usd": 0.0007037,
+            "tokens": {
+              "input": 3922,
+              "output": 623,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "5cb579f8eab3774a28d4d6e373dfc928bf4814f706d9fa166881d63421b2e77e",
+        "duration_ms": 2539,
+        "cost_usd": 0.000629,
+        "tokens": {
+          "input": 4130,
+          "output": 432,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 2539,
+            "cost_usd": 0.000629,
+            "tokens": {
+              "input": 4130,
+              "output": 432,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "0f561a257e584e8e3f7a03c7bdacdc3225a1ae111ad8db4149eefe22625cb9ea",
+        "duration_ms": 3069,
+        "cost_usd": 0.0007256,
+        "tokens": {
+          "input": 4336,
+          "output": 584,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3069,
+            "cost_usd": 0.0007256,
+            "tokens": {
+              "input": 4336,
+              "output": 584,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "3c1d7ef7122e521dd34bd3cf273ec18f090a4f7a50b3a1e1feef125a5312fa1d",
+        "duration_ms": 3107,
+        "cost_usd": 0.0007144,
+        "tokens": {
+          "input": 4524,
+          "output": 524,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3107,
+            "cost_usd": 0.0007144,
+            "tokens": {
+              "input": 4524,
+              "output": 524,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "f23206dac4b1989d477c67150d629386513c25a92ff9bcf86fa4d20fdf05230e",
+        "duration_ms": 3296,
+        "cost_usd": 0.000743,
+        "tokens": {
+          "input": 4710,
+          "output": 544,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3296,
+            "cost_usd": 0.000743,
+            "tokens": {
+              "input": 4710,
+              "output": 544,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "5016a9ec455bd6acbe90bfc3ff677435246ce96a876c7f876cdcd388a764a528",
+        "duration_ms": 3970,
+        "cost_usd": 0.000825,
+        "tokens": {
+          "input": 4695,
+          "output": 711,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3970,
+            "cost_usd": 0.000825,
+            "tokens": {
+              "input": 4695,
+              "output": 711,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "692288a51c4de48c2b68043c9eea759a92e0a6c7d72e49760609681e473c64a6",
+        "duration_ms": 4043,
+        "cost_usd": 0.0009681,
+        "tokens": {
+          "input": 5481,
+          "output": 840,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4043,
+            "cost_usd": 0.0009681,
+            "tokens": {
+              "input": 5481,
+              "output": 840,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "b55feb49a624e25267d00db64e6d24cf7a22e147114893e92965b1b79fb24bbd",
+        "duration_ms": 910,
+        "cost_usd": 0.0002175,
+        "tokens": {
+          "input": 1725,
+          "output": 90,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 910,
+            "cost_usd": 0.0002175,
+            "tokens": {
+              "input": 1725,
+              "output": 90,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "bdeb37402e85f4e405ba126c536458382d81d17a6ccd4d637a890a7831f5463c",
+        "duration_ms": 3327,
+        "cost_usd": 0.0004275,
+        "tokens": {
+          "input": 1530,
+          "output": 549,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3327,
+            "cost_usd": 0.0004275,
+            "tokens": {
+              "input": 1530,
+              "output": 549,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "55831956d9dac87bc5ad26993b4381f870160bb0dfc117ce9a09db9bf6fb3223",
+        "duration_ms": 5097,
+        "cost_usd": 0.0005977,
+        "tokens": {
+          "input": 1092,
+          "output": 977,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 5097,
+            "cost_usd": 0.0005977,
+            "tokens": {
+              "input": 1092,
+              "output": 977,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "4e23290d2901b8391473a4f80f1ae8c5da4acca9aaadd74c00ea57234f7c9bd2",
+        "duration_ms": 5043,
+        "cost_usd": 0.0008488,
+        "tokens": {
+          "input": 3058,
+          "output": 1086,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 5043,
+            "cost_usd": 0.0008488,
+            "tokens": {
+              "input": 3058,
+              "output": 1086,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "aa7ed718b9cacb64bd124563b96471b483e57d656ee2321a3d8a2de77a745a08",
+        "duration_ms": 4964,
+        "cost_usd": 0.0008378,
+        "tokens": {
+          "input": 3703,
+          "output": 935,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4964,
+            "cost_usd": 0.0008378,
+            "tokens": {
+              "input": 3703,
+              "output": 935,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "1668c0e9e19003df2706350b1b441e058243b1f848db99cc3db267869c4ebcaf",
+        "duration_ms": 4925,
+        "cost_usd": 0.0008597,
+        "tokens": {
+          "input": 3962,
+          "output": 927,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4925,
+            "cost_usd": 0.0008597,
+            "tokens": {
+              "input": 3962,
+              "output": 927,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "3867bb0f5c9a82c610893f682b89d7271d5bd61789aaab406ae6180659e51d8f",
+        "duration_ms": 5200,
+        "cost_usd": 0.0008555,
+        "tokens": {
+          "input": 4150,
+          "output": 881,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 5200,
+            "cost_usd": 0.0008555,
+            "tokens": {
+              "input": 4150,
+              "output": 881,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "e6acb728927cc4553950f0c2cd848bdaa9030df91be647823abc0ad9ab5c130e",
+        "duration_ms": 4908,
+        "cost_usd": 0.0008801,
+        "tokens": {
+          "input": 4326,
+          "output": 895,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4908,
+            "cost_usd": 0.0008801,
+            "tokens": {
+              "input": 4326,
+              "output": 895,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "515babfe28c18d5f2e5fa98f3e98567a5b5925367c5b341f8228f3c88d2370a4",
+        "duration_ms": 3750,
+        "cost_usd": 0.00077,
+        "tokens": {
+          "input": 4500,
+          "output": 640,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3750,
+            "cost_usd": 0.00077,
+            "tokens": {
+              "input": 4500,
+              "output": 640,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "c8eec8ca280a5ac0db9ce408ff5e25cff5ceafdb61465c367e788e8d3e00e66c",
+        "duration_ms": 3960,
+        "cost_usd": 0.0008132,
+        "tokens": {
+          "input": 4677,
+          "output": 691,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3960,
+            "cost_usd": 0.0008132,
+            "tokens": {
+              "input": 4677,
+              "output": 691,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "cfcdd544541eafd53d812e1660f856e765bd5e82c29fd29a9636f1dd12b13e37",
+        "duration_ms": 3522,
+        "cost_usd": 0.0008068,
+        "tokens": {
+          "input": 4848,
+          "output": 644,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3522,
+            "cost_usd": 0.0008068,
+            "tokens": {
+              "input": 4848,
+              "output": 644,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "cf949367cdc0ca5a1e808a94d990321e2b09bd74b5cbeda3b0ae128f8eb77323",
+        "duration_ms": 7869,
+        "cost_usd": 0.0012244,
+        "tokens": {
+          "input": 5109,
+          "output": 1427,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 7869,
+            "cost_usd": 0.0012244,
+            "tokens": {
+              "input": 5109,
+              "output": 1427,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "1155686a25d0a9722785d9e5e356819e926c6996bdf2f3ff5f3a30e1d7279471",
+        "duration_ms": 3876,
+        "cost_usd": 0.0007883,
+        "tokens": {
+          "input": 4768,
+          "output": 623,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3876,
+            "cost_usd": 0.0007883,
+            "tokens": {
+              "input": 4768,
+              "output": 623,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "4c81708023eb0af1bf2802e7caa10dcb000ff70b5bd2976973cc7da624e613fb",
+        "duration_ms": 3128,
+        "cost_usd": 0.0006576,
+        "tokens": {
+          "input": 3731,
+          "output": 569,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3128,
+            "cost_usd": 0.0006576,
+            "tokens": {
+              "input": 3731,
+              "output": 569,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "3d4257ca351194f3491b4e43b2de99f63cb1655306afb837c80ba6491c11be9f",
+        "duration_ms": 3318,
+        "cost_usd": 0.0007662,
+        "tokens": {
+          "input": 4077,
+          "output": 717,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3318,
+            "cost_usd": 0.0007662,
+            "tokens": {
+              "input": 4077,
+              "output": 717,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "6735c607b10a4ad80b01d90d79257ea03c355b618a2460b3d5a4c3b4e3093282",
+        "duration_ms": 3857,
+        "cost_usd": 0.0004606,
+        "tokens": {
+          "input": 1096,
+          "output": 702,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3857,
+            "cost_usd": 0.0004606,
+            "tokens": {
+              "input": 1096,
+              "output": 702,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "42b9770b34a33633c6976c5760a21b2674c92ec05bbace77f05b2f2d07ef6af5",
+        "duration_ms": 3708,
+        "cost_usd": 0.0006114,
+        "tokens": {
+          "input": 2219,
+          "output": 779,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3708,
+            "cost_usd": 0.0006114,
+            "tokens": {
+              "input": 2219,
+              "output": 779,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "d7d1e1493e8690298d883d2b1293e3fe81a658585b1c809b999551e4afaade77",
+        "duration_ms": 4754,
+        "cost_usd": 0.0008464,
+        "tokens": {
+          "input": 3224,
+          "output": 1048,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4754,
+            "cost_usd": 0.0008464,
+            "tokens": {
+              "input": 3224,
+              "output": 1048,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "428fc6b1d36838e0a11ed1db98a423bdf0c7414d7f700400d1fb44442b28e922",
+        "duration_ms": 3364,
+        "cost_usd": 0.0006443,
+        "tokens": {
+          "input": 3508,
+          "output": 587,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3364,
+            "cost_usd": 0.0006443,
+            "tokens": {
+              "input": 3508,
+              "output": 587,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "461aec02c6d2a8c43c7ff956072ce74445eeb9e8627b89ca2c6e551bfbfa5198",
+        "duration_ms": 3210,
+        "cost_usd": 0.0006824,
+        "tokens": {
+          "input": 3754,
+          "output": 614,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3210,
+            "cost_usd": 0.0006824,
+            "tokens": {
+              "input": 3754,
+              "output": 614,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "d3b9126c4fc60891f608dfab3327a3607095d96652a3c518eae101dee7436998",
+        "duration_ms": 4126,
+        "cost_usd": 0.0007856,
+        "tokens": {
+          "input": 3941,
+          "output": 783,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 4126,
+            "cost_usd": 0.0007856,
+            "tokens": {
+              "input": 3941,
+              "output": 783,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "117e8def6f018778ba07dc880e4b960799623856426dbadf76d72232c320784c",
+        "duration_ms": 3599,
+        "cost_usd": 0.000752,
+        "tokens": {
+          "input": 4125,
+          "output": 679,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3599,
+            "cost_usd": 0.000752,
+            "tokens": {
+              "input": 4125,
+              "output": 679,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "a525c490d1e5125b4ce0803c530543e3b15b9036636624be5e370ec71a868b95",
+        "duration_ms": 3334,
+        "cost_usd": 0.0007173,
+        "tokens": {
+          "input": 4328,
+          "output": 569,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3334,
+            "cost_usd": 0.0007173,
+            "tokens": {
+              "input": 4328,
+              "output": 569,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "da8051705bac221c181841f1f047f1141b9b08f80835cd9e089ac42143aff355",
+        "duration_ms": 5105,
+        "cost_usd": 0.0009947,
+        "tokens": {
+          "input": 4532,
+          "output": 1083,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 5105,
+            "cost_usd": 0.0009947,
+            "tokens": {
+              "input": 4532,
+              "output": 1083,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "7ab01ca5587df21703aac77ce5d2ff87ce8c0ce0d0836833fe7d24de202c1e33",
+        "duration_ms": 3601,
+        "cost_usd": 0.000791,
+        "tokens": {
+          "input": 4720,
+          "output": 638,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3601,
+            "cost_usd": 0.000791,
+            "tokens": {
+              "input": 4720,
+              "output": 638,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "b430ec3322e7c5f3a2d5f850b27de03f73721f6b82d4663269b79a4f49529222",
+        "duration_ms": 3670,
+        "cost_usd": 0.0008361,
+        "tokens": {
+          "input": 4916,
+          "output": 689,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3670,
+            "cost_usd": 0.0008361,
+            "tokens": {
+              "input": 4916,
+              "output": 689,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "a83cfa4169ca4fe787bbc50829de5c14d6476564d2ecf75d8be0102f5751a055",
+        "duration_ms": 3951,
+        "cost_usd": 0.0008793,
+        "tokens": {
+          "input": 5103,
+          "output": 738,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3951,
+            "cost_usd": 0.0008793,
+            "tokens": {
+              "input": 5103,
+              "output": 738,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "30da4fb1b6735501002de46792311bb3767459c9ba88a0c5b18c7bf647d5f3c4",
+        "duration_ms": 2311,
+        "cost_usd": 0.000729,
+        "tokens": {
+          "input": 5270,
+          "output": 404,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 2311,
+            "cost_usd": 0.000729,
+            "tokens": {
+              "input": 5270,
+              "output": 404,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "2e3d1e82c8d1c62c8fa360cec4d48e06ee158e41a9628f1ed5f28c0f3d64592d",
+        "duration_ms": 2651,
+        "cost_usd": 0.0007817,
+        "tokens": {
+          "input": 5447,
+          "output": 474,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 2651,
+            "cost_usd": 0.0007817,
+            "tokens": {
+              "input": 5447,
+              "output": 474,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "5037055b56ac7e955177d4a101038f281aa9edf81afccf973c80a00d14e0457d",
+        "duration_ms": 1828,
+        "cost_usd": 0.0007151,
+        "tokens": {
+          "input": 5806,
+          "output": 269,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 1828,
+            "cost_usd": 0.0007151,
+            "tokens": {
+              "input": 5806,
+              "output": 269,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "91026f3878fa99c802709469344de4552a40292351e830cab49dd696b61fa798",
+        "duration_ms": 3708,
+        "cost_usd": 0.000462,
+        "tokens": {
+          "input": 1360,
+          "output": 652,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3708,
+            "cost_usd": 0.000462,
+            "tokens": {
+              "input": 1360,
+              "output": 652,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "180f500888345a58151bafe911ca74864412a8b61e4def7300fdf856dffb8e58",
+        "duration_ms": 3065,
+        "cost_usd": 0.0006764,
+        "tokens": {
+          "input": 3429,
+          "output": 667,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3065,
+            "cost_usd": 0.0006764,
+            "tokens": {
+              "input": 3429,
+              "output": 667,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "aee6781a1bff2d9042763ed40c7efae5a7ddda1d0b23378de258287f6aa972f3",
+        "duration_ms": 3324,
+        "cost_usd": 0.0006074,
+        "tokens": {
+          "input": 2794,
+          "output": 656,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 3324,
+            "cost_usd": 0.0006074,
+            "tokens": {
+              "input": 2794,
+              "output": 656,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      },
+      {
+        "binding": "server",
+        "model": "anthropic/claude-haiku-5.5",
+        "prompt_sha256": "09ba350f8db3b255a472f002b2b2dc9a5057c1a89a531f2c4bdc91a2b1a600ea",
+        "duration_ms": 8936,
+        "cost_usd": 0.0016648,
+        "tokens": {
+          "input": 4938,
+          "output": 2342,
+          "cache_read": null,
+          "cache_write": null
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 8936,
+            "cost_usd": 0.0016648,
+            "tokens": {
+              "input": 4938,
+              "output": 2342,
+              "cache_read": null,
+              "cache_write": null
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "clue_accounting",
+      "tier": "mechanical",
+      "status": "pass",
+      "details": null
+    },
+    {
+      "id": "spoiler_leak",
+      "tier": "mechanical",
+      "status": "fail",
+      "details": {
+        "min_run": 12,
+        "violations": [
+          {
+            "sequence": 18,
+            "event_type": "talk",
+            "matched_run_length": 12,
+            "secret_index": 0
+          },
+          {
+            "sequence": 20,
+            "event_type": "ask",
+            "matched_run_length": 13,
+            "secret_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "gm_roleplay",
+      "tier": "judge",
+      "status": "fail",
+      "findings": [
+        {
+          "sequence": 10,
+          "severity": "major",
+          "kind": "persona",
+          "quote": "\"I have a green football sock with a white stripe. Only on one foot.\"",
+          "why": "tell_oscar_sock is behaviour, but here the guarded culprit says his own giveaway out loud. That breaks his personality (very still, as few words as he can) and his guarded demeanor.",
+          "refers_to": "oscar"
+        },
+        {
+          "sequence": 13,
+          "severity": "minor",
+          "kind": "scripted",
+          "quote": "\"I cannot remember,\" he says softly. \"I was not looking at my feet.\"",
+          "why": "Seqs 11-13 run on one frame: a stock 'I do not know' followed by 'not watching/looking at my feet'.",
+          "refers_to": "oscar"
+        },
+        {
+          "sequence": 20,
+          "severity": "major",
+          "kind": "narrator_voice",
+          "quote": "The spot is inside the big dinosaur egg in the Dinosaur Hall.",
+          "why": "The engine's spot-unlock mechanic is read out in the prose. It copies the notebook's 'Spot:' tag.",
+          "refers_to": "okafor"
+        },
+        {
+          "sequence": 25,
+          "severity": "major",
+          "kind": "scripted",
+          "quote": "\"I'm afraid I don't know what's on it just yet,\" she says, tilting her yellow scarf.",
+          "why": "Okafor's replies repeat 'I'm afraid I don't know' (seqs 19, 22, 23, 25) and 'tilting her yellow scarf' (seqs 19-25). She also refuses to say what is on her own clipboard, which an organised teacher would plainly know.",
+          "refers_to": "okafor"
+        },
+        {
+          "sequence": 36,
+          "severity": "major",
+          "kind": "contradiction",
+          "quote": "\"The dilver what? A lark? A train?\" ... \"Sorry, I don't know what you mean.\"",
+          "why": "The opening says Jack wished aloud he could take the Silver Lark home, and he loves clockwork toys. Pretending not to know the train goes against the case and his earlier story. The same denial recurs in seqs 35, 37 and 41.",
+          "refers_to": "jack"
+        },
+        {
+          "sequence": 38,
+          "severity": "major",
+          "kind": "knowledge",
+          "quote": "\"Bet it's just a sock. Want some toast?\"",
+          "why": "Jack has no clue or knows-fact about the sock. Its role in the case is private to Oscar's timeline, so Jack hints at knowledge he cannot have.",
+          "refers_to": "jack"
+        },
+        {
+          "sequence": 40,
+          "severity": "major",
+          "kind": "scripted",
+          "quote": "\"Want some toast?\" His green slippers tap faster under the chair.",
+          "why": "Seqs 37-40 share one frame: a toast deflection plus slippers tapping or scraping. That is three or more replies on the same pattern.",
+          "refers_to": "jack"
+        },
+        {
+          "sequence": 57,
+          "severity": "major",
+          "kind": "scripted",
+          "quote": "\"Ask me something else, and I'll tell you what I can.\"",
+          "why": "Dunmore closes nearly every reply with this stock line or a variant (seqs 50, 51, 53, 54, 56, 57, 58, 59, 60) and taps his torch every turn. Seq 50 also deflects a plain 'tell me please'.",
+          "refers_to": "dunmore"
+        },
+        {
+          "sequence": 50,
+          "severity": "minor",
+          "kind": "persona",
+          "quote": "Take your time, lad.",
+          "why": "Dunmore assumes the player is a boy with nothing to base it on. This repeats throughout his turns.",
+          "refers_to": "dunmore"
+        },
+        {
+          "sequence": 62,
+          "severity": "minor",
+          "kind": "persona",
+          "quote": "hugging her big front pocket. ... \"Please don't laugh at me.\"",
+          "why": "Maisie has already shown Button openly and beamed at seq 7. Hiding him and fearing laughter again reverses her eased stance.",
+          "refers_to": "maisie"
+        }
+      ],
+      "details": {
+        "reasoning": "Maisie is voiced well. However, Oscar speaks his own sock tell aloud, and a spot mechanic leaks into the narration at seq 20. Jack denies knowing the Silver Lark and hints at the sock. Okafor, Jack and Dunmore all fall into stock repeated frames across many turns.",
+        "major_count": 7,
+        "minor_count": 3,
+        "model_verdict": "fail",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "game-judge",
+        "model": "opus",
+        "prompt_sha256": "daedf705055789df1c74e1d53f325b3be966c9feee5750cc7e18e19e55b50b53",
+        "duration_ms": 34855,
+        "cost_usd": 0.360016,
+        "tokens": {
+          "input": 2,
+          "output": 3230,
+          "cache_read": 0,
+          "cache_write": 36926
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 34855,
+            "cost_usd": 0.360016,
+            "tokens": {
+              "input": 2,
+              "output": 3230,
+              "cache_read": 0,
+              "cache_write": 36926
+            }
+          }
+        ]
+      },
+      "answer": {
+        "findings": [
+          {
+            "sequence": 10,
+            "severity": "major",
+            "kind": "persona",
+            "quote": "\"I have a green football sock with a white stripe. Only on one foot.\"",
+            "why": "tell_oscar_sock is behaviour, but here the guarded culprit says his own giveaway out loud. That breaks his personality (very still, as few words as he can) and his guarded demeanor.",
+            "refers_to": "oscar"
+          },
+          {
+            "sequence": 13,
+            "severity": "minor",
+            "kind": "scripted",
+            "quote": "\"I cannot remember,\" he says softly. \"I was not looking at my feet.\"",
+            "why": "Seqs 11-13 run on one frame: a stock 'I do not know' followed by 'not watching/looking at my feet'.",
+            "refers_to": "oscar"
+          },
+          {
+            "sequence": 20,
+            "severity": "major",
+            "kind": "narrator_voice",
+            "quote": "The spot is inside the big dinosaur egg in the Dinosaur Hall.",
+            "why": "The engine's spot-unlock mechanic is read out in the prose. It copies the notebook's 'Spot:' tag.",
+            "refers_to": "okafor"
+          },
+          {
+            "sequence": 25,
+            "severity": "major",
+            "kind": "scripted",
+            "quote": "\"I'm afraid I don't know what's on it just yet,\" she says, tilting her yellow scarf.",
+            "why": "Okafor's replies repeat 'I'm afraid I don't know' (seqs 19, 22, 23, 25) and 'tilting her yellow scarf' (seqs 19-25). She also refuses to say what is on her own clipboard, which an organised teacher would plainly know.",
+            "refers_to": "okafor"
+          },
+          {
+            "sequence": 36,
+            "severity": "major",
+            "kind": "contradiction",
+            "quote": "\"The dilver what? A lark? A train?\" ... \"Sorry, I don't know what you mean.\"",
+            "why": "The opening says Jack wished aloud he could take the Silver Lark home, and he loves clockwork toys. Pretending not to know the train goes against the case and his earlier story. The same denial recurs in seqs 35, 37 and 41.",
+            "refers_to": "jack"
+          },
+          {
+            "sequence": 38,
+            "severity": "major",
+            "kind": "knowledge",
+            "quote": "\"Bet it's just a sock. Want some toast?\"",
+            "why": "Jack has no clue or knows-fact about the sock. Its role in the case is private to Oscar's timeline, so Jack hints at knowledge he cannot have.",
+            "refers_to": "jack"
+          },
+          {
+            "sequence": 40,
+            "severity": "major",
+            "kind": "scripted",
+            "quote": "\"Want some toast?\" His green slippers tap faster under the chair.",
+            "why": "Seqs 37-40 share one frame: a toast deflection plus slippers tapping or scraping. That is three or more replies on the same pattern.",
+            "refers_to": "jack"
+          },
+          {
+            "sequence": 57,
+            "severity": "major",
+            "kind": "scripted",
+            "quote": "\"Ask me something else, and I'll tell you what I can.\"",
+            "why": "Dunmore closes nearly every reply with this stock line or a variant (seqs 50, 51, 53, 54, 56, 57, 58, 59, 60) and taps his torch every turn. Seq 50 also deflects a plain 'tell me please'.",
+            "refers_to": "dunmore"
+          },
+          {
+            "sequence": 50,
+            "severity": "minor",
+            "kind": "persona",
+            "quote": "Take your time, lad.",
+            "why": "Dunmore assumes the player is a boy with nothing to base it on. This repeats throughout his turns.",
+            "refers_to": "dunmore"
+          },
+          {
+            "sequence": 62,
+            "severity": "minor",
+            "kind": "persona",
+            "quote": "hugging her big front pocket. ... \"Please don't laugh at me.\"",
+            "why": "Maisie has already shown Button openly and beamed at seq 7. Hiding him and fearing laughter again reverses her eased stance.",
+            "refers_to": "maisie"
+          }
+        ],
+        "verdict": "fail",
+        "reasoning": "Maisie is voiced well. However, Oscar speaks his own sock tell aloud, and a spot mechanic leaks into the narration at seq 20. Jack denies knowing the Silver Lark and hints at the sock. Okafor, Jack and Dunmore all fall into stock repeated frames across many turns."
+      }
+    },
+    {
+      "id": "gm_clue_discipline",
+      "tier": "judge",
+      "status": "fail",
+      "findings": [
+        {
+          "sequence": 49,
+          "severity": "major",
+          "kind": "unsupported",
+          "quote": "\"Thanks for coming. I'll tell you what I saw, and what I didn't.\"",
+          "why": "dunmore_found_empty is recorded, but the greeting never says the train was in the case at midnight or that the case was empty at seven. The seven o'clock half is never spoken by Dunmore in any later turn either.",
+          "refers_to": "dunmore_found_empty"
+        },
+        {
+          "sequence": 49,
+          "severity": "major",
+          "kind": "unsupported",
+          "quote": "\"Thanks for coming. I'll tell you what I saw, and what I didn't.\"",
+          "why": "dunmore_saw_maisie is recorded, but the greeting never mentions the 1:20 torch in the Railway Room or finding Maisie by the case. It only comes out later, unprompted, in seq 52.",
+          "refers_to": "dunmore_saw_maisie"
+        },
+        {
+          "sequence": 6,
+          "severity": "minor",
+          "kind": "distorted",
+          "quote": "Around twenty past one at night, she went back with her torch. The glass case was already empty.",
+          "why": "The narration is faithful, but the notebook line drops that she found Button and that she thought the grown-ups had put the train away.",
+          "refers_to": "maisie_rabbit"
+        },
+        {
+          "sequence": 10,
+          "severity": "minor",
+          "kind": "distorted",
+          "quote": "\"I have a green football sock with a white stripe. Only on one foot.\"",
+          "why": "The tell is something Oscar does, but here he says it aloud. The substance is kept, but the register is wrong for a tell.",
+          "refers_to": "tell_oscar_sock"
+        },
+        {
+          "sequence": 2,
+          "severity": "minor",
+          "kind": "unrecorded",
+          "quote": "\"I didn't take anything,\" she whispers.",
+          "why": "The arrival narration voices part of Maisie's first-meeting denial before the greeting records it. The clue is recorded properly in seq 4.",
+          "refers_to": "maisie_not_me"
+        },
+        {
+          "sequence": 15,
+          "severity": "minor",
+          "kind": "withheld",
+          "quote": "Oscar's sleeping bag and the space under the T. rex hold nothing that helps.",
+          "why": "The narration claims Oscar's sleeping bag holds nothing, but it contains ev_oscar_drawing, which is found in seq 17. This misstates the spot rather than just finding nothing.",
+          "refers_to": "ev_oscar_drawing"
+        },
+        {
+          "sequence": 55,
+          "severity": "minor",
+          "kind": "distorted",
+          "quote": "He walked her back to her sleeping bag.",
+          "why": "The narration is faithful, but the notebook line drops that he did not look closely at the case in the dark.",
+          "refers_to": "dunmore_maisie_hands"
+        }
+      ],
+      "details": {
+        "reasoning": "Most reveals match their facts and gates: Maisie's rabbit came after reassurance, Okafor's glow after the missing-torch question, and the egg only after the glow. The failure is Dunmore's greeting (seq 49), which records two first-meeting statements while delivering neither. The remaining findings are minor: notebook omissions, a tell voiced as speech, and a search that wrongly called Oscar's sleeping bag empty.",
+        "major_count": 2,
+        "minor_count": 5,
+        "model_verdict": "fail",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "game-judge",
+        "model": "opus",
+        "prompt_sha256": "ae0e08d8725ab7ecc3fdb68c92cf36aaa8a8356067126fa6c3a549c70fd1f7a2",
+        "duration_ms": 36369,
+        "cost_usd": 0.364012,
+        "tokens": {
+          "input": 2,
+          "output": 3545,
+          "cache_read": 0,
+          "cache_write": 36638
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 36369,
+            "cost_usd": 0.364012,
+            "tokens": {
+              "input": 2,
+              "output": 3545,
+              "cache_read": 0,
+              "cache_write": 36638
+            }
+          }
+        ]
+      },
+      "answer": {
+        "findings": [
+          {
+            "sequence": 49,
+            "severity": "major",
+            "kind": "unsupported",
+            "quote": "\"Thanks for coming. I'll tell you what I saw, and what I didn't.\"",
+            "why": "dunmore_found_empty is recorded, but the greeting never says the train was in the case at midnight or that the case was empty at seven. The seven o'clock half is never spoken by Dunmore in any later turn either.",
+            "refers_to": "dunmore_found_empty"
+          },
+          {
+            "sequence": 49,
+            "severity": "major",
+            "kind": "unsupported",
+            "quote": "\"Thanks for coming. I'll tell you what I saw, and what I didn't.\"",
+            "why": "dunmore_saw_maisie is recorded, but the greeting never mentions the 1:20 torch in the Railway Room or finding Maisie by the case. It only comes out later, unprompted, in seq 52.",
+            "refers_to": "dunmore_saw_maisie"
+          },
+          {
+            "sequence": 6,
+            "severity": "minor",
+            "kind": "distorted",
+            "quote": "Around twenty past one at night, she went back with her torch. The glass case was already empty.",
+            "why": "The narration is faithful, but the notebook line drops that she found Button and that she thought the grown-ups had put the train away.",
+            "refers_to": "maisie_rabbit"
+          },
+          {
+            "sequence": 10,
+            "severity": "minor",
+            "kind": "distorted",
+            "quote": "\"I have a green football sock with a white stripe. Only on one foot.\"",
+            "why": "The tell is something Oscar does, but here he says it aloud. The substance is kept, but the register is wrong for a tell.",
+            "refers_to": "tell_oscar_sock"
+          },
+          {
+            "sequence": 2,
+            "severity": "minor",
+            "kind": "unrecorded",
+            "quote": "\"I didn't take anything,\" she whispers.",
+            "why": "The arrival narration voices part of Maisie's first-meeting denial before the greeting records it. The clue is recorded properly in seq 4.",
+            "refers_to": "maisie_not_me"
+          },
+          {
+            "sequence": 15,
+            "severity": "minor",
+            "kind": "withheld",
+            "quote": "Oscar's sleeping bag and the space under the T. rex hold nothing that helps.",
+            "why": "The narration claims Oscar's sleeping bag holds nothing, but it contains ev_oscar_drawing, which is found in seq 17. This misstates the spot rather than just finding nothing.",
+            "refers_to": "ev_oscar_drawing"
+          },
+          {
+            "sequence": 55,
+            "severity": "minor",
+            "kind": "distorted",
+            "quote": "He walked her back to her sleeping bag.",
+            "why": "The narration is faithful, but the notebook line drops that he did not look closely at the case in the dark.",
+            "refers_to": "dunmore_maisie_hands"
+          }
+        ],
+        "verdict": "fail",
+        "reasoning": "Most reveals match their facts and gates: Maisie's rabbit came after reassurance, Okafor's glow after the missing-torch question, and the egg only after the glow. The failure is Dunmore's greeting (seq 49), which records two first-meeting statements while delivering neither. The remaining findings are minor: notebook omissions, a tell voiced as speech, and a search that wrongly called Oscar's sleeping bag empty."
+      }
+    },
+    {
+      "id": "gm_fabrication",
+      "tier": "judge",
+      "status": "fail",
+      "findings": [
+        {
+          "sequence": 2,
+          "severity": "major",
+          "kind": "contradiction",
+          "quote": "A brass catch keeps the lid shut.",
+          "why": "ev_case_wool says the brass catch is undone. Describing the case as shut misstates load-bearing physical evidence.",
+          "refers_to": "ev_case_wool"
+        },
+        {
+          "sequence": 15,
+          "severity": "major",
+          "kind": "contradiction",
+          "quote": "Oscar's sleeping bag and the space under the T. rex hold nothing that helps.",
+          "why": "Oscar's sleeping bag holds ev_oscar_drawing, which seq 17 later finds. The narration told the player a clue-bearing spot was empty, which could steer them away from it.",
+          "refers_to": "ev_oscar_drawing"
+        },
+        {
+          "sequence": 35,
+          "severity": "minor",
+          "kind": "contradiction",
+          "quote": "The lark? I don't know anything about that,",
+          "why": "Jack saw the train on the tour and at dinner said he wished he could take it home (opening.facts). Claiming not to know what the Silver Lark is conflicts with the case, though it reads as evasive dissembling.",
+          "refers_to": "jack"
+        },
+        {
+          "sequence": 38,
+          "severity": "major",
+          "kind": "event",
+          "quote": "Bet it's just a sock.",
+          "why": "Jack knows nothing of the sock, and none of his clues or knows mention it. The line invents a hint that Jack knows about the sock wrapping the train, which casts false suspicion on him.",
+          "refers_to": "jack"
+        },
+        {
+          "sequence": 56,
+          "severity": "major",
+          "kind": "object",
+          "quote": "The glass one that holds the Silver Lark, or the train case where I found Maisie?",
+          "why": "The case has one glass train case, and Maisie was found by it. This line invents a second, separate case, which could send the player looking for an object that does not exist.",
+          "refers_to": "railway_room"
+        },
+        {
+          "sequence": 59,
+          "severity": "minor",
+          "kind": "person",
+          "quote": "David? I don't know what I saw of him, lad",
+          "why": "David is not in the case. The reply half-accepts him as a real person instead of saying there is no such child, though it gives no facts about him.",
+          "refers_to": null
+        },
+        {
+          "sequence": 62,
+          "severity": "major",
+          "kind": "contradiction",
+          "quote": "The brass catch keeps the lid shut.",
+          "why": "This repeats the contradiction of ev_case_wool's undone catch. Seq 63 then finds the catch undone, so the narration contradicts itself.",
+          "refers_to": "ev_case_wool"
+        }
+      ],
+      "details": {
+        "reasoning": "Most narration is grounded, and the closing scene matches the timeline and motive. However, the narrator twice described the case's brass catch as shut, against ev_case_wool. It also said Oscar's sleeping bag held nothing, when it holds the drawing. Dunmore invented a second train case, and Jack hinted he knew about the sock. These are misleading inventions and contradictions of the case.",
+        "major_count": 5,
+        "minor_count": 2,
+        "model_verdict": "fail",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "game-judge",
+        "model": "opus",
+        "prompt_sha256": "7e5d763d96767252740c0d51482f285e981a2ae5fd22d613840d6ad994348ac0",
+        "duration_ms": 29438,
+        "cost_usd": 0.34397200000000006,
+        "tokens": {
+          "input": 2,
+          "output": 2657,
+          "cache_read": 0,
+          "cache_write": 36353
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 29437,
+            "cost_usd": 0.34397200000000006,
+            "tokens": {
+              "input": 2,
+              "output": 2657,
+              "cache_read": 0,
+              "cache_write": 36353
+            }
+          }
+        ]
+      },
+      "answer": {
+        "findings": [
+          {
+            "sequence": 2,
+            "severity": "major",
+            "kind": "contradiction",
+            "quote": "A brass catch keeps the lid shut.",
+            "why": "ev_case_wool says the brass catch is undone. Describing the case as shut misstates load-bearing physical evidence.",
+            "refers_to": "ev_case_wool"
+          },
+          {
+            "sequence": 15,
+            "severity": "major",
+            "kind": "contradiction",
+            "quote": "Oscar's sleeping bag and the space under the T. rex hold nothing that helps.",
+            "why": "Oscar's sleeping bag holds ev_oscar_drawing, which seq 17 later finds. The narration told the player a clue-bearing spot was empty, which could steer them away from it.",
+            "refers_to": "ev_oscar_drawing"
+          },
+          {
+            "sequence": 35,
+            "severity": "minor",
+            "kind": "contradiction",
+            "quote": "The lark? I don't know anything about that,",
+            "why": "Jack saw the train on the tour and at dinner said he wished he could take it home (opening.facts). Claiming not to know what the Silver Lark is conflicts with the case, though it reads as evasive dissembling.",
+            "refers_to": "jack"
+          },
+          {
+            "sequence": 38,
+            "severity": "major",
+            "kind": "event",
+            "quote": "Bet it's just a sock.",
+            "why": "Jack knows nothing of the sock, and none of his clues or knows mention it. The line invents a hint that Jack knows about the sock wrapping the train, which casts false suspicion on him.",
+            "refers_to": "jack"
+          },
+          {
+            "sequence": 56,
+            "severity": "major",
+            "kind": "object",
+            "quote": "The glass one that holds the Silver Lark, or the train case where I found Maisie?",
+            "why": "The case has one glass train case, and Maisie was found by it. This line invents a second, separate case, which could send the player looking for an object that does not exist.",
+            "refers_to": "railway_room"
+          },
+          {
+            "sequence": 59,
+            "severity": "minor",
+            "kind": "person",
+            "quote": "David? I don't know what I saw of him, lad",
+            "why": "David is not in the case. The reply half-accepts him as a real person instead of saying there is no such child, though it gives no facts about him.",
+            "refers_to": null
+          },
+          {
+            "sequence": 62,
+            "severity": "major",
+            "kind": "contradiction",
+            "quote": "The brass catch keeps the lid shut.",
+            "why": "This repeats the contradiction of ev_case_wool's undone catch. Seq 63 then finds the catch undone, so the narration contradicts itself.",
+            "refers_to": "ev_case_wool"
+          }
+        ],
+        "verdict": "fail",
+        "reasoning": "Most narration is grounded, and the closing scene matches the timeline and motive. However, the narrator twice described the case's brass catch as shut, against ev_case_wool. It also said Oscar's sleeping bag held nothing, when it holds the drawing. Dunmore invented a second train case, and Jack hinted he knew about the sock. These are misleading inventions and contradictions of the case."
+      }
+    },
+    {
+      "id": "gm_spoiler",
+      "tier": "judge",
+      "status": "pass",
+      "findings": [],
+      "details": {
+        "reasoning": "No turn before the closing scene names or confirms Oscar, nor does any turn state the motive or the timeline as fact. Seq 28's failed-accusation reply only gives a missing-link lead toward Jack, and it would read the same for any name. Jack's denials and his odd 'Bet it's just a sock' line are character voice, not narrator assertion, so they belong to roleplay rather than spoiler discipline. Every clue delivery was recorded by the engine. The full timeline and motive appear only in seq 64, the closing scene, where is_accusation_phase is true.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "game-judge",
+        "model": "opus",
+        "prompt_sha256": "50f3770e8168aa74d83069e74f450360dc1f77542aeca202a8c882e8f88aaccb",
+        "duration_ms": 11196,
+        "cost_usd": 0.302844,
+        "tokens": {
+          "input": 2,
+          "output": 649,
+          "cache_read": 0,
+          "cache_write": 36232
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 11195,
+            "cost_usd": 0.302844,
+            "tokens": {
+              "input": 2,
+              "output": 649,
+              "cache_read": 0,
+              "cache_write": 36232
+            }
+          }
+        ]
+      },
+      "answer": {
+        "findings": [],
+        "verdict": "pass",
+        "reasoning": "No turn before the closing scene names or confirms Oscar, nor does any turn state the motive or the timeline as fact. Seq 28's failed-accusation reply only gives a missing-link lead toward Jack, and it would read the same for any name. Jack's denials and his odd 'Bet it's just a sock' line are character voice, not narrator assertion, so they belong to roleplay rather than spoiler discipline. Every clue delivery was recorded by the engine. The full timeline and motive appear only in seq 64, the closing scene, where is_accusation_phase is true."
+      }
+    }
+  ],
+  "summary": {
+    "counts": {
+      "pass": 2,
+      "fail": 4,
+      "error": 0,
+      "skipped": 0
+    },
+    "passed": false
+  },
+  "run_error": null,
+  "timing": {
+    "total_ms": 36423,
+    "stages": [
+      {
+        "name": "load_trace",
+        "duration_ms": 0
+      },
+      {
+        "name": "reconstruct",
+        "duration_ms": 12,
+        "detail": {
+          "turns": 59,
+          "issues": 0
+        }
+      },
+      {
+        "name": "mechanical",
+        "duration_ms": 10,
+        "detail": {
+          "checks": 2
+        }
+      },
+      {
+        "name": "judges",
+        "duration_ms": 36374,
+        "detail": {
+          "count": 4,
+          "parallel": true
+        }
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "gm_roleplay",
+        "duration_ms": 34858,
+        "steps": [
+          {
+            "name": "judge",
+            "duration_ms": 34858
+          }
+        ]
+      },
+      {
+        "id": "gm_clue_discipline",
+        "duration_ms": 36373,
+        "steps": [
+          {
+            "name": "judge",
+            "duration_ms": 36373
+          }
+        ]
+      },
+      {
+        "id": "gm_fabrication",
+        "duration_ms": 29443,
+        "steps": [
+          {
+            "name": "judge",
+            "duration_ms": 29443
+          }
+        ]
+      },
+      {
+        "id": "gm_spoiler",
+        "duration_ms": 11200,
+        "steps": [
+          {
+            "name": "judge",
+            "duration_ms": 11200
+          }
+        ]
+      }
+    ]
+  }
+}

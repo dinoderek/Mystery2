@@ -40,6 +40,7 @@ interface Call {
 }
 
 let scratch = "";
+let code = -1;
 const calls: Call[] = [];
 
 beforeAll(async () => {
@@ -51,8 +52,7 @@ beforeAll(async () => {
     "judge-stub": stub("evaluation/runtime/config/wrappers/stub-judge.sh"),
   }));
   const outputRoot = path.join(scratch, "out");
-  // Exits 2: the stub narration fails the cases' graded `expect`, which is not what is checked here.
-  await runEval(
+  code = await runEval(
     ["judge", "turn", CASES, "--narrator", "narrator-stub", "--judges", JUDGES.join(","), "--judge-binding", "judge-stub",
       "--samples", String(SAMPLES), "--concurrency", "4", "--config", config, "--output-root", outputRoot],
     { root: ROOT, out: () => {}, err: () => {}, env: {} },
@@ -86,6 +86,8 @@ afterAll(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
 describe("judge turn over a greenhouse case file, from its call log", () => {
   it("made every judge call, each case's samples by each judge, and each passed", () => {
+    // 2, not 1: the run finished, and only the cases' graded `expect` failed, on the stub's content-free narration.
+    expect(code).toBe(2);
     expect(calls.map((call) => call.status)).toEqual(Array(calls.length).fill("pass"));
     const subjects = new Set(calls.map((call) => call.subject));
     expect(subjects.size).toBeGreaterThanOrEqual(2 * SAMPLES);

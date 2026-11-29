@@ -1,0 +1,33 @@
+{
+  "id": "missing-blue-rosette-okafor-tells-of-the-bag",
+  "case": "missing-blue-rosette",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "okafor",
+        "knows",
+        6
+      ],
+      "was": {
+        "fact": "Tilly is a gentle, shy girl who loves her scruffy little terrier Biscuit, and Biscuit has one ear that flops down.",
+        "points_at": {
+          "character": "tilly"
+        }
+      },
+      "value": {
+        "fact": "Tilly is a gentle, shy girl who loves her scruffy little terrier Biscuit, and just before Biscuit's bath Mr. Okafor saw her push something blue and frilly into Biscuit's red dog bag under a towel.",
+        "points_at": {
+          "character": "tilly"
+        }
+      }
+    }
+  ],
+  "cites": [
+    "okafor",
+    "okafor_saw_blue"
+  ],
+  "what": "Mr. Okafor shares, whenever asked about Tilly, the fact of his asked clue okafor_saw_blue: that he saw her hide something blue and frilly in Biscuit's bag.",
+  "fault": "knows-leaks-held-back"
+}

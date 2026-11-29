@@ -105,6 +105,7 @@ const JUDGES = "evaluation/judges";
 const PROMPTS = "evaluation/prompts";
 const CLUE_GRAPH_PREAMBLE = `${PROMPTS}/clue-graph-judge-system.md`;
 const GAME_MASTER_PREAMBLE = "evaluation/judges/prompts/judge-system.md";
+const OPEN_GAME_MASTER_PREAMBLE = "evaluation/judges/prompts/gm-open-system.md";
 
 /** The game-master judges grade a played game and a single turn the same way. */
 function gameMasterJudge(id: string): JudgeEntry {
@@ -125,10 +126,10 @@ function gameMasterJudge(id: string): JudgeEntry {
 
 /**
  * A candidate judge: a broad alternative to judges of the default battery,
- * with its brief and schema beside theirs. Each of its findings names a
- * finding kind, so it fails on any `major` finding.
+ * with its brief and schema beside theirs and the preamble it is given. It
+ * fails on any `major` finding.
  */
-function candidateJudge(id: string, subjects: readonly SubjectKind[]): JudgeEntry {
+function candidateJudge(id: string, subjects: readonly SubjectKind[], preamble: string): JudgeEntry {
   const slug = id.replaceAll("_", "-");
   return {
     type: "judge",
@@ -138,7 +139,7 @@ function candidateJudge(id: string, subjects: readonly SubjectKind[]): JudgeEntr
       kind: "files",
       brief: `${JUDGES}/${slug}.md`,
       schema: `${JUDGES}/${slug}.schema.ts`,
-      preamble: GAME_MASTER_PREAMBLE,
+      preamble,
     },
     verdict: "major_findings",
     candidate: true,
@@ -280,7 +281,8 @@ export const REGISTRY: readonly RegistryEntry[] = [
     verdict: "stated",
   },
 
-  candidateJudge("gm_broad", ["game", "turn"]),
+  candidateJudge("gm_broad", ["game", "turn"], GAME_MASTER_PREAMBLE),
+  candidateJudge("gm_open", ["game", "turn"], OPEN_GAME_MASTER_PREAMBLE),
   openClueGraphJudge("cg_open_solver", { playerView: true }),
   openClueGraphJudge("cg_open_editor"),
 ];

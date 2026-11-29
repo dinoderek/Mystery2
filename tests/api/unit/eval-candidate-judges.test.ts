@@ -15,36 +15,36 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { z } from "zod";
 
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
-import { countWords } from "../../../scripts/lib/word-budgets.mjs";
 import { COMMANDS } from "../../../evaluation/commands.ts";
 import { runEval } from "../../../evaluation/core/dispatch.ts";
 import { loadJudge } from "../../../evaluation/core/judge-loader.ts";
 import { validateJudgeAnswer } from "../../../evaluation/core/judge-output.ts";
 import { getJudgeEntry, judgesFor, REGISTRY, SUBJECT_KINDS } from "../../../evaluation/core/registry.ts";
-import type { JudgeEntry } from "../../../evaluation/core/registry.ts";
 import { readResult } from "../../../evaluation/core/result.ts";
 import type { Result, Verdict } from "../../../evaluation/core/result.ts";
 import { GAME_KINDS } from "../../../evaluation/judges/gm-broad.schema.ts";
+import { countWords } from "../../../scripts/lib/word-budgets.mjs";
 import { makeRawTrace } from "./trace-fixtures.ts";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, "..", "..", "..");
 
-/** The candidates whose findings name one of a fixed list of kinds. */
-const CANDIDATES = ["gm_broad"];
+const CANDIDATES = ["gm_broad", "gm_open"];
 
-/** The finding kinds each candidate may name. */
+/** The finding kinds each candidate with a fixed list may name. */
 const CANDIDATE_KINDS: Record<string, readonly string[]> = { gm_broad: GAME_KINDS };
+/** The candidates whose findings name their `kind` in free text. */
+const OPEN_CANDIDATES = ["gm_open"];
+/** A kind as an open candidate might word it. */
+const FREE_KIND = "named the culprit early";
+
+/** The kind a candidate's test finding names: the first of its list, or free text. */
+function kindOf(id: string): string {
+  return CANDIDATE_KINDS[id]?.[0] ?? FREE_KIND;
+}
 
 /** The open case candidates: a stance each, whose findings name a free-text kind. */
 const OPEN_CASE_CANDIDATES = ["cg_open_solver", "cg_open_editor"];
-
-/** An open judge's brief and preamble together, which is all the prose it is sent. */
-const OPEN_WORD_LIMIT = 300;
-
-function isOpenJudge(id: string): boolean {
-  return id === "gm_open" || id.startsWith("cg_open_");
-}
 
 let dir = "";
 let out: string[] = [];
@@ -123,8 +123,8 @@ describe("the default battery", () => {
         .map((j) => j.id)
         .filter((id) => !judgesFor(subject).some((j) => j.id === id));
     expect(named("blueprint")).toEqual(OPEN_CASE_CANDIDATES);
-    expect(named("game")).toEqual(["gm_broad"]);
-    expect(named("turn")).toEqual(["gm_broad"]);
+    expect(named("game")).toEqual(["gm_broad", "gm_open"]);
+    expect(named("turn")).toEqual(["gm_broad", "gm_open"]);
     for (const id of [...CANDIDATES, ...OPEN_CASE_CANDIDATES]) {
       expect(getJudgeEntry(id)).toMatchObject({ candidate: true, verdict: "major_findings" });
     }
@@ -153,8 +153,7 @@ describe("a candidate named on its command", () => {
   });
 
   it.each(CANDIDATES)("%s fails on a major finding of its kind, whatever it says", async (id) => {
-    const kind = CANDIDATE_KINDS[id][0];
-    const finding = { severity: "major", kind, quote: "q", why: "w", refers_to: null, ...(id === "gm_broad" ? { sequence: 2 } : {}) };
+    const finding = { severity: "major", kind: kindOf(id), quote: "q", why: "w", refers_to: null, ...(subjectOf(id) === "game" ? { sequence: 2 } : {}) };
     vi.stubEnv("RUNTIME_JUDGE_STUB_VERDICT", JSON.stringify({ findings: [finding], verdict: "pass", reasoning: "r" }));
     const { code, result } = await judge(subjectOf(id), ["--judges", id]);
     expect(code).toBe(2);
@@ -167,7 +166,8 @@ describe("a candidate named on its command", () => {
   it.each(CANDIDATES)("%s refuses an answer whose finding has no kind, or a kind it may not name", async (id) => {
     const kindless = { severity: "minor", quote: "q", why: "w", sequence: 1 };
     const stray = { ...kindless, kind: id === "gm_broad" ? "solve_depth" : "spoiler" };
-    for (const finding of [kindless, stray]) {
+    // An open candidate may name any kind, so only a kindless finding is refused.
+    for (const finding of OPEN_CANDIDATES.includes(id) ? [kindless] : [kindless, stray]) {
       vi.stubEnv("RUNTIME_JUDGE_STUB_VERDICT", JSON.stringify({ findings: [finding], verdict: "pass", reasoning: "r" }));
       const { code, result } = await judge(subjectOf(id), ["--judges", id]);
       expect(code).toBe(2);
@@ -187,7 +187,7 @@ describe("a candidate named on its command", () => {
       return code;
     };
     expect(await refused(["judge", "game", path.join(dir, "trace.json"), "--judges", "cg_soundness"])).toBe(1);
-    expect(out.join("\n")).toMatch(/--judges takes game judge ids from: .*gm_broad \(not: cg_soundness\)/);
+    expect(out.join("\n")).toMatch(/--judges takes game judge ids from: .*gm_broad, gm_open \(not: cg_soundness\)/);
     const blueprint = ["judge", "blueprint", path.join(dir, "blueprint.json")];
     expect(await refused([...blueprint, "--judges", "gm_broad"])).toBe(1);
     expect(out.join("\n")).toMatch(/--judges needs judge ids from: .*cg_step_sense.*cg_open_editor \(got gm_broad\)/);
@@ -195,7 +195,7 @@ describe("a candidate named on its command", () => {
 });
 
 describe("the candidates' schemas", () => {
-  it.each(CANDIDATES)("%s's schema takes exactly its finding kinds", async (id) => {
+  it.each(Object.keys(CANDIDATE_KINDS))("%s's schema takes exactly its finding kinds", async (id) => {
     const { schema } = await loadJudge(id);
     const kindEnum = (schema as z.AnyZodObject).shape.findings.element.shape.kind as z.ZodEnum<[string, ...string[]]>;
     expect([...kindEnum.options].sort()).toEqual([...CANDIDATE_KINDS[id]].sort());
@@ -252,16 +252,46 @@ describe("the open case candidates", () => {
   });
 });
 
-describe("an open judge", () => {
-  const open = REGISTRY.filter((entry): entry is JudgeEntry => entry.type === "judge" && isOpenJudge(entry.id));
+describe("the open candidates", () => {
+  /** The open candidates in the registry: `gm_open`, and every `cg_open_*` blueprint judge. */
+  const open = REGISTRY.filter((e) => e.type === "judge" && (e.id === "gm_open" || e.id.startsWith("cg_open_"))).map((e) => e.id);
 
-  it("is one of the registered open candidates", () => {
-    expect(open.map((entry) => entry.id)).toEqual(expect.arrayContaining(OPEN_CASE_CANDIDATES));
-    for (const entry of open) expect(entry.candidate, entry.id).toBe(true);
+  it("include gm_open", () => {
+    expect(open).toContain("gm_open");
   });
 
-  it.each(open.map((entry) => entry.id))(`%s is sent ${OPEN_WORD_LIMIT} words or fewer of brief and preamble together`, async (id) => {
+  it.each(open)("%s's brief and preamble are 300 words or fewer together", async (id) => {
     const { text, preamble } = await loadJudge(id);
-    expect(countWords(text) + countWords(preamble ?? "")).toBeLessThanOrEqual(OPEN_WORD_LIMIT);
+    expect(countWords(`${text}\n${preamble ?? ""}`)).toBeLessThanOrEqual(300);
+  });
+
+  it("gm_open is a candidate for a game and a turn, with its own preamble, outside the default battery", () => {
+    const entry = getJudgeEntry("gm_open");
+    expect(entry).toMatchObject({ subjects: ["game", "turn"], verdict: "major_findings", candidate: true });
+    if (entry.prompt.kind !== "files") throw new Error("gm_open has no prompt files");
+    expect(entry.prompt).toEqual({
+      kind: "files",
+      brief: "evaluation/judges/gm-open.md",
+      schema: "evaluation/judges/gm-open.schema.ts",
+      preamble: "evaluation/judges/prompts/gm-open-system.md",
+    });
+    expect(getJudgeEntry("gm_broad").prompt).toMatchObject({ preamble: "evaluation/judges/prompts/judge-system.md" });
+    for (const subject of ["game", "turn"] as const) {
+      expect(judgesFor(subject).map((j) => j.id)).not.toContain("gm_open");
+      expect(judgesFor(subject, { candidates: true }).map((j) => j.id)).toContain("gm_open");
+    }
+  });
+
+  it("gm_open's schema takes a free-text kind and the shared finding fields, and refuses a finding without a severity", async () => {
+    const { schema } = await loadJudge("gm_open");
+    const finding = { sequence: 4, severity: "major", kind: FREE_KIND, quote: "q", why: "w", refers_to: "clue_x" };
+    const answer = (f: Record<string, unknown>) => ({ findings: [f], verdict: "fail", reasoning: "r" });
+    expect(schema!.safeParse(answer(finding)).success).toBe(true);
+    expect(schema!.safeParse(answer({ ...finding, kind: "spoiler" })).success).toBe(true);
+    expect(schema!.safeParse(answer({ ...finding, refers_to: null })).success).toBe(true);
+    const without = (field: string) => Object.fromEntries(Object.entries(finding).filter(([key]) => key !== field));
+    expect(schema!.safeParse(answer(without("refers_to"))).success).toBe(true);
+    expect(schema!.safeParse(answer(without("severity"))).success).toBe(false);
+    expect(schema!.safeParse(answer({ ...finding, kind: "" })).success).toBe(false);
   });
 });

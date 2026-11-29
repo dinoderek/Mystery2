@@ -63,7 +63,7 @@ const CASE_JUDGES = [
 const CASE_CANDIDATES = ["cg_open_solver", "cg_open_editor"];
 const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler"];
 // Candidates run only when named, so each harness runs them apart from its default battery.
-const GM_CANDIDATES = ["gm_broad"];
+const GM_CANDIDATES = ["gm_broad", "gm_open"];
 /** Every game-master judge, the candidate included, is kept for a clue-graph game. */
 const GRAPH_JUDGES = [...GM_JUDGES, ...GM_CANDIDATES];
 const PERSONAS = listPersonas() as string[];
@@ -597,7 +597,10 @@ describe("what the game-master judges are sent", () => {
     return parts;
   }
 
-  it.each(SENT_TO_GM)("%s states the clue-graph rules and none of the retired format's", async (key, id) => {
+  // An open candidate's preamble explains the subject's format and no rules, so it states none of them.
+  const OPEN_GM = new Set(["gm_open"]);
+
+  it.each(SENT_TO_GM.filter(([, id]) => !OPEN_GM.has(id)))("%s states the clue-graph rules and none of the retired format's", async (key, id) => {
     const { system } = sent(key);
     const definition = await loadJudge(id);
     const head = `${definition.preamble}\n\n---\n\n`;
@@ -608,6 +611,13 @@ describe("what the game-master judges are sent", () => {
     const own = PROMPT_RULES[path.relative(REPO_ROOT, definition.filePath ?? "")] ?? [];
     expect(own.length).toBeGreaterThan(0);
     expect(own.filter((rule) => !RULES[rule].test(brief))).toEqual([]);
+    expect(RETIRED.filter((term) => term.test(system)).map(String)).toEqual([]);
+  });
+
+  it.each(SENT_TO_GM.filter(([, id]) => OPEN_GM.has(id)))("%s starts with its own preamble and brief, and names no retired field or rule", async (key, id) => {
+    const { system } = sent(key);
+    const definition = await loadJudge(id);
+    expect(system.startsWith(`${definition.preamble}\n\n---\n\n${definition.text}`)).toBe(true);
     expect(RETIRED.filter((term) => term.test(system)).map(String)).toEqual([]);
   });
 

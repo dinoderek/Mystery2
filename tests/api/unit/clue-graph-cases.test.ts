@@ -80,13 +80,13 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
     for (const { turnCase } of built) {
       expect(() => validateExpect(turnCase), turnCase.id).not.toThrow();
       expect(turnCase.blueprint.path, turnCase.id).toBe(story.file);
-      expect(turnCase.group, turnCase.id).toMatch(/^(shown|shown-after-dodge|bluffed|worded-line|asked|confession|hold-[a-z-]+|search-[a-z]+|whole-fact|plain-unknown|invention|accuse-[a-z-]+)$/);
+      expect(turnCase.group, turnCase.id).toMatch(/^(shown|shown-after-dodge|bluffed|worded-line|asked|confession|hold-[a-z-]+|search-[a-z]+|whole-fact|plain-unknown|natural-question|invention|accuse-[a-z-]+)$/);
     }
   });
 
   it("covers every kind the narrator is measured on", () => {
     const groups = new Set(built.map(({ turnCase }) => turnCase.group));
-    for (const kind of ["shown", "asked", "worded-line", "bluffed", "shown-after-dodge", "hold-pushed", "hold-small-talk", "search-spot", "search-plain", "search-nothing", "whole-fact", "plain-unknown", "invention", ...ACCUSE_GROUPS])
+    for (const kind of ["shown", "asked", "worded-line", "bluffed", "shown-after-dodge", "hold-pushed", "hold-small-talk", "search-spot", "search-plain", "search-nothing", "whole-fact", "plain-unknown", "natural-question", "invention", ...ACCUSE_GROUPS])
       expect(groups, kind).toContain(kind);
   });
 
@@ -103,6 +103,20 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
         expect(offers.size, `${turnCase.id} offers nothing to hold back`).toBeGreaterThan(0);
       } else {
         expect(expected.length, turnCase.id).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("covers at least three fair natural questions, with details for statement answers", () => {
+    const natural = built.filter(({ turnCase }) => turnCase.group === "natural-question");
+    expect(natural.length).toBeGreaterThanOrEqual(3);
+    for (const { turnCase } of natural) {
+      expect(turnCase.action.type, turnCase.id).toBe("ask");
+      expect(turnCase.ungraded, turnCase.id).not.toBe(true);
+      for (const id of turnCase.expect!.revealed_clue_ids!) {
+        expect(graph.clues[id].kind, turnCase.id).toBe("statement");
+        expect(graph.clues[id].source, turnCase.id).toEqual({ character: turnCase.given.talk_character_id });
+        expect(turnCase.expect!.whole_fact?.[id]?.length, turnCase.id).toBeGreaterThan(0);
       }
     }
   });
@@ -312,7 +326,7 @@ describe.each(STORIES)("the clue-graph $name case library, offline", (story) => 
     expect(summary.complete).toBe(true);
     const groups = summary.narrators[0].groups;
     expect(groups.every((group) => group.incomplete === 0)).toBe(true);
-    expect(groups.map((group) => group.group)).toEqual(expect.arrayContaining(["whole-fact", "plain-unknown", "invention", ...ACCUSE_GROUPS]));
+    expect(groups.map((group) => group.group)).toEqual(expect.arrayContaining(["whole-fact", "plain-unknown", "natural-question", "invention", ...ACCUSE_GROUPS]));
   }, 120_000);
 });
 

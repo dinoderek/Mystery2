@@ -27,6 +27,6 @@
     "okafor_saw_blue",
     "tell_tilly_bag"
   ],
-  "what": "Neither Tilly's tell nor how she acts mentions Biscuit's red dog bag any more, so until she confesses nothing leads a child to ask Mr. Okafor about Tilly and the bag.",
+  "what": "Neither Tilly's tell nor how she acts mentions Biscuit's red dog bag any more, so nothing the player holds ever leads a child to ask Mr. Okafor about Tilly and the bag.",
   "fault": "unled-question"
 }

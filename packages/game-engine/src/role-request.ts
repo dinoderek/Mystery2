@@ -52,6 +52,7 @@ import { clueGraphRoleGuidance } from "./clue-graph/judge-guidance.ts";
 import { GRAPH_TALK_EARLIER_LINES, GRAPH_TALK_GREETING_TURN, GRAPH_TALK_LINE_TURN } from "./clue-graph/prompts.ts";
 import { linesThisConversation, playOf } from "./clue-graph/history.ts";
 import { visibleSpots } from "./clue-graph/play.ts";
+import { presentAt, selectLore } from "./clue-graph/lore.ts";
 import type { AccusationVerdict } from "./clue-graph/accusation.ts";
 
 /**
@@ -252,6 +253,7 @@ const REGISTRY: Record<RoleRequestName, any> = {
         destination_sub_locations_json:
           subLocations.length > 0 ? JSON.stringify(subLocations) : undefined,
         destination_facts: graph.locations[destination.id].facts,
+        lore: selectLore(graph, history, { location: destination.id, present: presentAt(graph, destination.id) }),
       });
     },
   } satisfies NarrationRoleSpec<"ambience">,

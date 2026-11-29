@@ -64,6 +64,7 @@
         "Mr. Thorne does not know where the missing greenhouse key went, because the school's keys are nothing to do with him."
       ]
     },
+    "location_id": "thorne_garden",
     "location_name": "Mr. Thorne's Garden",
     "greeting": true,
     "state": {

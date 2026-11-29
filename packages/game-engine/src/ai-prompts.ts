@@ -8,6 +8,7 @@ import {
   renderOutcomeLengthGuidance,
 } from "../../shared/src/age-profile.ts";
 import { GRAPH_SEARCH_PROMPT, GRAPH_TALK_PROMPT } from "./clue-graph/prompts.ts";
+import { LORE_LABEL, type ToldLore } from "./clue-graph/lore.ts";
 import {
   GRAPH_ACCUSATION_PROMPT,
   GRAPH_ACCUSATION_ROUND_PROMPT,
@@ -144,6 +145,7 @@ Task:
   no stepping in, out, back, away or outside, and no weather or ground
   underfoot that the location's description does not give.
 - The farewell gives nothing new away: no clue, confession or hidden fact.
+- talk_context.${LORE_LABEL}
 
 Return JSON:
 {
@@ -292,6 +294,8 @@ export function buildGameMovePrompt(input: {
   destination_sub_locations_json?: string;
   /** The place's facts, which the arrival words. */
   destination_facts: string[];
+  /** Details already told in this game about the place and who stands there. */
+  lore?: ToldLore[];
 }): string {
   const revisitInstruction = input.has_visited_before
     ? "The player has been here before. Explicitly acknowledge the return visit and keep the place, not the people's moods, as the last arrival described it."
@@ -317,6 +321,9 @@ export function buildGameMovePrompt(input: {
     `${ARRIVAL_CHARACTERS_PREFIX}${input.destination_characters_json}`,
     ...(input.has_visited_before && input.last_arrival_narration
       ? [`Last arrival here: ${JSON.stringify(input.last_arrival_narration)}`]
+      : []),
+    ...(input.lore && input.lore.length > 0
+      ? [LORE_LABEL, ...input.lore.map((entry) => `- ${entry.about}: ${entry.fact}`)]
       : []),
   ].join("\n");
 }

@@ -12,15 +12,13 @@
         "use"
       ],
       "was": {
-        "any": [
-          "okafor_biscuit_mud",
-          "clue_rosette_in_bag"
+        "all": [
+          "clue_paw_print",
+          "okafor_biscuit_mud"
         ]
       },
       "value": {
         "any": [
-          "okafor_biscuit_mud",
-          "clue_rosette_in_bag",
           "clue_bun_crumbs"
         ]
       }

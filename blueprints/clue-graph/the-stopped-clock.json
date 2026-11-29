@@ -755,7 +755,8 @@
       "source": {
         "location": "library",
         "spot": "the centenary display"
-      }
+      },
+      "colour": true
     },
     "storytime_sign": {
       "kind": "evidence",
@@ -1093,7 +1094,6 @@
           "use": {
             "any": [
               "key_in_willow",
-              "pike_basket_clink",
               "star_prints"
             ]
           }
@@ -1142,8 +1142,7 @@
           "use": {
             "any": [
               "pike_fenn_tower",
-              "logbook_landing",
-              "empty_display"
+              "logbook_landing"
             ]
           },
           "line": {
@@ -1158,7 +1157,7 @@
     },
     "fenn_explains_letter": {
       "kind": "statement",
-      "fact": "Ms. Fenn says her letter only asked for the noon bell to be quieter on Saturdays. She says today storytime has been moved to two o'clock because of the fair, so the noon bell would not bother her at all.",
+      "fact": "Ms. Fenn says she wrote her letter in a cross moment, and all she really wants is a quieter noon bell on Saturdays. She says today storytime has been moved to two o'clock because of the fair, so the noon bell would not bother her at all.",
       "source": {
         "character": "fenn"
       },
@@ -1213,7 +1212,8 @@
             "pike_sam_late"
           ]
         }
-      }
+      },
+      "colour": true
     },
     "reed_no_one": {
       "kind": "statement",

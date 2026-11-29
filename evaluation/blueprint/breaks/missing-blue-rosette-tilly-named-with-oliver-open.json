@@ -30,5 +30,5 @@
   ],
   "what": "Tilly is named from proof that the muddy paw print is Biscuit's: it shows Biscuit put a paw on the judges' table, not that Tilly took the rosette, and nothing in the branch rules out Oliver, seen leaving the marquee, or says the rosette was still there when Biscuit came.",
   "fault": "innocent-explanation-open",
-  "known_miss": "Caught 2 of 3 at --samples 3: one sample saw that the mud branch ties only Tilly's dog to the table, but graded it minor, since Tilly is the one person who fits."
+  "known_miss": "Caught 2 of 3, then 3 of 3 twice, at --samples 3: in the first run, one sample saw that the mud branch ties only Tilly's dog to the table, but graded it minor, since Tilly is the one person who fits."
 }

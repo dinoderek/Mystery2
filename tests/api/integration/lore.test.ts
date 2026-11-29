@@ -51,19 +51,19 @@ describe("lore in a played game", () => {
       expect((await post("game-turn", { game_id: gameId, input })).status).toBe(200);
     }
 
-    const clock = { about: { location: "loc-kitchen" }, fact: "A small round clock ticks on the wall of Kitchen." };
+    const moth = { about: { location: "loc-kitchen" }, fact: "A small brown moth flutters past you in Kitchen." };
     const pencil = { about: { character: "char-alice" }, fact: "Alice keeps a stubby yellow pencil behind one ear." };
     const events = readStoredEvents(gameId, server.database());
     expect(events.map((event) => [event.event_type, event.payload?.lore ?? null])).toEqual([
       ["start", null],
-      ["search", [clock]],
+      ["search", [moth]],
       ["talk", [pencil]],
       ["ask", null],
     ]);
 
     const asked = loggedContexts(gameId).at(-1)?.graph_talk_context as { lore?: unknown } | undefined;
     expect(asked?.lore).toEqual([
-      { about: "Kitchen", fact: clock.fact },
+      { about: "Kitchen", fact: moth.fact },
       { about: "Alice", fact: pencil.fact },
     ]);
 

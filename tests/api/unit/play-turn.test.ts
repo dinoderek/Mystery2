@@ -468,27 +468,27 @@ describe("playTurn, keeping lore", () => {
   it("saves the lore a turn tells, and hands it to every later turn it applies to", async () => {
     const seen: string[] = [];
     const createProvider = recording(seen);
-    const clock = "A small round clock ticks on the wall of Kitchen.";
+    const moth = "A small brown moth flutters past you in Kitchen.";
     const pencil = "Alice keeps a stubby yellow pencil behind one ear.";
 
     await playAction("search", { createProvider });
-    expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { location: "loc-kitchen" }, fact: clock }]);
+    expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { location: "loc-kitchen" }, fact: moth }]);
 
     await playAction("talk to Alice", { createProvider });
-    expect(seen.at(-1)).toContain(clock);
+    expect(seen.at(-1)).toContain(moth);
     expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { character: "char-alice" }, fact: pencil }]);
 
     await playAction("What is that pencil for?", { createProvider });
     const line = JSON.parse(seen.at(-1)!).graph_talk_context;
     expect(line.lore).toEqual([
-      { about: "Kitchen", fact: clock },
+      { about: "Kitchen", fact: moth },
       { about: "Alice", fact: pencil },
     ]);
     expect(storedEvents().at(-1)?.payload.lore).toBeUndefined();
 
     await playAction("bye", { createProvider });
     await playAction("go to the Living Room", { createProvider });
-    expect(seen.at(-1)).not.toContain(clock);
+    expect(seen.at(-1)).not.toContain(moth);
     // Asking about Alice from another room still recalls what was told of her.
     await playAction("talk to Bob", { createProvider });
     await playAction("Have you seen Alice today?", { createProvider });
@@ -499,7 +499,7 @@ describe("playTurn, keeping lore", () => {
     await playAction("bye", { createProvider });
 
     await playAction("go to the Kitchen", { createProvider });
-    expect(seen.at(-1)).toContain(`- Kitchen: ${clock}`);
+    expect(seen.at(-1)).toContain(`- Kitchen: ${moth}`);
     // The room is described already, so a second look tells nothing new of it.
     await playAction("search", { createProvider });
     expect(storedEvents().at(-1)?.payload.lore).toBeUndefined();

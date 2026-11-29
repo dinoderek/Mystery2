@@ -136,19 +136,23 @@ function words(text: string): string[] {
 }
 
 /**
- * The word sequences a line may name each place by: its id, its name, and the
- * last word of its name where no other place's ends the same ("the shed" is
- * the Potting Shed; "the hall" names neither of two halls).
+ * Whether a line names each place: by its id, its name, or the last word of
+ * its name where no other place's ends the same ("the shed" is the Potting
+ * Shed; "the hall" names neither of two halls), except after "this" or "that",
+ * which point at where the player stands ("this room").
  */
-function placeTermsOf(graph: ClueGraphCase): (id: string) => string[][] {
+function placesNamedBy(graph: ClueGraphCase, said: string[]): (id: string) => boolean {
   const last = (id: string) => words(graph.locations[id].name).at(-1);
   const ends = Object.keys(graph.locations).map(last);
   return (id) => {
+    if (mentions(said, [words(id), words(graph.locations[id].name)])) return true;
     const head = last(id);
-    const unique = head !== undefined && head.length >= 3 && ends.filter((end) => end === head).length === 1;
-    return [words(id), words(graph.locations[id].name), ...(unique ? [[head]] : [])];
+    if (head === undefined || head.length < 3 || ends.filter((end) => end === head).length !== 1) return false;
+    return said.some((word, index) => word === head && !POINTING.has(said[index - 1]));
   };
 }
+
+const POINTING = new Set(["this", "that"]);
 
 /** A person by their id, their name, or each word of the name of three letters or more: "Dobbs" names Mr. Dobbs. */
 function personTerms(id: string, name: string): string[][] {
@@ -173,10 +177,9 @@ function mentions(said: string[], terms: string[][]): boolean {
 /** The places and people a player's line names, by id, name or a word of a person's name. */
 export function namedInLine(graph: ClueGraphCase, line: string | null): { locations: Set<string>; characters: Set<string> } {
   const said = words(line ?? "");
-  const pick = (ids: string[], terms: (id: string) => string[][]) => new Set(ids.filter((id) => mentions(said, terms(id))));
   return {
-    locations: pick(Object.keys(graph.locations), placeTermsOf(graph)),
-    characters: pick(Object.keys(graph.characters), (id) => personTerms(id, graph.characters[id].name)),
+    locations: new Set(Object.keys(graph.locations).filter(placesNamedBy(graph, said))),
+    characters: new Set(Object.keys(graph.characters).filter((id) => mentions(said, personTerms(id, graph.characters[id].name)))),
   };
 }
 

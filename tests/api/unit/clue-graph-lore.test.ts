@@ -115,6 +115,9 @@ describe("the lore a turn is handed", () => {
     // A place by the last word of its name, when no other place's ends the same.
     expect(named("what is in the shed?")).toEqual([["potting_shed"], []]);
     expect(named("did you go in the garden?")).toEqual([["thorne_garden"], []]);
+    // "this" or "that" points at where the player stands, not at the place it would name.
+    expect(named("Were you in this shed all night?")).toEqual([[], []]);
+    expect(named("Was that garden locked?")).toEqual([[], []]);
     const twoHalls = { ...graph, locations: { ...graph.locations, workshop: { ...graph.locations.workshop, name: "The Dining Hall" }, greenhouse: { ...graph.locations.greenhouse, name: "The Great Hall" } } };
     expect([...namedInLine(twoHalls, "meet me in the hall").locations]).toEqual([]);
     expect([...namedInLine(twoHalls, "meet me in the great hall").locations]).toEqual(["greenhouse"]);
@@ -204,7 +207,7 @@ describe("the mock narrator's lore", () => {
 
   it("tells one detail of a room on a look around it that no lore describes yet, and none otherwise", () => {
     const look = parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, null)));
-    expect(look.lore).toEqual([{ about: { location: "thorne_garden" }, fact: "A small round clock ticks on the wall of Mr. Thorne's Garden." }]);
+    expect(look.lore).toEqual([{ about: { location: "thorne_garden" }, fact: "A small brown moth flutters past you in Mr. Thorne's Garden." }]);
     expect(look.narration).toContain(look.lore[0].fact);
     const described = [{ about: "Mr. Thorne's Garden", fact: look.lore[0].fact }];
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, null, described))).lore).toEqual([]);

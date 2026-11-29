@@ -302,7 +302,7 @@ export function mockGraphSearch(context: GraphSearchContext): Record<string, unk
   const found = outcome.kind === "known" ? outcome.finds : null;
   const described = (context.lore ?? []).some((entry) => entry.about.split(", ").includes(place));
   const lore = context.search_query === null && !described
-    ? [{ about: { location: context.location_id }, fact: `A small round clock ticks on the wall of ${place}.` }]
+    ? [{ about: { location: context.location_id }, fact: `A small brown moth flutters past you in ${place}.` }]
     : [];
   const detail = lore.map((entry) => ` ${entry.fact}`).join("");
   return {

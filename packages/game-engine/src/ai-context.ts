@@ -6,6 +6,7 @@ import type { ClueGraphWorld } from "../../shared/src/clue-graph-case.ts";
 import { ACCUSE_RESOLVED, CASE_QUESTION, openAccusation } from "./accusations.ts";
 import { playOf } from "./clue-graph/history.ts";
 import { lineOf, supportedConclusions } from "./clue-graph/play.ts";
+import { selectLore, type ToldLore } from "./clue-graph/lore.ts";
 import {
   accusationContext,
   caseFile,
@@ -58,6 +59,8 @@ export interface MoveContext {
   // What the last arrival here said about the place, so a return stays consistent.
   last_arrival_narration: string | null;
   destination_characters: ArrivalCharacterContext[];
+  // Details already told in this game about the place (`clue-graph/lore.ts`).
+  lore: ToldLore[];
 }
 
 // Who is standing at a destination, as much as an arrival can use: how they
@@ -616,6 +619,7 @@ export function buildMoveContext(input: {
         input.destination_id,
       ),
       destination_characters: buildArrivalCharacterContexts(input.blueprint, location.id),
+      lore: selectLore(input.blueprint.clue_graph, input.conversation_history ?? [], { location: location.id }),
     },
   });
 }
@@ -771,7 +775,13 @@ export function buildGraphTalkAIContext(input: {
     character_id: input.character_id,
     player_input: input.player_input,
     conversation_history: history,
-    graph_talk_context: buildGraphTalkContext(graph, playOf(graph, history), input.character_id, input.player_input === null),
+    graph_talk_context: buildGraphTalkContext(
+      graph,
+      playOf(graph, history),
+      input.character_id,
+      input.player_input === null,
+      selectLore(graph, history, { location: input.location_id, character: input.character_id, line: input.player_input }),
+    ),
   });
 }
 
@@ -795,7 +805,12 @@ export function buildGraphSearchAIContext(input: {
     reading_age: input.reading_age,
     location_id: input.location_id,
     conversation_history: history,
-    graph_search_context: buildGraphSearchContext(graph, playOf(graph, history), input.search_query),
+    graph_search_context: buildGraphSearchContext(
+      graph,
+      playOf(graph, history),
+      input.search_query,
+      selectLore(graph, history, { location: input.location_id, line: input.search_query }),
+    ),
   });
 }
 

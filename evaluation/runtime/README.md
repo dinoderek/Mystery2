@@ -37,7 +37,7 @@ holds one case or a list; a folder runs each file in it
 (`evaluation/runtime/cases/clue-graph/mock-case/readability.ts` is annotated).
 A case fails before any call if it has no `reading_age`, or its blueprint is
 no clue graph or names a character it lacks. `history` rows have the shape the runtime stores in
-`game_events`; a clue-graph case's carry `payload.clue_graph`, which a server run seeds ([`docs/clue-graph.md`](../../docs/clue-graph.md)). Action types and modes: `ACTIONS` in
+`game_events`; a clue-graph case's carry `payload.clue_graph` and any `payload.lore`, which a server run seeds ([`docs/clue-graph.md`](../../docs/clue-graph.md)). Action types and modes: `ACTIONS` in
 `evaluation/runtime/lib/roles.ts`.
 
 `mock-case/all-interactions.ts` covers each narrator interaction

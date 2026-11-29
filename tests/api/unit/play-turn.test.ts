@@ -442,3 +442,105 @@ describe("playTurn, when it cannot finish", () => {
     expect(storedEvents()).toHaveLength(1);
   });
 });
+
+describe("playTurn, keeping lore", () => {
+  /** The mock narrator, recording every prompt and context it is sent, with its role outputs optionally rewritten. */
+  function recording(seen: string[], rewrite: (role: string, output: unknown) => unknown = (_role, output) => output) {
+    return (profile: EngineAIProfile): AIProvider => {
+      const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
+      return {
+        profile: inner.profile,
+        get resolvedModel() {
+          return inner.resolvedModel;
+        },
+        generateNarration: (prompt, metadata) => {
+          seen.push(prompt);
+          return inner.generateNarration(prompt, metadata);
+        },
+        generateRoleOutput: (request) => {
+          seen.push(JSON.stringify(request.context));
+          return inner.generateRoleOutput({ ...request, parse: (value) => request.parse(rewrite(request.role, value)) });
+        },
+      };
+    };
+  }
+
+  it("saves the lore a turn tells, and hands it to every later turn it applies to", async () => {
+    const seen: string[] = [];
+    const createProvider = recording(seen);
+    const clock = "A small round clock ticks on the wall of Kitchen.";
+    const pencil = "Alice keeps a stubby yellow pencil behind one ear.";
+
+    await playAction("search", { createProvider });
+    expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { location: "loc-kitchen" }, fact: clock }]);
+
+    await playAction("talk to Alice", { createProvider });
+    expect(seen.at(-1)).toContain(clock);
+    expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { character: "char-alice" }, fact: pencil }]);
+
+    await playAction("What is that pencil for?", { createProvider });
+    const line = JSON.parse(seen.at(-1)!).graph_talk_context;
+    expect(line.lore).toEqual([
+      { about: "Kitchen", fact: clock },
+      { about: "Alice", fact: pencil },
+    ]);
+    expect(storedEvents().at(-1)?.payload.lore).toBeUndefined();
+
+    await playAction("bye", { createProvider });
+    await playAction("go to the Living Room", { createProvider });
+    expect(seen.at(-1)).not.toContain(clock);
+    // Asking about Alice from another room still recalls what was told of her.
+    await playAction("talk to Bob", { createProvider });
+    await playAction("Have you seen Alice today?", { createProvider });
+    expect(JSON.parse(seen.at(-1)!).graph_talk_context.lore).toEqual([
+      { about: "Alice", fact: pencil },
+      { about: "Bob", fact: "Bob keeps a stubby yellow pencil behind one ear." },
+    ]);
+    await playAction("bye", { createProvider });
+
+    await playAction("go to the Kitchen", { createProvider });
+    expect(seen.at(-1)).toContain(`- Kitchen: ${clock}`);
+    // The room is described already, so a second look tells nothing new of it.
+    await playAction("search", { createProvider });
+    expect(storedEvents().at(-1)?.payload.lore).toBeUndefined();
+  });
+
+  it("drops lore the case cannot place, or over the caps, with one log line, and keeps the rest", async () => {
+    const logged: Array<[string, Record<string, unknown>]> = [];
+    const logger = { log: (event: string, fields: Record<string, unknown> = {}) => void logged.push([event, fields]), logError: () => {} };
+    const long = Array.from({ length: 26 }, () => "word").join(" ");
+    const createProvider = recording([], (role, output) =>
+      role === "graph_search"
+        ? {
+            ...(output as object),
+            lore: [
+              { about: { location: "the moon" }, fact: "The moon is cheese." },
+              { about: { location: "loc-kitchen" }, fact: long },
+              { about: { character: "Alice" }, fact: "Alice hums." },
+              { about: {}, fact: "Nobody's." },
+              { about: { location: "loc-kitchen" }, fact: "The tap drips." },
+              { about: { location: "loc-kitchen" }, fact: "The kettle is blue." },
+              "junk",
+            ],
+          }
+        : output,
+    );
+
+    await playAction("search", { createProvider, logger });
+
+    expect(storedEvents().at(-1)?.payload.lore).toEqual([
+      { about: { character: "char-alice" }, fact: "Alice hums." },
+      { about: { location: "loc-kitchen" }, fact: "The tap drips." },
+    ]);
+    const drops = logged.filter(([event]) => event === "lore.dropped");
+    expect(drops).toHaveLength(1);
+    expect(drops[0][1]).toMatchObject({ game_id: gameId, action: "search", location_id: "loc-kitchen" });
+    expect((drops[0][1].dropped as Array<{ reason: string }>).map((drop) => drop.reason)).toEqual([
+      "unknown_id",
+      "too_long",
+      "names_nothing",
+      "over_count",
+      "no_fact",
+    ]);
+  });
+});

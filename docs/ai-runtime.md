@@ -14,14 +14,12 @@ request's `reading_age`, the reader's, its own input
 request); it imports no database, so the eval harness calls it too
 (`tests/api/unit/role-request.test.ts`). `buildRoleMessages` and
 `buildNarrationMessages` construct the system/user pair for live OpenRouter,
-live Claude CLI and replay, including plain `intro` and `ambience`. Provider
-schemas and calls, including both accusation stages, remain distinct from
-messages. The system message sets the output format. The user message
+live Claude CLI and replay, including plain `intro` and `ambience`. The system message sets the output format. The user message
 carries the role prompt, its grounding rules and any structured context.
 Tests compare live and replay messages byte for byte
 (`tests/api/unit/narrator-messages.test.ts`).
 
-Voice and reading level are shared. Recorded state replaces refereeing: the
+Recorded state replaces refereeing: the
 engine derives what a turn can bring out from the graph and the events.
 
 ## Roles
@@ -34,7 +32,7 @@ engine already knows the outcome (`OUTCOME_LENGTH_BY_ROLE` in
 `graph_accusation_round`, the judge, argues the engine's reply; `graph_ending`
 tells the closing scene, `graph_case_question` answers questions after a win
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
-and `talk_end` closes a conversation. `talk_end` moves nobody; `gm_fabrication`
+and `talk_end` closes a conversation, moving nobody; `gm_fabrication`
 reports invented movement.
 
 `one_liner`, outside a game, words every listed case's line in one call, from
@@ -50,7 +48,9 @@ Only the narrator speaks as the judge, at the ending and after it, which may
 quote a character. No role mentions a deadline; `graph_ending` states the action
 count. A scene may add harmless scenery and manner
 within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
-The reading level always wins.
+Talk and search return what they make up as `lore` (at most two 25-word facts
+about a place or person), saved in `payload.lore` for later turns
+(`clue-graph/lore.ts`). The reading level always wins.
 
 ## What each role sees
 
@@ -74,7 +74,6 @@ Which case fields reach which role is the "Narration at play" table in
   is held; before then, words that fit it best find nothing. The engine
   decides which spot the words name (`search-target.ts`), since the narrator
   never hears of a hidden one.
-- Character summaries carry `sex` for the shared pronoun rule.
 
 ## Trusting the output
 
@@ -84,7 +83,8 @@ invalid output is retriable. Replay dispatches the same parser by requested
 role, never by answer shape; parser acceptance does not imply engine admissibility.
 
 - The parser forgives noise (missing flags default, junk ids drop, doubled
-  quote escapes go); the JSON Schema asks for the clean shape, all fields
+  quote escapes go); the turn drops lore the case cannot place, or over its
+  caps, logging `lore.dropped`. The JSON Schema asks for the clean shape, all fields
   required.
 - Narration that leaves a quotation open (`quotesBalanced`), in a role's
   output or free narration (`checkNarration`), is retried, never repaired:
@@ -108,9 +108,7 @@ from history.
 
 A clue is discovered once. A character may restate a clue the player already
 holds, but it is not recorded again: the restated report is dropped and logged
-(`ask.clue_already_discovered`, `notebook.line_for_held_clue`). The notebook's
-records (`DiscoveredClueRecord`: `origin`, `source`, `discovered_at`) are
-grouped by origin in the client.
+(`ask.clue_already_discovered`, `notebook.line_for_held_clue`).
 
 ## Earned, not free
 
@@ -141,8 +139,9 @@ so a double confirmation cannot narrate twice. Its
 
 ## The mock provider
 
-The deterministic default for `npm run dev` and automated suites. It reads
-the opening, menu and arrival fact lists and voices those facts and visible names.
+The deterministic default for `npm run dev` and automated suites. It voices
+the opening, menu and arrival facts and visible names, and tells one lore
+detail on a first meeting or look round.
 Contract, prompt, context and provider changes update its tests.
 
 ## Failures, logs and attribution

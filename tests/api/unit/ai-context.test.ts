@@ -216,6 +216,7 @@ describe("ai-context guardrails", () => {
           initial_attitude_towards_investigator: alice.initial_attitude_towards_investigator,
         },
       ],
+      lore: [],
     });
     expect(moveContext.conversation_history.map((event) => event.sequence)).toEqual([1, 2]);
   });

@@ -1,0 +1,173 @@
+// Lore: the small things the narrator made up and told, kept so a later turn
+// tells them the same way (`docs/ai-runtime.md`). A talk or search reply may
+// carry up to `LORE_PER_TURN` entries, each tied to a place or a person of the
+// case; the turn saves those it keeps in its event's `payload.lore`, and every
+// later talk, search and arrival is handed the session's lore that applies.
+// Pure: the turn, the prompt builders and the eval harness all read it.
+
+import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
+
+/** At most this many entries a turn. */
+export const LORE_PER_TURN = 2;
+/** At most this many words in an entry's fact. */
+export const LORE_FACT_WORDS = 25;
+/** At most this many entries handed to one turn, the newest kept. */
+export const LORE_IN_CONTEXT = 20;
+
+/** How every narrator is told the lore it is handed. */
+export const LORE_LABEL = "lore: details already told in this game. Repeat them the same way; never contradict them.";
+
+/** What a talk or search reply returns as lore, `{{lore_about}}` naming what it may be about. */
+export const LORE_RULE = `Anything you make up and tell on this turn that is worth keeping (a name, a pet, an object, a habit) goes in lore, so that it is told the same way later. At most ${LORE_PER_TURN} entries, each one fact of ${LORE_FACT_WORDS} words or fewer, about {{lore_about}}. Lore goes in no notebook. Nothing made up: [].`;
+
+/** One invented detail, about a location or a character of the case, by id. */
+export interface LoreEntry {
+  about: { location?: string; character?: string };
+  fact: string;
+}
+
+/** A lore entry as a narrator is handed it: who or what it is about, by name. */
+export interface ToldLore {
+  about: string;
+  fact: string;
+}
+
+export type LoreDropReason = "no_fact" | "names_nothing" | "unknown_id" | "too_long" | "over_count";
+
+export interface LoreDrop {
+  entry: LoreEntry;
+  reason: LoreDropReason;
+}
+
+function wordCount(text: string): number {
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+/** The id an `about` value names: the id itself, or else the name, any case. */
+function resolveId(names: Record<string, { name: string }>, value: string): string | null {
+  if (Object.hasOwn(names, value)) return value;
+  const wanted = value.trim().toLowerCase();
+  return Object.keys(names).find((id) => names[id].name.toLowerCase() === wanted) ?? null;
+}
+
+/**
+ * The entries a turn keeps, with each one it drops and why. An entry keeps
+ * when it has a fact of at most `LORE_FACT_WORDS` words and every id its
+ * `about` names is the case's (an exact name stands for its id); the first
+ * `LORE_PER_TURN` such entries are kept, and the rest are over the count.
+ */
+export function acceptLore(graph: ClueGraphCase, entries: readonly LoreEntry[]): { kept: LoreEntry[]; dropped: LoreDrop[] } {
+  const kept: LoreEntry[] = [];
+  const dropped: LoreDrop[] = [];
+  for (const entry of entries) {
+    const fact = entry.fact.trim();
+    const { location, character } = entry.about;
+    const place = location === undefined ? undefined : resolveId(graph.locations, location);
+    const person = character === undefined ? undefined : resolveId(graph.characters, character);
+    let reason: LoreDropReason | null = null;
+    if (fact.length === 0) reason = "no_fact";
+    else if (location === undefined && character === undefined) reason = "names_nothing";
+    else if (place === null || person === null) reason = "unknown_id";
+    else if (wordCount(fact) > LORE_FACT_WORDS) reason = "too_long";
+    else if (kept.length >= LORE_PER_TURN) reason = "over_count";
+    if (reason !== null) {
+      dropped.push({ entry, reason });
+      continue;
+    }
+    kept.push({ about: { ...(place ? { location: place } : {}), ...(person ? { character: person } : {}) }, fact });
+  }
+  return { kept, dropped };
+}
+
+interface HistoryRow {
+  payload?: Record<string, unknown> | null;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function readEntry(value: unknown): LoreEntry | null {
+  if (!isRecord(value) || typeof value.fact !== "string" || !isRecord(value.about)) return null;
+  const { location, character } = value.about;
+  return {
+    about: {
+      ...(typeof location === "string" ? { location } : {}),
+      ...(typeof character === "string" ? { character } : {}),
+    },
+    fact: value.fact,
+  };
+}
+
+/** Every lore entry a history saved, oldest first. */
+export function loreOf(history: readonly HistoryRow[]): LoreEntry[] {
+  return history.flatMap((row) => {
+    const saved = row.payload?.lore;
+    return Array.isArray(saved) ? saved.flatMap((value) => readEntry(value) ?? []) : [];
+  });
+}
+
+const TITLES = new Set(["mr", "mrs", "ms", "miss", "dr", "the"]);
+
+function escape(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** The words a line may name a place or person by: its id, its name, and the name without a leading "the". */
+function placeTerms(id: string, name: string): string[] {
+  const lower = name.toLowerCase();
+  return [id.replace(/[-_]+/g, " "), lower, lower.replace(/^the\s+/, "")];
+}
+
+/** As for a place, and each word of the name but a title: "Dobbs" names Mr. Dobbs. */
+function personTerms(id: string, name: string): string[] {
+  const words = name.toLowerCase().split(/[\s.]+/).filter((word) => word.length >= 3 && !TITLES.has(word));
+  return [...placeTerms(id, name), ...words];
+}
+
+function mentions(line: string, terms: string[]): boolean {
+  return terms.some((term) => term.length > 0 && new RegExp(`(^|[^a-z0-9])${escape(term)}([^a-z0-9]|$)`).test(line));
+}
+
+/** The places and people a player's line names, by id, name or a word of a person's name. */
+export function namedInLine(graph: ClueGraphCase, line: string | null): { locations: Set<string>; characters: Set<string> } {
+  const said = (line ?? "").toLowerCase().replace(/[-_]+/g, " ");
+  const pick = (ids: string[], terms: (id: string) => string[]) => new Set(said ? ids.filter((id) => mentions(said, terms(id))) : []);
+  return {
+    locations: pick(Object.keys(graph.locations), (id) => placeTerms(id, graph.locations[id].name)),
+    characters: pick(Object.keys(graph.characters), (id) => personTerms(id, graph.characters[id].name)),
+  };
+}
+
+/** What a turn is about, for choosing its lore. */
+export interface LoreFocus {
+  /** Where the turn happens. */
+  location: string;
+  /** Who is being talked to, if anyone. */
+  character?: string | null;
+  /** The player's words this turn, if any. */
+  line?: string | null;
+}
+
+function aboutNames(graph: ClueGraphCase, about: LoreEntry["about"]): string {
+  return [
+    about.character && graph.characters[about.character]?.name,
+    about.location && graph.locations[about.location]?.name,
+  ].filter(Boolean).join(", ");
+}
+
+/**
+ * The session's lore a turn is handed: the entries about where it happens, who
+ * is being talked to, or a place or person the player's line names; oldest
+ * first and newest last, the newest `LORE_IN_CONTEXT`.
+ */
+export function selectLore(graph: ClueGraphCase, history: readonly HistoryRow[], focus: LoreFocus): ToldLore[] {
+  const named = namedInLine(graph, focus.line ?? null);
+  const applies = ({ about }: LoreEntry) =>
+    (about.location !== undefined && (about.location === focus.location || named.locations.has(about.location))) ||
+    (about.character !== undefined && (about.character === focus.character || named.characters.has(about.character)));
+  return loreOf(history)
+    .filter(applies)
+    .slice(-LORE_IN_CONTEXT)
+    .map((entry) => ({ about: aboutNames(graph, entry.about), fact: entry.fact }));
+}

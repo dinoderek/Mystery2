@@ -224,7 +224,8 @@ function mockSaid(entries: MockEntry[]): { said: string[]; notebook: Array<{ id:
  * gate's own id for a worded line, or asks for "the truth" when it is asked
  * plainly. A line with "know" in it shares what the character knows; a line
  * that earns and shares nothing gets a plain "I don't know". Every clue that
- * comes out gets its notebook line; a first meeting shows how they look.
+ * comes out gets its notebook line; a first meeting shows how they look, and
+ * tells one made-up detail about them, returned as lore.
  */
 export function mockGraphTalk(context: GraphTalkContext, playerInput: string | null): Record<string, unknown> {
   const { character, state } = context;
@@ -232,17 +233,20 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   if (playerInput === null) {
     const { said, notebook } = mockSaid(firstWords);
     const looks = character.appearance ? ` ${character.appearance.join(" ")}` : "";
+    const lore = character.appearance ? [{ about: { character: character.id }, fact: `${character.name} keeps a stubby yellow pencil behind one ear.` }] : [];
+    const detail = lore.map((entry) => ` ${entry.fact}`).join("");
     const greeting = said.length > 0 ? ` ${character.name} says: ${said.join(" ")}` : "";
     return {
-      narration: `[Mock] ${character.name} is here in ${context.location_name}.${looks}${greeting}`,
+      narration: `[Mock] ${character.name} is here in ${context.location_name}.${looks}${detail}${greeting}`,
       opened: [],
       answered: [],
       notebook,
       input_understood: true,
+      lore,
     };
   }
   if (looksUnintelligible(playerInput)) {
-    return { narration: `[Mock] ${character.name} blinked. "Sorry — what?"`, opened: [], answered: [], notebook: [], input_understood: false };
+    return { narration: `[Mock] ${character.name} blinked. "Sorry — what?"`, opened: [], answered: [], notebook: [], input_understood: false, lore: [] };
   }
   const line = playerInput.toLowerCase();
   const names = (text: string) => line.includes(text.toLowerCase());
@@ -272,10 +276,15 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
     answered: [...answers, ...tells].map((entry) => entry.id),
     notebook,
     input_understood: true,
+    lore: [],
   };
 }
 
-/** The mock's clue-graph search: a known outcome as given; a judged one finds nothing. */
+/**
+ * The mock's clue-graph search: a known outcome as given; a judged one finds
+ * nothing. The first look around a room that no lore describes yet tells one
+ * made-up detail of it, returned as lore.
+ */
 export function mockGraphSearch(context: GraphSearchContext): Record<string, unknown> {
   const place = context.location_name;
   if (context.search_query && looksUnintelligible(context.search_query)) {
@@ -285,19 +294,26 @@ export function mockGraphSearch(context: GraphSearchContext): Record<string, unk
       costs_turn: false,
       input_understood: false,
       notebook: [],
+      lore: [],
     };
   }
   const { outcome } = context;
   const where = outcome.kind === "known" && outcome.spot ? `${outcome.spot} in ${place}` : place;
   const found = outcome.kind === "known" ? outcome.finds : null;
+  const described = (context.lore ?? []).some((entry) => entry.about.includes(place));
+  const lore = context.search_query === null && !described
+    ? [{ about: { location: context.location_id }, fact: `A small round clock ticks on the wall of ${place}.` }]
+    : [];
+  const detail = lore.map((entry) => ` ${entry.fact}`).join("");
   return {
     narration: found
-      ? `[Mock] You search ${where} and uncover a clue: ${mockWording(found.text, found.names_spot)}`
-      : `[Mock] You search ${where}, but find nothing new.`,
+      ? `[Mock] You search ${where} and uncover a clue: ${mockWording(found.text, found.names_spot)}${detail}`
+      : `[Mock] You search ${where}, but find nothing new.${detail}`,
     revealed_clue_id: found?.id ?? null,
     costs_turn: true,
     input_understood: true,
     notebook: found ? [{ id: found.id, line: mockNotebookLine(found.text, found.names_spot) }] : [],
+    lore,
   };
 }
 

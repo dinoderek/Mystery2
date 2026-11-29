@@ -10,6 +10,7 @@ import type { RevealedClue } from "../../../shared/src/mystery-api-contracts.ts"
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import { parseGraphSearchOutput, parseGraphTalkOutput, type NotebookLine } from "../ai-contracts.ts";
 import { playOf } from "../clue-graph/history.ts";
+import { acceptLore, type LoreEntry } from "../clue-graph/lore.ts";
 import { resolveGraphSearchWords } from "../clue-graph/narrator-context.ts";
 import {
   applyEvent,
@@ -95,6 +96,24 @@ function withNotebook<E extends Exclude<ClueGraphEvent, { type: "move" }>>(
   return { event: recorded, step: applyEvent(graph, play, recorded) };
 }
 
+/**
+ * The lore a turn saves, as `payload.lore` (none when it keeps nothing). An
+ * entry the case cannot place, or over the caps, is dropped, never fatal, and
+ * the turn's drops are logged once.
+ */
+function loreField(
+  game: TurnGame,
+  runtime: TurnRuntime,
+  turn: { action: string; location_id: string; character_id?: string },
+  lore: LoreEntry[],
+): { lore?: LoreEntry[] } {
+  const { kept, dropped } = acceptLore(graphOf(game), lore);
+  if (dropped.length > 0) {
+    runtime.logger.log("lore.dropped", { game_id: game.game_id, ...turn, dropped });
+  }
+  return kept.length > 0 ? { lore: kept } : {};
+}
+
 function discoveredAfter(game: TurnGame, kept: string[]): string[] {
   return [...new Set([...game.session.discovered_clues, ...kept])];
 }
@@ -154,6 +173,7 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
         speaker: NARRATOR_SPEAKER,
         revealed_clue_ids: kept,
         clue_graph: event,
+        ...loreField(game, runtime, { action: "talk", location_id: session.current_location_id, character_id: character.id }, output.lore),
       },
       narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER, portrait)],
       model: runtime.provider.resolvedModel,
@@ -262,6 +282,7 @@ export async function resolveGraphLine(
         revealed_clue_ids: kept,
         input_understood: output.input_understood,
         ...(event ? { clue_graph: event } : {}),
+        ...loreField(game, runtime, { action: "ask", location_id: session.current_location_id, character_id: character.id }, output.lore),
       },
       narration_parts: [createNarrationPart(output.narration, speaker, null)],
       model: runtime.provider.resolvedModel,
@@ -355,6 +376,7 @@ export async function resolveGraphSearch(game: TurnGame, runtime: TurnRuntime, q
         input_understood: output.input_understood,
         speaker: NARRATOR_SPEAKER,
         ...(event ? { clue_graph: event } : {}),
+        ...loreField(game, runtime, { action: "search", location_id: play.at }, output.lore),
       },
       narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER)],
       model: runtime.provider.resolvedModel,

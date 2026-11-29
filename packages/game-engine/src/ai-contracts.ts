@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { RetriableAIError } from "./errors.ts";
+import type { LoreEntry } from "./clue-graph/lore.ts";
 
 export type AIRoleName =
   | "talk_end"
@@ -42,6 +43,8 @@ export interface GraphTalkOutput {
   notebook: NotebookLine[];
   // False for gibberish: an in-character "what?", and nothing earned.
   input_understood: boolean;
+  // What the line made up and told, to keep (`clue-graph/lore.ts`).
+  lore: LoreEntry[];
 }
 
 export interface TalkEndOutput {
@@ -58,6 +61,8 @@ export interface GraphSearchOutput {
   // and charges no turn. Defaults to true when the model omits it.
   input_understood: boolean;
   notebook: NotebookLine[];
+  // What the search made up and told, to keep (`clue-graph/lore.ts`).
+  lore: LoreEntry[];
 }
 
 export interface AccusationStartOutput {
@@ -186,12 +191,40 @@ const notebookLines = z.preprocess(
   ),
 );
 
+// Lore the model should always state, [] when it made nothing up. The parse
+// never fails on it: each entry is read as far as it goes (a missing fact is
+// empty, an id that is not a string is gone) and a value that is not a list
+// reads as one empty entry, so the turn drops each bad one, with a log line,
+// against the case's ids and the caps (`acceptLore`), rather than losing it here.
+function readLoreEntry(value: unknown): LoreEntry {
+  if (!isRecord(value)) return { about: {}, fact: "" };
+  const about = isRecord(value.about) ? value.about : {};
+  return {
+    about: {
+      ...(typeof about.location === "string" ? { location: about.location } : {}),
+      ...(typeof about.character === "string" ? { character: about.character } : {}),
+    },
+    fact: typeof value.fact === "string" ? value.fact : "",
+  };
+}
+
+const loreEntries = z.preprocess(
+  (value) => (value === undefined || value === null ? [] : Array.isArray(value) ? value.map(readLoreEntry) : [readLoreEntry(value)]),
+  z.array(
+    z.object({
+      about: z.object({ location: z.string().optional(), character: z.string().optional() }),
+      fact: z.string(),
+    }),
+  ),
+);
+
 const GraphTalkOutputSchema = roleObject({
   narration: narrationText(),
   opened: idList,
   answered: idList,
   notebook: notebookLines,
   input_understood: flagDefaultingTo(true),
+  lore: loreEntries,
 }).transform((output): GraphTalkOutput => ({
   ...output,
   // An unintelligible line earns nothing, whatever the model listed.
@@ -217,7 +250,7 @@ const GraphSearchOutputSchema = z.preprocess(
     isRecord(value) && value.input_understood === false
       ? { ...value, revealed_clue_id: null, notebook: [] }
       : value,
-  roleObject({ ...searchFields, notebook: notebookLines }).transform((output): GraphSearchOutput => ({
+  roleObject({ ...searchFields, notebook: notebookLines, lore: loreEntries }).transform((output): GraphSearchOutput => ({
     ...output,
     costs_turn: output.input_understood ? output.costs_turn : false,
   })),

@@ -186,7 +186,7 @@ describe("judge breaks libraries on stub bindings", () => {
     )!;
     writeJson(
       path.join(root, BREAKS_DIR, `${bp.id}.json`),
-      BreakEntrySchema.parse(bp),
+      BreakEntrySchema.parse({ ...bp, known_miss: undefined }),
     );
     fs.mkdirSync(path.join(root, "blueprints", "clue-graph"), {
       recursive: true,

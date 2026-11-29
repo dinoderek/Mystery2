@@ -40,7 +40,8 @@ false alarm, 1 a run that broke; the run records a `breaks` perf loop with its
   update the entry, or delete it.
 - A missed entry is kept as a `known_miss` with its reason, or deleted. A
   `known_miss: "<why>"` entry never fails a run; caught in every sample (not
-  under `--judge-as`), the summary says "now caught: remove known_miss".
+  under `--judge-as`), the summary says "now caught: remove known_miss"; an entry caught
+  in some runs and missed in others stays one.
 
 ## Fault types
 

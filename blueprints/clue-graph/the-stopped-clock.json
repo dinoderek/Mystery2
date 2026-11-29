@@ -1212,7 +1212,8 @@
             "pike_sam_late"
           ]
         }
-      }
+      },
+      "colour": true
     },
     "reed_no_one": {
       "kind": "statement",
@@ -1238,8 +1239,7 @@
         "prompted_by": [
           "sam_route",
           "okafor_admits_sam_out",
-          "pike_sam_late",
-          "pike_basket_clink"
+          "pike_sam_late"
         ]
       }
     }

@@ -41,8 +41,8 @@ their subject's position and round.
 
 ## The data repository
 
-A private git repository, `perf.remote` (a URL or path) in
-`evaluation/config.json`.
+A private git repository, `perf.remote` in the eval config, else
+`$MYSTERY_CONFIG_ROOT/eval.json`.
 
 `./dev eval perf push [<run>...]` (`evaluation/perf/push.ts`) sends every record
 under the output root, or the named runs' (a folder or id), to

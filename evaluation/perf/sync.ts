@@ -20,8 +20,8 @@ import { collectLocal, collectShared, runKey } from "./sources.ts";
 const HELP = formatHelp({
   usage: "perf sync",
   summary: [
-    "Fetches the shared data repository (perf.remote in the eval config) and rebuilds <output root>/perf.db from the",
-    "run folders under the output root plus everyone's records. A run in both places is indexed once, by developer and",
+    "Fetches the shared data repository (perf.remote in the eval config, else in $MYSTERY_CONFIG_ROOT/eval.json) and",
+    "rebuilds <output root>/perf.db from the run folders under the output root plus everyone's records. A run in both places is indexed once, by developer and",
     "run id. Only generate, judge blueprint, judge breaks, judge turn, play and judge game runs are indexed. Without perf.remote, or",
     "when the fetch fails, it builds from the run folders and the last fetch and says so. A run folder or record it",
     "cannot read is reported by path and skipped, and the exit code is 1. Deleting perf.db and syncing again gives",
@@ -72,7 +72,7 @@ export const perfSyncCommand: EvalCommand = {
     const location = { root: context.root, configPath: common.configPath };
     const outputRoot = resolveOutputRoot(common.outputRoot, context.env);
     const clone = dataCloneDir(outputRoot);
-    fetchClone(clone, configuredPerfRemote(location), context);
+    fetchClone(clone, configuredPerfRemote({ ...location, env: context.env }), context);
 
     const local = await collectLocal(outputRoot, configuredDeveloper(location) ?? osUserName());
     const shared = collectShared(clone);

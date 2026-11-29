@@ -10,7 +10,7 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { loadConfig, configuredPerfRemote } from "../../../evaluation/core/config.ts";
+import { HOST_EVAL_FILE, loadConfig, configuredPerfRemote } from "../../../evaluation/core/config.ts";
 import { runEval } from "../../../evaluation/core/dispatch.ts";
 import type { RunInfo } from "../../../evaluation/core/result.ts";
 import { COMMANDS } from "../../../evaluation/commands.ts";
@@ -225,6 +225,19 @@ describe("perf push", () => {
     expect(fs.existsSync(dataCloneDir(outputRoot))).toBe(false);
   });
 
+  it("sends to the remote in $MYSTERY_CONFIG_ROOT/eval.json from a checkout with no eval config", async () => {
+    addRun(record(RUN_A, "ada", REAL));
+    const configRoot = fs.mkdtempSync(path.join(scratch, "config-root-"));
+    fs.writeFileSync(path.join(configRoot, HOST_EVAL_FILE), JSON.stringify({ perf: { remote } }));
+    const checkout = fs.mkdtempSync(path.join(scratch, "checkout-"));
+    const err: string[] = [];
+    const code = await runEval(["perf", "push", "--output-root", outputRoot], { root: checkout, out: () => {}, err: (t) => err.push(t), env: { MYSTERY_CONFIG_ROOT: configRoot } }, COMMANDS);
+
+    expect(err).toEqual([]);
+    expect(code).toBe(0);
+    expect(remoteFiles(remote)).toHaveLength(2);
+  });
+
   it("works against a remote that has no commits yet", async () => {
     const empty = makeRemote("empty", false);
     writeConfig({ remote: empty });
@@ -413,5 +426,49 @@ describe("the perf.remote setting", () => {
 
   it("is null in the committed example", () => {
     expect(configuredPerfRemote({ root: ROOT, configPath: path.join(ROOT, "evaluation", "config.example.json") })).toBeNull();
+  });
+
+  describe("from this machine's $MYSTERY_CONFIG_ROOT/eval.json", () => {
+    let configRoot: string;
+    let repoRoot: string;
+    const writeHost = (value: unknown) => fs.writeFileSync(path.join(configRoot, HOST_EVAL_FILE), JSON.stringify(value));
+    const writeRepoConfig = (perf: unknown) => {
+      fs.mkdirSync(path.join(repoRoot, "evaluation"), { recursive: true });
+      fs.writeFileSync(path.join(repoRoot, "evaluation", "config.json"), JSON.stringify({ perf }));
+    };
+
+    beforeEach(() => {
+      configRoot = fs.mkdtempSync(path.join(scratch, "config-root-"));
+      repoRoot = fs.mkdtempSync(path.join(scratch, "repo-"));
+    });
+
+    it("is used when the checkout's config sets none, in a checkout with no config at all too", () => {
+      writeHost({ perf: { remote: "git@example.test:host.git" } });
+      const env = { MYSTERY_CONFIG_ROOT: configRoot };
+      expect(configuredPerfRemote({ root: repoRoot, configPath: undefined, env })).toBe("git@example.test:host.git");
+      writeRepoConfig({ remote: null });
+      expect(configuredPerfRemote({ root: repoRoot, configPath: undefined, env })).toBe("git@example.test:host.git");
+    });
+
+    it("loses to the checkout's own perf.remote, and is never read with --config", () => {
+      writeHost({ perf: { remote: "git@example.test:host.git" } });
+      const env = { MYSTERY_CONFIG_ROOT: configRoot };
+      writeRepoConfig({ remote: "git@example.test:own.git" });
+      expect(configuredPerfRemote({ root: repoRoot, configPath: undefined, env })).toBe("git@example.test:own.git");
+      writeConfig(undefined);
+      expect(configuredPerfRemote({ root: repoRoot, configPath: configFile, env })).toBeNull();
+    });
+
+    it("is null without a config root or without the file, resolves a path from the config root, and checks the value", () => {
+      expect(configuredPerfRemote({ root: repoRoot, configPath: undefined, env: { MYSTERY_CONFIG_ROOT: configRoot } })).toBeNull();
+      writeHost({ perf: { remote: "data.git" } });
+      expect(configuredPerfRemote({ root: repoRoot, configPath: undefined, env: {} })).toBeNull();
+      fs.mkdirSync(path.join(configRoot, "data.git"));
+      expect(configuredPerfRemote({ root: repoRoot, configPath: undefined, env: { MYSTERY_CONFIG_ROOT: configRoot } })).toBe(path.join(configRoot, "data.git"));
+      writeHost({ perf: { remote: " " } });
+      expect(() => configuredPerfRemote({ root: repoRoot, configPath: undefined, env: { MYSTERY_CONFIG_ROOT: configRoot } })).toThrow(/eval\.json: "perf\.remote"/);
+      fs.writeFileSync(path.join(configRoot, HOST_EVAL_FILE), "{");
+      expect(() => configuredPerfRemote({ root: repoRoot, configPath: undefined, env: { MYSTERY_CONFIG_ROOT: configRoot } })).toThrow(/eval\.json is not JSON/);
+    });
   });
 });

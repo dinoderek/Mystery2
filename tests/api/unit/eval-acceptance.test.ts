@@ -147,6 +147,9 @@ describe("judge breaks --judge-as on judge-stub", () => {
       fs.globSync("**/result.json", { cwd: outputRoot }).map((file) => readResult(path.join(outputRoot, file))),
     );
     expect(results).toHaveLength(2 * (entries.length + controls.length));
+    // Each sample's subject is `<entry or clean game>#<sample>`.
+    const subjects = new Set(results.map((result) => result.subject.id.replace(/#\d+$/, "")));
+    expect(subjects).toEqual(new Set([...entries, ...controls].map((file) => path.basename(file, ".json"))));
     expect(results.every((result) => result.subject.kind === "game")).toBe(true);
     const judged = results.flatMap((result) => result.verdicts.filter((v) => v.tier === "judge" && v.status !== "skipped"));
     expect(new Set(judged.map((v) => v.id))).toEqual(new Set(["gm_open"]));

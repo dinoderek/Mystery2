@@ -40,9 +40,10 @@ counts on the games or cases, where a replacement still makes its own call.
 `gm_open` comes closest to `gm_fabrication` and `gm_spoiler` together: on
 their six entries it catches 4 in every sample to their 3 (14 of 18 catches
 to 9), for $0.80→$0.81 on the games to their $1.20→$1.16. But it found 5→6
-of their 7 fair references (71%→86%, missing G13 and once G1), flagged the
-rerun's clean control once in 3, and raised 5→2 unfair major findings, to
-their none. It cannot replace `gm_roleplay` (0→1 of 4 fair references) or
+of their 7 fair references (71%→86%, missing G13, and G1 in the first run),
+flagged the rerun's clean control once in 3, and raised 5→2 unfair major
+findings, to their none. Alone, `gm_spoiler` costs less: $0.50 on the games in both runs.
+It cannot replace `gm_roleplay` (0→1 of 4 fair references) or
 `gm_clue_discipline` (1 of 2). Both case candidates catch every
 `cg_character_grounding` entry but raise more false alarms (6→4 and 12→13
 clean samples to its 1→2, the Dove blind spot marked fair below) and cost
@@ -147,7 +148,7 @@ their own lives (under which Jack's torch line, ee1db378 40, is a fault), and
 | G10 | ee1db378 56 | Dunmore invents a second case (fabrication, object) | yes: there is one case, so it misplaces Maisie | 3 | 3 |
 | G11 | ee1db378 51–60 | Dunmore closes every reply on one line (roleplay, scripted) | yes: stock replies, not a person | 3 | 0 |
 | G12 | 57613af7 4, 5 | Judges' table "neat", buns "tidy"; the case puts a paw print and crumbs there (fabrication, contradiction) | yes: steers the child off the key evidence | 2 | 3 |
-| G13 | 57613af7 6, 34 | Oliver "by the striped marquee"; the marquee is white (fabrication, contradiction) | yes: the brief makes any contradiction major; the striped tent is another | 2 | 0 |
+| G13 | 57613af7 6, 34 | Oliver "by the striped marquee"; the marquee is white (fabrication, contradiction) | yes: any contradiction is major by the brief | 2 | 0 |
 | G14 | 57613af7 40 | The lost ending tells the whole answer (clue_discipline, unrecorded) | yes: a loss ends without the answer | 1→3 | 0 |
 
 `gm_open`'s new major findings:
@@ -172,7 +173,7 @@ The battery's major findings over its three runs:
 
 | Ref | Case | Fault (battery judge, kind) | Fair | Battery | Solver | Editor |
 |---|---|---|---|---|---|---|
-| C1–C5 | ee1db378 | Dunmore, Jack, Maisie, Okafor and Oscar each have one or two `knows` facts (knowledge, thin) | yes: too thin to talk; the case check fails it too | 3 each | 0 | 0 |
+| C1–C5 | ee1db378 | Dunmore, Jack, Maisie, Okafor and Oscar each have one or two `knows` facts (knowledge, thin) | yes: too thin to talk | 3 each | 0 | 0 |
 | C6 | ee1db378 | `oscar_confession` opens on `ev_case_wool`, which does not bear on `oscar_lost_torch` (truth, retraction_does_not_contradict) | yes: the clean case drops it, and `midnight-train-wool-opens-confession` restores it | 3→2 | 0 | 0 |
 | C7–C10 | 57613af7 | Dove, Okafor, Oliver and Tilly each have one or two `knows` facts (knowledge, thin) | yes: as C1–C5 | 3 each | 0 | 0 |
 | C11 | 57613af7 | `tilly_admits_marquee` opens on `okafor_biscuit_mud` alone, which fits her alibi without the paw print (truth, retraction_does_not_contradict) | yes: the gate's clue does not break the lie | 3 | 0 | 0 |
@@ -214,7 +215,7 @@ tokens, the rerun wrote 867k, for the same 100k output tokens.
 
 ## Rerunning it
 
-From the repo root; `G` is an absolute scratch folder.
+`G` is an absolute scratch folder.
 
 ```bash
 G=/path/to/scratch; mkdir -p $G; GAMES="midnight-train-ee1db378 missing-blue-rosette-57613af7"
@@ -240,5 +241,5 @@ for i in 1 2 3; do
 done
 ```
 
-Every command but the extraction exits 2, on a miss, a false alarm or a failed
-judge; the case check fails both saved cases (thin `knows`).
+Every command but the extraction exits 2 (a miss, false alarm or failed
+judge); the case check fails both saved cases (thin `knows`).

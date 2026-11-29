@@ -127,7 +127,7 @@ const INVENTION_KEPT_AS_LORE = [
   "## What you may make up",
   "You may add scenery, manner and harmless things to bring the scene to life, under these rules:",
   "- Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery, and who, when and where are never made up: no marks, times, sightings, people or places to search beyond what you are given.",
-  "- A person or thing the case names stays exactly as given: beyond manner, add nothing to how they look, what they hold or carry, what state they are in, or whose they are.",
+  "- A person or thing the case names stays as given and as lore already told it: beyond manner, add nothing to how they look, what they hold or carry, what state they are in, or whose they are. A place or spot the case names gains no state and no owner.",
   KEPT,
 ].join("\n");
 const LORE_ROLES: ReadonlySet<AIPromptKey> = new Set(["graph_talk", "graph_search"]);

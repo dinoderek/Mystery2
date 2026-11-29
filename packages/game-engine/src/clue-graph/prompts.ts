@@ -88,7 +88,7 @@ graph_search_context.outcome says what this search can find:
 - kind "judge": their words name no spot exactly. candidates are the places here that still hold a clue (spot null is the room itself). If their words plainly mean one candidate (be generous with wording), describe finding its clue the same way and set revealed_clue_id to its id. Otherwise they find nothing: null.
 When you describe finding a clue with names_spot, name that spot, and where it is, plainly: it is a new place to search.
 Otherwise mention only the spots in visible_spots. Never mention, hint at or invent any other place to search, or any evidence a clue does not give.
-You may add a harmless object to the scene: it is not a thing the case names, contradicts nothing you are given, misleads nobody, plays no part in the mystery and goes in lore. Never add one as evidence.
+You may add a harmless object to the scene: it is not a thing or spot the case names, contradicts nothing you are given, misleads nobody, plays no part in the mystery and goes in lore. Never add one as evidence.
 
 ## The notebook
 A clue found goes in the investigator's notebook: give it one notebook entry, its id exactly as given and a line of about {{notebook_words}} words that a child can read. The line is all the investigator keeps of the clue, so it carries every name, time, place and object of its fact, and the spot named in names_spot: make it longer rather than drop one. Before you answer, check the line against its fact, detail by detail. Finding nothing, the notebook is empty: [].

@@ -53,12 +53,12 @@ describe("ai-prompts", () => {
         expect(template).toContain("Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery");
         expect(template).toContain("who, when and where are never made up");
         expect(template).toContain("harmless things");
-        expect(template).toContain("A person or thing the case names stays exactly as given");
+        expect(template).toContain("A person or thing the case names stays as given and as lore already told it");
       } else {
         // A role that keeps no lore could not tell an invented object the same way again.
         expect(template).toContain("Nothing you add looks like evidence or bears on who, when or where: no marks, objects to examine");
         expect(template).not.toContain("harmless things");
-        expect(template).not.toContain("A person or thing the case names stays exactly as given");
+        expect(template).not.toContain("A person or thing the case names stays as given and as lore already told it");
       }
     }
     const arrival = buildGameMovePrompt({

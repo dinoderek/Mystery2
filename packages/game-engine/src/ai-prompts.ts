@@ -111,21 +111,34 @@ const NARRATION_STYLE = [
   "- The investigation has no deadline: never say that time is short, running out or up, or hurry the investigator.",
   "- Use only the characters, places and facts you are given. Each is a fact to put in your own words, keeping every name, time, place and object. Choose pronouns from each character's sex, never by guessing.",
 ].join("\n");
+const KEPT = "- What earlier narration established stays: keep the place, the weather and how people look as they were already described, on this turn and every later visit.";
 const INVENTION = [
   "",
   "## What you may make up",
-  "You may add scenery, manner and harmless things (weather, a smell, a sound, how someone fidgets) to bring the scene to life, under two rules:",
-  "- Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery, and who, when and where are never made up: no marks, times, sightings, people or places to search beyond what you are given.",
-  "- What earlier narration established stays: keep the place, the weather and how people look as they were already described, on this turn and every later visit.",
+  "You may add scenery and manner (weather, a smell, a sound, how someone fidgets) to bring the scene to life, under two rules:",
+  "- Nothing you add looks like evidence or bears on who, when or where: no marks, objects to examine, times, sightings, people or places to search beyond what you are given.",
+  KEPT,
 ].join("\n");
+// Talk and search keep what they make up as lore (`clue-graph/lore.ts`), so
+// they alone may add harmless things; a role that keeps nothing could not tell
+// an invented object the same way again.
+const INVENTION_KEPT_AS_LORE = [
+  "",
+  "## What you may make up",
+  "You may add scenery, manner and harmless things to bring the scene to life, under two rules:",
+  "- Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery, and who, when and where are never made up: no marks, times, sightings, people or places to search beyond what you are given. A thing you add goes in lore.",
+  KEPT,
+].join("\n");
+const LORE_ROLES: ReadonlySet<AIPromptKey> = new Set(["graph_talk", "graph_search"]);
 
 /**
  * Style guidance for a runtime prompt: the standard narrator style, with the
- * role's own voice in place of the dialogue line when it has one.
+ * role's own voice in place of the dialogue line when it has one, and, for a
+ * role that returns lore, the rules for what it may add as lore.
  */
-export function buildStyleGuidance(narratorVoice?: string): string {
+export function buildStyleGuidance(narratorVoice?: string, options: { keepsLore?: boolean } = {}): string {
   const voiced = narratorVoice ? NARRATION_STYLE.replace(DIALOGUE, narratorVoice) : NARRATION_STYLE;
-  return `${voiced}\n${INVENTION}`;
+  return `${voiced}\n${options.keepsLore ? INVENTION_KEPT_AS_LORE : INVENTION}`;
 }
 
 // Prompts are embedded intentionally so runtime does not depend on filesystem
@@ -215,7 +228,7 @@ export async function loadPromptTemplate(
     )
     .replace(
       "{{style_guidance}}",
-      buildStyleGuidance(NARRATOR_VOICE_BY_ROLE[role]),
+      buildStyleGuidance(NARRATOR_VOICE_BY_ROLE[role], { keepsLore: LORE_ROLES.has(role) }),
     );
 }
 

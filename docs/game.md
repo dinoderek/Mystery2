@@ -56,7 +56,7 @@ narrates and when it is opened. Earlier text stays as written.
 
 ## Talking
 
-The character answers only from the case, says plainly when they do not know,
+The character answers from their own life, never makes up who, when or where,
 and remembers earlier questions.
 
 While talking, every line is said to the character except the end-talk words,

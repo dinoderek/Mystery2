@@ -47,10 +47,27 @@ describe("ai-prompts", () => {
     for (const role of ROLES) {
       const template = await loadPromptTemplate(role, 10);
       expect(template).toContain("Choose pronouns from each character's sex, never by guessing.");
-      expect(template).toContain("Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery");
-      expect(template).toContain("who, when and where are never made up");
       expect(template).toContain("What earlier narration established stays");
+      if (role === "graph_talk" || role === "graph_search") {
+        // Talk and search keep what they make up as lore, so they may add harmless things.
+        expect(template).toContain("Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery");
+        expect(template).toContain("who, when and where are never made up");
+        expect(template).toContain("A thing you add goes in lore.");
+      } else {
+        // A role that keeps no lore could not tell an invented object the same way again.
+        expect(template).toContain("Nothing you add looks like evidence or bears on who, when or where: no marks, objects to examine");
+        expect(template).not.toContain("harmless things");
+      }
     }
+    const arrival = buildGameMovePrompt({
+      reading_age: 10,
+      destination_name: "The Greenhouse",
+      has_visited_before: false,
+      destination_characters_json: "[]",
+      destination_facts: ["Glass walls."],
+    });
+    expect(arrival).toContain("no marks, objects to examine");
+    expect(arrival).not.toContain("harmless things");
   });
 
   it("tells the accusation round, the ending and the questions after it that only the narrator speaks, and every other role keeps the dialogue rule", async () => {

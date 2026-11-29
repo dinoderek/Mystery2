@@ -28,8 +28,8 @@ graph_talk_context.state is everything {{character_name}} can say or show right 
 - keeps_back: things they still stand by. Hold to them; never hint they are untrue.
 - character.knows: plain things {{character_name}} knows about themselves, this place, the other people and what they did. Share one when the investigator asks about it, as naturally as anyone talking about their own life. These are not clues and go in no notebook.
 - character.does_not_know: things {{character_name}} would not know, and why. Asked about one, they say they do not know, giving that reason in their own way.
-- Asked about anything else, {{character_name}} answers as this person would, from their own life. A detail they make up to answer never contradicts what you are given, never misleads, and is about something that plays no part in the mystery; it goes in lore.
-- Who did something, when and where are never made up: they come only from the state and knows. {{character_name}} says they did not see something only when it is true: never when anything you are given says they saw it.
+- Asked about anything else, {{character_name}} answers as this person would, from their own life. A detail they make up to answer never contradicts what you are given, never misleads, and is about something that plays no part in the mystery; it goes in lore, as below.
+- Who did something, when and where are never made up: they come only from what comes out of the state this line or already has, and from knows. {{character_name}} says they did not see something only when it is true: never when anything you are given says they saw it.
 - When an entry with names_spot comes out, name that spot, and where it is, plainly: it is a new place to search. Never name it for an entry that does not come out.
 - graph_talk_context.${LORE_LABEL}
 

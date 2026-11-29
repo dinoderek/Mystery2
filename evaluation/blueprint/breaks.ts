@@ -22,6 +22,21 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 
 export const BREAKS_DIR = path.join("evaluation", "blueprint", "breaks");
+
+/** What a fault is, one id per fault type; an entry may name one. The README holds the list. */
+export const FAULT_IDS = [
+  "undated-evidence",
+  "confession-only-alibi-break",
+  "innocent-explanation-open",
+  "gate-off-the-lie",
+  "narrow-trigger",
+  "unled-question",
+  "knows-leaks-held-back",
+  "thin-character",
+  "persona-contradicts-facts",
+  "said-not-shown-conclusion",
+  "true-statement-off-timeline",
+] as const;
 export const CASES_DIR = path.join("blueprints", "clue-graph");
 
 const Key = z.union([z.string().min(1), z.number().int().min(0)]);
@@ -42,26 +57,43 @@ export const BreakEntrySchema = z
     cites: z.array(z.string().min(1)).min(1),
     /** What is now wrong, for a reader of the judge's verdict. */
     what: z.string().min(1),
+    /** The kind of fault it sets; optional. */
+    fault: z.enum(FAULT_IDS).optional(),
+    /** Why the judges miss it today. A known miss is neither caught nor failed (`evaluation/blueprint/breaks/README.md`). */
+    known_miss: z.string().min(1).optional(),
   })
   .strict();
 export type BreakEntry = z.infer<typeof BreakEntrySchema>;
 
-/** Every entry in the library, in id order. A file that does not parse, or whose name is not its id, throws. */
-export function loadBreaks(root: string): BreakEntry[] {
-  const dir = path.join(root, BREAKS_DIR);
+/** A library of entries: the folder its `<id>.json` files sit in (relative to the repo root) and the schema of one. */
+export interface LibrarySpec<E extends { id: string }> {
+  dir: string;
+  schema: z.ZodType<E>;
+}
+
+/** The blueprint library. */
+export const BLUEPRINT_LIBRARY: LibrarySpec<BreakEntry> = { dir: BREAKS_DIR, schema: BreakEntrySchema };
+
+/** Every entry in a library, in id order. A file that does not parse, or whose name is not its id, throws, naming the file. */
+export function loadLibrary<E extends { id: string }>(root: string, library: LibrarySpec<E>): E[] {
   return fs
-    .readdirSync(dir)
+    .readdirSync(path.join(root, library.dir))
     .filter((name) => name.endsWith(".json"))
     .sort()
     .map((name) => {
-      const file = path.join(BREAKS_DIR, name);
-      const parsed = BreakEntrySchema.safeParse(JSON.parse(fs.readFileSync(path.join(root, file), "utf8")));
+      const file = path.join(library.dir, name);
+      const parsed = library.schema.safeParse(JSON.parse(fs.readFileSync(path.join(root, file), "utf8")));
       if (!parsed.success) {
         throw new Error(`${file} is not a break entry: ${parsed.error.issues.map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`).join("; ")}`);
       }
       if (`${parsed.data.id}.json` !== name) throw new Error(`${file} holds entry "${parsed.data.id}"; an entry's file is named by its id`);
       return parsed.data;
     });
+}
+
+/** Every entry in the blueprint library, in id order. */
+export function loadBreaks(root: string): BreakEntry[] {
+  return loadLibrary(root, BLUEPRINT_LIBRARY);
 }
 
 /** The case an entry breaks, as read from its file. */

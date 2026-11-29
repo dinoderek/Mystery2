@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MIN_READING_AGE } from "../../../packages/shared/src/age-profile.ts";
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import type { ClueGraphCase } from "../../../packages/shared/src/clue-graph-schema.ts";
-import { brokenCopy, catches, loadBreaks, readCase, staleChanges } from "../../../evaluation/blueprint/breaks.ts";
+import { BREAKS_DIR, BreakEntrySchema, brokenCopy, catches, loadBreaks, loadLibrary, readCase, staleChanges } from "../../../evaluation/blueprint/breaks.ts";
 import { clueWaves, playerView } from "../../../evaluation/blueprint/player-view.ts";
 import { briefIssues, runClueGraphChecks } from "../../../evaluation/checks/clue-graph-case.ts";
 import { COMMANDS } from "../../../evaluation/commands.ts";
@@ -23,6 +23,8 @@ import { validateJudgeAnswer } from "../../../evaluation/core/judge-output.ts";
 import { composeJudgeSystemPrompt } from "../../../evaluation/core/judge-prompt.ts";
 import { checksFor, judgesFor } from "../../../evaluation/core/registry.ts";
 import { readResult } from "../../../evaluation/core/result.ts";
+import { readRunIndex } from "../../../evaluation/core/run-folder.ts";
+import { z } from "zod";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.cwd();
@@ -369,8 +371,8 @@ describe("judge breaks", () => {
       reasoning: "fails",
     });
     expect(await run(cafe(config))).toBe(2);
-    expect(out).toContain("[eval] caught midnight-train-undated-cafe (cg_truth_agreement)");
-    expect(out.some((line) => line.startsWith("[eval] FALSE ALARM midnight-train (cg_truth_agreement)"))).toBe(true);
+    expect(out).toContain("[eval] caught 1 of 1: midnight-train-undated-cafe (cg_truth_agreement)");
+    expect(out.some((line) => line.startsWith("[eval] FALSE ALARM, clean 0 of 1: midnight-train (cg_truth_agreement)"))).toBe(true);
     expect(out).toContain("[eval] breaks: 1/1 caught; controls: 0/1 clean");
     const all = await results();
     const broken = all.find((result) => result.subject.id === "midnight-train-undated-cafe")!;
@@ -385,8 +387,8 @@ describe("judge breaks", () => {
 
   it("counts a pass, or a fail naming none of the cites, as missed", async () => {
     expect(await run(cafe(answering({ findings: [], verdict: "pass", reasoning: "fine" })))).toBe(2);
-    expect(out).toContain("[eval] MISSED midnight-train-undated-cafe (cg_truth_agreement): the judge passed the broken copy");
-    expect(out).toContain("[eval] clean midnight-train (cg_truth_agreement)");
+    expect(out).toContain("[eval] MISSED, caught 0 of 1: midnight-train-undated-cafe (cg_truth_agreement): the judge passed the broken copy");
+    expect(out).toContain("[eval] clean 1 of 1: midnight-train (cg_truth_agreement)");
     out.length = 0;
     fs.rmSync(path.join(dir, "out"), { recursive: true, force: true });
     const elsewhere = answering({
@@ -395,7 +397,157 @@ describe("judge breaks", () => {
       reasoning: "fails",
     });
     expect(await run(cafe(elsewhere))).toBe(2);
-    expect(out.some((line) => line.startsWith("[eval] MISSED midnight-train-undated-cafe (cg_truth_agreement): the judge failed it, but no major finding names"))).toBe(true);
+    expect(out.some((line) => line.startsWith("[eval] MISSED, caught 0 of 1: midnight-train-undated-cafe (cg_truth_agreement): the judge failed it, but no major finding names"))).toBe(true);
+  });
+
+  describe("with --samples", () => {
+    const CAUGHT = {
+      findings: [{ severity: "major", kind: "retraction_does_not_contradict", ids: ["jack_admits"], explanation: "Nothing dates the crumbs." }],
+      verdict: "fail",
+      reasoning: "fails",
+    };
+    const CLEAN = { findings: [], verdict: "pass", reasoning: "fine" };
+    const LIMIT = "limit";
+
+    /** A config whose judge answers its calls in turn from `answers` (`LIMIT` hits the usage limit); run one at a time, the calls go entry samples first, then the clean case's. */
+    function sequence(answers: readonly unknown[]): string {
+      const script = path.join(dir, "sequence-stub.mjs");
+      fs.writeFileSync(
+        script,
+        [
+          'import fs from "node:fs";',
+          "const [counter, answersFile] = process.argv.slice(2);",
+          'const n = fs.existsSync(counter) ? Number(fs.readFileSync(counter, "utf8")) : 0;',
+          'fs.writeFileSync(counter, String(n + 1));',
+          'const answer = JSON.parse(fs.readFileSync(answersFile, "utf8"))[n];',
+          'if (answer === "limit") { process.stderr.write("You\u2019ve hit your 5-hour limit \u00b7 resets 3pm\\n"); process.exit(1); }',
+          'process.stdout.write(JSON.stringify({ result: JSON.stringify(answer) }));',
+        ].join("\n"),
+      );
+      fs.writeFileSync(path.join(dir, "sequence.json"), JSON.stringify(answers));
+      const config = path.join(dir, "sequence-config.json");
+      fs.writeFileSync(
+        config,
+        JSON.stringify({
+          "blueprint-judge": {
+            cmd: process.execPath,
+            args: [script, path.join(dir, "calls.txt"), path.join(dir, "sequence.json")],
+            extract_path: "result",
+            timeout_ms: 60_000,
+            retries: 0,
+          },
+        }),
+      );
+      return config;
+    }
+    const calls = () => Number(fs.readFileSync(path.join(dir, "calls.txt"), "utf8"));
+    const samples = (config: string, n: string, root = ROOT) => runAt(root, [...cafe(config), "--samples", n]);
+    const runAt = (root: string, argv: string[]) => runEval(argv, { root, out: (t) => out.push(t), err: (t) => err.push(t), env: {} }, COMMANDS);
+
+    /** A root holding midnight-train and the cafe entry, with the entry's `known_miss` as given. */
+    function libraryRoot(knownMiss: string | null): string {
+      const root = path.join(dir, "root");
+      fs.mkdirSync(path.join(root, "blueprints", "clue-graph"), { recursive: true });
+      fs.mkdirSync(path.join(root, BREAKS_DIR), { recursive: true });
+      fs.copyFileSync(path.join(ROOT, "blueprints", "clue-graph", "midnight-train.json"), path.join(root, "blueprints", "clue-graph", "midnight-train.json"));
+      const entry = loadBreaks(ROOT).find((candidate) => candidate.id === "midnight-train-undated-cafe")!;
+      fs.writeFileSync(path.join(root, BREAKS_DIR, `${entry.id}.json`), JSON.stringify(knownMiss === null ? entry : { ...entry, known_miss: knownMiss }));
+      return root;
+    }
+
+    it("judges each subject n times, prints each entry's catch rate and the false-alarm table, and records samples", async () => {
+      const config = sequence([CAUGHT, CAUGHT, CAUGHT, CLEAN, CLEAN, CLEAN]);
+      expect(await samples(config, "3")).toBe(0);
+      expect(calls()).toBe(6);
+      expect(out).toContain("[eval] caught 3 of 3: midnight-train-undated-cafe (cg_truth_agreement)");
+      expect(out).toContain("[eval] false alarms: each clean case, judged as often as its entries");
+      expect(out).toContain("[eval] clean 3 of 3: midnight-train (cg_truth_agreement)");
+      expect(out).toContain("[eval] breaks: 1/1 caught; controls: 1/1 clean");
+      expect((await results()).map((result) => result.subject.id).sort()).toEqual([
+        "midnight-train#1", "midnight-train#2", "midnight-train#3",
+        "midnight-train-undated-cafe#1", "midnight-train-undated-cafe#2", "midnight-train-undated-cafe#3",
+      ]);
+      const [runFile] = fs.globSync("**/run.json", { cwd: path.join(dir, "out") });
+      expect(readRunIndex(path.dirname(path.join(dir, "out", runFile))).run.attributes?.samples).toBe(3);
+    });
+
+    it("records samples 1 by default, and keeps a subject's id as it was", async () => {
+      expect(await run(cafe(sequence([CAUGHT, CLEAN])))).toBe(0);
+      const [runFile] = fs.globSync("**/run.json", { cwd: path.join(dir, "out") });
+      expect(readRunIndex(path.dirname(path.join(dir, "out", runFile))).run.attributes?.samples).toBe(1);
+      expect((await results()).map((result) => result.subject.id).sort()).toEqual(["midnight-train", "midnight-train-undated-cafe"]);
+    });
+
+    it("fails an entry caught 2 of 3", async () => {
+      expect(await samples(sequence([CAUGHT, CLEAN, CAUGHT, CLEAN, CLEAN, CLEAN]), "3")).toBe(2);
+      expect(out).toContain("[eval] MISSED, caught 2 of 3: midnight-train-undated-cafe (cg_truth_agreement): the judge passed the broken copy");
+      expect(out).toContain("[eval] breaks: 0/1 caught; controls: 1/1 clean");
+    });
+
+    it("fails a control that raises a false alarm in 1 of 3", async () => {
+      expect(await samples(sequence([CAUGHT, CAUGHT, CAUGHT, CLEAN, CAUGHT, CLEAN]), "3")).toBe(2);
+      expect(out.some((line) => line.startsWith("[eval] FALSE ALARM, clean 2 of 3: midnight-train (cg_truth_agreement)"))).toBe(true);
+      expect(out).toContain("[eval] breaks: 1/1 caught; controls: 0/1 clean");
+    });
+
+    it("exits 1 when a sample's run breaks", async () => {
+      expect(await samples(sequence([CAUGHT, LIMIT, CAUGHT, CLEAN, CLEAN, CLEAN]), "3")).toBe(1);
+      expect(out.some((line) => line.startsWith("[eval] BROKE midnight-train-undated-cafe (cg_truth_agreement): 1 of 3 runs broke"))).toBe(true);
+    });
+
+    it("leaves a known miss out of the exit code, and says when it is now caught", async () => {
+      const root = libraryRoot("the judge reads the tin as evidence of any night");
+      expect(await samples(sequence([CLEAN, CLEAN, CLEAN, CLEAN, CLEAN, CLEAN]), "3", root)).toBe(0);
+      expect(out).toContain("[eval] known miss, caught 0 of 3: midnight-train-undated-cafe (cg_truth_agreement): the judge reads the tin as evidence of any night");
+      expect(out).toContain("[eval] breaks: 0/0 caught (1 known miss not counted); controls: 1/1 clean");
+      const verdict = (await results()).find((result) => result.subject.id === "midnight-train-undated-cafe#1")!.verdicts.find((v) => v.id === "cg_truth_agreement");
+      expect(verdict).toMatchObject({ status: "pass", expected: { met: true } });
+
+      out.length = 0;
+      fs.rmSync(path.join(dir, "calls.txt"));
+      fs.rmSync(path.join(dir, "out"), { recursive: true, force: true });
+      expect(await samples(sequence([CAUGHT, CAUGHT, CAUGHT, CLEAN, CLEAN, CLEAN]), "3", root)).toBe(0);
+      expect(out).toContain("[eval] known miss, caught 3 of 3: midnight-train-undated-cafe (cg_truth_agreement): now caught: remove known_miss");
+
+      out.length = 0;
+      fs.rmSync(path.join(dir, "calls.txt"));
+      fs.rmSync(path.join(dir, "out"), { recursive: true, force: true });
+      expect(await samples(sequence([CAUGHT, CLEAN, CAUGHT, CLEAN, CLEAN, CLEAN]), "3", root)).toBe(0);
+      expect(out).toContain("[eval] known miss, caught 2 of 3: midnight-train-undated-cafe (cg_truth_agreement): the judge reads the tin as evidence of any night");
+    });
+
+    it.each(["0", "x", "1.5"])("refuses --samples %s as a usage error", async (value) => {
+      expect(await samples(answering(CLEAN), value)).toBe(1);
+      expect(err.join("\n")).toContain(`--samples needs a positive whole number, got "${value}"`);
+    });
+  });
+
+  describe("the library loader", () => {
+    const write = (folder: string, name: string, value: unknown) => {
+      fs.mkdirSync(path.join(dir, folder), { recursive: true });
+      fs.writeFileSync(path.join(dir, folder, name), JSON.stringify(value));
+    };
+
+    it("names the file of an entry with a fault it does not know", () => {
+      const entry = loadBreaks(ROOT)[0];
+      write(BREAKS_DIR, `${entry.id}.json`, { ...entry, fault: "sloppy-work" });
+      expect(() => loadBreaks(dir)).toThrow(path.join(BREAKS_DIR, `${entry.id}.json`));
+      write(BREAKS_DIR, `${entry.id}.json`, { ...entry, fault: "undated-evidence", known_miss: "why" });
+      expect(loadBreaks(dir)).toEqual([{ ...entry, fault: "undated-evidence", known_miss: "why" }]);
+    });
+
+    it("loads another library from its own folder and schema", () => {
+      const schema = z.object({ id: z.string(), note: z.string() }).strict();
+      write("other-library", "b-entry.json", { id: "b-entry", note: "second" });
+      write("other-library", "a-entry.json", { id: "a-entry", note: "first" });
+      expect(loadLibrary(dir, { dir: "other-library", schema })).toEqual([
+        { id: "a-entry", note: "first" },
+        { id: "b-entry", note: "second" },
+      ]);
+      write("other-library", "c-entry.json", { id: "c-entry" });
+      expect(() => loadLibrary(dir, { dir: "other-library", schema })).toThrow(path.join("other-library", "c-entry.json"));
+      expect(() => BreakEntrySchema.parse({})).toThrow();
+    });
   });
 
   it("refuses an unknown entry or judge", async () => {

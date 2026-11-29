@@ -6,10 +6,19 @@
  * for, and must pass it, since a judge that fails everything would otherwise
  * catch every entry.
  *
+ * With `--samples <n>` every subject is judged n times and an entry is caught
+ * only when every sample catches it. An entry with a `known_miss` is reported
+ * with its catch rate and never fails the run.
+ *
  * A broken copy's judge verdict keeps its own status and carries `expected`
  * (`core/result.ts`), so a caught entry passes its subject and a missed one
- * fails it. Exits by the core rule: 0 every entry caught and every control
- * clean, 2 a miss or a false alarm, 1 the run broke.
+ * fails it (a known miss always passes it). Exits by the core rule: 0 every
+ * entry caught in every sample and every control clean in every sample, 2 a
+ * miss or a false alarm, 1 the run broke.
+ *
+ * What is shared with another library (a narration one) is the tally: a
+ * `BreakRow` per entry or control, and `breakLines` over rows. A library
+ * supplies its subjects, its catch rule and its rows.
  */
 
 import { formatHelp, parseCommandArgs } from "../core/args.ts";
@@ -35,10 +44,11 @@ import type { BlueprintSubject } from "./subject.ts";
 const HELP = formatHelp({
   usage: "judge breaks",
   summary:
-    "Runs the break library (evaluation/blueprint/breaks/): each entry's judge on its broken copy, which it must catch, and each of those judges on the clean cases it has entries for, which it must pass. Exits 0 when every entry is caught and every case clean, 2 on a miss or a false alarm, 1 when the run breaks.",
+    "Runs the break library (evaluation/blueprint/breaks/): each entry's judge on its broken copy, which it must catch, and each of those judges on the clean cases it has entries for, which it must pass. Every subject is judged --samples times and must be caught (or passed) in every sample. An entry with a known_miss never fails the run. Exits 0 when every other entry is caught and every case clean, 2 on a miss or a false alarm, 1 when the run breaks.",
   options: [
     ["--entries <a,b>", "only these entries"],
     ["--judges <a,b>", "only the entries for these judges"],
+    ["--samples <n>", "how many times to judge each subject (default: 1)"],
     ["--parallelism <n>", "how many subjects to judge at once (default: 1)"],
     ["--quiet", "no live progress digest"],
   ],
@@ -48,6 +58,37 @@ const HELP = formatHelp({
 type Job =
   | { kind: "break"; id: string; entry: BreakEntry; blueprint: unknown }
   | { kind: "control"; id: string; judges: string[]; blueprint: unknown };
+
+/** One judging of a job: its `sample`th of `samples`. */
+interface Run {
+  job: Job;
+  sample: number;
+  samples: number;
+}
+
+/** What a library's run tallies per entry or control: how its samples came out. */
+export interface BreakRow {
+  kind: "break" | "control";
+  /** The entry's id, or the clean case's. */
+  id: string;
+  judge: string;
+  /** An entry's `known_miss` reason. */
+  knownMiss: string | null;
+  samples: number;
+  /** Samples that caught the entry, or passed the clean case. */
+  hit: number;
+  /** Samples whose run broke. */
+  broke: number;
+  /** Why a sample did not hit, or how a run broke; the first one. */
+  why: string | null;
+}
+
+function positiveInteger(flag: string, value: OptionValue, fallback: number): number {
+  if (value === undefined) return fallback;
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 1) throw new UsageError(`--${flag} needs a positive whole number, got "${String(value)}"`);
+  return n;
+}
 
 function names(value: OptionValue): string[] | null {
   if (typeof value !== "string") return null;
@@ -82,21 +123,27 @@ export function breakJobs(root: string, entries: readonly BreakEntry[]): Job[] {
   ];
 }
 
-/** The judge verdict of a broken copy, with whether it caught its entry. */
-export function withExpectation(entry: BreakEntry, verdict: Verdict): Verdict {
-  let met = false;
-  let why: string;
-  if (verdict.status === "pass") why = "the judge passed the broken copy";
-  else if (verdict.status !== "fail") why = `the judge did not judge it (${verdict.status}${verdict.reason ? `: ${verdict.reason}` : ""})`;
-  else if (catches(entry, verdict.findings ?? [])) {
-    met = true;
-    why = `a major finding names ${entry.cites.join(" or ")}`;
-  } else why = `the judge failed it, but no major finding names ${entry.cites.join(" or ")}`;
-  return { ...verdict, expected: { status: "fail", met, why } };
+/** Whether a judge's verdict on an entry's broken copy catches it, and why not when it does not. */
+export function judgedBreak(entry: BreakEntry, verdict: Verdict | undefined): { caught: boolean; why: string } {
+  if (!verdict) return { caught: false, why: "no verdict" };
+  if (verdict.status === "pass") return { caught: false, why: "the judge passed the broken copy" };
+  if (verdict.status !== "fail") return { caught: false, why: `the judge did not judge it (${verdict.status}${verdict.reason ? `: ${verdict.reason}` : ""})` };
+  if (catches(entry, verdict.findings ?? [])) return { caught: true, why: `a major finding names ${entry.cites.join(" or ")}` };
+  return { caught: false, why: `the judge failed it, but no major finding names ${entry.cites.join(" or ")}` };
 }
 
-async function runJob(job: Job, run: RunFolder, binding: ResolvedBinding, quiet: boolean, write: (line: string) => void): Promise<Result> {
-  const subject: BlueprintSubject = { run, folder: run.subject({ kind: "blueprint", id: job.id }), id: job.id, timer: createRunTimer() };
+/** The judge verdict of a broken copy, with whether it met what was expected: a catch, or, for a known miss, anything. */
+export function withExpectation(entry: BreakEntry, verdict: Verdict): Verdict {
+  const { caught, why } = judgedBreak(entry, verdict);
+  if (entry.known_miss !== undefined) {
+    return { ...verdict, expected: { status: "fail", met: true, why: `known miss, ${caught ? "caught" : "missed"} here (${entry.known_miss}): ${why}` } };
+  }
+  return { ...verdict, expected: { status: "fail", met: caught, why } };
+}
+
+async function runJob({ job, sample, samples }: Run, run: RunFolder, binding: ResolvedBinding, quiet: boolean, write: (line: string) => void): Promise<Result> {
+  const id = samples === 1 ? job.id : `${job.id}#${sample}`;
+  const subject: BlueprintSubject = { run, folder: run.subject({ kind: "blueprint", id }), id, timer: createRunTimer() };
   const selection = job.kind === "break" ? [job.entry.judge] : job.judges;
   let stored = false;
   try {
@@ -111,7 +158,7 @@ async function runJob(job: Job, run: RunFolder, binding: ResolvedBinding, quiet:
       runDir: subject.folder.dir,
       timer: subject.timer,
       quiet,
-      write: (line) => write(`[${job.id}] ${line}`),
+      write: (line) => write(`[${id}] ${line}`),
     });
     const verdicts = job.kind === "break" ? judged.map((v) => (v.id === job.entry.judge ? withExpectation(job.entry, v) : v)) : judged;
     return await writeBlueprintResult(subject, { verdicts, runError: null, stored });
@@ -127,38 +174,61 @@ function firstMajor(verdict: Verdict): string {
   return finding ? `${JSON.stringify(finding.ids)} ${String(finding.explanation ?? "")}` : (verdict.reason ?? verdict.status);
 }
 
-/** What the run says about each subject: caught or missed, clean or a false alarm. */
-export function breakLines(jobs: readonly Job[], results: readonly Result[]): string[] {
-  const lines: string[] = [""];
-  let misses = 0;
-  let alarms = 0;
-  jobs.forEach((job, index) => {
+/** One row per entry, then one per clean case and judge, from every sample's result (`results[i]` is `runs[i]`'s). */
+export function breakRows(runs: readonly Run[], results: readonly Result[], samples: number): BreakRow[] {
+  const rows = new Map<string, BreakRow>();
+  const row = (kind: BreakRow["kind"], id: string, judge: string, knownMiss: string | null): BreakRow => {
+    const key = `${kind}:${id}:${judge}`;
+    if (!rows.has(key)) rows.set(key, { kind, id, judge, knownMiss, samples, hit: 0, broke: 0, why: null });
+    return rows.get(key)!;
+  };
+  runs.forEach(({ job }, index) => {
     const result = results[index];
-    if (result.run_error) {
-      lines.push(`[eval] BROKE ${job.id}: ${result.run_error.message}`);
-      return;
-    }
-    if (job.kind === "break") {
-      const verdict = result.verdicts.find((v) => v.id === job.entry.judge);
-      if (verdict?.expected?.met) lines.push(`[eval] caught ${job.id} (${job.entry.judge})`);
-      else {
-        misses += 1;
-        lines.push(`[eval] MISSED ${job.id} (${job.entry.judge}): ${verdict?.expected?.why ?? "no verdict"}`);
+    const judges = job.kind === "break" ? [job.entry.judge] : job.judges;
+    for (const judge of judges) {
+      const tally = job.kind === "break" ? row("break", job.id, judge, job.entry.known_miss ?? null) : row("control", job.id, judge, null);
+      if (result.run_error) {
+        tally.broke += 1;
+        tally.why ??= result.run_error.message;
+        continue;
       }
-      return;
-    }
-    for (const id of job.judges) {
-      const verdict = result.verdicts.find((v) => v.id === id);
-      if (verdict?.status === "pass") lines.push(`[eval] clean ${job.id} (${id})`);
-      else {
-        alarms += 1;
-        lines.push(`[eval] FALSE ALARM ${job.id} (${id}): ${verdict ? firstMajor(verdict) : "no verdict"}`);
-      }
+      const verdict = result.verdicts.find((v) => v.id === judge);
+      const { caught, why } = job.kind === "break" ? judgedBreak(job.entry, verdict) : { caught: verdict?.status === "pass", why: verdict ? firstMajor(verdict) : "no verdict" };
+      if (caught) tally.hit += 1;
+      else tally.why ??= why;
     }
   });
-  const breaks = jobs.filter((job) => job.kind === "break").length;
-  const controls = jobs.reduce((sum, job) => sum + (job.kind === "control" ? job.judges.length : 0), 0);
-  lines.push(`[eval] breaks: ${breaks - misses}/${breaks} caught; controls: ${controls - alarms}/${controls} clean`);
+  return [...rows.values()];
+}
+
+/** What the run says: each entry's catch rate, a table of the clean cases' false alarms, and the totals. */
+export function breakLines(rows: readonly BreakRow[]): string[] {
+  const lines: string[] = [""];
+  const rate = (r: BreakRow) => `${r.hit} of ${r.samples}`;
+  const entries = rows.filter((r) => r.kind === "break");
+  const controls = rows.filter((r) => r.kind === "control");
+  for (const r of entries) {
+    const who = `${r.id} (${r.judge})`;
+    if (r.broke > 0) lines.push(`[eval] BROKE ${who}: ${r.broke} of ${r.samples} runs broke: ${r.why}`);
+    else if (r.knownMiss !== null) {
+      lines.push(`[eval] known miss, caught ${rate(r)}: ${who}: ${r.hit === r.samples ? "now caught: remove known_miss" : r.knownMiss}`);
+    } else if (r.hit === r.samples) lines.push(`[eval] caught ${rate(r)}: ${who}`);
+    else lines.push(`[eval] MISSED, caught ${rate(r)}: ${who}: ${r.why}`);
+  }
+  if (controls.length > 0) {
+    lines.push("", "[eval] false alarms: each clean case, judged as often as its entries");
+    for (const r of controls) {
+      const who = `${r.id} (${r.judge})`;
+      if (r.broke > 0) lines.push(`[eval] BROKE ${who}: ${r.broke} of ${r.samples} runs broke: ${r.why}`);
+      else if (r.hit === r.samples) lines.push(`[eval] clean ${rate(r)}: ${who}`);
+      else lines.push(`[eval] FALSE ALARM, clean ${rate(r)}: ${who}: ${r.why}`);
+    }
+  }
+  const counted = entries.filter((r) => r.knownMiss === null);
+  const known = entries.length - counted.length;
+  lines.push(
+    `[eval] breaks: ${counted.filter((r) => r.hit === r.samples).length}/${counted.length} caught${known > 0 ? ` (${known} known miss${known === 1 ? "" : "es"} not counted)` : ""}; controls: ${controls.filter((r) => r.hit === r.samples).length}/${controls.length} clean`,
+  );
   return lines;
 }
 
@@ -171,15 +241,14 @@ export const judgeBreaksCommand: EvalCommand = {
       options: {
         entries: { type: "string" },
         judges: { type: "string" },
+        samples: { type: "string" },
         parallelism: { type: "string" },
         quiet: { type: "boolean" },
       },
       positionals: { min: 0, max: 0 },
     });
-    const parallelism = values.parallelism === undefined ? 1 : Number(values.parallelism);
-    if (!Number.isInteger(parallelism) || parallelism < 1) {
-      throw new UsageError(`--parallelism needs a positive whole number, got "${String(values.parallelism)}"`);
-    }
+    const parallelism = positiveInteger("parallelism", values.parallelism, 1);
+    const samples = positiveInteger("samples", values.samples, 1);
     const entries = selectEntries(loadBreaks(context.root), values);
     const jobs = breakJobs(context.root, entries);
     const binding = judgeBindingFor("all", context, common) as ResolvedBinding;
@@ -195,16 +264,17 @@ export const judgeBreaksCommand: EvalCommand = {
         inputs: jobs.map((job) => ({ id: job.id, hash: contentHash(job.blueprint) })),
         judges: [...new Set(entries.map((entry) => entry.judge))].sort(),
         models: { judge: [bindingLabel(binding)] },
-        samples: null,
+        samples,
         concurrency: parallelism,
       },
     });
     context.out(`[eval] run=${run.dir}`);
-    context.out(`[eval] ${entries.length} break(s) and ${jobs.length - entries.length} clean case(s), ${parallelism} at once`);
+    const runs = jobs.flatMap((job) => Array.from({ length: samples }, (_, index): Run => ({ job, sample: index + 1, samples })));
+    context.out(`[eval] ${entries.length} break(s) and ${jobs.length - entries.length} clean case(s), ${samples} sample(s) each, ${parallelism} at once`);
     const quiet = values.quiet === true || parallelism > 1;
-    const results = await mapPool(jobs, parallelism, (job) => runJob(job, run, binding, quiet, context.out));
+    const results = await mapPool(runs, parallelism, (item) => runJob(item, run, binding, quiet, context.out));
     const index = await run.finish();
-    for (const line of breakLines(jobs, results)) context.out(line);
+    for (const line of breakLines(breakRows(runs, results, samples))) context.out(line);
     return index.exit_code;
   },
 };

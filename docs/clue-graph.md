@@ -145,11 +145,11 @@ leads avoid the culprit. Replies never confirm names. Won endings
 
 ## The narrator's judgement
 
-A character answers from their own life. Talk and search may invent what
-contradicts nothing, misleads nobody and plays no part in the mystery, as
-lore; other scenes, only scenery and manner. Earlier narration stays. Who,
-when and where are never invented, nor "I didn't see" unless true. A clue
-that comes out is told whole in narration and notebook.
+A character answers from their own life. Talk and search may invent harmless
+lore, contradicting nothing and adding nothing to a person or thing the case
+names; other scenes, only scenery and manner. Earlier narration stays. Who, when
+and where are never invented, nor "I didn't see" unless true. A clue that
+comes out is told whole in narration and notebook.
 
 Talk is generous on wording, strict on deeds; a clue shown and dodged opens
 on a follow-up. Cases:

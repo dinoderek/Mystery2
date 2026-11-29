@@ -188,7 +188,7 @@ describe("judge breaks --judge-as", () => {
     expect(out.some((s) => s.includes("all judged by gm_broad"))).toBe(true);
     // The run ends with the judge's calls, summed time and cost.
     expect(out).toContain("[eval] judge calls, summed call time and reported cost");
-    expect(out.some((s) => /^\[eval\]   gm_broad: 3 calls, .*no cost reported$/.test(s))).toBe(true);
+    expect(out.some((s) => /^\[eval\] {3}gm_broad: 3 calls, .*no cost reported$/.test(s))).toBe(true);
     expect(
       out.some((s) => s.includes("caught 1 of 1: confirms-guess (gm_broad for gm_spoiler)")),
     ).toBe(true);
@@ -322,8 +322,8 @@ describe("judge breaks --judge-as", () => {
     await run(["--library", "narration"]);
     // Totals are printed per judge that was called, with or without --judge-as.
     expect(out).toContain("[eval] judge calls, summed call time and reported cost");
-    expect(out.some((s) => /^\[eval\]   gm_roleplay: 2 calls, /.test(s))).toBe(true);
-    expect(out.some((s) => /^\[eval\]   gm_spoiler: 2 calls, /.test(s))).toBe(true);
+    expect(out.some((s) => /^\[eval\] {3}gm_roleplay: 2 calls, /.test(s))).toBe(true);
+    expect(out.some((s) => /^\[eval\] {3}gm_spoiler: 2 calls, /.test(s))).toBe(true);
     const file = fs.globSync("**/run.json", { cwd: path.join(dir, "out") })[0];
     const attributes = readRunIndex(path.dirname(path.join(dir, "out", file))).run.attributes;
     expect(attributes?.options).toEqual({ library: "narration" });

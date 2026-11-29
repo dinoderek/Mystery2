@@ -1,0 +1,23 @@
+{
+  "id": "the-stopped-clock-undated-brick",
+  "case": "the-stopped-clock",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "brick_door",
+        "fact"
+      ],
+      "was": "A brick sits beside the tower door, and fresh scrape marks on the step show it was used to wedge the door wide open this morning.",
+      "value": "A brick sits beside the tower door, and scrape marks on the step show it has been used to wedge the door wide open."
+    }
+  ],
+  "cites": [
+    "hobbs_admits_bun",
+    "hobbs_never_left",
+    "brick_door"
+  ],
+  "what": "Mr. Hobbs's claim that he stayed in the tower all morning with the door shut falls to the brick by the door, but nothing shows the door was wedged this morning rather than on any other day.",
+  "fault": "undated-evidence"
+}

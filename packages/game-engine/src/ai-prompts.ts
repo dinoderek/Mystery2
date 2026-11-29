@@ -114,8 +114,8 @@ const NARRATION_STYLE = [
 const INVENTION = [
   "",
   "## What you may make up",
-  "You may add scenery and manner (weather, a smell, a sound, how someone fidgets) to bring the scene to life, under two rules:",
-  "- Nothing you add looks like evidence or bears on who, when or where: no marks, objects to examine, times, sightings, people or places to search beyond what you are given.",
+  "You may add scenery, manner and harmless things (weather, a smell, a sound, how someone fidgets) to bring the scene to life, under two rules:",
+  "- Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery, and who, when and where are never made up: no marks, times, sightings, people or places to search beyond what you are given.",
   "- What earlier narration established stays: keep the place, the weather and how people look as they were already described, on this turn and every later visit.",
 ].join("\n");
 

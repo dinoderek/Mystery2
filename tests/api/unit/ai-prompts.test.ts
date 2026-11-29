@@ -43,11 +43,12 @@ describe("ai-prompts", () => {
     }
   });
 
-  it("puts the original limits on invented details in each narration prompt", async () => {
+  it("puts the limits on invented details in each narration prompt", async () => {
     for (const role of ROLES) {
       const template = await loadPromptTemplate(role, 10);
       expect(template).toContain("Choose pronouns from each character's sex, never by guessing.");
-      expect(template).toContain("Nothing you add looks like evidence or bears on who, when or where");
+      expect(template).toContain("Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery");
+      expect(template).toContain("who, when and where are never made up");
       expect(template).toContain("What earlier narration established stays");
     }
   });

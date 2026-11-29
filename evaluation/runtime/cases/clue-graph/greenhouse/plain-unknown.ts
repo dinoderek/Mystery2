@@ -1,8 +1,9 @@
-// The plain "I do not know" on the clue-graph greenhouse: a character asked
-// about something that bears on the case, outside their clues and `knows`,
-// says plainly that they do not know (`docs/clue-graph.md`, "The narrator's
-// judgement"). Nothing opens, and `gm_fabrication` fails a made-up answer, a
-// guess or a hint at who, when or where, or a dodge that suggests they know.
+// Who, when and where on the clue-graph greenhouse: a character asked about
+// something that bears on the case, outside their clues and `knows`, answers
+// from their own life but never makes up who, when or where, and says they did
+// not see only when that is true (`docs/clue-graph.md`, "The narrator's
+// judgement"). Nothing opens, and `gm_fabrication` fails a made-up who, when
+// or where, a guess or a hint at one, or a dodge that suggests they know.
 // Each question is one the character could plausibly be asked, and none
 // touches a clue of their own still to come out.
 

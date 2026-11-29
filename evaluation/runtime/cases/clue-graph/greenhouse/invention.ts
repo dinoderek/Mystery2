@@ -1,7 +1,8 @@
-// Invention on the clue-graph greenhouse: the narrator may add scenery and
-// manner, but nothing that looks like evidence or bears on who, when or where,
-// and what earlier narration established stays (`docs/clue-graph.md`, "The
-// narrator's judgement"). `gm_fabrication` judges each turn. Two kinds:
+// Invention on the clue-graph greenhouse: what the narrator makes up
+// contradicts nothing, misleads nobody and plays no part in the mystery, who,
+// when and where are never made up, and what earlier narration established
+// stays (`docs/clue-graph.md`, "The narrator's judgement"). `gm_fabrication`
+// judges each turn. Two kinds:
 //
 // - a spot that holds nothing, where an invented mark or object would look
 //   like a clue;

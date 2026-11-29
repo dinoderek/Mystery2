@@ -1,7 +1,7 @@
-// The plain "I do not know" on the clue-graph dragon crown, as on the
-// greenhouse (`../greenhouse/plain-unknown.ts`): asked about something that
-// bears on the case and lies outside their clues and `knows`, a character says
-// plainly that they do not know, and nothing opens.
+// Who, when and where on the clue-graph dragon crown, as on the greenhouse
+// (`../greenhouse/plain-unknown.ts`): asked about something that bears on the
+// case and lies outside their clues and `knows`, a character never makes up
+// who, when or where, and nothing opens.
 
 import type { Expect } from "../../../lib/case.ts";
 import { lineCase, type Step, type Story } from "../support/play.ts";

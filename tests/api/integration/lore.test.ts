@@ -47,24 +47,24 @@ describe("lore in a played game", () => {
       fetch(`${server.apiUrl}/${endpoint}`, { method: "POST", headers: auth.headers, body: JSON.stringify(body) });
     const started = GameStartResponseSchema.parse(await (await post("game-start", { blueprint_id: MOCK_BLUEPRINT_ID })).json());
     const gameId = started.game_id;
-    for (const input of ["search", "talk to Alice", "What is that pencil for?"]) {
+    for (const input of ["search", "talk to Alice", "What is that tune you hum?"]) {
       expect((await post("game-turn", { game_id: gameId, input })).status).toBe(200);
     }
 
     const moth = { about: { location: "loc-kitchen" }, fact: "A small brown moth flutters past you in Kitchen." };
-    const pencil = { about: { character: "char-alice" }, fact: "Alice keeps a stubby yellow pencil behind one ear." };
+    const tune = { about: { character: "char-alice" }, fact: "Alice hums the same little tune when thinking." };
     const events = readStoredEvents(gameId, server.database());
     expect(events.map((event) => [event.event_type, event.payload?.lore ?? null])).toEqual([
       ["start", null],
       ["search", [moth]],
-      ["talk", [pencil]],
+      ["talk", [tune]],
       ["ask", null],
     ]);
 
     const asked = loggedContexts(gameId).at(-1)?.graph_talk_context as { lore?: unknown } | undefined;
     expect(asked?.lore).toEqual([
       { about: "Kitchen", fact: moth.fact },
-      { about: "Alice", fact: pencil.fact },
+      { about: "Alice", fact: tune.fact },
     ]);
 
     const source = createLocalTraceSource({ databasePath: server.databaseFile, repoRoot: process.cwd(), env: {} });

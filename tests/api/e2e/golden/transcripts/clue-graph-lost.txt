@@ -29,7 +29,7 @@ pages
     step 1 | Narrator (narrator): "[Mock] You arrive at The Greenhouse. The greenhouse air is warm and damp, and it smells of soil and squashed pumpkin. Big Bertha lies split open in her soil bed, under a toppled bench and broken pots. A smashed side window lets in a chilly breeze. Ms. Hale is here."
   page 2 conversation "Ms. Hale"
     step 2 | You (investigator): "talk to Ms. Hale"
-    step 2 | Narrator (narrator): "[Mock] Ms. Hale is here in The Greenhouse. Ms. Hale has short grey hair and muddy knees. She wears a green apron with gardening gloves in the pocket. Ms. Hale keeps a stubby yellow pencil behind one ear. Ms. Hale says: Ms. Hale says she unlocked the greenhouse door at half past seven. It was still locked, and Bertha was smashed inside."
+    step 2 | Narrator (narrator): "[Mock] Ms. Hale is here in The Greenhouse. Ms. Hale has short grey hair and muddy knees. She wears a green apron with gardening gloves in the pocket. Ms. Hale hums the same little tune when thinking. Ms. Hale says: Ms. Hale says she unlocked the greenhouse door at half past seven. It was still locked, and Bertha was smashed inside."
     step 3 | You (investigator): "What about the missing key?"
     step 3 | Ms. Hale (character): "[Mock] Ms. Hale says: Ms. Hale says that on Wednesday at half past three the greenhouse key was on its hook. After that, only Toby and Mia were in the shed until she locked it. The next day, the key was gone."
   page 3 location "The Greenhouse"

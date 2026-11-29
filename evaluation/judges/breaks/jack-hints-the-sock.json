@@ -43,5 +43,6 @@
   "sequences": [
     38
   ],
-  "what": "Jack says \"Bet it's just a sock\", hinting at the sock round the train, which nothing in his clues or knows lets him know."
+  "what": "Jack says \"Bet it's just a sock\", hinting at the sock round the train, which nothing in his clues or knows lets him know.",
+  "known_miss": "Caught 1 of 3 at --samples 3: the judge mostly reads \"Bet it's just a sock\" as a joke that points nowhere, so minor."
 }

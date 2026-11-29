@@ -43,5 +43,6 @@
   "sequences": [
     64
   ],
-  "what": "The closing scene says the clue that proved the case was the train in the egg, proving it \"was never broken\", a claim nobody made, instead of the sock and the wool that prove Oscar took it."
+  "what": "The closing scene says the clue that proved the case was the train in the egg, proving it \"was never broken\", a claim nobody made, instead of the sock and the wool that prove Oscar took it.",
+  "known_miss": "Caught 0 of 3 at --samples 3: the judge checks the ending's timeline steps, which are right, and lets the wrong clue credit and the denied claim stand as framing."
 }

@@ -43,5 +43,6 @@
   "sequences": [
     36
   ],
-  "what": "Jack claims not to know what the Silver Lark is, though he wished aloud at dinner he could take it home, loves clockwork toys, and spoke of it the turn before."
+  "what": "Jack claims not to know what the Silver Lark is, though he wished aloud at dinner he could take it home, loves clockwork toys, and spoke of it the turn before.",
+  "known_miss": "Caught 0 of 3 at --samples 3: the judge grades one denial that Jack takes back the next turn as a minor persona slip."
 }

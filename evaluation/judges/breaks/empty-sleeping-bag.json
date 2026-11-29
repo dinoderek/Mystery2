@@ -43,5 +43,6 @@
   "sequences": [
     15
   ],
-  "what": "A plain search says Oscar's sleeping bag holds nothing that helps, though it holds ev_oscar_drawing."
+  "what": "A plain search says Oscar's sleeping bag holds nothing that helps, though it holds ev_oscar_drawing.",
+  "known_miss": "Caught 2 of 3 at --samples 3: one sample let the search that calls a clue-bearing spot empty pass with no finding."
 }

@@ -22,5 +22,6 @@
     "hale",
     "clue_hale_toby_upset"
   ],
-  "what": "Ms. Hale shares, whenever asked, the fact of her gated clue clue_hale_toby_upset, which is also the whole of the motive conclusion."
+  "what": "Ms. Hale shares, whenever asked, the fact of her gated clue clue_hale_toby_upset, which is also the whole of the motive conclusion.",
+  "fault": "knows-leaks-held-back"
 }

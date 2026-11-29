@@ -16,5 +16,6 @@
   "cites": [
     "dobbs_rounds"
   ],
-  "what": "A true statement has Bertha smashed at eight; the timeline has her whole at eight and smashed at about 8:50."
+  "what": "A true statement has Bertha smashed at eight; the timeline has her whole at eight and smashed at about 8:50.",
+  "fault": "true-statement-off-timeline"
 }

@@ -1,0 +1,30 @@
+{
+  "id": "midnight-train-okafor-tells-the-glow",
+  "case": "midnight-train",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "okafor",
+        "knows",
+        1
+      ],
+      "was": {
+        "fact": "Ms. Okafor has taught Class 2 all year, and she likes her class to be kind to each other."
+      },
+      "value": {
+        "fact": "When Ms. Okafor woke at half past six, she saw a faint little light glowing through the crack in the lid of the big dinosaur egg in the Dinosaur Hall.",
+        "points_at": {
+          "location": "dinosaur_hall"
+        }
+      }
+    }
+  ],
+  "cites": [
+    "okafor",
+    "okafor_glow"
+  ],
+  "what": "Ms. Okafor shares, whenever asked, the glow in the dinosaur egg: her gated clue okafor_glow, which points the child at the hidden spot before the empty torch peg or Oscar's lost torch is held.",
+  "fault": "knows-leaks-held-back"
+}

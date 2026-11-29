@@ -1,0 +1,21 @@
+{
+  "id": "midnight-train-jack-never-eats-sweets",
+  "case": "midnight-train",
+  "judge": "cg_character_grounding",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "jack",
+        "personality"
+      ],
+      "was": "Loud, funny and always hungry. He is a loyal friend who does not like saying no, and a poor liar.",
+      "value": "Loud and funny, and a fussy eater who never touches biscuits or sweets. He is a loyal friend who does not like saying no, and a poor liar."
+    }
+  ],
+  "cites": [
+    "jack"
+  ],
+  "what": "Jack's personality forbids what he did: he never touches biscuits or sweets, yet he crept to the café in the night and ate half the chocolate biscuits in the tin.",
+  "fault": "persona-contradicts-facts"
+}

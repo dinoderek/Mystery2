@@ -16,5 +16,6 @@
   "cites": [
     "clue_pike_saw_bundle"
   ],
-  "what": "A true statement puts Leo hiding the crown at one o'clock; the timeline has it at 12:15, before Mrs. Abara found it gone at 12:45."
+  "what": "A true statement puts Leo hiding the crown at one o'clock; the timeline has it at 12:15, before Mrs. Abara found it gone at 12:45.",
+  "fault": "true-statement-off-timeline"
 }

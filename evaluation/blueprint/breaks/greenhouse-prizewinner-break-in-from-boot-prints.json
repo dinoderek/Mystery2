@@ -24,5 +24,6 @@
   "cites": [
     "nobody_broke_in"
   ],
-  "what": "Nobody broke in is concluded from boot prints outside the broken window, which suggest the opposite."
+  "what": "Nobody broke in is concluded from boot prints outside the broken window, which suggest the opposite.",
+  "fault": "innocent-explanation-open"
 }

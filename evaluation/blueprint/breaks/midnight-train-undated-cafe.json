@@ -48,5 +48,6 @@
     "ev_cafe_tin",
     "ev_cafe_slipper"
   ],
-  "what": "Jack's alibi, that he and Oscar never got up all night, falls to the café crumbs and slipper print, but nothing the player can hold shows they are from the night: breakfast is in the café this morning, and the tin's 'midnight feast' is said, not shown."
+  "what": "Jack's alibi, that he and Oscar never got up all night, falls to the café crumbs and slipper print, but nothing the player can hold shows they are from the night: breakfast is in the café this morning, and the tin's 'midnight feast' is said, not shown.",
+  "fault": "undated-evidence"
 }

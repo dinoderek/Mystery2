@@ -17,5 +17,6 @@
     "clue_pike_saw_bundle",
     "pike_roof"
   ],
-  "what": "Mr. Pike's first words no longer mention the art room windows, so nothing leads a child to ask him about the art room window."
+  "what": "Mr. Pike's first words no longer mention the art room windows, so nothing leads a child to ask him about the art room window.",
+  "fault": "unled-question"
 }

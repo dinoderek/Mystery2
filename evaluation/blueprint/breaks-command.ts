@@ -442,7 +442,11 @@ export interface JudgeTotal {
   costed: number;
 }
 
-/** Each judge's calls, time and reported cost over every result, in judge id order. */
+/**
+ * Each judge's calls, time and reported cost over every result, in judge id
+ * order. A subject whose run broke has no verdicts, so calls made in it before
+ * it broke are not counted.
+ */
 export function judgeTotals(results: readonly Result[]): JudgeTotal[] {
   const totals = new Map<string, JudgeTotal>();
   for (const result of results)

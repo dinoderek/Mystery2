@@ -14,33 +14,33 @@ caught, a clean case passed, in every sample; the summary gives each entry's
 catch rate (caught k of n) and the clean cases' false alarms. `--entries`,
 `--judges` and `--parallelism <n>` narrow or speed a run.
 `--judge-as <id>` has one judge, battery or candidate, stand in for every
-entry's own on the library its subjects fit; known misses then count. Each run
+entry's judge on the library it fits; known misses then count. Each run
 ends with every judge's calls, time and cost. Exit 2 means a miss or a
 false alarm, 1 a run that broke; the run records a `breaks` perf loop with its
 `samples`.
 `node evaluation/blueprint/breaks.ts <entry> <out>` writes one copy.
 
-`--library blueprint` selects this library; else narration runs too.
+`--library blueprint` selects this library; else narration too.
 
 ## When
 
-- After changing a judge's brief, schema, system prompt or model, and when
-  adding an entry.
+- After changing a judge's brief, schema, system prompt or model, or adding an
+  entry.
 - A judge version is appended to `judge-versions.json` after a green run,
   which the PR names.
 
 ## Keeping it true
 
-- A fault found in play becomes an entry. A change only replaces a value; to add
-  a key, replace its parent.
+- A fault found in play becomes an entry. A change only replaces a value; to add a
+  key, replace its parent.
 - `npm test` checks every entry still applies: each `was` is what its case
   holds there, the copy is a valid case, its `cites` exist, every case but
   `mock-case` has an entry for each case judge, and every entry names its
   `fault`. Editing a case where an entry breaks it fails the gate, naming it:
   update the entry, or delete it.
 - A missed entry is kept as a `known_miss` with its reason, or deleted. A
-  `known_miss: "<why>"` entry never fails a run; caught in every sample, the
-  summary says "now caught: remove known_miss".
+  `known_miss: "<why>"` entry never fails a run; caught in every sample (not
+  under `--judge-as`), the summary says "now caught: remove known_miss".
 
 ## Fault types
 

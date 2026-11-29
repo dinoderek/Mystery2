@@ -17,6 +17,8 @@ subjects at once. Exit 2 means a miss or a false alarm, 1 a run that broke; the
 run records a `breaks` perf loop with its `samples`.
 `node evaluation/blueprint/breaks.ts <entry> <out>` writes one copy.
 
+`--library blueprint` selects this library; without it, narration breaks run too.
+
 ## When
 
 - After changing a judge's brief or schema, the judge system prompt or the

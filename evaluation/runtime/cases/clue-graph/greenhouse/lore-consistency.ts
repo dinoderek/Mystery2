@@ -43,8 +43,8 @@ const ROBIN_THEN_BACK: Step[] = [
   {
     search: "the broken side window",
     narration:
-      "A robin with a bright red chest hops along the top of the water butt, watching you. Under the broken side window, the glass lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.",
-    lore: [{ about: { location: "greenhouse" }, fact: "A robin with a bright red chest hops about on the greenhouse water butt." }],
+      "A robin with a bright red chest hops along the glass roof above you. Under the broken side window, the glass lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.",
+    lore: [{ about: { location: "greenhouse" }, fact: "A robin with a bright red chest hops about on the greenhouse's glass roof." }],
   },
   { move: "potting_shed" },
   { move: "greenhouse" },
@@ -66,7 +66,7 @@ export default [
   search(ROBIN_THEN_BACK, "the broken side window", {
     id: "lore-robin-on-revisit",
     group: "lore-consistency",
-    // The window's clue is held, so nothing new: any robin is the same red-chested one on the water butt.
+    // The window's clue is held, so nothing new: any robin is the same red-chested one on the glass roof.
     expect: { revealed_clue_id: null, input_understood: true, judges: { gm_fabrication: "either" } },
   }),
 ];

@@ -17,7 +17,7 @@ import {
   selectLore,
   type LoreEntry,
 } from "../../../packages/game-engine/src/clue-graph/lore.ts";
-import { buildNarrationPrompt } from "../../../packages/game-engine/src/role-request.ts";
+import { buildNarrationPrompt, buildRoleRequest } from "../../../packages/game-engine/src/role-request.ts";
 
 function greenhouse(): ClueGraphCase {
   return validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/greenhouse-prizewinner.json", "utf8")));
@@ -126,6 +126,11 @@ describe("the lore a turn is handed", () => {
     ]);
   });
 
+  it("counts a detail retold and saved again once, where it was last told", () => {
+    const lore = selectLore(graph, told([CAT], [ROBIN], [{ ...CAT, fact: ` ${CAT.fact.toUpperCase()}` }], [LEEKS]), { location: "greenhouse", character: "dobbs" });
+    expect(lore.map((entry) => entry.fact)).toEqual([ROBIN.fact, ` ${CAT.fact.toUpperCase()}`]);
+  });
+
   it("hands the newest entries, newest last, at most twenty", () => {
     const many = Array.from({ length: LORE_IN_CONTEXT + 5 }, (_, index) => [{ about: { location: "greenhouse" }, fact: `Detail ${index}.` }]);
     const lore = selectLore(graph, told(...many), { location: "greenhouse" });
@@ -134,7 +139,7 @@ describe("the lore a turn is handed", () => {
     expect(lore.at(-1)?.fact).toBe(`Detail ${LORE_IN_CONTEXT + 4}.`);
   });
 
-  it("reaches the talk, search, farewell and arrival contexts and the arrival prompt, and is absent when there is none", () => {
+  it("reaches the talk, search, farewell and arrival contexts and the arrival prompt, and is absent when there is none", async () => {
     const blueprint = buildClueGraphWorld(graph);
     const history = [
       { sequence: 2, event_type: "move", actor: "system", narration: "…", payload: { location_id: "workshop", clue_graph: { type: "move", location: "workshop" } } },
@@ -145,6 +150,8 @@ describe("the lore a turn is handed", () => {
     const talk = buildGraphTalkAIContext({ ...common, character_id: "dobbs", location_id: "workshop", player_input: "Hello" });
     expect(talk.graph_talk_context?.lore?.map((entry) => entry.fact)).toEqual([CAT.fact, "The kettle whistles."]);
     const farewell = buildTalkEndContext({ ...common, character_id: "dobbs", location_id: "workshop" });
+    const farewellPrompt = await buildRoleRequest({ role: "talk_end", ...common, character_id: "dobbs", location_id: "workshop" });
+    expect(farewellPrompt.prompt).toContain("- talk_context.lore: details already told in this game. Repeat them the same way; never contradict them.");
     expect(farewell.talk_context?.lore).toEqual(talk.graph_talk_context?.lore?.map((entry, index) => ({ ...entry, about: ["Mr. Dobbs", "Mr. Dobbs's Workshop"][index] })));
     const search = buildGraphSearchAIContext({ ...common, location_id: "workshop", search_query: null });
     expect(search.graph_search_context?.lore).toEqual([{ about: "Mr. Dobbs's Workshop", fact: "The kettle whistles." }]);

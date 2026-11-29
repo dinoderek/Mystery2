@@ -177,7 +177,8 @@ function aboutNames(graph: ClueGraphCase, about: LoreEntry["about"]): string {
 /**
  * The session's lore a turn is handed: the entries about where it happens, who
  * is being talked to or shown, or a place or person the player's line names;
- * oldest first and newest last, the newest `LORE_IN_CONTEXT`.
+ * oldest first and newest last, the newest `LORE_IN_CONTEXT`. A detail retold
+ * and saved again counts once, where it was last told.
  */
 export function selectLore(graph: ClueGraphCase, history: readonly HistoryRow[], focus: LoreFocus): ToldLore[] {
   const named = namedInLine(graph, focus.line ?? null);
@@ -185,8 +186,11 @@ export function selectLore(graph: ClueGraphCase, history: readonly HistoryRow[],
     (about.location !== undefined && (about.location === focus.location || named.locations.has(about.location))) ||
     (about.character !== undefined &&
       (about.character === focus.character || focus.present?.includes(about.character) || named.characters.has(about.character)));
-  return loreOf(history)
-    .filter(applies)
+  const same = (entry: LoreEntry) =>
+    JSON.stringify([entry.about.location ?? null, entry.about.character ?? null, entry.fact.trim().toLowerCase()]);
+  const applying = loreOf(history).filter(applies);
+  return applying
+    .filter((entry, index) => !applying.slice(index + 1).some((later) => same(later) === same(entry)))
     .slice(-LORE_IN_CONTEXT)
     .map((entry) => ({ about: aboutNames(graph, entry.about), fact: entry.fact }));
 }

@@ -65,11 +65,10 @@ fit to the brief. Its judges, `cg_soundness`, `cg_truth_agreement`,
 `cg_step_sense`, fail on a major finding and are told what the validator checks, so they judge only what
 the facts mean. Step sense also reads the player's view
 (`evaluation/blueprint/player-view.ts`): what can be held when, and what leads
-to each step, for the youngest reader (`MIN_READING_AGE`, 6), since any
-reader may play a case. A judge is trusted while it catches every known
+to each step, for the youngest reader (`MIN_READING_AGE`, 6). A judge is trusted while it catches every known
 fault in its break library (`evaluation/blueprint/breaks/`; `gm_*` judges:
 `evaluation/judges/breaks/`) and passes the clean controls; a fault found in
-play joins it.
+play joins it. `judge breaks --judge-as <id>` scores any judge on its library.
 
 ## Workspaces
 
@@ -82,7 +81,7 @@ workspace records everything the agent saw. The generator's is described in
 ## Judges
 
 `evaluation/core/registry.ts` lists every check and judge once, with the subject
-kind each applies to (`blueprint`, `game`, `turn`). Ids are unique across it. A
+kind each applies to (`blueprint`, `game`, `turn`). A
 `candidate` judge runs only when named.
 
 A case judge is two files and a registry entry. The brief,

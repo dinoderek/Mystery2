@@ -1,0 +1,30 @@
+{
+  "id": "midnight-train-maisie-cleared-on-her-word",
+  "case": "midnight-train",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "maisie_cleared",
+        "rule"
+      ],
+      "was": {
+        "all": [
+          "maisie_rabbit",
+          "dunmore_maisie_hands"
+        ]
+      },
+      "value": {
+        "all": [
+          "maisie_not_me"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "maisie_cleared"
+  ],
+  "what": "Maisie is cleared on her own word that she did not take the Silver Lark and went to the Railway Room only for something of hers, which shows nothing about whether the case was already empty or what she carried away.",
+  "fault": "said-not-shown-conclusion"
+}

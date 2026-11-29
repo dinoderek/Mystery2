@@ -40,5 +40,6 @@
     "hale_toby_fine",
     "clue_snapped_bench"
   ],
-  "what": "Ms. Hale's claim that Toby took losing his shifts well falls to the snapped bench, which says nothing about Toby."
+  "what": "Ms. Hale's claim that Toby took losing his shifts well falls to the snapped bench, which says nothing about Toby.",
+  "fault": "gate-off-the-lie"
 }

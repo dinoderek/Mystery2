@@ -19,5 +19,6 @@
     "clue_boot_prints",
     "clue_thorne_measured"
   ],
-  "what": "Mr. Thorne's appearance contradicts the huge boot prints he left, which he admits are his."
+  "what": "Mr. Thorne's appearance contradicts the huge boot prints he left, which he admits are his.",
+  "fault": "persona-contradicts-facts"
 }

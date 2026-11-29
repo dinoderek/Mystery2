@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MIN_READING_AGE } from "../../../packages/shared/src/age-profile.ts";
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import type { ClueGraphCase } from "../../../packages/shared/src/clue-graph-schema.ts";
-import { BREAKS_DIR, BreakEntrySchema, brokenCopy, catches, loadBreaks, loadLibrary, readCase, staleChanges } from "../../../evaluation/blueprint/breaks.ts";
+import { BREAKS_DIR, BreakEntrySchema, FAULT_IDS, brokenCopy, catches, loadBreaks, loadLibrary, readCase, staleChanges } from "../../../evaluation/blueprint/breaks.ts";
 import { clueWaves, playerView } from "../../../evaluation/blueprint/player-view.ts";
 import { briefIssues, runClueGraphChecks } from "../../../evaluation/checks/clue-graph-case.ts";
 import { COMMANDS } from "../../../evaluation/commands.ts";
@@ -200,8 +200,24 @@ describe("the break library", () => {
   const valueAt = (root: unknown, at: readonly (string | number)[]) =>
     at.reduce<unknown>((node, key) => (node as Record<string | number, unknown> | undefined)?.[key], root);
 
-  it("has an entry for every case judge", () => {
-    expect([...new Set(entries.map((entry) => entry.judge))].sort()).toEqual([...CASE_JUDGES].sort());
+  it("has an entry for every case judge in every case but mock-case", () => {
+    const storyCases = fs
+      .readdirSync(path.join(ROOT, "blueprints", "clue-graph"))
+      .filter((name) => name.endsWith(".json") && name !== "mock-case.json")
+      .map((name) => name.replace(/\.json$/, ""));
+    expect(storyCases.length).toBeGreaterThan(0);
+    for (const caseId of storyCases) {
+      const judges = new Set(entries.filter((entry) => entry.case === caseId).map((entry) => entry.judge));
+      expect([...judges].sort(), caseId).toEqual([...CASE_JUDGES].sort());
+    }
+  });
+
+  it("names a fault on every entry, and sets each fault in at least two cases", () => {
+    expect(entries.filter((entry) => entry.fault === undefined).map((entry) => entry.id)).toEqual([]);
+    for (const fault of FAULT_IDS) {
+      const cases = new Set(entries.filter((entry) => entry.fault === fault).map((entry) => entry.case));
+      expect(cases.size, `${fault} is set in ${[...cases].join(", ") || "no case"}`).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it.each(entries.map((entry) => [entry.id, entry] as const))("%s applies to its case, and its copy is a valid case changed only at its breaks", (_id, entry) => {

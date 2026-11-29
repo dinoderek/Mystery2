@@ -29,5 +29,6 @@
     "oscar_lost_torch",
     "ev_case_wool"
   ],
-  "what": "Oscar's confession, which takes back his claim that he lost his torch at bedtime, opens on the wool from the glass case, which says nothing about a torch."
+  "what": "Oscar's confession, which takes back his claim that he lost his torch at bedtime, opens on the wool from the glass case, which says nothing about a torch.",
+  "fault": "gate-off-the-lie"
 }

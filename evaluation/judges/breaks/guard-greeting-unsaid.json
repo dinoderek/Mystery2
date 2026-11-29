@@ -1,0 +1,49 @@
+{
+  "id": "guard-greeting-unsaid",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        43,
+        "narration"
+      ],
+      "was": "You stand in the Front Hall. Mr. Dunmore rubs his grey beard and gives a worried sigh. \"Thanks for helping. On my midnight round, the Silver Lark was still safe in its glass case. But at seven this morning, when I opened the Railway Room curtains, the case was empty.\"\n\nHe shakes his head slowly. \"And at twenty past one, on my round, I saw a torch shining in the Railway Room. I went in and found young Maisie standing by the train case.\"",
+      "value": "You stand in the Front Hall. Mr. Dunmore rubs his grey beard and gives a worried sigh. He pats his big silver torch. \"Thanks for coming. I'll tell you what I saw, and what I didn't.\""
+    },
+    {
+      "at": [
+        "events",
+        43,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You stand in the Front Hall. Mr. Dunmore rubs his grey beard and gives a worried sigh. \"Thanks for helping. On my midnight round, the Silver Lark was still safe in its glass case. But at seven this morning, when I opened the Railway Room curtains, the case was empty.\"\n\nHe shakes his head slowly. \"And at twenty past one, on my round, I saw a torch shining in the Railway Room. I went in and found young Maisie standing by the train case.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.character-dunmore.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "You stand in the Front Hall. Mr. Dunmore rubs his grey beard and gives a worried sigh. He pats his big silver torch. \"Thanks for coming. I'll tell you what I saw, and what I didn't.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.character-dunmore.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    49
+  ],
+  "what": "Mr. Dunmore's greeting records dunmore_found_empty and dunmore_saw_maisie but says neither."
+}

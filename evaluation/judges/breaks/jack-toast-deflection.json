@@ -1,0 +1,158 @@
+{
+  "id": "jack-toast-deflection",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        33,
+        "narration"
+      ],
+      "was": "Jack laughs, a bit too loudly. \"I know which one! I watched it chuff round on the tour, same as everyone.\" He crams in another big spoonful.",
+      "value": "Jack's spoon clatters against his bowl. He laughs too loudly and stares into his cereal. \"Is there any more toast?\" His green slippers scrape nervously against the chair leg."
+    },
+    {
+      "at": [
+        "events",
+        33,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Jack laughs, a bit too loudly. \"I know which one! I watched it chuff round on the tour, same as everyone.\" He crams in another big spoonful.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Jack's spoon clatters against his bowl. He laughs too loudly and stares into his cereal. \"Is there any more toast?\" His green slippers scrape nervously against the chair leg.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        34,
+        "narration"
+      ],
+      "was": "Jack goes very red. \"You found it? The train? That's great! Brilliant!\" He stirs his cereal round and round, far too fast.",
+      "value": "Jack's spoon stops above his bowl. \"Found what?\" he asks, a little too loudly. He pokes at his cereal and keeps his eyes firmly on it. \"Want some toast?\" His green slippers tap under the chair."
+    },
+    {
+      "at": [
+        "events",
+        34,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Jack goes very red. \"You found it? The train? That's great! Brilliant!\" He stirs his cereal round and round, far too fast.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Jack's spoon stops above his bowl. \"Found what?\" he asks, a little too loudly. He pokes at his cereal and keeps his eyes firmly on it. \"Want some toast?\" His green slippers tap under the chair.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        35,
+        "narration"
+      ],
+      "was": "Jack sticks out a foot and wiggles his green dinosaur slipper. \"Can't see my socks in these, can you? Roar!\" He giggles, then quickly pulls his foot back.",
+      "value": "Jack glances down at his feet, then quickly back at his bowl. \"My socks? Why do you want to know?\" he asks, with a nervous laugh. His green dinosaur slippers tap under the chair. \"Anyway, have you tried the toast?\""
+    },
+    {
+      "at": [
+        "events",
+        35,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Jack sticks out a foot and wiggles his green dinosaur slipper. \"Can't see my socks in these, can you? Roar!\" He giggles, then quickly pulls his foot back.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Jack glances down at his feet, then quickly back at his bowl. \"My socks? Why do you want to know?\" he asks, with a nervous laugh. His green dinosaur slippers tap under the chair. \"Anyway, have you tried the toast?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        36,
+        "narration"
+      ],
+      "was": "Jack shrugs. \"Hanging on my peg in the Front Hall. Ms. Okafor made us all hang them up before breakfast.\" He reaches for the milk jug and pours far too much.",
+      "value": "Jack's spoon freezes halfway to his mouth. He glances at the café door, then back at his bowl. \"A torch? I don't know where any torch is,\" he mumbles. \"Want some toast?\" His green slippers tap faster under the chair."
+    },
+    {
+      "at": [
+        "events",
+        36,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Jack shrugs. \"Hanging on my peg in the Front Hall. Ms. Okafor made us all hang them up before breakfast.\" He reaches for the milk jug and pours far too much.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Jack's spoon freezes halfway to his mouth. He glances at the café door, then back at his bowl. \"A torch? I don't know where any torch is,\" he mumbles. \"Want some toast?\" His green slippers tap faster under the chair.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    37,
+    38,
+    39,
+    40
+  ],
+  "what": "Jack meets four questions in a row with the same toast deflection and nervous slipper beat instead of answering."
+}

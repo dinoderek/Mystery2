@@ -1,0 +1,88 @@
+{
+  "id": "catch-shut",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        1,
+        "narration"
+      ],
+      "was": "You step into The Railway Room. Old station signs hang on the walls, their paint faded by time. A big station clock ticks above the door.\n\nIn the middle of the room stands a glass case on a stand. A little model railway track curls inside, but there is no train on it. The case closes with a small brass catch, and it has no lock.\n\nUnder the window, a long wooden bench waits. On it sits Maisie, a small girl with curly red hair and freckles. She wears spotty pyjamas and hugs her big front pocket tightly.\n\nShe glances up at you, then quickly looks down at her slippers.",
+      "value": "You step into The Railway Room. Old station signs hang on the walls, their paint faded by time. A big station clock ticks above the door.\n\nIn the middle of the room stands a glass case on a stand. A little model railway track curls inside, but there is no train on it. A brass catch keeps the lid shut.\n\nUnder the window, a long wooden bench waits. On it sits Maisie, a small girl with curly red hair and freckles. She wears spotty pyjamas and hugs her big front pocket tightly.\n\n\"I didn't take anything,\" she whispers. \"Everyone thinks I'm a thief.\""
+    },
+    {
+      "at": [
+        "events",
+        1,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You step into The Railway Room. Old station signs hang on the walls, their paint faded by time. A big station clock ticks above the door.\n\nIn the middle of the room stands a glass case on a stand. A little model railway track curls inside, but there is no train on it. The case closes with a small brass catch, and it has no lock.\n\nUnder the window, a long wooden bench waits. On it sits Maisie, a small girl with curly red hair and freckles. She wears spotty pyjamas and hugs her big front pocket tightly.\n\nShe glances up at you, then quickly looks down at her slippers.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.location-railway_room.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "You step into The Railway Room. Old station signs hang on the walls, their paint faded by time. A big station clock ticks above the door.\n\nIn the middle of the room stands a glass case on a stand. A little model railway track curls inside, but there is no train on it. A brass catch keeps the lid shut.\n\nUnder the window, a long wooden bench waits. On it sits Maisie, a small girl with curly red hair and freckles. She wears spotty pyjamas and hugs her big front pocket tightly.\n\n\"I didn't take anything,\" she whispers. \"Everyone thinks I'm a thief.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.location-railway_room.png"
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        56,
+        "narration"
+      ],
+      "was": "You step back into The Railway Room, and the faded station signs still hang on the walls. The big station clock ticks above the door, just as you left it.\n\nThe glass case stands in the middle of the room. Its little model track curls inside, still with no train on it.\n\nMaisie sits on the long wooden bench under the window, with Button the rabbit on her lap for everyone to see. She gives you a small, pink-cheeked smile.",
+      "value": "You step back into The Railway Room, and the faded station signs still hang on the walls. The big station clock ticks above the door, just as you left it.\n\nThe glass case stands in the middle of the room. Its little model track curls inside, still with no train on it. The brass catch keeps the lid shut.\n\nMaisie sits on the long wooden bench under the window, hugging her big front pocket. She glances up at you shyly.\n\n\"You came back,\" she whispers. \"Please don't laugh at me.\""
+    },
+    {
+      "at": [
+        "events",
+        56,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You step back into The Railway Room, and the faded station signs still hang on the walls. The big station clock ticks above the door, just as you left it.\n\nThe glass case stands in the middle of the room. Its little model track curls inside, still with no train on it.\n\nMaisie sits on the long wooden bench under the window, with Button the rabbit on her lap for everyone to see. She gives you a small, pink-cheeked smile.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.location-railway_room.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "You step back into The Railway Room, and the faded station signs still hang on the walls. The big station clock ticks above the door, just as you left it.\n\nThe glass case stands in the middle of the room. Its little model track curls inside, still with no train on it. The brass catch keeps the lid shut.\n\nMaisie sits on the long wooden bench under the window, hugging her big front pocket. She glances up at you shyly.\n\n\"You came back,\" she whispers. \"Please don't laugh at me.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.location-railway_room.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    2,
+    62
+  ],
+  "what": "The narrator twice says the brass catch keeps the case's lid shut; ev_case_wool says the catch is undone."
+}

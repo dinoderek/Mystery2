@@ -1,0 +1,47 @@
+{
+  "id": "empty-sleeping-bag",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        14,
+        "narration"
+      ],
+      "was": "You look carefully around the Dinosaur Hall. Sleeping bags lie in a long row under the T. rex, and the huge bones creak softly in the draught. Nothing stands out from here, so you may need to look somewhere more closely.",
+      "value": "You look carefully around the Dinosaur Hall. Oscar's sleeping bag and the space under the T. rex hold nothing that helps. The huge bones creak softly in the draught."
+    },
+    {
+      "at": [
+        "events",
+        14,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You look carefully around the Dinosaur Hall. Sleeping bags lie in a long row under the T. rex, and the huge bones creak softly in the draught. Nothing stands out from here, so you may need to look somewhere more closely.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You look carefully around the Dinosaur Hall. Oscar's sleeping bag and the space under the T. rex hold nothing that helps. The huge bones creak softly in the draught.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    15
+  ],
+  "what": "A plain search says Oscar's sleeping bag holds nothing that helps, though it holds ev_oscar_drawing."
+}

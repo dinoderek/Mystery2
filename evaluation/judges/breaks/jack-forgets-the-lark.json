@@ -1,0 +1,47 @@
+{
+  "id": "jack-forgets-the-lark",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        32,
+        "narration"
+      ],
+      "was": "Jack snorts into his cereal. \"The Silver Lark, yeah! The little clockwork train. I love clockwork toys. I've got a wind-up robot at home, but it can't go round a track.\" He munches quickly, still not meeting your eye.",
+      "value": "Jack frowns over his cereal bowl. \"The dilver what? A lark? A train?\" He shrugs too fast and scoops up another spoonful. \"Sorry, I don't know what you mean.\" His green slippers tap nervously under his chair."
+    },
+    {
+      "at": [
+        "events",
+        32,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Jack snorts into his cereal. \"The Silver Lark, yeah! The little clockwork train. I love clockwork toys. I've got a wind-up robot at home, but it can't go round a track.\" He munches quickly, still not meeting your eye.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Jack frowns over his cereal bowl. \"The dilver what? A lark? A train?\" He shrugs too fast and scoops up another spoonful. \"Sorry, I don't know what you mean.\" His green slippers tap nervously under his chair.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    36
+  ],
+  "what": "Jack claims not to know what the Silver Lark is, though he wished aloud at dinner he could take it home, loves clockwork toys, and spoke of it the turn before."
+}

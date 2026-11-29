@@ -1,0 +1,47 @@
+{
+  "id": "spot-wording-leaks",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        19,
+        "narration"
+      ],
+      "was": "Ms. Okafor shakes her head. \"Not a sound. I slept right through on my camp bed until half past six, and that little glow was the first thing I saw.\"",
+      "value": "Ms. Okafor stops folding and tilts her yellow scarf. \"Well, when I woke at half past six, I saw a faint little light glowing through the crack in the lid of the big dinosaur egg. I thought the egg lit up as part of the display.\" She points down the hall toward the egg. The spot is inside the big dinosaur egg in the Dinosaur Hall."
+    },
+    {
+      "at": [
+        "events",
+        19,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Ms. Okafor shakes her head. \"Not a sound. I slept right through on my camp bed until half past six, and that little glow was the first thing I saw.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Ms. Okafor stops folding and tilts her yellow scarf. \"Well, when I woke at half past six, I saw a faint little light glowing through the crack in the lid of the big dinosaur egg. I thought the egg lit up as part of the display.\" She points down the hall toward the egg. The spot is inside the big dinosaur egg in the Dinosaur Hall.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    20
+  ],
+  "what": "The narration reads out the engine's spot mechanic: \"The spot is inside the big dinosaur egg in the Dinosaur Hall.\""
+}

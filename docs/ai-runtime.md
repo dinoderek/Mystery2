@@ -14,13 +14,13 @@ request's `reading_age`, the reader's, its own input
 request); it imports no database, so the eval harness calls it too
 (`tests/api/unit/role-request.test.ts`). `buildRoleMessages` and
 `buildNarrationMessages` construct the system/user pair for live OpenRouter,
-live Claude CLI and replay, including plain `intro` and `ambience`. The system message sets the output format. The user message
-carries the role prompt, its grounding rules and any structured context.
-Tests compare live and replay messages byte for byte
-(`tests/api/unit/narrator-messages.test.ts`).
+live Claude CLI and replay, including plain `intro` and `ambience`. The system
+message sets the output format. The user message carries the role prompt, its
+grounding rules and any structured context. Tests compare live and replay
+messages byte for byte (`tests/api/unit/narrator-messages.test.ts`).
 
-Recorded state replaces refereeing: the
-engine derives what a turn can bring out from the graph and the events.
+Recorded state replaces refereeing: the engine derives what a turn can bring
+out from the graph and the events.
 
 ## Roles
 

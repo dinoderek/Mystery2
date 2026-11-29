@@ -43,11 +43,16 @@ function wordCount(text: string): number {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
-/** The id an `about` value names: the id itself, or else the name, any case. */
+/** A name as names are compared: any case, without a leading "the". */
+function bareName(name: string): string {
+  return name.trim().toLowerCase().replace(/^the\s+/, "");
+}
+
+/** The id an `about` value names: the id itself, or else the name, any case, with or without "the". */
 function resolveId(names: Record<string, { name: string }>, value: string): string | null {
   if (Object.hasOwn(names, value)) return value;
-  const wanted = value.trim().toLowerCase();
-  return Object.keys(names).find((id) => names[id].name.toLowerCase() === wanted) ?? null;
+  const wanted = bareName(value);
+  return Object.keys(names).find((id) => bareName(names[id].name) === wanted) ?? null;
 }
 
 /**
@@ -113,10 +118,15 @@ function escape(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** How a line and the terms it is matched against are both read: lower case, hyphens and underscores as spaces. */
+function plain(text: string): string {
+  return text.toLowerCase().replace(/[-_]+/g, " ");
+}
+
 /** The words a line may name a place or person by: its id, its name, and the name without a leading "the". */
 function placeTerms(id: string, name: string): string[] {
-  const lower = name.toLowerCase();
-  return [id.replace(/[-_]+/g, " "), lower, lower.replace(/^the\s+/, "")];
+  const lower = plain(name);
+  return [plain(id), lower, lower.replace(/^the\s+/, "")];
 }
 
 /** As for a place, and each word of the name but a title: "Dobbs" names Mr. Dobbs. */
@@ -131,12 +141,17 @@ function mentions(line: string, terms: string[]): boolean {
 
 /** The places and people a player's line names, by id, name or a word of a person's name. */
 export function namedInLine(graph: ClueGraphCase, line: string | null): { locations: Set<string>; characters: Set<string> } {
-  const said = (line ?? "").toLowerCase().replace(/[-_]+/g, " ");
+  const said = plain(line ?? "");
   const pick = (ids: string[], terms: (id: string) => string[]) => new Set(said ? ids.filter((id) => mentions(said, terms(id))) : []);
   return {
     locations: pick(Object.keys(graph.locations), (id) => placeTerms(id, graph.locations[id].name)),
     characters: pick(Object.keys(graph.characters), (id) => personTerms(id, graph.characters[id].name)),
   };
+}
+
+/** Who stands at a location, as an arrival shows them. */
+export function presentAt(graph: ClueGraphCase, location: string): string[] {
+  return Object.keys(graph.characters).filter((id) => graph.characters[id].location === location);
 }
 
 /** What a turn is about, for choosing its lore. */
@@ -145,6 +160,8 @@ export interface LoreFocus {
   location: string;
   /** Who is being talked to, if anyone. */
   character?: string | null;
+  /** Who else the turn shows: on an arrival, everyone standing there. */
+  present?: readonly string[];
   /** The player's words this turn, if any. */
   line?: string | null;
 }
@@ -158,14 +175,15 @@ function aboutNames(graph: ClueGraphCase, about: LoreEntry["about"]): string {
 
 /**
  * The session's lore a turn is handed: the entries about where it happens, who
- * is being talked to, or a place or person the player's line names; oldest
- * first and newest last, the newest `LORE_IN_CONTEXT`.
+ * is being talked to or shown, or a place or person the player's line names;
+ * oldest first and newest last, the newest `LORE_IN_CONTEXT`.
  */
 export function selectLore(graph: ClueGraphCase, history: readonly HistoryRow[], focus: LoreFocus): ToldLore[] {
   const named = namedInLine(graph, focus.line ?? null);
   const applies = ({ about }: LoreEntry) =>
     (about.location !== undefined && (about.location === focus.location || named.locations.has(about.location))) ||
-    (about.character !== undefined && (about.character === focus.character || named.characters.has(about.character)));
+    (about.character !== undefined &&
+      (about.character === focus.character || focus.present?.includes(about.character) || named.characters.has(about.character)));
   return loreOf(history)
     .filter(applies)
     .slice(-LORE_IN_CONTEXT)

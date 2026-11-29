@@ -57,11 +57,15 @@ describe("the lore contract", () => {
 describe("the lore a turn keeps", () => {
   const graph = greenhouse();
 
-  it("keeps up to two entries the case can place, an exact name standing for its id", () => {
+  it("keeps up to two entries the case can place, an exact name, with or without its \"the\", standing for its id", () => {
     expect(acceptLore(graph, [CAT, { about: { location: "The Greenhouse" }, fact: " A robin sings. " }])).toEqual({
       kept: [CAT, { about: { location: "greenhouse" }, fact: "A robin sings." }],
       dropped: [],
     });
+    expect(acceptLore(graph, [{ about: { location: "greenhouse " }, fact: "Warm." }, { about: { location: "the potting shed" }, fact: "Dusty." }]).kept).toEqual([
+      { about: { location: "greenhouse" }, fact: "Warm." },
+      { about: { location: "potting_shed" }, fact: "Dusty." },
+    ]);
   });
 
   it("drops an entry naming an unknown id, nothing, no fact, too many words, or past the count", () => {
@@ -100,6 +104,10 @@ describe("the lore a turn is handed", () => {
     // A title alone names nobody, and a word inside another names nothing.
     expect(named("Mr. Mrs. tobyish greenhouses")).toEqual([[], []]);
     expect(namedInLine(graph, null).locations.size).toBe(0);
+    // A hyphenated name is named with or without its hyphen.
+    const hyphened = { ...graph, locations: { ...graph.locations, greenhouse: { ...graph.locations.greenhouse, name: "The Glass-House" } } };
+    expect([...namedInLine(hyphened, "Was it in the glass-house?").locations]).toEqual(["greenhouse"]);
+    expect([...namedInLine(hyphened, "the glass house").locations]).toEqual(["greenhouse"]);
   });
 
   it("picks the entries about where the turn is, who is being talked to, or what the line names", () => {
@@ -136,10 +144,13 @@ describe("the lore a turn is handed", () => {
     expect(talk.graph_talk_context?.lore?.map((entry) => entry.fact)).toEqual([CAT.fact, "The kettle whistles."]);
     const search = buildGraphSearchAIContext({ ...common, location_id: "workshop", search_query: null });
     expect(search.graph_search_context?.lore).toEqual([{ about: "Mr. Dobbs's Workshop", fact: "The kettle whistles." }]);
+    // An arrival shows who stands there, so it also gets what was told of them.
     const arrival = buildMoveContext({ ...common, destination_id: "workshop", has_visited_before: true });
-    expect(arrival.move_context?.lore).toEqual(search.graph_search_context?.lore);
+    expect(arrival.move_context?.lore).toEqual([{ about: "Mr. Dobbs", fact: CAT.fact }, ...search.graph_search_context!.lore!]);
     const prompt = buildNarrationPrompt({ role: "ambience", game_id: "g", blueprint, reading_age: 9, destination_id: "workshop", conversation_history: history });
-    expect(prompt).toContain("lore: details already told in this game. Repeat them the same way; never contradict them.\n- Mr. Dobbs's Workshop: The kettle whistles.");
+    expect(prompt).toContain(
+      `lore: details already told in this game. Repeat them the same way; never contradict them.\n- Mr. Dobbs: ${CAT.fact}\n- Mr. Dobbs's Workshop: The kettle whistles.`,
+    );
     expect(buildNarrationPrompt({ role: "ambience", game_id: "g", blueprint, reading_age: 9, destination_id: "greenhouse", conversation_history: history })).not.toContain("lore:");
     expect(buildGraphSearchAIContext({ ...common, location_id: "greenhouse", search_query: null }).graph_search_context).not.toHaveProperty("lore");
   });

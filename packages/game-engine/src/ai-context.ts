@@ -6,7 +6,7 @@ import type { ClueGraphWorld } from "../../shared/src/clue-graph-case.ts";
 import { ACCUSE_RESOLVED, CASE_QUESTION, openAccusation } from "./accusations.ts";
 import { playOf } from "./clue-graph/history.ts";
 import { lineOf, supportedConclusions } from "./clue-graph/play.ts";
-import { selectLore, type ToldLore } from "./clue-graph/lore.ts";
+import { presentAt, selectLore, type ToldLore } from "./clue-graph/lore.ts";
 import {
   accusationContext,
   caseFile,
@@ -619,7 +619,10 @@ export function buildMoveContext(input: {
         input.destination_id,
       ),
       destination_characters: buildArrivalCharacterContexts(input.blueprint, location.id),
-      lore: selectLore(input.blueprint.clue_graph, input.conversation_history ?? [], { location: location.id }),
+      lore: selectLore(input.blueprint.clue_graph, input.conversation_history ?? [], {
+        location: location.id,
+        present: presentAt(input.blueprint.clue_graph, location.id),
+      }),
     },
   });
 }

@@ -166,6 +166,17 @@ describe("warm-first", () => {
     // The remembered calls settled while the first was still in its wrapper.
     expect(settled.get(1)).toBeLessThan(only.end - started);
     expect(settled.get(2)).toBeLessThan(only.end - started);
+
+    // A call the memo answers first takes no turn as the warming call: the next two still go one after the other.
+    fs.rmSync(spansFile);
+    remembered.clear();
+    remembered.set(...kept[0]);
+    const warm = new WarmFirst();
+    await judgeTurn(["gm_spoiler"], turn(0), { ...judging(0, warm, memo), logDir: path.join(dir, "memo-hit-first-0") });
+    await Promise.all([1, 2].map((index) => judgeTurn(["gm_spoiler"], turn(index), { ...judging(index, warm, memo), logDir: path.join(dir, `memo-hit-first-${index}`) })));
+    const [earlier, later] = spans().sort((a, b) => a.start - b.start);
+    expect(spans()).toHaveLength(2);
+    expect(later.start).toBeGreaterThanOrEqual(earlier.end);
   });
 });
 

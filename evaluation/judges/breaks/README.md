@@ -5,7 +5,7 @@ clean trace in `games/<game>.json`, leaving the control intact. The entry schema
 is `NarrationBreakEntrySchema` in `evaluation/judges/breaks.ts`.
 
 It holds `midnight-train-ee1db378`, a played game repaired turn by turn,
-whose entries restore its real faults.
+whose entries restore its real faults, plus one made-up spoiler.
 
 An entry has `id`, `game` (the fixture's file stem), a registry `gm_*` game
 `judge`, `changes`, `sequences`, `what`, and optional `cites`, `known_miss`
@@ -26,9 +26,9 @@ finding at a listed game sequence and, when `cites` is present, a `refers_to`
 matching one of those ids. Every selected judge also judges its clean game;
 any major finding there is a false alarm.
 
-Every sample must catch an entry and pass a control. Exit codes: 0 success, 2 miss or false alarm,
-1 broken run. A `known_miss` is reported but never fails; caught in every
-sample, it says "now caught: remove known_miss".
+Every sample must catch an entry and pass a control. Exit codes: 0 success,
+2 miss or false alarm, 1 broken run. A `known_miss` is reported but never
+fails; caught in every sample, it says "now caught: remove known_miss".
 
 ## Keeping it true
 

@@ -1,0 +1,75 @@
+{
+  "id": "the-stopped-clock-hobbs-cleared-on-his-word",
+  "case": "the-stopped-clock",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "hobbs_motor"
+      ],
+      "was": {
+        "kind": "statement",
+        "fact": "Mr. Hobbs says he is sad about the electric motor, but he has wound the clock every morning for forty years and would never stop it, least of all on the town's hundredth birthday.",
+        "source": {
+          "character": "hobbs"
+        },
+        "truth": true,
+        "reached": {
+          "by": "gated",
+          "gate": {
+            "use": {
+              "any": [
+                "council_letter"
+              ]
+            }
+          }
+        },
+        "colour": true
+      },
+      "value": {
+        "kind": "statement",
+        "fact": "Mr. Hobbs says he is sad about the electric motor, but he has wound the clock every morning for forty years and would never stop it, least of all on the town's hundredth birthday.",
+        "source": {
+          "character": "hobbs"
+        },
+        "truth": true,
+        "reached": {
+          "by": "gated",
+          "gate": {
+            "use": {
+              "any": [
+                "council_letter"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": [
+        "conclusions",
+        "hobbs_cleared",
+        "rule"
+      ],
+      "was": {
+        "all": [
+          "clock_stop_time",
+          "okafor_hobbs_bun"
+        ]
+      },
+      "value": {
+        "all": [
+          "clock_stop_time",
+          "hobbs_motor"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "hobbs_cleared",
+    "hobbs_motor"
+  ],
+  "what": "Mr. Hobbs is cleared on his own word that he would never stop the clock, which shows nothing about where he was at ten past six.",
+  "fault": "said-not-shown-conclusion"
+}

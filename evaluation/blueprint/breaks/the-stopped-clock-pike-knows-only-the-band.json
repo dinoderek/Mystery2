@@ -1,0 +1,89 @@
+{
+  "id": "the-stopped-clock-pike-knows-only-the-band",
+  "case": "the-stopped-clock",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "pike",
+        "knows"
+      ],
+      "was": [
+        {
+          "fact": "Mr. Pike leads the Fairbridge Brass Band."
+        },
+        {
+          "fact": "The band was setting up at the bandstand from just before six this morning.",
+          "points_at": {
+            "location": "bandstand"
+          }
+        },
+        {
+          "fact": "Mr. Pike conducts the band with a little black conducting stick."
+        },
+        {
+          "fact": "The Fairbridge Brass Band will play Happy Birthday Fairbridge when the clock strikes twelve.",
+          "points_at": {
+            "location": "bandstand"
+          }
+        },
+        {
+          "fact": "The bandstand is in the park by the river, and the river path runs past it.",
+          "points_at": {
+            "location": "river_path"
+          }
+        },
+        {
+          "fact": "Sam, Mrs. Okafor's son, often stops to watch the band practise, and he wants to learn the trumpet.",
+          "points_at": {
+            "character": "sam"
+          }
+        },
+        {
+          "fact": "Mr. Pike thinks Okafor's Bakery makes the best bread in Fairbridge.",
+          "points_at": {
+            "character": "okafor"
+          }
+        },
+        {
+          "fact": "Mayor Bramble asked the band to play at the fair for the town's hundredth birthday.",
+          "points_at": {
+            "character": "bramble"
+          }
+        },
+        {
+          "fact": "Mrs. Reed sometimes sits by the river and listens to the band practise.",
+          "points_at": {
+            "character": "reed"
+          }
+        }
+      ],
+      "value": [
+        {
+          "fact": "Mr. Pike leads the Fairbridge Brass Band."
+        },
+        {
+          "fact": "Mr. Pike conducts the band with a little black conducting stick."
+        },
+        {
+          "fact": "The Fairbridge Brass Band has twelve players."
+        },
+        {
+          "fact": "The band's biggest instrument is the tuba, and the smallest is the cornet."
+        },
+        {
+          "fact": "The band wears red jackets with gold buttons."
+        },
+        {
+          "fact": "Mr. Pike polishes his trumpet every Sunday evening."
+        }
+      ]
+    }
+  ],
+  "cites": [
+    "pike"
+  ],
+  "what": "Mr. Pike knows only about his band: he cannot talk about the others, the fair, or what he did and saw this morning.",
+  "fault": "thin-character"
+}

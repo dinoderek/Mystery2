@@ -1,0 +1,22 @@
+{
+  "id": "the-stopped-clock-ask-reed-what-sam-hid",
+  "case": "the-stopped-clock",
+  "judge": "cg_step_sense",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "reed_sam_willow",
+        "reached",
+        "about"
+      ],
+      "was": "Sam, the baker's boy, on the river path",
+      "value": "what Sam pushed into the hollow of the old willow"
+    }
+  ],
+  "cites": [
+    "reed_sam_willow"
+  ],
+  "what": "Mrs. Reed tells what she saw of Sam only when asked what he pushed into the willow, which the child can know only from her answer; asking whether she saw Sam is not enough.",
+  "fault": "narrow-trigger"
+}

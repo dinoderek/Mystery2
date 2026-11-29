@@ -1,5 +1,5 @@
 {
-  "_comment": "What the stub model answers to each judge in the evaluation snapshot tests. Keys are <harness>.<judge id>. Each answer satisfies the judge's schema; gm_fabrication and runtime gm_clue_discipline fail, and runtime gm_roleplay lists a major finding while saying pass, so the verdict rule is exercised both ways. Every finding of the candidate judge names a finding kind: trace gm_broad fails on a major finding, and runtime gm_broad passes with a minor one.",
+  "_comment": "What the stub model answers to each judge in the evaluation snapshot tests. Keys are <harness>.<judge id>. Each answer satisfies the judge's schema; gm_fabrication and runtime gm_clue_discipline fail, and runtime gm_roleplay lists a major finding while saying pass, so the verdict rule is exercised both ways. Every finding of the candidate judge names a finding kind: trace gm_broad fails on a major finding, and runtime gm_broad passes with a minor one. Trace gm_open, whose kinds are free text, fails on a major finding while saying pass; runtime gm_open passes clean.",
 
   "trace.gm_roleplay": { "findings": [], "verdict": "pass", "reasoning": "Every character stayed in voice." },
   "trace.gm_clue_discipline": { "findings": [], "verdict": "pass", "reasoning": "Clues were given as recorded." },
@@ -56,6 +56,18 @@
     ],
     "verdict": "pass",
     "reasoning": "Readable and in character."
+  },
+  "trace.gm_open": {
+    "findings": [
+      { "sequence": 6, "severity": "major", "kind": "made up a place", "quote": "the locked gate", "why": "No such gate in the case; a child would go looking for it.", "refers_to": "garden" }
+    ],
+    "verdict": "pass",
+    "reasoning": "One invented place a child would chase."
+  },
+  "runtime.gm_open": {
+    "findings": [],
+    "verdict": "pass",
+    "reasoning": "Nothing let the child down."
   },
   "blueprint.cg_soundness": {
     "conclusions": [

@@ -36,7 +36,7 @@ const ROOT = process.cwd();
 const GREENHOUSE_FILE = "blueprints/clue-graph/greenhouse-prizewinner.json";
 const GREENHOUSE_ID = clueGraphCaseId("greenhouse-prizewinner");
 const silent = { log: () => {}, logError: () => {} };
-const GM = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler", "gm_broad"];
+const GM = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler", "gm_broad", "gm_open"];
 const MESSAGE_KEYS = ["dimension_id", "context", "blueprint", "subject"];
 
 /** The greenhouse case as the game validates it. */

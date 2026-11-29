@@ -2,7 +2,7 @@
 
 These judges ask whether the AI **game master** honored the case. That
 question does not depend on how the narration was produced, so the briefs and
-output schemas live here, outside both harnesses. Each harness projects its own
+schemas live here, outside both harnesses. Each harness projects its own
 data into one shared subject, and sends the clue-graph case itself as
 `blueprint` (`judgedCase` in `index.ts`):
 
@@ -22,10 +22,11 @@ data into one shared subject, and sends the clue-graph case itself as
 
 Four narrow judges, not one "blueprint adherence" judge
 (`docs/evaluation-pipeline.md`), each stating its
-boundaries so no defect is reported four times. The preamble
+boundaries so no defect is reported twice. The preamble
 (`prompts/judge-system.md`) states the clue graph's rules once
 ([`docs/clue-graph.md`](../../docs/clue-graph.md)); each brief adds its own,
 and the candidate `gm_broad` holds them all, one section per finding kind.
+The open candidate `gm_open` has its own short preamble and a free-text `kind`.
 Each judge must keep catching the known faults in the narration break library,
 [`breaks/README.md`](breaks/README.md).
 
@@ -50,7 +51,7 @@ the age it was narrated at (absent on a fixture row without one).
 Every judge returns `findings[]`, each `minor` or `major`, plus its own
 `verdict`. **`resolveVerdict()` fails a dimension iff it has at least one `major`
 finding.** When the stated `verdict` disagrees with the findings, the findings
-win and the disagreement is recorded as `verdict_disagreement`. Both harnesses
+win, recorded as `verdict_disagreement`. Both harnesses
 apply it, so a `fail` means the same in a game result and a runtime `result.json`.
 
 ## Adding a judge
@@ -70,12 +71,12 @@ hyphens in the file names (`gm_spoiler` → `gm-spoiler.md`).
 4. Its first hash in `evaluation/core/judge-versions.json`, as the gate names.
 
 Keep the common finding fields (`sequence`, `severity`, `quote`, `why`,
-`refers_to`) and vary only the `kind` enum.
+`refers_to`); vary only `kind`.
 
 ## Cost and offline testing
 
 Each judge is one model call per subject, run in parallel. The trace
-pipeline runs all four on every trace; the runtime harness makes them opt-in
+pipeline runs the battery on every trace; the runtime harness makes them opt-in
 (`evaluation/runtime/README.md`). `judge-stub` answers with a canned clean
 verdict for wiring checks:
 

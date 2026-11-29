@@ -29,8 +29,10 @@ evaluation/judges/README.md	750
 evaluation/judges/gm-broad.md	1100
 evaluation/judges/gm-clue-discipline.md	750
 evaluation/judges/gm-fabrication.md	700
+evaluation/judges/gm-open.md	200
 evaluation/judges/gm-roleplay.md	850
 evaluation/judges/gm-spoiler.md	600
+evaluation/judges/prompts/gm-open-system.md	150
 evaluation/judges/prompts/judge-system.md	1150
 evaluation/perf/README.md	600
 evaluation/playtest/README.md	950

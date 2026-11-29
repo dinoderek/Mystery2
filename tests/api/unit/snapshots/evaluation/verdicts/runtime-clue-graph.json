@@ -163,11 +163,28 @@
       "attempts": [
         "ok"
       ]
+    },
+    {
+      "id": "gm_open",
+      "tier": "judge",
+      "status": "pass",
+      "score": 0,
+      "details": {
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false,
+        "reasoning": "Nothing let the child down."
+      },
+      "findings": [],
+      "attempts": [
+        "ok"
+      ]
     }
   ],
   "summary": {
     "counts": {
-      "pass": 5,
+      "pass": 6,
       "fail": 2,
       "error": 0,
       "skipped": 0

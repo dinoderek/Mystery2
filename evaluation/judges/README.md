@@ -11,9 +11,6 @@ data into one shared subject, and sends the clue-graph case itself as
 | `evaluation/trace/` | a whole played session, reconstructed from the game database | every turn | registry judges for a `game` |
 | `evaluation/runtime/` | ONE replayed interaction | exactly one — the action under test | registry judges for a `turn` |
 
-A failed trace turn can be frozen into a runtime case (`./dev eval cases`) and
-re-judged on another model.
-
 ## The battery
 
 | Id | Asks | Typical `major` |
@@ -29,6 +26,8 @@ boundaries so no defect is reported four times. The preamble
 (`prompts/judge-system.md`) states the clue graph's rules once
 ([`docs/clue-graph.md`](../../docs/clue-graph.md)); each brief adds its own,
 and the candidate `gm_broad` holds them all, one section per finding kind.
+Each judge must keep catching the known faults in the narration break library,
+[`breaks/README.md`](breaks/README.md).
 
 ## The subject
 

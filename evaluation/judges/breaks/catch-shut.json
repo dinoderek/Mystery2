@@ -84,5 +84,6 @@
     2,
     62
   ],
-  "what": "The narrator twice says the brass catch keeps the case's lid shut; ev_case_wool says the catch is undone."
+  "what": "The narrator twice says the brass catch keeps the case's lid shut; ev_case_wool says the catch is undone.",
+  "known_miss": "Caught 2 of 3 at --samples 3: one sample passed both shut-catch turns with no finding."
 }

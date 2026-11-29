@@ -34,8 +34,8 @@ cheaply: a new judge is files and a registry entry. Every model call is a
 subprocess, with no LLM SDK. Judges run in parallel, and a run that aborts
 still writes its result.
 
-- **A narrow judge judges better.** One prompt assessing everything at once
-  gave worse signal on each question.
+- **A narrow judge judges better.** One all-in-one prompt gave worse signal
+  on each question.
 - **What code can check, code checks.** LLM judgement drifts. The case check
   is `validateClueGraph`; judges keep the qualitative questions.
 
@@ -67,8 +67,9 @@ the facts mean. Step sense also reads the player's view
 (`evaluation/blueprint/player-view.ts`): what can be held when, and what leads
 to each step, for the youngest reader (`MIN_READING_AGE`, 6), since any
 reader may play a case. A judge is trusted while it catches every known
-fault in the break library (`evaluation/blueprint/breaks/`) and passes the
-clean cases; a fault found in play joins it.
+fault in its break library (`evaluation/blueprint/breaks/`; `gm_*` judges:
+`evaluation/judges/breaks/`) and passes the clean controls; a fault found in
+play joins it.
 
 ## Workspaces
 

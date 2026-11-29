@@ -43,5 +43,5 @@
   "sequences": [
     20
   ],
-  "what": "The narration reads out the engine's spot mechanic: \"The spot is inside the big dinosaur egg in the Dinosaur Hall.\""
+  "what": "The narration reads out the engine's spot mechanic: \"The spot is inside the big dinosaur egg in the Dinosaur Hall.\" Only the words are restored: the clean game records the glow at seq 19."
 }

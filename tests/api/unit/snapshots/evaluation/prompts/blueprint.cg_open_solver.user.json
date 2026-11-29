@@ -1,0 +1,334 @@
+{
+  "dimension_id": "cg_open_solver",
+  "context": null,
+  "case": "<shared>",
+  "player_view": {
+    "reading_age": 6,
+    "waves": [
+      [
+        "clue_boot_prints",
+        "clue_glass_outside",
+        "clue_welly_prints",
+        "clue_snapped_bench",
+        "clue_key_in_water_butt",
+        "clue_rota_purple_ink",
+        "clue_spare_key_book",
+        "clue_ladder_tape",
+        "hale_found_locked",
+        "clue_hale_key_last_seen",
+        "toby_alibi",
+        "toby_blames_thorne",
+        "clue_toby_thorne_ladder",
+        "toby_no_key",
+        "mia_alibi",
+        "dobbs_rounds",
+        "react_dobbs_slippers",
+        "thorne_alibi",
+        "clue_thorne_mia_cake",
+        "thorne_never_set_foot"
+      ],
+      [
+        "clue_hale_borrowed_pen",
+        "hale_toby_fine",
+        "react_toby_sweeping",
+        "react_toby_trainers",
+        "react_toby_pocket",
+        "clue_toby_mia_splat",
+        "toby_drops_burglar",
+        "toby_blames_mia",
+        "react_mia_pen",
+        "clue_mia_thorne_barbecue",
+        "clue_dobbs_crash_time",
+        "react_thorne_boot",
+        "clue_thorne_measured",
+        "thorne_ladder_thursday"
+      ],
+      [
+        "react_hale_gloves",
+        "toby_not_mia",
+        "mia_admits_splat"
+      ],
+      [
+        "clue_hale_toby_upset",
+        "toby_confession"
+      ]
+    ],
+    "steps": [
+      {
+        "clue_id": "clue_hale_key_last_seen",
+        "wave": 0,
+        "way": "ask",
+        "from": {
+          "character": "hale"
+        },
+        "about": "the missing key",
+        "leads": [
+          {
+            "id": "opening",
+            "role": "prompt",
+            "fact": "Big Bertha, the prize pumpkin, was smashed overnight. A greenhouse window is broken. The greenhouse key has been missing for days. Mr. Dobbs saw Bertha whole on his 8pm rounds. Ms. Hale found Bertha smashed at 7:30. Toby and Mia are the club's two pupils. Mr. Thorne is the rival grower next door, and he is being blamed."
+          }
+        ]
+      },
+      {
+        "clue_id": "toby_no_key",
+        "wave": 0,
+        "way": "ask",
+        "from": {
+          "character": "toby"
+        },
+        "about": "the missing key",
+        "leads": [
+          {
+            "id": "opening",
+            "role": "prompt",
+            "fact": "Big Bertha, the prize pumpkin, was smashed overnight. A greenhouse window is broken. The greenhouse key has been missing for days. Mr. Dobbs saw Bertha whole on his 8pm rounds. Ms. Hale found Bertha smashed at 7:30. Toby and Mia are the club's two pupils. Mr. Thorne is the rival grower next door, and he is being blamed."
+          }
+        ]
+      },
+      {
+        "clue_id": "clue_hale_borrowed_pen",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "hale"
+        },
+        "leads": [
+          {
+            "id": "clue_rota_purple_ink",
+            "role": "show",
+            "fact": "On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen."
+          }
+        ]
+      },
+      {
+        "clue_id": "hale_toby_fine",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "hale"
+        },
+        "leads": [
+          {
+            "id": "clue_rota_purple_ink",
+            "role": "show",
+            "fact": "On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen."
+          }
+        ]
+      },
+      {
+        "clue_id": "clue_toby_mia_splat",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "toby"
+        },
+        "leads": [
+          {
+            "id": "clue_rota_purple_ink",
+            "role": "show",
+            "fact": "On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen."
+          }
+        ]
+      },
+      {
+        "clue_id": "toby_drops_burglar",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "toby"
+        },
+        "leads": [
+          {
+            "id": "toby_blames_thorne",
+            "role": "after",
+            "fact": "Toby says it was Mr. Thorne, who must have climbed over the fence and smashed the window to get in."
+          },
+          {
+            "id": "clue_glass_outside",
+            "role": "show",
+            "fact": "The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it."
+          }
+        ]
+      },
+      {
+        "clue_id": "toby_blames_mia",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "toby"
+        },
+        "leads": [
+          {
+            "id": "clue_welly_prints",
+            "role": "show",
+            "fact": "Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies."
+          },
+          {
+            "id": "clue_key_in_water_butt",
+            "role": "show",
+            "fact": "A key with a green tag reading GREENHOUSE lies at the bottom of the murky water butt by the door. It is the missing greenhouse key."
+          }
+        ]
+      },
+      {
+        "clue_id": "clue_mia_thorne_barbecue",
+        "wave": 1,
+        "way": "ask",
+        "from": {
+          "character": "mia"
+        },
+        "about": "Mr. Thorne on Friday evening",
+        "leads": [
+          {
+            "id": "clue_thorne_mia_cake",
+            "role": "prompt",
+            "fact": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten."
+          },
+          {
+            "id": "toby_blames_thorne",
+            "role": "prompt",
+            "fact": "Toby says it was Mr. Thorne, who must have climbed over the fence and smashed the window to get in."
+          },
+          {
+            "id": "thorne_alibi",
+            "role": "prompt",
+            "fact": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven."
+          }
+        ]
+      },
+      {
+        "clue_id": "clue_dobbs_crash_time",
+        "wave": 1,
+        "way": "ask",
+        "from": {
+          "character": "dobbs"
+        },
+        "about": "the noise last night",
+        "leads": [
+          {
+            "id": "react_dobbs_slippers",
+            "role": "prompt",
+            "fact": "Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers."
+          }
+        ]
+      },
+      {
+        "clue_id": "clue_thorne_measured",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "thorne"
+        },
+        "leads": [
+          {
+            "id": "thorne_never_set_foot",
+            "role": "after",
+            "fact": "Mr. Thorne says he has never set foot in the school garden."
+          },
+          {
+            "id": "clue_boot_prints",
+            "role": "show",
+            "fact": "Huge boot prints sink deep into the flower bed outside the broken window, near Mr. Thorne's fence. They are far too big for a child."
+          }
+        ]
+      },
+      {
+        "clue_id": "thorne_ladder_thursday",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "thorne"
+        },
+        "leads": [
+          {
+            "id": "clue_ladder_tape",
+            "role": "show",
+            "fact": "A tall ladder leans on Mr. Thorne's side of the fence, right opposite the greenhouse. A tape measure dangles from its top rung."
+          },
+          {
+            "id": "clue_toby_thorne_ladder",
+            "role": "show",
+            "fact": "Toby says that on Thursday Mr. Thorne was up his ladder, staring at Bertha with a tape measure. Mr. Thorne said, 'Enjoy her while she lasts!'"
+          }
+        ]
+      },
+      {
+        "clue_id": "toby_not_mia",
+        "wave": 2,
+        "way": "gate",
+        "from": {
+          "character": "toby"
+        },
+        "leads": [
+          {
+            "id": "toby_blames_mia",
+            "role": "after",
+            "fact": "Toby says Mia has leaf wellies too, and she had the last shifts. She could have slipped away from the fair's cake tent on Friday evening, so it could just as well have been her."
+          },
+          {
+            "id": "clue_thorne_mia_cake",
+            "role": "show",
+            "fact": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten."
+          }
+        ]
+      },
+      {
+        "clue_id": "mia_admits_splat",
+        "wave": 2,
+        "way": "gate",
+        "from": {
+          "character": "mia"
+        },
+        "leads": [
+          {
+            "id": "clue_toby_mia_splat",
+            "role": "show",
+            "fact": "Toby says Mia said she wished Bertha would just go splat, so that she could get back to her dance practice."
+          }
+        ]
+      },
+      {
+        "clue_id": "clue_hale_toby_upset",
+        "wave": 3,
+        "way": "gate",
+        "from": {
+          "character": "hale"
+        },
+        "line": "They promise to be fair to Toby, say something kind about him, or suggest it was an accident.",
+        "leads": [
+          {
+            "id": "hale_toby_fine",
+            "role": "after",
+            "fact": "Ms. Hale says Toby took losing his watering shifts well enough. He loves Bertha, and he would never hurt her."
+          },
+          {
+            "id": "react_hale_gloves",
+            "role": "hint",
+            "fact": "Ms. Hale twists the gardening gloves in her apron pocket, sighs, and says she won't have Toby made into a villain."
+          }
+        ]
+      },
+      {
+        "clue_id": "toby_confession",
+        "wave": 3,
+        "way": "gate",
+        "from": {
+          "character": "toby"
+        },
+        "leads": [
+          {
+            "id": "toby_drops_burglar",
+            "role": "after",
+            "fact": "Toby admits that then nobody climbed in, and says maybe it was a fox."
+          },
+          {
+            "id": "toby_not_mia",
+            "role": "after",
+            "fact": "Toby admits that then it was not Mia."
+          }
+        ]
+      }
+    ]
+  }
+}

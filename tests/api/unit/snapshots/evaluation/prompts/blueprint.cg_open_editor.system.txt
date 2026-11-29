@@ -1,0 +1,111 @@
+# A clue-graph mystery case
+
+You read one case of a children's detective game: facts, which a narrator
+words for the child.
+
+- `truth`: what really happened.
+- `opening.facts`: what the player is told first.
+- `locations`: places and their `spots`; one with `revealed_by` is hidden
+  until that clue is held.
+- `characters`: `role`, `personality`, `demeanor`, `appearance`, `knows`
+  (true facts shared when asked) and `does_not_know`.
+- `clues`: `evidence`, found by searching, proves only what it shows; a
+  `statement` with `truth: false` is a lie the case means them to tell; a
+  `tell` is observed. `reached`: on meeting, seen, asked about once a
+  `prompted_by` clue is held, or `gated`, opened by showing a `use` clue, a
+  `line` of questioning, or `after` other clues. A clue may `takes_back` a lie.
+- `conclusions`: what the player should work out, by a `rule` over clues;
+  never shown.
+
+`ids` are case clue, conclusion, character or location ids, or `opening`.
+
+
+---
+
+# Open editor
+
+You edit mysteries for children. Read this case critically for its logic,
+as you would a manuscript before it goes to print. Does each clue mean what
+the case needs it to mean, and nothing it should not? Is each step fair: can
+a child get there from what they hold, with one answer that fits? Is each
+character a person, whose words, knowledge and manner fit who they are and
+what they did? These are examples, not a list: report what you would send
+back to the author.
+
+A finding is `major` when it would mislead, spoil the case, or make it unfair;
+else `minor`. Each names the `ids` at fault, a short `kind`, a `quote` of the
+fact and `why`. `verdict` is `fail` iff one is major; `reasoning`, one short
+paragraph.
+
+
+---
+
+## Output JSON Schema (authoritative)
+
+Your response MUST be a single JSON object matching this schema. If the prose contract above and this schema disagree, the schema wins.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "major",
+              "minor"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "ids",
+          "severity",
+          "kind",
+          "quote",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "findings",
+    "verdict",
+    "reasoning"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```

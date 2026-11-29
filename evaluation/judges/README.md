@@ -1,8 +1,8 @@
 # Shared game-master judges
 
-These judges ask whether the AI **game master** honored the case. That
-question does not depend on how the narration was produced, so the briefs and
-output schemas live here, outside both harnesses. Each harness projects its own
+These judges ask whether the AI **game master** honored the case, however
+the narration was produced, so their briefs and schemas live here, outside
+both harnesses. Each harness projects its own
 data into one shared subject, and sends the clue-graph case itself as
 `blueprint` (`judgedCase` in `index.ts`):
 
@@ -26,6 +26,8 @@ boundaries so no defect is reported four times. The preamble
 (`prompts/judge-system.md`) states the clue graph's rules once
 ([`docs/clue-graph.md`](../../docs/clue-graph.md)); each brief adds its own,
 and the candidate `gm_broad` holds them all, one section per finding kind.
+Open candidates are a stance each, in 300 words or fewer of brief and
+preamble: `cg_open_solver` and `cg_open_editor` (case judges).
 Each judge must keep catching the known faults in the narration break library,
 [`breaks/README.md`](breaks/README.md).
 
@@ -51,7 +53,7 @@ Every judge returns `findings[]`, each `minor` or `major`, plus its own
 `verdict`. **`resolveVerdict()` fails a dimension iff it has at least one `major`
 finding.** When the stated `verdict` disagrees with the findings, the findings
 win and the disagreement is recorded as `verdict_disagreement`. Both harnesses
-apply it, so a `fail` means the same in a game result and a runtime `result.json`.
+apply it alike, so a `fail` means one thing.
 
 ## Adding a judge
 

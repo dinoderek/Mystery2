@@ -1,5 +1,5 @@
 {
-  "_comment": "What the stub model answers to each judge in the evaluation snapshot tests. Keys are <harness>.<judge id>. Each answer satisfies the judge's schema; gm_fabrication and runtime gm_clue_discipline fail, and runtime gm_roleplay lists a major finding while saying pass, so the verdict rule is exercised both ways. Every finding of the candidate judge names a finding kind: trace gm_broad fails on a major finding, and runtime gm_broad passes with a minor one.",
+  "_comment": "What the stub model answers to each judge in the evaluation snapshot tests. Keys are <harness>.<judge id>. Each answer satisfies the judge's schema; gm_fabrication and runtime gm_clue_discipline fail, and runtime gm_roleplay lists a major finding while saying pass, so the verdict rule is exercised both ways. Every finding of the candidate judge names a finding kind: trace gm_broad fails on a major finding, and runtime gm_broad passes with a minor one. Each open case candidate names its own free-text kind: cg_open_solver fails on a major finding while saying pass, and cg_open_editor passes with a minor one.",
 
   "trace.gm_roleplay": { "findings": [], "verdict": "pass", "reasoning": "Every character stayed in voice." },
   "trace.gm_clue_discipline": { "findings": [], "verdict": "pass", "reasoning": "Clues were given as recorded." },
@@ -273,5 +273,20 @@
     "findings": [],
     "verdict": "pass",
     "reasoning": "Every step is led to by what the player holds."
+  },
+
+  "blueprint.cg_open_solver": {
+    "findings": [
+      { "ids": ["clue_boot_prints", "opening"], "severity": "major", "kind": "innocent story fits", "quote": "Boot prints lead from the door to the bench.", "why": "Anyone who came in to water the plants made them." }
+    ],
+    "verdict": "pass",
+    "reasoning": "Solved from the player's view; one clue fits an innocent story."
+  },
+  "blueprint.cg_open_editor": {
+    "findings": [
+      { "ids": ["toby"], "severity": "minor", "kind": "flat voice", "quote": "Toby shrugs.", "why": "Reads as a script, not a boy." }
+    ],
+    "verdict": "pass",
+    "reasoning": "The logic holds; one character is thin."
   }
 }

@@ -1,0 +1,103 @@
+{
+  "verdicts": [
+    {
+      "id": "clue_graph_valid",
+      "tier": "mechanical",
+      "status": "pass",
+      "details": null,
+      "findings": null
+    },
+    {
+      "id": "cg_soundness",
+      "tier": "judge",
+      "status": "skipped",
+      "details": null,
+      "findings": null
+    },
+    {
+      "id": "cg_truth_agreement",
+      "tier": "judge",
+      "status": "skipped",
+      "details": null,
+      "findings": null
+    },
+    {
+      "id": "cg_character_grounding",
+      "tier": "judge",
+      "status": "skipped",
+      "details": null,
+      "findings": null
+    },
+    {
+      "id": "cg_character_knowledge",
+      "tier": "judge",
+      "status": "skipped",
+      "details": null,
+      "findings": null
+    },
+    {
+      "id": "cg_step_sense",
+      "tier": "judge",
+      "status": "skipped",
+      "details": null,
+      "findings": null
+    },
+    {
+      "id": "cg_open_solver",
+      "tier": "judge",
+      "status": "fail",
+      "details": {
+        "reasoning": "Solved from the player's view; one clue fits an innocent story.",
+        "major_count": 1,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": true
+      },
+      "findings": [
+        {
+          "ids": [
+            "clue_boot_prints",
+            "opening"
+          ],
+          "severity": "major",
+          "kind": "innocent story fits",
+          "quote": "Boot prints lead from the door to the bench.",
+          "why": "Anyone who came in to water the plants made them."
+        }
+      ]
+    },
+    {
+      "id": "cg_open_editor",
+      "tier": "judge",
+      "status": "pass",
+      "details": {
+        "reasoning": "The logic holds; one character is thin.",
+        "major_count": 0,
+        "minor_count": 1,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "findings": [
+        {
+          "ids": [
+            "toby"
+          ],
+          "severity": "minor",
+          "kind": "flat voice",
+          "quote": "Toby shrugs.",
+          "why": "Reads as a script, not a boy."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "counts": {
+      "pass": 2,
+      "fail": 1,
+      "error": 0,
+      "skipped": 5
+    },
+    "passed": false
+  },
+  "run_error": null
+}

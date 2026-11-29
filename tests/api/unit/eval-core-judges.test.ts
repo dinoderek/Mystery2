@@ -95,6 +95,8 @@ describe("registry entries", () => {
       "flesch",
       "age_appropriate_turn",
       "gm_broad",
+      "cg_open_solver",
+      "cg_open_editor",
     ]);
   });
 

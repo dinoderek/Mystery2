@@ -19,5 +19,5 @@
   ],
   "what": "Mrs. Reed tells what she saw of Sam only when asked what he pushed into the willow, which the child can know only from her answer; asking whether she saw Sam is not enough.",
   "fault": "narrow-trigger",
-  "known_miss": "Caught 2 of 3, then 3 of 3, at --samples 3; in the first run, one sample saw the narrow subject but graded it minor (too_hard), trusting the narrator to count asking about Sam on the path as asking it."
+  "known_miss": "Caught 2 of 3, then 3 of 3 in three runs, at --samples 3; in the first run, one sample saw the narrow subject but graded it minor (too_hard), trusting the narrator to count asking about Sam on the path as asking it."
 }

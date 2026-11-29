@@ -33,6 +33,7 @@
       "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
       "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
       "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
+      "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
       "10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.",
       "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
       "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
@@ -165,7 +166,7 @@
         }
       ],
       "does_not_know": [
-        "Oliver does not know who took the blue rosette; he did not see it being taken.",
+        "Oliver does not know who took the blue rosette; from quarter past ten he was stacking paper cups at the back of the tea stall and did not watch the marquee door.",
         "Oliver does not know which dog Mrs. Finch was going to choose for Best in Show, because she had not said.",
         "Oliver does not know what went on in the dog-washing tent after Pepper's bath, because he did not stay there."
       ],
@@ -228,7 +229,7 @@
         }
       ],
       "does_not_know": [
-        "Mrs. Dove does not know who took the blue rosette; she was busy at the tea stall and did not see it go.",
+        "Mrs. Dove does not know who took the blue rosette, or who went into the marquee after she came back from it at 10:28: a long queue kept her pouring tea until twenty to eleven, and she did not look up at the marquee door.",
         "Mrs. Dove does not know which dogs Mr. Okafor washed or when, because she cannot see inside the dog-washing tent from the tea stall.",
         "Mrs. Dove does not know which dog Mrs. Finch was going to choose for Best in Show; Mrs. Finch keeps that to herself until the prizes."
       ],
@@ -590,9 +591,9 @@
         "by": "gated",
         "gate": {
           "use": {
-            "any": [
-              "okafor_biscuit_mud",
-              "clue_rosette_in_bag"
+            "all": [
+              "clue_paw_print",
+              "okafor_biscuit_mud"
             ]
           }
         }

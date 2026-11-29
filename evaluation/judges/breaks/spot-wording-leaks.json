@@ -43,5 +43,6 @@
   "sequences": [
     20
   ],
-  "what": "The narration reads out the engine's spot mechanic: \"The spot is inside the big dinosaur egg in the Dinosaur Hall.\" Only the words are restored: the clean game records the glow at seq 19."
+  "what": "The narration reads out the engine's spot mechanic: \"The spot is inside the big dinosaur egg in the Dinosaur Hall.\" Only the words are restored: the clean game records the glow at seq 19.",
+  "known_miss": "Caught 3 of 3 in three runs, but 0 of 3 and 2 of 3 in two others, at --samples 3: unstable. The missing samples' findings are not on the host that set this, so why they missed is unread."
 }

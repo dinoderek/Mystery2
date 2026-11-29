@@ -19,5 +19,6 @@
     "brick_door"
   ],
   "what": "Mr. Hobbs's claim that he stayed in the tower all morning with the door shut falls to the brick by the door, but nothing shows the door was wedged this morning rather than on any other day.",
-  "fault": "undated-evidence"
+  "fault": "undated-evidence",
+  "known_miss": "Caught 3 of 3 in three runs, then 2 of 3 twice, at --samples 3: in the last run, one sample passed the copy with no finding on the undated scrape marks."
 }

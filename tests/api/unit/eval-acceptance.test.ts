@@ -161,6 +161,8 @@ describe("judge breaks --judge-as on judge-stub", () => {
   });
 });
 
+// eval-candidate-judges.test.ts checks the limit for the open candidates it
+// finds in the registry; this names the three, so dropping one fails here.
 describe("the open candidates", () => {
   it.each(OPEN_JUDGES)("%s is a registered candidate, its brief and preamble 300 words or fewer together", async (id) => {
     const entry = getJudgeEntry(id);

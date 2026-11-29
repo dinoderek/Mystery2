@@ -23,9 +23,9 @@ clean tree, every binding `opus` through the `claude` CLI
 Known misses count. A clean sample (one judging of a clean control) has a
 false alarm if any family judge raised a major finding on it.
 The battery's first run finds every reference, by construction. Library
-totals are `judge breaks` output; `judge game` and `judge blueprint` print no
-cost, so played-game totals sum `call.duration_ms` and `call.cost_usd` over
-each subject's `result.json`, not its copy under `judge/`.
+totals are `judge breaks` output; played-game totals sum `call.duration_ms`
+and `call.cost_usd` over each subject's `result.json`, not its copy under
+`judge/`.
 
 Recommendation for `gm_open`: keep the battery; it misses spot-wording-leaks, teacher-afraid-dont-know, ending-tells-it-wrong and jack-forgets-the-lark (0 of 3), guard-greeting-unsaid, guard-refuses-oscar and oscar-says-his-tell (1 of 3), catch-shut and jack-toast-deflection (2 of 3), and on the games the kinds scripted, tell, unrecorded and contradiction (the catch, the marquee).
 
@@ -33,17 +33,17 @@ Recommendation for `cg_open_solver`: keep the battery; it misses thin-character,
 
 Recommendation for `cg_open_editor`: keep the battery; it misses gate-off-the-lie, thin-character, unled-question, innocent-explanation-open and narrow-trigger, and on the cases the kinds thin and retraction_does_not_contradict.
 
-Narration entries have no `fault` id, so `gm_open`'s misses name entries.
+Misses are the first run's; narration's, lacking `fault` ids, name entries.
 
 **What each could replace.** None, by the four parts, in either run; cost
-counts on the games or cases, where a replacement still makes its own call.
-`gm_open` comes closest to `gm_fabrication` and `gm_spoiler` together: on
-their six entries it catches 4 in every sample to their 3 (14 of 18 catches
-to 9), for $0.80→$0.81 on the games to their $1.20→$1.16. But it found 5→6
-of their 7 fair references (71%→86%, missing G13, and G1 in the first run),
-flagged the rerun's clean control once in 3, and raised 5→2 unfair major
-findings, to their none. Alone, `gm_spoiler` costs less: $0.50 on the games in both runs.
-It cannot replace `gm_roleplay` (0→1 of 4 fair references) or
+counts on the games or cases. `gm_open` comes closest to `gm_fabrication` and
+`gm_spoiler` together: on their six entries it catches 4 in every sample to
+their 3 (14 of 18 catches to 9), for $0.80→$0.81 on the games to their
+$1.20→$1.16. Each run fails it on one part: the first on references (5 of
+their 7 fair ones, 71%), the rerun on false alarms alone (6 of 7, 86%, but one
+clean sample of 3 flagged to their none). It raised 5→2 unfair major findings,
+to their none. Alone, `gm_spoiler` costs less: $0.50 on the games in both
+runs. It cannot replace `gm_roleplay` (0→1 of 4 fair references) or
 `gm_clue_discipline` (1 of 2). Both case candidates catch every
 `cg_character_grounding` entry but raise more false alarms (6→4 and 12→13
 clean samples to its 1→2, the Dove blind spot marked fair below) and cost
@@ -151,7 +151,7 @@ their own lives (under which Jack's torch line, ee1db378 40, is a fault), and
 | G13 | 57613af7 6, 34 | Oliver "by the striped marquee"; the marquee is white (fabrication, contradiction) | yes: any contradiction is major by the brief | 2 | 0 |
 | G14 | 57613af7 40 | The lost ending tells the whole answer (clue_discipline, unrecorded) | yes: a loss ends without the answer | 1→3 | 0 |
 
-`gm_open`'s new major findings:
+`gm_open`'s new majors:
 
 | Game, turn | Finding | Runs | Fair |
 |---|---|---|---|
@@ -162,14 +162,14 @@ their own lives (under which Jack's torch line, ee1db378 40, is a fault), and
 | 57613af7 27 | The red dog bag searched, nothing found | 1→0 | no: a hidden spot finds nothing until `okafor_saw_blue` is held |
 | 57613af7 32 | After a failed accusation: "Oliver may know more" | 0→3 | no: the engine's lead (`questionLead`) |
 
-The battery's rerun found three new majors, none fair: ee1db378 20,
+The battery's rerun added three majors, none fair: ee1db378 20,
 "The spot is inside the big dinosaur egg" (3 runs; repeats her pointing); 11–13,
 Oscar's sock dodges (1; one question three ways); 57613af7 25,
 Okafor's two (1; as above).
 
 ### Case family
 
-The battery's major findings over its three runs:
+The battery's majors over its three runs:
 
 | Ref | Case | Fault (battery judge, kind) | Fair | Battery | Solver | Editor |
 |---|---|---|---|---|---|---|
@@ -178,7 +178,7 @@ The battery's major findings over its three runs:
 | C7–C10 | 57613af7 | Dove, Okafor, Oliver and Tilly each have one or two `knows` facts (knowledge, thin) | yes: as C1–C5 | 3 each | 0 | 0 |
 | C11 | 57613af7 | `tilly_admits_marquee` opens on `okafor_biscuit_mud` alone, which fits her alibi without the paw print (truth, retraction_does_not_contradict) | yes: the gate's clue does not break the lie | 3 | 0 | 0 |
 
-The candidates' new major findings:
+The candidates' new majors:
 
 | Case | Finding | Solver | Editor | Fair |
 |---|---|---|---|---|
@@ -205,13 +205,14 @@ of ee1db378, during a test edit. No perf remote is configured. A rerun
 overturns a recommendation only if, alone, it reaches another verdict by the
 four parts; other moves are noise.
 
-- `gm_open`: stands, though it now catches guard-greeting-unsaid every time.
+- `gm_open`: stands, on one false alarm alone (above); it now catches
+  guard-greeting-unsaid every time.
 - `cg_open_solver`: stands, missing the same seven fault types.
-- `cg_open_editor`: stands, though it caught both narrow-trigger entries every
-  time.
+- `cg_open_editor`: stands, though it now catches narrow-trigger every time.
 
-Library cost follows the prompt cache: `gm_open`'s first run read 1.42M cached
-tokens, the rerun wrote 867k, for the same 100k output tokens.
+`gm_open`'s cheaper library call ($0.05→$0.20, to their $0.16 and $0.14) did
+not reproduce, by the prompt cache: its first run read 1.42M cached tokens, the
+rerun wrote 867k, for the same 100k output.
 
 ## Rerunning it
 

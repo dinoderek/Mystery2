@@ -40,7 +40,7 @@ interface Call {
 }
 
 let scratch = "";
-let calls: Call[] = [];
+const calls: Call[] = [];
 
 beforeAll(async () => {
   scratch = fs.mkdtempSync(path.join(os.tmpdir(), "mystery-judge-turn-cache-"));

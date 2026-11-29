@@ -45,7 +45,7 @@ evaluation/prompts/cg-open-editor-system.md	200
 evaluation/prompts/cg-open-solver-system.md	200
 evaluation/prompts/clue-graph-judge-system.md	550
 evaluation/runtime/README.md	1050
-evaluation/scorecards/open-judges.md	2600
+evaluation/scorecards/open-judges.md	2650
 evaluation/trace/README.md	600
 packages/blueprint-generator/src/clue-graph-prompt.md	1500
 packages/game-engine/AGENTS.md	150

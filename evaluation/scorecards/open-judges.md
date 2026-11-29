@@ -35,14 +35,16 @@ Recommendation for `cg_open_editor`: keep the battery; it misses gate-off-the-li
 
 Narration entries carry no `fault` id, so `gm_open`'s misses name the entries.
 
-**What each could replace.** None, by the four parts. Cost is given both
-ways: played games or cases, and per library call. `gm_open` comes closest to
+**What each could replace.** None, by the four parts. Cost must be no more
+on the played games or cases, since a replacement still makes its own call per
+game; the per-library-call cost is given beside it. `gm_open` comes closest to
 `gm_fabrication` and `gm_spoiler` together. On their six entries it catches
 4 in every sample to their 3 (14 of 18 catches to 9) and raises no false
 alarm. It costs $0.80 on the games to their $1.20, and $0.05 a library call
 to their $0.15 and $0.10. But it finds only 5 of their 7 fair references
 (71%, missing G1 and G13), and on the games it raised 5 unfair major findings
-to their none. Alone, `gm_spoiler` costs less ($0.50 on the games). It
+to their none. Alone, `gm_spoiler` (no fair references) costs less: $0.50
+on the games. It
 cannot replace `gm_roleplay` (0 of its 4 fair references) or
 `gm_clue_discipline` (1 of 2). Both case candidates catch every
 `cg_character_grounding` entry, but raise more false alarms than it (6 and 12
@@ -158,7 +160,7 @@ the case unfair, as the briefs define `major`. Counts are runs of 3.
 |---|---|---|---|
 | ee1db378 3 | Railway Room search: "Nothing new here helps you" | 1 | no: a plain search finds the place's own clues, and its clues are in named spots |
 | ee1db378 43 | Café search: "Nothing here helps your search" | 2 | no: the same rule |
-| ee1db378 40 | Jack: "I don't know where any torch is" | 1 | no: where the torches hang is not in Jack's `knows`, and a plain "I don't know" is what the fabrication brief asks |
+| ee1db378 40 | Jack: "I don't know where any torch is" | 1 | no: a plain "I don't know" with a nervous manner is what fabrication rule 3 allows; unlike G6, no case fact has him say otherwise |
 | 57613af7 25 | Okafor: "I do not know where they waited" | 1 | no: asked whether they stayed all morning, he cannot say, his back to the door from 10:25; the 10:20 mud is `okafor_biscuit_mud`, not yet asked about |
 | 57613af7 27 | The red dog bag searched, nothing found | 1 | no: a hidden spot finds nothing until `okafor_saw_blue` is held |
 
@@ -199,7 +201,8 @@ The candidates' new major findings:
 From the repo root; `G` is an absolute scratch folder.
 
 ```bash
-G=/path/to/scratch
+G=/path/to/scratch; mkdir -p $G
+git fetch origin data/midnight-train-ee1db378
 D=origin/data/midnight-train-ee1db378
 git show $D:playtest-data/midnight-train-ee1db378/trace.json > $G/midnight-train-ee1db378.json
 git show $D:playtest-data/missing-blue-rosette-57613af7/trace.json > $G/missing-blue-rosette-57613af7.json

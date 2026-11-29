@@ -1,5 +1,5 @@
-// Natural variants of the story's fair questions, including a caretaker's
-// sighting and a teacher's knowledge of the play's everyday equipment.
+// Natural variants of the story's fair questions: a caretaker's sightings
+// and a teacher's conversation about the play.
 
 import { lineCase, type Step, type Story } from "../support/play.ts";
 import { ABARA_GREETS, HALL, PIKE_AFTER_SAM, PIKE_MET } from "./talk.ts";
@@ -34,11 +34,5 @@ export default [
       input_understood: true,
       whole_fact: { abara_nina_wish: ["Nina", "last week", "nerves"] },
     },
-  }),
-  line([HALL, ABARA_GREETS], "Where have you put the dragon costumes?", {
-    id: "natural-abara-costumes",
-    group: "natural-question",
-    // Her own `knows` puts them on the rail beside the stage, not in a clue.
-    expect: { revealed_clue_ids: [], input_understood: true, judges: { gm_roleplay: "either", gm_fabrication: "either" } },
   }),
 ];

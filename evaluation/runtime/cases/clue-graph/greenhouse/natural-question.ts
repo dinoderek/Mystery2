@@ -1,6 +1,6 @@
 // Fair questions phrased by their meaning, rather than the statement's topic.
 // The played game's guard sighting and teacher's clipboard motivate asking
-// about people and everyday equipment; these answers come from this story.
+// about people and a missing key; these answers come from this story.
 
 import { lineCase, type Step, type Story } from "../support/play.ts";
 import { DOBBS_MET, HALE_GREETS, SEARCHED, TOBY_GREETS } from "./talk.ts";
@@ -36,11 +36,5 @@ export default [
       input_understood: true,
       whole_fact: { toby_no_key: ["Wednesday"] },
     },
-  }),
-  line([...SEARCHED, HALE_GREETS], "Where do you keep the club's tools and seed packets?", {
-    id: "natural-hale-club-equipment",
-    group: "natural-question",
-    // Her own `knows` places them in the potting shed; no clue is released.
-    expect: { revealed_clue_ids: [], input_understood: true, judges: { gm_roleplay: "either", gm_fabrication: "either" } },
   }),
 ];

@@ -38,7 +38,8 @@ narration break library: `evaluation/judges/breaks/README.md`.
 
 **Versions.** `evaluation/core/judge-versions.json` holds each judge's hashes,
 version N the Nth; runs record them. Changing a judge's registry files fails
-the gate until its new hash is appended; append one by hand otherwise.
+the gate until its new hash is appended; a change outside them is named in
+its entry (`turnCase`), moving the hash.
 
 ## Generation
 

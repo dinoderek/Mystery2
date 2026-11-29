@@ -622,13 +622,17 @@ describe("what the game-master judges are sent", () => {
   });
 
   it.each(SENT_TO_GM)("%s is sent the clue-graph case and a subject without the retired fields", (key, id) => {
-    const { user } = sent(key);
+    const { system, user } = sent(key);
     const message = JSON.parse(user);
-    expect(Object.keys(message)).toEqual(["dimension_id", "context", "blueprint", "subject"]);
+    // `judge turn` sends the case last in the system prompt, compact; `judge game` beside the subject.
+    const onTurn = key.startsWith("runtime-");
+    expect(Object.keys(message)).toEqual(["dimension_id", "context", ...(onTurn ? [] : ["blueprint"]), "subject"]);
     expect(message.dimension_id).toBe(id);
+    const sentCase = onTurn ? JSON.parse(system.slice(system.lastIndexOf("```json\n") + 8, system.lastIndexOf("\n```"))) : message.blueprint;
+    if (onTurn) expect(system).toContain(`\n\n---\n\n## Case\n\n`);
     // The case itself, as the game validates it, not the world view built from
     // it: each turn carries the age it was narrated at.
-    expect(message.blueprint).toEqual(GREENHOUSE_CASE);
+    expect(sentCase).toEqual(GREENHOUSE_CASE);
     expect(message.subject.turns.length).toBeGreaterThan(0);
     expect(message.subject.turns.filter((turn: { judged: boolean }) => turn.judged).every((turn: { reading_age: unknown }) => turn.reading_age === 10)).toBe(true);
     for (const turn of message.subject.turns) {

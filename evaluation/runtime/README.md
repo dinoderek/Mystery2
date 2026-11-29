@@ -51,7 +51,9 @@ no clue graph or names a character it lacks. `history` rows have the shape the r
   figurative language), against the narrator prompt's age profile.
 - `gm_roleplay`, `gm_clue_discipline`, `gm_fabrication`, `gm_spoiler`: the
   adherence judges shared with the game harness (`evaluation/judges/README.md`).
-  Only the action is judged; the history is context.
+  Only the action is judged; the history is context. The case ends their system
+  prompt, so a run's calls of one judge share a cached prefix; `judge game`
+  still sends it in the user message.
 
 **Which judges run:** `--judges a,b`, else the case's `judges`, else none.
 
@@ -62,7 +64,9 @@ levels above target, default 2), `readingAge` (`flesch`, `age_appropriate_turn`)
 stops the run before any replay.
 
 **Cost:** calls are cases × narrators × samples × (model judges + 1 for a model
-narrator, 2 for an accusation); `flesch` and `expect` cost nothing.
+narrator, 2 for an accusation); `flesch` and `expect` cost nothing. A run's
+first call per judge system prompt finishes before the others with it start,
+filling the CLI's one-hour cache; later calls read it.
 
 ## Expected outcomes
 

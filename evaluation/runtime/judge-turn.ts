@@ -26,6 +26,10 @@
  * run's graded summary is written beside `run.json` as `expect.json` and
  * printed (`lib/expect-summary.ts`). A case without `expect` runs once, as it
  * always has.
+ *
+ * Turns are replayed and judged `--concurrency` at a time, but a judge call
+ * waits for the run's first call with its system prompt to finish, so that one
+ * fills the model CLI's cache for the rest (`lib/warm-first.ts`).
  */
 
 import fs from "node:fs";
@@ -54,6 +58,7 @@ import { EXPECT_FILE, formatSummary, summarizeSamples, writeSummary } from "./li
 import type { Sample } from "./lib/expect-summary.ts";
 import { SERVER_BINDING } from "../lib/game-ai-calls.ts";
 import { judgeTurn } from "./lib/judges.ts";
+import { WarmFirst } from "./lib/warm-first.ts";
 import { modelLabel, NarratorReplayError, replayThroughNarrator } from "./lib/replay-cli.ts";
 import type { Collected } from "./lib/replay-cli.ts";
 import { ServerNarrator, startThrowawayServer } from "./lib/replay-server.ts";
@@ -272,6 +277,8 @@ interface Runtime {
   server: ServerNarrator;
   /** The `--ai-profile` flag. */
   aiProfile: string | null;
+  /** Holds each judge call behind the run's first with its system prompt (`lib/warm-first.ts`). */
+  warm: WarmFirst;
 }
 
 /** The AI a server narrator is asked for: the flag, else the case's, else the server's own choice. */
@@ -383,6 +390,7 @@ async function runSubject(item: WorkItem, runtime: Runtime): Promise<Result> {
       binding: runtime.judgeBinding,
       logDir: folder.logDir,
       options: judgeOptions(item.input),
+      warm: runtime.warm,
     });
     if (item.input.kind === "case" && item.input.testCase.expect) {
       verdicts.push(gradeExpect(item.input.testCase.expect, turn, verdicts, await ridersFor(item.input.testCase, runtime)));
@@ -531,7 +539,8 @@ export function createJudgeTurnCommand({ startServer = startThrowawayServer }: J
       });
       // Its calls come back as the turns' model calls; the log itself stays in the run's folder.
       server.logCallsTo(path.join(folder.dir, "ai-calls.jsonl"));
-      const runtime: Runtime = { context, folder, judgeBinding, narrators: narratorBindings, server, aiProfile };
+      const warm = new WarmFirst((line) => context.out(`[judge turn] ${line}`));
+      const runtime: Runtime = { context, folder, judgeBinding, narrators: narratorBindings, server, aiProfile, warm };
 
       context.out(`[judge turn] ${items.length} turn(s) -> ${folder.dir}`);
       let results: Result[];

@@ -21,7 +21,8 @@ interface Span {
   end: number;
 }
 
-// Sleeps long enough that calls started together overlap; fails the very first
+// Sleeps long enough that calls started together overlap, whatever each
+// process's start-up skew; fails the very first
 // call of the test when WARM_STUB_FAIL_FIRST names a marker file not yet made.
 const WRAPPER = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -38,7 +39,7 @@ setTimeout(() => {
   fs.appendFileSync(process.env.WARM_STUB_LOG, JSON.stringify({ system, step: path.basename(systemFile), start, end: Date.now() }) + "\\n");
   if (fail) process.exit(1);
   process.stdout.write(JSON.stringify({ estimated_reading_age: 8, findings: [], verdict: "pass", reasoning: "Stub." }));
-}, 150);
+}, 400);
 `;
 
 let dir: string;
@@ -156,7 +157,7 @@ describe("warm-first", () => {
         return verdict;
       });
     const uncached = run(0);
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await new Promise((resolve) => setTimeout(resolve, 100));
     const results = await Promise.all([uncached, run(1), run(2)]);
 
     expect(results.map((verdict) => verdict.status)).toEqual(["pass", "pass", "pass"]);

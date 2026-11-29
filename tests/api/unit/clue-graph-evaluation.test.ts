@@ -193,7 +193,7 @@ describe("what the game-master judges are sent on a replayed turn", () => {
     const { blueprint } = await readBlueprint(GREENHOUSE_FILE, ROOT);
     const turn = makeTurn({ blueprint_path: GREENHOUSE_FILE });
     const system = buildJudgeSystemPrompt(await loadJudge(id), blueprint);
-    // The case, not the world view built from it, in the bytes the user message carried before.
+    // The case, not the world view built from it, in the same bytes `judge game` sends as `blueprint`.
     const section = `\n\n---\n\n${CASE_HEADING}\n\n\`blueprint\`, the case:\n\n\`\`\`json\n${JSON.stringify(judgedCase(blueprint))}\n\`\`\`\n`;
     expect(system.endsWith(section)).toBe(true);
     expect(system.slice(0, -section.length)).toBe(composeJudgeSystemPrompt(await loadJudge(id), null));

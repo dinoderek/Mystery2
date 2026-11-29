@@ -99,8 +99,8 @@ function caseInSystemPrompt(entry: JudgeEntry): boolean {
 
 /**
  * The judge's system prompt for a turn on this case: its composed prompt,
- * then, for a judge whose entry says so, the case as compact JSON, the bytes
- * the user message carried before. Exported for tests.
+ * then, for a judge whose entry says so, the case as compact JSON, the same
+ * bytes `judge game` sends as `blueprint`. Exported for tests.
  */
 export function buildJudgeSystemPrompt(definition: JudgeDefinition, blueprint: BlueprintLike): string {
   const composed = composeJudgeSystemPrompt(definition, null);
@@ -165,7 +165,8 @@ function narrationOf(turn: StoredTurn): string {
 /**
  * One judge call through the runner, held behind the run's first call with the
  * same system prompt. A call the memo holds is answered at once and warms
- * nothing, so it neither waits nor makes others wait.
+ * nothing, so it neither waits nor makes others wait (one whose kept answer no
+ * longer parses is made again, unheld).
  */
 function callJudge<T>(id: string, request: ModelCallRequest<T>, judging: TurnJudging): Promise<ModelCallResult<T>> {
   const call = () => runModel(request);

@@ -44,16 +44,12 @@ function wordCount(text: string): number {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
-/** A name as names are compared: any case, without a leading "the". */
-function bareName(name: string): string {
-  return name.trim().toLowerCase().replace(/^the\s+/, "");
-}
-
-/** The id an `about` value names: the id itself, or else the name, any case, with or without "the". */
+/** The id an `about` value names: the id itself, or else the name, read as a line's words are (`words`). */
 function resolveId(names: Record<string, { name: string }>, value: string): string | null {
   if (Object.hasOwn(names, value)) return value;
-  const wanted = bareName(value);
-  return Object.keys(names).find((id) => bareName(names[id].name) === wanted) ?? null;
+  const wanted = words(value).join(" ");
+  if (wanted.length === 0) return null;
+  return Object.keys(names).find((id) => words(names[id].name).join(" ") === wanted) ?? null;
 }
 
 /**
@@ -115,35 +111,45 @@ export function loreOf(history: readonly HistoryRow[]): LoreEntry[] {
 
 const TITLES = new Set(["mr", "mrs", "ms", "miss", "dr", "the"]);
 
-function escape(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/**
+ * How a line and the names it is matched against are both read: as words, in
+ * lower case without accents, with a possessive's "'s" gone, punctuation and
+ * hyphens as breaks, and titles and "the" left out. "Mr Thorne’s garden",
+ * "Mr. Thorne's Garden" and thorne_garden all read "thorne garden".
+ */
+function words(text: string): string[] {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['\u2019]s?\b/g, "")
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length > 0 && !TITLES.has(word));
 }
 
-/** How a line and the terms it is matched against are both read: lower case, hyphens and underscores as spaces. */
-function plain(text: string): string {
-  return text.toLowerCase().replace(/[-_]+/g, " ");
+/** The word sequences a line may name a place by: its id and its name. */
+function placeTerms(id: string, name: string): string[][] {
+  return [words(id), words(name)];
 }
 
-/** The words a line may name a place or person by: its id, its name, and the name without a leading "the". */
-function placeTerms(id: string, name: string): string[] {
-  const lower = plain(name);
-  return [plain(id), lower, lower.replace(/^the\s+/, "")];
+/** As for a place, and each word of the name of three letters or more: "Dobbs" names Mr. Dobbs. */
+function personTerms(id: string, name: string): string[][] {
+  return [...placeTerms(id, name), ...words(name).filter((word) => word.length >= 3).map((word) => [word])];
 }
 
-/** As for a place, and each word of the name but a title: "Dobbs" names Mr. Dobbs. */
-function personTerms(id: string, name: string): string[] {
-  const words = plain(name).split(/[\s.]+/).filter((word) => word.length >= 3 && !TITLES.has(word));
-  return [...placeTerms(id, name), ...words];
-}
-
-function mentions(line: string, terms: string[]): boolean {
-  return terms.some((term) => term.length > 0 && new RegExp(`(^|[^a-z0-9])${escape(term)}([^a-z0-9]|$)`).test(line));
+/** Whether the line's words hold a term's, in order, each as it is or with an "s" ("thornes garden"). */
+function mentions(said: string[], terms: string[][]): boolean {
+  return terms.some(
+    (term) =>
+      term.length > 0 &&
+      said.some((_, start) => term.every((word, offset) => said[start + offset] === word || said[start + offset] === `${word}s`)),
+  );
 }
 
 /** The places and people a player's line names, by id, name or a word of a person's name. */
 export function namedInLine(graph: ClueGraphCase, line: string | null): { locations: Set<string>; characters: Set<string> } {
-  const said = plain(line ?? "");
-  const pick = (ids: string[], terms: (id: string) => string[]) => new Set(said ? ids.filter((id) => mentions(said, terms(id))) : []);
+  const said = words(line ?? "");
+  const pick = (ids: string[], terms: (id: string) => string[][]) => new Set(ids.filter((id) => mentions(said, terms(id))));
   return {
     locations: pick(Object.keys(graph.locations), (id) => placeTerms(id, graph.locations[id].name)),
     characters: pick(Object.keys(graph.characters), (id) => personTerms(id, graph.characters[id].name)),

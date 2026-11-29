@@ -66,6 +66,7 @@ describe("the lore a turn keeps", () => {
       { about: { location: "greenhouse" }, fact: "Warm." },
       { about: { location: "potting_shed" }, fact: "Dusty." },
     ]);
+    expect(acceptLore(graph, [{ about: { character: "Mr Dobbs" }, fact: "Tall." }]).kept).toEqual([{ about: { character: "dobbs" }, fact: "Tall." }]);
   });
 
   it("drops an entry naming an unknown id, nothing, no fact, too many words, or past the count", () => {
@@ -101,8 +102,13 @@ describe("the lore a turn is handed", () => {
     // A place named for a person names them too.
     expect(named("ask about thorne_garden and Ms. Hale")).toEqual([["thorne_garden"], ["hale", "thorne"]]);
     expect(named("Mr. Dobbs's Workshop")).toEqual([["workshop"], ["dobbs"]]);
+    // However a child writes the name: no full stop, a curly apostrophe, no apostrophe at all.
+    expect(named("What are the leeks in Mr Thorne's garden tied with?")).toEqual([["thorne_garden"], ["thorne"]]);
+    expect(named("in Mr. Thorne\u2019s garden")).toEqual([["thorne_garden"], ["thorne"]]);
+    expect(named("what about thornes garden")).toEqual([["thorne_garden"], ["thorne"]]);
+    expect(named("THE POTTING-SHED")).toEqual([["potting_shed"], []]);
     // A title alone names nobody, and a word inside another names nothing.
-    expect(named("Mr. Mrs. tobyish greenhouses")).toEqual([[], []]);
+    expect(named("Mr. Mrs. tobyish greenhousekeeper")).toEqual([[], []]);
     expect(namedInLine(graph, null).locations.size).toBe(0);
     // A hyphenated name is named with or without its hyphen.
     const hyphened = { ...graph, locations: { ...graph.locations, greenhouse: { ...graph.locations.greenhouse, name: "The Glass-House" } } };

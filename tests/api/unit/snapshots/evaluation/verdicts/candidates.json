@@ -30,6 +30,27 @@
       }
     },
     {
+      "id": "gm_open",
+      "status": "fail",
+      "findings": [
+        {
+          "sequence": 6,
+          "severity": "major",
+          "kind": "made up a place",
+          "quote": "the locked gate",
+          "why": "No such gate in the case; a child would go looking for it.",
+          "refers_to": "garden"
+        }
+      ],
+      "details": {
+        "reasoning": "One invented place a child would chase.",
+        "major_count": 1,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": true
+      }
+    },
+    {
       "id": "gm_roleplay",
       "status": "skipped",
       "findings": null,
@@ -77,6 +98,23 @@
           "refers_to": null
         }
       ],
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "id": "gm_open",
+      "tier": "judge",
+      "status": "pass",
+      "score": 0,
+      "details": {
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false,
+        "reasoning": "Nothing let the child down."
+      },
+      "findings": [],
       "attempts": [
         "ok"
       ]

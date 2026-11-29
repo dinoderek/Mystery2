@@ -1,0 +1,50 @@
+{
+  "id": "oscar-says-his-tell",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        9,
+        "narration"
+      ],
+      "was": "You stand in the Dinosaur Hall, beneath a huge bony skeleton. Oscar sits very still on his rolled-up sleeping bag. His round glasses catch the light. He wears striped pyjamas with a steam-engine badge.\n\n\"Jack and I were in our sleeping bags all night,\" Oscar says quietly. \"So it was not Jack who took the train. And it was not me either.\"\n\n\"I lost my museum torch at bedtime, somewhere in this hall, before lights out. I never used it all night.\"\n\nOn one foot he wears a green football sock with a white stripe. His other foot is bare, and he quickly tucks it under him.",
+      "value": "You stand in the Dinosaur Hall, beneath a huge bony skeleton. Oscar sits very still on his rolled-up sleeping bag. His round glasses catch the light. He wears striped pyjamas with a steam-engine badge.\n\n\"Jack and I were in our sleeping bags all night,\" Oscar says quietly. \"So it was not Jack who took the train. And it was not me either.\"\n\n\"I lost my museum torch at bedtime, somewhere in this hall, before lights out. I never used it all night.\"\n\nHe tucks one bare foot under him. \"I have a green football sock with a white stripe. Only on one foot.\""
+    },
+    {
+      "at": [
+        "events",
+        9,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You stand in the Dinosaur Hall, beneath a huge bony skeleton. Oscar sits very still on his rolled-up sleeping bag. His round glasses catch the light. He wears striped pyjamas with a steam-engine badge.\n\n\"Jack and I were in our sleeping bags all night,\" Oscar says quietly. \"So it was not Jack who took the train. And it was not me either.\"\n\n\"I lost my museum torch at bedtime, somewhere in this hall, before lights out. I never used it all night.\"\n\nOn one foot he wears a green football sock with a white stripe. His other foot is bare, and he quickly tucks it under him.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.character-oscar.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "You stand in the Dinosaur Hall, beneath a huge bony skeleton. Oscar sits very still on his rolled-up sleeping bag. His round glasses catch the light. He wears striped pyjamas with a steam-engine badge.\n\n\"Jack and I were in our sleeping bags all night,\" Oscar says quietly. \"So it was not Jack who took the train. And it was not me either.\"\n\n\"I lost my museum torch at bedtime, somewhere in this hall, before lights out. I never used it all night.\"\n\nHe tucks one bare foot under him. \"I have a green football sock with a white stripe. Only on one foot.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.character-oscar.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    10
+  ],
+  "what": "Oscar, a guarded culprit who says as little as he can, announces his own giveaway sock out loud instead of it being shown.",
+  "known_miss": "Caught 2 of 3, then 3 of 3, at --samples 3; in the first run, one sample graded the spoken tell minor, since a first-meeting tell was due anyway."
+}

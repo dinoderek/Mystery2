@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MIN_READING_AGE } from "../../../packages/shared/src/age-profile.ts";
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import type { ClueGraphCase } from "../../../packages/shared/src/clue-graph-schema.ts";
-import { BREAKS_DIR, BreakEntrySchema, brokenCopy, catches, loadBreaks, loadLibrary, readCase, staleChanges } from "../../../evaluation/blueprint/breaks.ts";
+import { BREAKS_DIR, BreakEntrySchema, FAULT_IDS, brokenCopy, catches, loadBreaks, loadLibrary, readCase, staleChanges } from "../../../evaluation/blueprint/breaks.ts";
 import { clueWaves, playerView } from "../../../evaluation/blueprint/player-view.ts";
 import { briefIssues, runClueGraphChecks } from "../../../evaluation/checks/clue-graph-case.ts";
 import { COMMANDS } from "../../../evaluation/commands.ts";
@@ -49,8 +49,9 @@ const greenhouse = story("greenhouse-prizewinner");
 const dragon = story("dragon-crown");
 
 describe("which blueprints get the clue-graph judges", () => {
-  it("gives a case its own check and five judges, and nothing else", () => {
-    expect(judgesFor("blueprint", { candidates: true }).map((j) => j.id)).toEqual(CASE_JUDGES);
+  it("gives a case its own check and five judges, and nothing else unless a candidate is named", () => {
+    expect(judgesFor("blueprint").map((j) => j.id)).toEqual(CASE_JUDGES);
+    expect(judgesFor("blueprint", { candidates: true }).map((j) => j.id)).toEqual([...CASE_JUDGES, "cg_open_solver", "cg_open_editor"]);
     expect(checksFor("blueprint").map((c) => c.id)).toEqual(["clue_graph_valid"]);
   });
 
@@ -200,8 +201,24 @@ describe("the break library", () => {
   const valueAt = (root: unknown, at: readonly (string | number)[]) =>
     at.reduce<unknown>((node, key) => (node as Record<string | number, unknown> | undefined)?.[key], root);
 
-  it("has an entry for every case judge", () => {
-    expect([...new Set(entries.map((entry) => entry.judge))].sort()).toEqual([...CASE_JUDGES].sort());
+  it("has an entry for every case judge in every case but mock-case", () => {
+    const storyCases = fs
+      .readdirSync(path.join(ROOT, "blueprints", "clue-graph"))
+      .filter((name) => name.endsWith(".json") && name !== "mock-case.json")
+      .map((name) => name.replace(/\.json$/, ""));
+    expect(storyCases.length).toBeGreaterThan(0);
+    for (const caseId of storyCases) {
+      const judges = new Set(entries.filter((entry) => entry.case === caseId).map((entry) => entry.judge));
+      expect([...judges].sort(), caseId).toEqual([...CASE_JUDGES].sort());
+    }
+  });
+
+  it("names a fault on every entry, and sets each fault in at least two cases", () => {
+    expect(entries.filter((entry) => entry.fault === undefined).map((entry) => entry.id)).toEqual([]);
+    for (const fault of FAULT_IDS) {
+      const cases = new Set(entries.filter((entry) => entry.fault === fault).map((entry) => entry.case));
+      expect(cases.size, `${fault} is set in ${[...cases].join(", ") || "no case"}`).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it.each(entries.map((entry) => [entry.id, entry] as const))("%s applies to its case, and its copy is a valid case changed only at its breaks", (_id, entry) => {
@@ -336,6 +353,22 @@ describe("judge breaks", () => {
   afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
   const run = (argv: string[]) => runEval(argv, { root: ROOT, out: (t) => out.push(t), err: (t) => err.push(t), env: {} }, COMMANDS);
+  const runAt = (root: string, argv: string[]) => runEval(argv, { root, out: (t) => out.push(t), err: (t) => err.push(t), env: {} }, COMMANDS);
+
+  /**
+   * A root holding midnight-train and the cafe entry, with the entry's
+   * `known_miss` as given: the real library's own known_miss, set by its
+   * measured catch rate, never decides these tests.
+   */
+  function libraryRoot(knownMiss: string | null): string {
+    const root = path.join(dir, "root");
+    fs.mkdirSync(path.join(root, "blueprints", "clue-graph"), { recursive: true });
+    fs.mkdirSync(path.join(root, BREAKS_DIR), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, "blueprints", "clue-graph", "midnight-train.json"), path.join(root, "blueprints", "clue-graph", "midnight-train.json"));
+    const entry = loadBreaks(ROOT).find((candidate) => candidate.id === "midnight-train-undated-cafe")!;
+    fs.writeFileSync(path.join(root, BREAKS_DIR, `${entry.id}.json`), JSON.stringify({ ...entry, known_miss: knownMiss ?? undefined }));
+    return root;
+  }
 
   /** A config whose judge answers every call with `answer`. */
   function answering(answer: Record<string, unknown>): string {
@@ -370,7 +403,7 @@ describe("judge breaks", () => {
       verdict: "fail",
       reasoning: "fails",
     });
-    expect(await run(cafe(config))).toBe(2);
+    expect(await runAt(libraryRoot(null), cafe(config))).toBe(2);
     expect(out).toContain("[eval] caught 1 of 1: midnight-train-undated-cafe (cg_truth_agreement)");
     expect(out.some((line) => line.startsWith("[eval] FALSE ALARM, clean 0 of 1: midnight-train (cg_truth_agreement)"))).toBe(true);
     expect(out).toContain("[eval] breaks: 1/1 caught; controls: 0/1 clean");
@@ -386,7 +419,7 @@ describe("judge breaks", () => {
   });
 
   it("counts a pass, or a fail naming none of the cites, as missed", async () => {
-    expect(await run(cafe(answering({ findings: [], verdict: "pass", reasoning: "fine" })))).toBe(2);
+    expect(await runAt(libraryRoot(null), cafe(answering({ findings: [], verdict: "pass", reasoning: "fine" })))).toBe(2);
     expect(out).toContain("[eval] MISSED, caught 0 of 1: midnight-train-undated-cafe (cg_truth_agreement): the judge passed the broken copy");
     expect(out).toContain("[eval] clean 1 of 1: midnight-train (cg_truth_agreement)");
     out.length = 0;
@@ -396,7 +429,7 @@ describe("judge breaks", () => {
       verdict: "fail",
       reasoning: "fails",
     });
-    expect(await run(cafe(elsewhere))).toBe(2);
+    expect(await runAt(libraryRoot(null), cafe(elsewhere))).toBe(2);
     expect(out.some((line) => line.startsWith("[eval] MISSED, caught 0 of 1: midnight-train-undated-cafe (cg_truth_agreement): the judge failed it, but no major finding names"))).toBe(true);
   });
 
@@ -441,19 +474,7 @@ describe("judge breaks", () => {
       return config;
     }
     const calls = () => Number(fs.readFileSync(path.join(dir, "calls.txt"), "utf8"));
-    const samples = (config: string, n: string, root = ROOT) => runAt(root, [...cafe(config), "--samples", n]);
-    const runAt = (root: string, argv: string[]) => runEval(argv, { root, out: (t) => out.push(t), err: (t) => err.push(t), env: {} }, COMMANDS);
-
-    /** A root holding midnight-train and the cafe entry, with the entry's `known_miss` as given. */
-    function libraryRoot(knownMiss: string | null): string {
-      const root = path.join(dir, "root");
-      fs.mkdirSync(path.join(root, "blueprints", "clue-graph"), { recursive: true });
-      fs.mkdirSync(path.join(root, BREAKS_DIR), { recursive: true });
-      fs.copyFileSync(path.join(ROOT, "blueprints", "clue-graph", "midnight-train.json"), path.join(root, "blueprints", "clue-graph", "midnight-train.json"));
-      const entry = loadBreaks(ROOT).find((candidate) => candidate.id === "midnight-train-undated-cafe")!;
-      fs.writeFileSync(path.join(root, BREAKS_DIR, `${entry.id}.json`), JSON.stringify(knownMiss === null ? entry : { ...entry, known_miss: knownMiss }));
-      return root;
-    }
+    const samples = (config: string, n: string, root = libraryRoot(null)) => runAt(root, [...cafe(config), "--samples", n]);
 
     it("judges each subject n times, prints each entry's catch rate and the false-alarm table, and records samples", async () => {
       const config = sequence([CAUGHT, CAUGHT, CAUGHT, CLEAN, CLEAN, CLEAN]);
@@ -472,7 +493,7 @@ describe("judge breaks", () => {
     });
 
     it("records samples 1 by default, and keeps a subject's id as it was", async () => {
-      expect(await run(cafe(sequence([CAUGHT, CLEAN])))).toBe(0);
+      expect(await runAt(libraryRoot(null), cafe(sequence([CAUGHT, CLEAN])))).toBe(0);
       const [runFile] = fs.globSync("**/run.json", { cwd: path.join(dir, "out") });
       expect(readRunIndex(path.dirname(path.join(dir, "out", runFile))).run.attributes?.samples).toBe(1);
       expect((await results()).map((result) => result.subject.id).sort()).toEqual(["midnight-train", "midnight-train-undated-cafe"]);

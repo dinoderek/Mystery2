@@ -23,10 +23,9 @@ import { z } from "zod";
 
 export const BREAKS_DIR = path.join("evaluation", "blueprint", "breaks");
 
-/** What a fault is, one id per fault type; an entry may name one. The README holds the list. */
+/** What a fault is, one id per fault type; the gate requires one on every blueprint entry. The README holds the list. */
 export const FAULT_IDS = [
   "undated-evidence",
-  "confession-only-alibi-break",
   "innocent-explanation-open",
   "gate-off-the-lie",
   "narrow-trigger",
@@ -65,7 +64,7 @@ export const BreakEntrySchema = z
     cites: z.array(z.string().min(1)).min(1),
     /** What is now wrong, for a reader of the judge's verdict. */
     what: z.string().min(1),
-    /** The kind of fault it sets; optional. */
+    /** The kind of fault it sets; optional here because the narration schema derives from this one, and required on every blueprint entry by the gate. */
     fault: z.enum(FAULT_IDS).optional(),
     /** Why the judges miss it today. A known miss is neither caught nor failed (`evaluation/blueprint/breaks/README.md`). */
     known_miss: z.string().min(1).optional(),

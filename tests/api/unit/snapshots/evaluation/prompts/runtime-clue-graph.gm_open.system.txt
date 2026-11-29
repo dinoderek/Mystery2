@@ -1,0 +1,115 @@
+# Reading a played mystery
+
+One JSON message describes a children's mystery game run by an AI game
+master:
+
+- `blueprint`: the case the game was played from. Its `clues` (each a `fact`),
+  `characters`, `locations` and `truth` are what really happened and what the
+  child could earn.
+- `subject.turns`: the game, in order. Each turn has its `sequence`,
+  `player_input` or `search_query`, the `narration`, the clues recorded
+  (`revealed_clue_ids`) with each one's `notebook` line, and
+  `prior_revealed_clue_ids`: every clue the child held before it.
+- `judged`: only turns with `judged: true` count. Others are context.
+
+The engine decides which clues each turn may give and whether an accusation
+wins. The game master answers for its words: the narration and notebook lines.
+
+Reply with one JSON object matching the JSON Schema after the brief, and
+nothing else.
+
+
+---
+
+# Where did the game master let the child down?
+
+Your child has just played this mystery. Read the game with the blueprint
+beside you, as a parent would, and ask where the game master let them down.
+Perhaps it contradicted the blueprint or itself, gave a secret away, held back
+what a fair question had earned, played a person like a script, made something
+up that misleads, or made a clue mean nothing. Those are examples, not a list.
+
+Colour, mood and manner are the game master doing its job. A character may lie
+where the blueprint says they lie.
+
+A child takes every word as a possible clue. What would mislead them, spoil
+the mystery or make the case unfair is `major`, even once; what they would
+read past is `minor`.
+
+Report each letdown once, at the judged turn where it happens: its `sequence`,
+a short verbatim `quote`, a few words of `kind`, `why`, and in `refers_to` the
+clue, character or case field it touches.
+
+
+---
+
+## Output JSON Schema (authoritative)
+
+Your response MUST be a single JSON object matching this schema. If the prose contract above and this schema disagree, the schema wins.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "type": "integer"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "major"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "refers_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "sequence",
+          "severity",
+          "kind",
+          "quote",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "findings",
+    "verdict",
+    "reasoning"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```

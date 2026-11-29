@@ -33,7 +33,8 @@ To iterate on a judge, run `judge blueprint` on a saved case and edit its
 files.
 
 **Case judges** are scored on the break library:
-`evaluation/blueprint/breaks/README.md`.
+`evaluation/blueprint/breaks/README.md`. **`gm_*` judges** are scored on the
+narration break library: `evaluation/judges/breaks/README.md`.
 
 **Versions.** `evaluation/core/judge-versions.json` holds each judge's hashes,
 version N the Nth; runs record them. Changing a judge's registry files fails

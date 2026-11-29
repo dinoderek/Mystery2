@@ -1,0 +1,449 @@
+{
+  "id": "guard-stock-closer",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        44,
+        "narration"
+      ],
+      "was": "Mr. Dunmore leans on his desk with a heavy sigh. \"That's the heart of it, I'm afraid. Twenty years I've been night guard here, and I feel terrible that it went on my watch.\" He looks at you hopefully. \"What else would you like to know?\"",
+      "value": "Mr. Dunmore nods slowly, his grey beard bobbing. He gives his silver torch a gentle tap. \"Right, then. Ask me what you want to know, and I'll answer what I can. Take your time, lad.\""
+    },
+    {
+      "at": [
+        "events",
+        44,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dunmore leans on his desk with a heavy sigh. \"That's the heart of it, I'm afraid. Twenty years I've been night guard here, and I feel terrible that it went on my watch.\" He looks at you hopefully. \"What else would you like to know?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore nods slowly, his grey beard bobbing. He gives his silver torch a gentle tap. \"Right, then. Ask me what you want to know, and I'll answer what I can. Take your time, lad.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        45,
+        "narration"
+      ],
+      "was": "Mr. Dunmore counts on his big fingers. \"The Silver Lark in its case at midnight. Then Maisie by the case at twenty past one. That's all I saw.\" He sighs. \"I'm only in each room for a moment on my rounds, so I can't tell you who was up and about in between.\"",
+      "value": "Mr. Dunmore rubs his grey beard and thinks hard. \"I did my midnight round, lad. The Silver Lark was still in its glass case then. Ask me about one thing at a time, and I'll tell you what I can.\""
+    },
+    {
+      "at": [
+        "events",
+        45,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dunmore counts on his big fingers. \"The Silver Lark in its case at midnight. Then Maisie by the case at twenty past one. That's all I saw.\" He sighs. \"I'm only in each room for a moment on my rounds, so I can't tell you who was up and about in between.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore rubs his grey beard and thinks hard. \"I did my midnight round, lad. The Silver Lark was still in its glass case then. Ask me about one thing at a time, and I'll tell you what I can.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        46,
+        "narration"
+      ],
+      "was": "He frowns, thinking it over slowly. \"Nothing but that torch light in the Railway Room, and Maisie with it. The rest of my rounds were quiet, as far as I could tell.\"",
+      "value": "Mr. Dunmore rubs his grey beard and frowns at his silver torch. \"I've told you about my round, lad. That's when I found Maisie by the train case, at twenty past one. Past that, I don't know what else I saw or heard.\""
+    },
+    {
+      "at": [
+        "events",
+        46,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "He frowns, thinking it over slowly. \"Nothing but that torch light in the Railway Room, and Maisie with it. The rest of my rounds were quiet, as far as I could tell.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore rubs his grey beard and frowns at his silver torch. \"I've told you about my round, lad. That's when I found Maisie by the train case, at twenty past one. Past that, I don't know what else I saw or heard.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        47,
+        "narration"
+      ],
+      "was": "Mr. Dunmore nods. \"Standing right beside it, with her torch shining. Gave us both a fright, it did.\"",
+      "value": "Mr. Dunmore nods slowly, his grey beard bobbing. \"Yes, lad. I found Maisie at twenty past one, standing by the train case. Her torch was shining in the Railway Room.\" He taps his silver torch. \"Ask me something else, and I'll tell you what I can.\""
+    },
+    {
+      "at": [
+        "events",
+        47,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dunmore nods. \"Standing right beside it, with her torch shining. Gave us both a fright, it did.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore nods slowly, his grey beard bobbing. \"Yes, lad. I found Maisie at twenty past one, standing by the train case. Her torch was shining in the Railway Room.\" He taps his silver torch. \"Ask me something else, and I'll tell you what I can.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        48,
+        "narration"
+      ],
+      "was": "\"At midnight it was, safe and sound. I always stop to look at it on my round.\" He looks sadly towards the Railway Room. \"By seven it was gone.\"",
+      "value": "Mr. Dunmore nods slowly and rubs his grey beard. \"Aye, lad, that's right. The Silver Lark was in its glass case on my midnight round. Ask me something else, and I'll tell you what I can.\""
+    },
+    {
+      "at": [
+        "events",
+        48,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "\"At midnight it was, safe and sound. I always stop to look at it on my round.\" He looks sadly towards the Railway Room. \"By seven it was gone.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore nods slowly and rubs his grey beard. \"Aye, lad, that's right. The Silver Lark was in its glass case on my midnight round. Ask me something else, and I'll tell you what I can.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        49,
+        "narration"
+      ],
+      "was": "Mr. Dunmore rubs his grey beard. \"She had her torch in one hand and a grey toy rabbit in the other. Nothing else: no train and no bag.\" He sighs. \"I didn't look closely at the case in the dark. I walked her straight back to her sleeping bag myself.\"",
+      "value": "Mr. Dunmore rubs his grey beard and frowns. \"I didn't see her leave, lad. At twenty past one, Maisie had her torch in one hand and a grey toy rabbit in the other. Nothing else. No train and no bag.\" He taps his silver torch. \"I didn't look closely at the case in the dark. I walked her straight back to her sleeping bag.\""
+    },
+    {
+      "at": [
+        "events",
+        49,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dunmore rubs his grey beard. \"She had her torch in one hand and a grey toy rabbit in the other. Nothing else: no train and no bag.\" He sighs. \"I didn't look closely at the case in the dark. I walked her straight back to her sleeping bag myself.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore rubs his grey beard and frowns. \"I didn't see her leave, lad. At twenty past one, Maisie had her torch in one hand and a grey toy rabbit in the other. Nothing else. No train and no bag.\" He taps his silver torch. \"I didn't look closely at the case in the dark. I walked her straight back to her sleeping bag.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        49,
+        "payload",
+        "clue_graph"
+      ],
+      "was": {
+        "type": "line",
+        "character": "dunmore",
+        "opened": [],
+        "asked": [
+          "dunmore_maisie_hands"
+        ],
+        "seen": [],
+        "notebook": {
+          "dunmore_maisie_hands": "Mr. Dunmore says that at twenty past one he found Maisie with her torch in one hand and a grey toy rabbit in the other, with no train and no bag. He did not look closely at the case in the dark. He walked her straight back to her sleeping bag."
+        }
+      },
+      "value": {
+        "type": "line",
+        "character": "dunmore",
+        "opened": [],
+        "asked": [
+          "dunmore_maisie_hands"
+        ],
+        "seen": [],
+        "notebook": {
+          "dunmore_maisie_hands": "Mr. Dunmore says that at twenty past one he found Maisie with her torch in one hand and a grey toy rabbit in the other, with no train and no bag. He walked her back to her sleeping bag."
+        }
+      }
+    },
+    {
+      "at": [
+        "events",
+        50,
+        "narration"
+      ],
+      "was": "Mr. Dunmore looks puzzled for a moment, then smiles. \"Sorry, I mean the glass case in the Railway Room, where the Silver Lark lives. It's the only train case we have.\"",
+      "value": "Mr. Dunmore rubs his grey beard and squints at you. \"Which case do you mean, lad? The glass one that holds the Silver Lark, or the train case where I found Maisie?\" He taps his silver torch. \"Say which, and I'll tell you what I can.\""
+    },
+    {
+      "at": [
+        "events",
+        50,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dunmore looks puzzled for a moment, then smiles. \"Sorry, I mean the glass case in the Railway Room, where the Silver Lark lives. It's the only train case we have.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore rubs his grey beard and squints at you. \"Which case do you mean, lad? The glass one that holds the Silver Lark, or the train case where I found Maisie?\" He taps his silver torch. \"Say which, and I'll tell you what I can.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        51,
+        "narration"
+      ],
+      "was": "He chuckles, a deep, slow rumble. \"Not on it, beside it! She was standing next to the glass case with her torch.\"",
+      "value": "Mr. Dunmore shakes his grey head, and his beard wags. \"Not on it, lad. By it. I found Maisie standing beside the train case at twenty past one.\" He taps his silver torch. \"Ask me something else, and I'll tell you what I can.\""
+    },
+    {
+      "at": [
+        "events",
+        51,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "He chuckles, a deep, slow rumble. \"Not on it, beside it! She was standing next to the glass case with her torch.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore shakes his grey head, and his beard wags. \"Not on it, lad. By it. I found Maisie standing beside the train case at twenty past one.\" He taps his silver torch. \"Ask me something else, and I'll tell you what I can.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        52,
+        "narration"
+      ],
+      "was": "\"Not in the night,\" Mr. Dunmore says slowly. \"After lights out the Dinosaur Hall is Ms. Okafor's to look after, so I didn't look in on the children.\" He strokes his beard. \"I did see Oscar on the tour last night, mind, when I showed the children the Silver Lark.\"",
+      "value": "Mr. Dunmore frowns and rubs his grey beard. \"Oscar? I don't know what I saw of him, lad, so I can't tell you about him.\" He taps his silver torch. \"Ask me about something else.\""
+    },
+    {
+      "at": [
+        "events",
+        52,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "\"Not in the night,\" Mr. Dunmore says slowly. \"After lights out the Dinosaur Hall is Ms. Okafor's to look after, so I didn't look in on the children.\" He strokes his beard. \"I did see Oscar on the tour last night, mind, when I showed the children the Silver Lark.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore frowns and rubs his grey beard. \"Oscar? I don't know what I saw of him, lad, so I can't tell you about him.\" He taps his silver torch. \"Ask me about something else.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        53,
+        "narration"
+      ],
+      "was": "Mr. Dunmore scratches his head. \"David? I don't know a David, I'm afraid. The only child I came across on my rounds was Maisie.\"",
+      "value": "Mr. Dunmore rubs his grey beard and shakes his head slowly. \"David? I don't know what I saw of him, lad, so I can't tell you.\" He taps his silver torch. \"Ask me about something else.\""
+    },
+    {
+      "at": [
+        "events",
+        53,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dunmore scratches his head. \"David? I don't know a David, I'm afraid. The only child I came across on my rounds was Maisie.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore rubs his grey beard and shakes his head slowly. \"David? I don't know what I saw of him, lad, so I can't tell you.\" He taps his silver torch. \"Ask me about something else.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        54,
+        "narration"
+      ],
+      "was": "\"Only that the museum café is right next door to the Railway Room, if that's any use to you,\" he says slowly. He gives you a hopeful smile.",
+      "value": "Mr. Dunmore scratches his grey beard and taps his silver torch. \"I'd rather not guess, lad. Ask me one clear question, and I'll tell you what I can.\""
+    },
+    {
+      "at": [
+        "events",
+        54,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "\"Only that the museum café is right next door to the Railway Room, if that's any use to you,\" he says slowly. He gives you a hopeful smile.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore scratches his grey beard and taps his silver torch. \"I'd rather not guess, lad. Ask me one clear question, and I'll tell you what I can.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "what": "Mr. Dunmore ends nearly every reply with \"Ask me something else, and I'll tell you what I can\" or a variant, and taps his torch every turn: his replies run on one stock frame."
+}

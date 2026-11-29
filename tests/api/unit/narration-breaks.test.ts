@@ -62,6 +62,12 @@ describe("narration break contracts and offline gate", () => {
     for (const entry of loadNarrationBreaks(ROOT))
       expect(entry.judge).toMatch(/^gm_/);
   });
+  it("covers every default gm_* game judge in the real library", () => {
+    const covered = new Set(loadNarrationBreaks(ROOT).map((e) => e.judge));
+    const battery = judgesFor("game").filter((j) => j.id.startsWith("gm_"));
+    expect(battery.length).toBeGreaterThan(0);
+    for (const judge of battery) expect(covered).toContain(judge.id);
+  });
   it("requires a listed sequence and optional citation on the same major finding", () => {
     const entry = makeEntry();
     expect(catchesNarration(entry, [finding])).toBe(true);
@@ -180,7 +186,8 @@ describe("judge breaks libraries on stub bindings", () => {
     )!;
     writeJson(
       path.join(root, BREAKS_DIR, `${bp.id}.json`),
-      BreakEntrySchema.parse(bp),
+      // Without its measured known_miss, the stub run's blueprint miss fails it.
+      BreakEntrySchema.parse({ ...bp, known_miss: undefined }),
     );
     fs.mkdirSync(path.join(root, "blueprints", "clue-graph"), {
       recursive: true,

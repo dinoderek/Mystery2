@@ -28,8 +28,7 @@ any major finding there is a false alarm.
 
 Every sample must catch an entry and pass a control. Exit codes: 0 success,
 2 miss or false alarm, 1 broken run. A `known_miss` is reported but never
-fails; caught in every sample, it says "now caught: remove known_miss"; one
-caught in some runs and missed in others stays one.
+fails; caught in every sample, it says "now caught: remove known_miss".
 
 ## Keeping it true
 

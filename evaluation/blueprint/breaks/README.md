@@ -38,10 +38,9 @@ false alarm, 1 a run that broke; the run records a `breaks` perf loop with its
   `mock-case` has an entry for each case judge, and every entry names its
   `fault`. Editing a case where an entry breaks it fails the gate, naming it:
   update the entry, or delete it.
-- A missed entry is kept as a `known_miss` with its reason, or deleted. A
-  `known_miss: "<why>"` entry never fails a run; caught in every sample (not
-  under `--judge-as`), the summary says "now caught: remove known_miss"; an entry caught
-  in some runs and missed in others stays one.
+- A missed entry is kept as a `known_miss: "<why>"`, or deleted, and never
+  fails a run. Caught in every sample (not under `--judge-as`), it says
+  "now caught: remove known_miss"; remove it when every run agrees.
 
 ## Fault types
 

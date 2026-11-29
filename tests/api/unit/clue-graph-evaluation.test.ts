@@ -13,14 +13,16 @@ import type { EngineContext } from "../../../packages/game-engine/src/context.ts
 import { openDatabase } from "../../../packages/game-engine/src/db/client.ts";
 import { handle as startGame } from "../../../packages/game-engine/src/endpoints/game-start.ts";
 import { playTurn } from "../../../packages/game-engine/src/turn/play-turn.ts";
-import { composeJudgeUserMessage } from "../../../evaluation/core/judge-prompt.ts";
+import { loadJudge } from "../../../evaluation/core/judge-loader.ts";
+import { composeJudgeSystemPrompt, composeJudgeUserMessage } from "../../../evaluation/core/judge-prompt.ts";
+import { judgedCase } from "../../../evaluation/judges/index.ts";
 import { projectInteractionSubject, projectTraceSubject } from "../../../evaluation/judges/subject.ts";
 import { findBlueprint } from "../../../evaluation/playtest/play.ts";
 import { countBlueprintClues } from "../../../evaluation/playtest/lib/output.ts";
 import { readBlueprint, type TurnCase } from "../../../evaluation/runtime/lib/case.ts";
 import { outputSays } from "../../../evaluation/runtime/lib/expect.ts";
 import { casesFromTrace } from "../../../evaluation/runtime/cases.ts";
-import { buildJudgeUserMessage } from "../../../evaluation/runtime/lib/judges.ts";
+import { buildJudgeSystemPrompt, buildJudgeUserMessage, CASE_HEADING } from "../../../evaluation/runtime/lib/judges.ts";
 import { buildRoleRequest } from "../../../evaluation/runtime/lib/prompt-build.ts";
 import { getAction, normalizeHistory, resolveRoleName } from "../../../evaluation/runtime/lib/roles.ts";
 import { seedSessionWithHistory } from "../../../evaluation/runtime/lib/seed.ts";
@@ -187,17 +189,32 @@ describe("a clue-graph game, extracted and judged", () => {
 });
 
 describe("what the game-master judges are sent on a replayed turn", () => {
-  it.each(GM)("%s is sent the case file itself, by the composer, with nothing beside it", async (id) => {
+  it.each(GM)("%s is sent the case file itself at the end of its system prompt, and the subject alone beside its id", async (id) => {
     const { blueprint } = await readBlueprint(GREENHOUSE_FILE, ROOT);
-    const sent = buildJudgeUserMessage(id, makeTurn({ blueprint_path: GREENHOUSE_FILE }), blueprint);
+    const turn = makeTurn({ blueprint_path: GREENHOUSE_FILE });
+    const system = buildJudgeSystemPrompt(await loadJudge(id), blueprint);
+    // The case, not the world view built from it, in the same bytes `judge game` sends as `blueprint`.
+    const section = `\n\n---\n\n${CASE_HEADING}\n\n\`blueprint\`, the case:\n\n\`\`\`json\n${JSON.stringify(judgedCase(blueprint))}\n\`\`\`\n`;
+    expect(system.endsWith(section)).toBe(true);
+    expect(system.slice(0, -section.length)).toBe(composeJudgeSystemPrompt(await loadJudge(id), null));
+    expect(judgedCase(blueprint)).toEqual(greenhouseCase());
+    expect(judgedCase(blueprint)).not.toHaveProperty("world");
+
+    const sent = buildJudgeUserMessage(id, turn, blueprint);
     const message = JSON.parse(sent);
-    expect(Object.keys(message)).toEqual(MESSAGE_KEYS);
-    // The case, not the world view built from it: the turn carries its own age.
-    expect(message.blueprint).toEqual(greenhouseCase());
-    expect(message.blueprint.clues).toBeDefined();
-    expect(message.blueprint).not.toHaveProperty("world");
+    expect(Object.keys(message)).toEqual(["dimension_id", "context", "subject"]);
+    expect(message.dimension_id).toBe(id);
+    expect(message.context).toBeNull();
+    // The subject as projected for every layout: the judged turn at the age it was narrated at.
+    let roleName: string | null;
+    try {
+      roleName = resolveRoleName("ask", turn.given, turn.action, blueprint, turn.given.history) ?? "ask";
+    } catch {
+      roleName = "ask";
+    }
+    expect(message.subject).toEqual(projectInteractionSubject(turn, { roleName, isAccusationPhase: false }));
     expect(message.subject.turns.at(-1).reading_age).toBe(10);
-    expect(sent).toBe(composeJudgeUserMessage(id, null, { blueprint: message.blueprint, subject: message.subject }));
+    expect(sent).toBe(composeJudgeUserMessage(id, null, { subject: message.subject }));
   });
 });
 

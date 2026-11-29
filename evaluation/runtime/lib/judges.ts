@@ -15,6 +15,19 @@
  * Each model judge is one call through the core's model runner, so a case
  * running all five costs five calls per narrator. They are opt-in per case, or
  * per run with `--judges`.
+ *
+ * A game-master judge whose entry says so (`turnCase: "system_prompt"`) is sent
+ * the case at the end of its system prompt, under `## Case`, and only its id,
+ * context and subject in the user message. A case folder plays one case, so
+ * every call of one judge in a run shares one system prompt, which the model
+ * CLI caches. `judge game` and `judge breaks` still send the same judges the
+ * case in the user message (`evaluation/core/judge-prompt.ts`): one judge is
+ * laid out two ways until they are aligned.
+ *
+ * To fill that cache once instead of four times at once, a run's first call
+ * with a system prompt finishes, passed or failed, before any other call with
+ * it starts (`WarmFirst`). Calls with other system prompts are not held, and
+ * nor is one the memo answers.
  */
 
 import fs from "node:fs/promises";
@@ -22,6 +35,7 @@ import path from "node:path";
 
 import type { ResolvedBinding } from "../../core/config.ts";
 import { loadCheck, loadJudge } from "../../core/judge-loader.ts";
+import type { JudgeDefinition } from "../../core/judge-loader.ts";
 import { validateJudgeOutput, validateTurnAgeAnswer } from "../../core/judge-output.ts";
 import {
   answerJsonSchema,
@@ -30,12 +44,12 @@ import {
   composeTurnAgeSystemPrompt,
   TURN_AGE_ANSWER_SCHEMA,
 } from "../../core/judge-prompt.ts";
-import { getEntry } from "../../core/registry.ts";
+import { getEntry, getJudgeEntry } from "../../core/registry.ts";
 import type { JudgeEntry } from "../../core/registry.ts";
 import type { Verdict } from "../../core/result.ts";
 import { UsageLimitError } from "../../core/errors.ts";
-import { runModel } from "../../core/runner.ts";
-import type { CallMemo } from "../../core/runner.ts";
+import { promptSha256, runModel } from "../../core/runner.ts";
+import type { CallMemo, ModelCallRequest, ModelCallResult } from "../../core/runner.ts";
 import { judgedCase, resolveVerdict } from "../../judges/index.ts";
 import { projectInteractionSubject } from "../../judges/subject.ts";
 import { readCaseWorld, type BlueprintLike, type JudgeOptions } from "./case.ts";
@@ -43,6 +57,7 @@ import { parseFencedJson } from "./model-json.ts";
 import { CLOSING_SCENE_EVENT_TYPES } from "../../lib/game-events.ts";
 import { resolveRoleName } from "./roles.ts";
 import type { StoredTurn } from "./turn.ts";
+import type { WarmFirst } from "./warm-first.ts";
 
 export interface TurnJudging {
   /** The repo root, which a relative blueprint path is against. */
@@ -54,6 +69,8 @@ export interface TurnJudging {
   options?: Record<string, JudgeOptions | undefined>;
   /** Finished judge calls to answer from (`CallMemo` in `core/runner.ts`). */
   memo?: CallMemo;
+  /** The run's warm-first gate, shared by every turn it judges; without one, no call waits. */
+  warm?: WarmFirst;
 }
 
 function failed(entry: Pick<JudgeEntry, "id">, reason: string, extra: Partial<Verdict> = {}): Verdict {
@@ -72,9 +89,29 @@ async function loadBlueprint(turn: StoredTurn, options: JudgeOptions, root: stri
   return readCaseWorld(JSON.parse(await fs.readFile(file, "utf8")), file);
 }
 
+/** The heading of the case section a game-master judge's system prompt ends with. */
+export const CASE_HEADING = "## Case";
+
+/** Whether `judge turn` sends this judge the case in its system prompt. */
+function caseInSystemPrompt(entry: JudgeEntry): boolean {
+  return entry.turnCase === "system_prompt";
+}
+
 /**
- * The judge's user message for one turn. Exported for tests and for anyone
- * wanting to see exactly what a judge is handed.
+ * The judge's system prompt for a turn on this case: its composed prompt,
+ * then, for a judge whose entry says so, the case as compact JSON, the same
+ * bytes `judge game` sends as `blueprint`. Exported for tests.
+ */
+export function buildJudgeSystemPrompt(definition: JudgeDefinition, blueprint: BlueprintLike): string {
+  const composed = composeJudgeSystemPrompt(definition, null);
+  if (!caseInSystemPrompt(definition.entry)) return composed;
+  return `${composed}\n\n---\n\n${CASE_HEADING}\n\n\`blueprint\`, the case:\n\n\`\`\`json\n${JSON.stringify(judgedCase(blueprint))}\n\`\`\`\n`;
+}
+
+/**
+ * The judge's user message for one turn: its id, no context and the subject,
+ * with the case beside them unless the system prompt holds it. Exported for
+ * tests and for anyone wanting to see exactly what a judge is handed.
  */
 export function buildJudgeUserMessage(judgeId: string, turn: StoredTurn, blueprint: BlueprintLike): string {
   const actionType = turn.action?.type ?? null;
@@ -91,7 +128,8 @@ export function buildJudgeUserMessage(judgeId: string, turn: StoredTurn, bluepri
     roleName = actionType;
   }
   const subject = projectInteractionSubject(turn, { roleName, isAccusationPhase: isClosingScene(turn, roleName) });
-  return composeJudgeUserMessage(judgeId, null, { blueprint: judgedCase(blueprint), subject });
+  const parts = caseInSystemPrompt(getJudgeEntry(judgeId)) ? { subject } : { blueprint: judgedCase(blueprint), subject };
+  return composeJudgeUserMessage(judgeId, null, parts);
 }
 
 /**
@@ -124,6 +162,18 @@ function narrationOf(turn: StoredTurn): string {
   return turn.response?.narration_text ?? "";
 }
 
+/**
+ * One judge call through the runner, held behind the run's first call with the
+ * same system prompt. A call the memo holds is answered at once and warms
+ * nothing, so it neither waits nor makes others wait (one whose kept answer no
+ * longer parses is made again, unheld).
+ */
+function callJudge<T>(id: string, request: ModelCallRequest<T>, judging: TurnJudging): Promise<ModelCallResult<T>> {
+  const call = () => runModel(request);
+  if (!judging.warm || judging.memo?.recall(promptSha256(request.systemPrompt, request.userMessage))) return call();
+  return judging.warm.run(id, request.systemPrompt, call);
+}
+
 async function runAdherenceJudge(entry: JudgeEntry, turn: StoredTurn, judging: TurnJudging): Promise<Verdict> {
   const options = judging.options?.[entry.id] ?? {};
   if (narrationOf(turn).trim().length === 0) return failed(entry, "response has no narration text to judge");
@@ -131,10 +181,10 @@ async function runAdherenceJudge(entry: JudgeEntry, turn: StoredTurn, judging: T
   const definition = await loadJudge(entry);
   const blueprint = await loadBlueprint(turn, options, judging.root);
 
-  const result = await runModel({
+  const result = await callJudge(entry.id, {
     binding: judging.binding,
     step: `judge-${entry.id}`,
-    systemPrompt: composeJudgeSystemPrompt(definition, null),
+    systemPrompt: buildJudgeSystemPrompt(definition, blueprint),
     userMessage: buildJudgeUserMessage(entry.id, turn, blueprint),
     logDir: judging.logDir,
     memo: judging.memo,
@@ -146,7 +196,7 @@ async function runAdherenceJudge(entry: JudgeEntry, turn: StoredTurn, judging: T
       if (!shape.ok) throw new Error(shape.message);
       return shape.data as Record<string, unknown>;
     },
-  });
+  }, judging);
   if (!result.ok) return failed(entry, result.error, { call: result.call });
 
   const answer = result.value;
@@ -194,7 +244,7 @@ async function runAgeJudge(entry: JudgeEntry, turn: StoredTurn, judging: TurnJud
       text: part?.text ?? "",
     })),
   });
-  const result = await runModel({
+  const result = await callJudge(entry.id, {
     binding: judging.binding,
     step: `judge-${entry.id}`,
     systemPrompt: composeTurnAgeSystemPrompt(readingAge),
@@ -203,7 +253,7 @@ async function runAgeJudge(entry: JudgeEntry, turn: StoredTurn, judging: TurnJud
     memo: judging.memo,
     answerSchema: TURN_AGE_ANSWER_SCHEMA,
     parse: (answer) => validateTurnAgeAnswer(parseFencedJson(answer)),
-  });
+  }, judging);
   if (!result.ok) return failed(entry, result.error, { call: result.call, details: { reading_age: readingAge } });
 
   const answer = result.value;

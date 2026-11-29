@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { answerJsonSchema } from "../../../evaluation/core/judge-prompt.ts";
 import { loadJudge } from "../../../evaluation/core/judge-loader.ts";
 import { judgesFor } from "../../../evaluation/core/registry.ts";
-import { buildJudgeUserMessage, judgeTurn } from "../../../evaluation/runtime/lib/judges.ts";
+import { buildJudgeSystemPrompt, buildJudgeUserMessage, judgeTurn } from "../../../evaluation/runtime/lib/judges.ts";
 import type { BlueprintLike } from "../../../evaluation/runtime/lib/case.ts";
 import { judgeStubBinding, makeTurn } from "./runtime-turn-helpers.ts";
 import { MOCK_CASE_PATH, readMockCase } from "../../testkit/src/mock-case.ts";
@@ -140,12 +140,14 @@ describe("adherence judges (stub binding)", () => {
 });
 
 describe("buildJudgeUserMessage", () => {
-  it("hands the judge the case itself and a one-judged-turn subject", () => {
+  it("hands the judge a one-judged-turn subject, and the case in its system prompt", async () => {
     const blueprint = mockBlueprint();
     const message = JSON.parse(buildJudgeUserMessage("gm_clue_discipline", makeTurn(), blueprint));
+    expect(Object.keys(message)).toEqual(["dimension_id", "context", "subject"]);
     expect(message.dimension_id).toBe("gm_clue_discipline");
-    // The case itself: each judged turn carries the age it was narrated at.
-    expect(message.blueprint).toEqual(blueprint.clue_graph);
+    // The case itself, compact, last in the system prompt: each judged turn carries the age it was narrated at.
+    const system = buildJudgeSystemPrompt(await loadJudge("gm_clue_discipline"), blueprint);
+    expect(system.endsWith(`\n\`\`\`json\n${JSON.stringify(blueprint.clue_graph)}\n\`\`\`\n`)).toBe(true);
     expect(message.subject.subject_kind).toBe("interaction");
     expect(message.subject.judged_sequences).toEqual([2]);
     expect(message.subject.turns.at(-1)).toMatchObject({ judged: true, reading_age: 10 });

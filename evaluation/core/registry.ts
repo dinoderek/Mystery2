@@ -96,6 +96,13 @@ export interface JudgeEntry {
   format?: "clue_graph";
   /** A clue-graph judge also sent the player's view of the case (`evaluation/blueprint/player-view.ts`). */
   playerView?: true;
+  /**
+   * Where `judge turn` puts the case: `system_prompt`, at the end of the
+   * system prompt, so every call on one case shares a cached prefix
+   * (`evaluation/runtime/lib/judges.ts`). Absent, it rides in the user
+   * message, as every other harness sends it. Its version's hash covers it.
+   */
+  turnCase?: "system_prompt";
 }
 
 export type RegistryEntry = CheckEntry | JudgeEntry;
@@ -121,6 +128,7 @@ function gameMasterJudge(id: string): JudgeEntry {
       preamble: GAME_MASTER_PREAMBLE,
     },
     verdict: "major_findings",
+    turnCase: "system_prompt",
   };
 }
 
@@ -143,6 +151,7 @@ function candidateJudge(id: string, subjects: readonly SubjectKind[], preamble: 
     },
     verdict: "major_findings",
     candidate: true,
+    turnCase: "system_prompt",
   };
 }
 

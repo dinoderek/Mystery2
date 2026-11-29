@@ -14,8 +14,9 @@
 //     judged_sequences: number[],
 //   }
 //
-// (The case travels alongside the subject in the judge's user message, as
-// `blueprint`, rather than inside it, so its JSON is not duplicated.)
+// (The case travels as `blueprint` outside the subject, so its JSON is not
+// duplicated: beside it in the user message for `judge game`, at the end of
+// the system prompt for `judge turn`.)
 //
 // `judged` is the load-bearing field. In a trace every turn is the game
 // master's own output and every turn is judged. In a runtime interaction the

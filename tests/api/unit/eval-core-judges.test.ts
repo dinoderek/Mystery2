@@ -29,7 +29,12 @@ import {
   VERDICT_RULES,
 } from "../../../evaluation/core/registry.ts";
 import type { JudgeEntry } from "../../../evaluation/core/registry.ts";
+import { readBlueprint } from "../../../evaluation/runtime/lib/case.ts";
+import { buildJudgeSystemPrompt } from "../../../evaluation/runtime/lib/judges.ts";
 import { SNAPSHOT_ROOT } from "./eval-snapshot-store.ts";
+
+/** The case `judge turn`'s snapshots were replayed on. */
+const GREENHOUSE_FILE = "blueprints/clue-graph/greenhouse-prizewinner.json";
 
 const judges = REGISTRY.filter((e): e is JudgeEntry => e.type === "judge");
 
@@ -175,9 +180,11 @@ describe("composer reproduces the prompt snapshots through the registry", () => 
 
     expect(dimensionId).toBe(id);
     expect(context).toEqual(definition.entry.context ?? null);
-    expect(composeJudgeSystemPrompt(definition, definition.entry.context ?? null)).toBe(
-      stored(`${snapshot}.system.txt`),
-    );
+    // `judge turn` ends a game-master judge's system prompt with the case it was replayed on.
+    const system = snapshot.startsWith("runtime-")
+      ? buildJudgeSystemPrompt(definition, (await readBlueprint(GREENHOUSE_FILE, process.cwd())).blueprint)
+      : composeJudgeSystemPrompt(definition, definition.entry.context ?? null);
+    expect(system).toBe(stored(`${snapshot}.system.txt`));
     expect(composeJudgeUserMessage(id, context as Record<string, unknown> | null, parts)).toBe(
       JSON.stringify(message),
     );

@@ -67,6 +67,11 @@ describe("the lore a turn keeps", () => {
       { about: { location: "potting_shed" }, fact: "Dusty." },
     ]);
     expect(acceptLore(graph, [{ about: { character: "Mr Dobbs" }, fact: "Tall." }]).kept).toEqual([{ about: { character: "dobbs" }, fact: "Tall." }]);
+    // The id in other words stands for it; two people whose names read the same are neither, unless named exactly.
+    expect(acceptLore(graph, [{ about: { location: "Thorne Garden" }, fact: "Neat." }]).kept).toEqual([{ about: { location: "thorne_garden" }, fact: "Neat." }]);
+    const twoThornes = { ...graph, characters: { ...graph.characters, mia: { ...graph.characters.mia, name: "Mrs. Thorne" } } };
+    expect(acceptLore(twoThornes, [{ about: { character: "Thorne" }, fact: "Tall." }]).dropped.map((drop) => drop.reason)).toEqual(["unknown_id"]);
+    expect(acceptLore(twoThornes, [{ about: { character: "Mrs. Thorne" }, fact: "Tall." }]).kept).toEqual([{ about: { character: "mia" }, fact: "Tall." }]);
   });
 
   it("drops an entry naming an unknown id, nothing, no fact, too many words, or past the count", () => {
@@ -105,8 +110,18 @@ describe("the lore a turn is handed", () => {
     // However a child writes the name: no full stop, a curly apostrophe, no apostrophe at all.
     expect(named("What are the leeks in Mr Thorne's garden tied with?")).toEqual([["thorne_garden"], ["thorne"]]);
     expect(named("in Mr. Thorne\u2019s garden")).toEqual([["thorne_garden"], ["thorne"]]);
-    expect(named("what about thornes garden")).toEqual([["thorne_garden"], ["thorne"]]);
+    expect(named("what about thornes garden")).toEqual([["thorne_garden"], []]);
     expect(named("THE POTTING-SHED")).toEqual([["potting_shed"], []]);
+    // A place by the last word of its name, when no other place's ends the same.
+    expect(named("what is in the shed?")).toEqual([["potting_shed"], []]);
+    expect(named("did you go in the garden?")).toEqual([["thorne_garden"], []]);
+    const twoHalls = { ...graph, locations: { ...graph.locations, workshop: { ...graph.locations.workshop, name: "The Dining Hall" }, greenhouse: { ...graph.locations.greenhouse, name: "The Great Hall" } } };
+    expect([...namedInLine(twoHalls, "meet me in the hall").locations]).toEqual([]);
+    expect([...namedInLine(twoHalls, "meet me in the great hall").locations]).toEqual(["greenhouse"]);
+    // A single word takes no plural: "the reeds" is not Mrs. Reed.
+    const reed = { ...graph, characters: { ...graph.characters, mia: { ...graph.characters.mia, name: "Mrs. Reed" } } };
+    expect([...namedInLine(reed, "search the reeds").characters]).toEqual([]);
+    expect([...namedInLine(reed, "ask Mrs Reed").characters]).toEqual(["mia"]);
     // A title alone names nobody, and a word inside another names nothing.
     expect(named("Mr. Mrs. tobyish greenhousekeeper")).toEqual([[], []]);
     expect(namedInLine(graph, null).locations.size).toBe(0);

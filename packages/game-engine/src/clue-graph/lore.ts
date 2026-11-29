@@ -44,12 +44,20 @@ function wordCount(text: string): number {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
-/** The id an `about` value names: the id itself, or else the name, read as a line's words are (`words`). */
+/**
+ * The id an `about` value names: the id itself, or the name in any case, or
+ * else the one id whose id or name reads as the same words (`words`). Two that
+ * read the same ("Mr. Thorne", "Mrs. Thorne") name neither.
+ */
 function resolveId(names: Record<string, { name: string }>, value: string): string | null {
   if (Object.hasOwn(names, value)) return value;
+  const ids = Object.keys(names);
+  const exact = ids.filter((id) => names[id].name.trim().toLowerCase() === value.trim().toLowerCase());
+  if (exact.length === 1) return exact[0];
   const wanted = words(value).join(" ");
   if (wanted.length === 0) return null;
-  return Object.keys(names).find((id) => words(names[id].name).join(" ") === wanted) ?? null;
+  const read = ids.filter((id) => words(id).join(" ") === wanted || words(names[id].name).join(" ") === wanted);
+  return read.length === 1 ? read[0] : null;
 }
 
 /**
@@ -127,22 +135,38 @@ function words(text: string): string[] {
     .filter((word) => word.length > 0 && !TITLES.has(word));
 }
 
-/** The word sequences a line may name a place by: its id and its name. */
-function placeTerms(id: string, name: string): string[][] {
-  return [words(id), words(name)];
+/**
+ * The word sequences a line may name each place by: its id, its name, and the
+ * last word of its name where no other place's ends the same ("the shed" is
+ * the Potting Shed; "the hall" names neither of two halls).
+ */
+function placeTermsOf(graph: ClueGraphCase): (id: string) => string[][] {
+  const last = (id: string) => words(graph.locations[id].name).at(-1);
+  const ends = Object.keys(graph.locations).map(last);
+  return (id) => {
+    const head = last(id);
+    const unique = head !== undefined && head.length >= 3 && ends.filter((end) => end === head).length === 1;
+    return [words(id), words(graph.locations[id].name), ...(unique ? [[head]] : [])];
+  };
 }
 
-/** As for a place, and each word of the name of three letters or more: "Dobbs" names Mr. Dobbs. */
+/** A person by their id, their name, or each word of the name of three letters or more: "Dobbs" names Mr. Dobbs. */
 function personTerms(id: string, name: string): string[][] {
-  return [...placeTerms(id, name), ...words(name).filter((word) => word.length >= 3).map((word) => [word])];
+  return [words(id), words(name), ...words(name).filter((word) => word.length >= 3).map((word) => [word])];
 }
 
-/** Whether the line's words hold a term's, in order, each as it is or with an "s" ("thornes garden"). */
+/**
+ * Whether the line's words hold a term's, in order. A term of two words or
+ * more also matches with an "s" on a word ("thornes garden"); a single word
+ * only as it is, so "the reeds" never names Mrs. Reed.
+ */
 function mentions(said: string[], terms: string[][]): boolean {
   return terms.some(
     (term) =>
       term.length > 0 &&
-      said.some((_, start) => term.every((word, offset) => said[start + offset] === word || said[start + offset] === `${word}s`)),
+      said.some((_, start) =>
+        term.every((word, offset) => said[start + offset] === word || (term.length > 1 && said[start + offset] === `${word}s`)),
+      ),
   );
 }
 
@@ -151,7 +175,7 @@ export function namedInLine(graph: ClueGraphCase, line: string | null): { locati
   const said = words(line ?? "");
   const pick = (ids: string[], terms: (id: string) => string[][]) => new Set(ids.filter((id) => mentions(said, terms(id))));
   return {
-    locations: pick(Object.keys(graph.locations), (id) => placeTerms(id, graph.locations[id].name)),
+    locations: pick(Object.keys(graph.locations), placeTermsOf(graph)),
     characters: pick(Object.keys(graph.characters), (id) => personTerms(id, graph.characters[id].name)),
   };
 }

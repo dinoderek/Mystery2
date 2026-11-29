@@ -1,0 +1,24 @@
+{
+  "id": "the-stopped-clock-sam-in-wellies",
+  "case": "the-stopped-clock",
+  "judge": "cg_character_grounding",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "sam",
+        "appearance",
+        1
+      ],
+      "was": "He wears a little white baker's apron like his mum's.",
+      "value": "He wears a little white baker's apron like his mum's, and big black wellington boots with smooth soles."
+    }
+  ],
+  "cites": [
+    "sam",
+    "star_prints",
+    "sam_trainers"
+  ],
+  "what": "Sam's appearance puts him in big smooth-soled wellies, against the child-sized star-pattern prints he left on the tower stairs and his own star-soled trainers.",
+  "fault": "persona-contradicts-facts"
+}

@@ -30,13 +30,13 @@ const MINIMAL_OUTPUTS: Record<
     parse: parseAccusationStartOutput,
   },
   graph_talk: {
-    fields: ["narration", "opened", "answered", "notebook", "input_understood"],
-    sample: { narration: "Hello.", opened: [], answered: [], notebook: [], input_understood: true },
+    fields: ["narration", "opened", "answered", "notebook", "input_understood", "lore"],
+    sample: { narration: "Hello.", opened: [], answered: [], notebook: [], input_understood: true, lore: [] },
     parse: parseGraphTalkOutput,
   },
   graph_search: {
-    fields: ["narration", "revealed_clue_id", "costs_turn", "input_understood", "notebook"],
-    sample: { narration: "Dust.", revealed_clue_id: null, costs_turn: true, input_understood: true, notebook: [] },
+    fields: ["narration", "revealed_clue_id", "costs_turn", "input_understood", "notebook", "lore"],
+    sample: { narration: "Dust.", revealed_clue_id: null, costs_turn: true, input_understood: true, notebook: [], lore: [] },
     parse: parseGraphSearchOutput,
   },
   graph_accusation: {
@@ -126,6 +126,7 @@ describe("role output parsing tolerance", () => {
       costs_turn: true,
       input_understood: true,
       notebook: [],
+      lore: [],
     });
   });
 
@@ -138,6 +139,7 @@ describe("role output parsing tolerance", () => {
       costs_turn: false,
       input_understood: false,
       notebook: [],
+      lore: [],
     });
   });
 });

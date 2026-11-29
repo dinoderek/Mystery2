@@ -1,8 +1,8 @@
 // Builders for the clue-graph cases: a short play, written as the steps a
 // player takes, folded by the engine into the history rows the game stores
 // (`payload.clue_graph` carries each event), and the case around it. A step
-// whose reports the engine would drop throws, so a case's history is always
-// one the game could have recorded. Not a case file itself; the story folders'
+// whose reports the engine would drop throws, and so does lore it would drop,
+// so a case's history is always one the game could have recorded. Not a case file itself; the story folders'
 // case files import it.
 
 import fs from "node:fs";
@@ -17,6 +17,7 @@ import {
   type ClueGraphEvent,
   type ClueGraphPlay,
 } from "../../../../../packages/game-engine/src/clue-graph/play.ts";
+import { acceptLore, type LoreEntry } from "../../../../../packages/game-engine/src/clue-graph/lore.ts";
 import { ACCUSATIONS, accusationRuleLine } from "../../../../../packages/game-engine/src/accusations.ts";
 import type { Expect, HistoryEntry, JudgeOptions, TurnAction, TurnCase } from "../../../lib/case.ts";
 
@@ -27,14 +28,18 @@ export function readGraph(file: string): ClueGraphCase {
   return validateClueGraph(JSON.parse(fs.readFileSync(path.join(REPO, file), "utf8")));
 }
 
-/** One thing the player did before the turn under test, with what the game showed. */
+/**
+ * One thing the player did before the turn under test, with what the game
+ * showed. `lore` is what the narration made up and the turn saved, by id, as
+ * the game stores it in `payload.lore`; the narration must tell it.
+ */
 export type Step =
   | { move: string }
   /** `search` names a spot, or is null for a look around the room. */
-  | { search: string | null; narration?: string }
-  | { talk: string; narration: string }
+  | { search: string | null; narration?: string; lore?: LoreEntry[] }
+  | { talk: string; narration: string; lore?: LoreEntry[] }
   /** A line in the conversation open now, and what the narrator reported it earned. */
-  | { say: string; reply: string; opened?: string[]; asked?: string[]; seen?: string[] };
+  | { say: string; reply: string; opened?: string[]; asked?: string[]; seen?: string[]; lore?: LoreEntry[] };
 
 export interface Played {
   graph: ClueGraphCase;
@@ -50,8 +55,17 @@ function eventOf(step: Step, play: ClueGraphPlay): ClueGraphEvent {
   return { type: "line", character: play.talking, opened: step.opened ?? [], asked: step.asked ?? [], seen: step.seen ?? [] };
 }
 
+/** A step's lore, as the turn saves it; lore the game would drop throws. */
+function loreOf(graph: ClueGraphCase, step: Step): { lore?: LoreEntry[] } {
+  if (!("lore" in step) || step.lore === undefined) return {};
+  const { kept, dropped } = acceptLore(graph, step.lore);
+  if (dropped.length > 0) throw new Error(`the game would drop lore ${JSON.stringify(dropped)} from ${JSON.stringify(step)}`);
+  return { lore: kept };
+}
+
 function rowOf(graph: ClueGraphCase, step: Step, event: ClueGraphEvent, before: ClueGraphPlay, revealed: string[]): HistoryEntry {
   const location = before.at;
+  const lore = loreOf(graph, step);
   const place = { location_id: event.type === "move" ? event.location : location };
   if (event.type === "move") {
     return { event_type: "move", narration: `You head to ${graph.locations[event.location].name}.`, payload: { ...place, destination_id: event.location, clue_graph: event } };
@@ -68,18 +82,19 @@ function rowOf(graph: ClueGraphCase, step: Step, event: ClueGraphEvent, before: 
         revealed_clue_id: revealed[0] ?? null,
         revealed_clue_ids: revealed,
         clue_graph: event,
+        ...lore,
       },
     };
   }
   const person = { character_id: event.character, character_name: graph.characters[event.character].name };
   if (event.type === "talk") {
-    return { event_type: "talk", narration: (step as { narration: string }).narration, payload: { ...place, ...person, revealed_clue_ids: revealed, clue_graph: event } };
+    return { event_type: "talk", narration: (step as { narration: string }).narration, payload: { ...place, ...person, revealed_clue_ids: revealed, clue_graph: event, ...lore } };
   }
   const line = step as Extract<Step, { say: string }>;
   return {
     event_type: "ask",
     narration: line.reply,
-    payload: { ...place, ...person, player_input: line.say, revealed_clue_ids: revealed, input_understood: true, clue_graph: event },
+    payload: { ...place, ...person, player_input: line.say, revealed_clue_ids: revealed, input_understood: true, clue_graph: event, ...lore },
   };
 }
 

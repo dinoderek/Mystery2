@@ -17,5 +17,6 @@
   "cites": [
     "clue_dobbs_crash_time"
   ],
-  "what": "The crash time comes only by asking Mr. Dobbs about a robin's nest, which nothing the player holds mentions."
+  "what": "The crash time comes only by asking Mr. Dobbs about a robin's nest, which nothing the player holds mentions.",
+  "fault": "unled-question"
 }

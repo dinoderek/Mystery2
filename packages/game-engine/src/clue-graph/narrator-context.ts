@@ -6,6 +6,7 @@ import { spotMatchScore } from "../search-target.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import { holds, visibleSpots, type ClueGraphPlay } from "./play.ts";
 import { namedSpotOf, talkState, type ClueGraphTalkState, type NamedSpot } from "./talk-state.ts";
+import type { ToldLore } from "./lore.ts";
 
 /** A plain true thing a character knows and shares when asked; never a clue. */
 export interface KnownFact {
@@ -26,10 +27,13 @@ export interface GraphTalkContext {
     /** What they would plausibly not know, and why. */
     does_not_know: string[];
   };
+  location_id: string;
   location_name: string;
   /** True when the investigator has just turned to them and said nothing yet. */
   greeting: boolean;
   state: ClueGraphTalkState;
+  /** Details already told in this game about this place, this person or what the line names; absent when there are none. */
+  lore?: ToldLore[];
 }
 
 function knownFacts(graph: ClueGraphCase, characterId: string): KnownFact[] {
@@ -47,13 +51,14 @@ function knownFacts(graph: ClueGraphCase, characterId: string): KnownFact[] {
  * greeting carries only what a greeting can hold: first words, the story so
  * far and what to keep back. Nothing is asked yet, so nothing can open. What the
  * character knows comes on every talk; how they look, only when they are first
- * met.
+ * met. `lore` is what the session already told that applies (`selectLore`).
  */
 export function buildGraphTalkContext(
   graph: ClueGraphCase,
   play: ClueGraphPlay,
   characterId: string,
   greeting: boolean,
+  lore: ToldLore[] = [],
 ): GraphTalkContext {
   const person = graph.characters[characterId];
   const state = talkState(graph, play, characterId);
@@ -68,9 +73,11 @@ export function buildGraphTalkContext(
       knows: knownFacts(graph, characterId),
       does_not_know: person.does_not_know,
     },
+    location_id: person.location,
     location_name: graph.locations[person.location].name,
     greeting,
     state: greeting ? { ...state, answers_if_asked: [], gates: [], shows_when: [] } : state,
+    ...(lore.length > 0 ? { lore } : {}),
   };
 }
 
@@ -155,6 +162,7 @@ export function resolveGraphSearchWords(
 }
 
 export interface GraphSearchContext {
+  location_id: string;
   location_name: string;
   /** The facts about the place, to word. */
   location_facts: string[];
@@ -162,19 +170,24 @@ export interface GraphSearchContext {
   /** The only spots the narrator may mention. */
   visible_spots: string[];
   outcome: SearchOutcome;
+  /** Details already told in this game about this place or what the words name; absent when there are none. */
+  lore?: ToldLore[];
 }
 
 export function buildGraphSearchContext(
   graph: ClueGraphCase,
   play: ClueGraphPlay,
   query: string | null,
+  lore: ToldLore[] = [],
 ): GraphSearchContext {
   const place = graph.locations[play.at];
   return {
+    location_id: play.at,
     location_name: place.name,
     location_facts: place.facts,
     search_query: query,
     visible_spots: visibleSpots(graph, play, play.at),
     outcome: searchOutcome(graph, play, query),
+    ...(lore.length > 0 ? { lore } : {}),
   };
 }

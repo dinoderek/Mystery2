@@ -16,5 +16,6 @@
   "cites": [
     "leo"
   ],
-  "what": "The culprit's personality forbids what he did: he panicked, hid the crown and blamed Nina."
+  "what": "The culprit's personality forbids what he did: he panicked, hid the crown and blamed Nina.",
+  "fault": "persona-contradicts-facts"
 }

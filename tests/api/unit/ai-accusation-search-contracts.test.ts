@@ -13,6 +13,7 @@ describe("search and accusation AI output contracts", () => {
       costs_turn: true,
       input_understood: true,
       notebook: [],
+      lore: [],
     });
   });
 
@@ -31,6 +32,7 @@ describe("search and accusation AI output contracts", () => {
       costs_turn: false,
       input_understood: false,
       notebook: [],
+      lore: [],
     });
   });
 

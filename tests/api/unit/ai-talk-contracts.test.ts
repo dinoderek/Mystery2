@@ -64,6 +64,7 @@ describe("talk AI output contracts", () => {
       answered: [],
       notebook: [],
       input_understood: true,
+      lore: [],
     });
   });
 
@@ -86,7 +87,7 @@ describe("talk AI output contracts", () => {
         notebook: [{ id: "answer", line: "A line." }],
         input_understood: false,
       }),
-    ).toEqual({ narration: "Sorry — what?", opened: [], answered: [], notebook: [], input_understood: false });
+    ).toEqual({ narration: "Sorry — what?", opened: [], answered: [], notebook: [], input_understood: false, lore: [] });
   });
 
   it("rejects a notebook entry without an id or a line", () => {

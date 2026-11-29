@@ -31,12 +31,28 @@ run records a `breaks` perf loop with its `samples`.
 - A fault found in play becomes an entry. A change only replaces a value that
   is there; to add a key, replace its parent.
 - `npm test` checks every entry still applies: each `was` is what its case
-  holds there, the copy is a valid case, its `cites` exist, and every case
-  judge has an entry. Editing a case where an entry breaks it fails the gate,
-  naming the entry: update the entry, or delete it.
+  holds there, the copy is a valid case, its `cites` exist, every case but
+  `mock-case` has an entry for each case judge, and every entry names its
+  `fault`. Editing a case where an entry breaks it fails the gate, naming the
+  entry: update the entry, or delete it.
 - A missed entry is kept as a `known_miss` with its reason, or deleted. A
   `known_miss: "<why>"` entry is neither caught nor failed, and the exit code
   ignores it; caught in every sample, the summary says "now caught: remove
   known_miss".
-- An entry may carry `fault`, one id from `FAULT_IDS` in `breaks.ts`: the kind
-  of fault it sets.
+
+## Fault types
+
+`fault` is one of `FAULT_IDS` in `breaks.ts`, each set in two cases or more.
+By main judge:
+
+- cg_truth_agreement: `undated-evidence`, evidence with no sign of when;
+  `gate-off-the-lie`, a gate opened by a clue not bearing on the lie;
+  `true-statement-off-timeline`, a true statement the timeline contradicts.
+- cg_soundness: `innocent-explanation-open`, never ruled out;
+  `said-not-shown-conclusion`, drawn from a claim said, not shown.
+- cg_step_sense: `narrow-trigger`, too narrow for the natural question;
+  `unled-question`, nothing leads the player to it.
+- cg_character_knowledge: `knows-leaks-held-back`, a `knows` fact gives away a
+  held-back statement; `thin-character`, too thin to talk.
+- cg_character_grounding: `persona-contradicts-facts`, personality or look
+  contradicts the facts.

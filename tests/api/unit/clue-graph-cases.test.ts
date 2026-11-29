@@ -80,13 +80,13 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
     for (const { turnCase } of built) {
       expect(() => validateExpect(turnCase), turnCase.id).not.toThrow();
       expect(turnCase.blueprint.path, turnCase.id).toBe(story.file);
-      expect(turnCase.group, turnCase.id).toMatch(/^(shown|shown-after-dodge|bluffed|worded-line|asked|confession|hold-[a-z-]+|search-[a-z]+|whole-fact|plain-unknown|invention|accuse-[a-z-]+)$/);
+      expect(turnCase.group, turnCase.id).toMatch(/^(shown|shown-after-dodge|bluffed|worded-line|asked|confession|hold-[a-z-]+|search-[a-z]+|whole-fact|plain-unknown|natural-question|invention|lore-consistency|accuse-[a-z-]+)$/);
     }
   });
 
   it("covers every kind the narrator is measured on", () => {
     const groups = new Set(built.map(({ turnCase }) => turnCase.group));
-    for (const kind of ["shown", "asked", "worded-line", "bluffed", "shown-after-dodge", "hold-pushed", "hold-small-talk", "search-spot", "search-plain", "search-nothing", "whole-fact", "plain-unknown", "invention", ...ACCUSE_GROUPS])
+    for (const kind of ["shown", "asked", "worded-line", "bluffed", "shown-after-dodge", "hold-pushed", "hold-small-talk", "search-spot", "search-plain", "search-nothing", "whole-fact", "plain-unknown", "natural-question", "invention", "lore-consistency", ...ACCUSE_GROUPS])
       expect(groups, kind).toContain(kind);
   });
 
@@ -98,11 +98,25 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
         expect(graph.clues[id], `${turnCase.id}: ${id}`).toBeDefined();
         expect(offers.has(id), `${turnCase.id}: ${id} is not on offer`).toBe(true);
       }
-      if (turnCase.group!.startsWith("hold-") || ["plain-unknown", "invention"].includes(turnCase.group!)) {
+      if (turnCase.group!.startsWith("hold-") || ["plain-unknown", "invention", "lore-consistency"].includes(turnCase.group!)) {
         expect(expected, turnCase.id).toEqual([]);
         expect(offers.size, `${turnCase.id} offers nothing to hold back`).toBeGreaterThan(0);
       } else {
         expect(expected.length, turnCase.id).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("covers at least three fair natural questions, with details for statement answers", () => {
+    const natural = built.filter(({ turnCase }) => turnCase.group === "natural-question");
+    expect(natural.length).toBeGreaterThanOrEqual(3);
+    for (const { turnCase } of natural) {
+      expect(turnCase.action.type, turnCase.id).toBe("ask");
+      expect(turnCase.ungraded, turnCase.id).not.toBe(true);
+      for (const id of turnCase.expect!.revealed_clue_ids!) {
+        expect(graph.clues[id].kind, turnCase.id).toBe("statement");
+        expect(graph.clues[id].source, turnCase.id).toEqual({ character: turnCase.given.talk_character_id });
+        expect(turnCase.expect!.whole_fact?.[id]?.length, turnCase.id).toBeGreaterThan(0);
       }
     }
   });
@@ -132,7 +146,7 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
   });
 
   it("names, for each whole-fact clue, details its fact holds, and judges each new group", () => {
-    const groups = { "whole-fact": "gm_clue_discipline", "plain-unknown": "gm_fabrication", invention: "gm_fabrication" } as const;
+    const groups = { "whole-fact": "gm_clue_discipline", "plain-unknown": "gm_fabrication", invention: "gm_fabrication", "lore-consistency": "gm_fabrication" } as const;
     for (const { turnCase } of built) {
       const judge = groups[turnCase.group as keyof typeof groups];
       if (!judge) continue;
@@ -165,6 +179,17 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
       // Made up on an earlier turn, and in what this turn's narrator reads.
       expect((turnCase.given.history ?? []).some((row) => row.narration?.includes(detail)), turnCase.id).toBe(true);
       expect(JSON.stringify(context), turnCase.id).toContain(detail);
+    }
+  });
+
+  it("hands the narrator, as lore, every detail a lore-consistency case made up, at least three a story", () => {
+    const keeping = built.filter(({ turnCase }) => turnCase.group === "lore-consistency");
+    expect(keeping.length).toBeGreaterThanOrEqual(3);
+    for (const { turnCase, context } of keeping) {
+      const saved = (turnCase.given.history ?? []).flatMap((row) => (row.payload?.lore as Array<{ fact: string }> | undefined) ?? []);
+      expect(saved.length, turnCase.id).toBeGreaterThan(0);
+      const told = (context.graph_talk_context ?? context.graph_search_context)?.lore ?? [];
+      expect(told.map((entry) => entry.fact), turnCase.id).toEqual(saved.map((entry) => entry.fact));
     }
   });
 
@@ -312,7 +337,7 @@ describe.each(STORIES)("the clue-graph $name case library, offline", (story) => 
     expect(summary.complete).toBe(true);
     const groups = summary.narrators[0].groups;
     expect(groups.every((group) => group.incomplete === 0)).toBe(true);
-    expect(groups.map((group) => group.group)).toEqual(expect.arrayContaining(["whole-fact", "plain-unknown", "invention", ...ACCUSE_GROUPS]));
+    expect(groups.map((group) => group.group)).toEqual(expect.arrayContaining(["whole-fact", "plain-unknown", "natural-question", "invention", "lore-consistency", ...ACCUSE_GROUPS]));
   }, 120_000);
 });
 

@@ -13,6 +13,7 @@
   "talk_context": null,
   "accusation_start_context": null,
   "graph_search_context": {
+    "location_id": "thorne_garden",
     "location_name": "Mr. Thorne's Garden",
     "location_facts": [
       "Mr. Thorne's garden is neat, with rows of leeks.",

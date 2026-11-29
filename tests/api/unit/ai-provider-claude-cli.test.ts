@@ -92,6 +92,7 @@ describe("claude-cli provider requests", () => {
       answered: ["clue-fox"],
       notebook: [{ id: "clue-fox", line: "Sam saw a fox." }],
       input_understood: true,
+      lore: [],
     });
 
     const [call] = recordedCalls();

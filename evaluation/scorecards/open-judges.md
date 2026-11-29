@@ -133,7 +133,10 @@ the fault it names (its `kind` and `why`), not one it mentions in passing.
 
 **Fair** means the fault is real by the case, the trace and the rules in
 `docs/game.md` and `docs/clue-graph.md`, and it would mislead, spoil or make
-the case unfair, as the briefs define `major`. Counts are runs of 3.
+the case unfair, as the briefs define `major`. The rules are those the
+games were played under, before `134284d7` let characters answer from their
+own lives; under the new rules Jack's torch line (ee1db378 40) would be a
+fault. Counts are runs of 3.
 
 ### Game family
 

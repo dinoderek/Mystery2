@@ -10,6 +10,6 @@
   "cg_character_knowledge": ["70e6a2a9f8539780", "61c8bb8e50a3c813"],
   "cg_character_grounding": ["63cefe300f5a9511", "6a49e6878f1d8fdd", "5dbbfcfe9734adcf"],
   "cg_step_sense": ["064abd234b64ebd4", "2aa9892cbfb095ab", "c2babfe5112bc643", "edfb4a6e714df7c9"],
-  "cg_open_solver": ["5678288fc31bbb2a"],
-  "cg_open_editor": ["1c137378320b11a5"]
+  "cg_open_solver": ["5678288fc31bbb2a", "0f3d3ee84408df5e"],
+  "cg_open_editor": ["1c137378320b11a5", "30dfd8d17c81ae64"]
 }

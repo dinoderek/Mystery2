@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildClueGraphWorld, validateClueGraph, type ClueGraphCase } from "@my2/shared";
 import { parseGraphSearchOutput, parseGraphTalkOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
-import { buildGraphSearchAIContext, buildGraphTalkAIContext, buildMoveContext } from "../../../packages/game-engine/src/ai-context.ts";
+import { buildGraphSearchAIContext, buildGraphTalkAIContext, buildMoveContext, buildTalkEndContext } from "../../../packages/game-engine/src/ai-context.ts";
 import { mockGraphSearch, mockGraphTalk } from "../../../packages/game-engine/src/ai-provider.ts";
 import { replay } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import { buildGraphSearchContext, buildGraphTalkContext } from "../../../packages/game-engine/src/clue-graph/narrator-context.ts";
@@ -132,7 +132,7 @@ describe("the lore a turn is handed", () => {
     expect(lore.at(-1)?.fact).toBe(`Detail ${LORE_IN_CONTEXT + 4}.`);
   });
 
-  it("reaches the talk, search and arrival contexts and the arrival prompt, and is absent when there is none", () => {
+  it("reaches the talk, search, farewell and arrival contexts and the arrival prompt, and is absent when there is none", () => {
     const blueprint = buildClueGraphWorld(graph);
     const history = [
       { sequence: 2, event_type: "move", actor: "system", narration: "…", payload: { location_id: "workshop", clue_graph: { type: "move", location: "workshop" } } },
@@ -142,6 +142,8 @@ describe("the lore a turn is handed", () => {
     const common = { game_id: "g", session, blueprint, reading_age: 9, conversation_history: history };
     const talk = buildGraphTalkAIContext({ ...common, character_id: "dobbs", location_id: "workshop", player_input: "Hello" });
     expect(talk.graph_talk_context?.lore?.map((entry) => entry.fact)).toEqual([CAT.fact, "The kettle whistles."]);
+    const farewell = buildTalkEndContext({ ...common, character_id: "dobbs", location_id: "workshop" });
+    expect(farewell.talk_context?.lore).toEqual(talk.graph_talk_context?.lore?.map((entry, index) => ({ ...entry, about: ["Mr. Dobbs", "Mr. Dobbs's Workshop"][index] })));
     const search = buildGraphSearchAIContext({ ...common, location_id: "workshop", search_query: null });
     expect(search.graph_search_context?.lore).toEqual([{ about: "Mr. Dobbs's Workshop", fact: "The kettle whistles." }]);
     // An arrival shows who stands there, so it also gets what was told of them.

@@ -56,7 +56,7 @@ Everything that comes out this line goes in the investigator's notebook: every s
 
 Copy every id exactly as it is given, letter for letter: some begin with clue_ and some do not, and none may be shortened. Report only an entry's own id in opened or answered, never one from its "with".
 
-Anything you make up and tell on this turn that is worth keeping (a name, a pet, an object, a habit) goes in lore, so that it is told the same way later. At most 2 entries, each one fact of 25 words or fewer, about a person ("about": { "character": their id }, Mr. Thorne's is graph_talk_context.character.id) or the place ("about": { "location": graph_talk_context.location_id }). Lore goes in no notebook. Nothing made up: [].
+Anything you make up and tell on this turn that is worth keeping goes in lore, so that it is told the same way later. At most 2 entries, each one fact of 25 words or fewer, about a person ("about": { "character": their id }, Mr. Thorne's is graph_talk_context.character.id) or the place ("about": { "location": graph_talk_context.location_id }). Lore goes in no notebook. Nothing made up: [].
 
 Return JSON:
 {

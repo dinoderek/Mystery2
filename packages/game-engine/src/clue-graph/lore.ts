@@ -18,7 +18,7 @@ export const LORE_IN_CONTEXT = 20;
 export const LORE_LABEL = "lore: details already told in this game. Repeat them the same way; never contradict them.";
 
 /** What a talk or search reply returns as lore, `{{lore_about}}` naming what it may be about. */
-export const LORE_RULE = `Anything you make up and tell on this turn that is worth keeping (a name, a pet, an object, a habit) goes in lore, so that it is told the same way later. At most ${LORE_PER_TURN} entries, each one fact of ${LORE_FACT_WORDS} words or fewer, about {{lore_about}}. Lore goes in no notebook. Nothing made up: [].`;
+export const LORE_RULE = `Anything you make up and tell on this turn that is worth keeping goes in lore, so that it is told the same way later. At most ${LORE_PER_TURN} entries, each one fact of ${LORE_FACT_WORDS} words or fewer, about {{lore_about}}. Lore goes in no notebook. Nothing made up: [].`;
 
 /** One invented detail, about a location or a character of the case, by id. */
 export interface LoreEntry {

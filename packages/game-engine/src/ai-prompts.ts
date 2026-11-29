@@ -145,6 +145,7 @@ Task:
   no stepping in, out, back, away or outside, and no weather or ground
   underfoot that the location's description does not give.
 - The farewell gives nothing new away: no clue, confession or hidden fact.
+- talk_context.${LORE_LABEL}
 
 Return JSON:
 {

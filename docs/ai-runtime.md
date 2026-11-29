@@ -84,8 +84,8 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
 
 - The parser forgives noise (missing flags default, junk ids drop, doubled
   quote escapes go); the turn drops lore the case cannot place, or over its
-  caps, logging `lore.dropped`. The JSON Schema asks for the clean shape, all fields
-  required.
+  caps, logging `lore.dropped`. The JSON Schema asks for the clean shape, all
+  fields required.
 - Narration that leaves a quotation open (`quotesBalanced`), in a role's
   output or free narration (`checkNarration`), is retried, never repaired:
   the model says where speech ends, and a quote closed at the end would give

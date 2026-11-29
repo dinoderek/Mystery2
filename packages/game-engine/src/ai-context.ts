@@ -107,6 +107,8 @@ export interface TalkContext {
   locations: TalkLocationSummary[];
   characters: TalkCharacterPublicSummary[];
   active_character: TalkCharacterPrivateContext;
+  // Details already told in this game about the place or the person (`clue-graph/lore.ts`).
+  lore: ToldLore[];
 }
 
 export interface AccusationStartContext {
@@ -415,6 +417,7 @@ function buildTalkContext(
       characterId,
       buildPlayerKnownClues(blueprint, conversationHistory),
     ),
+    lore: selectLore(blueprint.clue_graph, conversationHistory, { location: locationId, character: characterId }),
   };
 }
 

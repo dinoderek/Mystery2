@@ -17,7 +17,7 @@ import { runEval } from "../../../evaluation/core/dispatch.ts";
 import { readResult } from "../../../evaluation/core/result.ts";
 import { judgedCase } from "../../../evaluation/judges/index.ts";
 import { judgeTurnCommand } from "../../../evaluation/runtime/judge-turn.ts";
-import { readBlueprint } from "../../../evaluation/runtime/lib/case.ts";
+import { loadCasesFrom, readBlueprint } from "../../../evaluation/runtime/lib/case.ts";
 import { CASE_HEADING } from "../../../evaluation/runtime/lib/judges.ts";
 
 const ROOT = process.cwd();
@@ -85,12 +85,12 @@ beforeAll(async () => {
 afterAll(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
 describe("judge turn over a greenhouse case file, from its call log", () => {
-  it("made every judge call, each case's samples by each judge, and each passed", () => {
+  it("made every judge call, each case's samples by each judge, and each passed", async () => {
     // 2, not 1: the run finished, and only the cases' graded `expect` failed, on the stub's content-free narration.
     expect(code).toBe(2);
     expect(calls.map((call) => call.status)).toEqual(Array(calls.length).fill("pass"));
     const subjects = new Set(calls.map((call) => call.subject));
-    expect(subjects.size).toBeGreaterThanOrEqual(2 * SAMPLES);
+    expect(subjects.size).toBe((await loadCasesFrom(path.resolve(ROOT, CASES))).length * SAMPLES);
     for (const judge of JUDGES) expect(calls.filter((call) => call.judge === judge)).toHaveLength(subjects.size);
   });
 

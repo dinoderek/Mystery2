@@ -1,0 +1,21 @@
+{
+  "id": "dragon-crown-pike-on-the-roof",
+  "case": "dragon-crown",
+  "judge": "cg_step_sense",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "pike_roof",
+        "fact"
+      ],
+      "was": "Mr. Pike says he has been up on the bike-shed roof since twelve, mending the felt, right across from the art room windows.",
+      "value": "Mr. Pike says he has been up on the bike-shed roof since twelve, mending the felt."
+    }
+  ],
+  "cites": [
+    "clue_pike_saw_bundle",
+    "pike_roof"
+  ],
+  "what": "Mr. Pike's first words no longer mention the art room windows, so nothing leads a child to ask him about the art room window."
+}

@@ -62,8 +62,8 @@ the record's fields; `attributes` as JSON. No migrations.
 
 - Indexed: every run folder (its `record.json`, else one built from its
   results, old fields null) and fetched record, once by developer and run id.
-- `loop`: `blueprint` for `generate` and `judge blueprint`, `narration` for
-  `judge turn`, `play` and `judge game`.
+- `loop`: `blueprint` (`generate`, `judge blueprint`), `narration` (`judge
+  turn`, `play`, `judge game`), `breaks` (`judge breaks`).
 - `*_prompt_seq` numbers prompt versions by their first run's start.
 - Without `perf.remote`, or on a failed fetch, it says so and uses the last
   fetch. An unreadable folder or record is named, skipped, and exits 1.

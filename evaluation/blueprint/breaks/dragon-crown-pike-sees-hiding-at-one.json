@@ -1,0 +1,20 @@
+{
+  "id": "dragon-crown-pike-sees-hiding-at-one",
+  "case": "dragon-crown",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "clue_pike_saw_bundle",
+        "fact"
+      ],
+      "was": "Mr. Pike says that at about a quarter past twelve he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon, and he looked very guilty.",
+      "value": "Mr. Pike says that at about one o'clock he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon, and he looked very guilty."
+    }
+  ],
+  "cites": [
+    "clue_pike_saw_bundle"
+  ],
+  "what": "A true statement puts Leo hiding the crown at one o'clock; the timeline has it at 12:15, before Mrs. Abara found it gone at 12:45."
+}

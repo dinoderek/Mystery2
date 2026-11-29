@@ -611,11 +611,6 @@
             "after": [
               "hale_toby_fine"
             ],
-            "use": {
-              "any": [
-                "clue_snapped_bench"
-              ]
-            },
             "line": {
               "text": "They promise to be fair to Toby, say something kind about him, or suggest it was an accident.",
               "hinted_by": "react_hale_gloves"
@@ -759,7 +754,7 @@
       },
       "toby_blames_mia": {
         "kind": "statement",
-        "fact": "Toby says Mia has leaf wellies too, and she had the last shifts, so it could just as well have been her.",
+        "fact": "Toby says Mia has leaf wellies too, and she had the last shifts. She could have slipped away from the fair's cake tent on Friday evening, so it could just as well have been her.",
         "source": {
           "character": "toby"
         },

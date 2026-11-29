@@ -1,6 +1,6 @@
 // The five judges of a clue-graph case (`evaluation/dimensions/cg-*.md`): which
 // blueprints get them, what each is sent, what answers they accept, the
-// player's view the step judge reads, and the broken copies they are scored on.
+// player's view the step judge reads, and the break library they are scored on.
 // The exact prompts are pinned by the snapshot tests; no model is called.
 
 import fs from "node:fs";
@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MIN_READING_AGE } from "../../../packages/shared/src/age-profile.ts";
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import type { ClueGraphCase } from "../../../packages/shared/src/clue-graph-schema.ts";
-import { CLUE_GRAPH_BREAKS, brokenCopy } from "../../../evaluation/blueprint/clue-graph-breaks.ts";
+import { brokenCopy, catches, loadBreaks, readCase, staleChanges } from "../../../evaluation/blueprint/breaks.ts";
 import { clueWaves, playerView } from "../../../evaluation/blueprint/player-view.ts";
 import { briefIssues, runClueGraphChecks } from "../../../evaluation/checks/clue-graph-case.ts";
 import { COMMANDS } from "../../../evaluation/commands.ts";
@@ -38,7 +38,6 @@ const CASE_JUDGES = [
   "cg_character_knowledge",
   "cg_step_sense",
 ];
-const STORIES = ["dragon-crown", "greenhouse-prizewinner"];
 
 function story(id: string): ClueGraphCase {
   return validateClueGraph(JSON.parse(fs.readFileSync(path.join(ROOT, "blueprints", "clue-graph", `${id}.json`), "utf8")));
@@ -188,43 +187,56 @@ describe("the player's view", () => {
     const upset = playerView(greenhouse).steps.find((s) => s.clue_id === "clue_hale_toby_upset");
     expect(upset?.leads.map((lead) => `${lead.role}:${lead.id}`)).toEqual([
       "after:hale_toby_fine",
-      "show:clue_snapped_bench",
       "hint:react_hale_gloves",
     ]);
   });
 });
 
-describe("the broken copies", () => {
-  it.each(STORIES)("%s has one break for each judge, and its copy is still a valid case", (id) => {
-    const original = story(id);
-    expect(CLUE_GRAPH_BREAKS[id].map((entry) => entry.judge)).toEqual(CASE_JUDGES);
-    const copy = brokenCopy(original) as ClueGraphCase;
+describe("the break library", () => {
+  const entries = loadBreaks(ROOT);
+  const caseIds = fs.readdirSync(path.join(ROOT, "blueprints", "clue-graph")).map((name) => name.replace(/\.json$/, ""));
+  const valueAt = (root: unknown, at: readonly (string | number)[]) =>
+    at.reduce<unknown>((node, key) => (node as Record<string | number, unknown> | undefined)?.[key], root);
+
+  it("has an entry for every case judge", () => {
+    expect([...new Set(entries.map((entry) => entry.judge))].sort()).toEqual([...CASE_JUDGES].sort());
+  });
+
+  it.each(entries.map((entry) => [entry.id, entry] as const))("%s applies to its case, and its copy is a valid case changed only at its breaks", (_id, entry) => {
+    expect(caseIds, "an entry is never named like a case").not.toContain(entry.id);
+    expect(CASE_JUDGES).toContain(entry.judge);
+    const original = readCase(ROOT, entry.case) as ClueGraphCase;
+    expect(original.metadata.id).toBe(entry.case);
+    expect(staleChanges(entry, original)).toEqual([]);
+    const copy = brokenCopy(entry, original) as ClueGraphCase;
     expect(() => validateClueGraph(copy)).not.toThrow();
     expect(copy.metadata).toEqual(original.metadata);
-  });
-
-  it.each(STORIES)("%s changes exactly the value at each break", (id) => {
-    const original = story(id);
-    const copy = brokenCopy(original);
-    const valueAt = (root: unknown, at: readonly (string | number)[]) =>
-      at.reduce<unknown>((node, key) => (node as Record<string | number, unknown> | undefined)?.[key], root);
-    for (const entry of CLUE_GRAPH_BREAKS[id]) {
-      expect(valueAt(copy, entry.at), entry.at.join(".")).toEqual(entry.value);
-      expect(valueAt(original, entry.at), entry.at.join(".")).not.toEqual(entry.value);
-    }
-    const restored = structuredClone(copy);
-    for (const entry of CLUE_GRAPH_BREAKS[id]) {
-      const parent = valueAt(restored, entry.at.slice(0, -1)) as Record<string | number, unknown> | unknown[];
-      const last = entry.at[entry.at.length - 1];
-      const before = valueAt(original, entry.at);
-      if (before === undefined && Array.isArray(parent)) parent.splice(Number(last), 1);
-      else (parent as Record<string | number, unknown>)[last] = before;
+    const restored = structuredClone(copy) as unknown;
+    for (const change of entry.changes) {
+      expect(valueAt(copy, change.at), change.at.join(".")).toEqual(change.value);
+      expect(change.value, change.at.join(".")).not.toEqual(change.was);
+      (valueAt(restored, change.at.slice(0, -1)) as Record<string | number, unknown>)[change.at[change.at.length - 1]] = change.was;
     }
     expect(restored).toEqual(original);
+    const ids = new Set([...Object.keys(copy.clues), ...Object.keys(copy.conclusions), ...Object.keys(copy.characters), ...Object.keys(copy.locations)]);
+    for (const id of entry.cites) expect(ids.has(id), `cites ${id}`).toBe(true);
   });
 
-  it("refuses a case it has no breaks for", () => {
-    expect(() => brokenCopy({ metadata: { id: "lighthouse" } })).toThrow(/no breaks for case "lighthouse"/);
+  it("names the entry and the path when its case has moved on", () => {
+    const entry = entries.find((candidate) => candidate.id === "midnight-train-undated-cafe")!;
+    const moved = structuredClone(readCase(ROOT, entry.case)) as ClueGraphCase;
+    moved.clues.ev_cafe_tin.fact = "The biscuit tin is gone.";
+    expect(() => brokenCopy(entry, moved)).toThrow("midnight-train-undated-cafe: midnight-train no longer holds the entry's `was` at clues.ev_cafe_tin.fact");
+    delete (moved.clues as Record<string, unknown>).jack_admits;
+    expect(staleChanges(entry, moved)).toContain("midnight-train-undated-cafe: midnight-train has nothing at clues.jack_admits.reached.gate.use");
+  });
+
+  it("counts as caught only a major finding that names one of the entry's cites", () => {
+    const entry = entries.find((candidate) => candidate.id === "midnight-train-undated-cafe")!;
+    expect(catches(entry, [{ severity: "major", ids: ["jack_admits"] }])).toBe(true);
+    expect(catches(entry, [{ severity: "minor", ids: ["jack_admits"] }])).toBe(false);
+    expect(catches(entry, [{ severity: "major", ids: ["oscar_confession"] }])).toBe(false);
+    expect(catches(entry, [])).toBe(false);
   });
 });
 
@@ -306,5 +318,91 @@ describe("judge blueprint on a clue-graph case", () => {
     expect(await run(["validate", path.join(dir, "dragon-crown.json"), "--output-root", path.join(dir, "out")])).toBe(0);
     fs.writeFileSync(path.join(dir, "dragon-crown.json"), JSON.stringify({ format: "clue-graph/2" }));
     expect(await run(["validate", path.join(dir, "dragon-crown.json"), "--output-root", path.join(dir, "out2")])).toBe(2);
+  });
+});
+
+describe("judge breaks", () => {
+  let dir = "";
+  const out: string[] = [];
+  const err: string[] = [];
+
+  beforeEach(() => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "mystery-eval-breaks-"));
+    out.length = 0;
+    err.length = 0;
+  });
+  afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const run = (argv: string[]) => runEval(argv, { root: ROOT, out: (t) => out.push(t), err: (t) => err.push(t), env: {} }, COMMANDS);
+
+  /** A config whose judge answers every call with `answer`. */
+  function answering(answer: Record<string, unknown>): string {
+    const answersFile = path.join(dir, "answers.json");
+    fs.writeFileSync(answersFile, JSON.stringify({ "blueprint.cg_truth_agreement": answer }));
+    const config = path.join(dir, "config.json");
+    fs.writeFileSync(
+      config,
+      JSON.stringify({
+        "blueprint-judge": {
+          cmd: process.execPath,
+          args: [STUB, "-", answersFile, "blueprint.{id}", "{{system_prompt_file}}", "{{user_message_file}}"],
+          extract_path: "result",
+          timeout_ms: 60_000,
+          retries: 0,
+        },
+      }),
+    );
+    return config;
+  }
+  const cafe = (config: string) => [
+    "judge", "breaks", "--entries", "midnight-train-undated-cafe", "--config", config, "--output-root", path.join(dir, "out"), "--quiet",
+  ];
+  async function results() {
+    const files = fs.globSync("**/result.json", { cwd: path.join(dir, "out") }).sort();
+    return Promise.all(files.map((file) => readResult(path.join(dir, "out", file))));
+  }
+
+  it("counts a major finding naming a cited id as caught, and the same finding on the clean case as a false alarm", async () => {
+    const config = answering({
+      findings: [{ severity: "major", kind: "retraction_does_not_contradict", ids: ["jack_admits", "ev_cafe_tin"], explanation: "Nothing dates the crumbs." }],
+      verdict: "fail",
+      reasoning: "fails",
+    });
+    expect(await run(cafe(config))).toBe(2);
+    expect(out).toContain("[eval] caught midnight-train-undated-cafe (cg_truth_agreement)");
+    expect(out.some((line) => line.startsWith("[eval] FALSE ALARM midnight-train (cg_truth_agreement)"))).toBe(true);
+    expect(out).toContain("[eval] breaks: 1/1 caught; controls: 0/1 clean");
+    const all = await results();
+    const broken = all.find((result) => result.subject.id === "midnight-train-undated-cafe")!;
+    const control = all.find((result) => result.subject.id === "midnight-train")!;
+    expect(broken.summary.passed).toBe(true);
+    expect(broken.verdicts.find((v) => v.id === "cg_truth_agreement")).toMatchObject({
+      status: "fail",
+      expected: { status: "fail", met: true },
+    });
+    expect(control.summary.passed).toBe(false);
+  });
+
+  it("counts a pass, or a fail naming none of the cites, as missed", async () => {
+    expect(await run(cafe(answering({ findings: [], verdict: "pass", reasoning: "fine" })))).toBe(2);
+    expect(out).toContain("[eval] MISSED midnight-train-undated-cafe (cg_truth_agreement): the judge passed the broken copy");
+    expect(out).toContain("[eval] clean midnight-train (cg_truth_agreement)");
+    out.length = 0;
+    fs.rmSync(path.join(dir, "out"), { recursive: true, force: true });
+    const elsewhere = answering({
+      findings: [{ severity: "major", kind: "retraction_does_not_contradict", ids: ["oscar_confession"], explanation: "Something else." }],
+      verdict: "fail",
+      reasoning: "fails",
+    });
+    expect(await run(cafe(elsewhere))).toBe(2);
+    expect(out.some((line) => line.startsWith("[eval] MISSED midnight-train-undated-cafe (cg_truth_agreement): the judge failed it, but no major finding names"))).toBe(true);
+  });
+
+  it("refuses an unknown entry or judge", async () => {
+    await expect(run(["judge", "breaks", "--entries", "lighthouse", "--output-root", path.join(dir, "out")])).resolves.toBe(1);
+    expect(err.join("\n")).toMatch(/--entries needs entry ids/);
+    err.length = 0;
+    await expect(run(["judge", "breaks", "--judges", "solve_depth", "--output-root", path.join(dir, "out")])).resolves.toBe(1);
+    expect(err.join("\n")).toMatch(/--judges needs judge ids from: cg_soundness/);
   });
 });

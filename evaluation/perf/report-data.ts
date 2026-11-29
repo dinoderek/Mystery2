@@ -67,7 +67,7 @@ export interface RunData {
   startedAt: string;
   comparable: boolean;
   treeClean: boolean | null;
-  /** The loop's prompt version, and its place among the versions seen: the generator's for blueprints, the narrator's for narration. */
+  /** The loop's prompt version, and its place among the versions seen: the generator's for blueprints, the narrator's for narration, none for breaks. */
   prompt: string | null;
   promptSeq: number | null;
   /** Null for a run indexed without suite attributes, or whose stored attributes cannot be read. */
@@ -234,8 +234,8 @@ export function readRuns(indexFile: string, filter: ReportFilter): RunData[] {
         startedAt: row.started_at as string,
         comparable: row.comparable === 1,
         treeClean: row.tree_clean === null ? null : row.tree_clean === 1,
-        prompt: (loop === "blueprint" ? row.generator_prompt : row.narrator_prompt) as string | null,
-        promptSeq: (loop === "blueprint" ? row.generator_prompt_seq : row.narrator_prompt_seq) as number | null,
+        prompt: (loop === "blueprint" ? row.generator_prompt : loop === "narration" ? row.narrator_prompt : null) as string | null,
+        promptSeq: (loop === "blueprint" ? row.generator_prompt_seq : loop === "narration" ? row.narrator_prompt_seq : null) as number | null,
         attributes: readAttributes(row.attributes),
         subjects: own.length,
         passed: own.filter(Boolean).length,

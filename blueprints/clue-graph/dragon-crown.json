@@ -481,7 +481,7 @@
   "clues": {
     "clue_gold_on_steps": {
       "kind": "evidence",
-      "fact": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it. Someone sat down right here, on something that is now gone.",
+      "fact": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it. Someone sat down right here, on something gold that is now gone, and got gold glitter on the seat of their trousers.",
       "source": {
         "location": "hall",
         "spot": "the stage steps"
@@ -580,8 +580,7 @@
       "reached": {
         "by": "seen",
         "with": "leo_alibi"
-      },
-      "colour": true
+      }
     },
     "leo_blames_nina": {
       "kind": "statement",
@@ -629,9 +628,12 @@
         "gate": {
           "use": {
             "any": [
-              "clue_gold_on_steps",
-              "clue_glue_out"
+              "clue_gold_on_steps"
             ]
+          },
+          "line": {
+            "text": "They ask Leo about the gold glitter sparkling on the back of his trousers.",
+            "hinted_by": "react_leo_seat"
           }
         }
       },
@@ -832,6 +834,7 @@
           {
             "all": [
               "clue_gold_on_steps",
+              "react_leo_seat",
               "clue_glue_out",
               "nina_cleared"
             ]

@@ -1,0 +1,22 @@
+{
+  "id": "greenhouse-prizewinner-alibi-misses-the-claim",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "toby_blames_mia",
+        "fact"
+      ],
+      "was": "Toby says Mia has leaf wellies too, and she had the last shifts. She could have slipped away from the fair's cake tent on Friday evening, so it could just as well have been her.",
+      "value": "Toby says Mia has leaf wellies too, and she had the last shifts, so it could just as well have been her."
+    }
+  ],
+  "cites": [
+    "toby_not_mia",
+    "toby_blames_mia",
+    "clue_thorne_mia_cake"
+  ],
+  "what": "Toby's claim that it could just as well have been Mia names no time, so her cake-tent alibi, six till ten, does not answer it without the crash time."
+}

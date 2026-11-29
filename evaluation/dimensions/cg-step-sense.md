@@ -11,8 +11,8 @@ tier: 1
 Would each step lead the youngest reader (`player_view.reading_age`, 6) to take
 it, reading only what they hold at that point?
 
-`player_view` is derived from the case by code. `waves` lists the clues by the
-earliest point they can be held. `steps` lists each clue the player must do
+Code derives `player_view`. `waves` lists clues by the earliest point they can
+be held. `steps` lists each clue the player must do
 something to get, by its `way`:
 
 - `ask`: ask the character about `about`. The `prompt` leads should make a
@@ -24,7 +24,7 @@ something to get, by its `way`:
 - `hidden_spot`: search the spot, which the `pointer` lead should name or
   point at.
 
-A step's leads are the clues held before its wave, with their facts.
+A step's leads are the clues held before its wave.
 
 ## How to judge
 
@@ -36,7 +36,8 @@ lead, not their wording. Ask:
 - ask: does a lead mention `about`, or make the child wonder about it, and
   point at this person?
 - show: would the child see that the lead bears on what this person said or
-  did, and bring it to them?
+  did, and bring it to them? Shown against a claim, do the leads contradict
+  it or its grounds, with no innocent reading?
 - line: does the hint show a feeling or worry the line answers, so a kind or
   curious child would say something like it?
 - after: once the earlier clues are out, is asking what really happened the
@@ -44,7 +45,7 @@ lead, not their wording. Ask:
 - hidden_spot: does the pointer name the spot, or say plainly where something
   is?
 
-A step with several ways in leads when one of them does.
+A step with several ways in leads when one does.
 
 ## Findings
 

@@ -13,9 +13,9 @@ Everything a player can learn is a clue; what holds one back is a gate.
 | Node | What it is | Player sees it |
 |---|---|---|
 | Opening | What is public at the start | Yes |
-| Evidence | A finding at a location or spot, always true | Yes |
+| Evidence | A true finding in a place, proving only what it shows | Yes |
 | Statement | What a character says: true, or false with why | Yes, unmarked |
-| Tell | What a character does, hinting at what can be unlocked | Yes |
+| Tell | What a character does, hinting at more | Yes |
 | Conclusion | An all-of or any-of rule over clues and conclusions | No |
 
 A character's clue is reached one

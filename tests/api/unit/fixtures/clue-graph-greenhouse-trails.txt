@@ -129,7 +129,7 @@ Rule: any of (all of (clue_welly_prints, mia_cleared), all of (nobody_broke_in, 
 - `toby_drops_burglar` (statement, true; Toby, The Potting Shed): Toby admits that then nobody climbed in, and says maybe it was a fox.
   - reached: show clue_glass_outside
   - takes back: `toby_blames_thorne`
-- `toby_blames_mia` (statement, false; Toby, The Potting Shed): Toby says Mia has leaf wellies too, and she had the last shifts, so it could just as well have been her.
+- `toby_blames_mia` (statement, false; Toby, The Potting Shed): Toby says Mia has leaf wellies too, and she had the last shifts. She could have slipped away from the fair's cake tent on Friday evening, so it could just as well have been her.
   - reached: show clue_welly_prints or clue_key_in_water_butt
   - why it is said: The evidence points at the club, and there are only two of them.
   - taken back by: `toby_not_mia`
@@ -150,8 +150,6 @@ Rule: all of (clue_hale_toby_upset)
 
 ### Trail 1 of 1
 
-- `clue_snapped_bench` (evidence; the toppled bench, The Greenhouse): The old bench had a rotten leg, and the leg has snapped clean through. When the bench fell, its heavy clay pots crashed down onto Bertha.
-  - reached: search the toppled bench
 - `clue_rota_purple_ink` (evidence; the watering rota on the door, The Potting Shed): On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen.
   - reached: search the watering rota on the door
 - `hale_toby_fine` (statement, false; Ms. Hale, The Greenhouse): Ms. Hale says Toby took losing his watering shifts well enough. He loves Bertha, and he would never hurt her.
@@ -161,7 +159,7 @@ Rule: all of (clue_hale_toby_upset)
 - `react_hale_gloves` (tell; Ms. Hale, The Greenhouse): Ms. Hale twists the gardening gloves in her apron pocket, sighs, and says she won't have Toby made into a villain.
   - reached: seen with hale_toby_fine
 - `clue_hale_toby_upset` (statement, true; Ms. Hale, The Greenhouse): Ms. Hale says she took Toby off the last watering shifts after he forgot to lock up on Monday, and told him no going in without a grown-up. Toby shouted, 'She's MY pumpkin!'
-  - reached: show clue_snapped_bench
+  - reached: line of questioning (hinted by react_hale_gloves)
   - line of questioning: They promise to be fair to Toby, say something kind about him, or suggest it was an accident.
   - takes back: `hale_toby_fine`
 

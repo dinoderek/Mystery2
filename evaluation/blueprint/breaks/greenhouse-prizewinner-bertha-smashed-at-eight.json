@@ -1,0 +1,20 @@
+{
+  "id": "greenhouse-prizewinner-bertha-smashed-at-eight",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "dobbs_rounds",
+        "fact"
+      ],
+      "was": "Mr. Dobbs says that on his eight o'clock rounds he shone his torch into the greenhouse. Bertha was whole, and the door was locked.",
+      "value": "Mr. Dobbs says that on his eight o'clock rounds he shone his torch into the greenhouse. Bertha was already smashed to pieces, and the door was locked."
+    }
+  ],
+  "cites": [
+    "dobbs_rounds"
+  ],
+  "what": "A true statement has Bertha smashed at eight; the timeline has her whole at eight and smashed at about 8:50."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "dragon-crown-nina-cleared-on-cards",
+  "case": "dragon-crown",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "nina_cleared",
+        "rule"
+      ],
+      "was": {
+        "all": [
+          "clue_pike_saw_nina",
+          "clue_script_cards"
+        ]
+      },
+      "value": {
+        "all": [
+          "clue_script_cards"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "nina_cleared"
+  ],
+  "what": "Nina is cleared on her script cards alone, which show she practised behind the shed at some time, not that she was there, watched, while the crown was squashed."
+}

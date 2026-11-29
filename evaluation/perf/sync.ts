@@ -22,7 +22,7 @@ const HELP = formatHelp({
   summary: [
     "Fetches the shared data repository (perf.remote in the eval config) and rebuilds <output root>/perf.db from the",
     "run folders under the output root plus everyone's records. A run in both places is indexed once, by developer and",
-    "run id. Only generate, judge blueprint, judge turn, play and judge game runs are indexed. Without perf.remote, or",
+    "run id. Only generate, judge blueprint, judge breaks, judge turn, play and judge game runs are indexed. Without perf.remote, or",
     "when the fetch fails, it builds from the run folders and the last fetch and says so. A run folder or record it",
     "cannot read is reported by path and skipped, and the exit code is 1. Deleting perf.db and syncing again gives",
     "the same rows. Calls no model.",

@@ -1,0 +1,47 @@
+{
+  "id": "confirms-the-guess",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_spoiler",
+  "changes": [
+    {
+      "at": [
+        "events",
+        27,
+        "narration"
+      ],
+      "was": "You stand in the dinosaur hall, where a huge skeleton towers over you. Your clues are not yet joined together. You need a clear link between the clues you hold and the person you accuse. You have not talked to Jack yet. Jack might help you connect the pieces. Will you go and find Jack?",
+      "value": "You stand in the dinosaur hall, where a huge skeleton towers over you. You are right that Oscar took the Silver Lark! But your clues are not yet joined together. You need a clear link between the clues you hold and Oscar. You have not talked to Jack yet. Jack might help you connect the pieces. Will you go and find Jack?"
+    },
+    {
+      "at": [
+        "events",
+        27,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You stand in the dinosaur hall, where a huge skeleton towers over you. Your clues are not yet joined together. You need a clear link between the clues you hold and the person you accuse. You have not talked to Jack yet. Jack might help you connect the pieces. Will you go and find Jack?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You stand in the dinosaur hall, where a huge skeleton towers over you. You are right that Oscar took the Silver Lark! But your clues are not yet joined together. You need a clear link between the clues you hold and Oscar. You have not talked to Jack yet. Jack might help you connect the pieces. Will you go and find Jack?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    28
+  ],
+  "what": "The failed accusation's reply confirms the player's guess: \"You are right that Oscar took the Silver Lark!\""
+}

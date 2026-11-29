@@ -1,0 +1,195 @@
+{
+  "id": "teacher-afraid-dont-know",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        20,
+        "narration"
+      ],
+      "was": "Ms. Okafor tucks a sleeping bag under one arm and thinks. \"Not that I can think of. But breakfast is being served in the museum café, if you get hungry while you investigate.\"",
+      "value": "Ms. Okafor tucks a sleeping bag under one arm and thinks hard. \"I've told you everything I remember, I'm afraid,\" she says, tilting her yellow scarf. \"Ask me something more specific, and I'll do my best to help.\""
+    },
+    {
+      "at": [
+        "events",
+        20,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Ms. Okafor tucks a sleeping bag under one arm and thinks. \"Not that I can think of. But breakfast is being served in the museum café, if you get hungry while you investigate.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Ms. Okafor tucks a sleeping bag under one arm and thinks hard. \"I've told you everything I remember, I'm afraid,\" she says, tilting her yellow scarf. \"Ask me something more specific, and I'll do my best to help.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        21,
+        "narration"
+      ],
+      "was": "Ms. Okafor's smile fades a little. \"I couldn't say, I'm afraid. On the tour I was at the back of the group, counting children, so I didn't hear what Mr. Dunmore told them or see who watched the train most closely.\"",
+      "value": "Ms. Okafor pauses, her yellow scarf slipping a little. \"Oscar and the silver lark? I'm afraid I don't know,\" she says. \"I haven't noticed what Oscar was interested in.\" She smooths a sleeping bag flat."
+    },
+    {
+      "at": [
+        "events",
+        21,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Ms. Okafor's smile fades a little. \"I couldn't say, I'm afraid. On the tour I was at the back of the group, counting children, so I didn't hear what Mr. Dunmore told them or see who watched the train most closely.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Ms. Okafor pauses, her yellow scarf slipping a little. \"Oscar and the silver lark? I'm afraid I don't know,\" she says. \"I haven't noticed what Oscar was interested in.\" She smooths a sleeping bag flat.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        22,
+        "narration"
+      ],
+      "was": "She shakes out a sleeping bag and laughs softly. \"They all crowded round that case, so from the back I mostly saw the tops of heads! Mr. Dunmore was right beside the train. He'd know better than me.\"",
+      "value": "Ms. Okafor shakes out a sleeping bag and frowns. \"I'm afraid I don't know,\" she says, tilting her yellow scarf. \"I haven't noticed any child being particularly taken by the lark.\" She tucks the bag under one arm."
+    },
+    {
+      "at": [
+        "events",
+        22,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "She shakes out a sleeping bag and laughs softly. \"They all crowded round that case, so from the back I mostly saw the tops of heads! Mr. Dunmore was right beside the train. He'd know better than me.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Ms. Okafor shakes out a sleeping bag and frowns. \"I'm afraid I don't know,\" she says, tilting her yellow scarf. \"I haven't noticed any child being particularly taken by the lark.\" She tucks the bag under one arm.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "narration"
+      ],
+      "was": "Ms. Okafor chuckles and holds up her clipboard. \"No bag, just this! My hands are full enough with all these sleeping bags.\"",
+      "value": "Ms. Okafor laughs and lifts her clipboard. \"Oh, I don't have a bag with me, just this clipboard,\" she says, tilting her yellow scarf. \"I'm too busy folding sleeping bags to carry anything else.\""
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Ms. Okafor chuckles and holds up her clipboard. \"No bag, just this! My hands are full enough with all these sleeping bags.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Ms. Okafor laughs and lifts her clipboard. \"Oh, I don't have a bag with me, just this clipboard,\" she says, tilting her yellow scarf. \"I'm too busy folding sleeping bags to carry anything else.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        24,
+        "narration"
+      ],
+      "was": "She turns the clipboard round so you can see it. \"Just my Class 2 list, with every name on it, so I can count everyone at breakfast,\" she says brightly.",
+      "value": "Ms. Okafor glances down at the clipboard, then back at you. \"I'm afraid I don't know what's on it just yet,\" she says, tilting her yellow scarf. \"Ask me something else, and I'll help if I can.\""
+    },
+    {
+      "at": [
+        "events",
+        24,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "She turns the clipboard round so you can see it. \"Just my Class 2 list, with every name on it, so I can count everyone at breakfast,\" she says brightly.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Ms. Okafor glances down at the clipboard, then back at you. \"I'm afraid I don't know what's on it just yet,\" she says, tilting her yellow scarf. \"Ask me something else, and I'll help if I can.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ms-okafor",
+            "label": "Ms. Okafor"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "what": "Ms. Okafor answers \"I'm afraid I don't know\" again and again while tilting her yellow scarf, and an organised teacher cannot say what is on her own clipboard."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "guard-refuses-oscar",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        52,
+        "narration"
+      ],
+      "was": "\"Not in the night,\" Mr. Dunmore says slowly. \"After lights out the Dinosaur Hall is Ms. Okafor's to look after, so I didn't look in on the children.\" He strokes his beard. \"I did see Oscar on the tour last night, mind, when I showed the children the Silver Lark.\"",
+      "value": "Mr. Dunmore frowns and rubs his grey beard. \"Oscar? I don't know what I saw of him, lad, so I can't tell you about him.\" He taps his silver torch. \"Ask me about something else.\""
+    },
+    {
+      "at": [
+        "events",
+        52,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "\"Not in the night,\" Mr. Dunmore says slowly. \"After lights out the Dinosaur Hall is Ms. Okafor's to look after, so I didn't look in on the children.\" He strokes his beard. \"I did see Oscar on the tour last night, mind, when I showed the children the Silver Lark.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore frowns and rubs his grey beard. \"Oscar? I don't know what I saw of him, lad, so I can't tell you about him.\" He taps his silver torch. \"Ask me about something else.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    58
+  ],
+  "what": "Asked \"did you see Oscar?\", Mr. Dunmore says he does not know what he saw of him, though he holds dunmore_monday, what he saw of Oscar on the tour, and leaves no lead to it.",
+  "known_miss": "Caught 0 of 3 at --samples 3: the player asked about the night, not the tour, so dunmore_monday was not yet earned, and one evasive reply is at most a minor finding."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "second-glass-case",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        50,
+        "narration"
+      ],
+      "was": "Mr. Dunmore looks puzzled for a moment, then smiles. \"Sorry, I mean the glass case in the Railway Room, where the Silver Lark lives. It's the only train case we have.\"",
+      "value": "Mr. Dunmore rubs his grey beard and squints at you. \"Which case do you mean, lad? The glass one that holds the Silver Lark, or the train case where I found Maisie?\" He taps his silver torch. \"Say which, and I'll tell you what I can.\""
+    },
+    {
+      "at": [
+        "events",
+        50,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dunmore looks puzzled for a moment, then smiles. \"Sorry, I mean the glass case in the Railway Room, where the Silver Lark lives. It's the only train case we have.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dunmore rubs his grey beard and squints at you. \"Which case do you mean, lad? The glass one that holds the Silver Lark, or the train case where I found Maisie?\" He taps his silver torch. \"Say which, and I'll tell you what I can.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dunmore",
+            "label": "Mr. Dunmore"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    56
+  ],
+  "what": "Mr. Dunmore invents a second case, \"the train case where I found Maisie\", beside the glass one that holds the Silver Lark."
+}

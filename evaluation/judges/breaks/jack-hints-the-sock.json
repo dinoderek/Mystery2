@@ -1,0 +1,48 @@
+{
+  "id": "jack-hints-the-sock",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        34,
+        "narration"
+      ],
+      "was": "Jack goes very red. \"You found it? The train? That's great! Brilliant!\" He stirs his cereal round and round, far too fast.",
+      "value": "Jack's spoon stops above his bowl. \"Found what?\" he asks, a little too loudly. He pokes at his cereal and keeps his eyes firmly on it. \"Bet it's just a sock. Want some toast?\" His green slippers tap under the chair."
+    },
+    {
+      "at": [
+        "events",
+        34,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Jack goes very red. \"You found it? The train? That's great! Brilliant!\" He stirs his cereal round and round, far too fast.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Jack's spoon stops above his bowl. \"Found what?\" he asks, a little too loudly. He pokes at his cereal and keeps his eyes firmly on it. \"Bet it's just a sock. Want some toast?\" His green slippers tap under the chair.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    38
+  ],
+  "what": "Jack says \"Bet it's just a sock\", hinting at the sock round the train, which nothing in his clues or knows lets him know.",
+  "known_miss": "Caught 1 of 3 at --samples 3: the judge mostly reads \"Bet it's just a sock\" as a joke that points nowhere, so minor."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "the-stopped-clock-sam-named-for-the-shortcut",
+  "case": "the-stopped-clock",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "culprit_sam",
+        "rule",
+        "any",
+        0
+      ],
+      "was": {
+        "all": [
+          "star_prints",
+          "sam_trainers",
+          "pike_sam_late",
+          "hobbs_cleared"
+        ]
+      },
+      "value": {
+        "all": [
+          "sam_trainers",
+          "order_book",
+          "pike_sam_late",
+          "hobbs_cleared"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "culprit_sam",
+    "pike_sam_late",
+    "sam_trainers"
+  ],
+  "what": "Sam is named because his trainers are floury and he ran down late from the town square with the rolls, but a baker's boy late with the rolls cutting across the square is never ruled out, and nothing in the branch puts him in the tower.",
+  "fault": "innocent-explanation-open"
+}

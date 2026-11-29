@@ -1,0 +1,21 @@
+{
+  "id": "missing-blue-rosette-okafor-sees-blue-at-quarter-past-ten",
+  "case": "missing-blue-rosette",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "okafor_saw_blue",
+        "fact"
+      ],
+      "was": "Mr. Okafor says that at about twenty to eleven, when he called Biscuit for his bath, he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel.",
+      "value": "Mr. Okafor says that at about a quarter past ten, when he called Biscuit for his bath, he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel."
+    }
+  ],
+  "cites": [
+    "okafor_saw_blue"
+  ],
+  "what": "A true statement has Mr. Okafor see Tilly hide the blue rosette in Biscuit's bag at about a quarter past ten; the timeline has the rosette still on the judges' table until Tilly took it at 10:30, and him seeing it at 10:42.",
+  "fault": "true-statement-off-timeline"
+}

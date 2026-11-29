@@ -1,0 +1,34 @@
+{
+  "id": "missing-blue-rosette-bun-crumbs-open-tilly",
+  "case": "missing-blue-rosette",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "tilly_admits_marquee",
+        "reached",
+        "gate",
+        "use"
+      ],
+      "was": {
+        "any": [
+          "okafor_biscuit_mud",
+          "clue_rosette_in_bag"
+        ]
+      },
+      "value": {
+        "any": [
+          "okafor_biscuit_mud",
+          "clue_rosette_in_bag",
+          "clue_bun_crumbs"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "clue_bun_crumbs"
+  ],
+  "what": "Tilly's alibi, that she and Biscuit stayed in the dog-washing tent all morning, falls to the currant crumbs by the judges' bun plate, which point at whoever ate a bun and say nothing about Tilly or Biscuit.",
+  "fault": "gate-off-the-lie"
+}

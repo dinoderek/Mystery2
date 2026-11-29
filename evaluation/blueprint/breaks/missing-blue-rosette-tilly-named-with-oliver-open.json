@@ -1,0 +1,33 @@
+{
+  "id": "missing-blue-rosette-tilly-named-with-oliver-open",
+  "case": "missing-blue-rosette",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "culprit_tilly",
+        "rule",
+        "any",
+        1,
+        "all"
+      ],
+      "was": [
+        "clue_paw_print",
+        "clue_puddle",
+        "okafor_biscuit_mud",
+        "oliver_cleared"
+      ],
+      "value": [
+        "clue_paw_print",
+        "clue_puddle",
+        "okafor_biscuit_mud"
+      ]
+    }
+  ],
+  "cites": [
+    "culprit_tilly"
+  ],
+  "what": "Tilly is named from proof that the muddy paw print is Biscuit's: it shows Biscuit put a paw on the judges' table, not that Tilly took the rosette, and nothing in the branch rules out Oliver, seen leaving the marquee, or says the rosette was still there when Biscuit came.",
+  "fault": "innocent-explanation-open"
+}

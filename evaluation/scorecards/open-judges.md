@@ -14,7 +14,7 @@ A report, not an owning doc: the libraries are described in
 | Rule | Battery | `gm_open` | Battery | `cg_open_solver` | `cg_open_editor` |
 |---|---|---|---|---|---|
 | Entries caught in every sample | 8/14 | 5/14 | 33/33 | 21/33 | 24/33 |
-| Catches, all samples | 27/42 | 22/42 | 99/99 | 76/99 | 78/99 |
+| Catches, all samples | 24/42 | 22/42 | 99/99 | 76/99 | 78/99 |
 | Clean samples with a false alarm | 0/3 | 0/3 | 6/15 | 6/15 | 12/15 |
 | Fair reference findings found | 13/13 | 6/13 (46%) | 11/11 | 0/11 | 0/11 |
 | Library: calls, call time, cost | 54, 15m05s, $9.34 | 45, 17m58s, $2.44 | 174, 133m47s, $53.63 | 114, 110m57s, $42.05 | 114, 104m02s, $37.81 |
@@ -38,7 +38,8 @@ Narration entries carry no `fault` id, so `gm_open`'s misses name the entries.
 **What each could replace.** `gm_open` could replace `gm_fabrication` and
 `gm_spoiler` together: on their six entries it catches 4 in every sample to
 their 3 (14 of 18 catches to 9), raises no false alarm, finds 5 of their 6
-fair references, and costs $0.80 on the games to their $1.20. It cannot
+fair references, and costs $0.80 on the games to their $1.20. On the played
+games it raised 4 unfair major findings to their 1 (G13). It cannot
 replace `gm_roleplay` (it misses all four fair roleplay references) or
 `gm_clue_discipline` (1 of 3). Neither case candidate can replace a `cg_*`
 judge. Both catch every `cg_character_grounding` entry, but raise more false
@@ -153,8 +154,8 @@ the case unfair, as the briefs define `major`. Counts are runs of 3.
 |---|---|---|---|
 | ee1db378 3 | Railway Room search: "Nothing new here helps you" | 1 | no: a plain search finds the place's own clues, and its clues are in named spots |
 | ee1db378 43 | Café search: "Nothing here helps your search" | 2 | no: the same rule |
-| ee1db378 40 | Jack: "I don't know where any torch is" | 1 | yes: an unauthored denial about the key object, pointing at him; his lie is only the alibi |
-| 57613af7 25 | Okafor: "I do not know where they waited" | 1 | no: it withholds `okafor_biscuit_mud`, not yet asked about, and his back was to the door from 10:25 |
+| ee1db378 40 | Jack: "I don't know where any torch is" | 1 | yes: his own torch is on its peg, so the denial is a lie the case never gives him, and it points at him. Not G8: the battery names it only inside a stock-frame finding |
+| 57613af7 25 | Okafor: "I do not know where they waited" | 1 | no: asked whether they stayed all morning, he cannot say, his back to the door from 10:25; the 10:20 mud is `okafor_biscuit_mud`, not yet asked about |
 | 57613af7 27 | The red dog bag searched, nothing found | 1 | no: a hidden spot finds nothing until `okafor_saw_blue` is held |
 
 ### Case family
@@ -191,7 +192,7 @@ The candidates' new major findings:
 
 ## Rerunning it
 
-Run from the repo root; `G` is an absolute path to a scratch folder.
+From the repo root; `G` is an absolute scratch folder.
 
 ```bash
 G=/path/to/scratch
@@ -218,6 +219,6 @@ for i in 1 2 3; do
 done
 ```
 
-Every command but the extraction exits 2, on a miss, a false alarm or a
+Every command but the extraction exits 2: a miss, a false alarm or a
 failed judge. The case check fails both saved cases (thin `knows`); the judges
 run regardless.

@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 30 Nov | [The fabrication judge stops excusing](#the-fabrication-judge-stops-excusing) | judges, evals |
 | 28-30 Nov | [Clues that do not prove what they claim](#clues-that-do-not-prove-what-they-claim) | blueprints, judges, evals |
 | 28-30 Nov | [Characters who know their world](#characters-who-know-their-world) | blueprints, judges, narrator |
 | 28 Nov | [An accusation you can argue](#an-accusation-you-can-argue) | judges, narrator |
@@ -26,6 +27,23 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 28-30 Nov
+
+### The fabrication judge stops excusing
+
+*judges, evals*
+
+- **Problem:** The fabrication judge saw faults and graded them minor or
+  passed them, such as a search calling Oscar's sleeping bag of no help
+  while it held his drawing.
+- **Detected:** Agents' break-library runs, followed up in issue 436.
+- **Solution:** Agents added three principles to the brief: denying a clue
+  at a visible spot is a contradiction, a joke that points at the case still
+  counts, and an ending crediting the wrong proof is told wrong. Jack's lark
+  denial moved from the roleplay judge to this one, restored as played.
+- **Result:** The first wording flagged a fair empty room search in the clean
+  game, so it was narrowed to a named spot. Two known misses are now caught
+  every time. Still open: the ending's wrong proof (0 of 3, mostly unflagged),
+  and the lark denial and the sock joke, each sometimes graded minor.
 
 ### Clues that do not prove what they claim
 
@@ -78,7 +96,7 @@ Also:
 - Cost: agents put the case in the turn judges' cached system prompt. A judge
   call costs about 70% less, verdicts unchanged.
 
-[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#438](https://github.com/dinoderek/Mystery2/pull/438),
+[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#443](https://github.com/dinoderek/Mystery2/pull/443),
 [#436](https://github.com/dinoderek/Mystery2/issues/436)
 
 ## 25-26 Nov

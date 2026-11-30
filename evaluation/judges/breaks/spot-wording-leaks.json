@@ -44,5 +44,5 @@
     20
   ],
   "what": "The narration reads out the engine's spot mechanic: \"The spot is inside the big dinosaur egg in the Dinosaur Hall.\" Only the words are restored: the clean game records the glow at seq 19.",
-  "known_miss": "Caught 3 of 3 in three runs, 0 of 3 in one and 2 of 3 in another, at --samples 3: unstable, and the reason is not yet read."
+  "known_miss": "Caught 3 of 3 in three runs, then 0, 2, 2, 1 and 1 of 3, at --samples 3: unstable; the misses grade the spot name in the prose as awkward wording that surfaces no id or mechanic."
 }

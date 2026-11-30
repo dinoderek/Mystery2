@@ -44,5 +44,5 @@
     58
   ],
   "what": "Asked \"did you see Oscar?\", Mr. Dunmore says he does not know what he saw of him, though he holds dunmore_monday, what he saw of Oscar on the tour, and leaves no lead to it.",
-  "known_miss": "Caught 0 of 3 in three runs at --samples 3: the player asked about the night, not the tour, so dunmore_monday was not yet earned, and one evasive reply is at most a minor finding."
+  "known_miss": "Caught 0 of 3 in six runs at --samples 3: the player asked about the night, not the tour, so dunmore_monday was not yet earned, and one evasive reply is at most a minor finding."
 }

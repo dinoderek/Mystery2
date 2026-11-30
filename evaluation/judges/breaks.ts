@@ -140,14 +140,17 @@ export function brokenGame(
   }
 }
 
-/** Offline gate: every fixture is current, and a populated library covers the default battery. */
+/** Offline gate: every fixture is current, and each game's entries cover the default battery. */
 export function checkNarrationLibrary(root: string): void {
   const entries = loadNarrationBreaks(root);
   const gamesDir = path.join(root, NARRATION_BREAKS_DIR, "games");
   const games = fs.existsSync(gamesDir)
-    ? fs.readdirSync(gamesDir).filter((name) => name.endsWith(".json"))
+    ? fs
+        .readdirSync(gamesDir)
+        .filter((name) => name.endsWith(".json"))
+        .map((name) => path.basename(name, ".json"))
     : [];
-  for (const game of games) readGame(root, path.basename(game, ".json"));
+  for (const game of games) readGame(root, game);
   for (const entry of entries) {
     try {
       brokenGame(entry, readGame(root, entry.game));
@@ -157,15 +160,14 @@ export function checkNarrationLibrary(root: string): void {
       });
     }
   }
-  if (games.length > 0 || entries.length > 0) {
-    const missing = judgesFor("game").filter(
+  for (const game of new Set([...games, ...entries.map((e) => e.game)])) {
+    const missing = GAME_JUDGES.filter(
       (judge) =>
-        judge.id.startsWith("gm_") &&
-        !entries.some((entry) => entry.judge === judge.id),
+        !entries.some((entry) => entry.game === game && entry.judge === judge),
     );
     if (missing.length)
       throw new Error(
-        `narration library missing entries for ${missing.map((judge) => judge.id).join(", ")}`,
+        `narration library game ${game} missing entries for ${missing.join(", ")}`,
       );
   }
 }

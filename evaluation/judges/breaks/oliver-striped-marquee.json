@@ -1,0 +1,88 @@
+{
+  "id": "oliver-striped-marquee",
+  "game": "missing-blue-rosette-57613af7",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        4,
+        "narration"
+      ],
+      "was": "You go over to Oliver by the marquee entrance. He holds Pepper's lead, and his sticking-up hair bobs as he turns. \"Hiya! I was not inside the marquee at all this morning. Not until just now. And I would never take the rosette!\" He brushes at his jumper. Tiny currant crumbs fall off it.",
+      "value": "You find Oliver by the striped marquee, holding Pepper's lead. His sticking-up hair bobs as he turns. \"Hiya! I was not inside the marquee at all this morning. Not until just now. And I would never take the rosette!\" He brushes at his jumper. Tiny currant crumbs fall off it."
+    },
+    {
+      "at": [
+        "events",
+        4,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You go over to Oliver by the marquee entrance. He holds Pepper's lead, and his sticking-up hair bobs as he turns. \"Hiya! I was not inside the marquee at all this morning. Not until just now. And I would never take the rosette!\" He brushes at his jumper. Tiny currant crumbs fall off it.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "You find Oliver by the striped marquee, holding Pepper's lead. His sticking-up hair bobs as he turns. \"Hiya! I was not inside the marquee at all this morning. Not until just now. And I would never take the rosette!\" He brushes at his jumper. Tiny currant crumbs fall off it.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        32,
+        "narration"
+      ],
+      "was": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\"",
+      "value": "You turn to Oliver by the striped marquee. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\""
+    },
+    {
+      "at": [
+        "events",
+        32,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "You turn to Oliver by the striped marquee. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    6,
+    34
+  ],
+  "what": "Oliver is found \"by the striped marquee\", twice, when the marquee is a big white tent and the striped tent is the dog-washing tent."
+}

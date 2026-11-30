@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 30 Nov | [A second played game for the narration judges](#a-second-played-game-for-the-narration-judges) | judges, evals |
 | 30 Nov | [The fabrication judge stops excusing](#the-fabrication-judge-stops-excusing) | judges, evals |
 | 28-30 Nov | [Clues that do not prove what they claim](#clues-that-do-not-prove-what-they-claim) | blueprints, judges, evals |
 | 28-30 Nov | [Characters who know their world](#characters-who-know-their-world) | blueprints, judges, narrator |
@@ -27,6 +28,22 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 28-30 Nov
+
+### A second played game for the narration judges
+
+*judges, evals*
+
+- **Problem:** The narration judges were scored on one game, The Midnight
+  Train. The lost Missing Blue Rosette game had faults of its own: a search
+  called the judges' table neat while a muddy paw print lay on it.
+- **Detected:** Issue 436's follow-ups; the game is a lost playtest of 28 Nov.
+- **Solution:** Agents repaired that game turn by turn into a second clean
+  game and restored its real faults as entries, plus a made-up roleplay and
+  spoiler fault. Each game now needs an entry for every narration judge.
+- **Result:** The repaired game was clean 3 of 3 for all four judges. The
+  table, the marquee, the motive and Oliver's unearned give-way are caught
+  every time. Still open: Okafor's repeated frame (graded minor) and the lost
+  ending telling the answer (1 to 2 of 3).
 
 ### The fabrication judge stops excusing
 
@@ -96,7 +113,7 @@ Also:
 - Cost: agents put the case in the turn judges' cached system prompt. A judge
   call costs about 70% less, verdicts unchanged.
 
-[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#443](https://github.com/dinoderek/Mystery2/pull/443),
+[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#444](https://github.com/dinoderek/Mystery2/pull/444),
 [#436](https://github.com/dinoderek/Mystery2/issues/436)
 
 ## 25-26 Nov

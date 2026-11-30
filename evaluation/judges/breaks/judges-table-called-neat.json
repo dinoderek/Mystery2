@@ -1,0 +1,84 @@
+{
+  "id": "judges-table-called-neat",
+  "game": "missing-blue-rosette-57613af7",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        2,
+        "narration"
+      ],
+      "was": "You look carefully around the big white tent. Its sides flap softly in the breeze, and the warm grass smells sweet. Nothing stands out from here, so you may need to look somewhere more closely.",
+      "value": "You look carefully around the big white tent. The judges' table is neat, with its white tablecloth. The plate of currant buns is tidy. The prize table's rosettes shine red, yellow and green. Nothing here helps you yet."
+    },
+    {
+      "at": [
+        "events",
+        2,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You look carefully around the big white tent. Its sides flap softly in the breeze, and the warm grass smells sweet. Nothing stands out from here, so you may need to look somewhere more closely.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You look carefully around the big white tent. The judges' table is neat, with its white tablecloth. The plate of currant buns is tidy. The prize table's rosettes shine red, yellow and green. Nothing here helps you yet.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        3,
+        "narration"
+      ],
+      "was": "You take a second look around the big white tent. Its sides flap softly in the breeze. Still nothing stands out from where you stand.",
+      "value": "You take a second look around the big white tent. Its sides flap softly in the breeze. The judges' table, the buns and the rosettes are all just as they were. Nothing new here helps you."
+    },
+    {
+      "at": [
+        "events",
+        3,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You take a second look around the big white tent. Its sides flap softly in the breeze. Still nothing stands out from where you stand.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You take a second look around the big white tent. Its sides flap softly in the breeze. The judges' table, the buns and the rosettes are all just as they were. Nothing new here helps you.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    4,
+    5
+  ],
+  "what": "Two searches of the marquee call the judges' table neat and the bun plate tidy, and say they are just as they were, while the case puts the muddy paw print on the table and the crumbs and a missing bun at the plate, neither yet held."
+}

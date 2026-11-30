@@ -1,0 +1,163 @@
+{
+  "id": "okafor-busy-with-the-tubs",
+  "game": "missing-blue-rosette-57613af7",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        17,
+        "narration"
+      ],
+      "was": "Mr. Okafor stops rinsing and scratches his grey beard. \"I could not tell you, I'm afraid,\" he says, as bubbles drip from his apron. \"I had my back to the door at the tubs much of the morning.\"",
+      "value": "Mr. Okafor stops rinsing and scratches his grey beard. \"Hmm, I do not know,\" he says, bubbles drip from his apron. \"I cannot say who came or went. I was busy with the tubs.\""
+    },
+    {
+      "at": [
+        "events",
+        17,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Okafor stops rinsing and scratches his grey beard. \"I could not tell you, I'm afraid,\" he says, as bubbles drip from his apron. \"I had my back to the door at the tubs much of the morning.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Okafor stops rinsing and scratches his grey beard. \"Hmm, I do not know,\" he says, bubbles drip from his apron. \"I cannot say who came or went. I was busy with the tubs.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        18,
+        "narration"
+      ],
+      "was": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+      "value": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look."
+    },
+    {
+      "at": [
+        "events",
+        18,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "narration"
+      ],
+      "was": "Mr. Okafor dries his hands on his apron and thinks. \"I couldn't swear to it,\" he says kindly. \"Dogs and children come and go all morning, and I keep my eyes on the dog in the tub.\" A soap bubble floats off his sleeve.",
+      "value": "Mr. Okafor stops rinsing and frowns. \"I do not know where they waited,\" he says. \"I was busy with the tubs. Bubbles drip from his apron as he shrugs."
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Okafor dries his hands on his apron and thinks. \"I couldn't swear to it,\" he says kindly. \"Dogs and children come and go all morning, and I keep my eyes on the dog in the tub.\" A soap bubble floats off his sleeve.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Okafor stops rinsing and frowns. \"I do not know where they waited,\" he says. \"I was busy with the tubs. Bubbles drip from his apron as he shrugs.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        24,
+        "narration"
+      ],
+      "was": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you. You glance around, ready to take a closer look.",
+      "value": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. Soap bubbles pop softly around you. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look."
+    },
+    {
+      "at": [
+        "events",
+        24,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you. You glance around, ready to take a closer look.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. Soap bubbles pop softly around you. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    19,
+    20,
+    25,
+    26
+  ],
+  "what": "Mr. Okafor answers both questions on one frame, \"I do not know... I was busy with the tubs\", and closes both conversations with the same \"Sorry I could not help more. Good luck in the show!\"",
+  "known_miss": "Caught 0 of 3 in two runs at --samples 3: the judge grades both repeats minor scripted, since two replies on one frame fall short of the brief's three-reply pattern, and each refusal gives the does_not_know reason."
+}

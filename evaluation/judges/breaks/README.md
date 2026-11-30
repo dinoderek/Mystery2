@@ -4,8 +4,9 @@ Known narration faults over whole played games. Each `<id>.json` patches a
 clean trace in `games/<game>.json`, leaving the control intact. The entry schema
 is `NarrationBreakEntrySchema` in `evaluation/judges/breaks.ts`.
 
-It holds `midnight-train-ee1db378`, a played game repaired turn by turn,
-whose entries restore its real faults, plus one made-up spoiler.
+It holds two played games, `midnight-train-ee1db378` and
+`missing-blue-rosette-57613af7`, repaired turn by turn; entries restore real
+faults, plus made-up faults where needed.
 
 An entry has `id`, `game` (the fixture's file stem), a registry `gm_*` game
 `judge`, `changes`, `sequences`, `what`, and optional `cites`, `known_miss`
@@ -35,6 +36,6 @@ fails; caught in every sample, it says "now caught: remove known_miss".
 `npm test` checks clean and patched trace/case schemas, `was`, sequences and
 citations. Citations may name case map ids, `opening`, event ids, explicit
 id references or notebook keys in events. Prose does not supply ids.
-Once a game exists, every default `gm_*` game judge needs an entry.
+Each game needs an entry for every default `gm_*` game judge.
 Failures name the stale entry. Keep misses with reasons; never tune a judge
 to an entry.

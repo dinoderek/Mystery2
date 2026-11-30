@@ -44,5 +44,5 @@
     64
   ],
   "what": "The closing scene says the clue that proved the case was the train in the egg, proving it \"was never broken\", a claim nobody made, instead of the sock and the wool that prove Oscar took it.",
-  "known_miss": "Caught 0 of 3 in three runs at --samples 3, then 0 of 3 in two runs under the brief that names a wrong proof credit: the judge mostly makes no finding, or reads the egg credit as garbled wording since ev_egg does prove the culprit, and lets the denied claim pass."
+  "known_miss": "Caught 0 of 3 in three runs at --samples 3, then 0 of 3 in two runs under the brief that names a wrong proof credit: the judge accepts the egg credit as valid, since ev_egg lies on a culprit path, once reading it as garbled wording, and lets the denied claim pass."
 }

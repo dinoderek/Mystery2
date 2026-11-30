@@ -35,7 +35,8 @@ Nothing merged between 29 October and 9 November.
 *judges, evals*
 
 - **Problem:** Issue 436's three follow-ups had each been measured on its own
-  branch; nothing had run the whole narration library once all three merged.
+  branch. Jack's lark denial was caught two times in three on one, then every
+  time in one run of the next; nothing had run all three merged.
 - **Detected:** The acceptance check that closes issue 436's follow-ups.
 - **Solution:** Agents ran the library at three samples over both games and
   all four narration judges, and added tests that no file names a deleted

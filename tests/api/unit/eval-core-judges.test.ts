@@ -34,9 +34,9 @@ import { readBlueprint } from "../../../evaluation/runtime/lib/case.ts";
 import { buildJudgeSystemPrompt } from "../../../evaluation/runtime/lib/judges.ts";
 import { SNAPSHOT_ROOT } from "./eval-snapshot-store.ts";
 
-/** The case `judge turn`'s snapshots were replayed on. */
 const ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
 const THIS_FILE = path.relative(ROOT, import.meta.filename);
+/** The case `judge turn`'s snapshots were replayed on. */
 const GREENHOUSE_FILE = "blueprints/clue-graph/greenhouse-prizewinner.json";
 
 const judges = REGISTRY.filter((e): e is JudgeEntry => e.type === "judge");
@@ -116,8 +116,8 @@ describe("registry entries", () => {
     }
   });
 
-  it("names no deleted candidate judge, its files or its scorecard in any tracked file but the diary", () => {
-    const listed = spawnSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  it("names no deleted candidate judge, its files or its scorecard in any file git would show but the diary", () => {
+    const listed = spawnSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
     expect(listed.status, listed.stderr).toBe(0);
     const deleted = /gm_open|gm_broad|cg_open_solver|cg_open_editor|gm-open|gm-broad|cg-open|open-judges/;
     const naming = listed.stdout

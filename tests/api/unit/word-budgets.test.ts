@@ -193,6 +193,12 @@ describe("listMarkdownDocs", () => {
     ]);
   });
 
+  it("leaves out the development diary, which has no budget", () => {
+    fs.writeFileSync(path.join(repo, "docs", "diary.md"), "a long story\n");
+    git("add", "docs/diary.md");
+    expect(listMarkdownDocs(repo).map((doc: { path: string }) => doc.path)).not.toContain("docs/diary.md");
+  });
+
   it("skips a tracked file deleted from the working tree", () => {
     fs.rmSync(path.join(repo, "docs", "a.md"));
     fs.rmSync(path.join(repo, "docs", "untracked.md"));

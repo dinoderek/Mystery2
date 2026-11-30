@@ -54,7 +54,7 @@ clue graph (`docs/clue-graph.md`). Detail: `docs/architecture.md`.
 
 Any non-documentation change finishes with `npm test`; rerun it after any later
 edit. It takes about 20 seconds. Run it in the background into a log named
-after the worktree (a shared name gets overwritten), and read it on completion:
+after the worktree, and read it on completion:
 
 ```bash
 ( npm test; echo "GATE_EXIT=$?" ) > "/tmp/gate-$(basename "$PWD").log" 2>&1
@@ -62,7 +62,7 @@ after the worktree (a shared name gets overwritten), and read it on completion:
 
 Never block on `tail -f` or a `while sleep` loop. Two traps:
 
-- **Check `GATE_EXIT`**, not the task's exit code (the `echo`'s). Piping into
+- **Check `GATE_EXIT`**, not the task's exit code. Piping into
   `tail` masks it too.
 - **Check the `Total` line**, not the last line. `Total ... FAIL` is the verdict.
 
@@ -72,4 +72,5 @@ Final summaries state which gates ran, and why anything was skipped.
 ## Documentation
 
 Each topic has one owning doc: link to it, and update it with the behaviour.
-Operator setup belongs in `QUICKSTART.md`.
+Operator setup belongs in `QUICKSTART.md`. Case, judge, narrator, eval PRs:
+see `docs/diary-guide.md`.

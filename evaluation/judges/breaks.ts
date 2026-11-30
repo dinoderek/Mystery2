@@ -16,7 +16,7 @@ import {
 import type { RawTrace } from "../trace/lib/normalize.ts";
 
 export const NARRATION_BREAKS_DIR = path.join("evaluation", "judges", "breaks");
-const GAME_JUDGES = judgesFor("game", { candidates: true })
+const GAME_JUDGES = judgesFor("game")
   .filter((judge) => judge.id.startsWith("gm_"))
   .map((judge) => judge.id);
 export const NarrationBreakEntrySchema = BreakEntrySchema.omit({

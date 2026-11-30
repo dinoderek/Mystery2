@@ -28,7 +28,7 @@ affecting the result. A turn judge hands its answer schema in
 `evaluation/core/registry.ts` lists the case's check and five judges; each
 judge's question is its brief, `evaluation/dimensions/<id>.md` (underscores
 become hyphens). `--judges` and
-`--no-judges` mark unselected judges skipped; candidates run only when named.
+`--no-judges` mark unselected judges skipped.
 To iterate on a judge, run `judge blueprint` on a saved case and edit its
 files.
 

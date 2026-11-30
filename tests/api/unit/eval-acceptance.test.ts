@@ -7,8 +7,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { COMMANDS } from "../../../evaluation/commands.ts";
 import { runEval } from "../../../evaluation/core/dispatch.ts";
-import { loadJudge } from "../../../evaluation/core/judge-loader.ts";
-import { getJudgeEntry, judgesFor } from "../../../evaluation/core/registry.ts";
 import { readResult } from "../../../evaluation/core/result.ts";
 import { NARRATION_BREAKS_DIR } from "../../../evaluation/judges/breaks.ts";
 
@@ -115,13 +113,8 @@ describe("the evaluation docs", () => {
   });
 });
 
-// The open judges, end to end, on the libraries and registry as they are.
-// What each part already proves on its own fixtures is cited, not repeated:
-// --judge-as's catch rules and rates in eval-judge-as.test.ts, the candidates'
-// schemas and runs in eval-candidate-judges.test.ts, and the scorecard's
-// recommendations and commands in eval-scorecard.test.ts.
-
-const OPEN_JUDGES = ["gm_open", "cg_open_solver", "cg_open_editor"];
+// `--judge-as`, end to end, on the libraries and registry as they are. Its
+// catch rules and rates are proved on fixtures in eval-judge-as.test.ts.
 
 describe("judge breaks --judge-as on judge-stub", () => {
   let dir = "";
@@ -136,7 +129,7 @@ describe("judge breaks --judge-as on judge-stub", () => {
     fs.writeFileSync(config, JSON.stringify({ "game-judge": example["judge-stub"], "blueprint-judge": example["judge-stub"] }));
     const outputRoot = path.join(dir, "out");
     const out: string[] = [];
-    const argv = ["judge", "breaks", "--judge-as", "gm_open", "--samples", "2", "--parallelism", "8", "--config", config, "--output-root", outputRoot, "--quiet"];
+    const argv = ["judge", "breaks", "--judge-as", "gm_fabrication", "--samples", "2", "--parallelism", "8", "--config", config, "--output-root", outputRoot, "--quiet"];
     // The stub passes everything: every entry is missed and every control clean.
     const code = await runEval(argv, { root: ROOT, env: {}, out: (s) => out.push(s), err: (s) => out.push(s) }, COMMANDS);
     expect(code, out.join("\n")).toBe(2);
@@ -152,45 +145,11 @@ describe("judge breaks --judge-as on judge-stub", () => {
     expect(subjects).toEqual(new Set([...entries, ...controls].map((file) => path.basename(file, ".json"))));
     expect(results.every((result) => result.subject.kind === "game")).toBe(true);
     const judged = results.flatMap((result) => result.verdicts.filter((v) => v.tier === "judge" && v.status !== "skipped"));
-    expect(new Set(judged.map((v) => v.id))).toEqual(new Set(["gm_open"]));
+    expect(new Set(judged.map((v) => v.id))).toEqual(new Set(["gm_fabrication"]));
     expect(judged).toHaveLength(results.length);
 
     expect(out.some((line) => line.includes(`breaks: 0/${entries.length} caught (known misses counted); controls: ${controls.length}/${controls.length} clean`))).toBe(true);
     expect(out).toContain("[eval] judge calls, summed call time and reported cost");
-    expect(out.some((line) => new RegExp(`^\\[eval\\] {3}gm_open: ${results.length} calls, .*no cost reported$`).test(line))).toBe(true);
-  });
-});
-
-// eval-candidate-judges.test.ts checks the limit for the open candidates it
-// finds in the registry; this names the three, so dropping one fails here.
-describe("the open candidates", () => {
-  it.each(OPEN_JUDGES)("%s is a registered candidate, its brief and preamble 300 words or fewer together", async (id) => {
-    const entry = getJudgeEntry(id);
-    expect(entry.candidate).toBe(true);
-    for (const subject of entry.subjects) expect(judgesFor(subject).map((judge) => judge.id)).not.toContain(id);
-    const { text, preamble } = await loadJudge(id);
-    expect(preamble, id).toBeTruthy();
-    expect(countWords(`${text}\n${preamble}`)).toBeLessThanOrEqual(300);
-  });
-});
-
-describe("the open-judge scorecard's reproduction", () => {
-  const text = fs.readFileSync(path.join(ROOT, "evaluation/scorecards/open-judges.md"), "utf8");
-  const section = /^## Reproduced on `main`\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(text)?.[1] ?? "";
-
-  it("reruns at --samples 3 on a commit in this branch's history", () => {
-    expect(section, "a '## Reproduced on `main`' section").not.toBe("");
-    expect(section).toContain("`--samples 3`");
-    const commit = /commit `([0-9a-f]{7,40})`/.exec(section)?.[1];
-    expect(commit, "the rerun's commit").toBeDefined();
-    const ancestor = spawnSync("git", ["merge-base", "--is-ancestor", commit!, "HEAD"], { cwd: ROOT });
-    expect(ancestor.status, `${commit} is in HEAD's history`).toBe(0);
-  });
-
-  // Each candidate's recommendation itself is checked in eval-scorecard.test.ts.
-  it.each(OPEN_JUDGES)("says whether the rerun overturns %s's recommendation", (id) => {
-    const lines = section.split("\n").filter((line) => line.startsWith(`- \`${id}\`: `));
-    expect(lines, id).toHaveLength(1);
-    expect(lines[0]).toMatch(/^- `[a-z_]+`: (stands|overturned)\b/);
+    expect(out.some((line) => new RegExp(`^\\[eval\\] {3}gm_fabrication: ${results.length} calls, .*no cost reported$`).test(line))).toBe(true);
   });
 });

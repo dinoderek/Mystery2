@@ -24,11 +24,7 @@ Four narrow judges, not one "blueprint adherence" judge
 (`docs/evaluation-pipeline.md`), each stating its
 boundaries so no defect is reported twice. The preamble
 (`prompts/judge-system.md`) states the clue graph's rules once
-([`docs/clue-graph.md`](../../docs/clue-graph.md)); each brief adds its own,
-and the candidate `gm_broad` holds them all, one section per finding kind.
-The open candidates `gm_open`, `cg_open_solver` and `cg_open_editor` (case
-judges) each have their own short preamble and a free-text `kind`
-([scorecard](../scorecards/open-judges.md)).
+([`docs/clue-graph.md`](../../docs/clue-graph.md)); each brief adds its own.
 Each judge must keep catching the known faults in the narration break library,
 [`breaks/README.md`](breaks/README.md).
 

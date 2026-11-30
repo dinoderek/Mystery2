@@ -59,31 +59,23 @@ const CASE_JUDGES = [
   "cg_character_knowledge",
   "cg_step_sense",
 ];
-/** The open case candidates, named on `judge blueprint` apart from the case judges. */
-const CASE_CANDIDATES = ["cg_open_solver", "cg_open_editor"];
 const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler"];
-// Candidates run only when named, so each harness runs them apart from its default battery.
-const GM_CANDIDATES = ["gm_broad", "gm_open"];
-/** Every game-master judge, the candidate included, is kept for a clue-graph game. */
-const GRAPH_JUDGES = [...GM_JUDGES, ...GM_CANDIDATES];
 const PERSONAS = listPersonas() as string[];
 
 const PROMPT_IDS = [
   "runtime-clue-graph.age_appropriate",
   ...PERSONAS.map((persona) => `investigator.${persona}`),
-  ...GRAPH_JUDGES.flatMap((id) => [`trace-clue-graph.${id}`, `runtime-clue-graph.${id}`]),
+  ...GM_JUDGES.flatMap((id) => [`trace-clue-graph.${id}`, `runtime-clue-graph.${id}`]),
   "runtime-clue-graph-accusation.gm_spoiler",
   "runtime-clue-graph-accusation.report",
   "runtime-clue-graph-accusation.reply",
-  ...[...CASE_JUDGES, ...CASE_CANDIDATES].map((id) => `blueprint.${id}`),
+  ...CASE_JUDGES.map((id) => `blueprint.${id}`),
 ];
 const VERDICT_NAMES = [
   "trace-clue-graph",
   "runtime-clue-graph",
   "playtest-judging",
-  "candidates",
   "blueprint-clue-graph",
-  "blueprint-candidates",
   "runtime-clue-graph-accusation",
 ];
 
@@ -304,7 +296,7 @@ async function runClueGraphHarnesses(answersFile: string) {
   );
   const outputRoot = path.join(dir, "out");
   const result = await runForResult(
-    ["dev", "eval", "judge", "game", traceFile, "--judges", GRAPH_JUDGES.join(","), "--config", config, "--output-root", outputRoot, "--quiet"],
+    ["dev", "eval", "judge", "game", traceFile, "--judges", GM_JUDGES.join(","), "--config", config, "--output-root", outputRoot, "--quiet"],
     outputRoot,
   );
   const reconstruction = JSON.parse(
@@ -321,11 +313,11 @@ async function runClueGraphHarnesses(answersFile: string) {
   // Two failing judges is a verdict (2); anything else means the run broke.
   verdicts.set(
     "runtime-clue-graph",
-    await runTurnCase(answersFile, "runtime-clue-graph", ["flesch", "age_appropriate_turn", ...GRAPH_JUDGES], 2, {
+    await runTurnCase(answersFile, "runtime-clue-graph", ["flesch", "age_appropriate_turn", ...GM_JUDGES], 2, {
       captureDir: path.join(scratch, "captured-graph-runtime"),
     }),
   );
-  for (const id of GRAPH_JUDGES) {
+  for (const id of GM_JUDGES) {
     prompts.set(`trace-clue-graph.${id}`, capturedPrompt(`trace.${id}`, "captured-graph-trace"));
     prompts.set(`runtime-clue-graph.${id}`, capturedPrompt(`runtime.${id}`, "captured-graph-runtime"));
   }
@@ -376,11 +368,10 @@ async function runClueGraphAccusation(answersFile: string) {
 }
 
 /**
- * `judge blueprint` on the greenhouse case, once as it runs by default (its
- * check and the case judges) and once naming the open candidates, which run
- * only when named. `verdictName` is the verdict set it is stored as.
+ * `judge blueprint` on the greenhouse case, as it runs by default (its check
+ * and the case judges). `verdictName` is the verdict set it is stored as.
  */
-async function runClueGraphBlueprint(answersFile: string, verdictName: string, judges: string[], named: string[] = []) {
+async function runClueGraphBlueprint(answersFile: string, verdictName: string, judges: string[]) {
   const dir = path.join(scratch, verdictName);
   const caseFile = path.join(dir, "greenhouse-prizewinner.json");
   const config = path.join(dir, "config.json");
@@ -391,9 +382,8 @@ async function runClueGraphBlueprint(answersFile: string, verdictName: string, j
     JSON.stringify({ "blueprint-judge": stubBinding(answersFile, "blueprint.{id}", path.join(scratch, "captured-case")) }),
   );
   const outputRoot = path.join(dir, "out");
-  const selection = named.length > 0 ? ["--judges", named.join(",")] : [];
   const result = (await runForResult(
-    ["dev", "eval", "judge", "blueprint", caseFile, ...selection, "--config", config, "--output-root", outputRoot, "--quiet"],
+    ["dev", "eval", "judge", "blueprint", caseFile, "--config", config, "--output-root", outputRoot, "--quiet"],
     outputRoot,
   )) as Result;
   verdicts.set(verdictName, {
@@ -408,33 +398,6 @@ async function runClueGraphBlueprint(answersFile: string, verdictName: string, j
     run_error: result.run_error,
   });
   for (const id of judges) prompts.set(`blueprint.${id}`, capturedPrompt(`blueprint.${id}`, "captured-case"));
-}
-
-/** A judge's verdict as the candidate snapshot records it: what it reached and from which findings. */
-function candidateVerdict(verdict: Json) {
-  return { id: verdict.id, status: verdict.status, findings: verdict.findings ?? null, details: verdict.details ?? null };
-}
-
-/**
- * The candidates, each named on its harness's command: on the trace and on a
- * turn. Their prompts are the clue-graph battery's.
- */
-async function runCandidates(answersFile: string) {
-  const dir = path.join(scratch, "candidates");
-  const traceFile = path.join(dir, "trace.json");
-  const config = path.join(dir, "config.json");
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(traceFile, JSON.stringify(makeClueGraphRawTrace()));
-  fs.writeFileSync(config, JSON.stringify({ "game-judge": stubBinding(answersFile, "trace.{id}") }));
-
-  const traceOut = path.join(dir, "trace-out");
-  const trace = await runForResult(
-    ["dev", "eval", "judge", "game", traceFile, "--judges", GM_CANDIDATES.join(","), "--config", config, "--output-root", traceOut, "--quiet"],
-    traceOut,
-  );
-  const runtime = await runTurnCase(answersFile, "candidates-runtime", GM_CANDIDATES, 0);
-  const judged = (result: Json) => result.verdicts.filter((verdict: Json) => verdict.tier === "judge").map(candidateVerdict);
-  verdicts.set("candidates", { trace: judged(trace), runtime: runtime.judges });
 }
 
 async function runPlaytestJudging(answersFile: string) {
@@ -527,11 +490,9 @@ beforeAll(async () => {
 
   await Promise.all([
     runPlaytestJudging(answersFile),
-    runCandidates(answersFile),
     runClueGraphHarnesses(answersFile),
     runClueGraphAccusation(answersFile),
     runClueGraphBlueprint(answersFile, "blueprint-clue-graph", CASE_JUDGES),
-    runClueGraphBlueprint(answersFile, "blueprint-candidates", CASE_CANDIDATES, CASE_CANDIDATES),
   ]);
   await composeInvestigatorPrompts();
   snapshot = promptSnapshot(prompts);
@@ -579,7 +540,7 @@ describe("evaluation verdict snapshots", () => {
 
 /** Each game-master judge's prompt as each harness sent it: the trace's, the replayed turn's and the failed accusation's. */
 const SENT_TO_GM: [string, string][] = [
-  ...GRAPH_JUDGES.flatMap((id): [string, string][] => [[`trace-clue-graph.${id}`, id], [`runtime-clue-graph.${id}`, id]]),
+  ...GM_JUDGES.flatMap((id): [string, string][] => [[`trace-clue-graph.${id}`, id], [`runtime-clue-graph.${id}`, id]]),
   ["runtime-clue-graph-accusation.gm_spoiler", "gm_spoiler"],
 ];
 const RETIRED_SUBJECT_FIELDS = ["recorded_use", "revealed_off_script"];
@@ -597,10 +558,7 @@ describe("what the game-master judges are sent", () => {
     return parts;
   }
 
-  // An open candidate's preamble explains the subject's format and no rules, so it states none of them.
-  const OPEN_GM = new Set(["gm_open"]);
-
-  it.each(SENT_TO_GM.filter(([, id]) => !OPEN_GM.has(id)))("%s states the clue-graph rules and none of the retired format's", async (key, id) => {
+  it.each(SENT_TO_GM)("%s states the clue-graph rules and none of the retired format's", async (key, id) => {
     const { system } = sent(key);
     const definition = await loadJudge(id);
     const head = `${definition.preamble}\n\n---\n\n`;
@@ -611,13 +569,6 @@ describe("what the game-master judges are sent", () => {
     const own = PROMPT_RULES[path.relative(REPO_ROOT, definition.filePath ?? "")] ?? [];
     expect(own.length).toBeGreaterThan(0);
     expect(own.filter((rule) => !RULES[rule].test(brief))).toEqual([]);
-    expect(RETIRED.filter((term) => term.test(system)).map(String)).toEqual([]);
-  });
-
-  it.each(SENT_TO_GM.filter(([, id]) => OPEN_GM.has(id)))("%s starts with its own preamble and brief, and names no retired field or rule", async (key, id) => {
-    const { system } = sent(key);
-    const definition = await loadJudge(id);
-    expect(system.startsWith(`${definition.preamble}\n\n---\n\n${definition.text}`)).toBe(true);
     expect(RETIRED.filter((term) => term.test(system)).map(String)).toEqual([]);
   });
 
@@ -639,23 +590,6 @@ describe("what the game-master judges are sent", () => {
       expect(RETIRED_SUBJECT_FIELDS.filter((field) => field in turn), `turn ${turn.sequence}`).toEqual([]);
     }
     expect(user).not.toMatch(/format_guidance|recorded_use|revealed_off_script/);
-  });
-});
-
-// What the open case candidates are sent, held apart from the stored bytes:
-// each its own short preamble, never the case judges', and the player's view
-// only for the solver.
-describe("what the open case candidates are sent", () => {
-  it.each(CASE_CANDIDATES)("%s is its brief on its own preamble, sent the case", async (id) => {
-    const parts = prompts.get(`blueprint.${id}`);
-    if (!parts) throw new Error(`blueprint.${id} was not composed`);
-    const definition = await loadJudge(id);
-    expect(definition.entry.prompt).toMatchObject({ preamble: `evaluation/prompts/${id.replaceAll("_", "-")}-system.md` });
-    expect(parts.system.startsWith(`${definition.preamble}\n\n---\n\n${definition.text}`)).toBe(true);
-    expect(parts.system).not.toContain("Clue-graph case evaluator");
-    const message = JSON.parse(parts.user);
-    expect(Object.keys(message)).toEqual(["dimension_id", "context", "case", ...(id === "cg_open_solver" ? ["player_view"] : [])]);
-    expect(message.case).toEqual(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "blueprints", "clue-graph", "greenhouse-prizewinner.json"), "utf8")));
   });
 });
 

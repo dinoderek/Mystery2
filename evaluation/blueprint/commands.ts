@@ -59,7 +59,7 @@ export function parseSelection(values: Record<string, OptionValue>): JudgeSelect
   }
   if (named === undefined) return "all";
   const ids = named.split(",").map((id) => id.trim()).filter(Boolean);
-  const known = judgesFor("blueprint", { candidates: true }).map((entry) => entry.id);
+  const known = judgesFor("blueprint").map((entry) => entry.id);
   const unknown = ids.filter((id) => !known.includes(id));
   if (ids.length === 0 || unknown.length > 0) {
     throw new UsageError(`--judges needs judge ids from: ${known.join(", ")}${unknown.length > 0 ? ` (got ${unknown.join(", ")})` : ""}`);

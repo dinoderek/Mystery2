@@ -81,15 +81,13 @@ workspace records everything the agent saw. The generator's is described in
 ## Judges
 
 `evaluation/core/registry.ts` lists every check and judge once, with the subject
-kind each applies to (`blueprint`, `game`, `turn`). A
-`candidate` judge runs only when named.
+kind each applies to (`blueprint`, `game`, `turn`).
 
 A case judge is two files and a registry entry. The brief,
 `evaluation/dimensions/<id>.md` (underscores become hyphens), asks its
 questions. The Zod schema, `<id>.schema.ts`, is appended as JSON Schema and
 validates the answer; it wins over the brief. The entry gives the verdict
-rule, `idChecks` (the case ids the answer may cite) and, for a candidate, its
-own preamble.
+rule, `idChecks` (the case ids the answer may cite).
 
 ## Deliberately not done yet
 

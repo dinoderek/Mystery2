@@ -258,13 +258,13 @@ describe("a record built from a run folder", () => {
 
 describe("call roles", () => {
   it("names a turn's production call the narrator's, and a game's the narrator's on the server binding, else the investigator's", () => {
-    const turn = result({ kind: "turn", id: "case-1" }, [judged("gm_broad", "pass", { call: modelCall("turn-judge", "sonnet") })], {
+    const turn = result({ kind: "turn", id: "case-1" }, [judged("gm_fabrication", "pass", { call: modelCall("turn-judge", "sonnet") })], {
       production: { calls: [modelCall("narrator-claude", "haiku")] },
     });
     const game = result({ kind: "game", id: "g-1" }, [], {
       production: { calls: [modelCall("investigator", "sonnet"), modelCall("server", "claude-haiku")] },
     });
-    const record = buildRecord({ result_version: RESULT_SCHEMA_VERSION, run: runInfo({ judge_versions: { gm_broad: 7 } }), exit_code: 0, results: [turn, game] }, "local");
+    const record = buildRecord({ result_version: RESULT_SCHEMA_VERSION, run: runInfo({ judge_versions: { gm_fabrication: 7 } }), exit_code: 0, results: [turn, game] }, "local");
 
     expect(record.calls.map((call) => [call.subject, call.role, call.binding, call.judge_version])).toEqual([
       [0, "narrator", "narrator-claude", null],

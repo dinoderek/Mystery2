@@ -49,9 +49,8 @@ const greenhouse = story("greenhouse-prizewinner");
 const dragon = story("dragon-crown");
 
 describe("which blueprints get the clue-graph judges", () => {
-  it("gives a case its own check and five judges, and nothing else unless a candidate is named", () => {
+  it("gives a case its own check and five judges, and nothing else", () => {
     expect(judgesFor("blueprint").map((j) => j.id)).toEqual(CASE_JUDGES);
-    expect(judgesFor("blueprint", { candidates: true }).map((j) => j.id)).toEqual([...CASE_JUDGES, "cg_open_solver", "cg_open_editor"]);
     expect(checksFor("blueprint").map((c) => c.id)).toEqual(["clue_graph_valid"]);
   });
 

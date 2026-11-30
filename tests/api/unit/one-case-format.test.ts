@@ -194,7 +194,7 @@ describe("the retired formats", () => {
 });
 
 describe("evaluation", () => {
-  it("registers the clue-graph check, the five clue-graph judges, the game and turn judges and the candidates, and nothing else", () => {
+  it("registers the clue-graph check, the five clue-graph judges, and the game and turn judges, and nothing else", () => {
     expect(REGISTRY.map((entry) => entry.id)).toEqual([
       "clue_graph_valid",
       "cg_soundness",
@@ -210,10 +210,6 @@ describe("evaluation", () => {
       "gm_spoiler",
       "flesch",
       "age_appropriate_turn",
-      "gm_broad",
-      "gm_open",
-      "cg_open_solver",
-      "cg_open_editor",
     ]);
   });
 

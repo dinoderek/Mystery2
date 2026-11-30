@@ -12,9 +12,6 @@
  * and runs them. Adding a check or a judge is adding an entry here, and the
  * files it names. Paths are relative to the repository root.
  *
- * A judge marked `candidate` is outside the default battery: it runs only
- * when a run names it, and a run that does not name it records nothing for it.
- *
  * A blueprint subject is a clue-graph case (`docs/clue-graph.md`).
  */
 
@@ -90,8 +87,6 @@ export interface JudgeEntry {
   context?: Readonly<Record<string, unknown>>;
   /** Case ids the answer may cite, declared here and read by the validator. */
   idChecks?: readonly IdCheck[];
-  /** Outside the default battery: runs only when named. */
-  candidate?: true;
   /** Set on a judge of a clue-graph case; its version's hash covers it. */
   format?: "clue_graph";
   /** A clue-graph judge also sent the player's view of the case (`evaluation/blueprint/player-view.ts`). */
@@ -112,7 +107,6 @@ const JUDGES = "evaluation/judges";
 const PROMPTS = "evaluation/prompts";
 const CLUE_GRAPH_PREAMBLE = `${PROMPTS}/clue-graph-judge-system.md`;
 const GAME_MASTER_PREAMBLE = "evaluation/judges/prompts/judge-system.md";
-const OPEN_GAME_MASTER_PREAMBLE = "evaluation/judges/prompts/gm-open-system.md";
 
 /** The game-master judges grade a played game and a single turn the same way. */
 function gameMasterJudge(id: string): JudgeEntry {
@@ -132,34 +126,11 @@ function gameMasterJudge(id: string): JudgeEntry {
   };
 }
 
-/**
- * A candidate judge: a broad alternative to judges of the default battery,
- * with its brief and schema beside theirs and the preamble it is given. It
- * fails on any `major` finding.
- */
-function candidateJudge(id: string, subjects: readonly SubjectKind[], preamble: string): JudgeEntry {
-  const slug = id.replaceAll("_", "-");
-  return {
-    type: "judge",
-    id,
-    subjects,
-    prompt: {
-      kind: "files",
-      brief: `${JUDGES}/${slug}.md`,
-      schema: `${JUDGES}/${slug}.schema.ts`,
-      preamble,
-    },
-    verdict: "major_findings",
-    candidate: true,
-    turnCase: "system_prompt",
-  };
-}
-
-/** What sets one clue-graph judge apart: its id checks, the player's view, and, for a candidate, the flag and its own preamble. */
-type ClueGraphOptions = Pick<JudgeEntry, "idChecks" | "playerView" | "candidate"> & { preamble?: string };
+/** What sets one clue-graph judge apart: its id checks and the player's view. */
+type ClueGraphOptions = Pick<JudgeEntry, "idChecks" | "playerView">;
 
 /** A judge of a clue-graph case: each finding is `major` or `minor`, and it fails on a major one. */
-function clueGraphJudge(id: string, { preamble = CLUE_GRAPH_PREAMBLE, ...extra }: ClueGraphOptions = {}): JudgeEntry {
+function clueGraphJudge(id: string, extra: ClueGraphOptions = {}): JudgeEntry {
   const slug = id.replaceAll("_", "-");
   return {
     type: "judge",
@@ -169,22 +140,12 @@ function clueGraphJudge(id: string, { preamble = CLUE_GRAPH_PREAMBLE, ...extra }
       kind: "files",
       brief: `${DIMENSIONS}/${slug}.md`,
       schema: `${DIMENSIONS}/${slug}.schema.ts`,
-      preamble,
+      preamble: CLUE_GRAPH_PREAMBLE,
     },
     verdict: "major_findings",
     format: "clue_graph",
     ...extra,
   };
-}
-
-/** An open clue-graph candidate: a stance, not a checklist, on its own preamble beside the battery's. */
-function openClueGraphJudge(id: string, extra: Pick<JudgeEntry, "playerView"> = {}): JudgeEntry {
-  return clueGraphJudge(id, {
-    candidate: true,
-    preamble: `${PROMPTS}/${id.replaceAll("_", "-")}-system.md`,
-    idChecks: [CASE_FINDING_IDS],
-    ...extra,
-  });
 }
 
 function gameCheck(id: string, context?: Readonly<Record<string, unknown>>): CheckEntry {
@@ -289,11 +250,6 @@ export const REGISTRY: readonly RegistryEntry[] = [
     prompt: { kind: "built", builder: "turn_age", source: "evaluation/core/judge-prompt.ts" },
     verdict: "stated",
   },
-
-  candidateJudge("gm_broad", ["game", "turn"], GAME_MASTER_PREAMBLE),
-  candidateJudge("gm_open", ["game", "turn"], OPEN_GAME_MASTER_PREAMBLE),
-  openClueGraphJudge("cg_open_solver", { playerView: true }),
-  openClueGraphJudge("cg_open_editor"),
 ];
 
 export function isSubjectKind(value: unknown): value is SubjectKind {
@@ -320,9 +276,9 @@ export function getJudgeEntry(id: string): JudgeEntry {
   return entry;
 }
 
-/** The judges that apply to a subject kind, in registry order: the default battery, or with `candidates` also every candidate, which is what a run may name. */
-export function judgesFor(subject: SubjectKind, { candidates = false }: { candidates?: boolean } = {}): JudgeEntry[] {
-  return REGISTRY.filter((e): e is JudgeEntry => e.type === "judge" && e.subjects.includes(subject) && (candidates || e.candidate !== true));
+/** The judges that apply to a subject kind, in registry order: the default battery. */
+export function judgesFor(subject: SubjectKind): JudgeEntry[] {
+  return REGISTRY.filter((e): e is JudgeEntry => e.type === "judge" && e.subjects.includes(subject));
 }
 
 /** The checks that apply to a subject kind, in registry order. */

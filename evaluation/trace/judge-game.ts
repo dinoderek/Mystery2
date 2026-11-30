@@ -100,7 +100,7 @@ const HELP = formatHelp({
     ["--bundle <folder>", "every game in <folder>/game.db, with <folder>/ai-calls.jsonl as the call log when present"],
     ["--since <date>", "every game in --database started on or after YYYY-MM-DD (UTC) or a full timestamp"],
     ["--concurrency <n>", `games judged at once; a batch only (default: ${DEFAULT_CONCURRENCY})`],
-    ["--judges <id,id>", "run only these judges, or candidate judges, which run only when named; the rest are skipped"],
+    ["--judges <id,id>", "run only these judges; the rest are skipped"],
     ["--no-judges", "run the mechanical checks only; no model is called"],
     ["--quiet", "no live progress while the judges run"],
     ["--parent-run <id>", "the run this one grades games for, recorded as parent_run (set by play --judge and by a batch)"],
@@ -118,8 +118,6 @@ function parentRunOf(values: Record<string, OptionValue>): string | null {
 /** The judges this run asks, from `--judges` and `--no-judges`, and the reason for those it leaves out. */
 function selectJudges(values: Record<string, OptionValue>): { run: JudgeEntry[]; leftOut: Map<string, string> } {
   const all = judgesFor("game");
-  // A candidate may be named, but one that is not is left out of the result, not skipped.
-  const nameable = judgesFor("game", { candidates: true });
   const leftOut = new Map<string, string>();
   if (values["no-judges"] === true) {
     if (values.judges !== undefined) throw new UsageError("--judges and --no-judges contradict each other");
@@ -128,15 +126,15 @@ function selectJudges(values: Record<string, OptionValue>): { run: JudgeEntry[];
   }
   if (typeof values.judges !== "string") return { run: all, leftOut };
   const wanted = values.judges.split(",").map((id) => id.trim()).filter(Boolean);
-  const unknown = wanted.filter((id) => !nameable.some((entry) => entry.id === id));
+  const unknown = wanted.filter((id) => !all.some((entry) => entry.id === id));
   if (wanted.length === 0 || unknown.length > 0) {
     throw new UsageError(
-      `--judges takes game judge ids from: ${nameable.map((entry) => entry.id).join(", ")}` +
+      `--judges takes game judge ids from: ${all.map((entry) => entry.id).join(", ")}` +
         (unknown.length > 0 ? ` (not: ${unknown.join(", ")})` : ""),
     );
   }
   for (const entry of all) if (!wanted.includes(entry.id)) leftOut.set(entry.id, "not named by --judges");
-  return { run: nameable.filter((entry) => wanted.includes(entry.id)), leftOut };
+  return { run: all.filter((entry) => wanted.includes(entry.id)), leftOut };
 }
 
 interface StageTiming {

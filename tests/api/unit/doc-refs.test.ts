@@ -94,7 +94,7 @@ describe("isCheckedDoc", () => {
       "evaluation/generator-harness/template/CLAUDE.md",
       "evaluation/judge-harness/template/README.md",
       "evaluation/generator-harness/template/AGENTS.md",
-      "evaluation/judges/gm-broad.md",
+      "evaluation/judges/gm-fabrication.md",
       "web/QUICKSTART.md",
     ]) {
       expect(isCheckedDoc(file), file).toBe(false);

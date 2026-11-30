@@ -4,7 +4,7 @@
 //
 // Each prompt file states the clue-graph rules it judges by
 // (`docs/clue-graph.md`), naming the case's fields, and none of the retired
-// format's. The preamble carries the shared model; `gm_broad` holds every rule.
+// format's. The preamble carries the shared model.
 export const RULES: Record<string, RegExp> = {
   "gates with after": /`after`/,
   "gates with use": /`use`/,
@@ -23,7 +23,6 @@ export const RULES: Record<string, RegExp> = {
 export const EVERY_RULE = Object.keys(RULES);
 export const PROMPT_RULES: Record<string, readonly string[]> = {
   "evaluation/judges/prompts/judge-system.md": EVERY_RULE,
-  "evaluation/judges/gm-broad.md": EVERY_RULE,
   "evaluation/judges/gm-roleplay.md": ["gates with use", "physical gates", "bluffs", "tells", "statements taken back", "knows"],
   "evaluation/judges/gm-clue-discipline.md": [
     "gates with after",

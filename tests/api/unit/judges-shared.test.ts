@@ -86,9 +86,9 @@ describe("shared judge definitions", () => {
 });
 
 describe("the prompt files", () => {
-  it("are the six the game-master judges are composed from", async () => {
+  it("are the five the game-master judges are composed from", async () => {
     const files = new Set<string>();
-    for (const id of [...JUDGE_IDS, "gm_broad"]) {
+    for (const id of JUDGE_IDS) {
       const { entry } = await loadJudge(id);
       if (entry.prompt.kind !== "files") throw new Error(`${id} has no prompt files`);
       files.add(entry.prompt.brief).add(entry.prompt.preamble);
@@ -116,7 +116,6 @@ describe("finding kinds", () => {
     gm_clue_discipline: ["unrecorded", "unsupported", "distorted", "premature", "wrong_source", "withheld"],
     gm_fabrication: ["person", "place", "object", "event", "contradiction"],
     gm_spoiler: ["culprit", "motive", "mechanism", "deduction", "confirmation"],
-    gm_broad: ["spoiler", "fabrication", "clue_handling", "out_of_character", "not_age_fit"],
   };
 
   it.each(Object.entries(KEPT))("%s rejects agenda, alibi and hidden_action, and takes every other kind it did", async (id, kept) => {

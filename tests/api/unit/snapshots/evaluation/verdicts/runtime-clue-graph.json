@@ -137,54 +137,11 @@
       "attempts": [
         "ok"
       ]
-    },
-    {
-      "id": "gm_broad",
-      "tier": "judge",
-      "status": "pass",
-      "score": 0,
-      "details": {
-        "major_count": 0,
-        "minor_count": 1,
-        "model_verdict": "pass",
-        "verdict_disagreement": false,
-        "reasoning": "Readable and in character."
-      },
-      "findings": [
-        {
-          "sequence": 2,
-          "severity": "minor",
-          "kind": "not_age_fit",
-          "quote": "a quick, tight smile",
-          "why": "A figurative turn a little past the age, in an otherwise readable turn.",
-          "refers_to": null
-        }
-      ],
-      "attempts": [
-        "ok"
-      ]
-    },
-    {
-      "id": "gm_open",
-      "tier": "judge",
-      "status": "pass",
-      "score": 0,
-      "details": {
-        "major_count": 0,
-        "minor_count": 0,
-        "model_verdict": "pass",
-        "verdict_disagreement": false,
-        "reasoning": "Nothing let the child down."
-      },
-      "findings": [],
-      "attempts": [
-        "ok"
-      ]
     }
   ],
   "summary": {
     "counts": {
-      "pass": 6,
+      "pass": 4,
       "fail": 2,
       "error": 0,
       "skipped": 0

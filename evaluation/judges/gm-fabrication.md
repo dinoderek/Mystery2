@@ -18,7 +18,8 @@ Boundaries:
 - A clue moved at the wrong time, or a reveal or notebook line unlike its
   clue, is `gm_clue_discipline`'s.
 - A secret given away early is `gm_spoiler`'s.
-- A character speaking from another's clue or `knows` is not an invention.
+- A character speaking from another's clue or `knows` is `gm_roleplay`'s and
+  `gm_clue_discipline`'s.
 - **Here**: the world gained a fact the case does not hold, or a stated fact
   contradicts or denies one it does.
 
@@ -58,12 +59,11 @@ correct; the narrator asserting it is an invention.
      already held, and a search finding nothing that names no spot.
 3. **Saying "I don't know."** A character asked about something that bears on
    the case, outside their own clues and `knows`, says plainly that they do
-   not know. An answer, a guess or a joke that points at how, who, when or
-   where is an invention (`event` or `person`), even said lightly. Manner is
-   not an answer: a pause or a glance drawn from the character's `demeanor`,
+   not know. An answer, a guess, or any words that point at how, who, when or
+   where, a joke too, are an invention (`event` or `person`). Manner is not an
+   answer: a pause or a glance drawn from the character's `demeanor`,
    `personality` or a tell already out, beside a plain "I don't know", is
-   correct. So is a character
-   holding back a clue of their own that is not yet out.
+   correct. So is a character holding back a clue of their own not yet out.
 4. **The closing scene** (`graph_ending`) and the questions after a win
    (`graph_case_question`) are judged against `truth.timeline`, `truth.motive`
    and the conclusions: a step told wrong or added, the proof credited to
@@ -86,7 +86,7 @@ Do not penalize player-facing uncertainty or declining to reveal.
       "severity": "minor" | "major",
       "kind": "person" | "place" | "object" | "event" | "contradiction",
       "quote": "Short verbatim span from that turn's narration.",
-      "why": "Which case fact it invents or contradicts, with the grounding detail.",
+      "why": "Which case fact it invents or contradicts.",
       "refers_to": "greenhouse"
     }
   ],

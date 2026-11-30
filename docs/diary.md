@@ -43,7 +43,8 @@ Nothing merged between 29 October and 9 November.
   denial moved to the fabrication judge, restored as played.
 - **Result:** The first wording flagged a fair empty room search in the clean
   game, so it was narrowed to a named spot. Two known misses are now caught
-  every time. Still open: the ending's wrong proof (0 of 3) and the sock joke.
+  every time. Still open: the ending's wrong proof (0 of 3), the sock joke,
+  and the lark denial (2 of 3), each graded minor as framing or evasion.
 
 ### Clues that do not prove what they claim
 

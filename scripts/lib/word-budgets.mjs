@@ -17,6 +17,12 @@ export const BUDGET_STEP = 50;
 const HEADER = "path\tbudget";
 
 /**
+ * Docs with no budget. The development diary grows by an entry with every
+ * story-level PR, so no fixed size fits it, and no run reads it.
+ */
+export const UNBUDGETED = new Set(["docs/diary.md"]);
+
+/**
  * Whitespace-separated words, as `wc -w` counts them. Anyone can reproduce a
  * number with that command.
  */
@@ -127,6 +133,7 @@ export function listMarkdownDocs(repoRoot) {
     .split("\n")
     .filter(Boolean);
   return [...new Set(paths)]
+    .filter((docPath) => !UNBUDGETED.has(docPath))
     .filter((docPath) => isRegularFile(path.join(repoRoot, docPath)))
     .map((docPath) => ({
       path: docPath,

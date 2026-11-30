@@ -49,7 +49,7 @@ file or path, untracked included, names a retired case format.
   paths and harness templates are skipped.
 - `check:word-budgets` fails when a Markdown file is over its row in
   `docs/word-budgets.tsv`, has no row, or a row names a missing file. Every
-  `.md` counts, by `wc -w`.
+  `.md` but `docs/diary.md` counts, by `wc -w`.
   Symlinks such as `CLAUDE.md` answer to their target's row. Budgets sit at
   each count rounded up to 50; raising one is the operator's decision.
 

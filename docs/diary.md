@@ -1,0 +1,300 @@
+# Development diary
+
+How the cases, judges, narrator and evals changed. Newest first. "Operator" is
+the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md).
+
+| Dates | Topic | Threads |
+|---|---|---|
+| 28-29 Nov | [Clues that do not prove what they claim](#clues-that-do-not-prove-what-they-claim) | blueprints, judges, evals |
+| 28-29 Nov | [Characters who know their world](#characters-who-know-their-world) | blueprints, judges, narrator |
+| 28 Nov | [An accusation you can argue](#an-accusation-you-can-argue) | judges, narrator |
+| 25-26 Nov | [Playtest recording and the reader's age](#playtest-recording-and-the-readers-age) | narrator, evals |
+| 23-25 Nov | [Narrator grounding experiment](#narrator-grounding-experiment) | narrator, evals |
+| 23-25 Nov | [Turn judges rewritten for the clue graph](#turn-judges-rewritten-for-the-clue-graph) | judges, evals |
+| 22-23 Nov | [Three accusations](#three-accusations) | narrator, evals |
+| 22-23 Nov | [Generated clue-graph cases](#generated-clue-graph-cases) | blueprints, judges, narrator |
+| 21 Nov | [The clue graph](#the-clue-graph) | blueprints, narrator, evals |
+| 20-21 Nov | [Withheld clues](#withheld-clues) | narrator, evals |
+| 19-20 Nov | [Hidden spots leaked](#hidden-spots-leaked) | blueprints, judges |
+| 19-20 Nov | [Generator repair loop](#generator-repair-loop) | blueprints, judges |
+| 18-19 Nov | [Barnaby contradicts himself](#barnaby-contradicts-himself) | blueprints, judges, narrator |
+| 15-18 Nov | [A truth set, labelled by hand](#a-truth-set-labelled-by-hand) | judges, evals |
+| 9-14 Nov | [One evaluation core](#one-evaluation-core) | judges, evals |
+
+Nothing merged between 29 October and 9 November.
+
+---
+
+## 28-29 Nov
+
+### Clues that do not prove what they claim
+
+*blueprints, judges, evals*
+
+- **Problem:** In The Midnight Train, café crumbs and "a dusty footprint with
+  three claw marks at the toe, like a dinosaur slipper" were meant to break
+  Jack's alibi, but nothing dated them to the night. All five case judges passed.
+- **Detected:** Midnight Train playtest notes.
+- **Solution:** Agents rewrote the judges' rule: evidence proves only what it
+  shows. Operator ruled that an asserted time dates nothing. Agents built break
+  libraries: case copies with one known fault each, kept as regression tests.
+- **Result:** 37 of 40 faults caught at three samples. Still open: two shipped
+  cases (The Stopped Clock, The Missing Blue Rosette) open a gate on a clue that
+  does not break the lie. Isolated faults in clean games are often missed.
+
+### Characters who know their world
+
+*blueprints, judges, narrator*
+
+- **Problem:** Characters felt robotic. The guard ended seven of eleven replies
+  with "Ask me something else, and I'll tell you what I can". He knew two facts.
+- **Detected:** Midnight Train playtest notes.
+- **Solution:** Agents gave each character 8-12 facts and a judge for them. The
+  narrator may invent harmless details (lore) and must repeat them consistently.
+  The plain "I don't know" rule was dropped.
+- **Result:** Fabrications first rose (1.20 to 1.40 a game). Operator ruled
+  "Tighten": invented detail never touches anything the case names. Then 0.73.
+  Still open: clue-discipline majors creeping up.
+
+### An accusation you can argue
+
+*judges, narrator*
+
+- **Problem:** `accuse oscar` was judged at once with no chance to argue. The
+  time limit made no sense to a child. The ending opened "The Silver Lark was
+  never broken", which nobody had claimed.
+- **Detected:** Midnight Train playtest notes.
+- **Solution:** Agents made the accusation a conversation with the judge, removed
+  the time limit, and rewrote the ending to explain the case and take questions.
+- **Result:** A loss no longer reveals the answer, so a case can be replayed.
+  Still open: judges miss an ending that tells the case wrong.
+
+Also:
+- Agents tried three open-ended judges against the specialised ones. None met
+  the replacement rule; one caught two faults the fabrication judge missed.
+- Cost: agents put the case in the turn judges' cached system prompt. A judge
+  call costs about 70% less, verdicts unchanged.
+
+[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#438](https://github.com/dinoderek/Mystery2/pull/438),
+[#436](https://github.com/dinoderek/Mystery2/issues/436)
+
+## 25-26 Nov
+
+### Playtest recording and the reader's age
+
+*narrator, evals*
+
+- **Problem:** A playtest left no record that could be judged. The reading age
+  sat on the case, not the child.
+- **Detected:** Playtest-readiness issues (#372-#376).
+- **Solution:** Agents made every playtest game leave a bundle that one command
+  judges. The reading age moved to the reader, can change mid-game, and every
+  case is judged for age six.
+- **Result:** The 26 and 28 November playtests were recorded. Still open: a failed model call leaves no event.
+
+Also:
+- Haiku became the default narrator. Its first self-play check "invented mud on
+  Toby's trainers"; the warning was recorded, not fixed.
+- Generated cases now get covers; review caught covers that gave the culprit
+  away.
+- Turn budgets were doubled, then removed two days later.
+
+[#377](https://github.com/dinoderek/Mystery2/pull/377)–[#399](https://github.com/dinoderek/Mystery2/pull/399),
+[#375](https://github.com/dinoderek/Mystery2/issues/375),
+[#376](https://github.com/dinoderek/Mystery2/issues/376)
+
+## 23-25 Nov
+
+### Narrator grounding experiment
+
+*narrator, evals*
+
+- **Problem:** Inventions and omissions in play, despite good isolated scores.
+- **Detected:** Acceptance reports of 22-23 November.
+- **Solution:** Agents tested one shared grounding policy for every narrator
+  call. Operator approved a small diagnostic and reviewed it blind.
+- **Result:** Failed. The policy withheld an earned admission after the player
+  showed the evidence. Agents reverted it. Lesson: change one thing at a time.
+
+### Turn judges rewritten for the clue graph
+
+*judges, evals*
+
+- **Problem:** Turn judges were written for the old case format.
+- **Detected:** Issue #333, once the clue graph became the only format.
+- **Solution:** Agents rewrote the briefs and checked every changed verdict one
+  by one.
+- **Result:** New briefs right six times, old three (those fixed). The new
+  briefs caught "glances at his giant pumpkin, Goliath" putting Goliath in a
+  garden when the case has him at the fair.
+
+Also:
+- The old case formats and the truth set were deleted.
+- Haiku is the only baseline model. Every eval run now leaves a record.
+
+[#332](https://github.com/dinoderek/Mystery2/pull/332)–[#371](https://github.com/dinoderek/Mystery2/pull/371),
+[#351](https://github.com/dinoderek/Mystery2/issues/351)
+
+## 22-23 Nov
+
+### Three accusations
+
+*narrator, evals*
+
+- **Problem:** The player often named the right culprit first, then got a lead
+  they could no longer follow. Wins were 2 of 10.
+- **Detected:** Self-play acceptance runs.
+- **Solution:** Agents gave each game three one-shot accusations, each failure
+  answered with what is missing.
+- **Result:** Wins 3 of 10. But in 33 games no player failed, explored and then
+  won. Operator shipped with that unmet. Still open:
+  [#331](https://github.com/dinoderek/Mystery2/issues/331).
+
+### Generated clue-graph cases
+
+*blueprints, judges, narrator*
+
+- **Problem:** Only two hand-written cases existed.
+- **Detected:** Planned work.
+- **Solution:** Agents made cases hold facts, not prose, and added four case
+  judges and a generator with repair rounds.
+- **Result:** The first three stories lost every self-play game and were
+  discarded. The second three shipped, on the operator's decision. In play the
+  narrator still invented clues, as in The Stopped Clock, where the clock "ticks
+  loudly". Still open: invented scenery.
+
+Also:
+- The narrator put the judge's words in quotation marks in 40 of 50 Sonnet
+  accusation rounds; agents fixed it to none.
+
+[#313](https://github.com/dinoderek/Mystery2/pull/313)–[#330](https://github.com/dinoderek/Mystery2/pull/330),
+[#311](https://github.com/dinoderek/Mystery2/issues/311)
+
+## 21 Nov
+
+### The clue graph
+
+*blueprints, narrator, evals*
+
+- **Problem:** Each prompt fix moved the failure elsewhere. Some cases fought
+  their own rules: Toby's agenda said "if the glade comes up, he flutters,
+  changes the subject", while his feather lock existed to give up the glade
+  visit.
+- **Detected:** The pattern across a week of fixes
+  ([#296](https://github.com/dinoderek/Mystery2/issues/296)).
+- **Solution:** A new case format: clues, gates opened by using a clue, and
+  statements that can be taken back. The narrator makes one judgement per talk
+  turn: which gate this line opened.
+- **Result:** Sonnet got every case-library call right, Haiku about 99 in 100.
+  Still open then: the accusation was not tied to the graph.
+
+[#303](https://github.com/dinoderek/Mystery2/pull/303)–[#310](https://github.com/dinoderek/Mystery2/pull/310)
+
+## 20-21 Nov
+
+### Withheld clues
+
+*narrator, evals*
+
+- **Problem:** The player named the right spot and Haiku narrated "just sand and
+  a leaf" over the stolen object.
+- **Detected:** Self-play on 20 November.
+- **Solution:** Agents gave runtime cases expected outcomes graded by code. The
+  search context still carried each clue's lock; agents removed it. "Use" had
+  two meanings in the talk prompt; agents kept one. Operator chose the wording.
+- **Result:** Searches 105 to 125 of 125. Talk 54 to 69 of 75 on Haiku. Clean
+  runs of five turned out to be lucky draws.
+
+[#291](https://github.com/dinoderek/Mystery2/pull/291)–[#301](https://github.com/dinoderek/Mystery2/pull/301)
+
+## 19-20 Nov
+
+### Hidden spots leaked
+
+*blueprints, judges*
+
+- **Problem:** A location description named a hidden spot: "Snowshoes hang on
+  hooks on the back wall outside". The case judge also failed the clean case.
+- **Detected:** Agents' acceptance replay.
+- **Solution:** Agents added a check, and taught the judge's brief that a spot
+  stays hidden until something points to it.
+- **Result:** All four clean cases passed; 31 of 32 planted faults caught.
+
+### Generator repair loop
+
+*blueprints, judges*
+
+- **Problem:** Generated blueprints failed judges on narrow gaps, such as a lock
+  on an ordinary box in plain view.
+- **Detected:** Agents judging fresh blueprints.
+- **Solution:** Agents added generator rules, and a repair loop that feeds
+  failing verdicts back. Operator approved a larger prompt budget.
+- **Result:** One repair round fixed the failing case.
+
+Also:
+- Agents cut the arrival prompt to manner only; arrival now steers toward
+  people, never props.
+- A second case structure format was tried, never compared, and removed.
+
+[#270](https://github.com/dinoderek/Mystery2/pull/270)–[#289](https://github.com/dinoderek/Mystery2/pull/289)
+
+## 18-19 Nov
+
+### Barnaby contradicts himself
+
+*blueprints, judges, narrator*
+
+- **Problem:** Pressed, Barnaby swung between "I was napping on the train" and
+  "I only took the long way to stretch my legs".
+- **Detected:** Operator's hand labels
+  ([#256](https://github.com/dinoderek/Mystery2/issues/256)).
+- **Solution:** Agents recorded each character's current story, split cover
+  stories into parts that concede only what their clue shows, and cut the talk
+  prompt from 12,700 to 5,200 characters. Operator ruled how parts combine.
+- **Result:** Barnaby held his story in 5 of 5 replays.
+
+Also:
+- Talk narration walked the investigator out of rooms; prompts and the
+  fabrication judge now cover movement.
+
+[#259](https://github.com/dinoderek/Mystery2/pull/259)–[#267](https://github.com/dinoderek/Mystery2/pull/267)
+
+## 15-18 Nov
+
+### A truth set, labelled by hand
+
+*judges, evals*
+
+- **Problem:** No way to score judges against known truth.
+- **Detected:** Planned work.
+- **Solution:** Agents built a truth set: base cases, stored games, planted
+  faults, a scorer and a labelling page. Operator labelled games by hand.
+- **Result:** Judges caught all 50 planted game faults, but false reports could
+  not be measured with no turn labelled clean. The labels found Barnaby's
+  contradictions. Deleted on 23 November with the old case format.
+
+Also:
+- Launching judges without the login's tools more than halved each call's time
+  and cost.
+- The self-play child typed `accuse barnaby` five times mid-conversation; the
+  prompt now says goodbye first.
+
+[#219](https://github.com/dinoderek/Mystery2/pull/219)–[#258](https://github.com/dinoderek/Mystery2/pull/258)
+
+## 9-14 Nov
+
+### One evaluation core
+
+*judges, evals*
+
+- **Problem:** Each eval harness had its own runner, config and result format.
+- **Detected:** Planned work.
+- **Solution:** Agents snapshotted every judge prompt, then rebuilt all harnesses
+  on one core with the snapshots unchanged.
+- **Result:** The first live run showed judges and checks disagreeing: all eight
+  Opus judges passed a generated blueprint that the readability check failed.
+
+Also:
+- The generator had never received its age guidance; agents fixed it.
+
+[#181](https://github.com/dinoderek/Mystery2/pull/181)–[#213](https://github.com/dinoderek/Mystery2/pull/213)

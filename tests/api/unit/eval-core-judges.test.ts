@@ -4,6 +4,7 @@
 // that the registry is the one place those prompts are composed from, and that
 // what it declares about each judge holds on disk.
 
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -34,6 +35,8 @@ import { buildJudgeSystemPrompt } from "../../../evaluation/runtime/lib/judges.t
 import { SNAPSHOT_ROOT } from "./eval-snapshot-store.ts";
 
 /** The case `judge turn`'s snapshots were replayed on. */
+const ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
+const THIS_FILE = path.relative(ROOT, import.meta.filename);
 const GREENHOUSE_FILE = "blueprints/clue-graph/greenhouse-prizewinner.json";
 
 const judges = REGISTRY.filter((e): e is JudgeEntry => e.type === "judge");
@@ -111,6 +114,23 @@ describe("registry entries", () => {
     for (const subject of SUBJECT_KINDS) {
       expect(judgesFor(subject).length, subject).toBe(judges.filter((judge) => judge.subjects.includes(subject)).length);
     }
+  });
+
+  it("names no deleted candidate judge, its files or its scorecard in any tracked file but the diary", () => {
+    const listed = spawnSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+    expect(listed.status, listed.stderr).toBe(0);
+    const deleted = /gm_open|gm_broad|cg_open_solver|cg_open_editor|gm-open|gm-broad|cg-open|open-judges/;
+    const naming = listed.stdout
+      .split("\0")
+      .filter((file) => file && file !== "docs/diary.md" && file !== THIS_FILE)
+      .filter((file) => {
+        if (deleted.test(file)) return true;
+        const full = path.join(ROOT, file);
+        if (!fs.existsSync(full)) return false;
+        const bytes = fs.readFileSync(full);
+        return !bytes.includes(0) && deleted.test(bytes.toString("utf8"));
+      });
+    expect(naming).toEqual([]);
   });
 
   it("keeps the two verdict rules: the turn age judge takes the stated verdict, every other judge fails on a major finding", () => {

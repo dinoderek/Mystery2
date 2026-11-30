@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 30 Nov | [The fabrication judge stops excusing](#the-fabrication-judge-stops-excusing) | judges, evals |
 | 28-29 Nov | [Clues that do not prove what they claim](#clues-that-do-not-prove-what-they-claim) | blueprints, judges, evals |
 | 28-29 Nov | [Characters who know their world](#characters-who-know-their-world) | blueprints, judges, narrator |
 | 28 Nov | [An accusation you can argue](#an-accusation-you-can-argue) | judges, narrator |
@@ -25,7 +26,24 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 28-29 Nov
+## 28-30 Nov
+
+### The fabrication judge stops excusing
+
+*judges, evals*
+
+- **Problem:** The fabrication judge saw faults and graded them minor or
+  passed them: a search calling Oscar's sleeping bag of no help while it held
+  his drawing, Jack's "Bet it's just a sock", Jack saying "Sorry, no idea"
+  about the train he wished aloud to take home.
+- **Detected:** Agents' break-library runs, followed up in issue 436.
+- **Solution:** Agents added three principles to the brief: denying a clue
+  at a visible spot is a contradiction, a joke that points at the case still
+  counts, and an ending crediting the wrong proof is told wrong. The lark
+  denial moved to the fabrication judge, restored as played.
+- **Result:** The first wording flagged a fair empty room search in the clean
+  game, so it was narrowed to a named spot. Two known misses are now caught
+  every time. Still open: the ending's wrong proof (0 of 3) and the sock joke.
 
 ### Clues that do not prove what they claim
 

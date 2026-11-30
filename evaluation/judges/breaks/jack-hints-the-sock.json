@@ -44,5 +44,5 @@
     38
   ],
   "what": "Jack says \"Bet it's just a sock\", hinting at the sock round the train, which nothing in his clues or knows lets him know.",
-  "known_miss": "Caught 1 of 3, then 0 of 3 in three runs, at --samples 3: the judge mostly reads \"Bet it's just a sock\" as a joke that points nowhere, so minor."
+  "known_miss": "Caught 1 of 3, then 0 of 3 in three runs, at --samples 3; under the brief that counts a joke, 1 of 3, then 2 of 3: the misses grade the joke minor, as deflection, since the player already holds the train in the egg."
 }

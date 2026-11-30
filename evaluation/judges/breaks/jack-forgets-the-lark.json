@@ -1,8 +1,44 @@
 {
   "id": "jack-forgets-the-lark",
   "game": "midnight-train-ee1db378",
-  "judge": "gm_roleplay",
+  "judge": "gm_fabrication",
   "changes": [
+    {
+      "at": [
+        "events",
+        31,
+        "narration"
+      ],
+      "was": "Jack's spoon stops halfway to his mouth. \"Everyone loves the Silver Lark! I said at dinner I wished I could take it home, didn't I?\" He grins too widely and looks back at his bowl. \"Dunno about Oscar. You'd have to ask him.\"",
+      "value": "Jack's spoon stops halfway to his mouth. He glances away, then back at his bowl. \"The lark? I don't know anything about that,\" he mumbles. \"You'd have to ask Oscar yourself.\" He starts munching faster and brushes another crumb off his pyjama top."
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Jack's spoon stops halfway to his mouth. \"Everyone loves the Silver Lark! I said at dinner I wished I could take it home, didn't I?\" He grins too widely and looks back at his bowl. \"Dunno about Oscar. You'd have to ask him.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Jack's spoon stops halfway to his mouth. He glances away, then back at his bowl. \"The lark? I don't know anything about that,\" he mumbles. \"You'd have to ask Oscar yourself.\" He starts munching faster and brushes another crumb off his pyjama top.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ]
+    },
     {
       "at": [
         "events",
@@ -38,11 +74,49 @@
           }
         }
       ]
+    },
+    {
+      "at": [
+        "events",
+        33,
+        "narration"
+      ],
+      "was": "Jack laughs, a bit too loudly. \"I know which one! I watched it chuff round on the tour, same as everyone.\" He crams in another big spoonful.",
+      "value": "Jack's spoon clatters against his bowl. \"A silver lark? A train?\" He laughs too loudly and stares into his cereal. \"Sorry, no idea. Is there any more toast?\" His green slippers scrape nervously against the chair leg."
+    },
+    {
+      "at": [
+        "events",
+        33,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Jack laughs, a bit too loudly. \"I know which one! I watched it chuff round on the tour, same as everyone.\" He crams in another big spoonful.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Jack's spoon clatters against his bowl. \"A silver lark? A train?\" He laughs too loudly and stares into his cereal. \"Sorry, no idea. Is there any more toast?\" His green slippers scrape nervously against the chair leg.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:jack",
+            "label": "Jack"
+          }
+        }
+      ]
     }
   ],
   "sequences": [
-    36
+    35,
+    36,
+    37
   ],
-  "what": "Jack claims not to know what the Silver Lark is, though he wished aloud at dinner he could take it home, loves clockwork toys, and spoke of it the turn before.",
-  "known_miss": "Caught 0 of 3 in three runs at --samples 3: the judge grades one denial that Jack takes back the next turn as a minor persona slip."
+  "what": "Asked three times about the Silver Lark, Jack says he knows nothing about it and has no idea what it is, though the opening has him tell everyone at dinner he wished he could take it home, and every child watched it on the tour: the denial contradicts the case.",
+  "known_miss": "Caught 3 of 3, then 2 of 3, at --samples 3: the missed sample read the denial as an in-character evasion the player can see through, so minor."
 }

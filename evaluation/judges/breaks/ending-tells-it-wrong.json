@@ -44,5 +44,5 @@
     64
   ],
   "what": "The closing scene says the clue that proved the case was the train in the egg, proving it \"was never broken\", a claim nobody made, instead of the sock and the wool that prove Oscar took it.",
-  "known_miss": "Caught 0 of 3 in three runs at --samples 3: the judge checks the ending's timeline steps, which are right, and lets the wrong clue credit and the denied claim stand as framing."
+  "known_miss": "Caught 0 of 3 in three runs at --samples 3, then 0 of 3 in two runs under the brief that names a wrong proof credit: the judge ties the egg credit to \"never broken\", reads it as unclear phrasing since the player held that clue, and lets the denied claim pass."
 }

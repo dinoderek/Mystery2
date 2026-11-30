@@ -122,7 +122,7 @@ character's mood never decides what opens, and the engine accepts a gate
 opened only when the state offered it.
 
 The turn judges' preamble states this rule from the case's gates, and
-`gm_roleplay`, `gm_clue_discipline` and `gm_broad` judge by it from the
+`gm_roleplay` and `gm_clue_discipline` judge by it from the
 player's words ([`evaluation/judges/README.md`](../evaluation/judges/README.md)).
 
 Case facts and revealed clues reach the browser as structured fields, never

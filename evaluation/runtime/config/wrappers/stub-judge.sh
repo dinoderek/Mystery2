@@ -6,7 +6,7 @@
 # stdout — a clean "nothing wrong" verdict: one canned answer whose fields are
 # the union of the LLM judges' contracts that a stub can satisfy:
 # estimated_reading_age for age_appropriate_turn, and an empty findings array,
-# which every gm_* and candidate schema accepts as a pass. A clue-graph case
+# which every gm_* schema accepts as a pass. A clue-graph case
 # judge's schema asks for more, so a case run on this stub ends in an error
 # verdict per judge. No network, no model. Setting RUNTIME_JUDGE_STUB_VERDICT to
 # a JSON string replaces the answer for every judge (unit tests use it for fail

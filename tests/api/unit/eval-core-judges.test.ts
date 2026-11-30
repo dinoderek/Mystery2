@@ -99,11 +99,18 @@ describe("registry entries", () => {
       "gm_spoiler",
       "flesch",
       "age_appropriate_turn",
-      "gm_broad",
-      "gm_open",
-      "cg_open_solver",
-      "cg_open_editor",
     ]);
+  });
+
+  it("has no candidate judge: every judge is in the default battery of each subject it applies to", () => {
+    expect(judges.filter((judge) => "candidate" in judge)).toEqual([]);
+    expect(judgesFor.length).toBe(1);
+    for (const judge of judges) {
+      for (const subject of judge.subjects) expect(judgesFor(subject).map((j) => j.id), judge.id).toContain(judge.id);
+    }
+    for (const subject of SUBJECT_KINDS) {
+      expect(judgesFor(subject).length, subject).toBe(judges.filter((judge) => judge.subjects.includes(subject)).length);
+    }
   });
 
   it("keeps the two verdict rules: the turn age judge takes the stated verdict, every other judge fails on a major finding", () => {

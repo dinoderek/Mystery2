@@ -25,7 +25,7 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 28-29 Nov
+## 28-30 Nov
 
 ### Clues that do not prove what they claim
 
@@ -72,6 +72,9 @@ Nothing merged between 29 October and 9 November.
 Also:
 - Agents tried three open-ended judges against the specialised ones. None met
   the replacement rule; one caught two faults the fabrication judge missed.
+- Agents then deleted those three, the broad judge and the registry's
+  candidate mechanism: nothing scored them against the battery. `--judge-as`
+  stays, for battery judges.
 - Cost: agents put the case in the turn judges' cached system prompt. A judge
   call costs about 70% less, verdicts unchanged.
 

@@ -13,7 +13,7 @@ of those judges must also pass the clean cases it has entries for.
 caught, a clean case passed, in every sample; the summary gives each entry's
 catch rate (caught k of n) and the clean cases' false alarms. `--entries`,
 `--judges` and `--parallelism <n>` narrow or speed a run.
-`--judge-as <id>` has one judge, battery or candidate, stand in for every
+`--judge-as <id>` has one battery judge stand in for every
 entry's judge on the library it fits; known misses then count. Each run
 ends with every judge's calls, time and cost. Exit 2 means a miss or a
 false alarm, 1 a run that broke; the run records a `breaks` perf loop with its

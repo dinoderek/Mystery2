@@ -7,8 +7,7 @@
  *
  * Nothing is skipped quietly. A judge is `skipped` only because a flag asked
  * (`--no-judges`, or `--judges` left it out); a judge that could not run, or
- * whose answer never passed the schema, is `error`. A candidate judge runs
- * only when `--judges` names it, and is absent from the result otherwise.
+ * whose answer never passed the schema, is `error`.
  *
  * A case (`docs/clue-graph.md`) is judged without a brief: each judge is sent
  * the `case`, and the step judge also the `player_view` (`./player-view.ts`).
@@ -195,10 +194,7 @@ export async function judgeBlueprint(input: BlueprintJudgeInput): Promise<Verdic
   );
 
   const schema = await timer.stage("blueprint_schema_validate", async () => ClueGraphCaseSchema.safeParse(input.blueprint));
-  // A candidate runs only when named, and is otherwise left out of the result.
-  const entries = judgesFor("blueprint", { candidates: true }).filter(
-    (entry) => entry.candidate !== true || (typeof input.selection !== "string" && input.selection.includes(entry.id)),
-  );
+  const entries = judgesFor("blueprint");
   const dimensions: Dimension[] = entries.map((entry) => ({
     entry,
     context: entry.context ? structuredClone(entry.context) as Record<string, unknown> : null,

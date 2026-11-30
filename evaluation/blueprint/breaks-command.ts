@@ -16,7 +16,7 @@
  * entry caught in every sample and every control clean in every sample, 2 a
  * miss or a false alarm, 1 the run broke.
  *
- * With `--judge-as <id>` one judge, battery or candidate, stands in for every
+ * With `--judge-as <id>` one battery judge stands in for every
  * selected entry's judge: it judges each broken copy and, once per sample,
  * each clean case or game that has a selected entry. Each entry keeps its own
  * catch rule, and a `known_miss` entry counts like any other in the totals
@@ -169,10 +169,7 @@ export function selectEntries<E extends Entry>(
       );
   }
   if (judges) {
-    const known = [
-      ...judgesFor("blueprint", { candidates: true }),
-      ...judgesFor("game", { candidates: true }),
-    ].map((entry) => entry.id);
+    const known = [...judgesFor("blueprint"), ...judgesFor("game")].map((entry) => entry.id);
     const unknown = judges.filter((id) => !known.includes(id));
     if (judges.length === 0 || unknown.length > 0)
       throw new UsageError(
@@ -558,11 +555,11 @@ function controlLine(r: BreakRow): string {
   return `[eval] FALSE ALARM, clean ${rateOf(r)}: ${who}: ${r.why}`;
 }
 
-/** The judges `--judge-as` could name: a judge of a blueprint or a game, candidates included. */
+/** The judges `--judge-as` could name: a judge of a blueprint or a game. */
 function standIns(): JudgeEntry[] {
   return [
-    ...judgesFor("blueprint", { candidates: true }),
-    ...judgesFor("game", { candidates: true }),
+    ...judgesFor("blueprint"),
+    ...judgesFor("game"),
   ].filter((entry, index, list) => list.indexOf(entry) === index);
 }
 

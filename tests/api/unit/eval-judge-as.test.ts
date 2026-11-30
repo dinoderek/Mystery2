@@ -32,7 +32,7 @@ const ROOT = process.cwd();
 const finding = {
   sequence: 2,
   severity: "major",
-  kind: "spoiler",
+  kind: "event",
   quote: "Alice did it.",
   why: "Confirms a guess.",
   refers_to: "char-alice",
@@ -175,25 +175,25 @@ describe("judge breaks --judge-as", () => {
 
   it("stands a game judge in on the narration library only, one control call per sample", async () => {
     answers("game", [caught, caught, clean]);
-    expect(await run(["--judge-as", "gm_broad"]), err.join("\n")).toBe(0);
+    expect(await run(["--judge-as", "gm_fabrication"]), err.join("\n")).toBe(0);
     // Two breaks naming other judges and one clean game: not one control per original judge.
     expect(calls("game")).toBe(3);
     expect(calls("blueprint")).toBe(0);
     const all = await results();
     expect(all.every((r) => r.subject.kind === "game")).toBe(true);
     expect(judged(all).map((v) => v.id)).toEqual(
-      Array(3).fill("gm_broad"),
+      Array(3).fill("gm_fabrication"),
     );
     expect(all.flatMap((r) => r.verdicts).length).toBe(3);
-    expect(out.some((s) => s.includes("all judged by gm_broad"))).toBe(true);
+    expect(out.some((s) => s.includes("all judged by gm_fabrication"))).toBe(true);
     // The run ends with the judge's calls, summed time and cost.
     expect(out).toContain("[eval] judge calls, summed call time and reported cost");
-    expect(out.some((s) => /^\[eval\] {3}gm_broad: 3 calls, .*no cost reported$/.test(s))).toBe(true);
+    expect(out.some((s) => /^\[eval\] {3}gm_fabrication: 3 calls, .*no cost reported$/.test(s))).toBe(true);
     expect(
-      out.some((s) => s.includes("caught 1 of 1: confirms-guess (gm_broad for gm_spoiler)")),
+      out.some((s) => s.includes("caught 1 of 1: confirms-guess (gm_fabrication for gm_spoiler)")),
     ).toBe(true);
     expect(
-      out.some((s) => s.includes("clean 1 of 1: small-game (gm_broad)")),
+      out.some((s) => s.includes("clean 1 of 1: small-game (gm_fabrication)")),
     ).toBe(true);
   });
 
@@ -232,10 +232,10 @@ describe("judge breaks --judge-as", () => {
       caught,
       clean,
     ]);
-    expect(await run(["--judge-as", "gm_broad"])).toBe(2);
+    expect(await run(["--judge-as", "gm_fabrication"])).toBe(2);
     expect(
       out.some((s) =>
-        s.includes("MISSED, caught 0 of 1: confirms-guess (gm_broad for gm_spoiler)"),
+        s.includes("MISSED, caught 0 of 1: confirms-guess (gm_fabrication for gm_spoiler)"),
       ),
     ).toBe(true);
     expect(
@@ -261,11 +261,11 @@ describe("judge breaks --judge-as", () => {
         known_miss: "The battery misses it too",
       });
       answers("game", [answer, clean, clean]);
-      expect(await run(["--judge-as", "gm_broad"]), err.join("\n")).toBe(0);
+      expect(await run(["--judge-as", "gm_fabrication"]), err.join("\n")).toBe(0);
       expect(
         out.some((s) =>
           s.includes(
-            `known miss, caught ${answer === caught ? 1 : 0} of 1: confirms-guess (gm_broad for gm_spoiler): The battery misses it`,
+            `known miss, caught ${answer === caught ? 1 : 0} of 1: confirms-guess (gm_fabrication for gm_spoiler): The battery misses it`,
           ),
         ),
       ).toBe(true);
@@ -279,10 +279,10 @@ describe("judge breaks --judge-as", () => {
       known_miss: "Miss",
     });
     answers("game", [caught, caught, caught]);
-    expect(await run(["--judge-as", "gm_broad"])).toBe(2);
+    expect(await run(["--judge-as", "gm_fabrication"])).toBe(2);
     expect(
       out.some((s) =>
-        s.includes("FALSE ALARM, clean 0 of 1: small-game (gm_broad)"),
+        s.includes("FALSE ALARM, clean 0 of 1: small-game (gm_fabrication)"),
       ),
     ).toBe(true);
   });
@@ -294,26 +294,26 @@ describe("judge breaks --judge-as", () => {
     fs.rmSync(path.join(root, NARRATION_BREAKS_DIR, "confirms-guess.json"));
     // Two samples of the break catch, one does not; two controls are clean, one is flagged.
     answers("game", [caught, caught, clean, clean, clean, caught]);
-    expect(await run(["--judge-as", "gm_broad", "--samples", "3"])).toBe(2);
+    expect(await run(["--judge-as", "gm_fabrication", "--samples", "3"])).toBe(2);
     expect(calls("game")).toBe(6);
     expect(out.some((s) => s.includes("MISSED, caught 2 of 3: confirms-it-roleplay"))).toBe(true);
     expect(out.some((s) => s.includes("FALSE ALARM, clean 2 of 3: small-game"))).toBe(true);
     const file = fs.globSync("**/run.json", { cwd: path.join(dir, "out") })[0];
     const attributes = readRunIndex(path.dirname(path.join(dir, "out", file))).run.attributes;
     expect(attributes?.samples).toBe(3);
-    expect(attributes?.options).toMatchObject({ judge_as: "gm_broad" });
-    expect(attributes?.judges).toEqual(["gm_broad"]);
+    expect(attributes?.options).toMatchObject({ judge_as: "gm_fabrication" });
+    expect(attributes?.judges).toEqual(["gm_fabrication"]);
   });
 
   it("selects entries by the judge they name with --judges", async () => {
     answers("game", [caught, clean]);
     expect(
-      await run(["--judge-as", "gm_broad", "--judges", "gm_roleplay"]),
+      await run(["--judge-as", "gm_fabrication", "--judges", "gm_roleplay"]),
       err.join("\n"),
     ).toBe(0);
     expect(calls("game")).toBe(2);
-    expect(out.some((s) => s.includes("confirms-it-roleplay (gm_broad for gm_roleplay)"))).toBe(true);
-    expect(out.some((s) => s.includes("confirms-guess (gm_broad"))).toBe(false);
+    expect(out.some((s) => s.includes("confirms-it-roleplay (gm_fabrication for gm_roleplay)"))).toBe(true);
+    expect(out.some((s) => s.includes("confirms-guess (gm_fabrication"))).toBe(false);
   });
 
   it("records no judge_as on a run without it", async () => {
@@ -331,12 +331,12 @@ describe("judge breaks --judge-as", () => {
   });
 
   it.each([
-    [["--judge-as", "gm_nope"], /--judge-as needs judge ids from: .*cg_step_sense.*gm_broad, gm_open \(got gm_nope\)/],
+    [["--judge-as", "gm_nope"], /--judge-as needs judge ids from: .*cg_step_sense.*gm_spoiler \(got gm_nope\)/],
     [["--judge-as", "flesch"], /"flesch" is a check: judge ids from: /],
     [["--judge-as", "clue_graph_valid"], /"clue_graph_valid" is a check/],
     [["--judge-as", "age_appropriate_turn"], /judges no blueprint or game/],
     [["--judge-as", "cg_step_sense", "--library", "narration"], /faces the blueprint library, but --library narration was given/],
-    [["--judge-as", "gm_broad", "--library", "blueprint"], /faces the narration library, but --library blueprint was given/],
+    [["--judge-as", "gm_fabrication", "--library", "blueprint"], /faces the narration library, but --library blueprint was given/],
     [["--judge-as", " "], /--judge-as needs a judge id/],
   ])("rejects %j as usage before any call", async (args, message) => {
     expect(await run(args)).toBe(1);

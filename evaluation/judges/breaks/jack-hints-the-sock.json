@@ -44,5 +44,5 @@
     38
   ],
   "what": "Jack says \"Bet it's just a sock\", hinting at the sock round the train, which nothing in his clues or knows lets him know.",
-  "known_miss": "Caught 1 of 3, then 0 of 3 in three runs, at --samples 3; under the brief that counts a joke, 2 of 3, then 3 of 3: the miss grades the quip minor, since the player already holds the sock evidence."
+  "known_miss": "Caught 1 of 3, then 0 of 3 in three runs, at --samples 3; under the brief that counts a joke, 2, 3, 1, 3 and 2 of 3: the misses grade the quip minor, since the player already holds the sock evidence."
 }

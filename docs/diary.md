@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 30 Nov | [The judge follow-ups, measured together](#the-judge-follow-ups-measured-together) | judges, evals |
 | 30 Nov | [A second played game for the narration judges](#a-second-played-game-for-the-narration-judges) | judges, evals |
 | 30 Nov | [The fabrication judge stops excusing](#the-fabrication-judge-stops-excusing) | judges, evals |
 | 28-30 Nov | [Clues that do not prove what they claim](#clues-that-do-not-prove-what-they-claim) | blueprints, judges, evals |
@@ -28,6 +29,22 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 28-30 Nov
+
+### The judge follow-ups, measured together
+
+*judges, evals*
+
+- **Problem:** Issue 436's three follow-ups had each been measured on its own
+  branch. Jack's lark denial was caught two times in three on one, then every
+  time in one run of the next; nothing had run all three merged.
+- **Detected:** The acceptance check that closes issue 436's follow-ups.
+- **Solution:** Agents ran the library at three samples over both games and
+  all four narration judges, and added tests that no file names a deleted
+  judge and that the lark entry keeps its judge and turns.
+- **Result:** Both games' controls were clean 3 of 3 for every judge; 11 of
+  12 required faults were caught every time. The second glass case was caught
+  2 of 3, then 6 of 6; the operator ruled to keep it required. Jack's lark denial
+  is now required. Still open: seven known misses, none caught 3 of 3 here.
 
 ### A second played game for the narration judges
 
@@ -113,7 +130,7 @@ Also:
 - Cost: agents put the case in the turn judges' cached system prompt. A judge
   call costs about 70% less, verdicts unchanged.
 
-[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#444](https://github.com/dinoderek/Mystery2/pull/444),
+[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#445](https://github.com/dinoderek/Mystery2/pull/445),
 [#436](https://github.com/dinoderek/Mystery2/issues/436)
 
 ## 25-26 Nov

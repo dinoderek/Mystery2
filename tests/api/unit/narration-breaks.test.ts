@@ -62,6 +62,16 @@ describe("narration break contracts and offline gate", () => {
     for (const entry of loadNarrationBreaks(ROOT))
       expect(entry.judge).toMatch(/^gm_/);
   });
+  it("restores Jack's lark denial as played: gm_fabrication, sequences 35 to 37, every change in those turns", () => {
+    const lark = loadNarrationBreaks(ROOT).find((e) => e.id === "jack-forgets-the-lark")!;
+    expect(lark.game).toBe("midnight-train-ee1db378");
+    expect(lark.judge).toBe("gm_fabrication");
+    expect(lark.sequences).toEqual([35, 36, 37]);
+    const fixture = fs.readFileSync(path.join(ROOT, NARRATION_BREAKS_DIR, "games", `${lark.game}.json`), "utf8");
+    const { events } = JSON.parse(fixture) as { events: { sequence: number }[] };
+    const patched = new Set(lark.changes.map((change) => events[change.at[1] as number].sequence));
+    expect(patched).toEqual(new Set([35, 36, 37]));
+  });
   it("covers every default gm_* game judge for each game in the real library", () => {
     const entries = loadNarrationBreaks(ROOT);
     const games = fs

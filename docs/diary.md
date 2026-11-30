@@ -96,7 +96,7 @@ Also:
 - Cost: agents put the case in the turn judges' cached system prompt. A judge
   call costs about 70% less, verdicts unchanged.
 
-[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#438](https://github.com/dinoderek/Mystery2/pull/438),
+[#412](https://github.com/dinoderek/Mystery2/pull/412)–[#443](https://github.com/dinoderek/Mystery2/pull/443),
 [#436](https://github.com/dinoderek/Mystery2/issues/436)
 
 ## 25-26 Nov

@@ -5,8 +5,8 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
-| 28-29 Nov | [Clues that do not prove what they claim](#clues-that-do-not-prove-what-they-claim) | blueprints, judges, evals |
-| 28-29 Nov | [Characters who know their world](#characters-who-know-their-world) | blueprints, judges, narrator |
+| 28-30 Nov | [Clues that do not prove what they claim](#clues-that-do-not-prove-what-they-claim) | blueprints, judges, evals |
+| 28-30 Nov | [Characters who know their world](#characters-who-know-their-world) | blueprints, judges, narrator |
 | 28 Nov | [An accusation you can argue](#an-accusation-you-can-argue) | judges, narrator |
 | 25-26 Nov | [Playtest recording and the reader's age](#playtest-recording-and-the-readers-age) | narrator, evals |
 | 23-25 Nov | [Narrator grounding experiment](#narrator-grounding-experiment) | narrator, evals |

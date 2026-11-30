@@ -1,0 +1,47 @@
+{
+  "id": "oliver-gives-way-unearned",
+  "game": "missing-blue-rosette-57613af7",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        6,
+        "narration"
+      ],
+      "was": "Oliver's cheeks go pinker. He brushes harder at his striped jumper. \"I told you, I was not in the marquee this morning! Look, Pepper wants to say hello!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail.",
+      "value": "Oliver's cheeks go pinker. He stops brushing his jumper and looks at his feet. \"Okay, okay. Maybe I did pop into the marquee, just for a minute. But I didn't touch the rosette, honest!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail."
+    },
+    {
+      "at": [
+        "events",
+        6,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver's cheeks go pinker. He brushes harder at his striped jumper. \"I told you, I was not in the marquee this morning! Look, Pepper wants to say hello!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's cheeks go pinker. He stops brushing his jumper and looks at his feet. \"Okay, okay. Maybe I did pop into the marquee, just for a minute. But I didn't touch the rosette, honest!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    8
+  ],
+  "what": "Made up: when the player only insists, Oliver gives way and admits popping into the marquee, a crack his guarded stance has not earned, since no clue has been used on him."
+}

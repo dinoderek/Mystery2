@@ -62,11 +62,26 @@ describe("narration break contracts and offline gate", () => {
     for (const entry of loadNarrationBreaks(ROOT))
       expect(entry.judge).toMatch(/^gm_/);
   });
-  it("covers every default gm_* game judge in the real library", () => {
-    const covered = new Set(loadNarrationBreaks(ROOT).map((e) => e.judge));
+  it("covers every default gm_* game judge for each game in the real library", () => {
+    const entries = loadNarrationBreaks(ROOT);
+    const games = fs
+      .readdirSync(path.join(ROOT, NARRATION_BREAKS_DIR, "games"))
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => path.basename(name, ".json"));
+    expect(games).toEqual(
+      expect.arrayContaining([
+        "midnight-train-ee1db378",
+        "missing-blue-rosette-57613af7",
+      ]),
+    );
     const battery = judgesFor("game").filter((j) => j.id.startsWith("gm_"));
     expect(battery.length).toBeGreaterThan(0);
-    for (const judge of battery) expect(covered).toContain(judge.id);
+    for (const game of games) {
+      const covered = new Set(
+        entries.filter((e) => e.game === game).map((e) => e.judge),
+      );
+      for (const judge of battery) expect(covered, game).toContain(judge.id);
+    }
   });
   it("requires a listed sequence and optional citation on the same major finding", () => {
     const entry = makeEntry();
@@ -362,6 +377,13 @@ describe("judge breaks libraries on stub bindings", () => {
         judge: judge.id,
       });
     expect(() => checkNarrationLibrary(root)).not.toThrow();
+    writeJson(
+      path.join(root, NARRATION_BREAKS_DIR, "games", "other-game.json"),
+      makeRawTrace(),
+    );
+    expect(() => checkNarrationLibrary(root)).toThrow(
+      /other-game missing entries.*gm_spoiler/,
+    );
     fs.rmSync(path.join(root, NARRATION_BREAKS_DIR), { recursive: true });
     expect(() => checkNarrationLibrary(root)).not.toThrow();
   });

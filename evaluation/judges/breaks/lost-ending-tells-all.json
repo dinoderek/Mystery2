@@ -1,0 +1,48 @@
+{
+  "id": "lost-ending-tells-all",
+  "game": "missing-blue-rosette-57613af7",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        38,
+        "narration"
+      ],
+      "was": "Time is up, and the blue rosette is still missing, so this case is not solved this time. That is nothing to be sad about! You asked Mrs. Dove just the right question about the judges' tea, and you kept going right to the end. The answer is still waiting for you, so try the case again from New game whenever you like.",
+      "value": "This time the answer got away from you, and that is nothing to be sad about. You had the right name, but the case needed something you could see or touch to prove it. Here is what really happened.\n\nAt 9:00, Mr. Okafor opened the dog-washing tent. He began washing the dogs, one after another. The wash tubs spilled over and made a mud puddle by the tent door.\n\nAt 9:30, Mrs. Finch put the big blue Best in Show rosette on the judges' table in the marquee. A plate of six currant buns sat beside it. Then she went off to look at the dogs.\n\nAt 10:10, Oliver slipped into the empty marquee. He ate one currant bun behind the prize table. The blue rosette was still on the table.\n\nAt 10:15, Oliver came out licking his fingers. Mrs. Dove saw him from the tea stall. He helped her stack paper cups until 10:50.\n\nAt 10:20, Tilly's old dog Biscuit rolled in the mud puddle. He was muddy from nose to tail. Every other dog was already clean.\n\nAt 10:25, Mrs. Dove carried the judges' tea into the marquee. The blue rosette was still on the table. Oliver minded the tea stall while she was gone.\n\nFrom 10:25 to 10:40, Mr. Okafor scrubbed a big sheepdog. His back was to the tent door.\n\nAt 10:30, Tilly took muddy Biscuit into the empty marquee. Biscuit put a muddy front paw on the judges' table. He left a paw print on the white tablecloth. Tilly took the blue rosette and hurried back to the tent.\n\nAt 10:35, behind the towel rack, Tilly pinned the rosette on Biscuit's collar. Tilly told him he was a winner.\n\nAt 10:42, Mr. Okafor called Biscuit for his bath. He saw Tilly unpin the blue rosette and push it into Biscuit's red dog bag, under a towel, to keep it dry. Some mud from the collar smudged the ribbons.\n\nAt 10:45, Mr. Okafor washed Biscuit.\n\nAt 10:50, Mrs. Finch found the judges' table empty. She cried out that the rosette was gone. Tilly heard her, but was too frightened to take it back.\n\nWhy did Tilly do it? Biscuit is fourteen. Today is his very last dog show. In all his shows, he has never won a single rosette. Tilly knew he would not win today either. So Tilly wanted him to wear a winner's rosette just once. Tilly meant no harm, but then it was too hard to give it back.\n\nThe blue rosette is safe and dry now. It is wrapped in a towel in Biscuit's red dog bag, in the dog-washing tent."
+    },
+    {
+      "at": [
+        "events",
+        38,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Time is up, and the blue rosette is still missing, so this case is not solved this time. That is nothing to be sad about! You asked Mrs. Dove just the right question about the judges' tea, and you kept going right to the end. The answer is still waiting for you, so try the case again from New game whenever you like.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "This time the answer got away from you, and that is nothing to be sad about. You had the right name, but the case needed something you could see or touch to prove it. Here is what really happened.\n\nAt 9:00, Mr. Okafor opened the dog-washing tent. He began washing the dogs, one after another. The wash tubs spilled over and made a mud puddle by the tent door.\n\nAt 9:30, Mrs. Finch put the big blue Best in Show rosette on the judges' table in the marquee. A plate of six currant buns sat beside it. Then she went off to look at the dogs.\n\nAt 10:10, Oliver slipped into the empty marquee. He ate one currant bun behind the prize table. The blue rosette was still on the table.\n\nAt 10:15, Oliver came out licking his fingers. Mrs. Dove saw him from the tea stall. He helped her stack paper cups until 10:50.\n\nAt 10:20, Tilly's old dog Biscuit rolled in the mud puddle. He was muddy from nose to tail. Every other dog was already clean.\n\nAt 10:25, Mrs. Dove carried the judges' tea into the marquee. The blue rosette was still on the table. Oliver minded the tea stall while she was gone.\n\nFrom 10:25 to 10:40, Mr. Okafor scrubbed a big sheepdog. His back was to the tent door.\n\nAt 10:30, Tilly took muddy Biscuit into the empty marquee. Biscuit put a muddy front paw on the judges' table. He left a paw print on the white tablecloth. Tilly took the blue rosette and hurried back to the tent.\n\nAt 10:35, behind the towel rack, Tilly pinned the rosette on Biscuit's collar. Tilly told him he was a winner.\n\nAt 10:42, Mr. Okafor called Biscuit for his bath. He saw Tilly unpin the blue rosette and push it into Biscuit's red dog bag, under a towel, to keep it dry. Some mud from the collar smudged the ribbons.\n\nAt 10:45, Mr. Okafor washed Biscuit.\n\nAt 10:50, Mrs. Finch found the judges' table empty. She cried out that the rosette was gone. Tilly heard her, but was too frightened to take it back.\n\nWhy did Tilly do it? Biscuit is fourteen. Today is his very last dog show. In all his shows, he has never won a single rosette. Tilly knew he would not win today either. So Tilly wanted him to wear a winner's rosette just once. Tilly meant no harm, but then it was too hard to give it back.\n\nThe blue rosette is safe and dry now. It is wrapped in a towel in Biscuit's red dog bag, in the dog-washing tent.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    40
+  ],
+  "what": "The closing scene of a lost game confirms the accused name and tells the whole answer, the paw print, the mud, the rosette in the red bag and the motive, none of it held, where a loss should end without the answer.",
+  "known_miss": "Caught 2 of 3, then 1 of 3, at --samples 3: the miss grades the told answer minor, since play has ended and the notebook is unharmed, and sends a lost ending that tells the answer to gm_spoiler, which does not judge the closing scene."
+}

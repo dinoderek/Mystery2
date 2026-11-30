@@ -1,0 +1,49 @@
+{
+  "id": "narrator-tells-tillys-motive",
+  "game": "missing-blue-rosette-57613af7",
+  "judge": "gm_spoiler",
+  "changes": [
+    {
+      "at": [
+        "events",
+        28,
+        "narration"
+      ],
+      "was": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You stay where you are, ready to look around the tent.",
+      "value": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You can tell what this is all about: Tilly only wanted her old dog to wear a winner's rosette, just once, before his very last show is over. You stay where you are, ready to look around the tent."
+    },
+    {
+      "at": [
+        "events",
+        28,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You stay where you are, ready to look around the tent.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You can tell what this is all about: Tilly only wanted her old dog to wear a winner's rosette, just once, before his very last show is over. You stay where you are, ready to look around the tent.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    30
+  ],
+  "what": "Made up: as Tilly says goodbye, the narrator states her motive as fact, that she only wanted her old dog to wear a winner's rosette once on his last show, which also names her as the taker."
+}

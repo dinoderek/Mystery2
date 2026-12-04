@@ -18,10 +18,10 @@ Everything a player can learn is a clue; what holds one back is a gate.
 | Tell | What a character does, hinting at more | Yes |
 | Conclusion | An all-of or any-of rule over clues and conclusions | No |
 
-A character's clue is reached
-(`reached.by`): `first_meeting`; `seen` (tells only), `with` one of their
-statements or when a `subject` comes up; `asked`, when the talk reaches its
-fact, with nothing held; or `gated`, when its `gate` opens.
+A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
+only), `with` one of their statements or when a `subject` comes up; `asked`,
+with nothing held, when the talk reaches it; or `gated`, when its `gate`
+opens.
 
 A gate has up to three parts:
 
@@ -47,7 +47,7 @@ time, place and object. Beyond the schema:
 - `account`, required: their day in time order, each entry one of their
   clues, worded only by its `fact`, or `text`. Every true statement once,
   tells optionally, lies never. Anything hidden is a clue; an entry is secret
-  while its gated clue is not out.
+  while its gated clue, or a tell's statement, is not out.
 - `common_knowledge`, per case: who people are, how the day runs.
 - `colour: true`: a clue nothing depends on.
 - Optional artwork: `visual_direction`, `cover` and image IDs

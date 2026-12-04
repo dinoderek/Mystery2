@@ -11,7 +11,8 @@ import type { ToldLore } from "./lore.ts";
 /**
  * One step of a character's own day, as the narrator is given it: plain text,
  * or one of their clues by id, read as its notebook line once held and as its
- * fact before. A clue still behind a gate is marked secret.
+ * fact before. It is marked secret while it is gated and not out, or is a tell
+ * seen with a statement that is.
  */
 export interface AccountLine {
   at: string;

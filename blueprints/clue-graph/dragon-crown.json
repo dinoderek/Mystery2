@@ -32,7 +32,7 @@
     "The school play, The Dragon's Birthday, starts at two o'clock on Wednesday. Lunch began at twelve.",
     "Mrs. Abara runs the play. She has taught at the school for twelve years and puts on a play every year.",
     "The golden crown is the queen's crown in the play.",
-    "The props for the play are laid out on the props table beside the stage in the hall, and the dragon costumes hang on the rail beside it.",
+    "The props for the play are Mrs. Abara's job, and the dragon costumes hang on the rail beside the stage in the hall.",
     "Nina plays the queen. She is in Leo's class.",
     "Leo paints the scenery for the play in the art room.",
     "Sam is Nina's best friend. He is not in the play, and he spends most lunchtimes in the comic corner of the library.",
@@ -245,7 +245,7 @@
         },
         {
           "at": "12:20",
-          "text": "Leo paints the dragon's wing in the art room for the rest of lunchtime."
+          "text": "Leo stays in the art room, painting scenery, until the end of lunch."
         }
       ],
       "wants": {
@@ -328,7 +328,7 @@
         },
         {
           "at": "12:10",
-          "text": "Behind the bike shed, Nina cannot see the hall."
+          "text": "Nina is nowhere near the hall, and cannot see who goes in or out."
         },
         {
           "at": "12:45",

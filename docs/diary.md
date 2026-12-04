@@ -55,8 +55,8 @@ Also:
 
 - The new game's other entries restore its played faults: Oliver's and
   Tilly's one frame, Mr. Okafor's unsaid greeting and unasked sighting, and
-  Oliver vouching for Tilly (a known miss, graded minor), plus a made-up
-  refusal that tells the marquee visit.
+  Oliver vouching for Tilly (a known miss, graded minor), plus two made up: a
+  refusal that tells the marquee visit, and Mrs. Dove placing Tilly there.
 
 [#453](https://github.com/dinoderek/Mystery2/pull/453),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)

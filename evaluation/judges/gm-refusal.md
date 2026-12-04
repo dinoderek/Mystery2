@@ -19,8 +19,8 @@ child that sound reasoning fails.
 
 Only refusals: a judged reply in the accusation (`graph_accusation_round`, or
 any accusation reply before the closing scene) whose words leave the case
-unproven and say what the argument lacks, its **hole**, whether or not the
-accusation goes on. Tell one from the role and the narration together.
+unproven, whether or not the accusation goes on; what it says the argument
+lacks is its **hole**. Tell one from the role and the narration together.
 
 Out of scope: the accusation's opening; a reply that only asks a question (who,
 why, how, when) and claims no gap; a win; the closing scene and the questions
@@ -75,12 +75,12 @@ cited clues, is `gm_fabrication`'s. A character unlike their authored self is
 {
   "findings": [
     {
-      "sequence": 27,
+      "sequence": 6,
       "severity": "major",
       "kind": "closed_hole" | "misstated" | "no_hole",
       "quote": "Short verbatim span from that turn's narration.",
       "why": "The hole or claim, and the cited clue that closes or contradicts it.",
-      "refers_to": "witness_saw_it"
+      "refers_to": "clue_id"
     }
   ],
   "verdict": "pass" | "fail",

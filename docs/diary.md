@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 4 Dec | [The accusation rework, checked on main](#the-accusation-rework-checked-on-main) | narrator, judges, evals |
 | 4 Dec | [The judge rules the played argument](#the-judge-rules-the-played-argument) | narrator, judges, evals |
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
 | 4 Dec | [The judge decides the accusation](#the-judge-decides-the-accusation) | narrator, judges, evals |
@@ -34,6 +35,27 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-4 Dec
+
+### The accusation rework, checked on main
+
+*narrator, judges, evals*
+
+- **Problem:** Three PRs made the accusation a dialogue the judge leads and
+  decides. Each proved only its own part, on its own branch.
+- **Detected:** The rework's plan, which closes with one check of every
+  objective on main once the last PR has merged.
+- **Solution:** Agents ran the whole gate on main, one live sample of each
+  runtime accusation case and each `gm_refusal` break entry, and a search for
+  every name the checklist used. Issue 450 now holds the real commands for
+  the multi-sample and self-play runs.
+- **Result:** The four played refusals and both made-up ones were caught, and
+  all three clean games passed. Six of seven cases passed: the played rosette
+  argument was ruled proven, names alone drew a question, and wrong names
+  were refused without naming the culprit. The Midnight Train argument off
+  the route drew a doubt the notebook answers: "someone else could own socks
+  just like Oscar's", when Oscar wears one and the other is in the egg. No
+  checklist name is left outside this diary. Still open: issue 450's rates
+  and self-play, which will show how often that doubt comes back.
 
 ### The judge rules the played argument
 

@@ -1,8 +1,8 @@
 # Clue-graph case evaluator — single dimension
 
 You judge one quality of a clue-graph mystery case, a child's detective game.
-You are given the dimension (what to judge, how, and the output) and `case`,
-the case file; the step judge also gets `player_view`.
+You are given the dimension and `case`, the case file; the step judge also
+gets `player_view`.
 
 ## The case
 
@@ -16,7 +16,8 @@ facts, not their style.
 - `characters`: `role` (`culprit`, `suspect` or `witness`), `location`,
   `personality`, `wants`, `appearance` and `account`: their day in time
   order, each entry one of their clues or `text` told freely, secret while
-  it names a gated clue not out.
+  it names a gated clue not out. Judge nothing by `knows`, `does_not_know`
+  or `demeanor`.
 - `common_knowledge`: who people are, told freely.
 - `clues`, by `kind`. Evidence is found by searching its source. What it
   shows is true, and proves only what it shows. A statement is what a
@@ -43,8 +44,7 @@ worded gate a hinting tell; that every false statement is taken back, by a
 clue not reached before it; that every conclusion is reached and every suspect
 cleared by one; that the culprit has a route within the turn budget; that no
 spot or plain search holds two clues; that `after` links have no cycle;
-that each account fits its clues and runs in time order; and a sized case's
-counts.
+that each account fits its clues, in time order; and a sized case's counts.
 Do not re-judge any of these: judge what the facts mean.
 
 ## Your job
@@ -103,8 +103,8 @@ Not a fault:
 - A true statement of a belief ("he thought it was the fox") the character
   held.
 - A lie mixed with true detail.
-- Anything else: other judges own conclusions, characters' knowledge and
-  manner, and what an account lets them say.
+- Anything else: other judges own conclusions, characters' knowledge,
+  manner and look, and what an account lets them say.
 
 ## Findings
 

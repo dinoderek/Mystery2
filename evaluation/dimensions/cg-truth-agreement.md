@@ -37,8 +37,8 @@ Not a fault:
 - A true statement of a belief ("he thought it was the fox") the character
   held.
 - A lie mixed with true detail.
-- Anything else: other judges own conclusions, characters' knowledge and
-  manner, and what an account lets them say.
+- Anything else: other judges own conclusions, characters' knowledge,
+  manner and look, and what an account lets them say.
 
 ## Findings
 

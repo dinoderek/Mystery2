@@ -30,6 +30,15 @@
       ],
       "motive": "Bertha was Toby's pumpkin. After Ms. Hale took him off the last watering shifts and told him not to go in without a grown-up, he took the key to sneak in and give her extra water. When the rotten bench fell on her by accident, he faked a break-in and blamed Mr. Thorne because he was scared of getting into trouble."
     },
+    "common_knowledge": [
+      "Ms. Hale runs the school gardening club. It meets after school in the potting shed, where the tools, seed packets and watering rota are kept.",
+      "Toby and Mia are the club's two pupils. Toby knows the name of every plant; Mia is chatty and giggly.",
+      "Big Bertha, the club's prize pumpkin, grew in a soil bed in the middle of the greenhouse for the pumpkin contest at the town fair this Saturday.",
+      "The greenhouse door is kept locked.",
+      "Mr. Dobbs is the school caretaker. He keeps the school's spare keys in his workshop and lends them out when they are needed.",
+      "Mr. Thorne lives next door to the school garden, behind a tall fence. He is a proud grower with a shed full of blue prize ribbons, and his giant pumpkin, Goliath, is entered in the same contest.",
+      "On Saturday morning the fair said the pumpkin contest will be canceled unless the truth is known by noon."
+    ],
     "locations": {
       "greenhouse": {
         "name": "The Greenhouse",
@@ -119,7 +128,41 @@
         "location": "greenhouse",
         "role": "witness",
         "sex": "female",
-        "personality": "Warm, sensible and fair, with a soft spot for her club.",
+        "personality": "Warm, sensible and fair, with a soft spot for her club. Cheerful and practical about plants and jobs, brisk when time is short, and protective, even stubborn, when one of her pupils is criticised.",
+        "account": [
+          {
+            "at": "Wednesday 15:30",
+            "clue": "clue_hale_borrowed_pen"
+          },
+          {
+            "at": "15:30",
+            "clue": "clue_hale_toby_upset"
+          },
+          {
+            "at": "15:30",
+            "clue": "clue_hale_key_last_seen"
+          },
+          {
+            "at": "16:15",
+            "text": "Ms. Hale locks the potting shed and goes home."
+          },
+          {
+            "at": "Thursday 17:00",
+            "text": "Ms. Hale searches the potting shed for the missing greenhouse key and cannot find it. From then on Mia borrows Mr. Dobbs's spare key for her watering shifts."
+          },
+          {
+            "at": "Friday 18:00",
+            "text": "Ms. Hale spends Friday evening at home, away from the school garden."
+          },
+          {
+            "at": "Saturday 07:30",
+            "clue": "hale_found_locked"
+          }
+        ],
+        "wants": {
+          "want": "To find out the truth before noon so the contest can go ahead, and to see Toby treated fairly.",
+          "fear": "That Toby, whom she was hard on, had something to do with it, and that she pushed him to it."
+        },
         "demeanor": {
           "open": "Relieved someone has come to help, and keen to get to the truth before noon.",
           "guarded": "Helpful on every fact, but she steps in front of Toby whenever his feelings come up.",
@@ -190,7 +233,41 @@
         "location": "potting_shed",
         "role": "culprit",
         "sex": "male",
-        "personality": "Bright, serious and a little bossy about plants. Normally honest, so lying makes him fidgety and fast-talking.",
+        "personality": "Bright, serious and a little bossy about plants, and normally honest. At ease he talks about plants like a book; lying makes him fidgety and fast-talking; caught out, he stares at the floor and his voice wobbles.",
+        "account": [
+          {
+            "at": "Thursday 15:45",
+            "clue": "clue_toby_mia_splat"
+          },
+          {
+            "at": "16:30",
+            "clue": "clue_toby_thorne_ladder"
+          },
+          {
+            "at": "Friday 18:00",
+            "text": "Toby is at home."
+          },
+          {
+            "at": "20:40",
+            "clue": "toby_confession"
+          },
+          {
+            "at": "20:50",
+            "clue": "toby_drops_burglar"
+          },
+          {
+            "at": "20:50",
+            "clue": "toby_not_mia"
+          },
+          {
+            "at": "Saturday 07:40",
+            "text": "Toby arrives at the school garden, where Bertha has been found smashed."
+          }
+        ],
+        "wants": {
+          "want": "For nobody to find out that he took the key and was in the greenhouse when Bertha was smashed.",
+          "fear": "Being in terrible trouble, and everyone knowing he wrecked Bertha himself."
+        },
         "demeanor": {
           "guarded": "Jumpy and over-eager to help. He keeps bringing the talk back to Mr. Thorne.",
           "shaken": "Quieter and slower. He stops offering theories and answers only what he is asked.",
@@ -256,7 +333,37 @@
         "location": "potting_shed",
         "role": "suspect",
         "sex": "female",
-        "personality": "Bubbly, chatty and quick to giggle, but she goes quiet when she is embarrassed. Loyal to her friends; she sticks up for Toby.",
+        "personality": "Bubbly, chatty and quick to giggle, with a joke or a song for most things. She goes quiet and pink when she is embarrassed, and sticks up loyally for her friends, Toby included.",
+        "account": [
+          {
+            "at": "Thursday 15:45",
+            "clue": "mia_admits_splat"
+          },
+          {
+            "at": "17:00",
+            "text": "Mia does her first watering shift, borrowing Mr. Dobbs's spare key because the greenhouse key is missing from its hook."
+          },
+          {
+            "at": "Friday 17:00",
+            "clue": "mia_alibi"
+          },
+          {
+            "at": "21:00",
+            "clue": "clue_mia_thorne_barbecue"
+          },
+          {
+            "at": "22:00",
+            "text": "Mia's shift at the cake tent ends, and she goes home with her mum."
+          },
+          {
+            "at": "Saturday 08:00",
+            "text": "Mia comes back to the school garden and hears that Bertha has been smashed."
+          }
+        ],
+        "wants": {
+          "want": "To help find out what happened to Bertha, and to get back to her dance practice.",
+          "fear": "Being blamed because she watered Bertha last, and everyone hearing what she said about Bertha going splat."
+        },
         "demeanor": {
           "open": "Friendly and chatty.",
           "guarded": "Friendly but a bit nervous. She worries she will be blamed because she watered Bertha last.",
@@ -321,7 +428,33 @@
         "location": "workshop",
         "role": "witness",
         "sex": "male",
-        "personality": "Calm, slow-talking and kind, with a dry sense of humour. He likes everything tidy and written down.",
+        "personality": "Calm, slow-talking and kind, with a dry sense of humour. He likes things tidy and written down, gives plain answers in order, and is gruff with himself when he thinks he let someone down.",
+        "account": [
+          {
+            "at": "Thursday 17:00",
+            "text": "Mr. Dobbs starts lending Mia the spare greenhouse key for her watering shifts, and writes each loan in his key book."
+          },
+          {
+            "at": "Friday 20:00",
+            "clue": "dobbs_rounds"
+          },
+          {
+            "at": "20:50",
+            "clue": "clue_dobbs_crash_time"
+          },
+          {
+            "at": "21:00",
+            "text": "Mr. Dobbs stays in his workshop with his tea and does not go out again that night."
+          },
+          {
+            "at": "Saturday 07:25",
+            "text": "Mr. Dobbs lends Ms. Hale the spare greenhouse key."
+          }
+        ],
+        "wants": {
+          "want": "To help put things right, plainly and in order.",
+          "fear": "That he could have saved Bertha if he had gone out when he heard the noise."
+        },
         "demeanor": {
           "open": "Friendly and helpful. He offers a cup of tea and answers plainly."
         },
@@ -393,7 +526,41 @@
         "location": "thorne_garden",
         "role": "suspect",
         "sex": "male",
-        "personality": "Gruff, proud and easily offended, but not cruel. Under the grumbling he is a fair-minded gardener.",
+        "personality": "Gruff, proud and easily offended, but not cruel. He blusters and grumbles when he feels accused, goes red and huffy when caught out, and under it all is a fair-minded gardener who respects a good pumpkin.",
+        "account": [
+          {
+            "at": "Thursday 16:30",
+            "clue": "thorne_ladder_thursday"
+          },
+          {
+            "at": "Friday 16:00",
+            "clue": "clue_thorne_measured"
+          },
+          {
+            "at": "18:30",
+            "text": "Mr. Thorne takes Goliath to the town fair for the weigh-in."
+          },
+          {
+            "at": "19:00",
+            "clue": "thorne_alibi"
+          },
+          {
+            "at": "21:00",
+            "clue": "clue_thorne_mia_cake"
+          },
+          {
+            "at": "23:00",
+            "text": "Mr. Thorne leaves the growers' barbecue and goes home."
+          },
+          {
+            "at": "Saturday 08:00",
+            "text": "Mr. Thorne hears that Bertha has been smashed, and that people are blaming him."
+          }
+        ],
+        "wants": {
+          "want": "To clear his name, and to win the pumpkin contest fair and square.",
+          "fear": "Being shown up as a grown man who climbed into a school garden to spy on a children's pumpkin."
+        },
         "demeanor": {
           "guarded": "Prickly and defensive. He has heard he is being blamed and is cross about it.",
           "shaken": "Red-eared and huffy, but no longer shouting.",

@@ -65,6 +65,11 @@ Nothing merged between 29 October and 9 November.
   three that never said their clue and passes the rest. Still open: whether
   live greetings now say their first words.
 
+Also:
+- Agents wrote accounts, wants and common knowledge for The Squashed Dragon
+  Crown and The Smashed Prize Pumpkin by hand, and widened each personality
+  to a range of manner. Story, clues and routes are unchanged.
+
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#452](https://github.com/dinoderek/Mystery2/pull/452)
 
 ## 28-30 Nov

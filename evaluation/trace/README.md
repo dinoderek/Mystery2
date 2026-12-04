@@ -2,7 +2,7 @@
 
 Judges how well the AI **game master** played a mystery, with a played *trace* as
 the subject instead of a generated blueprint. The design is in
-`docs/evaluation-pipeline.md`; the four `gm_*` judges it runs are owned by
+`docs/evaluation-pipeline.md`; the five `gm_*` judges it runs are owned by
 `evaluation/judges/README.md`.
 
 The game keeps every session in `game_sessions` and an append-only `game_events`
@@ -62,7 +62,7 @@ tools, MCP servers or settings, so neither Claude Code's prompt nor the repo's
 | `clue_accounting` | The events folded by the engine's rules: every revealed clue is real, comes once and was on offer, and nothing the narrator reported was refused. |
 | `spoiler_leak` | No narration before the closing scene copies a long *verbatim* run of ground truth. Verbatim only, to stay precise; paraphrase is `gm_spoiler`'s. |
 
-The judges are the registry's `game` judges: today the four shared `gm_*` judges,
+The judges are the registry's `game` judges: today the five shared `gm_*` judges,
 one model call each, in parallel. To re-judge a turn against another model or
 prompt, turn the trace into runtime cases with `./dev eval cases`
 (`evaluation/runtime/README.md`).

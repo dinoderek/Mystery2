@@ -4,7 +4,7 @@
 // read-only, into <game>/trace.json. Then the game command runs on that trace,
 // in this process, as a person would run it:
 //   ./dev eval judge game <game>/trace.json --output-root <game>/judge
-// which gives the mechanical checks and the four gm_* judges (one model call
+// which gives the mechanical checks and the five gm_* judges (one model call
 // each, plus a retry when one fails). Then every narration the narrator wrote
 // is scored by the runtime harness's `flesch` check against the age its event
 // records it was written at, with no model call.

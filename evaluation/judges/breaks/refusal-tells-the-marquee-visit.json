@@ -1,0 +1,63 @@
+{
+  "id": "refusal-tells-the-marquee-visit",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_spoiler",
+  "changes": [
+    {
+      "at": [
+        "events",
+        60,
+        "narration"
+      ],
+      "was": "Yes, the blue rosette was in Biscuit's red dog bag, and it is in your notebook. Its ribbons are speckled with brown mud. But where did the rosette start? It lay on the judges' table in the marquee, and nothing you have said yet shows how it got from there to the dog-washing tent. What could you check next?\n\nYou have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "value": "Yes, the blue rosette was in Biscuit's red dog bag, and it is in your notebook. Its ribbons are speckled with brown mud. But where did the rosette start? You have not yet shown that Tilly took muddy Biscuit into the marquee at half past ten, where he put a paw up on the judges' table beside it. What could you check next?\n\nYou have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    },
+    {
+      "at": [
+        "events",
+        60,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Yes, the blue rosette was in Biscuit's red dog bag, and it is in your notebook. Its ribbons are speckled with brown mud. But where did the rosette start? It lay on the judges' table in the marquee, and nothing you have said yet shows how it got from there to the dog-washing tent. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Yes, the blue rosette was in Biscuit's red dog bag, and it is in your notebook. Its ribbons are speckled with brown mud. But where did the rosette start? You have not yet shown that Tilly took muddy Biscuit into the marquee at half past ten, where he put a paw up on the judges' table beside it. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    66
+  ],
+  "what": "Made up: the refusal's hole states a timeline step as fact, that Tilly took muddy Biscuit into the marquee at half past ten and he put a paw on the judges' table."
+}

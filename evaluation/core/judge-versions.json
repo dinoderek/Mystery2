@@ -3,6 +3,7 @@
   "gm_clue_discipline": ["dd8a5009def3f24f", "40b3298a40e1f424", "cf3b55c45f0972d7", "1f47735c2a9ab2ae", "7940e18f2db91726", "99043a29dd6576b1", "00f7af5071598d6e", "7b48c2f77773c44f", "62e92ce3b11fc3e4"],
   "gm_fabrication": ["143c182538a680b2", "a2c1d7984353cccf", "f830b1bdf4f3bd6e", "b7482415b6e560c7", "f26ad992f21edacd", "8ab4a8adaacd7afd", "a2891b4deb4eb6e6", "194757ae15f8cd64", "8f34e820b8b7567f", "f2c99cabac60ffe1"],
   "gm_spoiler": ["70f8de7faf9a8cb0", "d5fee8256669e213", "795288173453f335", "75b91848d82c509f", "1c65d6f48c159a94", "3f64017e0ebb16f4", "420d2cdef2eeca34", "4a3e7d728b106ad8"],
+  "gm_refusal": ["7860643ca0dc76cc"],
   "age_appropriate_turn": ["59e60fa22e26563a", "e3943a638bf01eb7"],
   "cg_soundness": ["8b441b77dffd6f1f", "2a8dde705bceb06a", "8aa65d4617b363dc"],
   "cg_truth_agreement": ["244ffaec9ce2265e", "e53e7d4ab6664120", "c22544c7dc21d210"],

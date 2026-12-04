@@ -236,6 +236,7 @@ export const REGISTRY: readonly RegistryEntry[] = [
   gameMasterJudge("gm_clue_discipline"),
   gameMasterJudge("gm_fabrication"),
   gameMasterJudge("gm_spoiler"),
+  gameMasterJudge("gm_refusal"),
 
   {
     type: "check",

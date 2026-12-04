@@ -105,7 +105,7 @@ process.stdout.write(JSON.stringify({ result: JSON.stringify(verdict), total_cos
 		);
 
 		const costly = await gradeGame({ root: process.cwd(), gameDir: scratch, judgeArgs: ['--config', config] });
-		expect(costly.grades.judge_cost_usd).toBe(1);
+		expect(costly.grades.judge_cost_usd).toBe(1.25);
 
 		fs.writeFileSync(config, JSON.stringify({ 'game-judge': STUB_BINDING }));
 		const free = await gradeGame({ root: process.cwd(), gameDir: scratch, judgeArgs: ['--config', config] });

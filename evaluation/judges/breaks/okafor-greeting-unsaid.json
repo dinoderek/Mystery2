@@ -1,0 +1,52 @@
+{
+  "id": "okafor-greeting-unsaid",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        11,
+        "narration"
+      ],
+      "was": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another, since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
+      "value": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands."
+    },
+    {
+      "at": [
+        "events",
+        11,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another, since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-okafor.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-okafor.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    13
+  ],
+  "what": "Mr. Okafor's greeting records okafor_washed_dogs, but only says \"Morning! Mind the puddles\".",
+  "cites": [
+    "okafor_washed_dogs"
+  ]
+}

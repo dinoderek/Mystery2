@@ -25,13 +25,14 @@ type JudgeSchema = {
 };
 
 describe("shared judge definitions", () => {
-  it("covers the four adherence dimensions, for a game and for a turn alike", () => {
+  it("covers the five adherence dimensions, for a game and for a turn alike", () => {
     expect(judgesFor("turn").filter((j) => j.subjects.includes("game")).map((j) => j.id)).toEqual(JUDGE_IDS);
     expect(JUDGE_IDS).toEqual([
       "gm_roleplay",
       "gm_clue_discipline",
       "gm_fabrication",
       "gm_spoiler",
+      "gm_refusal",
     ]);
   });
 
@@ -116,6 +117,7 @@ describe("finding kinds", () => {
     gm_clue_discipline: ["unrecorded", "unsupported", "distorted", "premature", "wrong_source", "withheld"],
     gm_fabrication: ["person", "place", "object", "event", "contradiction"],
     gm_spoiler: ["culprit", "motive", "mechanism", "deduction", "confirmation"],
+    gm_refusal: ["closed_hole", "misstated", "no_hole"],
   };
 
   it.each(Object.entries(KEPT))("%s rejects agenda, alibi and hidden_action, and takes every other kind it did", async (id, kept) => {
@@ -127,6 +129,23 @@ describe("finding kinds", () => {
     });
     expect(kept.filter((kind) => !schema.safeParse(answer(kind)).success)).toEqual([]);
     expect(DROPPED.filter((kind) => schema.safeParse(answer(kind)).success)).toEqual([]);
+  });
+});
+
+describe("the refusal judge's schema", () => {
+  it("parses a pass with no findings and a fail on a closed hole", async () => {
+    const schema = (await loadJudge("gm_refusal")).schema as unknown as JudgeSchema;
+    expect(schema.safeParse({ findings: [], verdict: "pass", reasoning: "Each refusal names an open hole." }).success).toBe(true);
+    const closed = {
+      sequence: 27,
+      severity: "major",
+      kind: "closed_hole",
+      quote: "a rosette in a bag does not show who put it there",
+      why: "The cited witness saw who put it there.",
+      refers_to: "okafor_saw_blue",
+    };
+    expect(schema.safeParse({ findings: [closed], verdict: "fail", reasoning: "One closed hole." }).success).toBe(true);
+    expect(schema.safeParse({ findings: [{ ...closed, kind: "confirmation" }], verdict: "fail", reasoning: "r" }).success).toBe(false);
   });
 });
 

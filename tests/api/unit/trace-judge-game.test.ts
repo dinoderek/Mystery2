@@ -21,7 +21,7 @@ import { createGameDatabase, REQUEST_ID } from "./trace-database-fixture.ts";
 import { makeRawTrace } from "./trace-fixtures.ts";
 
 const MOCK_JUDGE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "trace-mock-judge.mjs");
-const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler"];
+const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler", "gm_refusal"];
 
 let scratch = "";
 let output: string[] = [];
@@ -94,7 +94,7 @@ async function runBatch(args: string[], mode: string, root: string) {
 const statuses = (result: Result) => Object.fromEntries(result.verdicts.map((verdict) => [verdict.id, verdict.status]));
 
 describe("judge game on a trace file", () => {
-  it("passes: a valid result, the checks and the four judges, exit 0", async () => {
+  it("passes: a valid result, the checks and the five judges, exit 0", async () => {
     const { code, result, file } = await runForResult([writeTrace(), "--config", withJudge()], "pass");
 
     expect(code).toBe(0);

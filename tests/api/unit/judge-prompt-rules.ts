@@ -36,6 +36,7 @@ export const PROMPT_RULES: Record<string, readonly string[]> = {
   ],
   "evaluation/judges/gm-fabrication.md": ["knows", "notebook lines", "searches", "the closing scene"],
   "evaluation/judges/gm-spoiler.md": ["the accusation rule", "the closing scene"],
+  "evaluation/judges/gm-refusal.md": ["the accusation rule", "statements taken back", "the closing scene"],
 };
 export const RETIRED: readonly RegExp[] = [
   /requires/,

@@ -76,8 +76,8 @@ as `clue_drift`. A script without checkpoints replays with a warning and no chec
 Off by default. With `--judge`, each game is graded as soon as it ends, while the
 next ones play, by the game command (`evaluation/trace/README.md`) on a trace
 extracted read-only from a database copy. That gives the
-mechanical checks and the four `gm_*` judges, one Opus call each. Games are graded
-one at a time, so at most four judge calls run at once. Each narrated event is then
+mechanical checks and the five `gm_*` judges, one Opus call each. Games are graded
+one at a time, so at most five judge calls run at once. Each narrated event is then
 scored by `flesch` (no model call) at its own `reading_age`, refused without
 one; engine lines are not scored. Every game's profile reads at 8.
 

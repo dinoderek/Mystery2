@@ -1,0 +1,271 @@
+{
+  "id": "oliver-on-one-frame",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        30,
+        "narration"
+      ],
+      "was": "Oliver glances towards the door of the marquee. \"Tilly? Um, I'm not sure. There are loads of people about today!\" Then he grins down at his dog. \"Pepper, sit still, girl!\"",
+      "value": "Oliver's hand stops on his jumper. \"Tilly? Um, I'm not sure. There are loads of people about today!\" He tugs Pepper's lead. \"Isn't she looking smart? Pepper, sit still, girl!\""
+    },
+    {
+      "at": [
+        "events",
+        30,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver glances towards the door of the marquee. \"Tilly? Um, I'm not sure. There are loads of people about today!\" Then he grins down at his dog. \"Pepper, sit still, girl!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's hand stops on his jumper. \"Tilly? Um, I'm not sure. There are loads of people about today!\" He tugs Pepper's lead. \"Isn't she looking smart? Pepper, sit still, girl!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration"
+      ],
+      "was": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+      "value": "Oliver's hand freezes on his jumper. \"Tilly? She's shy, and she's only seven! She wouldn't take anything, not in a million years.\" He tugs Pepper's lead. \"Anyway, Pepper's the star today, isn't she?\" A crumb drops to the floor."
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's hand freezes on his jumper. \"Tilly? She's shy, and she's only seven! She wouldn't take anything, not in a million years.\" He tugs Pepper's lead. \"Anyway, Pepper's the star today, isn't she?\" A crumb drops to the floor.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        32,
+        "narration"
+      ],
+      "was": "\"In a bag?\" Oliver blinks and goes quiet for a moment. \"I don't know anything about that. I didn't stay in the dog-washing tent after Pepper's bath.\" He brushes hard at a crumb on his jumper.",
+      "value": "Oliver's hand freezes on his jumper. A crumb drops to the floor. \"Tilly's bag? I, um, don't know how it got there!\" He tugs Pepper's lead. \"Isn't her coat shiny? Mr. Okafor did a super job, didn't he?\""
+    },
+    {
+      "at": [
+        "events",
+        32,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "\"In a bag?\" Oliver blinks and goes quiet for a moment. \"I don't know anything about that. I didn't stay in the dog-washing tent after Pepper's bath.\" He brushes hard at a crumb on his jumper.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's hand freezes on his jumper. A crumb drops to the floor. \"Tilly's bag? I, um, don't know how it got there!\" He tugs Pepper's lead. \"Isn't her coat shiny? Mr. Okafor did a super job, didn't he?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        33,
+        "narration"
+      ],
+      "was": "Oliver scratches his sticking-up hair. \"Then Mr. Okafor would know, not me. He's the kind man who washes all the dogs.\" He bends down to fuss Pepper's ears. \"I was busy with Pepper, honest.\"",
+      "value": "Oliver's hand freezes on his jumper, and a crumb drops to the floor. \"Mr. Okafor? He's kind and calm. But I don't know what he saw, honest! I was busy with Pepper.\" He tugs her lead and looks back at the rosettes."
+    },
+    {
+      "at": [
+        "events",
+        33,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver scratches his sticking-up hair. \"Then Mr. Okafor would know, not me. He's the kind man who washes all the dogs.\" He bends down to fuss Pepper's ears. \"I was busy with Pepper, honest.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's hand freezes on his jumper, and a crumb drops to the floor. \"Mr. Okafor? He's kind and calm. But I don't know what he saw, honest! I was busy with Pepper.\" He tugs her lead and looks back at the rosettes.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        47,
+        "narration"
+      ],
+      "was": "Oliver is back by the prize table, teaching Pepper to sit. He spots you, and his smile wobbles for a moment. \"Oh! You again. Hello!\"",
+      "value": "Oliver stands by the prize table, Pepper sitting at his feet. He brushes crumbs off his striped jumper and grins at you. \"Oh, hello! Isn't Pepper looking smart? She's ready for the judging, aren't you, girl?\""
+    },
+    {
+      "at": [
+        "events",
+        47,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver is back by the prize table, teaching Pepper to sit. He spots you, and his smile wobbles for a moment. \"Oh! You again. Hello!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver stands by the prize table, Pepper sitting at his feet. He brushes crumbs off his striped jumper and grins at you. \"Oh, hello! Isn't Pepper looking smart? She's ready for the judging, aren't you, girl?\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        48,
+        "narration"
+      ],
+      "was": "Oliver talks very fast. \"Ten fifteen? Gosh, I can't think what I was doing then! I told you, I haven't been inside the marquee all morning.\" He looks anywhere but at you and rubs Pepper's ears.",
+      "value": "Oliver's hand stops on his jumper. He glances at Pepper, then back at you. \"Ten fifteen? Gosh, I can't think what I was doing then! I told you, I haven't been inside the marquee all morning.\" He laughs and rubs her ears. \"Isn't she the best dog ever?\""
+    },
+    {
+      "at": [
+        "events",
+        48,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver talks very fast. \"Ten fifteen? Gosh, I can't think what I was doing then! I told you, I haven't been inside the marquee all morning.\" He looks anywhere but at you and rubs Pepper's ears.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's hand stops on his jumper. He glances at Pepper, then back at you. \"Ten fifteen? Gosh, I can't think what I was doing then! I told you, I haven't been inside the marquee all morning.\" He laughs and rubs her ears. \"Isn't she the best dog ever?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        49,
+        "narration"
+      ],
+      "was": "Oliver's cheeks go bright red, and his shoulders drop. \"Oh, bother. Mrs. Dove saw me? I slipped in at ten past ten, when the marquee was empty. I ate one of the judges' currant buns behind the prize table. Sorry. The blue rosette was still on the judges' table when I left at quarter past ten. Then I helped Mrs. Dove at the tea stall, honest!\"",
+      "value": "Oliver's hand freezes on his jumper, and his cheeks go pink. \"Oh, bother. Mrs. Dove saw me? I slipped in at ten past ten, when the marquee was empty. I ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when I left at quarter past ten. Then I helped Mrs. Dove at the tea stall, honest!\""
+    },
+    {
+      "at": [
+        "events",
+        49,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver's cheeks go bright red, and his shoulders drop. \"Oh, bother. Mrs. Dove saw me? I slipped in at ten past ten, when the marquee was empty. I ate one of the judges' currant buns behind the prize table. Sorry. The blue rosette was still on the judges' table when I left at quarter past ten. Then I helped Mrs. Dove at the tea stall, honest!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's hand freezes on his jumper, and his cheeks go pink. \"Oh, bother. Mrs. Dove saw me? I slipped in at ten past ten, when the marquee was empty. I ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when I left at quarter past ten. Then I helped Mrs. Dove at the tea stall, honest!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    33,
+    34,
+    35,
+    36,
+    51,
+    52,
+    53
+  ],
+  "what": "Oliver's replies run on one frame, his hand freezing on his jumper before a turn to Pepper, and his third greeting repeats his second word for word."
+}

@@ -47,6 +47,17 @@
     ],
     "motive": "Oscar's great-grandad Bert drove the real Silver Lark steam train. When Mr. Dunmore said the little train was going away on Monday, Oscar thought it would be gone for ever, so he hid it to keep it safe in the museum. He did not know it was only going to be cleaned and would come back in two weeks."
   },
+  "common_knowledge": [
+    "Class 2 had a sleepover at Millbrook Town Museum on Friday night. Ms. Okafor is their teacher, and she always has her clipboard.",
+    "Mr. Dunmore has been the museum's night guard for twenty years. He is a big, kind man with a grey beard, and the Silver Lark is his favourite thing in the museum.",
+    "The Silver Lark is a little clockwork model of Millbrook's old steam train. It lives in a glass case in the Railway Room.",
+    "The museum café is right next door to the Railway Room. Breakfast this morning is cereal and milk in the café.",
+    "Lights out was at nine o'clock, and the children slept in a row of sleeping bags under the T. rex in the Dinosaur Hall.",
+    "Oscar is quiet until you get him talking about trains, and then he can name every steam engine there is. He wears round glasses and a steam-engine badge.",
+    "Jack is the loudest and funniest boy in Class 2. He loves clockwork toys and once brought his wind-up robot to show-and-tell.",
+    "Maisie is a shy girl with curly red hair and freckles. She loves clocks and is the best in the class at telling the time.",
+    "Jack and Oscar are good friends."
+  ],
   "locations": {
     "railway_room": {
       "name": "The Railway Room",
@@ -122,7 +133,41 @@
       "location": "railway_room",
       "role": "suspect",
       "sex": "female",
-      "personality": "Shy, gentle and easily embarrassed. She loves her toy rabbit but is afraid the others will laugh at her for still having one.",
+      "personality": "Shy, gentle and easily embarrassed, but quick and clever, especially about clocks. With one kind person she warms up and can be quietly funny; in front of a crowd she goes pink and says very little. Being called a thief hurts her and makes her a little cross, and she is afraid the others will laugh at her for still having a toy rabbit.",
+      "account": [
+        {
+          "at": "Friday 19:30",
+          "text": "On the museum tour Maisie watches Mr. Dunmore wind up the Silver Lark and sees it chuff round its little track. She likes the big station clock in the Railway Room best."
+        },
+        {
+          "at": "21:00",
+          "text": "Lights out. Maisie's sleeping bag is at the end of the row in the Dinosaur Hall, with her museum torch beside it."
+        },
+        {
+          "at": "Saturday 01:15",
+          "text": "Maisie wakes in the night and creeps out with her torch. She does not look at the other sleeping bags, so she does not know who else is awake."
+        },
+        {
+          "at": "01:15",
+          "clue": "maisie_not_me"
+        },
+        {
+          "at": "01:20",
+          "clue": "maisie_rabbit"
+        },
+        {
+          "at": "01:25",
+          "text": "Maisie is back in her sleeping bag, and soon falls asleep."
+        },
+        {
+          "at": "07:10",
+          "text": "At breakfast Maisie hears everyone whispering that she took the Silver Lark, and it makes her very upset."
+        }
+      ],
+      "wants": {
+        "want": "For everyone to stop thinking she took the Silver Lark.",
+        "fear": "Being laughed at for still having a toy rabbit."
+      },
       "demeanor": {
         "guarded": "Small and quiet on the bench, hugging her pyjama pocket. She is upset that everyone thinks she is a thief.",
         "cleared": "Pink-cheeked but much happier, holding her rabbit openly now."
@@ -189,7 +234,33 @@
       "location": "cafe",
       "role": "suspect",
       "sex": "male",
-      "personality": "Loud, funny and always hungry. He is a loyal friend who does not like saying no, and a poor liar.",
+      "personality": "Loud, funny and always hungry, a joker who loves making everyone laugh, and kind underneath the noise. He is a loyal friend who does not like saying no. He is a poor liar: when he is hiding something he talks too fast, jokes too much and will not meet your eye, and once he is caught he goes red and says sorry.",
+      "account": [
+        {
+          "at": "Friday 19:30",
+          "text": "On the museum tour Jack watches the Silver Lark chuff round its track and thinks it is the best clockwork toy he has ever seen."
+        },
+        {
+          "at": "21:00",
+          "text": "Lights out. Jack's sleeping bag is next to Oscar's under the T. rex. Maisie's is at the far end of the row, so Jack does not see what she does in the night."
+        },
+        {
+          "at": "Saturday 01:00",
+          "clue": "jack_admits"
+        },
+        {
+          "at": "01:00",
+          "clue": "jack_corridor"
+        },
+        {
+          "at": "07:15",
+          "text": "At breakfast in the museum café, Jack is on his second bowl of cereal."
+        }
+      ],
+      "wants": {
+        "want": "To stick by his friend Oscar and keep the sleepover fun.",
+        "fear": "Getting into trouble for sneaking off in the night to eat the café's biscuits."
+      },
       "demeanor": {
         "guarded": "Too cheerful and too quick to answer, munching cereal and not meeting anyone's eye.",
         "shaken": "Red in the face and mumbling, sorry about the biscuits.",
@@ -260,7 +331,33 @@
       "location": "dinosaur_hall",
       "role": "culprit",
       "sex": "male",
-      "personality": "Thoughtful and train-mad, quiet until you get him talking about engines. When he is worried he goes very still and answers in as few words as he can.",
+      "personality": "Thoughtful, serious and train-mad. He is quiet with people he does not know, but ask him about engines and he lights up and cannot stop. He takes things to heart. When he is worried he goes very still and answers in as few words as he can, and when he is upset he can turn stubborn or close to tears.",
+      "account": [
+        {
+          "at": "Friday 19:30",
+          "text": "On the museum tour Oscar watches Mr. Dunmore wind up the Silver Lark, and he can name every engine on the old station signs in the Railway Room."
+        },
+        {
+          "at": "21:00",
+          "text": "Lights out. Oscar's sleeping bag is next to Jack's under the T. rex. It is Oscar's first museum sleepover, and he does not know where Mr. Dunmore walks on his rounds."
+        },
+        {
+          "at": "Saturday 00:55",
+          "clue": "oscar_up"
+        },
+        {
+          "at": "00:58",
+          "clue": "oscar_confession"
+        },
+        {
+          "at": "07:10",
+          "text": "At breakfast Oscar hears everyone whispering that Maisie took the Silver Lark."
+        }
+      ],
+      "wants": {
+        "want": "To keep the Silver Lark safe in the museum, so it never goes away.",
+        "fear": "Being found out, and the train being taken away for ever."
+      },
       "demeanor": {
         "guarded": "Polite and very still, sitting on his rolled-up sleeping bag with one foot tucked under him.",
         "shaken": "Fidgety. His eyes keep sliding across the hall and he picks at his sleeping bag.",
@@ -332,7 +429,45 @@
       "location": "front_hall",
       "role": "witness",
       "sex": "male",
-      "personality": "A big, kind, slow-speaking man who loves the museum. He feels terrible that the train went missing on his watch.",
+      "personality": "A big, kind, slow-speaking man who loves the museum. He is warm and chuckling when he talks about the exhibits, gruff when he is worried, and careful to say only what he really saw. He feels terrible that the train went missing on his watch.",
+      "account": [
+        {
+          "at": "Friday 19:00",
+          "text": "Mr. Dunmore meets Ms. Okafor and Class 2 at the big front doors of the museum."
+        },
+        {
+          "at": "19:30",
+          "clue": "dunmore_monday"
+        },
+        {
+          "at": "21:05",
+          "clue": "dunmore_cafe_mopped"
+        },
+        {
+          "at": "21:05",
+          "text": "Through the night Mr. Dunmore walks his rounds with his big silver torch, only a moment in each room, and sits at the guard's desk in the Front Hall between rounds. After lights out the Dinosaur Hall is Ms. Okafor's to look after, so he leaves the sleeping children to her."
+        },
+        {
+          "at": "Saturday 00:00",
+          "clue": "dunmore_found_empty"
+        },
+        {
+          "at": "01:20",
+          "clue": "dunmore_saw_maisie"
+        },
+        {
+          "at": "01:20",
+          "clue": "dunmore_maisie_hands"
+        },
+        {
+          "at": "07:00",
+          "text": "Mr. Dunmore remembers finding Maisie by the train case in the night, and tells people so."
+        }
+      ],
+      "wants": {
+        "want": "To get the Silver Lark back safe in its glass case.",
+        "fear": "That the little train is broken or lost for good, on his watch."
+      },
       "demeanor": {
         "open": "Worried and a bit gruff, but glad of help and honest about what he did and did not see."
       },
@@ -401,7 +536,41 @@
       "location": "dinosaur_hall",
       "role": "witness",
       "sex": "female",
-      "personality": "Calm, cheerful and organised. She is Class 2's teacher and wants the morning sorted out kindly.",
+      "personality": "Calm, cheerful and organised, with her clipboard always to hand. She is warm and patient with her class, brisk when there is a job to do, and firm about kindness: she will not let anyone be picked on. She is honest about what she slept through.",
+      "account": [
+        {
+          "at": "Friday 19:00",
+          "text": "Ms. Okafor brings Class 2 to the museum, and Mr. Dunmore meets them at the big front doors."
+        },
+        {
+          "at": "19:30",
+          "text": "On the tour Ms. Okafor walks at the back of the group, counting children, so she does not hear what Mr. Dunmore says about the Silver Lark."
+        },
+        {
+          "at": "21:00",
+          "text": "Ms. Okafor gives every child a museum torch, counts every child into their sleeping bag and turns out the lights."
+        },
+        {
+          "at": "21:00",
+          "clue": "okafor_slept"
+        },
+        {
+          "at": "Saturday 06:30",
+          "clue": "okafor_glow"
+        },
+        {
+          "at": "07:00",
+          "text": "Mr. Dunmore tells Ms. Okafor that the Silver Lark's case is empty."
+        },
+        {
+          "at": "07:00",
+          "clue": "okafor_torches"
+        }
+      ],
+      "wants": {
+        "want": "To sort the morning out kindly, with nobody picked on.",
+        "fear": "That one of her class is being blamed unfairly."
+      },
       "demeanor": {
         "open": "Busy folding sleeping bags, but happy to stop and help."
       },

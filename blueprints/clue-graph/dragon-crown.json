@@ -28,6 +28,16 @@
     ],
     "motive": "Leo never meant to break the crown: he sat on it by accident. He hid it and blamed Nina, who had been grumbling about the play, because he was terrified of getting into trouble."
   },
+  "common_knowledge": [
+    "The school play, The Dragon's Birthday, starts at two o'clock on Wednesday. Lunch began at twelve.",
+    "Mrs. Abara runs the play. She has taught at the school for twelve years and puts on a play every year.",
+    "The golden crown is the queen's crown in the play.",
+    "The props for the play are Mrs. Abara's job, and the dragon costumes hang on the rail beside the stage in the hall.",
+    "Nina plays the queen. She is in Leo's class.",
+    "Leo paints the scenery for the play in the art room.",
+    "Sam is Nina's best friend. He is not in the play, and he spends most lunchtimes in the comic corner of the library.",
+    "Mr. Pike is the school caretaker. He mends whatever breaks, and he polishes the hall floor every Friday."
+  ],
   "locations": {
     "hall": {
       "name": "The School Hall",
@@ -107,7 +117,37 @@
       "location": "hall",
       "role": "witness",
       "sex": "female",
-      "personality": "Brisk, kind and a little flustered, with a pencil behind her ear. She runs the school play and wants everyone to feel brave.",
+      "personality": "Brisk and kind, with a pencil behind her ear. Warm and encouraging with children, flustered and quick when the clock is against her, and firm when she thinks someone is being treated unfairly.",
+      "account": [
+        {
+          "at": "Wednesday 12:00",
+          "text": "Lunch begins. Mrs. Abara is in the hall getting the props ready for the play."
+        },
+        {
+          "at": "12:05",
+          "clue": "abara_nina_jumper"
+        },
+        {
+          "at": "12:10",
+          "clue": "abara_missing"
+        },
+        {
+          "at": "12:15",
+          "text": "Mrs. Abara drinks her tea in the staff room and goes over the running order for the play. From the staff room she cannot see who comes into the hall."
+        },
+        {
+          "at": "12:45",
+          "clue": "abara_nina_wish"
+        },
+        {
+          "at": "12:50",
+          "text": "Mrs. Abara starts asking everyone she meets whether they have seen the crown."
+        }
+      ],
+      "wants": {
+        "want": "To find the crown in time for the two o'clock curtain, with every child in the play brave enough to go on stage.",
+        "fear": "That the play is ruined, and that a child is blamed unfairly before it is sorted out."
+      },
       "demeanor": {
         "open": "Worried about the two o'clock curtain, but warm and glad of help."
       },
@@ -185,7 +225,37 @@
       "location": "art_room",
       "role": "culprit",
       "sex": "male",
-      "personality": "Cheerful, chatty and a bit of a fidget. He loves painting scenery, and when he is scared he talks too fast and looks at his shoes.",
+      "personality": "Cheerful, chatty and a bit of a fidget, and he loves painting scenery. Full of ideas when things are going well; when he is scared he talks too fast, changes the subject and looks at his shoes; once caught out he goes quiet and his eyes fill up.",
+      "account": [
+        {
+          "at": "Wednesday 12:00",
+          "text": "Lunch begins. Leo goes to the art room to paint the scenery for the play."
+        },
+        {
+          "at": "12:12",
+          "clue": "leo_admits_hall"
+        },
+        {
+          "at": "12:12",
+          "clue": "leo_confession"
+        },
+        {
+          "at": "12:12",
+          "clue": "react_leo_seat"
+        },
+        {
+          "at": "12:15",
+          "clue": "leo_drops_nina"
+        },
+        {
+          "at": "12:20",
+          "text": "Leo stays in the art room, painting scenery, until the end of lunch."
+        }
+      ],
+      "wants": {
+        "want": "For nobody to find out that he squashed the crown, and for the scenery to be ready by two.",
+        "fear": "Getting into terrible trouble, and being taken off the scenery, if anyone finds out he broke the crown."
+      },
       "demeanor": {
         "guarded": "Chatty and too keen to help. He keeps steering the talk towards Nina.",
         "shaken": "Quieter. He has stopped pointing at anyone and answers in short bursts.",
@@ -254,7 +324,33 @@
       "location": "playground",
       "role": "suspect",
       "sex": "female",
-      "personality": "Clever and quiet, with a very good memory for lines and a very bad case of stage fright. Prickly when she feels cornered, and fiercely loyal to Sam.",
+      "personality": "Clever and quiet, with a very good memory for lines and a very bad case of stage fright. Dry and funny with people she trusts, prickly and short when she feels cornered, and fiercely loyal to Sam.",
+      "account": [
+        {
+          "at": "Wednesday 12:00",
+          "clue": "nina_admits_practising"
+        },
+        {
+          "at": "12:05",
+          "text": "Nina hurries past the hall door with something tucked under her jumper."
+        },
+        {
+          "at": "12:10",
+          "text": "From where she is, Nina cannot see the hall or who goes in or out."
+        },
+        {
+          "at": "12:45",
+          "clue": "nina_not_me"
+        },
+        {
+          "at": "12:50",
+          "text": "Nina hears that the golden crown is missing, and that everyone is whispering that she took it."
+        }
+      ],
+      "wants": {
+        "want": "To get through her big speech without freezing, and for nobody to find out she hid to practise it.",
+        "fear": "Being laughed at for her stage fright, and being blamed for a crown she never touched."
+      },
       "demeanor": {
         "open": "Defensive and jumpy. She knows people are whispering about her.",
         "cleared": "Relieved and a little embarrassed. She is ready to be brave."
@@ -321,7 +417,25 @@
       "location": "library",
       "role": "witness",
       "sex": "male",
-      "personality": "Gentle, loyal and bad at lying. He would rather read a comic than argue with anybody.",
+      "personality": "Gentle and loyal, and happiest with a comic. Easy and chatty about comics and friends; bad at lying, so when he has to fib he gets flustered and answers too fast; quick to say sorry once he is caught.",
+      "account": [
+        {
+          "at": "Wednesday 12:00",
+          "clue": "sam_retracts"
+        },
+        {
+          "at": "12:05",
+          "text": "Sam settles on a beanbag in the comic corner of the library with his space-detective comic. From the library he cannot see the hall or the art room."
+        },
+        {
+          "at": "12:50",
+          "text": "Sam hears that the golden crown is missing and that people are blaming Nina."
+        }
+      ],
+      "wants": {
+        "want": "To keep his promise to Nina, and to get back to his comic.",
+        "fear": "Getting Nina into worse trouble, and being caught out in a fib."
+      },
       "demeanor": {
         "open": "Easy and friendly, glad of company.",
         "guarded": "Nervous. He holds his comic up high and answers a beat too fast.",
@@ -401,7 +515,33 @@
       "location": "playground",
       "role": "witness",
       "sex": "male",
-      "personality": "Slow, dry and observant. He sees everything from his ladder and only speaks when somebody asks.",
+      "personality": "Slow, dry and observant. He answers what he is asked and no more, takes his time over it, has a dry remark for most things, and is plainly kind to a child in trouble.",
+      "account": [
+        {
+          "at": "Wednesday 12:00",
+          "clue": "pike_roof"
+        },
+        {
+          "at": "12:00",
+          "text": "From the bike-shed roof Mr. Pike cannot see inside the hall."
+        },
+        {
+          "at": "12:06",
+          "clue": "clue_pike_saw_nina"
+        },
+        {
+          "at": "12:15",
+          "clue": "clue_pike_saw_bundle"
+        },
+        {
+          "at": "12:45",
+          "text": "Mr. Pike comes down from his ladder."
+        }
+      ],
+      "wants": {
+        "want": "To finish the bike-shed roof properly, without being rushed.",
+        "fear": "That the job gets rushed and done badly."
+      },
       "demeanor": {
         "open": "Easygoing and helpful. He answers exactly what he is asked, no more."
       },

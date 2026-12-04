@@ -47,8 +47,11 @@ Nothing merged between 29 October and 9 November.
   `wants` (a want and a fear), and the case's `common_knowledge`. The
   validator rejects an account that borrows a clue, repeats one, includes a
   lie, leaves out a true statement or runs out of time order.
-- **Result:** The mock case carries all three. Still open: the six cases,
-  the narrator and the judges do not use them yet.
+- **Result:** The mock case carries all three. Agents then wrote The Missing
+  Blue Rosette and The Midnight Train by hand: Oliver's day now has Pepper
+  washed at quarter past nine, Mrs. Dove's has the tea queue that kept her
+  from the marquee door. Their routes and clues are unchanged. Still open:
+  one case, and the narrator and judges do not use accounts yet.
 
 ### The judge decides the accusation
 
@@ -113,8 +116,11 @@ Also:
   Tilly's one frame, Mr. Okafor's unsaid greeting and unasked sighting, and
   Oliver vouching for Tilly (a known miss, graded minor), plus two made up: a
   refusal that tells the marquee visit, and Mrs. Dove placing Tilly there.
+- Agents wrote accounts, wants and common knowledge for The Squashed Dragon
+  Crown and The Smashed Prize Pumpkin by hand, and widened each personality
+  to a range of manner. Story, clues and routes are unchanged.
 
-[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#453](https://github.com/dinoderek/Mystery2/pull/453),
+[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#455](https://github.com/dinoderek/Mystery2/pull/455),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

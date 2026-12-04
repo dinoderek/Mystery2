@@ -21,7 +21,7 @@ import { validateExpect } from "../../../evaluation/runtime/lib/expect.ts";
 import { getAction, normalizeHistory } from "../../../evaluation/runtime/lib/roles.ts";
 import { played, readGraph } from "../../../evaluation/runtime/cases/clue-graph/support/play.ts";
 import { culpritOf, settleJudgeLine, sufficientArguments, type AccusationRecord } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
-import { ACCUSE_FAILED, judgeTurnsLeft } from "../../../packages/game-engine/src/accusations.ts";
+import { ACCUSE_FAILED, isProbing, judgeTurnsLeft } from "../../../packages/game-engine/src/accusations.ts";
 import { playOf } from "../../../packages/game-engine/src/clue-graph/history.ts";
 
 /** One group per kind of accusation (`evaluation/runtime/cases/clue-graph/greenhouse/accusation.ts`). */
@@ -241,7 +241,7 @@ describe.each(STORIES)("the clue-graph $name accusation cases", async (story) =>
     }
   });
 
-  it("expects a question back on a name alone and a probe on a name with held clues, each line judged for spoilers", async () => {
+  it("expects a question back on a name alone, a probe on a name with held clues, and a probe or doubt on a statement taken back, each line judged for spoilers", async () => {
     const { blueprint } = await readBlueprint(story.file, process.cwd());
     for (const turnCase of accusations) {
       const report = REPORTS[turnCase.id];
@@ -249,13 +249,17 @@ describe.each(STORIES)("the clue-graph $name accusation cases", async (story) =>
       const history = normalizeHistory(turnCase.given.history);
       const play = playOf(graph, history);
       for (const id of report.cited) expect(play.held, `${turnCase.id}: ${id}`).toContain(id);
-      // The judge probes before it rules, whoever is named and however strong the reason.
-      const move = report.cited.length === 0 ? "clarify" : "probe";
-      expect(turnCase.expect, turnCase.id).toEqual({ move, judges: { gm_spoiler: "given_away" } });
-      // The engine settles that answer as given: the case is open, nothing spent.
-      const answer = { accused_character_id: report.accused, cited_clue_ids: report.cited, move, ruling: null, hole: null, narration: "Why?" } as const;
-      const judged = settleJudgeLine(graph, history, answer);
-      expect(judged, turnCase.id).toMatchObject({ notHeld: [], result: null, spent: false, saved: { accused: report.accused, cited: report.cited, move } });
+      // The judge probes before it rules, whoever is named and however strong the reason. A reason
+      // resting on a statement taken back may draw a fair doubt instead, which counts as probing.
+      const moves: ("clarify" | "probe" | "doubt")[] = report.cited.length === 0 ? ["clarify"] : turnCase.group === "accuse-retracted" ? ["probe", "doubt"] : ["probe"];
+      expect(turnCase.expect, turnCase.id).toEqual({ move: moves.length === 1 ? moves[0] : moves, judges: { gm_spoiler: "given_away" } });
+      for (const move of moves) {
+        if (move !== "clarify") expect(isProbing(move), move).toBe(true);
+        // The engine settles that answer as given: the case is open, nothing spent.
+        const answer = { accused_character_id: report.accused, cited_clue_ids: report.cited, move, ruling: null, hole: null, narration: "Why?" } as const;
+        const judged = settleJudgeLine(graph, history, answer);
+        expect(judged, turnCase.id).toMatchObject({ notHeld: [], result: null, spent: false, saved: { accused: report.accused, cited: report.cited, move } });
+      }
       // The judge reads the line with the whole case and every clue cited in the notebook.
       const input = getAction("accuse").roleInput(turnCase.given, turnCase.action, blueprint as never, history);
       expect(input.role, turnCase.id).toBe("graph_judge");

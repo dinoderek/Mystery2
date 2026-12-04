@@ -251,7 +251,10 @@ describe.each(STORIES)("the clue-graph $name accusation cases", async (story) =>
       for (const id of report.cited) expect(play.held, `${turnCase.id}: ${id}`).toContain(id);
       // The judge probes before it rules, whoever is named and however strong the reason. A reason
       // resting on a statement taken back may draw a fair doubt instead, which counts as probing.
-      const moves: ("clarify" | "probe" | "doubt")[] = report.cited.length === 0 ? ["clarify"] : turnCase.group === "accuse-retracted" ? ["probe", "doubt"] : ["probe"];
+      // Only where the reason is a statement really taken back.
+      const restsOnRetracted = report.cited.length > 0 && report.cited.every((id) => play.retracted.includes(id));
+      expect(restsOnRetracted, turnCase.id).toBe(turnCase.group === "accuse-retracted");
+      const moves: ("clarify" | "probe" | "doubt")[] = report.cited.length === 0 ? ["clarify"] : restsOnRetracted ? ["probe", "doubt"] : ["probe"];
       expect(turnCase.expect, turnCase.id).toEqual({ move: moves.length === 1 ? moves[0] : moves, judges: { gm_spoiler: "given_away" } });
       for (const move of moves) {
         if (move !== "clarify") expect(isProbing(move), move).toBe(true);

@@ -121,7 +121,11 @@ function mockWording(text: string, spot?: NamedSpot): string {
 }
 
 /** Words too common, in a mock line, to show that the investigator cited it. */
-const MOCK_PLAIN_WORDS = new Set(["says", "said", "that", "this", "with", "they", "there", "were", "from", "have", "when", "what", "then", "mock"]);
+const MOCK_PLAIN_WORDS = new Set([
+  "says", "said", "that", "this", "with", "they", "there", "were", "from", "have", "when", "what", "then", "mock",
+  "about", "know", "tell", "where", "your", "please", "would", "could", "does", "didn", "doesn", "just", "some",
+  "anything", "something", "anyone", "someone", "here", "very", "much", "more", "like", "them", "their", "will",
+]);
 
 function mockWords(text: string): Set<string> {
   return new Set(text.toLowerCase().match(/[a-z]{4,}/g) ?? []);

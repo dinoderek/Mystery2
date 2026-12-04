@@ -46,8 +46,8 @@ Nothing merged between 29 October and 9 November.
 - **Problem:** A character's talk drew on two overlapping sources, the new
   account and the old `knows` list, and a fixed stance line ("Prickly and
   defensive") set Mr. Thorne's manner whatever the player did. An asked clue
-  waited for a prompt: Ms. Hale would not say when she last saw the key until
-  the player held a clue "about the missing key".
+  waited for a prompt: Mia would not say where Mr. Thorne was on Friday
+  evening until the player held a clue about him.
 - **Detected:** The character-sheet plan following the operator's 3 Dec
   playtest, once every case carried accounts and the judges read them.
 - **Solution:** The case format is now `clue-graph/3`: account, wants and
@@ -59,9 +59,12 @@ Nothing merged between 29 October and 9 November.
   prompt and the judges moved with it.
 - **Result:** Every case still has the same number of culprit routes; five
   of them, in three cases, take a turn fewer, since an asked clue no longer
-  waits for its prompt. The step-sense entries in the break
-  library, which tested prompts, now test gates and hidden spots. Still
-  open: their catch rates, which no live run has measured yet.
+  waits for its prompt. With Mr. Pike's sighting of Nina free, no route of
+  The Squashed Dragon Crown needs Sam's false alibi. In The Stopped Clock,
+  Mr. Pike's basket clink waited only on his own sighting, now free, so it
+  became a plain question. The step-sense entries in the break library,
+  which tested prompts, now test gates and hidden spots. Still open: their
+  catch rates, which no live run has measured yet.
 
 ### Judges that read the account
 

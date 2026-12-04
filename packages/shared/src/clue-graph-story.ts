@@ -348,7 +348,7 @@ function checkClues(graph: ClueGraphCase, report: Report) {
     report(["clues"], `${free} of ${entries.length} clues are free from the opening; at most four in five may be`);
   for (const [id, clue] of entries) {
     if (!clue.colour && !named.has(id))
-      report(["clues", id], `Clue "${id}" supports, opens and prompts nothing, and is not marked colour`);
+      report(["clues", id], `Clue "${id}" supports, opens, points to and hints at nothing, and is not marked colour`);
     if (clue.colour && named.has(id))
       report(["clues", id, "colour"], `Clue "${id}" is marked colour, but something depends on it`);
   }

@@ -187,7 +187,7 @@ describe("the story checks", () => {
     clue(graph, "clue_glass_outside").colour = true;
     expect(issues(graph)).toEqual([
       'clues.clue_glass_outside.colour: Clue "clue_glass_outside" is marked colour, but something depends on it',
-      'clues.dobbs_rounds: Clue "dobbs_rounds" supports, opens and prompts nothing, and is not marked colour',
+      'clues.dobbs_rounds: Clue "dobbs_rounds" supports, opens, points to and hints at nothing, and is not marked colour',
     ]);
   });
 

@@ -123,6 +123,17 @@ describe("the clue-graph talk contract and mock", () => {
     expect(unknown).toMatchObject({ opened: [], answered: [], notebook: [] });
   });
 
+  it("answers no asked clue on a line that shares only everyday words with it", () => {
+    const crown = validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/dragon-crown.json", "utf8")));
+    for (const [character, location] of [["pike", "playground"], ["abara", "hall"]] as const) {
+      const met = replay(crown, [{ type: "move", location }, { type: "talk", character }]);
+      const context = buildGraphTalkContext(crown, met, character, false);
+      expect(context.state.answers_if_asked.length, character).toBeGreaterThan(0);
+      for (const line of ["Tell me about the zebra", "What do you know?", "Where would you like to sit?"])
+        expect(parseGraphTalkOutput(mockGraphTalk(context, line)).answered, `${character}: ${line}`).toEqual([]);
+    }
+  });
+
   it("earns nothing from gibberish, whatever was listed", () => {
     const context = buildGraphTalkContext(graph, replay(graph, atThorne), "thorne", false);
     expect(parseGraphTalkOutput(mockGraphTalk(context, "xzqv"))).toMatchObject({ input_understood: false, opened: [] });
@@ -266,6 +277,22 @@ describe("what a clue-graph narrator is handed", () => {
     expect(later.character.account[1]).toEqual({ at: "Friday 16:00", clue: "clue_thorne_measured", text: "Mr. Thorne says he measured Bertha." });
     expect(later.character.account[0].secret).toBe(true);
     expect(later.common_knowledge).toEqual(graph.common_knowledge);
+  });
+
+  it("marks a tell in the account secret while the statement it is seen with is secret", () => {
+    const told = structuredClone(graph);
+    told.clues.react_thorne_ladder = {
+      kind: "tell",
+      fact: "Mr. Thorne rubs a ladder mark on his trousers.",
+      source: { character: "thorne" },
+      reached: { by: "seen", with: "clue_thorne_measured" },
+    };
+    told.characters.thorne.account.splice(2, 0, { at: "Friday 16:05", clue: "react_thorne_ladder" });
+    const entry = (events: ClueGraphEvent[]) =>
+      buildGraphTalkContext(told, replay(told, events), "thorne", false).character.account.find((line) => line.clue === "react_thorne_ladder");
+    expect(entry(metThorne)?.secret).toBe(true);
+    const out = [...metThorne, { type: "line" as const, character: "thorne", opened: ["clue_thorne_measured"], notebook: { clue_thorne_measured: "Mr. Thorne says he measured Bertha." } }];
+    expect(entry(out)?.secret).toBeUndefined();
   });
 
   it("carries how a character looks on the first meeting only", () => {

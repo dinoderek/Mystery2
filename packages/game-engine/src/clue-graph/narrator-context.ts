@@ -44,11 +44,21 @@ export interface GraphTalkContext {
   lore?: ToldLore[];
 }
 
+/**
+ * A character's account for the narrator. A clue entry is secret while it is
+ * not held and is gated, or is a tell seen with a statement that is secret.
+ */
 function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: string): AccountLine[] {
   const held = holds(play);
+  const hidden = (id: string): boolean => {
+    if (held(id)) return false;
+    const clue = graph.clues[id];
+    if (gateOf(clue) !== null) return true;
+    return clue.kind === "tell" && clue.reached.by === "seen" && clue.reached.with !== undefined && hidden(clue.reached.with);
+  };
   return graph.characters[characterId].account.map((entry) => {
     if (entry.clue === undefined) return { at: entry.at, text: entry.text! };
-    const secret = gateOf(graph.clues[entry.clue]) !== null && !held(entry.clue);
+    const secret = hidden(entry.clue);
     return {
       at: entry.at,
       clue: entry.clue,

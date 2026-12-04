@@ -16,8 +16,8 @@
  * narration or the player's words it answers, or the sample `withheld` it.
  *
  * A clue-graph accusation is graded on the judge's answer as the engine
- * settled it: a `move` or `ruling` other than the case expects means the judge
- * `misread` the player's line.
+ * settled it: a `move` the case does not allow, or a `ruling` other than it
+ * expects, means the judge `misread` the player's line.
  *
  * A talk sample that withheld, on a case naming the uses it expects, says
  * whether the use went `unseen` (one is missing from `used_clue_ids`) or was
@@ -81,14 +81,20 @@ function checkExpectKeys(expect: Expect, action: string, where: string): void {
   if (action === "accuse") checkAccusation(expect, where);
 }
 
-/** A ruling goes only with the move `rule`. */
+/** The moves a case allows: its one `move`, or its list. */
+function allowedMoves(expect: Expect): string[] {
+  return expect.move === undefined ? [] : ([] as string[]).concat(expect.move);
+}
+
+/** `move` is a move or a list of them; a ruling goes only with the move `rule`. */
 function checkAccusation(expect: Expect, where: string): void {
-  if ("move" in expect && !JUDGE_MOVES.includes(expect.move!)) {
-    throw new UsageError(`${where}: expect.move must be one of ${JUDGE_MOVES.join(", ")}`);
+  const moves = allowedMoves(expect);
+  if ("move" in expect && (moves.length === 0 || moves.some((move) => !(JUDGE_MOVES as readonly string[]).includes(move)))) {
+    throw new UsageError(`${where}: expect.move must be one of ${JUDGE_MOVES.join(", ")}, or a list of them`);
   }
   if ("ruling" in expect) {
     if (!RULINGS.includes(expect.ruling!)) throw new UsageError(`${where}: expect.ruling must be one of ${RULINGS.join(", ")}`);
-    if (expect.move !== undefined && expect.move !== "rule") throw new UsageError(`${where}: expect.ruling applies only to the move rule`);
+    if (expect.move !== undefined && (moves.length !== 1 || moves[0] !== "rule")) throw new UsageError(`${where}: expect.ruling applies only to the move rule`);
   }
 }
 
@@ -307,9 +313,9 @@ function judgeStatuses(expect: Expect, verdicts: readonly Verdict[]): { statuses
   return { statuses, ungradable: null };
 }
 
-/** How a judge line compares with the case: the move and ruling it expects, each against the judge's. */
+/** How a judge line compares with the case: the move (or moves) and ruling it expects, each against the judge's. */
 interface AccusationCheck {
-  move: { expected: string; actual: string } | null;
+  move: { expected: string | string[]; actual: string } | null;
   ruling: { expected: string; actual: string | null } | null;
 }
 
@@ -321,10 +327,11 @@ function accusationCheck(expect: Expect, said: Said): AccusationCheck | null {
   };
 }
 
-/** An accusation errs as `misread` when the judge moved or ruled otherwise. */
+/** An accusation errs as `misread` when the judge made a move the case does not allow, or ruled otherwise. */
 function accusationErred(accusation: AccusationCheck | null): Direction[] {
-  const otherwise = [accusation?.move, accusation?.ruling].some((check) => check && check.expected !== check.actual);
-  return otherwise ? ["misread"] : [];
+  const moved = accusation?.move && !([] as string[]).concat(accusation.move.expected).includes(accusation.move.actual);
+  const ruled = accusation?.ruling && accusation.ruling.expected !== accusation.ruling.actual;
+  return moved || ruled ? ["misread"] : [];
 }
 
 function erredWays(expect: Expect, checks: IdCheck[], said: Said, statuses: Record<string, string>, missing: MissingDetail[]): Direction[] {

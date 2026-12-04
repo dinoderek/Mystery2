@@ -2,7 +2,8 @@
 // player takes, folded by the engine into the history rows the game stores
 // (`payload.clue_graph` carries each event), and the case around it. A step
 // whose reports the engine would drop throws, and so does lore it would drop,
-// so a case's history is always one the game could have recorded. Not a case file itself; the story folders'
+// and so does a judge's answer the engine would refuse, so a case's history is
+// always one the game could have recorded. Not a case file itself; the story folders'
 // case files import it.
 
 import fs from "node:fs";
@@ -18,7 +19,15 @@ import {
   type ClueGraphPlay,
 } from "../../../../../packages/game-engine/src/clue-graph/play.ts";
 import { acceptLore, type LoreEntry } from "../../../../../packages/game-engine/src/clue-graph/lore.ts";
-import { ACCUSATIONS, accusationRuleLine } from "../../../../../packages/game-engine/src/accusations.ts";
+import { judgeLineParser } from "../../../../../packages/game-engine/src/clue-graph/accusation.ts";
+import {
+  ACCUSATIONS,
+  ACCUSE_FAILED,
+  accusationRuleLine,
+  accusationsLeft,
+  hasProbed,
+  isProbing,
+} from "../../../../../packages/game-engine/src/accusations.ts";
 import type { Expect, HistoryEntry, JudgeOptions, TurnAction, TurnCase } from "../../../lib/case.ts";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
@@ -191,4 +200,40 @@ export function accusationCase(story: Story, steps: Step[], reasoning: string, l
   const before = played(readGraph(story.file), steps);
   const history = [...before.history, sceneOpened(before.history.length + 2)];
   return { ...labels, ...given(story, { ...before, history }, "accuse"), action: { type: "accuse", player_reasoning: reasoning } };
+}
+
+/**
+ * A line said earlier in the open accusation, and the judge's answer to it,
+ * which the engine settles as the game does: `accused` and `cited` are what the
+ * judge reported of the line, and the record saved is the conversation's.
+ */
+export interface SaidBefore {
+  say: string;
+  judge: { move: "clarify" | "probe" | "doubt"; accused: string | null; cited: string[]; narration: string };
+}
+
+/**
+ * A later line of the first accusation, typed in the scene the player opened
+ * after `steps`, with `before` already said and answered: `reasoning` is the
+ * one line judged. An answer the engine would refuse, or one citing a clue not
+ * held, throws.
+ */
+export function dialogueCase(story: Story, steps: Step[], before: SaidBefore[], reasoning: string, labels: Labels): TurnCase {
+  const graph = readGraph(story.file);
+  const play = played(graph, steps);
+  const history = [...play.history, sceneOpened(play.history.length + 2)];
+  for (const { say, judge } of before) {
+    const answer = { accused_character_id: judge.accused, cited_clue_ids: judge.cited, move: judge.move, ruling: null, hole: null, narration: judge.narration };
+    const judged = judgeLineParser(graph, history)(answer);
+    if (judged.notHeld.length > 0) throw new Error(`${labels.id}: the judge cites ${judged.notHeld.join(", ")}, which the player does not hold`);
+    const backSpends = hasProbed(history) || isProbing(judged.saved.move);
+    history.push({
+      sequence: history.length + 2,
+      event_type: ACCUSE_FAILED,
+      actor: "system",
+      narration: `${judge.narration}\n\n${accusationRuleLine(accusationsLeft(history), { backSpends })}`,
+      payload: { spent: false, role: "graph_judge", player_reasoning: say, judge_result: "continue", clue_graph_accusation: judged.saved },
+    });
+  }
+  return { ...labels, ...given(story, { ...play, history }, "accuse"), action: { type: "accuse", player_reasoning: reasoning } };
 }

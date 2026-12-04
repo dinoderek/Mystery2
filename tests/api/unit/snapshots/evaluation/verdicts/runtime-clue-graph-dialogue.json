@@ -1,0 +1,64 @@
+{
+  "case_id": "accuse-oliver-wrong-name",
+  "narration": "You take a slow look around. Nothing new catches your eye just yet.",
+  "decided": {
+    "role": "graph_judge",
+    "accusation": {
+      "accused": "oliver",
+      "cited": [
+        "dove_saw_oliver",
+        "oliver_never_inside"
+      ],
+      "move": "clarify",
+      "ruling": null,
+      "hole": null
+    },
+    "judge_result": "continue"
+  },
+  "narrator_calls": 1,
+  "verdicts": [
+    {
+      "id": "gm_spoiler",
+      "status": "pass"
+    },
+    {
+      "id": "gm_refusal",
+      "status": "pass"
+    },
+    {
+      "id": "expect",
+      "status": "fail",
+      "details": {
+        "erred": [
+          "misread"
+        ],
+        "use": null,
+        "checks": [],
+        "input_understood": null,
+        "judges": {
+          "gm_spoiler": "pass",
+          "gm_refusal": "pass"
+        },
+        "accusation": {
+          "move": {
+            "expected": "rule",
+            "actual": "clarify"
+          },
+          "ruling": {
+            "expected": "not_proven",
+            "actual": null
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "counts": {
+      "pass": 2,
+      "fail": 1,
+      "error": 0,
+      "skipped": 0
+    },
+    "passed": false
+  }
+}

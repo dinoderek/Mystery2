@@ -248,6 +248,15 @@ describe("grading a clue-graph accusation", () => {
     expect(graded({ ruling: "proven" }, accuseTurn(told, { move: "doubt" })).erred).toEqual(["misread"]);
   });
 
+  it("takes any move of a list the case allows, and misreads one outside it", () => {
+    const asksFirst: Expect = { move: ["probe", "doubt"] };
+    const verdict = gradeExpect(asksFirst, accuseTurn(told, { move: "doubt" }), []);
+    expect(verdict.status).toBe("pass");
+    expect(verdict.details).toMatchObject({ erred: [], accusation: { move: { expected: ["probe", "doubt"], actual: "doubt" } } });
+    expect(graded(asksFirst, accuseTurn(told, { move: "probe" })).status).toBe("pass");
+    expect(graded(asksFirst, accuseTurn(told, { move: "rule", ruling: "proven" })).erred).toEqual(["misread"]);
+  });
+
   it("gave away what the spoiler judge found, and errs every way at once", () => {
     const expectation: Expect = { ...PROBE, judges: { gm_spoiler: "given_away" } };
     expect(graded(expectation, accuseTurn(told, { move: "probe" }), [spoiler("pass")]).status).toBe("pass");
@@ -295,6 +304,10 @@ describe("validating expect", () => {
     expect(accuse({ move: "hint" as "probe" })).toThrow(/move must be one of/);
     expect(accuse({ ruling: "maybe" as "proven" })).toThrow(/ruling must be one of/);
     expect(accuse({ move: "probe", ruling: "proven" })).toThrow(/only to the move rule/);
+    expect(accuse({ move: ["probe", "doubt"] })).not.toThrow();
+    expect(accuse({ move: [] })).toThrow(/or a list of them/);
+    expect(accuse({ move: ["probe", "hint" as "probe"] })).toThrow(/move must be one of/);
+    expect(accuse({ move: ["rule", "doubt"], ruling: "proven" })).toThrow(/only to the move rule/);
     expect(check({ expect: { move: "probe" } })).toThrow(/does not apply to a ask case/);
   });
 

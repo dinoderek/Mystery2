@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 4 Dec | [The judge rules the played argument](#the-judge-rules-the-played-argument) | narrator, judges, evals |
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
 | 4 Dec | [The judge decides the accusation](#the-judge-decides-the-accusation) | narrator, judges, evals |
 | 3-4 Dec | [The accusation as a dialogue](#the-accusation-as-a-dialogue) | judges, evals |
@@ -33,6 +34,25 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-4 Dec
+
+### The judge rules the played argument
+
+*narrator, judges, evals*
+
+- **Problem:** The runtime accusation cases graded only a first line, so none
+  could show the new judge ruling. On its first live try, it would not rule
+  Tilly proven: it kept asking how the rosette left the marquee.
+- **Detected:** Agents' one-sample point check of new cases that carry the
+  judge's earlier answers, through the game on the `claude` AI.
+- **Solution:** Seven cases on the rosette game and The Midnight Train: an
+  argument off every authored route, a name alone, a wrong name argued, and a
+  first argument. The judge prompt gained a principle: once the cited clues
+  put the thing in their hands, a denial, an unseen step or someone else
+  using their things is no doubt. The self-play investigator now answers the
+  judge's questions.
+- **Result:** On the fourth run all seven passed: the played argument is ruled
+  proven without the paw print; the wrong names are refused, naming no culprit,
+  and pass `gm_spoiler` and `gm_refusal`. Still open: rates, in issue 450.
 
 ### Characters who carry their own day
 

@@ -80,9 +80,9 @@ clue's details (spellings each): its notebook line, and the narration or the
 player's words it answers, must hold each. A tell riding on a
 statement counts with it.
 
-An accusation line replays as the game plays it: the judge answers, the
-engine settles the answer, and a ruling that ends the case adds the closing
-scene. `move` (`clarify`, `probe`, `doubt`, `rule`) and `ruling` (`proven`,
+An accusation line replays as in play: the judge answers, the
+engine settles the answer, and a ruling ending the case adds the closing
+scene. `move` (`clarify`, `probe`, `doubt`, `rule`, or a list) and `ruling` (`proven`,
 `not_proven`) grade it.
 
 It runs `--samples` times per narrator (default 5): `<case>__<narrator>__s<n>`.

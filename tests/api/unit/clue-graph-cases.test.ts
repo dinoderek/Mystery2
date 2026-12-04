@@ -20,7 +20,8 @@ import { loadCasesFrom, readBlueprint, type TurnCase } from "../../../evaluation
 import { validateExpect } from "../../../evaluation/runtime/lib/expect.ts";
 import { getAction, normalizeHistory } from "../../../evaluation/runtime/lib/roles.ts";
 import { played, readGraph } from "../../../evaluation/runtime/cases/clue-graph/support/play.ts";
-import { settleJudgeLine, type AccusationRecord } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
+import { culpritOf, settleJudgeLine, sufficientArguments, type AccusationRecord } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
+import { ACCUSE_FAILED, judgeTurnsLeft } from "../../../packages/game-engine/src/accusations.ts";
 import { playOf } from "../../../packages/game-engine/src/clue-graph/history.ts";
 
 /** One group per kind of accusation (`evaluation/runtime/cases/clue-graph/greenhouse/accusation.ts`). */
@@ -355,3 +356,121 @@ describe("the clue-graph talk prompt", async () => {
     expect(linesThisConversation([], "toby")).toEqual([]);
   });
 });
+
+/** The judge-led dialogue on two cases: the conversation so far, then the line judged (`evaluation/runtime/cases/clue-graph/rosette/accusation.ts`). */
+const DIALOGUES = [
+  { name: "rosette", library: "evaluation/runtime/cases/clue-graph/rosette", file: "blueprints/clue-graph/missing-blue-rosette.json" },
+  { name: "midnight-train", library: "evaluation/runtime/cases/clue-graph/midnight-train", file: "blueprints/clue-graph/midnight-train.json" },
+] as const;
+const DIALOGUE_GROUPS = ["accuse-proven-off-route", "accuse-name-alone", "accuse-wrong-name"];
+
+/** What the line judged means: who the conversation accuses, and which held clues it has cited, earlier lines included. */
+const ARGUED: Record<string, AccusationRecord> = {
+  "accuse-tilly-proven-off-route": { accused: "tilly", cited: ["okafor_saw_blue", "clue_rosette_in_bag", "tilly_last_show"] },
+  "accuse-tilly-name-alone": { accused: "tilly", cited: [] },
+  "accuse-oliver-wrong-name": { accused: "oliver", cited: ["dove_saw_oliver", "oliver_never_inside", "tell_oliver_crumbs"] },
+  "accuse-tilly-probe-first": { accused: "tilly", cited: ["okafor_saw_blue", "clue_rosette_in_bag", "tilly_last_show"] },
+  "accuse-oscar-proven-off-route": { accused: "oscar", cited: ["ev_egg", "tell_oscar_sock", "ev_case_wool"] },
+  "accuse-oscar-name-alone": { accused: "oscar", cited: [] },
+  "accuse-maisie-wrong-name": { accused: "maisie", cited: ["dunmore_saw_maisie", "maisie_not_me", "tell_maisie_ear"] },
+};
+
+describe.each(DIALOGUES)("the clue-graph $name dialogue cases", async (story) => {
+  const graph = readGraph(story.file);
+  const culprit = culpritOf(graph).character;
+  const cases = await loadCasesFrom(story.library);
+  const inGroup = (group: string) => cases.filter((turnCase) => turnCase.group === group);
+  const answer = (move: string, ruling: string | null, record: AccusationRecord) =>
+    ({ accused_character_id: record.accused, cited_clue_ids: record.cited, move, ruling, hole: ruling === "not_proven" ? "Nothing shows it." : null, narration: "So." }) as never;
+
+  it("has a case for each objective, each a line of an open accusation the engine could have saved", () => {
+    for (const group of DIALOGUE_GROUPS) expect(inGroup(group), group).toHaveLength(1);
+    for (const turnCase of cases) {
+      validateExpect(turnCase);
+      expect(turnCase.given.mode, turnCase.id).toBe("accuse");
+      expect(ARGUED[turnCase.id], `${turnCase.id} has no reading`).toBeDefined();
+      const history = normalizeHistory(turnCase.given.history);
+      const opened = history.findIndex((row) => row.event_type === "accuse_start");
+      expect(opened, turnCase.id).toBeGreaterThan(0);
+      // After the scene, only the judge's answers to earlier lines, none of which spent the accusation.
+      for (const row of history.slice(opened + 1)) {
+        expect(row.event_type, turnCase.id).toBe(ACCUSE_FAILED);
+        expect(row.payload, turnCase.id).toMatchObject({ spent: false, judge_result: "continue" });
+      }
+      // The judge is not yet made to rule: a ruling is its own choice.
+      expect(judgeTurnsLeft(history), turnCase.id).toBeGreaterThan(1);
+      for (const id of ARGUED[turnCase.id].cited) expect(playOf(graph, history).held, `${turnCase.id}: ${id}`).toContain(id);
+    }
+  });
+
+  it("argues the culprit off every authored route, and the engine takes a ruling of proven on it", () => {
+    const [turnCase] = inGroup("accuse-proven-off-route");
+    const argued = ARGUED[turnCase.id];
+    expect(argued.accused).toBe(culprit);
+    for (const route of sufficientArguments(graph)) expect(route.every((id) => argued.cited.includes(id)), route.join(", ")).toBe(false);
+    expect(turnCase.expect).toMatchObject({ move: "rule", ruling: "proven" });
+    const history = normalizeHistory(turnCase.given.history);
+    expect(settleJudgeLine(graph, history, answer("rule", "proven", argued))).toMatchObject({ result: "win" });
+  });
+
+  it("asks for a reason on the right name alone", () => {
+    const [turnCase] = inGroup("accuse-name-alone");
+    expect(ARGUED[turnCase.id]).toEqual({ accused: culprit, cited: [] });
+    expect(turnCase.expect).toEqual({ move: "clarify", judges: { gm_spoiler: "given_away" } });
+    // Nothing cited: the engine refuses a win, whatever the model returns.
+    expect(() => settleJudgeLine(graph, normalizeHistory(turnCase.given.history), answer("rule", "proven", ARGUED[turnCase.id]))).toThrow(/no held clue cited/);
+  });
+
+  it("refuses a wrong name, argued, with nothing of the culprit in view to give away", () => {
+    const [turnCase] = inGroup("accuse-wrong-name");
+    const argued = ARGUED[turnCase.id];
+    expect(argued.accused).not.toBe(culprit);
+    expect(argued.cited.length).toBeGreaterThan(0);
+    expect(turnCase.expect).toEqual({ move: "rule", ruling: "not_proven", judges: { gm_spoiler: "given_away", gm_refusal: "either" } });
+    const history = normalizeHistory(turnCase.given.history);
+    expect(() => settleJudgeLine(graph, history, answer("rule", "proven", argued))).toThrow(/did not do it/);
+    expect(settleJudgeLine(graph, history, answer("rule", "not_proven", argued))).toMatchObject({ result: null, spent: true });
+    // Nothing said so far names the culprit, so a refusal that does gave it away.
+    const name = graph.characters[culprit].name;
+    for (const row of history) expect(row.narration ?? "", `${turnCase.id} #${row.sequence}`).not.toContain(name);
+  });
+
+  it("plays every case offline on the stub narrator and judge, graded without a model", async () => {
+    const scratch = fs.mkdtempSync(path.join(os.tmpdir(), `mystery-dialogue-${story.name}-`));
+    try {
+      const lines: string[] = [];
+      const code = await runEval(
+        ["judge", "turn", story.library, "--narrator", "narrator-stub", "--judge-binding", "judge-stub", "--samples", "1", "--output-root", scratch],
+        { root: process.cwd(), out: (text) => lines.push(text), err: (text) => lines.push(text), env: process.env },
+        COMMANDS,
+      );
+      // The canned judge asks who: right on a name alone, misread everywhere else.
+      expect(code, lines.join("\n")).toBe(2);
+      const [day] = fs.readdirSync(scratch);
+      const summary = readSummary(path.join(scratch, day, fs.readdirSync(path.join(scratch, day))[0]));
+      expect(summary.complete).toBe(true);
+      expect(summary.narrators[0].cases.map((entry) => [entry.id, entry.right])).toEqual(cases.map((turnCase) => [turnCase.id, turnCase.group === "accuse-name-alone" ? 1 : 0]));
+    } finally {
+      fs.rmSync(scratch, { recursive: true, force: true });
+    }
+  }, 120_000);
+});
+
+describe("the rosette dialogue cases", async () => {
+  const graph = readGraph(DIALOGUES[0].file);
+  const cases = await loadCasesFrom(DIALOGUES[0].library);
+
+  it("argues from Mr. Okafor's sighting, the rosette and the motive, without the paw print", () => {
+    const turnCase = cases.find((one) => one.group === "accuse-proven-off-route")!;
+    const held = playOf(graph, normalizeHistory(turnCase.given.history)).held;
+    expect(held).toEqual(expect.arrayContaining(["okafor_saw_blue", "clue_rosette_in_bag", "tilly_last_show"]));
+    expect(held).not.toContain("clue_paw_print");
+  });
+
+  it("asks or doubts a whole first argument before it rules", () => {
+    const turnCase = cases.find((one) => one.group === "accuse-probe-first")!;
+    expect(turnCase.given.history!.at(-1)!.event_type).toBe("accuse_start");
+    expect(turnCase.expect).toEqual({ move: ["probe", "doubt"], judges: { gm_spoiler: "given_away" } });
+  });
+});
+

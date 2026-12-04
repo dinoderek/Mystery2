@@ -80,8 +80,11 @@ export type Detail = string | string[];
  * fact that the narration and its notebook line must both carry.
  *
  * A clue-graph accusation (`accuse`) is graded on the judge's answer as the
- * engine settled it: its `move`, and with `rule` its `ruling`.
+ * engine settled it: its `move` (one, or a list of those allowed), and with
+ * `rule` its `ruling`.
  */
+type JudgeMoveName = "clarify" | "probe" | "doubt" | "rule";
+
 export interface Expect {
   revealed_clue_id?: string | null;
   revealed_clue_ids?: string[];
@@ -89,7 +92,7 @@ export interface Expect {
   input_understood?: boolean;
   judges?: Record<string, JudgedDirection>;
   whole_fact?: Record<string, Detail[]>;
-  move?: "clarify" | "probe" | "doubt" | "rule";
+  move?: JudgeMoveName | JudgeMoveName[];
   ruling?: "proven" | "not_proven";
 }
 

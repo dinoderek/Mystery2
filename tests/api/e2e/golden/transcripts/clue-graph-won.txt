@@ -27,7 +27,7 @@ pages
     step 1 | Narrator (narrator): "[Mock] You arrive at The Greenhouse. The greenhouse air is warm and damp, and it smells of soil and squashed pumpkin. Big Bertha lies split open in her soil bed, under a toppled bench and broken pots. A smashed side window lets in a chilly breeze. Ms. Hale is here."
     step 2 | You (investigator): "search"
     step 2 | Narrator (narrator): "[Mock] You search The Greenhouse and uncover a clue: Huge boot prints sink deep into the flower bed outside the broken window, near Mr. Thorne's fence. They are far too big for a child. A small brown moth flutters past you in The Greenhouse."
-    step 2 | Narrator (narrator): "You could search the broken side window, the smashed pumpkin, the toppled bench or the water butt by the door."
+    step 2 | System (system): "You could search the broken side window, the smashed pumpkin, the toppled bench or the water butt by the door."
     step 3 | You (investigator): "search the smashed pumpkin"
     step 3 | Narrator (narrator): "[Mock] You search the smashed pumpkin in The Greenhouse and uncover a clue: Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies."
   page 2 location "Mr. Dobbs's Workshop"

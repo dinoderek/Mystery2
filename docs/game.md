@@ -76,8 +76,8 @@ Each location has clues in the place itself and in two to four named spots
 
 - `search` searches the place itself; `search <anything>` the spot it names,
   judged leniently. Each gives at most one clue; nonsense is not counted.
-- Arrival names the visible spots; so does the game's own line ending a search
-  that lands on none, as `search <spot>` takes them, hinting at none.
+- Arrival names the visible spots. A search landing on no visible spot ends
+  with a game line naming each as `search <spot>` takes it, hinting nothing.
 - A hidden spot is invisible, and finds nothing, until its pointer is held.
 - Once everything is found, searches reveal nothing new.
 

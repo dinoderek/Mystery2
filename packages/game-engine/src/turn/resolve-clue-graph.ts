@@ -25,7 +25,7 @@ import { talkState } from "../clue-graph/talk-state.ts";
 import { RequestRejectedError } from "../errors.ts";
 import { createNarrationPart } from "../narration.ts";
 import { buildRoleRequest } from "../role-request.ts";
-import { createCharacterSpeaker, NARRATOR_SPEAKER } from "../speaker.ts";
+import { createCharacterSpeaker, NARRATOR_SPEAKER, SYSTEM_SPEAKER } from "../speaker.ts";
 import { askRole, rejectOutput } from "./narrator.ts";
 import type { ActionOutcome, TurnGame, TurnRuntime } from "./types.ts";
 
@@ -381,7 +381,7 @@ export async function resolveGraphSearch(game: TurnGame, runtime: TurnRuntime, q
       },
       narration_parts: [
         createNarrationPart(output.narration, NARRATOR_SPEAKER),
-        ...(spotsLine ? [createNarrationPart(spotsLine, NARRATOR_SPEAKER)] : []),
+        ...(spotsLine ? [createNarrationPart(spotsLine, SYSTEM_SPEAKER)] : []),
       ],
       model: runtime.provider.resolvedModel,
       action: "search",

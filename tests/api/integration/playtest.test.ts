@@ -35,11 +35,13 @@ const INPUTS = [
 	'bye',
 	'go to living room',
 	'accuse',
-	// The judge weighs the jar against Bob; going back spends the accusation, and the next is made in one line.
+	// The judge probes the jar against Bob; going back then spends the accusation.
 	'Bob did it: the cookie jar is empty.',
 	'back',
 	'search',
-	'accuse Alice took the cookies: the cookie crumbs and the empty cookie jar both point to her.',
+	'accuse Alice took the cookies: the empty cookie jar, and the score sheet shows Bob was playing the board game.',
+	// The judge probes; with the whole argument made, it rules.
+	'Nobody else could have.',
 	'this line is never reached'
 ];
 // The game ends on the line before the last, which is never sent.
@@ -114,11 +116,12 @@ describe('playtest loop', () => {
 			event_type: 'accuse_failed'
 		});
 		expect(played('back')).toEqual({ kind: 'turn', event_type: 'accuse_back' });
-		expect(played('accuse Alice took the cookies: the cookie crumbs and the empty cookie jar both point to her.')).toEqual({
+		expect(played('accuse Alice took the cookies: the empty cookie jar, and the score sheet shows Bob was playing the board game.')).toEqual({
 			kind: 'turn',
-			event_type: 'accuse_resolved'
+			event_type: 'accuse_failed'
 		});
-		// Going back after the judge weighed it left the game exploring with two accusations; the view says so,
+		expect(played('Nobody else could have.')).toEqual({ kind: 'turn', event_type: 'accuse_resolved' });
+		// Going back after the judge probed it left the game exploring with two accusations; the view says so,
 		// and the next line is a turn played in explore mode.
 		const afterFailure = steps[PLAYED.indexOf('back') + 1];
 		expect(afterFailure.mode_before).toBe('explore');
@@ -248,7 +251,7 @@ describe('playtest loop', () => {
 		});
 
 		// ...or the script runs out before the game is settled: after an accusation closed unproven, exploring again.
-		const accusing = original.script.length - 1;
+		const accusing = original.script.length - 2;
 		const unsettled = await playGame({
 			api: await signIn(BASE_URL, 'playtest-replay-unsettled', 8),
 			blueprint: { id: MOCK_BLUEPRINT_ID, title: MOCK_TITLE },

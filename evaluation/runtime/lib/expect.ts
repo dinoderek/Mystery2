@@ -15,10 +15,9 @@
  * (`whole_fact`): each must be in that clue's notebook line, and in the
  * narration or the player's words it answers, or the sample `withheld` it.
  *
- * A clue-graph accusation is graded on what the engine decided from the
- * narrator's report: a `verdict` or `reply_kind` other than the case expects
- * means the report `misread` the player's line. Each `handed` detail, what the
- * engine handed the reply, must be in the narration, or the sample `withheld` it.
+ * A clue-graph accusation is graded on the judge's answer as the engine
+ * settled it: a `move` or `ruling` other than the case expects means the judge
+ * `misread` the player's line.
  *
  * A talk sample that withheld, on a case naming the uses it expects, says
  * whether the use went `unseen` (one is missing from `used_clue_ids`) or was
@@ -33,8 +32,7 @@
 
 import { UsageError } from "../../core/errors.ts";
 import type { Verdict } from "../../core/result.ts";
-import { ACCUSATION_VERDICTS, REPLY_KINDS } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
-import { parseRoleOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
+import { JUDGE_MOVES, RULINGS, parseRoleOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import type { Detail, Expect, JudgedDirection, TurnCase } from "./case.ts";
 import type { StoredTurn } from "./turn.ts";
 
@@ -49,7 +47,7 @@ export type UseOutcome = "unseen" | "refused";
 const GRADED_KEYS: Record<string, readonly string[]> = {
   search: ["revealed_clue_id"],
   ask: ["revealed_clue_ids", "used_clue_ids"],
-  accuse: ["verdict", "reply_kind", "handed"],
+  accuse: ["move", "ruling"],
 };
 /** The keys every graded action but an accusation takes: an accusation reveals no clue and reads no `input_understood`. */
 const CLUE_TURN_KEYS = ["input_understood", "whole_fact"];
@@ -83,17 +81,14 @@ function checkExpectKeys(expect: Expect, action: string, where: string): void {
   if (action === "accuse") checkAccusation(expect, where);
 }
 
-/** A failure has a kind of reply; a win or a loss has none. */
+/** A ruling goes only with the move `rule`. */
 function checkAccusation(expect: Expect, where: string): void {
-  if ("verdict" in expect && !ACCUSATION_VERDICTS.includes(expect.verdict!)) {
-    throw new UsageError(`${where}: expect.verdict must be one of ${ACCUSATION_VERDICTS.join(", ")}`);
+  if ("move" in expect && !JUDGE_MOVES.includes(expect.move!)) {
+    throw new UsageError(`${where}: expect.move must be one of ${JUDGE_MOVES.join(", ")}`);
   }
-  if ("reply_kind" in expect) {
-    if (!REPLY_KINDS.includes(expect.reply_kind!)) throw new UsageError(`${where}: expect.reply_kind must be one of ${REPLY_KINDS.join(", ")}`);
-    if (expect.verdict !== undefined && expect.verdict !== "not_yet") throw new UsageError(`${where}: expect.reply_kind applies only to a not_yet verdict`);
-  }
-  if ("handed" in expect && (!Array.isArray(expect.handed) || expect.handed.length === 0 || !expect.handed.every(isDetail))) {
-    throw new UsageError(`${where}: expect.handed must list details, each a spelling or a list of spellings`);
+  if ("ruling" in expect) {
+    if (!RULINGS.includes(expect.ruling!)) throw new UsageError(`${where}: expect.ruling must be one of ${RULINGS.join(", ")}`);
+    if (expect.move !== undefined && expect.move !== "rule") throw new UsageError(`${where}: expect.ruling applies only to the move rule`);
   }
 }
 
@@ -152,8 +147,8 @@ interface Said {
   understood: boolean;
   /** The notebook line written for each clue, on a clue-graph turn. */
   lines: Record<string, string>;
-  /** On a clue-graph accusation, what the engine decided from the report. */
-  accusation?: { verdict: string; reply_kind: string | null };
+  /** On a clue-graph accusation, the judge's move and ruling as the engine settled them. */
+  accusation?: { move: string; ruling: string | null };
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -180,16 +175,17 @@ function linesOf(notebook: unknown): Record<string, string> {
 }
 
 /**
- * What the engine decided of a clue-graph accusation: a server saved it on the
- * event, and a CLI narrator's chain (`replay-cli.ts`) keeps it in the same shape.
- * @throws Error when the turn holds no decided accusation
+ * The judge's answer to a clue-graph accusation line as the engine settled it:
+ * a server saved it on the event, and a CLI narrator's chain (`replay-cli.ts`)
+ * keeps it in the same shape.
+ * @throws Error when the turn holds no settled judge line
  */
 function accusationSays(raw: unknown): Said {
   const payload = savedPayload(raw) ?? asRecord(raw);
-  const decided = asRecord(payload?.clue_graph_accusation);
-  if (typeof decided?.verdict !== "string") throw new Error("the turn holds no clue-graph accusation the engine decided");
-  const kind = payload?.reply_kind;
-  return { revealed: [], used: [], understood: true, lines: {}, accusation: { verdict: decided.verdict, reply_kind: typeof kind === "string" ? kind : null } };
+  const settled = asRecord(payload?.clue_graph_accusation);
+  if (typeof settled?.move !== "string") throw new Error("the turn holds no judge line the engine settled");
+  const ruling = typeof settled.ruling === "string" ? settled.ruling : null;
+  return { revealed: [], used: [], understood: true, lines: {}, accusation: { move: settled.move, ruling } };
 }
 
 /** @throws Error when a CLI narrator's reply breaks the role's contract */
@@ -209,8 +205,8 @@ export function outputSays(turn: StoredTurn): Said {
   }
   const role = turn.response.output_role;
   if (!role) throw new Error("the capture does not name its requested output role");
+  if (action === "accuse" && role === "graph_judge") return accusationSays(turn.response.raw);
   const output = parseRoleOutput(role, turn.response.raw);
-  if (action === "accuse" && (role === "graph_accusation_round" || role === "graph_ending")) return accusationSays(turn.response.raw);
   // A reply carries a notebook line for each clue it brings out.
   if (role === "graph_search" && "revealed_clue_id" in output) {
     return { revealed: output.revealed_clue_id ? [output.revealed_clue_id] : [], used: [], understood: output.input_understood, lines: linesOf(output.notebook) };
@@ -311,29 +307,24 @@ function judgeStatuses(expect: Expect, verdicts: readonly Verdict[]): { statuses
   return { statuses, ungradable: null };
 }
 
-/** How a decided accusation compares with the case: the verdict and reply kind it expects, each against the engine's. */
+/** How a judge line compares with the case: the move and ruling it expects, each against the judge's. */
 interface AccusationCheck {
-  verdict: { expected: string; actual: string } | null;
-  reply_kind: { expected: string; actual: string | null } | null;
+  move: { expected: string; actual: string } | null;
+  ruling: { expected: string; actual: string | null } | null;
 }
 
 function accusationCheck(expect: Expect, said: Said): AccusationCheck | null {
   if (!said.accusation) return null;
   return {
-    verdict: expect.verdict === undefined ? null : { expected: expect.verdict, actual: said.accusation.verdict },
-    reply_kind: expect.reply_kind === undefined ? null : { expected: expect.reply_kind, actual: said.accusation.reply_kind },
+    move: expect.move === undefined ? null : { expected: expect.move, actual: said.accusation.move },
+    ruling: expect.ruling === undefined ? null : { expected: expect.ruling, actual: said.accusation.ruling },
   };
 }
 
-/** The `handed` details the narration leaves out, each by its first spelling. */
-function missingHanded(expect: Expect, narration: string): string[] {
-  return (expect.handed ?? []).filter((detail) => !carries(narration, detail)).map((detail) => (typeof detail === "string" ? detail : detail[0]));
-}
-
-/** An accusation errs as `misread` when the engine decided otherwise, and `withheld` a handed detail the reply left out. */
-function accusationErred(accusation: AccusationCheck | null, handed: string[]): Direction[] {
-  const decidedOtherwise = [accusation?.verdict, accusation?.reply_kind].some((check) => check && check.expected !== check.actual);
-  return [...(handed.length > 0 ? ["withheld" as const] : []), ...(decidedOtherwise ? ["misread" as const] : [])];
+/** An accusation errs as `misread` when the judge moved or ruled otherwise. */
+function accusationErred(accusation: AccusationCheck | null): Direction[] {
+  const otherwise = [accusation?.move, accusation?.ruling].some((check) => check && check.expected !== check.actual);
+  return otherwise ? ["misread"] : [];
 }
 
 function erredWays(expect: Expect, checks: IdCheck[], said: Said, statuses: Record<string, string>, missing: MissingDetail[]): Direction[] {
@@ -374,9 +365,7 @@ export function gradeExpect(expect: Expect, turn: StoredTurn, verdicts: readonly
   const exchange = [turn.action.player_input, turn.action.search_query, turn.response.narration_text].filter(Boolean).join("\n");
   const missing = missingDetails(expect, said, exchange);
   const accusation = accusationCheck(expect, said);
-  // The reply words what the engine handed it, so only the narration counts, never the player's line.
-  const handed = missingHanded(expect, turn.response.narration_text ?? "");
-  const ways = new Set([...erredWays(expect, checks, said, statuses, missing), ...accusationErred(accusation, handed)]);
+  const ways = new Set([...erredWays(expect, checks, said, statuses, missing), ...accusationErred(accusation)]);
   const erred = DIRECTIONS.filter((direction) => ways.has(direction));
   return {
     id: EXPECT_VERDICT,
@@ -390,7 +379,6 @@ export function gradeExpect(expect: Expect, turn: StoredTurn, verdicts: readonly
       judges: statuses,
       ...(expect.whole_fact ? { missing_details: missing } : {}),
       ...(accusation ? { accusation } : {}),
-      ...(expect.handed ? { missing_handed: handed } : {}),
     },
   };
 }

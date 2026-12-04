@@ -206,8 +206,17 @@ describe("projectTraceSubject", () => {
     const phases = Object.fromEntries(
       subject.turns.map((t: { sequence: number; is_accusation_phase: boolean }) => [t.sequence, t.is_accusation_phase]),
     );
-    // 4 accuse_start, 5 accuse_failed, 6 accuse_resolved
+    // 4 accuse_start, 5 accuse_failed, 6 accuse_resolved (won)
     expect([phases[4], phases[5], phases[6]]).toEqual([false, false, true]);
+  });
+
+  it("judges a lost ending like any turn: it opens with the judge's ruling, written from the whole case", () => {
+    const events = makeMultiStepEvents().map((event) =>
+      event.sequence === 6 ? { ...event, payload: { ...event.payload, judge_result: "lose" } } : event,
+    );
+    const subject = projectTraceSubject(reconstructTrace(makeRawTrace({ events })).turns);
+    const lost = subject.turns.find((t: { sequence: number }) => t.sequence === 6);
+    expect(lost).toMatchObject({ role_name: "graph_ending", is_accusation_phase: false });
   });
 
   it("flags accusation turns so the spoiler judge stops at the endgame", () => {

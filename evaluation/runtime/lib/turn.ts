@@ -149,7 +149,8 @@ export function turnFromEvent(
       narration_text: narration,
       speaker: null,
       prompt: null,
-      raw: null,
+      // An accusation line keeps how it ended the case, for the spoiler checks.
+      raw: event.payload?.judge_result ? { judge_result: event.payload.judge_result } : null,
     },
     timing: { total_ms: 0 },
   };

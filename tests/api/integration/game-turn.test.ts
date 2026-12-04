@@ -115,7 +115,7 @@ describe("game-turn endpoint", () => {
     expect(readStoredSession(gameId)).toMatchObject({ mode: "accuse", action_count: 3 });
   });
 
-  /** Spends one accusation on the mock case: a round the judge weighs, then `back`. */
+  /** Spends one accusation on the mock case: a reasoned line the judge probes, then `back`. */
   async function spendOne(gameId: string) {
     await played(gameId, "search the pantry shelf");
     expect((await played(gameId, "accuse Bob because of the empty cookie jar")).state.mode).toBe("accuse");
@@ -123,7 +123,7 @@ describe("game-turn endpoint", () => {
   }
 
   describe("three accusations", () => {
-    it("starts with three, spends none on back or a question back, one on back after a judged round, and keeps the count on resume", async () => {
+    it("starts with three, spends none on back before the judge probes, one on back after, and keeps the count on resume", async () => {
       const started = await startCase(MOCK_BLUEPRINT_ID);
       const gameId = started.game_id;
       expect(started.state.accusations_left).toBe(3);
@@ -132,7 +132,7 @@ describe("game-turn endpoint", () => {
       const back = await played(gameId, "back");
       expect(back.state).toMatchObject({ mode: "explore", action_count: 0, accusations_left: 3 });
 
-      // Nothing cited: the judge asks, and the conversation stays open.
+      // Nothing cited: the judge asks why, and the conversation stays open.
       const asked = await played(gameId, "accuse Bob because he was in the living room");
       expect(asked.state).toMatchObject({ mode: "accuse", action_count: 0, accusations_left: 3 });
       expect((await played(gameId, "back")).state).toMatchObject({ mode: "explore", accusations_left: 3 });
@@ -152,7 +152,7 @@ describe("game-turn endpoint", () => {
       ]);
       expect(readStoredEvents(gameId)[3]?.payload).toMatchObject({
         player_reasoning: "Bob because he was in the living room",
-        reply_kind: "clarify",
+        clue_graph_accusation: { move: "clarify" },
         spent: false,
       });
       expect(readStoredEvents(gameId).at(-1)?.payload).toMatchObject({ spent: true });
@@ -168,12 +168,12 @@ describe("game-turn endpoint", () => {
       const asked = await played(gameId, "accuse Toby");
       expect(asked.events[0]).toMatchObject({
         event_type: "accuse_failed",
-        payload: { judge_result: "continue", reply_kind: "clarify", clue_graph_accusation: { accused: "toby", verdict: "not_yet" } },
+        payload: { judge_result: "continue", clue_graph_accusation: { accused: "toby", move: "clarify", ruling: null } },
       });
       expect(asked.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
       expect((await getGame(gameId)).state).toMatchObject({ mode: "accuse", accusations_left: 3 });
-      expect(readStoredEvents(gameId).at(-1)?.payload?.reply_kind).toBe("clarify");
-      expect((await getGame(gameId)).narration_events.find((event) => event.event_type === "accuse_failed")?.payload?.reply_kind).toBe("clarify");
+      expect((await getGame(gameId)).narration_events.find((event) => event.event_type === "accuse_failed")?.payload)
+        .toMatchObject({ clue_graph_accusation: { move: "clarify" } });
     });
   });
 

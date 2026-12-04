@@ -536,43 +536,27 @@ describe("clue-graph sessions and turns", () => {
     expect(found.revealed_clues.map((clue) => clue.id)).toEqual(["clue_glass_outside"]);
   });
 
-  it("asks the judge only who was named and what was cited, failing on someone the case does not hold", async () => {
+  it("checks the judge's answer against the case before anything is saved, dropping a cited clue not held", async () => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
     await play(opened.game_id, "accuse");
     const events = await ctx.events.listBySession(opened.game_id);
-    const nobody = answering(() => ({ accused_character_id: "nobody_here", cited_clue_ids: [] }));
-    await expect(play(opened.game_id, "It was Toby", nobody)).rejects.toBeInstanceOf(RetriableAIError);
+    const judging = (answer: Record<string, unknown>) =>
+      answering(() => ({ accused_character_id: "toby", cited_clue_ids: [], move: "probe", ruling: null, hole: null, narration: "How?", ...answer }));
+    // Someone the case does not hold, and a ruling of proven the case does not bear out, fail the turn unsaved.
+    await expect(play(opened.game_id, "It was Toby", judging({ accused_character_id: "nobody_here" }))).rejects.toBeInstanceOf(RetriableAIError);
+    await expect(play(opened.game_id, "It was Toby", judging({ move: "rule", ruling: "proven" }))).rejects.toBeInstanceOf(RetriableAIError);
+    await expect(play(opened.game_id, "It was Mia", judging({ accused_character_id: "mia", move: "rule", ruling: "proven" })))
+      .rejects.toBeInstanceOf(RetriableAIError);
     expect(await ctx.events.listBySession(opened.game_id)).toEqual(events);
 
-    const roles: string[] = [];
-    const watching = (profile: Profile): AIProvider => {
-      const inner = createAIProviderFromProfile(profile);
-      return { ...inner, profile: inner.profile, resolvedModel: inner.resolvedModel, generateNarration: inner.generateNarration.bind(inner), generateRoleOutput: async (request) => {
-        roles.push(request.role);
-        return inner.generateRoleOutput(request);
-      } };
-    };
     // A clue the player does not hold, reported as cited, is dropped.
-    const citingUnheld = (profile: Profile): AIProvider => {
-      const inner = watching(profile);
-      return {
-        ...inner,
-        generateRoleOutput: async (request) =>
-          request.role === "graph_accusation"
-            ? request.parse({ accused_character_id: "toby", cited_clue_ids: ["clue_welly_prints"] })
-            : inner.generateRoleOutput(request),
-      };
-    };
-    const asked = await play(opened.game_id, "It was Toby: the welly prints", citingUnheld);
-    expect(roles).toEqual(["graph_accusation_round"]);
+    const asked = await play(opened.game_id, "It was Toby: the welly prints", judging({ cited_clue_ids: ["clue_welly_prints"] }));
     expect(asked.result).toBeNull();
     expect((await ctx.events.listBySession(opened.game_id)).at(-1)?.payload).toMatchObject({
-      role: "graph_accusation_round",
+      role: "graph_judge",
       player_reasoning: "It was Toby: the welly prints",
       judge_result: "continue",
-      clue_graph_accusation: { accused: "toby", cited: [], verdict: "not_yet" },
-      // With nothing it holds cited, the judge asks what shows it.
-      reply_kind: "clarify",
+      clue_graph_accusation: { accused: "toby", cited: [], move: "probe", ruling: null, hole: null },
     });
   });
 
@@ -744,12 +728,9 @@ describe("clue-graph sessions and turns", () => {
       await play(opened.game_id, "bye", noting);
       await play(opened.game_id, "accuse", noting);
       await play(opened.game_id, "It was Toby: clue_boot_prints", noting);
-      for (const role of ["graph_accusation", "graph_accusation_round"]) {
-        const { held } = (seen.get(role) as { graph_accusation_context: { held: Array<{ id: string; text: string }> } }).graph_accusation_context;
-        expect(held.length, role).toBeGreaterThan(0);
-        if (role === "graph_accusation_round") expect(held.map((entry) => entry.id)).toEqual(["clue_boot_prints"]);
-        for (const clue of held) expect(clue.text).toBe(noted(clue.id));
-      }
+      const { notebook } = (seen.get("graph_judge") as { graph_judge_context: { notebook: Array<{ id: string; text: string }> } }).graph_judge_context;
+      expect(notebook.length).toBeGreaterThan(0);
+      for (const clue of notebook) expect(clue.text).toBe(noted(clue.id));
     });
 
     it("tells a farewell narrator the saved lines", async () => {

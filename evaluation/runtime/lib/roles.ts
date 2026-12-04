@@ -245,8 +245,8 @@ export const ACTIONS: Record<string, ActionSpec> = {
     endpoint: turnEndpoint(accusationLine),
     events: ["accuse_start", ACCUSE_FAILED, ACCUSE_RESOLVED],
     roleInput: (g, a, bp, history = []) => {
-      // An accusation's one judgement is its first call: who was named, and what was cited. No reasoning opens the scene.
-      const role = a.player_reasoning?.trim() ? "graph_accusation" : "accusation_start";
+      // A line of the accusation is the judge's to answer. No reasoning opens the scene.
+      const role = a.player_reasoning?.trim() ? "graph_judge" : "accusation_start";
       const base = {
         role,
         game_id: "case",
@@ -255,7 +255,7 @@ export const ACTIONS: Record<string, ActionSpec> = {
         conversation_history: history,
         ...(a.accusation_history_mode ? { history_mode: a.accusation_history_mode } : {}),
       };
-      return role === "graph_accusation" ? { ...base, player_input: a.player_reasoning } : base;
+      return role === "graph_judge" ? { ...base, player_input: a.player_reasoning } : base;
     },
     speaker: () => narratorSpeaker(),
   },

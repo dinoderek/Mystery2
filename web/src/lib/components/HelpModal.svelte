@@ -77,12 +77,12 @@
           <ul class="list-disc list-inside pl-4 space-y-1">
             <li>
               <span class="text-t-bright">[who did it and why]</span> - Answer the judge. Add
-              clues from your notebook. After four answers the judge sets the accusation aside, and
-              it is used up
+              clues from your notebook. The judge asks, probes, then rules: not proven uses the
+              accusation up
             </li>
             <li>
               <span class="text-t-bright">back / cancel / never mind</span> - Go back to
-              investigating: free until the judge has weighed your case, then it uses the accusation
+              investigating: free until the judge asks how it was done, then it uses the accusation
               up
             </li>
           </ul>

@@ -24,8 +24,8 @@ out from the graph and the events.
 
 The roles and their output contracts are `ai-contracts.ts`. `graph_talk` plays
 a greeting and every line of a conversation, and `graph_search` a search; both
-return notebook lines. `graph_accusation` reports who a line names and what it cites;
-`graph_accusation_round`, the judge, argues the engine's reply; `graph_ending`
+return notebook lines. `graph_judge` answers each line of an accusation and
+rules on it; `graph_ending`
 tells the closing scene, `graph_case_question` answers questions after a win
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
 and `talk_end` closes a conversation, moving nobody; `gm_fabrication`
@@ -63,8 +63,8 @@ Which case fields reach which role is the "Narration at play" table in
   (`clue-graph/narrator-context.ts`): what a character may say now, and what a
   search can find. What a character knows reaches another only through the
   graph.
-- Only a won closing scene is told the answer, and the questions after it the
-  whole truth (`assertRoleContextSafety`).
+- Only the judge, a won closing scene and the questions after it are told the
+  answer (`assertRoleContextSafety`).
 - **An accusation reads only its own conversation** (`openAccusation`).
 - **A farewell sees only found clues**, as their saved notebook lines, and the
   roster sees identity and looks.

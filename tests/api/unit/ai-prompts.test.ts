@@ -9,13 +9,13 @@ import {
   renderPrompt,
 } from "../../../packages/game-engine/src/ai-prompts.ts";
 
-/** The roles that narrate. `graph_accusation` only reads the accusation, so its prompt carries neither. */
+/** The roles that narrate. */
 const ROLES: readonly AIPromptKey[] = [
   "talk_end",
   "accusation_start",
   "graph_talk",
   "graph_search",
-  "graph_accusation_round",
+  "graph_judge",
   "graph_ending",
 ];
 
@@ -72,10 +72,10 @@ describe("ai-prompts", () => {
     expect(arrival).not.toContain("harmless things");
   });
 
-  it("tells the accusation round, the ending and the questions after it that only the narrator speaks, and every other role keeps the dialogue rule", async () => {
+  it("tells the judge, the ending and the questions after it that only the narrator speaks, and every other role keeps the dialogue rule", async () => {
     const dialogue = "Characters always speak in direct first-person dialogue";
     const narratorOnly = "No one speaks in this scene but you, the narrator";
-    for (const role of ["graph_accusation_round", "graph_ending", "graph_case_question"] as const) {
+    for (const role of ["graph_judge", "graph_ending", "graph_case_question"] as const) {
       const template = await loadPromptTemplate(role, 7);
       expect(template).toContain(narratorOnly);
       expect(template).not.toContain(dialogue);
@@ -83,7 +83,7 @@ describe("ai-prompts", () => {
     }
     // Only an answer about the case may tell what a character said, as they said it.
     expect(await loadPromptTemplate("graph_case_question", 7)).toContain("What a character said may be quoted");
-    for (const role of ["graph_accusation_round", "graph_ending"] as const) {
+    for (const role of ["graph_judge", "graph_ending"] as const) {
       expect(await loadPromptTemplate(role, 7)).not.toContain("What a character said");
     }
     for (const role of ["graph_talk", "graph_search", "accusation_start", "talk_end"] as const) {

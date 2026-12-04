@@ -72,12 +72,12 @@ Every row also gets the profile's `reading_age`.
 | Talk | the talk and ask actions (`graph_talk`) | The character's state: first words, answers, tells, gates, what they keep back; `knows`; `does_not_know`; first-meeting appearance | History with that character; the line and earlier lines; lore | `portrait_image_id` (talk) |
 | Farewell | the end-talk action (`talk_end`) | Location summaries; the public roster; the character's `personality`, attitude and found clues as notebook lines | History with that character; lore | `location_image_id` |
 | Accusation start | the accuse action (`accusation_start`) | Location and timing; the public roster | All history, or none | — |
-| Accusation | the accuse action (`graph_accusation`, then `graph_accusation_round` or `graph_ending`) | People and held clues; then reply material, or on a win the culprit conclusion and motive; the action count | The accusation so far; the reasoning | — |
+| Accusation | the accuse action (`graph_judge`; `graph_ending` when it ends) | The whole case and held clues; on a win the culprit conclusion and motive; the action count | The accusation so far; turns left; reasoning | — |
 | Case questions | a post-win line (`graph_case_question`) | `truth`, conclusions, false statements' `why`, held clues | Ending, earlier questions | — |
 
 A character's **public face** is their name, `sex` and `appearance`; the rest
 reaches only their own conversation. Saved lines stand for
-found clues. The engine chooses accusation verdicts and reply material
+found clues. The judge rules accusations; the engine checks each ruling
 ([clue graph](clue-graph.md)).
 
 ## Evaluation

@@ -2754,14 +2754,15 @@
       "event_type": "accuse_failed",
       "actor": "system",
       "payload": {
-        "reply_kind": "missing",
-        "role": "graph_accusation_round",
+        "role": "graph_judge",
         "player_reasoning": "oscar",
         "judge_result": "continue",
         "clue_graph_accusation": {
           "accused": "oscar",
           "cited": [],
-          "verdict": "not_yet"
+          "move": "doubt",
+          "ruling": null,
+          "hole": null
         },
         "speaker": {
           "kind": "narrator",
@@ -4640,7 +4641,9 @@
             "jack_together",
             "oscar_with_jack"
           ],
-          "verdict": "win"
+          "move": "rule",
+          "ruling": "proven",
+          "hole": null
         },
         "speaker": {
           "kind": "narrator",

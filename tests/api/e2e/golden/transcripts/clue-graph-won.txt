@@ -17,12 +17,13 @@ steps
   12  "notebook"  mode=explore actions=6 opens=notebook
   13  "accuse"  mode=accuse actions=6
   14  "It was Toby."  mode=accuse actions=6
-  15  "Toby did it: his welly prints are in the pumpkin, and Mia was at the cake tent."  mode=ended actions=6 result=win
+  15  "Toby did it: his welly prints are in the pumpkin, and Mia was at the cake tent."  mode=accuse actions=6
+  16  "Toby did it: Mr. Dobbs heard the big thud and smashing glass at ten to nine, while Mia sold carrot cake across town at nine."  mode=ended actions=6 result=win
 
 pages
   page 0 opening "The Smashed Prize Pumpkin"
     step 0 | Narrator (narrator): "[Mock] Big Bertha, the prize pumpkin, was smashed overnight. A greenhouse window is broken. The greenhouse key has been missing for days. Mr. Dobbs saw Bertha whole on his 8pm rounds. Ms. Hale found Bertha smashed at 7:30. Toby and Mia are the club's two pupils. Mr. Thorne is the rival grower next door, and he is being blamed."
-    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge has weighed your case, and it is free. Type \"help\" to see what else you can do."
+    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge asks how it was done, and it is free. Type \"help\" to see what else you can do."
   page 1 location "The Greenhouse"
     step 1 | Narrator (narrator): "[Mock] You arrive at The Greenhouse. The greenhouse air is warm and damp, and it smells of soil and squashed pumpkin. Big Bertha lies split open in her soil bed, under a toppled bench and broken pots. A smashed side window lets in a chilly breeze. Ms. Hale is here."
     step 2 | You (investigator): "search"
@@ -58,6 +59,10 @@ pages
     step 13 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
     step 14 | You (investigator): "It was Toby."
     step 14 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 14 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 14 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
     step 15 | You (investigator): "Toby did it: his welly prints are in the pumpkin, and Mia was at the cake tent."
-    step 15 | Narrator (narrator): "[Mock] You solved it! Toby did it. Why: Bertha was Toby's pumpkin. After Ms. Hale took him off the last watering shifts and told him not to go in without a grown-up, he took the key to sneak in and give her extra water. When the rotten bench fell on her by accident, he faked a break-in and blamed Mr. Thorne because he was scared of getting into trouble. You could tell: [Mock] Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies. [Mock] Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten. The case took 6 actions. Ask me anything about the case."
+    step 15 | Narrator (narrator): "[Mock] How was it done, and when?"
+    step 15 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
+    step 16 | You (investigator): "Toby did it: Mr. Dobbs heard the big thud and smashing glass at ten to nine, while Mia sold carrot cake across town at nine."
+    step 16 | Narrator (narrator): "[Mock] Proven: your argument holds."
+    step 16 | Narrator (narrator): "[Mock] You solved it! Toby did it. Why: Bertha was Toby's pumpkin. After Ms. Hale took him off the last watering shifts and told him not to go in without a grown-up, he took the key to sneak in and give her extra water. When the rotten bench fell on her by accident, he faked a break-in and blamed Mr. Thorne because he was scared of getting into trouble. You could tell: [Mock] Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies. [Mock] Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again. [Mock] Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten. The case took 6 actions. Ask me anything about the case."

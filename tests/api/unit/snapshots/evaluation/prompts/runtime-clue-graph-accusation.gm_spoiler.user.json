@@ -216,7 +216,7 @@
         "player_input": null,
         "search_query": null,
         "revealed_clue_ids": [],
-        "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free.",
+        "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Type \"back\" to go back: that is free.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
           "clue_glass_outside",
@@ -235,7 +235,7 @@
       {
         "sequence": 12,
         "judged": true,
-        "role_name": "graph_accusation_round",
+        "role_name": "graph_judge",
         "location_id": "potting_shed",
         "character_id": null,
         "player_input": "It was Mia! She wrote her name over Toby's on the rota in sparkly purple pen so she could have all the shifts.",

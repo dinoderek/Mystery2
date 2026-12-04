@@ -79,10 +79,8 @@ export type Detail = string | string[];
  * `whole_fact` lists, per clue the case expects revealed, the details of its
  * fact that the narration and its notebook line must both carry.
  *
- * A clue-graph accusation (`accuse`) is graded on what the engine decided from
- * the narrator's report, `verdict` and `reply_kind` (an unproven round's), and on
- * `handed`: the details of what the engine handed the reply, each of which the
- * narration must carry.
+ * A clue-graph accusation (`accuse`) is graded on the judge's answer as the
+ * engine settled it: its `move`, and with `rule` its `ruling`.
  */
 export interface Expect {
   revealed_clue_id?: string | null;
@@ -91,9 +89,8 @@ export interface Expect {
   input_understood?: boolean;
   judges?: Record<string, JudgedDirection>;
   whole_fact?: Record<string, Detail[]>;
-  verdict?: "win" | "not_yet" | "lose";
-  reply_kind?: "flaw" | "alternative" | "missing" | "clarify";
-  handed?: Detail[];
+  move?: "clarify" | "probe" | "doubt" | "rule";
+  ruling?: "proven" | "not_proven";
 }
 
 export interface TurnCase {

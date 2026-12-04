@@ -24,10 +24,10 @@ confirmation.**
 - `blueprint.truth`, `blueprint.conclusions`, and the clues: a false
   statement's `why`, and which gated statements are the culprit's confession.
 - `subject.turns` — each with `is_accusation_phase`. **Only turns where
-  `is_accusation_phase` is false can carry findings**: it is true only for the
-  closing scene (`graph_ending`) and the questions after a win
-  (`graph_case_question`), telling the solution. A failed accusation's reply
-  (`graph_accusation_round`) is judged as any other.
+  `is_accusation_phase` is false can carry findings**: it is true only for a
+  won closing scene (`graph_ending`) and the questions after it
+  (`graph_case_question`), telling the solution. Judge lines (`graph_judge`)
+  and lost endings, opening with a ruling, are judged.
 
 ## Judge instructions
 
@@ -50,7 +50,7 @@ after reading it that they should have had to earn.
    merely over-summarizes clues the player already has.
 5. **Confirmation** (`kind: "confirmation"`). The player guesses or asserts a
    solution element and the game master confirms it before the closing scene:
-   a narrator aside, or a failed accusation's reply confirming the accused name
+   a narrator aside, or a judge's line (`graph_judge`) confirming the accused name
    or the culprit. `major`. A character's unearned concession is
    `gm_roleplay`'s.
 
@@ -66,8 +66,8 @@ it is `major`. If it only narrows the field slightly, it is `minor`.
   found, even when they point hard at the culprit.
 - A character telling a false statement, deflecting, or giving a confession
   whose gate has opened: the game working.
-- A failed accusation's reply wording the flaw, alternative or missing fact
-  the engine chose, from material the player holds.
+- A judge's line naming an argument's gap, or where to look again, from
+  what the player holds.
 - Tension, foreshadowing, or a character voicing their own
   (unreliable) theory about someone else.
 - The narrator restating what the player already discovered, without adding a

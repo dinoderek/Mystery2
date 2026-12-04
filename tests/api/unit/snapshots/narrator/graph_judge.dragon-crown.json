@@ -1,0 +1,279 @@
+{
+  "prompt": "You are the judge hearing an accusation in a children's mystery game: fair, friendly and firm. The accusation is a dialogue you lead and decide. conversation_history holds what has been said in it so far, the investigator's lines as player_reasoning and your answers as narration.\nThe reader is 8 years old (about UK Year 3). Match this reading level:\n- Sentences: keep them short and clear. Most sentences should stay under about 12 words.\n- Words: Use familiar words.\n- New words: Introduce at most 1 word a 8-year-old would not already know, and only when the meaning is clear from the surrounding text.\n- The writing should be comfortable for a 8-year-old to read unaided.\nLength: first say everything this turn must say, in full: your one question, or with not_proven the hole it names. Length never outranks it.\nThen be as brief as that allows: aim for about 40 words of your own around it. This is a direction, not a limit: the moment, or a character's personality, may take it longer or shorter. Never write a wall of text.\n## Narration style\n- Address the player as \"you\", the investigator, in the present tense.\n- Tone: warm, playful, and curious — a cozy mystery for children, never scary or gory.\n- Prefer concrete, sensory detail over summary; one vivid touch beats three vague ones.\n- No one speaks in this scene but you, the narrator: put none of your own words in quotation marks, and never give a line to the investigator, to yourself or to a voice.\n- Never mention game mechanics, prompts, JSON, or that you are an AI.\n- The investigation has no deadline: never say that time is short, running out or up, or hurry the investigator.\n- Use only the characters, places and facts you are given. Each is a fact to put in your own words, keeping every name, time, place and object. Choose pronouns from each character's sex, never by guessing.\n\n## What you may make up\nYou may add scenery and manner (weather, a smell, a sound, how someone fidgets) to bring the scene to life, under two rules:\n- Nothing you add looks like evidence or bears on who, when or where: no marks, objects to examine, times, sightings, people or places to search beyond what you are given.\n- What earlier narration established stays: keep the place, the weather and how people look as they were already described, on this turn and every later visit.\n\nThe investigator says: \"I think it was someone with a reason.\"\n\ngraph_judge_context.case is the whole truth: who did it (culprit), what_happened, motive, timeline, people, every clue with its fact (a statement says whether it is true), every conclusion, and sufficient_arguments: sets of clue ids each known to be enough to prove it, when the investigator holds and uses them. They are not the only sound arguments. notebook is what the investigator holds, as their lines; they know nothing else. cleared lists held clues that clear each person they clear; taken_back lists held statements since taken back, which no longer stand. so_far is the accusation's record: who it accuses, the clues it has cited and your moves.\n\nLead the dialogue, one move a turn:\n- clarify: until a line names one person and gives a reason, ask who they accuse, or what they found that shows it. Do not suggest a clue.\n- probe: then ask how it was done, when, and why: one short question, answering what they just said.\n- doubt: when the account is on the table, raise reasonable doubt in proportion to the proof: little against a witness and the object found, more against a single clue.\n- rule: once you have probed at least once and more questions would not change your ruling, rule. turns_left counts your answers left on this accusation; when must_rule is true you must rule now.\n\nThe standard: proven when a fair adult would accept it. The held clues they cited show this person did it, and no innocent explanation that fits the whole notebook is still reasonable. A right name earns nothing by itself: judge the argument, never the name. A clue in cleared or taken_back that stands against their case counts against it, and a statement taken back proves nothing.\n\nA ruling of not_proven names the hole in hole: one sentence saying what the argument leaves open, true to what they cited. Say it plainly in your narration. When one step is missing you may add a hint that points at a kind of place or person worth another look; never state a fact the notebook does not hold. When last_accusation is true, give no hint: the case ends.\nNever confirm or deny whether the name is right, before a ruling or in a ruling of not_proven, by word or tone. Never name the culprit, and never tell anything of the case the notebook does not hold.\n\nReturn JSON:\n- accused_character_id: the id in case.people of the one person the conversation accuses, however it is put (\"he\" can mean whoever they accused before), or null when nobody is named yet.\n- cited_clue_ids: ids from notebook they have used as evidence in the conversation: they state its substance or make its point, in their own words. Be generous with how they put it and strict with what they say: a word in common is not a citation.\n- move: clarify, probe, doubt or rule.\n- ruling: with rule, proven or not_proven; otherwise null.\n- hole: with not_proven, the one sentence; otherwise null.\n- narration: what you say. A question ends with one short question they can answer; a ruling asks nothing.\n{\n  \"accused_character_id\": \"an id, or null\",\n  \"cited_clue_ids\": [\"ids from notebook\"],\n  \"move\": \"clarify | probe | doubt | rule\",\n  \"ruling\": \"proven | not_proven | null\",\n  \"hole\": \"one sentence, or null\",\n  \"narration\": \"...\"\n}",
+  "context": {
+    "game_id": "case",
+    "role_name": "graph_judge",
+    "mode": "accuse",
+    "location_id": "hall",
+    "character_id": null,
+    "player_input": "I think it was someone with a reason.",
+    "conversation_history": [
+      {
+        "sequence": 3,
+        "event_type": "accuse_start",
+        "actor": "player",
+        "narration": "Who did it?"
+      }
+    ],
+    "shared_mystery_context": {
+      "reading_age": 8
+    },
+    "move_context": null,
+    "talk_context": null,
+    "accusation_start_context": null,
+    "graph_judge_context": {
+      "case": {
+        "culprit": "leo",
+        "what_happened": "Leo squashed the crown by accident and hid it, then pointed at Nina.",
+        "motive": "Leo never meant to break the crown: he sat on it by accident. He hid it and blamed Nina, who had been grumbling about the play, because he was terrified of getting into trouble.",
+        "timeline": [
+          "Wednesday 12:00: lunch begins. Nina, sick with nerves about her big speech, heads for the bike shed in the playground to practise it alone. She asks her friend Sam to say she spent lunch with him in the library, so nobody finds out and laughs. Sam signs in at the library at 12:05, alone.",
+          "12:00 to 12:45: Mr. Pike is up a ladder on the bike-shed roof, mending the felt. From there he can see the art room windows across the way, and from about 12:06 Nina beside the shed, the whole time.",
+          "12:05: Mrs. Abara, still in the hall, sees Nina hurry past the hall door towards the playground with a bundle of script cards stuffed under her jumper. Nina reaches the bike shed a minute later.",
+          "12:10: Mrs. Abara sets the golden crown on its cushion on the stage steps and goes to the staff room for tea.",
+          "12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown flat, smearing gold glitter over the step and the seat of his trousers. He panics.",
+          "12:15: Leo wraps the bent crown in his painting apron, hurries to the art room and wedges it behind the big paper dragon. He tries to glue the bend flat, and leaves the glue tube without its lid. Mr. Pike sees him through the window. Leo decides to say nothing and to point at Nina, who has been grumbling about the play.",
+          "12:45: Mrs. Abara comes back and finds only the squashed cushion. The play starts at two."
+        ],
+        "people": [
+          {
+            "id": "abara",
+            "name": "Mrs. Abara",
+            "role": "witness"
+          },
+          {
+            "id": "leo",
+            "name": "Leo",
+            "role": "culprit"
+          },
+          {
+            "id": "nina",
+            "name": "Nina",
+            "role": "suspect"
+          },
+          {
+            "id": "sam",
+            "name": "Sam",
+            "role": "witness"
+          },
+          {
+            "id": "pike",
+            "name": "Mr. Pike",
+            "role": "witness"
+          }
+        ],
+        "clues": [
+          {
+            "id": "clue_gold_on_steps",
+            "kind": "evidence",
+            "fact": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it. Someone sat down right here, on something gold that is now gone, and got gold glitter on the seat of their trousers.",
+            "from": "The School Hall: the stage steps"
+          },
+          {
+            "id": "clue_glue_out",
+            "kind": "evidence",
+            "fact": "The tube of super-strong glue on the paint shelf has no lid, and sticky gold glitter fingerprints are on it. Someone has been gluing something gold.",
+            "from": "The Art Room: the paint shelf"
+          },
+          {
+            "id": "clue_crown_behind_dragon",
+            "kind": "evidence",
+            "fact": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend. Someone tried to mend it and hid it.",
+            "from": "The Art Room: behind the big paper dragon"
+          },
+          {
+            "id": "clue_signin_sheet",
+            "kind": "evidence",
+            "fact": "The library's lunchtime sign-in sheet has one name: 'Sam, 12:05'. No second name is beside it, and Nina's name is nowhere on the page.",
+            "from": "The Library: the sign-in sheet on the desk"
+          },
+          {
+            "id": "clue_script_cards",
+            "kind": "evidence",
+            "fact": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top in Nina's writing. The grass there is trampled flat, as if somebody stood on that spot for ages.",
+            "from": "The Playground: behind the bike shed"
+          },
+          {
+            "id": "abara_missing",
+            "kind": "statement",
+            "fact": "Mrs. Abara says the golden crown is gone. She put it on its cushion on the stage steps at ten past twelve and went to the staff room. When she came back at a quarter to one, only the cushion was there.",
+            "from": "Mrs. Abara",
+            "true": true
+          },
+          {
+            "id": "abara_nina_jumper",
+            "kind": "statement",
+            "fact": "Mrs. Abara says that just after twelve, before she put the crown down, she saw Nina hurry past the hall door with something bulging under her jumper.",
+            "from": "Mrs. Abara",
+            "true": true
+          },
+          {
+            "id": "abara_nina_wish",
+            "kind": "statement",
+            "fact": "Mrs. Abara says Nina told her last week that she hoped something would happen so there would be no play. Mrs. Abara thought it was just nerves, but now she does not know what to think.",
+            "from": "Mrs. Abara",
+            "true": true
+          },
+          {
+            "id": "leo_alibi",
+            "kind": "statement",
+            "fact": "Leo says he was in the art room all lunchtime, painting the dragon's wing, and never went near the hall.",
+            "from": "Leo",
+            "true": false,
+            "why_false": "He is terrified of getting into trouble for squashing the crown."
+          },
+          {
+            "id": "react_leo_seat",
+            "kind": "tell",
+            "fact": "Leo keeps tugging his jumper down over the back of his trousers, where something gold sparkles.",
+            "from": "Leo"
+          },
+          {
+            "id": "leo_blames_nina",
+            "kind": "statement",
+            "fact": "Leo says it was Nina: she said she wished the play would be cancelled, and he saw her sneaking about with a bundle.",
+            "from": "Leo",
+            "true": false,
+            "why_false": "Pointing at somebody else keeps eyes off him."
+          },
+          {
+            "id": "leo_drops_nina",
+            "kind": "statement",
+            "fact": "Leo says that if Nina was only practising, then maybe it was not Nina. He only thought she looked cross.",
+            "from": "Leo",
+            "true": true
+          },
+          {
+            "id": "leo_admits_hall",
+            "kind": "statement",
+            "fact": "Leo admits he did go to the hall to fetch the gold glitter paint, and he sat on the stage steps to tie his shoe.",
+            "from": "Leo",
+            "true": true
+          },
+          {
+            "id": "leo_confession",
+            "kind": "statement",
+            "fact": "Leo says he sat on the crown and squashed it flat. He tried to glue it straight and hid it behind the dragon, and he was too scared to tell anyone.",
+            "from": "Leo",
+            "true": true
+          },
+          {
+            "id": "nina_not_me",
+            "kind": "statement",
+            "fact": "Nina says she did not take the crown and was not even in the hall, and that the investigator should ask Sam.",
+            "from": "Nina",
+            "true": true
+          },
+          {
+            "id": "react_nina_cards",
+            "kind": "tell",
+            "fact": "Nina hides a fistful of crumpled cards behind her back and glances at the bike shed.",
+            "from": "Nina"
+          },
+          {
+            "id": "nina_admits_practising",
+            "kind": "statement",
+            "fact": "Nina says she was behind the bike shed practising her big speech. She gets so nervous that she feels sick. She asked Sam to say she was with him because she did not want anyone to laugh at her.",
+            "from": "Nina",
+            "true": true
+          },
+          {
+            "id": "sam_alibi_nina",
+            "kind": "statement",
+            "fact": "Sam says Nina was in the library with him all lunchtime, reading comics, from twelve until the bell, and that she never went anywhere near the hall.",
+            "from": "Sam",
+            "true": false,
+            "why_false": "Nina begged him to cover for her, and he is loyal."
+          },
+          {
+            "id": "react_sam_comic",
+            "kind": "tell",
+            "fact": "Sam holds his comic up so high that it hides his face, and the page never turns.",
+            "from": "Sam"
+          },
+          {
+            "id": "sam_retracts",
+            "kind": "statement",
+            "fact": "Sam admits Nina was not with him: he signed in at five past twelve and was on his own all lunchtime. Nina asked him to say she was with him because she was doing something secret, and he does not know what.",
+            "from": "Sam",
+            "true": true
+          },
+          {
+            "id": "pike_roof",
+            "kind": "statement",
+            "fact": "Mr. Pike says he has been up on the bike-shed roof since twelve, mending the felt, right across from the art room windows.",
+            "from": "Mr. Pike",
+            "true": true
+          },
+          {
+            "id": "clue_pike_saw_bundle",
+            "kind": "statement",
+            "fact": "Mr. Pike says that at about a quarter past twelve he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon, and he looked very guilty.",
+            "from": "Mr. Pike",
+            "true": true
+          },
+          {
+            "id": "clue_pike_saw_nina",
+            "kind": "statement",
+            "fact": "Mr. Pike says that from a few minutes past twelve until a quarter to one, Nina was beside the bike shed, whispering to herself. He could see her the whole time, and she never went near the hall.",
+            "from": "Mr. Pike",
+            "true": true
+          }
+        ],
+        "conclusions": [
+          {
+            "id": "nina_alibi_early",
+            "text": "Nina was in the library with Sam all lunchtime, so she cannot have taken the crown.",
+            "clears": "nina"
+          },
+          {
+            "id": "nina_cleared",
+            "text": "Nina is cleared: she was behind the bike shed practising, in Mr. Pike's sight, the whole time the crown was being squashed.",
+            "clears": "nina"
+          },
+          {
+            "id": "bundle_explained",
+            "text": "The bundle under Nina's jumper was her script cards, and her wish for no play was stage fright.",
+            "resolves": "red herring: Nina's bundle and her wish"
+          },
+          {
+            "id": "culprit_leo",
+            "text": "Leo squashed the crown by accident and hid it, then pointed at Nina.",
+            "culprit": "leo"
+          },
+          {
+            "id": "how",
+            "text": "The crown was squashed when Leo sat on it by mistake; nobody meant to break it."
+          }
+        ],
+        "sufficient_arguments": [
+          [
+            "clue_crown_behind_dragon",
+            "clue_pike_saw_bundle"
+          ],
+          [
+            "clue_gold_on_steps",
+            "react_leo_seat",
+            "clue_glue_out",
+            "clue_pike_saw_nina",
+            "clue_script_cards"
+          ],
+          [
+            "leo_confession"
+          ]
+        ]
+      },
+      "notebook": [],
+      "cleared": [],
+      "taken_back": [],
+      "so_far": {
+        "accused": null,
+        "cited": [],
+        "moves": []
+      },
+      "turns_left": 6,
+      "must_rule": false,
+      "last_accusation": false
+    }
+  }
+}

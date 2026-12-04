@@ -8,16 +8,17 @@
  * turns, so every model receives byte-identical input and the outputs compare
  * directly.
  *
- * A clue-graph accusation is three steps, chained as the game chains them
- * (`resolve-accuse.ts`): the narrator reports who was named and what was cited,
- * the engine decides from the graph (`judgeReport`, which the game shares), and
- * the narrator words the reply the engine chose, or the closing scene. Both
- * calls go through the binding.
+ * A clue-graph accusation line is chained as the game chains it
+ * (`resolve-accuse.ts`): the judge answers, the engine checks and settles its
+ * answer (`judgeLineParser`, which the game shares), and a ruling that ends the
+ * case is followed by the closing scene. Every call goes through the binding.
+ * The case's history is read as saved: an earlier line's ruling is never asked
+ * for again.
  */
 
 import { runModel } from "../../core/runner.ts";
-import { judgeReport, replyKindOf } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
-import { roleOutputJsonSchema, parseRoleOutput, parseGraphAccusationOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
+import { judgeLineParser, type JudgedLine } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
+import { roleOutputJsonSchema, parseRoleOutput, parseGraphEndingOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import type { ResolvedBinding } from "../../core/config.ts";
 import type { ModelCall } from "../../core/result.ts";
 import type {
@@ -34,7 +35,7 @@ import type { TurnResponse } from "./transcript.ts";
 const NARRATION_ROLES = new Set(["intro", "ambience"]);
 
 /** Where a replay failed: `replay` is the game server failing the case, the others a narrator binding. */
-export type ReplayStage = "parser" | "admissibility" | "transport" | "replay";
+export type ReplayStage = "parser" | "transport" | "replay";
 
 export class NarratorReplayError extends Error {
   readonly calls: ModelCall[];
@@ -90,7 +91,7 @@ export function modelLabel(binding: ResolvedBinding): string {
 
 export async function replayThroughNarrator(replay: CliReplayRequest): Promise<Collected> {
   const { testCase, blueprint, binding, logDir } = replay;
-  // An accusation with reasoning is judged in two calls; without, it opens the scene.
+  // An accusation with reasoning is a line the judge answers; without, it opens the scene.
   if (testCase.action.type === "accuse" && testCase.action.player_reasoning?.trim()) return replayGraphAccusation(replay);
   const action = getAction(testCase.action.type);
   const { request, narration } = await composeRequest(testCase, blueprint);
@@ -137,62 +138,74 @@ export async function replayThroughNarrator(replay: CliReplayRequest): Promise<C
 }
 
 /**
- * The report, the engine's decision and the reply. A report the game would
- * refuse (an accused the case does not hold) is a retriable failure, as the
- * game retries it. `raw` holds what the game saves of the turn: the role that
- * narrated, the decided accusation and, on a failure, the kind of reply.
+ * The judge's answer, as the engine settles it, and the closing scene when its
+ * ruling ends the case. An answer the game would refuse (an accused the case
+ * does not hold, a ruling of proven the case does not bear out, no ruling at
+ * the turn cap) fails its parser, inside the runner's retry loop. `raw` holds
+ * what the game saves of the turn: the role that narrated last, the settled
+ * line and the result.
  */
 async function replayGraphAccusation({ testCase, blueprint, binding, logDir }: CliReplayRequest): Promise<Collected> {
   const graph = blueprint.clue_graph;
   const action = getAction("accuse");
   const history = normalizeHistory(testCase.given.history);
   const roleInput = caseRoleInput(testCase, blueprint, history);
-  if (roleInput.role !== "graph_accusation") throw new Error(`a clue-graph accusation case needs player_reasoning, not the ${roleInput.role} scene`);
+  if (roleInput.role !== "graph_judge") throw new Error(`a clue-graph accusation case needs player_reasoning, not the ${roleInput.role} scene`);
   const judge = await buildRoleRequest(roleInput as unknown as TemplateRoleInput);
-  const reported = await runModel({
+  const parse = judgeLineParser(graph, history);
+  const answered = await runModel({
     binding,
-    step: `narrate-${testCase.id}-accuse-report`,
+    step: `narrate-${testCase.id}-accuse-judge`,
     systemPrompt: judge.system,
     userMessage: judge.user,
     logDir,
     output: "json",
-    answerSchema: roleOutputJsonSchema("graph_accusation"),
-    parse: (answer) => parseGraphAccusationOutput(JSON.parse(answer)) as unknown as Record<string, unknown>,
-  });
-  if (!reported.ok) failedCall(`narrator accuse report failed: ${reported.error}`, [reported.call]);
-  const report = reported.value as unknown as ReturnType<typeof parseGraphAccusationOutput>;
-
-  const judged = judgeReport(graph, history, report);
-  if (!judged) {
-    throw new NarratorReplayError(`accused_character_id "${report.accused_character_id}" is not in the case`, [reported.call], "admissibility");
-  }
-  const { saved, result, reply: fields, parse } = judged;
-  const { role } = fields;
-  const reply = await buildRoleRequest({
-    ...(roleInput as unknown as Extract<TemplateRoleInput, { role: "graph_accusation" }>),
-    ...fields,
-  } as TemplateRoleInput);
-  const worded = await runModel({
-    binding,
-    step: `narrate-${testCase.id}-accuse-reply`,
-    systemPrompt: reply.system,
-    userMessage: reply.user,
-    logDir,
-    output: "json",
-    answerSchema: roleOutputJsonSchema(role),
+    answerSchema: roleOutputJsonSchema("graph_judge"),
     parse: (answer) => parse(JSON.parse(answer)) as unknown as Record<string, unknown>,
   });
-  if (!worded.ok) failedCall(`narrator accuse reply failed: ${worded.error}`, [reported.call, worded.call]);
+  if (!answered.ok) failedCall(`narrator accuse judge failed: ${answered.error}`, [answered.call]);
+  const judged = answered.value as unknown as JudgedLine;
+  const speaker = action.speaker(testCase.given, testCase.action, blueprint);
+  const parts = [{ text: judged.output.narration, speaker }];
+  const calls = [answered.call];
+  let prompt = judge.prompt;
 
-  const narration = String(worded.value!.narration);
-  const replyKind = result ? null : replyKindOf(reply.context as { graph_accusation_context?: unknown });
+  if (judged.result) {
+    const ending = await buildRoleRequest({
+      ...(roleInput as unknown as Extract<TemplateRoleInput, { role: "graph_judge" }>),
+      role: "graph_ending",
+      outcome: judged.result,
+      cited: judged.saved.cited,
+    } as TemplateRoleInput);
+    const closed = await runModel({
+      binding,
+      step: `narrate-${testCase.id}-accuse-ending`,
+      systemPrompt: ending.system,
+      userMessage: ending.user,
+      logDir,
+      output: "json",
+      answerSchema: roleOutputJsonSchema("graph_ending"),
+      parse: (answer) => parseGraphEndingOutput(JSON.parse(answer)) as unknown as Record<string, unknown>,
+    });
+    if (!closed.ok) failedCall(`narrator accuse ending failed: ${closed.error}`, [...calls, closed.call]);
+    calls.push(closed.call);
+    parts.push({ text: String(closed.value!.narration), speaker });
+    prompt = `${prompt}\n\n${ending.prompt}`;
+  }
+
   const response = makeResponse({
     action: "accuse",
     request: { ...testCase.action },
-    parts: [{ text: narration, speaker: action.speaker(testCase.given, testCase.action, blueprint) }],
-    prompt: `${judge.prompt}\n\n${reply.prompt}`,
-    raw: { role, narration, report, clue_graph_accusation: saved, ...(result ? {} : { reply_kind: replyKind }) },
-    outputRole: role,
+    parts,
+    prompt,
+    raw: {
+      role: judged.result ? "graph_ending" : "graph_judge",
+      narration: parts.map((part) => part.text).join("\n\n"),
+      output: judged.output,
+      judge_result: judged.result ?? "continue",
+      clue_graph_accusation: judged.saved,
+    },
+    outputRole: "graph_judge",
   });
-  return { response, model: modelLabel(binding), calls: [reported.call, worded.call] };
+  return { response, model: modelLabel(binding), calls };
 }

@@ -1,123 +1,43 @@
-// The accusation on a clue-graph case: the engine's rule over the graph and
-// the clues held, and what the narrator is given to word it, before the case
-// is resolved and once it is.
+// The accusation on a clue-graph case: a dialogue the judge leads and decides.
+// The engine's guards over the judge's answer, the accusations spent and the
+// turn cap, what the judge and the closing scene are given, and the mock judge.
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildClueGraphWorld, validateClueGraph, type ClueGraphCase } from "@my2/shared";
-import { CLARIFY, ROUNDS_PER_ACCUSATION } from "../../../packages/game-engine/src/accusations.ts";
+import {
+  JUDGE_TURNS,
+  accusationRuleLine,
+  accusationsLeft,
+  hasProbed,
+  judgeTurnsLeft,
+} from "../../../packages/game-engine/src/accusations.ts";
 import {
   caseFile,
-  closesAccusation,
   confessionClues,
-  conversationReport,
-  accusationReply,
   culpritOf,
-  decideAccusation,
-  questionLead,
-  supportingClues,
-  verdictContext,
-  type AccusationVerdict,
+  endingContext,
+  judgeContext,
+  settleJudgeLine,
+  sufficientArguments,
 } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
 import { startPlay, type ClueGraphEvent, type ClueGraphPlay } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import { buildRoleRequest } from "../../../packages/game-engine/src/role-request.ts";
-import { notebook } from "../../../packages/game-engine/src/clue-graph/leads.ts";
-import { createAIProviderFromProfile } from "../../../packages/game-engine/src/ai-provider.ts";
-import { parseGraphAccusationRoundOutput, parseGraphEndingOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
-import { loadPromptTemplate } from "../../../packages/game-engine/src/ai-prompts.ts";
+import { createAIProviderFromProfile, mockGraphJudge } from "../../../packages/game-engine/src/ai-provider.ts";
+import { parseGraphEndingOutput, type GraphJudgeOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import { assertRoleContextSafety } from "../../../packages/game-engine/src/ai-context.ts";
 
-function greenhouse(): ClueGraphCase {
-  return validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/greenhouse-prizewinner.json", "utf8")));
+function load(file: string): ClueGraphCase {
+  return validateClueGraph(JSON.parse(fs.readFileSync(`blueprints/clue-graph/${file}.json`, "utf8")));
 }
 
-const graph = greenhouse();
+const graph = load("greenhouse-prizewinner");
 
-/** A play holding `held`, with `retracted` taken back. */
-function holding(held: string[], retracted: string[] = []): ClueGraphPlay {
-  return { ...startPlay(graph), held, retracted };
+/** A play holding `held`. */
+function holding(held: string[]): ClueGraphPlay {
+  return { ...startPlay(graph), held };
 }
-
-/** Earlier accusations closed unproven, each by `back` after a judged round. */
-function spent(count: number) {
-  return Array.from({ length: count }, () => ({ event_type: "accuse_back", payload: { spent: true } }));
-}
-
-/** Rounds of the open accusation, judged unless `replyKind` says it asked a question back. */
-function rounds(count: number, accused: string | null = "mia", cited: string[] = [], replyKind = "missing") {
-  return Array.from({ length: count }, () => ({
-    event_type: "accuse_failed",
-    payload: { judge_result: "continue", spent: false, reply_kind: replyKind, clue_graph_accusation: { accused, cited, verdict: "not_yet" } },
-  }));
-}
-
-const WELLY_ROUTE = ["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"];
-
-describe("the clue-graph accusation rule", () => {
-  it("wins on the right name with a held supporting clue cited", () => {
-    const play = holding(WELLY_ROUTE);
-    expect(supportingClues(graph, play)).toEqual(WELLY_ROUTE);
-    expect(decideAccusation(graph, play, [], { accused: "toby", cited: ["clue_welly_prints"] })).toBe("win");
-  });
-
-  it("wins on the right name with the confession held, cited or not", () => {
-    expect(confessionClues(graph)).toEqual(["toby_confession"]);
-    expect(decideAccusation(graph, holding(["toby_confession"]), [], { accused: "toby", cited: [] })).toBe("win");
-  });
-
-  it("fails a right name with support held but not cited, as any other failure", () => {
-    expect(decideAccusation(graph, holding(WELLY_ROUTE), [], { accused: "toby", cited: [] })).toBe("not_yet");
-    // A cited clue must support the culprit: Mia's cake clears Mia, it does not name Toby on its own.
-    expect(decideAccusation(graph, holding(["clue_thorne_mia_cake"]), [], { accused: "toby", cited: ["clue_thorne_mia_cake"] })).toBe("not_yet");
-  });
-
-  it("leaves a right name with no support unproven, losing only when it closes the last accusation", () => {
-    const play = holding(["clue_hale_key_last_seen"]);
-    const cited = ["clue_hale_key_last_seen"];
-    expect(decideAccusation(graph, play, [], { accused: "toby", cited })).toBe("not_yet");
-    // On the last accusation an unproven round keeps the conversation open.
-    expect(decideAccusation(graph, play, spent(2), { accused: "toby", cited })).toBe("not_yet");
-    expect(decideAccusation(graph, play, [...spent(2), ...rounds(ROUNDS_PER_ACCUSATION - 1)], { accused: "toby", cited })).toBe("lose");
-  });
-
-  it("keeps an unproven accusation open until the round limit closes it", () => {
-    const play = holding(WELLY_ROUTE);
-    const atLimit = [...spent(2), ...rounds(ROUNDS_PER_ACCUSATION - 1)];
-    expect(decideAccusation(graph, play, [], { accused: "dobbs", cited: ["clue_welly_prints"] })).toBe("not_yet");
-    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 2))).toBe(false);
-    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 1))).toBe(true);
-    expect(decideAccusation(graph, play, atLimit, { accused: "mia", cited: ["clue_welly_prints"] })).toBe("lose");
-    // Questions back count too, so an accusation with nothing to cite still ends.
-    expect(closesAccusation(rounds(ROUNDS_PER_ACCUSATION - 1, null, [], CLARIFY))).toBe(true);
-    expect(decideAccusation(graph, play, atLimit, { accused: null, cited: [] })).toBe("lose");
-    // A closed accusation's rounds do not count towards the next.
-    expect(closesAccusation([...rounds(ROUNDS_PER_ACCUSATION - 1), ...spent(1)])).toBe(false);
-    // A win is decided as before, on the last accusation too.
-    expect(decideAccusation(graph, play, atLimit, { accused: "toby", cited: ["clue_welly_prints"] })).toBe("win");
-  });
-
-  it("decides each round on the whole conversation: the last name given, and every clue cited", () => {
-    const history = [{ event_type: "move", payload: {} }, ...rounds(1, "toby", ["clue_welly_prints"])];
-    // "Because of the cake, too": nobody named, so Toby stands, and the prints still count.
-    expect(conversationReport(history, { accused: null, cited: ["clue_thorne_mia_cake"] })).toEqual({ accused: "toby", cited: ["clue_welly_prints", "clue_thorne_mia_cake"] });
-    expect(conversationReport(history, { accused: "mia", cited: [] })).toEqual({ accused: "mia", cited: ["clue_welly_prints"] });
-    // A closed accusation is not part of the open one.
-    expect(conversationReport([...history, ...spent(1)], { accused: null, cited: [] })).toEqual({ accused: null, cited: [] });
-    expect(decideAccusation(graph, holding(WELLY_ROUTE), [], conversationReport(history, { accused: null, cited: [] }))).toBe("win");
-  });
-
-  it("never counts a clue taken back as support", () => {
-    const play = holding(WELLY_ROUTE, ["clue_thorne_mia_cake"]);
-    expect(supportingClues(graph, play)).toEqual([]);
-    expect(decideAccusation(graph, play, [], { accused: "toby", cited: ["clue_welly_prints"] })).toBe("not_yet");
-  });
-
-  it("points a failure at a lead on the way to the culprit before any other", () => {
-    // Mr. Thorne, met first, leads nowhere new; Ms. Hale, unmet, holds the key's last sighting.
-    const play = { ...holding(["thorne_alibi"]), met: ["thorne"] };
-    expect(questionLead(graph, play)).toBe("You have not talked to Ms. Hale yet.");
-  });
-});
 
 /** The case's events as a game history records them, with each clue's saved line. */
 function history(events: ClueGraphEvent[], after: Array<{ event_type: string; payload: Record<string, unknown> }> = []) {
@@ -134,73 +54,251 @@ function history(events: ClueGraphEvent[], after: Array<{ event_type: string; pa
   ];
 }
 
-describe("what the clue-graph accusation narrator is given", () => {
+/** A saved line of the open accusation: the judge's move, and its ruling when it ruled. */
+function judged(move: GraphJudgeOutput["move"], { accused = "toby" as string | null, cited = [] as string[], ruling = null as GraphJudgeOutput["ruling"], spent = false } = {}) {
+  return {
+    event_type: "accuse_failed",
+    payload: {
+      role: "graph_judge",
+      judge_result: "continue",
+      spent,
+      clue_graph_accusation: { accused, cited, move, ruling, hole: ruling === "not_proven" ? "Nothing shows when." : null },
+    },
+  };
+}
+
+/** An earlier accusation spent by a ruling of not proven. */
+const SPENT = judged("rule", { ruling: "not_proven", spent: true });
+
+/** What the judge answers, before the engine checks it. */
+function answer(fields: Partial<GraphJudgeOutput>): GraphJudgeOutput {
+  return { accused_character_id: "toby", cited_clue_ids: [], move: "probe", ruling: null, hole: null, narration: "How?", ...fields };
+}
+
+const WELLY_ROUTE = ["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"];
+
+/** The investigator holds the welly route: the prints, the crash time and the cake tent. */
+const FOUND = history([
+  { type: "search", spot: "the smashed pumpkin", notebook: { clue_welly_prints: "Saved: tiny welly prints." } },
+  { type: "move", location: "workshop" },
+  { type: "talk", character: "dobbs" },
+  { type: "line", character: "dobbs", asked: ["clue_dobbs_crash_time"], notebook: { clue_dobbs_crash_time: "Saved: a crash at ten to nine." } },
+  { type: "move", location: "thorne_garden" },
+  { type: "talk", character: "thorne", notebook: { clue_thorne_mia_cake: "Saved: Mia sold cake at nine.", thorne_never_set_foot: "Saved: never set foot in it." } },
+]);
+const OPENED = [...FOUND, { sequence: 50, event_type: "accuse_start", actor: "player", narration: "Who did it?", payload: { role: "accusation_start" } }];
+
+describe("the judge's answer, as the engine settles it", () => {
+  it("wins on a ruling of proven for the culprit with a held clue cited", () => {
+    const line = settleJudgeLine(graph, OPENED, answer({ move: "rule", ruling: "proven", cited_clue_ids: ["clue_welly_prints"] }));
+    expect(line).toMatchObject({ result: "win", spent: false, saved: { accused: "toby", cited: ["clue_welly_prints"], move: "rule", ruling: "proven", hole: null } });
+  });
+
+  it("never wins a ruling of proven for anyone but the culprit, whatever the judge cites: a contract failure", () => {
+    const innocent = Object.keys(graph.characters).filter((id) => id !== culpritOf(graph).character);
+    expect(innocent.length).toBeGreaterThan(0);
+    for (const accused of innocent) {
+      expect(() => settleJudgeLine(graph, OPENED, answer({ accused_character_id: accused, move: "rule", ruling: "proven", cited_clue_ids: WELLY_ROUTE })))
+        .toThrow("Invalid AI graph_judge output: a ruling of proven on someone who did not do it");
+    }
+    // Nobody named is no one the case can be won on either.
+    expect(() => settleJudgeLine(graph, OPENED, answer({ accused_character_id: null, move: "rule", ruling: "proven", cited_clue_ids: WELLY_ROUTE }))).toThrow(/did not do it/);
+  });
+
+  it("never wins a ruling of proven with no held clue cited that still stands: a right name alone, clues not held, or a statement taken back", () => {
+    expect(() => settleJudgeLine(graph, OPENED, answer({ move: "rule", ruling: "proven" }))).toThrow("a ruling of proven with no held clue cited that still stands");
+    expect(() => settleJudgeLine(graph, OPENED, answer({ move: "rule", ruling: "proven", cited_clue_ids: ["toby_confession"] }))).toThrow(/no held clue cited/);
+    // Mr. Thorne's measuring takes back that he never set foot there: held, but no longer standing.
+    const measured = history([
+      { type: "search", spot: "the smashed pumpkin", notebook: { clue_boot_prints: "Saved: boot prints." } },
+      { type: "move", location: "thorne_garden" },
+      { type: "talk", character: "thorne", notebook: { thorne_never_set_foot: "Saved: never." } },
+      { type: "line", character: "thorne", opened: ["clue_thorne_measured"], notebook: { clue_thorne_measured: "Saved: measured it." } },
+    ], [{ event_type: "accuse_start", payload: { role: "accusation_start" } }]);
+    expect(() => settleJudgeLine(graph, measured, answer({ move: "rule", ruling: "proven", cited_clue_ids: ["thorne_never_set_foot"] }))).toThrow(/still stands/);
+  });
+
+  it("drops a cited clue the investigator does not hold", () => {
+    const line = settleJudgeLine(graph, OPENED, answer({ cited_clue_ids: ["clue_welly_prints", "toby_confession"] }));
+    expect(line.saved.cited).toEqual(["clue_welly_prints"]);
+    expect(line.notHeld).toEqual(["toby_confession"]);
+  });
+
+  it("refuses someone the case does not hold", () => {
+    expect(() => settleJudgeLine(graph, OPENED, answer({ accused_character_id: "nobody_here" }))).toThrow(`accused "nobody_here" is not in the case`);
+  });
+
+  it("keeps whoever was last named and every clue cited, through the conversation", () => {
+    const said = [...OPENED, judged("probe", { accused: "mia", cited: ["clue_thorne_mia_cake"] }), judged("probe", { accused: "toby", cited: ["clue_welly_prints"] })];
+    const line = settleJudgeLine(graph, said, answer({ accused_character_id: null, cited_clue_ids: ["clue_dobbs_crash_time"] }));
+    expect(line.saved).toMatchObject({ accused: "toby", cited: ["clue_thorne_mia_cake", "clue_welly_prints", "clue_dobbs_crash_time"] });
+    // So a ruling of proven late in the conversation rests on everything it cited.
+    expect(settleJudgeLine(graph, said, answer({ accused_character_id: null, move: "rule", ruling: "proven" })).result).toBe("win");
+  });
+
+  it("spends the accusation on a ruling of not proven, saving its hole, and loses on the last", () => {
+    const ruling = answer({ move: "rule", ruling: "not_proven", hole: "Nothing shows when." });
+    expect(settleJudgeLine(graph, OPENED, ruling)).toMatchObject({ result: null, spent: true, saved: { ruling: "not_proven", hole: "Nothing shows when." } });
+    expect(settleJudgeLine(graph, [...OPENED, SPENT], ruling)).toMatchObject({ result: null, spent: true });
+    expect(settleJudgeLine(graph, [SPENT, SPENT, ...OPENED], ruling)).toMatchObject({ result: "lose", spent: true });
+    // A question spends nothing.
+    expect(settleJudgeLine(graph, [SPENT, SPENT, ...OPENED], answer({ move: "doubt" }))).toMatchObject({ result: null, spent: false });
+  });
+
+  it("forces a ruling at the turn cap: the judge is told it must rule, and any other move fails", () => {
+    const capped = [...OPENED, ...Array.from({ length: JUDGE_TURNS - 1 }, () => judged("clarify"))];
+    expect(JUDGE_TURNS).toBeGreaterThanOrEqual(5);
+    expect(JUDGE_TURNS).toBeLessThanOrEqual(8);
+    expect(judgeContext(graph, capped)).toMatchObject({ turns_left: 1, must_rule: true });
+    expect(judgeContext(graph, capped.slice(0, -1))).toMatchObject({ turns_left: 2, must_rule: false });
+    for (const move of ["clarify", "probe", "doubt"] as const)
+      expect(() => settleJudgeLine(graph, capped, answer({ move }))).toThrow(`the judge must rule on its last turn, not "${move}"`);
+    expect(settleJudgeLine(graph, capped, answer({ move: "rule", ruling: "not_proven", hole: "Nothing shows how." })).spent).toBe(true);
+    // A spent accusation starts the count again.
+    expect(judgeTurnsLeft([...capped, SPENT])).toBe(JUDGE_TURNS);
+  });
+});
+
+describe("spending, and what the rule line says", () => {
+  it("leaves back free until the judge's first probing question, and spends it after", () => {
+    expect(hasProbed(OPENED)).toBe(false);
+    expect(hasProbed([...OPENED, judged("clarify"), judged("clarify")])).toBe(false);
+    expect(hasProbed([...OPENED, judged("clarify"), judged("probe")])).toBe(true);
+    expect(hasProbed([...OPENED, judged("probe"), judged("doubt")])).toBe(true);
+    // A spent accusation is closed: the next one starts free.
+    expect(hasProbed([...OPENED, judged("probe"), SPENT])).toBe(false);
+  });
+
+  it("tells only the accusations left and what back costs, never how many answers remain", () => {
+    const lines = [3, 2, 1].flatMap((left) => [
+      accusationRuleLine(left, { opening: true }),
+      accusationRuleLine(left),
+      accusationRuleLine(left, { backSpends: true }),
+    ]);
+    expect(lines).toContain('You have 2 accusations left. Type "back" to investigate more: that uses up this accusation.');
+    expect(lines).toContain('This is your last accusation. Typing "back" now ends the case.');
+    for (const line of lines) expect(line).not.toMatch(/answer|hears|rounds?\b|turns?\b/i);
+  });
+
+  it("reads the accusations left and the conversation from the saved rulings, never asking again", () => {
+    // What a replay or a resumed game reads: the events alone.
+    const saved = [SPENT, ...OPENED, judged("probe", { accused: "mia", cited: ["clue_thorne_mia_cake"] })];
+    expect(accusationsLeft(saved)).toBe(2);
+    expect(judgeContext(graph, saved).so_far).toEqual({ accused: "mia", cited: ["clue_thorne_mia_cake"], moves: ["probe"] });
+    expect(accusationsLeft([...saved, { event_type: "accuse_resolved", payload: { judge_result: "lose" } }])).toBe(1);
+  });
+});
+
+describe("what the judge is given", () => {
   const blueprint = buildClueGraphWorld(graph);
   const session = { mode: "accuse" as const, current_location_id: "greenhouse", current_talk_character_id: null, action_count: 4 };
-  const found = history(
-    [
-      { type: "search", spot: "the smashed pumpkin", notebook: { clue_welly_prints: "Saved: tiny welly prints." } },
-      { type: "move", location: "potting_shed" },
-      {
-        type: "talk",
-        character: "toby",
-        notebook: { toby_alibi: "Saved: home all evening.", toby_blames_thorne: "Saved: blames Mr. Thorne.", clue_toby_thorne_ladder: "Saved: Thorne up his ladder.", react_toby_sweeping: "Saved: sweeps.", react_toby_trainers: "Saved: trainers." },
-      },
-    ],
-    [{ event_type: "accuse_start", payload: { role: "accusation_start" } }],
-  );
-  const held = ["clue_welly_prints", "toby_alibi", "react_toby_sweeping", "react_toby_trainers", "toby_blames_thorne", "clue_toby_thorne_ladder"];
-  const secrets = [
-    ...graph.truth.timeline,
-    graph.truth.motive,
-    ...Object.values(graph.conclusions).map((conclusion) => conclusion.text),
-    ...Object.entries(graph.clues).filter(([id]) => !held.includes(id)).map(([, clue]) => clue.fact),
-    // A held clue reads as its saved line, never its fact.
-    ...held.map((id) => graph.clues[id].fact),
-  ];
+  const request = (conversation_history: unknown[], player_input = "It was Toby.") =>
+    buildRoleRequest({ game_id: "case", blueprint, reading_age: 10, session, role: "graph_judge", player_input, conversation_history } as Parameters<typeof buildRoleRequest>[0]);
 
-  async function request(role: "graph_accusation" | "graph_accusation_round" | "graph_ending" | "graph_case_question", verdict?: AccusationVerdict, actionCount = session.action_count) {
-    return buildRoleRequest({
-      game_id: "case",
-      blueprint,
-      reading_age: 10,
-      session: { ...session, action_count: actionCount },
-      role,
-      player_input: "It was Toby.",
-      accused: "toby",
-      cited: ["clue_welly_prints"],
-      conversation_history: found,
-      ...(verdict ? { verdict } : {}),
+  it("gives the judge the whole case, the notebook as its saved lines, and the conversation's record", async () => {
+    const { context } = await request([...OPENED, judged("probe", { cited: ["clue_welly_prints"] })]);
+    const given = context.graph_judge_context!;
+    expect(given.case).toMatchObject({
+      culprit: "toby",
+      what_happened: graph.conclusions.culprit_toby.text,
+      motive: graph.truth.motive,
+      timeline: graph.truth.timeline,
+      sufficient_arguments: sufficientArguments(graph),
+    });
+    expect(given.case.clues.map((clue) => clue.id)).toEqual(Object.keys(graph.clues));
+    expect(given.case.conclusions.map((conclusion) => conclusion.id)).toEqual(Object.keys(graph.conclusions));
+    expect(given.case.sufficient_arguments).toContainEqual(WELLY_ROUTE);
+    expect(given.notebook.map((entry) => [entry.id, entry.text])).toEqual(expect.arrayContaining(
+      [...WELLY_ROUTE, "thorne_never_set_foot"].map((id) => [id, expect.stringMatching(/^Saved: /)]),
+    ));
+    expect(given).toMatchObject({ so_far: { accused: "toby", cited: ["clue_welly_prints"], moves: ["probe"] }, turns_left: JUDGE_TURNS - 1, must_rule: false, last_accusation: false });
+    // Only the open accusation: the investigation's narration stays in the notebook.
+    expect(context.conversation_history.map((entry) => entry.event_type)).toEqual(["accuse_start", "accuse_failed"]);
+    expect("graph_accusation_context" in context).toBe(false);
+  });
+
+  it("tells the judge which held clues clear whom, and which statements were taken back", () => {
+    expect(judgeContext(graph, FOUND)).toMatchObject({ cleared: [{ person: "mia", by: ["clue_dobbs_crash_time", "clue_thorne_mia_cake"] }], taken_back: [] });
+    // Mr. Thorne's measuring takes back that he never set foot in the greenhouse.
+    const measured = history([
+      { type: "search", spot: "the smashed pumpkin", notebook: { clue_boot_prints: "Saved: boot prints." } },
+      { type: "move", location: "thorne_garden" },
+      { type: "talk", character: "thorne", notebook: { thorne_never_set_foot: "Saved: never." } },
+      { type: "line", character: "thorne", opened: ["clue_thorne_measured"], notebook: { clue_thorne_measured: "Saved: measured it." } },
+    ]);
+    expect(judgeContext(graph, measured).taken_back).toEqual(["thorne_never_set_foot"]);
+  });
+
+  it("is the only role that may carry the case", async () => {
+    const { context } = await request(OPENED);
+    expect(() => assertRoleContextSafety("graph_ending", { ...context, role_name: "graph_ending" })).toThrow(/judge's case/);
+  });
+
+  it("holds the standard, and never lets the judge confirm or deny a name", async () => {
+    const { prompt } = await request(OPENED);
+    for (const rule of [
+      "proven when a fair adult would accept it",
+      "A right name earns nothing by itself",
+      "Never confirm or deny whether the name is right, before a ruling or in a ruling of not_proven",
+      "once you have probed at least once and more questions would not change your ruling, rule",
+      "a statement taken back proves nothing",
+      "when must_rule is true you must rule now",
+      "turns_left counts your answers left",
+      "never state a fact the notebook does not hold",
+    ]) expect(prompt).toContain(rule);
+  });
+
+  it.each(["greenhouse-prizewinner", "dragon-crown"])("records the judge's prompt and context on %s", async (file) => {
+    const caseGraph = load(file);
+    const first = Object.keys(caseGraph.clues).find((id) => caseGraph.clues[id].kind === "evidence")!;
+    const conversation = [
+      { sequence: 2, event_type: "search", actor: "system", narration: "…", payload: { clue_graph: { type: "search", notebook: { [first]: `Saved line for ${first}.` } } } },
+      { sequence: 3, event_type: "accuse_start", actor: "player", narration: "Who did it?", payload: { role: "accusation_start" } },
+    ];
+    const { prompt, context } = await buildRoleRequest({
+      game_id: "case", blueprint: buildClueGraphWorld(caseGraph), reading_age: 8, session: { ...session, current_location_id: caseGraph.opening.location },
+      role: "graph_judge", player_input: "I think it was someone with a reason.", conversation_history: conversation,
     } as Parameters<typeof buildRoleRequest>[0]);
-  }
+    await expect(JSON.stringify({ prompt, context }, null, 2)).toMatchFileSnapshot(`snapshots/narrator/graph_judge.${file}.json`);
+  });
+});
 
-  it.each([
-    ["the judge", "graph_accusation", undefined],
-    ["a failed accusation", "graph_accusation_round", "not_yet"],
-  ] as const)("gives %s only the clues held, as their saved lines, and nothing of the truth", async (_name, role, verdict) => {
-    const { prompt, context } = await request(role, verdict);
-    const given = context.graph_accusation_context!;
-    const visible = role === "graph_accusation" ? held : ["clue_welly_prints"];
-    expect(given.held.map((entry) => [entry.id, entry.text])).toEqual(visible.map((id) => [id, expect.stringMatching(/^Saved: /)]));
-    expect("ending" in given).toBe(false);
-    expect("verdict" in given).toBe(false);
-    // Only the accusation so far: the investigation's narration stays in the notebook.
-    expect(context.conversation_history.map((entry) => entry.event_type)).toEqual(["accuse_start"]);
-    const seen = `${prompt}\n${JSON.stringify(context)}`;
-    for (const secret of secrets) expect(seen, secret).not.toContain(secret);
-    expect(seen).not.toMatch(/"(truth|rule|culprit|timeline|motive)"/);
+describe("the mock judge", () => {
+  const context = (sofar: { accused?: string | null; cited?: string[]; moves?: GraphJudgeOutput["move"][] } = {}, mustRule = false) => ({
+    ...judgeContext(graph, FOUND),
+    so_far: { accused: sofar.accused ?? null, cited: sofar.cited ?? [], moves: sofar.moves ?? [] },
+    must_rule: mustRule,
   });
 
-  it("points a failure at a lead while nothing held supports the culprit", async () => {
-    const notYet = await request("graph_accusation_round", "not_yet");
-    expect(notYet.context.graph_accusation_context).toMatchObject({ reply: { kind: "missing", lead: expect.stringMatching(/^You have not talked to /) } });
+  it("asks who, then why, then probes once, and doubts once against less than a whole argument", () => {
+    expect(mockGraphJudge(context(), "Somebody did it.")).toMatchObject({ move: "clarify", accused_character_id: null });
+    expect(mockGraphJudge(context(), "It was Toby.")).toMatchObject({ move: "clarify", accused_character_id: "toby", cited_clue_ids: [] });
+    expect(mockGraphJudge(context(), "It was Toby: clue_welly_prints.")).toMatchObject({ move: "probe", cited_clue_ids: ["clue_welly_prints"] });
+    expect(mockGraphJudge(context({ accused: "toby", cited: ["clue_welly_prints"], moves: ["probe"] }), "He did.")).toMatchObject({ move: "doubt" });
+    // A whole argument on the culprit leaves nothing to doubt: it rules.
+    expect(mockGraphJudge(context({ accused: "toby", cited: WELLY_ROUTE, moves: ["probe"] }), "He did.")).toMatchObject({ move: "rule", ruling: "proven" });
   });
 
-  it("keeps a failure's lead however many actions the case has taken", async () => {
-    const late = await request("graph_accusation_round", "not_yet", 40);
-    expect(late.context.graph_accusation_context).toMatchObject({ reply: { kind: "missing", lead: expect.stringMatching(/^You have not talked to /) } });
-    expect(late.context).not.toHaveProperty("forced_by_timeout");
+  it("rules proven only on the culprit with a whole sufficient argument cited, else not proven with its hole", () => {
+    const after = { accused: "toby", moves: ["probe", "doubt"] as GraphJudgeOutput["move"][] };
+    expect(mockGraphJudge(context({ ...after, cited: WELLY_ROUTE }), "That is all.")).toMatchObject({ move: "rule", ruling: "proven", hole: null });
+    expect(mockGraphJudge(context({ ...after, cited: ["clue_welly_prints"] }), "That is all.")).toMatchObject({ move: "rule", ruling: "not_proven", hole: expect.any(String) });
+    expect(mockGraphJudge(context({ ...after, accused: "mia", cited: WELLY_ROUTE }), "That is all.")).toMatchObject({ ruling: "not_proven" });
   });
+
+  it("rules at once when it must", () => {
+    expect(mockGraphJudge(context({}, true), "Somebody did it.")).toMatchObject({ move: "rule", ruling: "not_proven" });
+  });
+});
+
+describe("the closing scene", () => {
+  const blueprint = buildClueGraphWorld(graph);
+  const session = { mode: "accuse" as const, current_location_id: "greenhouse", current_talk_character_id: null, action_count: 4 };
+  const request = (role: "graph_ending" | "graph_case_question", outcome: "win" | "lose" = "win", actionCount = session.action_count) =>
+    buildRoleRequest({
+      game_id: "case", blueprint, reading_age: 10, session: { ...session, action_count: actionCount }, role,
+      player_input: "It was Toby.", outcome, cited: ["clue_welly_prints"], conversation_history: OPENED,
+    } as Parameters<typeof buildRoleRequest>[0]);
 
   it("gives the closing scene the action count to say", async () => {
     const ending = await request("graph_ending", "win", 12);
@@ -211,30 +309,25 @@ describe("what the clue-graph accusation narrator is given", () => {
     expect(worded.narration).toContain("The case took 12 actions.");
   });
 
-  it("tells the closing scene of a win which clues showed it", () => {
-    const play = holding([...WELLY_ROUTE, "react_toby_trainers"]);
-    const showed = (context: ReturnType<typeof verdictContext>) => (context.ending?.outcome === "win" ? context.ending.showed_it : null);
-    // The trainers are held and cited but support nothing; only the welly prints showed it.
-    expect(showed(verdictContext(graph, play, "win", { accused: "toby", cited: ["clue_welly_prints", "react_toby_trainers"] }))).toEqual(["clue_welly_prints"]);
-    expect(showed(verdictContext(graph, holding(["toby_confession"]), "win"))).toEqual(["toby_confession"]);
+  it("tells the closing scene of a win the held clues the argument cited", () => {
+    const showed = (cited: string[]) => {
+      const { ending } = endingContext(graph, holding(WELLY_ROUTE), "win", cited);
+      return ending.outcome === "win" ? ending.showed_it : null;
+    };
+    expect(showed(["clue_welly_prints", "toby_confession"])).toEqual(["clue_welly_prints"]);
+    expect(confessionClues(graph)).toEqual(["toby_confession"]);
   });
 
   it("refuses an ending in any context but the closing scene's", async () => {
     const { context } = await request("graph_ending", "lose");
-    expect(() => assertRoleContextSafety("graph_accusation_round", { ...context, role_name: "graph_accusation_round" })).toThrow(/ending/);
+    expect(() => assertRoleContextSafety("graph_judge", { ...context, role_name: "graph_judge" })).toThrow(/ending/);
   });
 
   it("gives the closing scene of a win the culprit conclusion and the motive, not the timeline", async () => {
     const { role, context } = await request("graph_ending", "win");
     expect(role).toBe("graph_ending");
-    expect(context.role_name).toBe("graph_ending");
     expect(context.graph_accusation_context).toMatchObject({
-      ending: {
-        outcome: "win",
-        culprit: "Toby",
-        what_happened: graph.conclusions.culprit_toby.text,
-        motive: graph.truth.motive,
-      },
+      ending: { outcome: "win", culprit: "Toby", what_happened: graph.conclusions.culprit_toby.text, motive: graph.truth.motive },
     });
     expect(JSON.stringify(context)).not.toContain(graph.truth.timeline[0]);
   });
@@ -260,14 +353,13 @@ describe("what the clue-graph accusation narrator is given", () => {
       false_statements: file.false_statements,
     });
     expect(file.conclusions).not.toContain(graph.conclusions.culprit_toby.text);
-    expect(file.false_statements.length).toBeGreaterThan(0);
     expect(file.false_statements.every((entry) => entry.why.length > 0)).toBe(true);
     expect(() => assertRoleContextSafety("graph_ending", { ...context, role_name: "graph_ending" })).toThrow(/case file/);
   });
 
   it("reads a question with the closing scene and the questions before it, each with its words", async () => {
     const asked = [
-      ...found,
+      ...FOUND,
       { sequence: 90, event_type: "accuse_resolved", actor: "system", narration: "You solved it!", payload: { player_reasoning: "It was Toby." } },
       { sequence: 91, event_type: "case_question", actor: "player", narration: "He was scared.", payload: { player_input: "Why did Toby hide it?" } },
     ];
@@ -280,107 +372,37 @@ describe("what the clue-graph accusation narrator is given", () => {
   });
 });
 
-
-const STORIES = [
-  { file: "greenhouse-prizewinner", accused: "thorne", other: "mia", clear: ["clue_dobbs_crash_time", "clue_thorne_mia_cake"], cited: "clue_welly_prints", statement: "thorne_never_set_foot", speaker: "Mr. Thorne", unrelated: "clue_snapped_bench" },
-  { file: "dragon-crown", accused: "sam", other: "nina", clear: ["clue_pike_saw_nina", "clue_script_cards"], cited: "clue_gold_on_steps", statement: "sam_alibi_nina", speaker: "Sam", unrelated: "clue_signin_sheet" },
-];
-
-describe.each(STORIES)("failed accusation replies on $file", (story) => {
-  const caseGraph = validateClueGraph(JSON.parse(fs.readFileSync(`blueprints/clue-graph/${story.file}.json`, "utf8")));
-  const culprit = culpritOf(caseGraph).character;
-  const play = (held: string[], retracted: string[] = []): ClueGraphPlay => ({
-    ...startPlay(caseGraph), held, retracted,
-    lines: Object.fromEntries(held.map((id) => [id, `Saved line for ${id}.`])),
-  });
-  const reply = (held: string[], accused: string | null, cited: string[], retracted: string[] = []) =>
-    accusationReply(caseGraph, play(held, retracted), { accused, cited });
-
-  it("uses only held, live clearing support for a flaw, ahead of missing or alternative", () => {
-    const state = play([...story.clear, story.unrelated]);
-    expect(accusationReply(caseGraph, state, { accused: story.other, cited: [story.unrelated] })).toEqual({
-      kind: "flaw", cleared_by: notebook(caseGraph, state).filter((entry) => story.clear.includes(entry.id)),
-    });
-    expect(reply(story.clear, story.other, [])).toMatchObject({ kind: "flaw" });
-    expect(reply(story.clear, story.other, [], [story.clear[0]]).kind).toBe(CLARIFY);
-  });
-
-  it("explains a cited retraction, with its speaker, ahead of other replies", () => {
-    const state = play([...story.clear, story.cited, story.statement], [story.statement]);
-    expect(accusationReply(caseGraph, state, { accused: story.accused, cited: [story.statement, story.cited] })).toEqual({
-      kind: "flaw", retracted: [{ statement: notebook(caseGraph, state).at(-1), taken_back_by: story.speaker }],
-    });
-    // Merely holding a retraction is not a flaw in an accusation that does not cite it.
-    expect(reply([story.statement], culprit, [], [story.statement]).kind).toBe(CLARIFY);
-  });
-
-  it("names only graph-linked alternatives, excluding the accused and culprit", () => {
-    expect(reply([story.cited], story.accused, [story.cited])).toEqual({
-      kind: "alternative", people: [{ id: story.other, name: caseGraph.characters[story.other].name }],
-      lead: expect.any(String),
-    });
-    // Even explicit links cannot admit the accused or the culprit as an alternative.
-    const linked = structuredClone(caseGraph);
-    linked.conclusions.extra_accused = { text: "Private", clears: story.accused, rule: { all: [story.cited, story.unrelated] } };
-    linked.conclusions.extra_culprit = { text: "Private", clears: culprit, rule: { all: [story.cited, story.unrelated] } };
-    const culpritRule = linked.conclusions[culpritOf(linked).conclusion];
-    culpritRule.rule = { any: [culpritRule.rule, { all: [story.cited, "extra_accused", "extra_culprit"] }] };
-    expect(accusationReply(linked, play([story.cited]), { accused: story.accused, cited: [story.cited] })).toMatchObject({
-      kind: "alternative", people: [{ id: story.other, name: caseGraph.characters[story.other].name }],
-    });
-  });
-
-  it("asks who, before anything else, and what shows it, when nothing stands against the name", () => {
-    expect(reply([story.cited], null, [story.cited])).toEqual({ kind: CLARIFY, need: "who" });
-    expect(reply([...story.clear, story.cited], null, [])).toEqual({ kind: CLARIFY, need: "who" });
-    expect(reply([story.cited], story.accused, [])).toEqual({ kind: CLARIFY, need: "why" });
-    expect(reply([], culprit, [])).toEqual(reply([], story.accused, []));
-    expect(reply([], story.accused, [story.cited])).toEqual({ kind: CLARIFY, need: "why" });
-  });
-
-  it("falls to missing when no alternative remains", () => {
-    expect(reply([story.cited], story.other, [story.cited]).kind).toBe("missing");
-    expect(reply([story.unrelated], story.accused, [story.unrelated]).kind).toBe("missing");
-    expect(reply([...story.clear, story.cited], story.accused, [story.cited]).kind).toBe("missing");
-  });
-
-  it("asks for a broad missing fact, identically for unsupported right and wrong names", () => {
-    const right = reply([story.unrelated], culprit, [story.unrelated]);
-    expect(right).toEqual(reply([story.unrelated], story.accused, [story.unrelated]));
-    expect(right).toEqual({ kind: "missing", fact_kind: "something you can see or touch that links someone to what happened", lead: expect.any(String) });
-    expect(JSON.stringify(right)).not.toContain(caseGraph.characters[culprit].name);
-  });
-
-  const scenarios = () => [
-    { name: "cleared", state: play(story.clear), accused: story.other, cited: [] },
-    { name: "retracted", state: play([story.statement], [story.statement]), accused: story.accused, cited: [story.statement] },
-    { name: "alternative", state: play([story.cited]), accused: story.accused, cited: [story.cited] },
-    { name: "missing", state: play([story.unrelated]), accused: culprit, cited: [story.unrelated] },
-    { name: "clarify", state: play([]), accused: culprit, cited: [] },
+describe("the checklist the judge replaced", () => {
+  // Spelled in pieces, so this test does not name them itself.
+  const GONE = [
+    ["ROUNDS", "PER", "ACCUSATION"].join("_"),
+    ["rounds", "Heard"].join(""),
+    ["closes", "Accusation"].join(""),
+    ["function", "proves("].join(" "),
+    ["supporting", "Clues"].join(""),
+    ["accusation", "Reply"].join(""),
+    ["missing", "Reply"].join(""),
+    ["missing", "OnRoute"].join(""),
+    ["accusation", "Routes"].join(""),
+    ["alternative", "People"].join(""),
+    ["question", "Lead"].join(""),
+    ["REPLY", "KINDS"].join("_"),
+    ["GRAPH", "ACCUSATION", "PROMPT"].join("_"),
+    ["GRAPH", "ACCUSATION", "ROUND", "PROMPT"].join("_"),
+    ["reply", "kind"].join("_"),
+    // The two retired roles, as names: `graph_accusation_context` stays, for the closing scene.
+    ["graph", "accusation", "round"].join("_"),
+    `"${["graph", "accusation"].join("_")}"`,
+    `\`${["graph", "accusation"].join("_")}\``,
   ];
 
-  it("records each reply's narrator prompt and minimal context, and the mock words its items", async () => {
-    const provider = createAIProviderFromProfile({ provider: "mock", model: "mock" });
-    for (const scenario of scenarios()) {
-      const context = verdictContext(caseGraph, scenario.state, "not_yet", { cited: scenario.cited, accused: scenario.accused });
-      expect(context.people).toEqual([{ id: scenario.accused, name: caseGraph.characters[scenario.accused].name }]);
-      expect(context.held.map((entry) => entry.id)).toEqual(scenario.cited);
-      expect(Object.keys(context).sort()).toEqual(["accused", "closing", "held", "people", "reply"]);
-      expect(JSON.stringify(context)).not.toMatch(/"(truth|rule|culprit|verdict|timeline|motive)"/);
-      for (const clue of Object.values(caseGraph.clues)) expect(JSON.stringify(context)).not.toContain(clue.fact);
-      const prompt = (await loadPromptTemplate("graph_accusation_round", 8)).replace("{{player_input}}", "My case.");
-      await expect(JSON.stringify({ prompt, context }, null, 2)).toMatchFileSnapshot(`snapshots/narrator/${story.file}.reply-${scenario.name}.json`);
-      const output = await provider.generateRoleOutput({ role: "graph_accusation_round", prompt, context: { graph_accusation_context: context }, parse: parseGraphAccusationRoundOutput });
-      const material = context.reply!;
-      if (material.kind === "flaw" && "cleared_by" in material)
-        for (const clue of material.cleared_by) expect(output.narration).toContain(clue.text);
-      if (material.kind === "flaw" && "retracted" in material)
-        for (const clue of material.retracted) { expect(output.narration).toContain(clue.statement.text); expect(output.narration).toContain(clue.taken_back_by); }
-      if (material.kind === "alternative")
-        for (const person of material.people) expect(output.narration).toContain(person.name);
-      if (material.kind === "missing") expect(output.narration).toContain(material.fact_kind);
-      if ("lead" in material && material.lead) expect(output.narration).toContain(material.lead);
-      expect(output.narration).toMatch(/\?$/);
-    }
+  it("is gone from the repo, but for the diary", () => {
+    const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean)
+      .filter((file) => file !== "docs/diary.md" && fs.existsSync(file) && !/\.(png|jpe?g|webp|gif|ico|woff2?)$/.test(file));
+    const found = files.flatMap((file) => {
+      const text = fs.readFileSync(file, "utf8");
+      return GONE.filter((name) => text.includes(name)).map((name) => `${file}: ${name}`);
+    });
+    expect(found).toEqual([]);
   });
 });

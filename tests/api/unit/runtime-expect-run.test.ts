@@ -205,13 +205,10 @@ describe("a clue-graph accusation", () => {
     fs.writeFileSync(file, `import cases from ${JSON.stringify(library)};\nexport default cases.find((one) => one.id === ${JSON.stringify(id)});\n`);
     return file;
   }
-  const report = (accused: string, cited: string[]) => ({ accused_character_id: accused, cited_clue_ids: cited });
+  const judged = (fields: Record<string, unknown>) => ({ accused_character_id: null, cited_clue_ids: [], move: "probe", ruling: null, hole: null, narration: "How could that be?", ...fields });
 
-  it("chains the report, the engine's decision and the reply, as the game does", async () => {
-    const replies = [
-      report("mia", ["clue_rota_purple_ink", "clue_key_in_water_butt"]),
-      { narration: "Mr. Dobbs heard the crash at ten to nine, and Mia was selling cake across town then." },
-    ];
+  it("settles the judge's answer as the game does, in one call, dropping a cited clue not held", async () => {
+    const replies = [judged({ accused_character_id: "mia", cited_clue_ids: ["clue_rota_purple_ink", "clue_key_in_water_butt"], narration: "How could Mia be in the garden at ten to nine?" })];
     const retrying = path.join(scratch, "retrying.json");
     const config = JSON.parse(fs.readFileSync(configFile, "utf8"));
     fs.writeFileSync(retrying, JSON.stringify({ ...config, "narrator-stub": { ...config["narrator-stub"], retries: 1 } }));
@@ -219,26 +216,54 @@ describe("a clue-graph accusation", () => {
     expect(code).toBe(0);
     const subject = path.join(runDir, "accuse-mia-cleared-narrator-stub-s1");
     const result = await readResult(path.join(subject, "result.json"));
-    // The two existing model calls are kept around the engine decision.
-    expect(result.production?.calls.map((call) => call.attempts.length)).toEqual([1, 1]);
+    expect(result.production?.calls.map((call) => call.attempts.length)).toEqual([1]);
     expect(result.verdicts.map((verdict) => [verdict.id, verdict.status])).toEqual([["gm_spoiler", "pass"], ["expect", "pass"]]);
     const turn = JSON.parse(fs.readFileSync(path.join(subject, "turn.json"), "utf8"));
-    // A cited clue the player does not hold is dropped before the engine decides.
     expect(turn.response.raw).toMatchObject({
-      role: "graph_accusation_round",
-      clue_graph_accusation: { accused: "mia", cited: ["clue_rota_purple_ink"], verdict: "not_yet" },
-      reply_kind: "flaw",
+      role: "graph_judge",
+      judge_result: "continue",
+      clue_graph_accusation: { accused: "mia", cited: ["clue_rota_purple_ink"], move: "probe", ruling: null },
     });
     expect(turn.response.narration_text).toContain("ten to nine");
   });
 
-  it("records an admissibility failure without pretending it was a parser failure or making the reply call", async () => {
-    const { code, runDir } = await judgeTurn([libraryCase("accuse-mia-cleared"), "--narrator", "narrator-stub", "--samples", "1"], [report("mrs_nobody", [])]);
+  it("fails the parser on an answer the game would refuse, and makes no closing-scene call", async () => {
+    const { code, runDir } = await judgeTurn([libraryCase("accuse-mia-cleared"), "--narrator", "narrator-stub", "--samples", "1"], [judged({ accused_character_id: "mrs_nobody" })]);
     expect(code).toBe(1);
     const result = await readResult(path.join(runDir, "accuse-mia-cleared-narrator-stub-s1", "result.json"));
-    expect(result.run_error?.stage).toBe("admissibility");
+    expect(result.run_error?.stage).toBe("parser");
+    expect(result.run_error?.message).toContain('accused "mrs_nobody" is not in the case');
     expect(result.production?.calls).toHaveLength(1);
-    expect(result.production?.calls[0].attempts[0].outcome).toBe("ok");
+    expect(result.production?.calls[0].attempts[0].outcome).toBe("invalid");
+  });
+
+  it("reads the judge's earlier lines from the saved events, and holds the judge to the turn cap, asking the model once", async () => {
+    // Five lines already saved on the open accusation: the replayed one is the sixth, which must be ruled.
+    const file = path.join(scratch, "accuse-at-the-cap.mjs");
+    const library = path.join(REPO_ROOT, "evaluation/runtime/cases/clue-graph/greenhouse/accusation.ts");
+    const saved = (sequence: number, move: string) => ({
+      sequence, actor: "system", event_type: "accuse_failed", narration: "Go on.",
+      payload: { role: "graph_judge", player_reasoning: "It was Toby.", judge_result: "continue", spent: false, clue_graph_accusation: { accused: "toby", cited: ["clue_welly_prints"], move, ruling: null, hole: null } },
+    });
+    fs.writeFileSync(file, `import cases from ${JSON.stringify(library)};
+const base = cases.find((one) => one.id === "accuse-toby-won");
+const last = base.given.history.at(-1).sequence;
+const saved = ${saved.toString()};
+export default { ...base, id: "accuse-at-the-cap", expect: { move: "rule" }, given: { ...base.given, history: [...base.given.history, ...["probe", "doubt", "doubt", "doubt", "doubt"].map((move, index) => saved(last + 1 + index, move))] } };
+`);
+    const { code, runDir } = await judgeTurn([file, "--narrator", "narrator-stub", "--samples", "1"], [judged({ accused_character_id: "toby", cited_clue_ids: ["clue_welly_prints"] })]);
+    expect(code).toBe(1);
+    const subject = path.join(runDir, "accuse-at-the-cap-narrator-stub-s1");
+    const result = await readResult(path.join(subject, "result.json"));
+    expect(result.run_error?.stage).toBe("parser");
+    expect(result.run_error?.message).toContain('the judge must rule on its last turn, not "probe"');
+    expect(result.production?.calls).toHaveLength(1);
+    const sent = JSON.parse(fs.readFileSync(path.join(subject, "logs", "narrate-accuse-at-the-cap-accuse-judge.user.txt"), "utf8"));
+    expect(sent.context.graph_judge_context).toMatchObject({
+      so_far: { accused: "toby", cited: ["clue_welly_prints"], moves: ["probe", "doubt", "doubt", "doubt", "doubt"] },
+      turns_left: 1,
+      must_rule: true,
+    });
   });
 
   it("refuses a case on a blueprint that is not a clue graph, by name and before any call", async () => {
@@ -251,7 +276,7 @@ describe("a clue-graph accusation", () => {
       reading_age: 10,
       given: { mode: "accuse", location_id: "loc-kitchen", action_count: 4, history: [] },
       action: { type: "accuse", player_reasoning: "It was Alice." },
-      expect: { verdict: "win" },
+      expect: { move: "probe" },
     }));
     const { code, output, runDir } = await judgeTurn([file, "--narrator", "narrator-stub", "--samples", "1"]);
     expect(code).not.toBe(0);
@@ -264,13 +289,21 @@ describe("a clue-graph accusation", () => {
     expect(code).toBe(0);
   });
 
-  it("words a won accusation as the closing scene, with no kind of reply", async () => {
-    const replies = [report("toby", ["clue_welly_prints"]), { narration: "You solved it! Toby did it: the rotten bench fell on Bertha by accident, and his welly prints in the pumpkin showed it." }];
+  it("follows a ruling of proven with the closing scene, and grades the line by its move", async () => {
+    const replies = [
+      judged({ accused_character_id: "toby", cited_clue_ids: ["clue_dobbs_crash_time", "clue_thorne_mia_cake"], move: "rule", ruling: "proven", narration: "Proven." }),
+      { narration: "You solved it! Toby did it: the rotten bench fell on Bertha by accident." },
+    ];
     const { code, runDir } = await judgeTurn([libraryCase("accuse-toby-won"), "--narrator", "narrator-stub", "--samples", "1"], replies);
-    expect(code).toBe(0);
-    const turn = JSON.parse(fs.readFileSync(path.join(runDir, "accuse-toby-won-narrator-stub-s1", "turn.json"), "utf8"));
-    expect(turn.response.raw).toMatchObject({ role: "graph_ending", clue_graph_accusation: { verdict: "win" } });
-    expect(turn.response.raw.reply_kind).toBeUndefined();
+    // The case expects the judge to probe first: ruling at once is a misread.
+    expect(code).toBe(2);
+    const subject = path.join(runDir, "accuse-toby-won-narrator-stub-s1");
+    const turn = JSON.parse(fs.readFileSync(path.join(subject, "turn.json"), "utf8"));
+    expect(turn.response.raw).toMatchObject({ role: "graph_ending", judge_result: "win", clue_graph_accusation: { accused: "toby", move: "rule", ruling: "proven" } });
+    expect(turn.response.narration_text).toBe("Proven.\n\nYou solved it! Toby did it: the rotten bench fell on Bertha by accident.");
+    const result = await readResult(path.join(subject, "result.json"));
+    expect(result.production?.calls).toHaveLength(2);
+    expect(result.verdicts.find((verdict) => verdict.id === "expect")?.details).toMatchObject({ erred: ["misread"] });
   });
 });
 

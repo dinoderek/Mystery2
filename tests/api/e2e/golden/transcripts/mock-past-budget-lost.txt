@@ -23,20 +23,26 @@ steps
   18  "accuse Bob took it"  mode=accuse actions=12
   19  "Bob took it"  mode=accuse actions=12
   20  "Bob took it"  mode=accuse actions=12
-  21  "Bob took it"  mode=explore actions=12
-  22  "accuse Bob took it"  mode=accuse actions=12
-  23  "Bob took it"  mode=accuse actions=12
-  24  "Bob took it"  mode=accuse actions=12
-  25  "Bob took it"  mode=explore actions=12
-  26  "accuse Bob took it"  mode=accuse actions=12
+  21  "Bob took it"  mode=accuse actions=12
+  22  "Bob took it"  mode=accuse actions=12
+  23  "Bob took it"  mode=explore actions=12
+  24  "accuse Bob took it"  mode=accuse actions=12
+  25  "Bob took it"  mode=accuse actions=12
+  26  "Bob took it"  mode=accuse actions=12
   27  "Bob took it"  mode=accuse actions=12
   28  "Bob took it"  mode=accuse actions=12
-  29  "Bob took it"  mode=ended actions=12 result=lose
+  29  "Bob took it"  mode=explore actions=12
+  30  "accuse Bob took it"  mode=accuse actions=12
+  31  "Bob took it"  mode=accuse actions=12
+  32  "Bob took it"  mode=accuse actions=12
+  33  "Bob took it"  mode=accuse actions=12
+  34  "Bob took it"  mode=accuse actions=12
+  35  "Bob took it"  mode=ended actions=12 result=lose
 
 pages
   page 0 opening "Mock Case"
     step 0 | Narrator (narrator): "[Mock] The cookies vanished from the kitchen at noon. Alice baked the cookies this morning. Bob is a weekend guest who spent the morning in the living room."
-    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge has weighed your case, and it is free. Type \"help\" to see what else you can do."
+    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge asks how it was done, and it is free. Type \"help\" to see what else you can do."
   page 1 location "Kitchen"
     step 1 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
   page 2 location "Living Room"
@@ -81,44 +87,63 @@ pages
     step 14 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
     step 16 | You (investigator): "I do not know"
     step 16 | Narrator (narrator): "[Mock] Who do you accuse?"
-    step 16 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 16 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
     step 17 | You (investigator): "never mind"
     step 17 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
   page 15 accusation "The accusation"
     step 18 | You (investigator): "accuse Bob took it"
     step 18 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 18 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 18 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
     step 19 | You (investigator): "Bob took it"
     step 19 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 19 | System (system): "You have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 19 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
     step 20 | You (investigator): "Bob took it"
     step 20 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 20 | System (system): "You have 3 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 20 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
     step 21 | You (investigator): "Bob took it"
-    step 21 | Narrator (narrator): "[Mock] I have heard this accusation out: it stays unproven for now."
-    step 21 | System (system): "That accusation is used up. You have 2 accusations left. Back to investigating."
-  page 16 accusation "The accusation"
-    step 22 | You (investigator): "accuse Bob took it"
+    step 21 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 21 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
+    step 22 | You (investigator): "Bob took it"
     step 22 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 22 | System (system): "You have 2 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 22 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
     step 23 | You (investigator): "Bob took it"
-    step 23 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 23 | System (system): "You have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
-    step 24 | You (investigator): "Bob took it"
+    step 23 | Narrator (narrator): "[Mock] Not proven. Nothing you cited shows it was this person and no one else."
+    step 23 | System (system): "That accusation is used up. You have 2 accusations left. Back to investigating."
+  page 16 accusation "The accusation"
+    step 24 | You (investigator): "accuse Bob took it"
     step 24 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 24 | System (system): "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 24 | System (system): "You have 2 accusations left. Type \"back\" to go back: that is free."
     step 25 | You (investigator): "Bob took it"
-    step 25 | Narrator (narrator): "[Mock] I have heard this accusation out: it stays unproven for now."
-    step 25 | System (system): "That accusation is used up. You have 1 accusation left. Back to investigating."
-  page 17 accusation "The accusation"
-    step 26 | You (investigator): "accuse Bob took it"
+    step 25 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 25 | System (system): "You have 2 accusations left. Type \"back\" to go back: that is free."
+    step 26 | You (investigator): "Bob took it"
     step 26 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 26 | System (system): "You have 1 accusation left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 26 | System (system): "You have 2 accusations left. Type \"back\" to go back: that is free."
     step 27 | You (investigator): "Bob took it"
     step 27 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 27 | System (system): "You have 1 accusation left. The judge hears 2 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 27 | System (system): "You have 2 accusations left. Type \"back\" to go back: that is free."
     step 28 | You (investigator): "Bob took it"
     step 28 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 28 | System (system): "You have 1 accusation left. The judge hears 1 more answer on this accusation. Type \"back\" to go back: that is free."
+    step 28 | System (system): "You have 2 accusations left. Type \"back\" to go back: that is free."
     step 29 | You (investigator): "Bob took it"
-    step 29 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. The case took 12 actions. Try it again from New game."
+    step 29 | Narrator (narrator): "[Mock] Not proven. Nothing you cited shows it was this person and no one else."
+    step 29 | System (system): "That accusation is used up. You have 1 accusation left. Back to investigating."
+  page 17 accusation "The accusation"
+    step 30 | You (investigator): "accuse Bob took it"
+    step 30 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 30 | System (system): "You have 1 accusation left. Type \"back\" to go back: that is free."
+    step 31 | You (investigator): "Bob took it"
+    step 31 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 31 | System (system): "You have 1 accusation left. Type \"back\" to go back: that is free."
+    step 32 | You (investigator): "Bob took it"
+    step 32 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 32 | System (system): "You have 1 accusation left. Type \"back\" to go back: that is free."
+    step 33 | You (investigator): "Bob took it"
+    step 33 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 33 | System (system): "You have 1 accusation left. Type \"back\" to go back: that is free."
+    step 34 | You (investigator): "Bob took it"
+    step 34 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 34 | System (system): "You have 1 accusation left. Type \"back\" to go back: that is free."
+    step 35 | You (investigator): "Bob took it"
+    step 35 | Narrator (narrator): "[Mock] Not proven. Nothing you cited shows it was this person and no one else."
+    step 35 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. The case took 12 actions. Try it again from New game."

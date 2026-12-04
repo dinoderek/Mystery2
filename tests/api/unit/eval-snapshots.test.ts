@@ -67,8 +67,7 @@ const PROMPT_IDS = [
   ...PERSONAS.map((persona) => `investigator.${persona}`),
   ...GM_JUDGES.flatMap((id) => [`trace-clue-graph.${id}`, `runtime-clue-graph.${id}`]),
   "runtime-clue-graph-accusation.gm_spoiler",
-  "runtime-clue-graph-accusation.report",
-  "runtime-clue-graph-accusation.reply",
+  "runtime-clue-graph-accusation.judge",
   ...CASE_JUDGES.map((id) => `blueprint.${id}`),
 ];
 const VERDICT_NAMES = [
@@ -325,10 +324,10 @@ async function runClueGraphHarnesses(answersFile: string) {
 }
 
 /**
- * One failed accusation from the greenhouse case library, chained on the stub
- * narrator (report, engine decision, reply) and graded: the spoiler judge reads
- * the reply as a failed accusation's, and the grade says how the canned report
- * misread the line.
+ * One line of an accusation from the greenhouse case library, answered by the
+ * stub judge and settled by the engine, then graded: the spoiler judge reads
+ * it as a line of an open accusation, and the grade says how the canned
+ * answer misread the line.
  */
 async function runClueGraphAccusation(answersFile: string) {
   const dir = path.join(scratch, "clue-graph-accusation");
@@ -347,7 +346,7 @@ async function runClueGraphAccusation(answersFile: string) {
     [caseFile, "--narrator", "narrator-stub", "--samples", "1", "--config", config, "--output-root", outputRoot],
     { root: REPO_ROOT, out: (text) => output.push(text), err: (text) => output.push(text), env: {} },
   );
-  // The canned report names nobody, so the engine words what is missing, not the flaw the case expects.
+  // The canned answer asks who, where the case expects the judge to probe.
   if (code !== 2) throw new Error(`judge turn exited ${code}:\n${output.join("\n")}`);
   const [resultFile] = findFiles(outputRoot, "result.json");
   const result = JSON.parse(fs.readFileSync(resultFile, "utf8"));
@@ -355,16 +354,14 @@ async function runClueGraphAccusation(answersFile: string) {
   verdicts.set("runtime-clue-graph-accusation", {
     case_id: turn.case_id,
     narration: turn.response.narration_text,
-    decided: { role: turn.response.raw.role, accusation: turn.response.raw.clue_graph_accusation, reply_kind: turn.response.raw.reply_kind },
+    decided: { role: turn.response.raw.role, accusation: turn.response.raw.clue_graph_accusation, judge_result: turn.response.raw.judge_result },
     narrator_calls: result.production.calls.length,
     verdicts: result.verdicts.map((verdict: Json) => ({ id: verdict.id, status: verdict.status, details: verdict.id === "expect" ? verdict.details : undefined })),
     summary: result.summary,
   });
   prompts.set("runtime-clue-graph-accusation.gm_spoiler", capturedPrompt("runtime.gm_spoiler", "captured-graph-accusation"));
   const logs = path.relative(scratch, path.join(path.dirname(resultFile), "logs"));
-  for (const stage of ["report", "reply"]) {
-    prompts.set(`runtime-clue-graph-accusation.${stage}`, capturedPrompt(`narrate-${turn.case_id}-accuse-${stage}`, logs));
-  }
+  prompts.set("runtime-clue-graph-accusation.judge", capturedPrompt(`narrate-${turn.case_id}-accuse-judge`, logs));
 }
 
 /**

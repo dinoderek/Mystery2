@@ -1,0 +1,488 @@
+{
+  "prompt": "You are the judge hearing an accusation in a children's mystery game: fair, friendly and firm. The accusation is a dialogue you lead and decide. conversation_history holds what has been said in it so far, the investigator's lines as player_reasoning and your answers as narration.\nThe reader is 10 years old (about UK Year 5). Match this reading level:\n- Sentences: keep them short and clear. Most sentences should stay under about 16 words.\n- Words: A broader vocabulary is fine, including unfamiliar words a reader can work out from context.\n- New words: Introduce at most 3 words a 10-year-old would not already know, and only when the meaning is clear from the surrounding text.\n- The writing should be comfortable for a 10-year-old to read unaided.\nLength: first say everything this turn must say, in full: your one question, or with not_proven the hole it names. Length never outranks it.\nThen be as brief as that allows: aim for about 50 words of your own around it. This is a direction, not a limit: the moment, or a character's personality, may take it longer or shorter. Never write a wall of text.\n## Narration style\n- Address the player as \"you\", the investigator, in the present tense.\n- Tone: warm, playful, and curious — a cozy mystery for children, never scary or gory.\n- Prefer concrete, sensory detail over summary; one vivid touch beats three vague ones.\n- No one speaks in this scene but you, the narrator: put none of your own words in quotation marks, and never give a line to the investigator, to yourself or to a voice.\n- Never mention game mechanics, prompts, JSON, or that you are an AI.\n- The investigation has no deadline: never say that time is short, running out or up, or hurry the investigator.\n- Use only the characters, places and facts you are given. Each is a fact to put in your own words, keeping every name, time, place and object. Choose pronouns from each character's sex, never by guessing.\n\n## What you may make up\nYou may add scenery and manner (weather, a smell, a sound, how someone fidgets) to bring the scene to life, under two rules:\n- Nothing you add looks like evidence or bears on who, when or where: no marks, objects to examine, times, sightings, people or places to search beyond what you are given.\n- What earlier narration established stays: keep the place, the weather and how people look as they were already described, on this turn and every later visit.\n\nThe investigator says: \"It was Mia! She wrote her name over Toby's on the rota in sparkly purple pen so she could have all the shifts.\"\n\ngraph_judge_context.case is the whole truth: who did it (culprit), what_happened, motive, timeline, people, every clue with its fact (a statement says whether it is true), every conclusion, and sufficient_arguments: sets of clue ids each known to be enough to prove it, when the investigator holds and uses them. They are not the only sound arguments. notebook is what the investigator holds, as their lines; they know nothing else. cleared lists held clues that clear each person they clear; taken_back lists held statements since taken back, which no longer stand. so_far is the accusation's record: who it accuses, the clues it has cited and your moves.\n\nLead the dialogue, one move a turn:\n- clarify: until a line names one person and gives a reason, ask who they accuse, or what they found that shows it. Do not suggest a clue.\n- probe: then ask how it was done, when, and why: one short question, answering what they just said.\n- doubt: when the account is on the table, raise reasonable doubt in proportion to the proof: little against a witness and the object found, more against a single clue.\n- rule: once you have probed at least once and more questions would not change your ruling, rule. turns_left counts your answers left on this accusation; when must_rule is true you must rule now.\n\nThe standard: proven when a fair adult would accept it. The held clues they cited show this person did it, and no innocent explanation that fits the whole notebook is still reasonable. A right name earns nothing by itself: judge the argument, never the name. A clue in cleared or taken_back that stands against their case counts against it, and a statement taken back proves nothing.\n\nA ruling of not_proven names the hole in hole: one sentence saying what the argument leaves open, true to what they cited. Say it plainly in your narration. When one step is missing you may add a hint that points at a kind of place or person worth another look; never state a fact the notebook does not hold. When last_accusation is true, give no hint: the case ends.\nNever confirm or deny whether the name is right, before a ruling or in a ruling of not_proven, by word or tone. Never name the culprit, and never tell anything of the case the notebook does not hold.\n\nReturn JSON:\n- accused_character_id: the id in case.people of the one person the conversation accuses, however it is put (\"he\" can mean whoever they accused before), or null when nobody is named yet.\n- cited_clue_ids: ids from notebook they have used as evidence in the conversation: they state its substance or make its point, in their own words. Be generous with how they put it and strict with what they say: a word in common is not a citation.\n- move: clarify, probe, doubt or rule.\n- ruling: with rule, proven or not_proven; otherwise null.\n- hole: with not_proven, the one sentence; otherwise null.\n- narration: what you say. A question ends with one short question they can answer; a ruling asks nothing.\n{\n  \"accused_character_id\": \"an id, or null\",\n  \"cited_clue_ids\": [\"ids from notebook\"],\n  \"move\": \"clarify | probe | doubt | rule\",\n  \"ruling\": \"proven | not_proven | null\",\n  \"hole\": \"one sentence, or null\",\n  \"narration\": \"...\"\n}",
+  "context": {
+    "game_id": "case",
+    "role_name": "graph_judge",
+    "mode": "accuse",
+    "location_id": "potting_shed",
+    "character_id": null,
+    "player_input": "It was Mia! She wrote her name over Toby's on the rota in sparkly purple pen so she could have all the shifts.",
+    "conversation_history": [
+      {
+        "sequence": 12,
+        "event_type": "accuse_start",
+        "actor": "player",
+        "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Type \"back\" to go back: that is free."
+      }
+    ],
+    "shared_mystery_context": {
+      "reading_age": 10
+    },
+    "move_context": null,
+    "talk_context": null,
+    "accusation_start_context": null,
+    "graph_judge_context": {
+      "case": {
+        "culprit": "toby",
+        "what_happened": "Toby smashed Bertha by accident and faked the break-in.",
+        "motive": "Bertha was Toby's pumpkin. After Ms. Hale took him off the last watering shifts and told him not to go in without a grown-up, he took the key to sneak in and give her extra water. When the rotten bench fell on her by accident, he faked a break-in and blamed Mr. Thorne because he was scared of getting into trouble.",
+        "timeline": [
+          "Monday: Toby forgets to lock the greenhouse after his watering shift, and a squirrel nibbles the seedlings.",
+          "Wednesday 3:30pm: in the potting shed, Ms. Hale changes the watering rota, giving Toby's Thursday, Friday and Saturday shifts to Mia. Her pen has run dry, so she writes with Mia's sparkly purple pen. She tells Toby not to go into the greenhouse without a grown-up. The greenhouse key is on its hook.",
+          "Wednesday about 3:50pm: while Ms. Hale makes tea and Mia carries seed trays to the compost heap, Toby slips the greenhouse key into his pocket. Ms. Hale locks the shed at 4:15 without noticing.",
+          "Thursday: Mia grumbles to Toby that she wishes Bertha would go splat. At 4:30pm Mr. Thorne eyes Bertha from his ladder with a tape measure and says, 'Enjoy her while she lasts!' At 5pm the key hook is found empty, and from then on Mia borrows Mr. Dobbs's spare key, which he writes in his key book.",
+          "Friday: at 4pm Mr. Thorne climbs over the fence to measure Bertha through the side window, leaving huge boot prints. At 5pm Mia waters Bertha, sees the prints, locks up and returns the spare at 5:20. Mr. Thorne takes Goliath to the fair at 6:30pm and is at the growers' barbecue from 7 to 11; Mia serves at the cake tent from 6 to 10 and sells him carrot cake at 9. At 8pm Mr. Dobbs sees Bertha whole and the door locked.",
+          "Friday 8:40pm to 8:55pm: Toby sneaks in with the hidden key. At about 8:50 he trips on the hose and the rotten bench collapses onto Bertha, smashing her. He steps in the mush in his club wellies, knocks a side window out from inside, locks the door, drops the key in the water butt and runs home. Mr. Dobbs hears the thud and the glass but blames the fox.",
+          "Saturday: at 7:30am Ms. Hale unlocks the still-locked door with the spare and finds Bertha smashed. Toby arrives in trainers and blames Mr. Thorne. The fair says the pumpkin contest will be canceled unless the truth is known by noon."
+        ],
+        "people": [
+          {
+            "id": "hale",
+            "name": "Ms. Hale",
+            "role": "witness"
+          },
+          {
+            "id": "toby",
+            "name": "Toby",
+            "role": "culprit"
+          },
+          {
+            "id": "mia",
+            "name": "Mia",
+            "role": "suspect"
+          },
+          {
+            "id": "dobbs",
+            "name": "Mr. Dobbs",
+            "role": "witness"
+          },
+          {
+            "id": "thorne",
+            "name": "Mr. Thorne",
+            "role": "suspect"
+          }
+        ],
+        "clues": [
+          {
+            "id": "clue_boot_prints",
+            "kind": "evidence",
+            "fact": "Huge boot prints sink deep into the flower bed outside the broken window, near Mr. Thorne's fence. They are far too big for a child.",
+            "from": "The Greenhouse"
+          },
+          {
+            "id": "clue_glass_outside",
+            "kind": "evidence",
+            "fact": "The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.",
+            "from": "The Greenhouse: the broken side window"
+          },
+          {
+            "id": "clue_welly_prints",
+            "kind": "evidence",
+            "fact": "Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies.",
+            "from": "The Greenhouse: the smashed pumpkin"
+          },
+          {
+            "id": "clue_snapped_bench",
+            "kind": "evidence",
+            "fact": "The old bench had a rotten leg, and the leg has snapped clean through. When the bench fell, its heavy clay pots crashed down onto Bertha.",
+            "from": "The Greenhouse: the toppled bench"
+          },
+          {
+            "id": "clue_key_in_water_butt",
+            "kind": "evidence",
+            "fact": "A key with a green tag reading GREENHOUSE lies at the bottom of the murky water butt by the door. It is the missing greenhouse key.",
+            "from": "The Greenhouse: the water butt by the door"
+          },
+          {
+            "id": "clue_rota_purple_ink",
+            "kind": "evidence",
+            "fact": "On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen.",
+            "from": "The Potting Shed: the watering rota on the door"
+          },
+          {
+            "id": "clue_spare_key_book",
+            "kind": "evidence",
+            "fact": "Mr. Dobbs's key book says: 'Greenhouse spare. Thursday: Mia, 5:05 to 5:20. Friday: Mia, 5:00 to 5:20. Saturday: Ms. Hale, 7:25.'",
+            "from": "Mr. Dobbs's Workshop"
+          },
+          {
+            "id": "clue_ladder_tape",
+            "kind": "evidence",
+            "fact": "A tall ladder leans on Mr. Thorne's side of the fence, right opposite the greenhouse. A tape measure dangles from its top rung.",
+            "from": "Mr. Thorne's Garden: the ladder by the fence"
+          },
+          {
+            "id": "hale_found_locked",
+            "kind": "statement",
+            "fact": "Ms. Hale says she unlocked the greenhouse door at half past seven. It was still locked, and Bertha was smashed inside.",
+            "from": "Ms. Hale",
+            "true": true
+          },
+          {
+            "id": "clue_hale_key_last_seen",
+            "kind": "statement",
+            "fact": "Ms. Hale says that on Wednesday at half past three the greenhouse key was on its hook. After that, only Toby and Mia were in the shed until she locked it. The next day, the key was gone.",
+            "from": "Ms. Hale",
+            "true": true
+          },
+          {
+            "id": "clue_hale_borrowed_pen",
+            "kind": "statement",
+            "fact": "Ms. Hale says she changed the rota herself on Wednesday. Her pen ran dry, so she borrowed Mia's sparkly purple one.",
+            "from": "Ms. Hale",
+            "true": true
+          },
+          {
+            "id": "hale_toby_fine",
+            "kind": "statement",
+            "fact": "Ms. Hale says Toby took losing his watering shifts well enough. He loves Bertha, and he would never hurt her.",
+            "from": "Ms. Hale",
+            "true": false,
+            "why_false": "She is fond of Toby and feels guilty for being tough on him."
+          },
+          {
+            "id": "react_hale_gloves",
+            "kind": "tell",
+            "fact": "Ms. Hale twists the gardening gloves in her apron pocket, sighs, and says she won't have Toby made into a villain.",
+            "from": "Ms. Hale"
+          },
+          {
+            "id": "clue_hale_toby_upset",
+            "kind": "statement",
+            "fact": "Ms. Hale says she took Toby off the last watering shifts after he forgot to lock up on Monday, and told him no going in without a grown-up. Toby shouted, 'She's MY pumpkin!'",
+            "from": "Ms. Hale",
+            "true": true
+          },
+          {
+            "id": "toby_alibi",
+            "kind": "statement",
+            "fact": "Toby says he was at home all Friday evening, finishing his thousand-piece jigsaw. He went to bed at nine.",
+            "from": "Toby",
+            "true": false,
+            "why_false": "He is scared of getting into trouble."
+          },
+          {
+            "id": "react_toby_sweeping",
+            "kind": "tell",
+            "fact": "Toby's cheeks go pink and he sweeps the same patch of floor over and over.",
+            "from": "Toby"
+          },
+          {
+            "id": "react_toby_trainers",
+            "kind": "tell",
+            "fact": "Toby is wearing trainers on a muddy garden morning, while Mia wears her leaf-pattern club wellies. He tucks his feet out of sight.",
+            "from": "Toby"
+          },
+          {
+            "id": "toby_blames_thorne",
+            "kind": "statement",
+            "fact": "Toby says it was Mr. Thorne, who must have climbed over the fence and smashed the window to get in.",
+            "from": "Toby",
+            "true": false,
+            "why_false": "A burglar keeps eyes off him."
+          },
+          {
+            "id": "clue_toby_thorne_ladder",
+            "kind": "statement",
+            "fact": "Toby says that on Thursday Mr. Thorne was up his ladder, staring at Bertha with a tape measure. Mr. Thorne said, 'Enjoy her while she lasts!'",
+            "from": "Toby",
+            "true": true
+          },
+          {
+            "id": "toby_no_key",
+            "kind": "statement",
+            "fact": "Toby says he has not seen the greenhouse key since Wednesday.",
+            "from": "Toby",
+            "true": false,
+            "why_false": "He took it."
+          },
+          {
+            "id": "react_toby_pocket",
+            "kind": "tell",
+            "fact": "Toby's hand pats his hoodie pocket, as if checking for something that is not there.",
+            "from": "Toby"
+          },
+          {
+            "id": "clue_toby_mia_splat",
+            "kind": "statement",
+            "fact": "Toby says Mia said she wished Bertha would just go splat, so that she could get back to her dance practice.",
+            "from": "Toby",
+            "true": true
+          },
+          {
+            "id": "toby_drops_burglar",
+            "kind": "statement",
+            "fact": "Toby admits that then nobody climbed in, and says maybe it was a fox.",
+            "from": "Toby",
+            "true": true
+          },
+          {
+            "id": "toby_blames_mia",
+            "kind": "statement",
+            "fact": "Toby says Mia has leaf wellies too, and she had the last shifts. She could have slipped away from the fair's cake tent on Friday evening, so it could just as well have been her.",
+            "from": "Toby",
+            "true": false,
+            "why_false": "The evidence points at the club, and there are only two of them."
+          },
+          {
+            "id": "toby_not_mia",
+            "kind": "statement",
+            "fact": "Toby admits that then it was not Mia.",
+            "from": "Toby",
+            "true": true
+          },
+          {
+            "id": "toby_confession",
+            "kind": "statement",
+            "fact": "Toby says he took the greenhouse key on Wednesday. He only went in to give Bertha extra water. He tripped on the hose, and the old bench fell on her. He broke the window so it would look like a burglar.",
+            "from": "Toby",
+            "true": true
+          },
+          {
+            "id": "mia_alibi",
+            "kind": "statement",
+            "fact": "Mia says she watered Bertha at five with Mr. Dobbs's spare key, locked up and gave the key back. Then she helped her mum at the fair's cake tent from six till ten.",
+            "from": "Mia",
+            "true": true
+          },
+          {
+            "id": "react_mia_pen",
+            "kind": "tell",
+            "fact": "When Mia talks about her watering shifts, she goes pink and clicks her sparkly purple pen on and off.",
+            "from": "Mia"
+          },
+          {
+            "id": "clue_mia_thorne_barbecue",
+            "kind": "statement",
+            "fact": "Mia says Mr. Thorne was at the growers' barbecue, right by her cake tent, all evening. At nine o'clock he bought carrot cake from her.",
+            "from": "Mia",
+            "true": true
+          },
+          {
+            "id": "mia_admits_splat",
+            "kind": "statement",
+            "fact": "Mia admits she did say she wished Bertha would go splat, because she was fed up missing dance practice. She says she would never, ever hurt Bertha.",
+            "from": "Mia",
+            "true": true
+          },
+          {
+            "id": "dobbs_rounds",
+            "kind": "statement",
+            "fact": "Mr. Dobbs says that on his eight o'clock rounds he shone his torch into the greenhouse. Bertha was whole, and the door was locked.",
+            "from": "Mr. Dobbs",
+            "true": true
+          },
+          {
+            "id": "react_dobbs_slippers",
+            "kind": "tell",
+            "fact": "Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.",
+            "from": "Mr. Dobbs"
+          },
+          {
+            "id": "clue_dobbs_crash_time",
+            "kind": "statement",
+            "fact": "Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.",
+            "from": "Mr. Dobbs",
+            "true": true
+          },
+          {
+            "id": "thorne_alibi",
+            "kind": "statement",
+            "fact": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven.",
+            "from": "Mr. Thorne",
+            "true": true
+          },
+          {
+            "id": "clue_thorne_mia_cake",
+            "kind": "statement",
+            "fact": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.",
+            "from": "Mr. Thorne",
+            "true": true
+          },
+          {
+            "id": "thorne_never_set_foot",
+            "kind": "statement",
+            "fact": "Mr. Thorne says he has never set foot in the school garden.",
+            "from": "Mr. Thorne",
+            "true": false,
+            "why_false": "He is embarrassed to have spied on a children's pumpkin."
+          },
+          {
+            "id": "react_thorne_boot",
+            "kind": "tell",
+            "fact": "Mr. Thorne's ears turn red and he scuffs one huge boot on the grass.",
+            "from": "Mr. Thorne"
+          },
+          {
+            "id": "clue_thorne_measured",
+            "kind": "statement",
+            "fact": "Mr. Thorne admits he climbed over on Friday at four to measure Bertha through the window, and that the boot prints are his. He says Bertha was perfectly whole.",
+            "from": "Mr. Thorne",
+            "true": true
+          },
+          {
+            "id": "thorne_ladder_thursday",
+            "kind": "statement",
+            "fact": "Mr. Thorne says he measured Bertha from his ladder on Thursday, and that 'Enjoy her while she lasts' meant his Goliath would beat her at the weigh-in.",
+            "from": "Mr. Thorne",
+            "true": true
+          }
+        ],
+        "conclusions": [
+          {
+            "id": "nobody_broke_in",
+            "text": "Nobody broke in through the window. Whoever did it came through the locked door with a key."
+          },
+          {
+            "id": "thorne_cleared",
+            "text": "Mr. Thorne is cleared: he was across town at the time of the crash.",
+            "clears": "thorne"
+          },
+          {
+            "id": "prints_explained",
+            "text": "The boot prints and ladder come from Mr. Thorne's measuring, not a break-in.",
+            "resolves": "red herring: the jealous rival"
+          },
+          {
+            "id": "mia_cleared",
+            "text": "Mia is cleared: she was serving cake across town at ten to nine.",
+            "clears": "mia"
+          },
+          {
+            "id": "rota_explained",
+            "text": "The purple ink was Ms. Hale's doing. Mia never schemed for the shifts.",
+            "resolves": "red herring: the rota grab"
+          },
+          {
+            "id": "culprit_toby",
+            "text": "Toby smashed Bertha by accident and faked the break-in.",
+            "culprit": "toby"
+          },
+          {
+            "id": "motive",
+            "text": "Bertha was Toby's pumpkin, and he was told to stay away from her."
+          },
+          {
+            "id": "how",
+            "text": "The rotten bench collapsed onto Bertha. It was an accident."
+          }
+        ],
+        "sufficient_arguments": [
+          [
+            "clue_welly_prints",
+            "clue_dobbs_crash_time",
+            "clue_thorne_mia_cake"
+          ],
+          [
+            "clue_glass_outside",
+            "clue_key_in_water_butt",
+            "clue_spare_key_book",
+            "clue_hale_key_last_seen",
+            "clue_dobbs_crash_time",
+            "clue_thorne_mia_cake"
+          ],
+          [
+            "toby_confession"
+          ]
+        ]
+      },
+      "notebook": [
+        {
+          "id": "clue_glass_outside",
+          "kind": "evidence",
+          "text": "The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.",
+          "from": "The Greenhouse: the broken side window",
+          "taken_back": false
+        },
+        {
+          "id": "clue_welly_prints",
+          "kind": "evidence",
+          "text": "Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies.",
+          "from": "The Greenhouse: the smashed pumpkin",
+          "taken_back": false
+        },
+        {
+          "id": "clue_boot_prints",
+          "kind": "evidence",
+          "text": "Huge boot prints sink deep into the flower bed outside the broken window, near Mr. Thorne's fence. They are far too big for a child.",
+          "from": "The Greenhouse",
+          "taken_back": false
+        },
+        {
+          "id": "dobbs_rounds",
+          "kind": "statement",
+          "text": "Mr. Dobbs says that on his eight o'clock rounds he shone his torch into the greenhouse. Bertha was whole, and the door was locked.",
+          "from": "Mr. Dobbs",
+          "taken_back": false
+        },
+        {
+          "id": "react_dobbs_slippers",
+          "kind": "tell",
+          "text": "Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.",
+          "from": "Mr. Dobbs",
+          "taken_back": false
+        },
+        {
+          "id": "clue_dobbs_crash_time",
+          "kind": "statement",
+          "text": "Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.",
+          "from": "Mr. Dobbs",
+          "taken_back": false
+        },
+        {
+          "id": "thorne_alibi",
+          "kind": "statement",
+          "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven.",
+          "from": "Mr. Thorne",
+          "taken_back": false
+        },
+        {
+          "id": "clue_thorne_mia_cake",
+          "kind": "statement",
+          "text": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.",
+          "from": "Mr. Thorne",
+          "taken_back": false
+        },
+        {
+          "id": "thorne_never_set_foot",
+          "kind": "statement",
+          "text": "Mr. Thorne says he has never set foot in the school garden.",
+          "from": "Mr. Thorne",
+          "taken_back": false
+        },
+        {
+          "id": "react_thorne_boot",
+          "kind": "tell",
+          "text": "Mr. Thorne's ears turn red and he scuffs one huge boot on the grass.",
+          "from": "Mr. Thorne",
+          "taken_back": false
+        },
+        {
+          "id": "clue_rota_purple_ink",
+          "kind": "evidence",
+          "text": "On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen.",
+          "from": "The Potting Shed: the watering rota on the door",
+          "taken_back": false
+        }
+      ],
+      "cleared": [
+        {
+          "person": "mia",
+          "by": [
+            "clue_dobbs_crash_time",
+            "clue_thorne_mia_cake"
+          ]
+        }
+      ],
+      "taken_back": [],
+      "so_far": {
+        "accused": null,
+        "cited": [],
+        "moves": []
+      },
+      "turns_left": 6,
+      "must_rule": false,
+      "last_accusation": false
+    }
+  }
+}

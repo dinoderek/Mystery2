@@ -29,11 +29,11 @@ import {
   type BlueprintContext,
   buildAccusationStartContext,
   buildArrivalCharacterContexts,
-  buildGraphAccusationAIContext,
+  buildGraphEndingAIContext,
+  buildGraphJudgeAIContext,
   buildGraphSearchAIContext,
   buildGraphTalkAIContext,
   buildGraphCaseQuestionAIContext,
-  buildGraphVerdictAIContext,
   buildTalkEndContext,
   type ConversationFragment,
   findCharacterById,
@@ -53,7 +53,6 @@ import { GRAPH_TALK_EARLIER_LINES, GRAPH_TALK_GREETING_TURN, GRAPH_TALK_LINE_TUR
 import { linesThisConversation, playOf } from "./clue-graph/history.ts";
 import { visibleSpots } from "./clue-graph/play.ts";
 import { presentAt, selectLore } from "./clue-graph/lore.ts";
-import type { AccusationVerdict } from "./clue-graph/accusation.ts";
 
 /**
  * The two narrator outputs that are plain narration rather than a role-output
@@ -162,10 +161,9 @@ export type GameRoleInput =
     player_input: string | null;
   } & SessionInput)
   | ({ role: "graph_search"; location_id: string; search_query: string | null } & SessionInput)
-  // An accusation: the judge, then what the engine decided, worded.
-  | ({ role: "graph_accusation"; player_input: string } & SessionInput)
-  | ({ role: "graph_accusation_round"; player_input: string; verdict: AccusationVerdict; accused: string | null; cited: string[]; closing?: boolean } & SessionInput)
-  | ({ role: "graph_ending"; player_input: string; verdict: AccusationVerdict; cited: string[] } & SessionInput)
+  // A line of the accusation, answered by the judge; the closing scene once it ends.
+  | ({ role: "graph_judge"; player_input: string } & SessionInput)
+  | ({ role: "graph_ending"; player_input: string; outcome: "win" | "lose"; cited: string[] } & SessionInput)
   // A question asked after a win.
   | ({ role: "graph_case_question"; player_input: string } & SessionInput)
   | ({
@@ -351,21 +349,15 @@ const REGISTRY: Record<RoleRequestName, any> = {
     vars: () => ({}),
   } satisfies TemplateRoleSpec<"accusation_start">,
 
-  graph_accusation: {
+  graph_judge: {
     kind: "template",
-    context: (input: InputFor<"graph_accusation">) => buildGraphAccusationAIContext(input),
-    vars: (input: InputFor<"graph_accusation">) => ({ player_input: input.player_input }),
-  } satisfies TemplateRoleSpec<"graph_accusation">,
-
-  graph_accusation_round: {
-    kind: "template",
-    context: (input: InputFor<"graph_accusation_round">) => buildGraphVerdictAIContext(input),
-    vars: (input: InputFor<"graph_accusation_round">) => ({ player_input: input.player_input }),
-  } satisfies TemplateRoleSpec<"graph_accusation_round">,
+    context: (input: InputFor<"graph_judge">) => buildGraphJudgeAIContext(input),
+    vars: (input: InputFor<"graph_judge">) => ({ player_input: input.player_input }),
+  } satisfies TemplateRoleSpec<"graph_judge">,
 
   graph_ending: {
     kind: "template",
-    context: (input: InputFor<"graph_ending">) => buildGraphVerdictAIContext(input),
+    context: (input: InputFor<"graph_ending">) => buildGraphEndingAIContext(input),
     vars: (input: InputFor<"graph_ending">) => ({ player_input: input.player_input }),
   } satisfies TemplateRoleSpec<"graph_ending">,
 

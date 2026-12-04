@@ -6,6 +6,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 | Dates | Topic | Threads |
 |---|---|---|
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
+| 4 Dec | [The judge decides the accusation](#the-judge-decides-the-accusation) | narrator, judges, evals |
 | 3-4 Dec | [The accusation as a dialogue](#the-accusation-as-a-dialogue) | judges, evals |
 | 3-4 Dec | [A greeting that kept to its length](#a-greeting-that-kept-to-its-length) | narrator, judges |
 | 30 Nov | [The judge follow-ups, measured together](#the-judge-follow-ups-measured-together) | judges, evals |
@@ -51,6 +52,26 @@ Nothing merged between 29 October and 9 November.
   washed at quarter past nine, Mrs. Dove's has the tea queue that kept her
   from the marquee door. Their routes and clues are unchanged. Still open:
   one case, and the narrator and judges do not use accounts yet.
+
+### The judge decides the accusation
+
+*narrator, judges, evals*
+
+- **Problem:** The engine decided every accusation with a checklist of routes
+  and confessions, and the narrator only worded its reply. In the 3 Dec
+  rosette game that checklist sent back sound reasoning four times.
+- **Detected:** The same played game, session `a8e6a43d`, and the plan to let
+  a model judge lead and decide the accusation.
+- **Solution:** One role, `graph_judge`, answers each line with the whole case
+  in view: it asks who or why, probes, doubts, then rules proven or not
+  proven, naming the hole. The engine only guards it: a win needs the culprit
+  named and a standing clue cited, and the sixth line must be ruled. The
+  checklist, its reply kinds and their prompts are gone; the runtime harness
+  grades `move` and `ruling`, though each case still grades only a first move.
+- **Result:** On the mock, every case is won by a whole argument and lost by
+  three rulings or `back` after a probe. A lost ending, which opens with the
+  last ruling, is now judged for spoilers and refusals. Still open: live runs
+  of the new judge, and runtime cases that carry earlier judge lines.
 
 ### The accusation as a dialogue
 
@@ -99,7 +120,7 @@ Also:
   Crown and The Smashed Prize Pumpkin by hand, and widened each personality
   to a range of manner. Story, clues and routes are unchanged.
 
-[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#455](https://github.com/dinoderek/Mystery2/pull/455),
+[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

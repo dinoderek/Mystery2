@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   type AIRoleName,
   parseAccusationStartOutput,
-  parseGraphAccusationOutput,
-  parseGraphAccusationRoundOutput,
+  parseGraphJudgeOutput,
   parseGraphCaseQuestionOutput,
   parseGraphEndingOutput,
   parseGraphSearchOutput,
@@ -39,15 +38,10 @@ const MINIMAL_OUTPUTS: Record<
     sample: { narration: "Dust.", revealed_clue_id: null, costs_turn: true, input_understood: true, notebook: [], lore: [] },
     parse: parseGraphSearchOutput,
   },
-  graph_accusation: {
-    fields: ["accused_character_id", "cited_clue_ids"],
-    sample: { accused_character_id: null, cited_clue_ids: [] },
-    parse: parseGraphAccusationOutput,
-  },
-  graph_accusation_round: {
-    fields: ["narration"],
-    sample: { narration: "Not yet. Which clue shows it?" },
-    parse: parseGraphAccusationRoundOutput,
+  graph_judge: {
+    fields: ["accused_character_id", "cited_clue_ids", "move", "ruling", "hole", "narration"],
+    sample: { accused_character_id: null, cited_clue_ids: [], move: "clarify", ruling: null, hole: null, narration: "Who do you accuse?" },
+    parse: parseGraphJudgeOutput,
   },
   graph_ending: {
     fields: ["narration"],
@@ -88,10 +82,12 @@ describe("role output JSON Schemas", () => {
       anyOf: [{ type: "string", minLength: 1 }, { type: "null" }],
     });
 
-    const accusation = roleOutputJsonSchema("graph_accusation").properties as Record<string, unknown>;
-    expect(accusation.accused_character_id).toEqual({
+    const judge = roleOutputJsonSchema("graph_judge").properties as Record<string, unknown>;
+    expect(judge.accused_character_id).toEqual({
       anyOf: [{ type: "string", minLength: 1 }, { type: "null" }],
     });
+    expect(judge.move).toEqual({ type: "string", enum: ["clarify", "probe", "doubt", "rule"] });
+    expect(judge.ruling).toEqual({ anyOf: [{ type: "string", enum: ["proven", "not_proven"] }, { type: "null" }] });
   });
 });
 

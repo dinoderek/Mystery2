@@ -4,7 +4,7 @@
 // refusal, `help`, play running past the case's turn budget by each kind of
 // counted action with nothing forced, a question back left for free and
 // explored past into a win, and accusations argued with the judge and closed
-// by `back` and by the round limit into a loss, on the mock case; and the
+// by `back`, by a ruling and by the turn cap into a loss, on the mock case; and the
 // greenhouse clue-graph case played to a win and to a loss.
 
 import type { ScriptStep } from "../../../testkit/src/golden/screen";
@@ -83,12 +83,15 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "search the laundry basket",
       "accuse",
       "I think it was Alice, because of the empty cookie jar.",
+      // The judge probes, then doubts an argument short of proof; the answer completes it.
+      "Nobody else could have.",
+      "Alice did it: the score sheet shows Bob was playing the board game all through noon.",
     ],
   },
   {
     // A question back and a free `back`; then accusations given with the
-    // command and argued: one spent by `back`, one heard out by the judge, and
-    // the last closed by `back` into a loss.
+    // command and argued: one spent by `back` after a probe, one ruled not
+    // proven, and the last closed by `back` into a loss.
     name: "mock-accusation-lost",
     blueprint: "mock-case",
     script: [
@@ -102,7 +105,6 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "accuse It was definitely Bob, the empty cookie jar",
       "Bob, I am sure",
       "Bob!",
-      "Bob, really",
       "accuse Bob, because of the empty cookie jar",
       "back",
     ],
@@ -135,12 +137,13 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "accuse",
       "back",
       "accuse",
-      "Alice did it",
+      "Alice did it: alice_confession",
+      "Nobody else could have.",
     ],
   },
   {
     // Twelve moves, past the case's budget, a free way back, then three
-    // accusations each heard out by the judge into a loss.
+    // accusations each heard out to the judge's turn cap into a loss.
     name: "mock-past-budget-lost",
     blueprint: "mock-case",
     script: [
@@ -161,7 +164,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "n",
       "I do not know",
       "never mind",
-      ...Array.from({ length: 3 }, () => ["accuse Bob took it", "Bob took it", "Bob took it", "Bob took it"]).flat(),
+      ...Array.from({ length: 3 }, () => ["accuse Bob took it", ...Array.from({ length: 5 }, () => "Bob took it")]).flat(),
     ],
   },
   {
@@ -241,11 +244,12 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "accuse",
       "It was Toby.",
       "Toby did it: his welly prints are in the pumpkin, and Mia was at the cake tent.",
+      "Toby did it: Mr. Dobbs heard the big thud and smashing glass at ten to nine, while Mia sold carrot cake across town at nine.",
     ],
   },
   {
-    // The culprit argued twice with nothing to support it, each heard out by the
-    // judge, then the wrong suspect, into a loss.
+    // The culprit argued twice with nothing to support it, each heard out to the
+    // judge's turn cap, then the wrong suspect, into a loss.
     name: "clue-graph-lost",
     blueprint: "greenhouse-clue-graph",
     script: [
@@ -258,14 +262,20 @@ export const GOLDEN_GAMES: GoldenGame[] = [
       "Because I say so",
       "Toby, really",
       "I am sure it was Toby",
+      "I just know",
+      "Toby, honestly",
       "accuse Toby, because I say so",
       "He did it",
       "Honestly",
       "Toby!",
+      "Really, Toby",
+      "Toby, I am sure",
       "accuse Mr. Thorne, I am sure",
       "Mr. Thorne did it",
       "Really him",
       "Mr. Thorne!",
+      "It was him",
+      "I am sure",
     ],
   },
 ];

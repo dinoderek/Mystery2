@@ -46,7 +46,7 @@ const NOTEBOOK_GUIDANCE =
   "It holds what you know, who you have met, and every clue you have found. " +
   `You have ${ACCUSATIONS} accusations. ` +
   'Type "accuse" when you are ready, and tell the judge who did it and why. ' +
-  'Type "back" before the judge has weighed your case, and it is free. ' +
+  'Type "back" before the judge asks how it was done, and it is free. ' +
   'Type "help" to see what else you can do.';
 
 const JSON_HEADERS = { "Content-Type": "application/json" };

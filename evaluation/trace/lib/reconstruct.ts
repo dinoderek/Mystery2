@@ -15,7 +15,7 @@
 // attached best-effort (guarded per turn) and is the foundation for turning a
 // flagged turn into a replayable fixture later.
 
-import { ACCUSE_BACK, ACCUSE_FAILED } from "../../../packages/game-engine/src/accusations.ts";
+import { ACCUSE_BACK, ACCUSE_FAILED, ACCUSE_RESOLVED } from "../../../packages/game-engine/src/accusations.ts";
 import {
   EVENT_ROLE,
   LEGACY_ACCUSE_ROUND,
@@ -36,12 +36,13 @@ import {
   buildGraphSearchAIContext,
   buildGraphTalkAIContext,
   buildGraphCaseQuestionAIContext,
-  buildGraphVerdictAIContext,
+  buildGraphEndingAIContext,
+  buildGraphJudgeAIContext,
   buildMoveContext,
   buildTalkEndContext,
   selectLocationConversationHistory,
 } from "../../../packages/game-engine/src/ai-context.ts";
-import type { AccusationVerdict, SavedAccusation } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
+import type { AccusationRecord } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
 import { assertClueGraphBlueprint, type Payload, type RawEvent, type RawTrace } from "./normalize.ts";
 
 // Re-exported so this module stays the trace pipeline's entry point for
@@ -78,8 +79,9 @@ interface ReconstructInput {
   playerInput: string | null;
   searchQuery: string | null;
   history: ConversationFragment[];
-  /** A clue-graph accusation's saved decision. */
-  verdict: AccusationVerdict | null;
+  /** How a clue-graph accusation line ended the case, as saved: null while it goes on. */
+  result: "win" | "lose" | null;
+  /** The held clues the accusation cited, as saved. */
   cited: string[];
 }
 
@@ -128,11 +130,12 @@ function reconstructContext(roleName: string, ctx: ReconstructInput): AIContext 
         ...accuseCommon,
         player_input: playerInput ?? null,
       });
-    // An accusation is worded from the engine's saved decision. One saved before the
-    // engine decided was judged on the full blueprint, which is not rebuilt.
+    // A line the case goes on after is the judge's, built from the history
+    // before it; a line that ended the case is read by its saved result and
+    // closes with the closing scene. The model is never asked again.
     case "accusation_judge":
-      if (!ctx.verdict) return null;
-      return buildGraphVerdictAIContext({ ...accuseCommon, player_input: playerInput ?? "", verdict: ctx.verdict, cited: ctx.cited });
+      if (ctx.result) return buildGraphEndingAIContext({ ...accuseCommon, player_input: playerInput ?? "", outcome: ctx.result, cited: ctx.cited });
+      return buildGraphJudgeAIContext({ ...accuseCommon, player_input: playerInput ?? "" });
     case "graph_case_question":
       return buildGraphCaseQuestionAIContext({ ...common, player_input: playerInput ?? "" });
     default:
@@ -161,6 +164,8 @@ export interface TurnRecord {
   character_id: string | null;
   /** The age the turn was narrated at, from its event; null for a turn with no game-master role. */
   reading_age: number | null;
+  /** How an accusation line ended the case (`win`, `lose`), as saved; null otherwise. */
+  judge_result: "win" | "lose" | null;
   pre_state: SessionState;
   reconstructed_context: AIContext | null;
   context_error: string | null;
@@ -172,7 +177,14 @@ function notebookOf(event: RawEvent): { notebook?: Record<string, string> } {
 }
 
 /** The roles a clue-graph turn saves under its own name. */
-const GRAPH_ROLES = new Set(["graph_talk", "graph_accusation_round", "graph_ending", "graph_case_question"]);
+const GRAPH_ROLES = new Set(["graph_talk", "graph_judge", "graph_ending", "graph_case_question"]);
+
+/** How a saved accusation line ended the case, by its saved result. */
+function resultOf(event: RawEvent): "win" | "lose" | null {
+  if (event.event_type !== ACCUSE_RESOLVED) return null;
+  const result = event.payload?.judge_result;
+  return result === "win" || result === "lose" ? result : null;
+}
 
 export interface ReconstructionIssue {
   sequence: number;
@@ -252,8 +264,8 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
           playerInput,
           searchQuery,
           history: priorEvents.map(toFragment),
-          verdict: (payload?.clue_graph_accusation as SavedAccusation | undefined)?.verdict ?? null,
-          cited: (payload?.clue_graph_accusation as SavedAccusation | undefined)?.cited ?? [],
+          result: resultOf(event),
+          cited: (payload?.clue_graph_accusation as AccusationRecord | undefined)?.cited ?? [],
         });
       } catch (err) {
         contextError = String((err as Error)?.message ?? err);
@@ -275,6 +287,7 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
       location_id: locationId,
       character_id: roleName && roleName.startsWith("talk") ? characterId : null,
       reading_age: readingAge,
+      judge_result: resultOf(event),
       pre_state: preState,
       reconstructed_context: reconstructedContext,
       context_error: contextError,

@@ -46,7 +46,7 @@ describe("captured live and replay messages", () => {
           role, blueprint, game_id: "case",
           session: { mode: "accuse", current_location_id: location, current_talk_character_id: character, action_count: 3 },
           location_id: location, destination_id: location, character_id: character,
-          player_input: playerLine, last_accusation: false, verdict: role === "graph_ending" ? "lose" : "not_yet",
+          player_input: playerLine, last_accusation: false, outcome: "lose",
           cited: [], accused: character, next_clue: null, revealed_clue_ids: [], search_query: searchQuery,
           conversation_history: [
             { sequence: 1, event_type: "move", actor: "narrator", narration: priorReply, payload: { destination: location } },
@@ -76,7 +76,7 @@ describe("captured live and replay messages", () => {
           const outputRole = role;
           messages = { system: `You are a strict JSON API for role "${outputRole}". Output JSON only.`, user: JSON.stringify({ prompt, context }) };
           expect(await replay.buildRoleRequest(input as unknown as TemplateRoleInput)).toMatchObject(messages);
-          if (["graph_talk", "graph_accusation", "graph_accusation_round", "graph_ending"].includes(role)) {
+          if (["graph_talk", "graph_judge", "graph_ending"].includes(role)) {
             expect(prompt).toContain(playerLine);
             expect(context.player_input).toBe(playerLine);
           }

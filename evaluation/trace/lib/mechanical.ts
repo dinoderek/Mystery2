@@ -17,7 +17,7 @@
 
 import { clueGraphEvents } from "../../../packages/game-engine/src/clue-graph/history.ts";
 import { applyEvent, startPlay, type ClueGraphPlay } from "../../../packages/game-engine/src/clue-graph/play.ts";
-import { CLOSING_SCENE_EVENT_TYPES, playedEvents } from "../../lib/game-events.ts";
+import { playedEvents, tellsTheTruth } from "../../lib/game-events.ts";
 import { assertClueGraphBlueprint, type RawEvent, type RawTrace } from "./normalize.ts";
 import { revealedClueIdsForEvent } from "./reconstruct.ts";
 
@@ -119,12 +119,11 @@ function checkSpoilerLeak(rawTrace: RawTrace, minRun = DEFAULT_SPOILER_MIN_RUN):
     .map((s) => normalizeWords(s))
     .filter((w) => w.length >= minRun);
 
-  // Everything before the closing scene is player-facing and must stay
-  // spoiler-safe, a failed accusation's reply included: only the closing scene
-  // reveals the truth.
+  // Everything but a won closing scene is player-facing and must stay
+  // spoiler-safe, the judge's lines and a lost ending included.
   const violations: Array<Record<string, unknown>> = [];
   for (const event of events) {
-    if (CLOSING_SCENE_EVENT_TYPES.has(event.event_type)) continue;
+    if (tellsTheTruth(event.event_type, event.payload?.judge_result)) continue;
     const narrationWords = normalizeWords(event.narration);
     if (narrationWords.length < minRun) continue;
     for (let i = 0; i < secretWordLists.length; i += 1) {

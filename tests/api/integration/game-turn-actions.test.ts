@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { GameTurnResponseSchema, SessionTranscriptResponseSchema } from "@my2/shared";
 import { NARRATOR_SPEAKER, characterSpeaker } from "../../testkit/src/fixtures";
-import { ROUNDS_PER_ACCUSATION } from "../../../packages/game-engine/src/accusations.ts";
+import { JUDGE_TURNS } from "../../../packages/game-engine/src/accusations.ts";
 import {
   API_URL,
   playLine,
@@ -239,14 +239,32 @@ describe("game-turn actions", () => {
   });
 
   describe("accusing", () => {
-    it("judges a reasoned accusation at once and resolves to a win", async () => {
+    /** A reasoned accusation short of a whole argument, which the judge hears out: it probes, doubts, then rules. */
+    async function argue(gameId: string, line: string) {
+      const probed = await play(gameId, line);
+      const doubted = await play(gameId, "Nobody else could have.");
+      const ruled = await play(gameId, "That is my whole case.");
+      return { probed, doubted, ruled };
+    }
+
+    /** A whole argument: the judge probes, and with nothing to doubt, rules. */
+    async function prove(gameId: string, line: string) {
+      const probed = await play(gameId, line);
+      const ruled = await play(gameId, "Nobody else could have.");
+      return { probed, ruled };
+    }
+
+    it("probes a reasoned accusation before ruling it proven", async () => {
       const gameId = await startMockGame(auth);
       await gatherCase(gameId);
 
-      const won = await play(gameId, "accuse Alice because the cookie jar was empty and Bob was playing his board game.");
-      expect(won.state.mode).toBe("ended");
-      expect(won.result).toBe("win");
-      expect(won.events[0].narration_parts[0].speaker.kind).toBe("narrator");
+      const { probed, ruled } = await prove(gameId, "accuse Alice because the cookie jar was empty and Bob was playing his board game.");
+      expect(probed.state.mode).toBe("accuse");
+      expect(probed.events[0].payload).toMatchObject({ clue_graph_accusation: { accused: "char-alice", move: "probe" } });
+      expect(ruled.state.mode).toBe("ended");
+      expect(ruled.result).toBe("win");
+      expect(ruled.events[0]).toMatchObject({ event_type: "accuse_resolved", payload: { clue_graph_accusation: { move: "rule", ruling: "proven" } } });
+      expect(ruled.events[0].narration_parts.map((part) => part.speaker.kind)).toEqual(["narrator", "narrator"]);
 
       expect(readStoredSession(gameId)).toMatchObject({ mode: "ended", outcome: "win" });
     });
@@ -254,7 +272,7 @@ describe("game-turn actions", () => {
     it("judges nothing again once the case is won: a line is a question about it", async () => {
       const gameId = await startMockGame(auth);
       await gatherCase(gameId);
-      await play(gameId, "accuse Alice because the cookie jar was empty and Bob was playing his board game.");
+      await prove(gameId, "accuse Alice because the cookie jar was empty and Bob was playing his board game.");
       const events = readStoredEvents(gameId).length;
 
       const res = await sendLine(auth, gameId, "accuse Bob because I changed my mind");
@@ -268,23 +286,7 @@ describe("game-turn actions", () => {
       expect(readStoredSession(gameId)).toMatchObject({ mode: "ended", outcome: "win" });
     });
 
-    it("opens accusation mode without reasoning, then judges the line typed there", async () => {
-      const gameId = await startMockGame(auth);
-      await gatherCase(gameId);
-
-      const open = await play(gameId, "accuse");
-      expect(open.events[0].event_type).toBe("accuse_start");
-      expect(open.state.mode).toBe("accuse");
-      expect(open.result).toBeNull();
-      expect(open.events[0].narration_parts[0].speaker.kind).toBe("narrator");
-
-      const won = await play(gameId, "I accuse Alice. Her floury fingerprints are on the empty cookie jar.");
-      expect(won.state.mode).toBe("ended");
-      expect(won.result).toBe("win");
-      expect(won.events[0].narration_parts[0].speaker.kind).toBe("narrator");
-    });
-
-    it("keeps the way back open past the case's budget, the judge setting an accusation aside after its rounds", async () => {
+    it("keeps the way back open past the case's budget, the turn cap making the judge rule", async () => {
       const gameId = await startMockGame(auth);
       await play(gameId, "search the pantry shelf");
       for (let turn = 0; turn < 12; turn += 1) {
@@ -292,33 +294,46 @@ describe("game-turn actions", () => {
       }
       expect(readStoredSession(gameId)).toMatchObject({ mode: "explore", action_count: 13 });
 
-      for (let round = 1; round < ROUNDS_PER_ACCUSATION; round += 1) {
-        const argued = await play(gameId, "accuse Bob because of the empty cookie jar.");
-        expect(argued.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
-        expect(argued.events[0].narration_parts[0].speaker.kind).toBe("narrator");
+      // A name with nothing cited: the judge asks why until it must rule.
+      for (let turn = 1; turn < JUDGE_TURNS; turn += 1) {
+        const asked = await play(gameId, turn === 1 ? "accuse Bob" : "It was Bob.");
+        expect(asked.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
+        expect(asked.events[0].narration_parts[0].speaker.kind).toBe("narrator");
       }
-      const closed = await play(gameId, "Bob, because of the empty cookie jar.");
+      const closed = await play(gameId, "It was Bob.");
+      expect(closed.events[0].payload).toMatchObject({ spent: true, clue_graph_accusation: { move: "rule", ruling: "not_proven" } });
       expect(closed.state).toMatchObject({ mode: "explore", accusations_left: 2 });
     });
 
-    it("argues with a wrong suspect, then loses when the last accusation closes unproven", async () => {
+    it("plays a whole accusation: who and why, a probe, a ruling that spends it, back that spends one, and a loss on the third", async () => {
       const gameId = await startMockGame(auth);
       await play(gameId, "search the pantry shelf");
 
-      // Each accusation stays open while the judge argues; going back spends it.
-      for (const left of [2, 1]) {
-        const answer = await play(gameId, "accuse Bob because of the empty cookie jar.");
-        expect(answer.state).toMatchObject({ mode: "accuse", accusations_left: left + 1 });
-        expect(answer.result).toBeNull();
-        expect((await play(gameId, "back")).state).toMatchObject({ mode: "explore", accusations_left: left });
-      }
+      // The first: the judge asks why, probes, doubts, and rules it not proven.
+      const open = await play(gameId, "accuse");
+      expect(open.events[0].event_type).toBe("accuse_start");
+      expect(open.events[0].narration_parts.at(-1)?.text).toBe('You have 3 accusations left. Tell the judge who did it and why. Type "back" to go back: that is free.');
+      const why = await play(gameId, "It was Bob.");
+      expect(why.events[0].payload).toMatchObject({ clue_graph_accusation: { accused: "char-bob", move: "clarify" } });
+      const { probed, ruled } = await argue(gameId, "Because of the empty cookie jar.");
+      expect(probed.events[0].payload).toMatchObject({ clue_graph_accusation: { cited: ["clue_jar"], move: "probe" } });
+      expect(ruled.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { spent: true, clue_graph_accusation: { ruling: "not_proven", hole: expect.any(String) } } });
+      expect(ruled.events[0].narration_parts.at(-1)?.text).toBe("That accusation is used up. You have 2 accusations left. Back to investigating.");
+      expect(ruled.state).toMatchObject({ mode: "explore", accusations_left: 2 });
 
-      await play(gameId, "accuse Bob because of the empty cookie jar.");
-      const verdict = await play(gameId, "back");
-      expect(verdict.state).toMatchObject({ mode: "ended", accusations_left: 0 });
-      expect(verdict.result).toBe("lose");
-      expect(verdict.events[0].narration_parts[0].speaker.kind).toBe("narrator");
+      // The second: back after the judge's first probing question spends it.
+      expect((await play(gameId, "accuse Bob because of the empty cookie jar.")).events[0].payload).toMatchObject({ clue_graph_accusation: { move: "probe" } });
+      expect((await play(gameId, "back")).state).toMatchObject({ mode: "explore", accusations_left: 1 });
 
+      // The third, ruled not proven, loses: the judge's ruling, then the closing scene.
+      const lost = (await argue(gameId, "accuse Bob because of the empty cookie jar.")).ruled;
+      expect(lost.result).toBe("lose");
+      expect(lost.state).toMatchObject({ mode: "ended", accusations_left: 0 });
+      expect(lost.events[0]).toMatchObject({ event_type: "accuse_resolved", payload: { judge_result: "lose", clue_graph_accusation: { ruling: "not_proven" } } });
+      expect(lost.events[0].narration_parts.map((part) => part.text)).toEqual([
+        expect.stringMatching(/^\[Mock\] Not proven\./),
+        expect.stringMatching(/^\[Mock\] The case ends here\./),
+      ]);
       expect(readStoredSession(gameId)).toMatchObject({ mode: "ended", outcome: "lose" });
     });
   });

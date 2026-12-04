@@ -8,6 +8,7 @@ import {
   requireLiveAIName,
 } from "../../../testkit/src/live-ai.ts";
 import type { GameTurnResponse } from "../../../../packages/shared/src/mystery-api-contracts.ts";
+import { ACCUSATIONS, JUDGE_TURNS } from "../../../../packages/game-engine/src/accusations.ts";
 import {
   API_URL,
   MOCK_BLUEPRINT_ID,
@@ -26,7 +27,7 @@ runLive(getLiveSuiteTitle("live-ai integration: accusation"), () => {
   afterAll(async () => {
   });
 
-  it("progresses accusation rounds to a terminal outcome", async () => {
+  it("argues accusations with the judge to a terminal outcome", async () => {
     try {
       const profile = requireLiveAIName();
       const headers = auth.headers;
@@ -44,23 +45,23 @@ runLive(getLiveSuiteTitle("live-ai integration: accusation"), () => {
       const { game_id } = startData;
       expect(typeof game_id).toBe("string");
 
-      // A clue-graph accusation is judged at once: a failure spends one and
-      // returns to exploring, and the third ends the case either way.
+      // The judge leads each accusation and must rule by its sixth line: a ruling
+      // of not proven spends one, and the third ends the case either way.
       let mode: string | null = null;
       let result: string | null = null;
-      for (let round = 0; round < 3 && mode !== "ended"; round += 1) {
-        const data = await callLiveEndpointWithRetry<GameTurnResponse>({
+      for (let line = 0; line < ACCUSATIONS * JUDGE_TURNS && mode !== "ended"; line += 1) {
+        const data: GameTurnResponse = await callLiveEndpointWithRetry<GameTurnResponse>({
           apiUrl: API_URL,
           endpoint: "game-turn",
           headers,
-          stepLabel: `game-turn (accusation ${round + 1})`,
-          body: { game_id, input: "accuse Alice, because the clues point to her timeline." },
+          stepLabel: `game-turn (accusation line ${line + 1})`,
+          body: { game_id, input: mode === "accuse" ? "Her timeline points to her, and nobody else's does." : "accuse Alice, because the clues point to her timeline." },
         });
         expect(data.kind).toBe("turn");
         if (data.kind !== "turn") return;
         mode = data.state.mode;
         result = data.result;
-        expect(mode === "explore" || mode === "ended").toBe(true);
+        expect(["accuse", "explore", "ended"]).toContain(mode);
       }
 
       expect(mode).toBe("ended");

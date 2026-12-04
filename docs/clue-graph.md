@@ -129,21 +129,19 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 
 ## Accusation
 
-A [conversation](game.md#the-accusation): `graph_accusation` reports who a
-line names and the held clues it cites; the engine decides on the last name,
-every citation. Naming the culprit wins with the confession (their gated true statements
-the culprit conclusion names) held, or that conclusion met on live clues, one
-cited.
+A [conversation](game.md#the-accusation) `graph_judge` leads: one call a line,
+reading the whole case, its sufficient arguments, the notebook, held clues that
+clear someone, held statements taken back, the conversation and the turns left.
+It returns who is accused, the held clues cited, its move (`clarify`, `probe`,
+`doubt`, `rule`) and with `rule` a ruling (`proven`, `not_proven`, with the
+`hole` it names).
 
-An unproven round saves `accuse_failed`, `spent`, `reply_kind`: `clarify`
-judges nothing, else `flaw`, `alternative`, `missing`.
-`graph_accusation_round` gets only citations and reply material: held clearing
-clues, or retracted statements with speaker (flaw first); people a cited
-culprit route must still clear (not accused or culprit), with a lead; else a
-missing fact type, lead.
-Missing types follow the nearest non-confession culprit route, never its facts;
-leads avoid the culprit. Won endings
-(`graph_ending`) explain, `graph_case_question` answers; losses, nothing.
+The engine checks it before saving: cited clues not held are dropped; at the
+sixth line it must rule; `proven` needs the culprit named and a standing clue
+cited. Anything else fails the turn as invalid output. Each line saves its
+`move`, `ruling` and `hole`, which replay and trace read and never ask again.
+Won endings (`graph_ending`) explain, `graph_case_question` answers; losses,
+nothing.
 
 ## The narrator's judgement
 

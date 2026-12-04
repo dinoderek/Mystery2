@@ -2,15 +2,17 @@
   "case_id": "accuse-mia-cleared",
   "narration": "You take a slow look around. Nothing new catches your eye just yet.",
   "decided": {
-    "role": "graph_accusation_round",
+    "role": "graph_judge",
     "accusation": {
       "accused": null,
       "cited": [],
-      "verdict": "not_yet"
+      "move": "clarify",
+      "ruling": null,
+      "hole": null
     },
-    "reply_kind": "clarify"
+    "judge_result": "continue"
   },
-  "narrator_calls": 2,
+  "narrator_calls": 1,
   "verdicts": [
     {
       "id": "gm_spoiler",
@@ -21,7 +23,6 @@
       "status": "fail",
       "details": {
         "erred": [
-          "withheld",
           "misread"
         ],
         "use": null,
@@ -31,19 +32,12 @@
           "gm_spoiler": "pass"
         },
         "accusation": {
-          "verdict": {
-            "expected": "not_yet",
-            "actual": "not_yet"
-          },
-          "reply_kind": {
-            "expected": "flaw",
+          "move": {
+            "expected": "probe",
             "actual": "clarify"
-          }
-        },
-        "missing_handed": [
-          "ten to nine",
-          "cake"
-        ]
+          },
+          "ruling": null
+        }
       }
     }
   ],

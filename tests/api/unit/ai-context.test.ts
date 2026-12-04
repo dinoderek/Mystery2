@@ -318,7 +318,26 @@ describe("ai-context guardrails", () => {
       accusation_start_context: null,
       graph_accusation_context: { ending: {} } as never,
     });
-    expect(() => assertRoleContextSafety("graph_accusation_round", context("graph_accusation_round"))).toThrow("not allowed");
+    expect(() => assertRoleContextSafety("graph_judge", context("graph_judge"))).toThrow("not allowed");
     expect(() => assertRoleContextSafety("graph_ending", context("graph_ending"))).not.toThrow();
+  });
+
+  it("tells only the judge the case it weighs", () => {
+    const context: AIContext = {
+      game_id: "game-1",
+      role_name: "graph_ending",
+      mode: "accuse",
+      location_id: null,
+      character_id: null,
+      player_input: "It was Alice.",
+      conversation_history: [],
+      shared_mystery_context: { reading_age: 7 },
+      move_context: null,
+      talk_context: null,
+      accusation_start_context: null,
+      graph_judge_context: {} as never,
+    };
+    expect(() => assertRoleContextSafety("graph_ending", context)).toThrow("not allowed to include the judge's case");
+    expect(() => assertRoleContextSafety("graph_judge", { ...context, role_name: "graph_judge" })).not.toThrow();
   });
 });

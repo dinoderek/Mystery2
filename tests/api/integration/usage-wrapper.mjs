@@ -38,6 +38,8 @@ function narrate(raw) {
     revealed_clue_ids: [],
     input_understood: true,
     ...(role.startsWith("graph_") ? { opened: [], answered: [], notebook: [] } : {}),
+    // The judge, blueprint-blind, names nobody and asks: a move that claims nothing.
+    ...(role === "graph_judge" ? { accused_character_id: null, cited_clue_ids: [], move: "clarify", ruling: null, hole: null } : {}),
   });
 }
 

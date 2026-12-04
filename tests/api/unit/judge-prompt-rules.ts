@@ -17,7 +17,7 @@ export const RULES: Record<string, RegExp> = {
   "notebook lines": /notebook/,
   searches: /\bsearch/i,
   "hidden spots": /`revealed_by`/,
-  "the accusation rule": /`graph_accusation_round`|decides the accusation/,
+  "the accusation rule": /`graph_judge`|decides the accusation/,
   "the closing scene": /closing scene/,
 };
 export const EVERY_RULE = Object.keys(RULES);

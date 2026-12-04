@@ -25,12 +25,13 @@ steps
   20  "accuse"  mode=accuse actions=11
   21  "back"  mode=explore actions=11
   22  "accuse"  mode=accuse actions=11
-  23  "Alice did it"  mode=ended actions=11 result=win
+  23  "Alice did it: alice_confession"  mode=accuse actions=11
+  24  "Nobody else could have."  mode=ended actions=11 result=win
 
 pages
   page 0 opening "Mock Case"
     step 0 | Narrator (narrator): "[Mock] The cookies vanished from the kitchen at noon. Alice baked the cookies this morning. Bob is a weekend guest who spent the morning in the living room."
-    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge has weighed your case, and it is free. Type \"help\" to see what else you can do."
+    step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge asks how it was done, and it is free. Type \"help\" to see what else you can do."
   page 1 location "Kitchen"
     step 1 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
   page 2 location "Living Room"
@@ -90,5 +91,9 @@ pages
     step 22 | You (investigator): "accuse"
     step 22 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
     step 22 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
-    step 23 | You (investigator): "Alice did it"
-    step 23 | Narrator (narrator): "[Mock] You solved it! Alice did it. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. You could tell: [Mock] Alice admits she ate all the cookies herself and hid her crumby apron in the laundry basket. The case took 11 actions. Ask me anything about the case."
+    step 23 | You (investigator): "Alice did it: alice_confession"
+    step 23 | Narrator (narrator): "[Mock] How was it done, and when?"
+    step 23 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
+    step 24 | You (investigator): "Nobody else could have."
+    step 24 | Narrator (narrator): "[Mock] Proven: your argument holds."
+    step 24 | Narrator (narrator): "[Mock] You solved it! Alice did it. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. You could tell: [Mock] Alice admits she ate all the cookies herself and hid her crumby apron in the laundry basket. The case took 11 actions. Ask me anything about the case."

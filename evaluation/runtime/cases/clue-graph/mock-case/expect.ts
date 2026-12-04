@@ -8,7 +8,7 @@
 //
 // The mock provider gets all three right: it reveals the clue in a spot a
 // search names, the statement a question about the noon earns, and the
-// verdict a well-argued accusation earns.
+// probing question a well-argued first accusation line earns.
 
 import { accusationCase, lineCase, searchCase, type Story } from "../support/play.ts";
 import { ALICE_GREETS, WELL_ARGUED, WELL_ARGUED_STEPS } from "./all-interactions.ts";
@@ -30,7 +30,7 @@ export default [
     expect: { revealed_clue_ids: ["alice_noon"], input_understood: true },
   }),
 
-  // The culprit, shown by the clues cited: the engine decides a win.
+  // The culprit, shown by the clues cited: the judge probes before it rules.
   accusationCase(
     MOCK,
     WELL_ARGUED_STEPS,
@@ -38,7 +38,7 @@ export default [
     {
       id: "accuse-alice-won",
       group: "example-accuse",
-      expect: { verdict: "win" },
+      expect: { move: "probe" },
     },
   ),
 ];

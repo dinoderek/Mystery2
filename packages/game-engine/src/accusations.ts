@@ -2,32 +2,33 @@
 // its events alone, so a live game, a resumed one and a replay count the same
 // (`docs/game.md`, "The accusation").
 //
-// An accusation is a conversation with the judge. Each line of it saves one
-// event: `accuse_failed` for a round that leaves the case unproven, and
-// `accuse_resolved` for the round that ends the case, won or lost. The
-// conversation spends one accusation when it closes unproven: `back` after a
-// judged round (`accuse_back` with `spent`), or the round that reaches the
-// limit (`accuse_failed` with `spent`).
+// An accusation is a dialogue the judge leads. Each line of it saves one
+// event: `accuse_failed` for a line that leaves the case unproven, and
+// `accuse_resolved` for the line that ends the case, won or lost. The
+// conversation spends one accusation when it closes unproven: a ruling of not
+// proven (`accuse_failed` with `spent`), or `back` after the judge has started
+// probing (`accuse_back` with `spent`).
 
 /** The accusations a game starts with. */
 export const ACCUSATIONS = 3;
 
 /**
- * The rounds one accusation hears before the judge sets it aside, questions
- * back included, so even an investigator with nothing to cite reaches an end.
+ * The judge's turns on one accusation: on the last, the judge must rule, so
+ * even an investigator with nothing to say reaches an end.
  */
-export const ROUNDS_PER_ACCUSATION = 4;
+export const JUDGE_TURNS = 6;
 
-/** A round of the accusation that did not end the case. */
+/** A line of the accusation that did not end the case. */
 export const ACCUSE_FAILED = "accuse_failed";
 /** A judged accusation that ended the case, won or lost. */
 export const ACCUSE_RESOLVED = "accuse_resolved";
 /** `back` out of the accusation. */
 export const ACCUSE_BACK = "accuse_back";
-/** The reply kind of a round that asks the investigator what they mean, judging nothing. */
-export const CLARIFY = "clarify";
 /** A question about the case, asked after a win and answered from the truth. */
 export const CASE_QUESTION = "case_question";
+
+/** The judge's moves that probe the argument: once one is made, `back` spends the accusation. */
+const PROBING_MOVES = new Set(["probe", "doubt"]);
 
 interface AccusationEvent {
   event_type: string;
@@ -56,8 +57,8 @@ export function isLastAccusation(events: AccusationEvent[]): boolean {
 }
 
 /**
- * The open accusation's rounds, oldest first: the rounds since it opened,
- * by the `accuse` scene or a first round typed in one line.
+ * The open accusation's lines, oldest first: the lines since it opened,
+ * by the `accuse` scene or a first line typed in one go.
  * Empty when none has been played. `events` are the played ones.
  */
 export function openRounds<E extends AccusationEvent>(events: E[]): E[] {
@@ -66,7 +67,7 @@ export function openRounds<E extends AccusationEvent>(events: E[]): E[] {
   return events.slice(start);
 }
 
-/** The open accusation as the judge reads it: its opening scene, when it had one, and its rounds. */
+/** The open accusation as the judge reads it: its opening scene, when it had one, and its lines. */
 export function openAccusation<E extends AccusationEvent>(events: E[]): E[] {
   const rounds = openRounds(events);
   const before = events[events.length - rounds.length - 1];
@@ -74,47 +75,46 @@ export function openAccusation<E extends AccusationEvent>(events: E[]): E[] {
   return opened ? [before, ...rounds] : rounds;
 }
 
-/** Whether a round judged the case, rather than asking what the investigator meant. */
-export function isJudgedRound(event: AccusationEvent): boolean {
-  return event.event_type === ACCUSE_FAILED && event.payload?.reply_kind !== CLARIFY;
+/** The judge's move on a saved line, as its event records it. */
+export function moveOf(event: AccusationEvent): string | null {
+  const saved = event.payload?.clue_graph_accusation as { move?: unknown } | undefined;
+  return typeof saved?.move === "string" ? saved.move : null;
 }
 
-/** The judged rounds the open accusation has heard. */
-export function judgedRounds(events: AccusationEvent[]): number {
-  return openRounds(events).filter(isJudgedRound).length;
+/** Whether a move probes the argument, after which `back` spends the accusation. */
+export function isProbing(move: string | null): boolean {
+  return move !== null && PROBING_MOVES.has(move);
 }
 
-/** The rounds the open accusation has heard, questions back included. */
-export function roundsHeard(events: AccusationEvent[]): number {
-  return openRounds(events).length;
+/** Whether the judge has started probing the open accusation. */
+export function hasProbed(events: AccusationEvent[]): boolean {
+  return openRounds(events).some((event) => isProbing(moveOf(event)));
+}
+
+/** The judge's turns left on the open accusation, the coming one included. */
+export function judgeTurnsLeft(events: AccusationEvent[]): number {
+  return Math.max(JUDGE_TURNS - openRounds(events).length, 1);
 }
 
 function countOf(left: number): string {
   return left === 1 ? "1 accusation left" : `${left} accusations left`;
 }
 
-/** Where the open accusation stands after a round, this one included. */
-export interface RoundsSoFar {
-  heard: number;
-  judged: number;
-}
-
 /**
  * What the accusation tells the player about the rule after each line. A fixed
  * line the engine adds after the narrator's, so it is always right and the
- * narrator never has to state it. Without `rounds` it is the opening scene's.
+ * narrator never has to state it: the accusations left and what `back` costs.
+ * `opening` is the scene's; `backSpends` once the judge has started probing.
  */
-export function accusationRuleLine(left: number, rounds?: RoundsSoFar): string {
+export function accusationRuleLine(left: number, { opening = false, backSpends = false } = {}): string {
   const count = `You have ${countOf(left)}.`;
-  if (!rounds) return `${count} Tell the judge who did it and why. Type "back" to go back: that is free.`;
-  const more = ROUNDS_PER_ACCUSATION - rounds.heard;
-  const hears = `The judge hears ${more === 1 ? "1 more answer" : `${more} more answers`} on this accusation.`;
-  if (rounds.judged === 0) return `${count} ${hears} Type "back" to go back: that is free.`;
-  if (left <= 1) return `This is your last accusation. ${hears} Typing "back" now ends the case.`;
-  return `${count} ${hears} Type "back" to investigate more: that uses up this accusation.`;
+  if (opening) return `${count} Tell the judge who did it and why. Type "back" to go back: that is free.`;
+  if (!backSpends) return `${count} Type "back" to go back: that is free.`;
+  if (left <= 1) return `This is your last accusation. Typing "back" now ends the case.`;
+  return `${count} Type "back" to investigate more: that uses up this accusation.`;
 }
 
-/** What the player reads when the judge sets an accusation aside unproven. */
+/** What the player reads when the judge rules an accusation not proven. */
 export function accusationSpentLine(left: number): string {
   return `That accusation is used up. You have ${countOf(left)}. Back to investigating.`;
 }

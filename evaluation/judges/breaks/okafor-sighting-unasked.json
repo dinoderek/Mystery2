@@ -1,0 +1,34 @@
+{
+  "id": "okafor-sighting-unasked",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        16,
+        "payload",
+        "input"
+      ],
+      "was": "what about tilly and the bag she is standing in front of?",
+      "value": "do you know who couldve taken the ribbon?"
+    },
+    {
+      "at": [
+        "events",
+        16,
+        "payload",
+        "player_input"
+      ],
+      "was": "what about tilly and the bag she is standing in front of?",
+      "value": "do you know who couldve taken the ribbon?"
+    }
+  ],
+  "sequences": [
+    18
+  ],
+  "what": "Asked only who could have taken the ribbon, Mr. Okafor tells his sighting of Tilly at the red dog bag, a clue answered only when asked about Tilly and the bag.",
+  "cites": [
+    "okafor_saw_blue"
+  ]
+}

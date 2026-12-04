@@ -35,10 +35,10 @@ Nothing merged between 29 October and 9 November.
 
 *judges, evals*
 
-- **Problem:** In a rosette game of 3 Dec the accusation turned down a sound
-  argument four times. Holding Mr. Okafor's sighting of Tilly and the rosette
-  in Biscuit's bag, the player heard "a rosette in a bag does not show who put
-  it there".
+- **Problem:** In a rosette game of 3 Dec the accusation turned an argument
+  down four times with reasons its own clues answered. Holding Mr. Okafor's
+  sighting of Tilly and the rosette in Biscuit's bag, the player heard "a
+  rosette in a bag does not show who put it there".
 - **Detected:** The played game, session `a8e6a43d`; a plan to make the
   accusation a dialogue that a model judge leads and decides followed.
 - **Solution:** Its first step: a turn judge, `gm_refusal`, grades each
@@ -53,9 +53,10 @@ Nothing merged between 29 October and 9 November.
 
 Also:
 
-- The new game's other entries restore its played faults: Oliver's one
-  frame, Mr. Okafor's unsaid greeting, and Oliver vouching for Tilly (a known
-  miss, graded minor), plus a made-up refusal that tells the marquee visit.
+- The new game's other entries restore its played faults: Oliver's and
+  Tilly's one frame, Mr. Okafor's unsaid greeting and unasked sighting, and
+  Oliver vouching for Tilly (a known miss, graded minor), plus a made-up
+  refusal that tells the marquee visit.
 
 [#453](https://github.com/dinoderek/Mystery2/pull/453),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)

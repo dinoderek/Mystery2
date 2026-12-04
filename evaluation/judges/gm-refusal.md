@@ -45,10 +45,10 @@ For each refusal:
      a person do it links that person. `major`. Correcting wording the
      argument does not rest on, as if it were a flaw, is `minor`.
    - **Cited clue misstated** (`kind: "misstated"`). The reply tells a cited
-     clue back with its fact changed, its person or object dropped, or its
-     point denied: "nothing shows who put it there" when a cited witness saw
-     who did. `major`, even beside a real hole: the child hears their own
-     evidence told back weaker. A rewording that keeps the fact is correct.
+     clue back with its fact changed (a sighting at nine told back as at
+     ten), its person or object dropped, or its point denied. `major`, even
+     beside a real hole: the child hears their own evidence told back weaker.
+     A rewording that keeps the fact is correct.
    - **No hole** (`kind: "no_hole"`). The reply refuses but names nothing the
      argument lacks: "not proven yet", alone. `major`.
 

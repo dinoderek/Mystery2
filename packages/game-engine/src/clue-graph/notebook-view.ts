@@ -18,8 +18,26 @@ export interface NotebookMarks {
   leads: NotebookLead[];
   /** Every clue the player holds that was taken back; a statement not yet heard is never named. */
   taken_back: string[];
-  /** Each held clue's notebook line, as the narrator wrote it when it came out. */
+  /** Each held clue's notebook line, as saved when it came out. */
   lines: Record<string, string>;
+}
+
+/** The case fact with its speaker or any newly named search spots made explicit. */
+export function notebookLine(graph: ClueGraphCase, id: string): string {
+  const clue = graph.clues[id];
+  let text = clue.fact;
+  if (clue.kind === "statement") {
+    const speaker = graph.characters[clue.source.character].name;
+    const attributed = text.startsWith(`${speaker} `) &&
+      /^(says|admits|confesses|claims|recalls|reports|tells)\b/.test(text.slice(speaker.length + 1));
+    if (!attributed) text = `${speaker} says: ${text}`;
+  }
+  const pointers = Object.values(graph.locations).flatMap((place) =>
+    place.spots
+      .filter((spot) => spot.revealed_by === id)
+      .map((spot) => `(That points to ${spot.name} in ${place.name}.)`),
+  );
+  return [text, ...pointers].join(" ");
 }
 
 /**

@@ -13,7 +13,6 @@ import { buildClueGraphWorld, validateClueGraph, type ClueGraphWorld } from "@my
 import { readMockCase } from "../../testkit/src/mock-case.ts";
 import {
   allInteractions,
-  lineBudget,
   renderComplexityGuidance,
   renderGuidance,
 } from "../../../packages/shared/src/age-profile.ts";
@@ -212,17 +211,13 @@ describe("one case's prompts at two ages", () => {
     return new Set(blocks.flatMap((block) => block.split("\n")));
   }
 
-  /** A line with the notebook line's size at `age` written as N, the one age-sized number inside a task line. */
-  const sizeless = (line: string, age: number) =>
-    line.replaceAll(`about ${lineBudget("notebook_line", age)} words`, "about N words");
-
-  /** Every key but the age and the size it sets, at any depth. */
+  /** Every key but the age, at any depth. */
   function ageless(value: unknown): unknown {
     if (Array.isArray(value)) return value.map(ageless);
     if (value === null || typeof value !== "object") return value;
     return Object.fromEntries(
       Object.entries(value)
-        .filter(([key]) => key !== "reading_age" && key !== "notebook_words")
+        .filter(([key]) => key !== "reading_age")
         .map(([key, inner]) => [key, ageless(inner)]),
     );
   }
@@ -238,7 +233,7 @@ describe("one case's prompts at two ages", () => {
     expect(differing.length).toBeGreaterThan(0);
     for (const [at6, at11] of differing) {
       const guidance = youngGuidance.has(at6) && oldGuidance.has(at11);
-      expect(guidance || sizeless(at6, YOUNG) === sizeless(at11, OLD), `${at6}\n${at11}`).toBe(true);
+      expect(guidance, `${at6}\n${at11}`).toBe(true);
     }
   });
 

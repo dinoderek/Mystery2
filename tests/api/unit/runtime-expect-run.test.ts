@@ -57,8 +57,8 @@ async function judgeTurn(args: string[], replies: unknown[] = [], config = confi
 }
 
 // Search replies in the clue-graph search role's shape (`graph_search`).
-const found = (id: string) => ({ narration: "You find it.", revealed_clue_id: id, costs_turn: true, input_understood: true, notebook: [{ id, line: "You found it." }] });
-const empty = { narration: "Nothing here.", revealed_clue_id: null, costs_turn: true, input_understood: true, notebook: [] };
+const found = (id: string) => ({ narration: "You find it.", revealed_clue_id: id, costs_turn: true, input_understood: true });
+const empty = { narration: "Nothing here.", revealed_clue_id: null, costs_turn: true, input_understood: true };
 
 beforeAll(() => {
   scratch = fs.mkdtempSync(path.join(os.tmpdir(), "mystery-expect-run-"));
@@ -171,7 +171,7 @@ describe("a clue-graph accusation", () => {
     const config = JSON.parse(fs.readFileSync(configFile, "utf8"));
     const envelope = path.join(scratch, "fenced-binding.json");
     fs.writeFileSync(envelope, JSON.stringify({ ...config, "narrator-stub": { ...config["narrator-stub"], extract_path: "result" } }));
-    const reply = '```json\n{"narration":"Nothing here.","revealed_clue_id":null,"notebook":[]}\n```';
+    const reply = '```json\n{"narration":"Nothing here.","revealed_clue_id":null}\n```';
     const { code, runDir } = await judgeTurn([file, "--narrator", "narrator-stub"], [{ result: reply }], envelope);
     expect(code).toBe(1);
     const result = await readResult(path.join(runDir, "fenced-role-narrator-stub", "result.json"));
@@ -187,16 +187,17 @@ describe("a clue-graph accusation", () => {
     expect((await readResult(path.join(folder, "result.json"))).production?.calls).toHaveLength(1);
     expect(JSON.parse(fs.readFileSync(path.join(folder, "turn.json"), "utf8")).response.output_role).toBe("accusation_start");
   });
-  it("rejects an invalid graph notebook before judging, even without expect", async () => {
-    const file = path.join(scratch, "invalid-notebook.json");
-    fs.writeFileSync(file, JSON.stringify({ id: "invalid-notebook", blueprint: { path: "blueprints/clue-graph/greenhouse-prizewinner.json" }, reading_age: 10, given: { mode: "explore", location_id: "greenhouse", action_count: 5, history: [] }, action: { type: "search" } }));
-    const { code, runDir } = await judgeTurn([file, "--narrator", "narrator-stub"], [{ narration: "Nothing here.", revealed_clue_id: null, notebook: {} }]);
-    expect(code).toBe(1);
-    const result = await readResult(path.join(runDir, "invalid-notebook-narrator-stub", "result.json"));
-    expect(result.run_error?.stage).toBe("parser");
-    expect(result.production?.calls[0].attempts[0].outcome).toBe("invalid");
-    expect(result.verdicts).toEqual([]);
-    expect(fs.readFileSync(path.join(runDir, "invalid-notebook-narrator-stub", "logs", "narrate-invalid-notebook-search.attempt-1.stdout.log"), "utf8")).toContain('"notebook":{}');
+  it("projects first words and their tell from the case for CLI judges", async () => {
+    const file = searchOnly({ id: "greeting", action: { type: "talk", character_id: "char-alice" }, expect: undefined, group: undefined });
+    const { code, runDir } = await judgeTurn([file, "--narrator", "narrator-stub"], [{ narration: "Alice looks up." }]);
+    expect(code).toBe(0);
+    const folder = path.join(runDir, "greeting-narrator-stub");
+    expect((await readResult(path.join(folder, "result.json"))).production?.calls).toHaveLength(1);
+    const turn = JSON.parse(fs.readFileSync(path.join(folder, "turn.json"), "utf8"));
+    expect(turn.response.raw.notebook).toEqual([
+      { id: "alice_blames_bob", line: "Alice says she saw Bob sneak into the kitchen at noon." },
+      { id: "alice_flour", line: "Alice brushes flour off her hands and will not meet your eyes." },
+    ]);
   });
   /** One case of the greenhouse accusation library, in a file of its own. */
   function libraryCase(id: string): string {

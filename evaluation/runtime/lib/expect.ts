@@ -12,8 +12,8 @@
  * - `judged`: a judge failed and the case does not say which way that errs.
  *
  * A clue-graph case may name, per clue, the details its fact holds
- * (`whole_fact`): each must be in that clue's notebook line, and in the
- * narration or the player's words it answers, or the sample `withheld` it.
+ * (`whole_fact`): each must be in the narration or the player's words it
+ * answers and in its notebook line when the replay provides one.
  *
  * A clue-graph accusation is graded on the judge's answer as the engine
  * settled it: a `move` the case does not allow, or a `ruling` other than it
@@ -151,8 +151,8 @@ interface Said {
   revealed: string[];
   used: string[];
   understood: boolean;
-  /** The notebook line written for each clue, on a clue-graph turn. */
-  lines: Record<string, string>;
+  /** A played turn's saved lines or a CLI replay's lines from the case. */
+  lines?: Record<string, string>;
   /** On a clue-graph accusation, the judge's move and ruling as the engine settled them. */
   accusation?: { move: string; ruling: string | null };
 }
@@ -172,10 +172,13 @@ function savedPayload(raw: unknown): Record<string, unknown> | null {
   return asRecord(asRecord(answer.events[0])?.payload);
 }
 
-/** A notebook as a reply lists it (`[{ id, line }]`) or as the game saves it (keyed by clue). */
+/** Replay lists its lines; the server saves a map keyed by clue ID. */
 function linesOf(notebook: unknown): Record<string, string> {
   if (Array.isArray(notebook)) {
-    return Object.fromEntries(notebook.map(asRecord).filter((entry) => typeof entry?.id === "string" && typeof entry.line === "string").map((entry) => [entry!.id, entry!.line]));
+    return Object.fromEntries(notebook.flatMap((value) => {
+      const entry = asRecord(value);
+      return typeof entry?.id === "string" && typeof entry.line === "string" ? [[entry.id, entry.line]] : [];
+    }));
   }
   return Object.fromEntries(Object.entries(asRecord(notebook) ?? {}).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
 }
@@ -213,14 +216,15 @@ export function outputSays(turn: StoredTurn): Said {
   if (!role) throw new Error("the capture does not name its requested output role");
   if (action === "accuse" && role === "graph_judge") return accusationSays(turn.response.raw);
   const output = parseRoleOutput(role, turn.response.raw);
-  // A reply carries a notebook line for each clue it brings out.
+  const notebook = asRecord(turn.response.raw)?.notebook;
+  const savedLines = Array.isArray(notebook) ? { lines: linesOf(notebook) } : {};
   if (role === "graph_search" && "revealed_clue_id" in output) {
-    return { revealed: output.revealed_clue_id ? [output.revealed_clue_id] : [], used: [], understood: output.input_understood, lines: linesOf(output.notebook) };
+    return { revealed: output.revealed_clue_id ? [output.revealed_clue_id] : [], used: [], understood: output.input_understood, ...savedLines };
   }
   // A talk reply lists the secrets it opened and the questions it answered.
   if (role === "graph_talk" && "opened" in output) {
     const opened = output.opened.map((secret) => secret.id);
-    return { revealed: [...opened, ...output.answered], used: [], understood: output.input_understood, lines: linesOf(output.notebook) };
+    return { revealed: [...opened, ...output.answered], used: [], understood: output.input_understood, ...savedLines };
   }
   throw new Error(`cannot grade ${action} with requested role ${role}`);
 }
@@ -259,7 +263,7 @@ function missingDetails(expect: Expect, said: Said, narration: string): MissingD
     for (const detail of details) {
       const name = typeof detail === "string" ? detail : detail[0];
       if (!carries(narration, detail)) missing.push({ clue, detail: name, from: "narration" });
-      if (!carries(said.lines[clue] ?? "", detail)) missing.push({ clue, detail: name, from: "notebook" });
+      if (said.lines && !carries(said.lines[clue] ?? "", detail)) missing.push({ clue, detail: name, from: "notebook" });
     }
   }
   return missing;

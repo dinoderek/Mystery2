@@ -53,7 +53,7 @@ node -e '
             : "You take a slow look around. Nothing new catches your eye just yet.",
           revealed_clue_ids: [],
           input_understood: true,
-          ...(roleName.startsWith("graph_") ? { opened: [], answered: [], notebook: [] } : {}),
+          ...(roleName.startsWith("graph_") ? { opened: [], answered: [] } : {}),
           // The judge, blueprint-blind, names nobody and asks: a move that claims nothing.
           ...(roleName === "graph_judge" ? { accused_character_id: null, cited_clue_ids: [], move: "clarify", ruling: null, hole: null } : {}),
         })

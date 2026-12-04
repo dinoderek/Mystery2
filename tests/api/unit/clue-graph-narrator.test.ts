@@ -133,7 +133,6 @@ describe("the clue-graph talk contract and mock", () => {
     const worded = { ...context, state: { ...context.state, secrets: [{ ...confession, plainly_opens_on: { line: "Ask kindly." } }] } };
     const output = parseGraphTalkOutput(mockGraphTalk(worded, "About toby_confession"));
     expect(output.opened).toEqual([{ id: "toby_confession", by: [] }]);
-    expect(output.notebook.map((entry) => entry.id)).toEqual(["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"]);
     for (const id of ["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"])
       expect(output.narration).toContain(graph.clues[id].fact.slice(0, -1));
   });
@@ -145,10 +144,10 @@ describe("the clue-graph talk contract and mock", () => {
       if (entry.text !== undefined) expect(knows.narration).toContain(entry.text);
     for (const fact of graph.common_knowledge) expect(knows.narration).toContain(fact);
     expect(knows.narration).not.toContain(graph.clues.thorne_ladder_thursday.fact);
-    expect(knows).toMatchObject({ opened: [], answered: [], notebook: [] });
+    expect(knows).toMatchObject({ opened: [], answered: [] });
     const unknown = parseGraphTalkOutput(mockGraphTalk(context, "Where were the swings?"));
     expect(unknown.narration).toContain("I don't know.");
-    expect(unknown).toMatchObject({ opened: [], answered: [], notebook: [] });
+    expect(unknown).toMatchObject({ opened: [], answered: [] });
   });
 
   it("answers no asked clue on a line that shares only everyday words with it", () => {
@@ -166,8 +165,8 @@ describe("the clue-graph talk contract and mock", () => {
     const context = buildGraphTalkContext(graph, replay(graph, atThorne), "thorne", false);
     expect(parseGraphTalkOutput(mockGraphTalk(context, "xzqv"))).toMatchObject({ input_understood: false, opened: [] });
     expect(
-      parseGraphTalkOutput({ narration: "What?", opened: ["a"], answered: ["b"], notebook: [{ id: "b", line: "B." }], input_understood: false }),
-    ).toEqual({ narration: "What?", opened: [], answered: [], notebook: [], input_understood: false, lore: [], lies: [] });
+      parseGraphTalkOutput({ narration: "What?", opened: ["a"], answered: ["b"], input_understood: false }),
+    ).toEqual({ narration: "What?", opened: [], answered: [], input_understood: false, lore: [], lies: [] });
     // A bare id cites nothing; one secret reported twice is one, citing what either cited; junk drops.
     expect(parseGraphTalkOutput({ narration: "Hi.", opened: ["a", { id: "a", by: ["x", 4] }, 3, { by: ["y"] }, { id: "b", by: "z" }] }).opened).toEqual([
       { id: "a", by: ["x"] },

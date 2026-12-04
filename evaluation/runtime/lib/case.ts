@@ -77,7 +77,7 @@ export type Detail = string | string[];
  * search's; `revealed_clue_ids` and `used_clue_ids` are a talk turn's (`ask`).
  * `judges` names turn judges whose fail makes a sample wrong, and which way.
  * `whole_fact` lists, per clue the case expects revealed, the details of its
- * fact that the narration and its notebook line must both carry.
+ * fact for the exchange and the replay's notebook line, when present.
  *
  * A clue-graph accusation (`accuse`) is graded on the judge's answer as the
  * engine settled it: its `move` (one, or a list of those allowed), and with

@@ -12,26 +12,24 @@ describe("search and accusation AI output contracts", () => {
       revealed_clue_id: null,
       costs_turn: true,
       input_understood: true,
-      notebook: [],
       lore: [],
     });
   });
 
-  it("suppresses clue reveal, notebook lines and turn cost when search input is not understood", () => {
+  it("suppresses clue reveal and turn cost when search input is not understood", () => {
     expect(
       parseGraphSearchOutput({
         narration: "You poke around, unsure what you're looking for.",
         revealed_clue_id: "clue-attic-letter",
         costs_turn: true,
         input_understood: false,
-        notebook: [{ id: "clue-attic-letter", line: "A letter." }],
+
       }),
     ).toEqual({
       narration: "You poke around, unsure what you're looking for.",
       revealed_clue_id: null,
       costs_turn: false,
       input_understood: false,
-      notebook: [],
       lore: [],
     });
   });

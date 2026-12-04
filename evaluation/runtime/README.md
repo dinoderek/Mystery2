@@ -76,9 +76,9 @@ narrator's output as the game reads it: `revealed_clue_id` (search; an id or
 `expect.judges` maps a turn judge to how its fail
 errs (`withheld`, `given_away`, `either`); it always runs. See
 `cases/clue-graph/mock-case/expect.ts`. `whole_fact` lists an expected
-clue's details (spellings each): its notebook line, and the narration or the
-player's words it answers, must hold each. A tell riding on a
-statement counts with it.
+clue's details by accepted spelling. The narration or the player's words it
+answers must hold each. It also checks the replay's notebook line when present.
+A tell riding on a statement counts with it.
 
 An accusation line replays as in play: the judge answers, the
 engine settles the answer, and a ruling ending the case adds the closing

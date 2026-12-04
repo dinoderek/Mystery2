@@ -62,7 +62,6 @@ describe("talk AI output contracts", () => {
       narration: "I was in the kitchen.",
       opened: [],
       answered: [],
-      notebook: [],
       input_understood: true,
       lore: [],
       lies: [],
@@ -85,10 +84,9 @@ describe("talk AI output contracts", () => {
         narration: "Sorry — what?",
         opened: ["gate"],
         answered: ["answer"],
-        notebook: [{ id: "answer", line: "A line." }],
         input_understood: false,
       }),
-    ).toEqual({ narration: "Sorry — what?", opened: [], answered: [], notebook: [], input_understood: false, lore: [], lies: [] });
+    ).toEqual({ narration: "Sorry — what?", opened: [], answered: [], input_understood: false, lore: [], lies: [] });
   });
 
   it("reads each new lie with what was said and why, and none when the line was not understood", () => {
@@ -104,9 +102,6 @@ describe("talk AI output contracts", () => {
     expect(() => parseGraphTalkOutput({ narration: "Hm.", lies: "he lied" })).toThrow("lies");
   });
 
-  it("rejects a notebook entry without an id or a line", () => {
-    expect(() => parseGraphTalkOutput({ narration: "Hm.", notebook: [{ id: "clue" }] })).toThrow("notebook line");
-  });
 
   it("accepts valid talk-end output", () => {
     expect(

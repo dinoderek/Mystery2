@@ -92,7 +92,6 @@ describe("AI call log", () => {
         revealed_clue_id: null,
         costs_turn: true,
         input_understood: true,
-        notebook: [],
       },
       parsed_ok: true,
       error: null,
@@ -151,7 +150,6 @@ describe("AI call log", () => {
         revealed_clue_id: null,
         costs_turn: true,
         input_understood: true,
-        notebook: [],
       }),
     );
     const provider = createAIProviderFromProfile(

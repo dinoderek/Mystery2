@@ -194,34 +194,25 @@ function mockGraphEnding(context: GraphEndingContext): string {
   return `[Mock] You solved it! ${ending.culprit} did it. Why: ${ending.motive} You could tell: ${shown.join(" ")} ${took} Ask me anything about the case.`;
 }
 
-/** The mock's notebook line for a clue: its wording, marked as the narrator's, so a test can tell it from the fact. */
-export function mockNotebookLine(text: string, spot?: NamedSpot): string {
-  return `[Mock] ${mockWording(text, spot)}`;
-}
-
 /** A clue that comes out on a mock line: said, or (for a tell) seen, which the narration puts in brackets. */
 interface MockEntry {
-  id: string;
   text: string;
   seen?: true;
   names_spot?: NamedSpot;
 }
 
-function entryAndRiders(id: string, text: string, spot: NamedSpot | undefined, riders: Rider[]): MockEntry[] {
+function entryAndRiders(text: string, spot: NamedSpot | undefined, riders: Rider[]): MockEntry[] {
   return [
-    { id, text, ...(spot ? { names_spot: spot } : {}) },
-    ...riders.map((rider): MockEntry => ({ id: rider.id, text: rider.does, seen: true, ...(rider.names_spot ? { names_spot: rider.names_spot } : {}) })),
+    { text, ...(spot ? { names_spot: spot } : {}) },
+    ...riders.map((rider): MockEntry => ({ text: rider.does, seen: true, ...(rider.names_spot ? { names_spot: rider.names_spot } : {}) })),
   ];
 }
 
-function mockSaid(entries: MockEntry[]): { said: string[]; notebook: Array<{ id: string; line: string }> } {
-  return {
-    said: entries.map((entry) => {
-      const worded = mockWording(entry.text, entry.names_spot);
-      return entry.seen ? `(${worded})` : worded;
-    }),
-    notebook: entries.map((entry) => ({ id: entry.id, line: mockNotebookLine(entry.text, entry.names_spot) })),
-  };
+function mockSaid(entries: MockEntry[]): string[] {
+  return entries.map((entry) => {
+    const worded = mockWording(entry.text, entry.names_spot);
+    return entry.seen ? `(${worded})` : worded;
+  });
 }
 
 /**
@@ -253,15 +244,14 @@ function mockOpens(secret: TalkSecret, line: string, names: (text: string) => bo
  * Insisting alone opens nothing. A line with "know" in it tells the plain
  * entries of their account, and the common knowledge; asked whether they lie,
  * one with something to hide tells a new lie (`mockLies`); a line that earns
- * and tells nothing gets a plain "I don't know". Every clue that comes out gets
- * its notebook line; a first meeting shows how they look, and tells one
+ * and tells nothing gets a plain "I don't know". A first meeting shows how they look, and tells one
  * made-up detail about them, returned as lore.
  */
 export function mockGraphTalk(context: GraphTalkContext, playerInput: string | null): Record<string, unknown> {
   const { character, state } = context;
-  const firstWords = state.says_first.flatMap((entry) => entryAndRiders(entry.id, entry.says, entry.names_spot, entry.with));
+  const firstWords = state.says_first.flatMap((entry) => entryAndRiders(entry.says, entry.names_spot, entry.with));
   if (playerInput === null) {
-    const { said, notebook } = mockSaid(firstWords);
+    const said = mockSaid(firstWords);
     const looks = character.appearance ? ` ${character.appearance.join(" ")}` : "";
     const lore = character.appearance ? [{ about: { character: character.id }, fact: `${character.name} hums the same little tune when thinking.` }] : [];
     const detail = lore.map((entry) => ` ${entry.fact}`).join("");
@@ -270,14 +260,13 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
       narration: `[Mock] ${character.name} is here in ${context.location_name}.${looks}${detail}${greeting}`,
       opened: [],
       answered: [],
-      notebook,
       input_understood: true,
       lore,
       lies: [],
     };
   }
   if (looksUnintelligible(playerInput)) {
-    return { narration: `[Mock] ${character.name} blinked. "Sorry — what?"`, opened: [], answered: [], notebook: [], input_understood: false, lore: [], lies: [] };
+    return { narration: `[Mock] ${character.name} blinked. "Sorry — what?"`, opened: [], answered: [], input_understood: false, lore: [], lies: [] };
   }
   const line = playerInput.toLowerCase();
   const names = (text: string) => line.includes(text.toLowerCase());
@@ -297,11 +286,11 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   const secretWords = opened.flatMap(({ secret }) =>
     [...secret.brings_out, secret].filter((entry) => !told.has(entry.id) && told.add(entry.id)),
   );
-  const { said: spokenClues, notebook } = mockSaid([
+  const spokenClues = mockSaid([
     ...firstWords,
-    ...answers.flatMap((entry) => entryAndRiders(entry.id, entry.says, entry.names_spot, entry.with)),
-    ...tells.map((entry): MockEntry => ({ id: entry.id, text: entry.does, seen: true, ...(entry.names_spot ? { names_spot: entry.names_spot } : {}) })),
-    ...secretWords.flatMap((entry) => entryAndRiders(entry.id, entry.says, entry.names_spot, entry.with)),
+    ...answers.flatMap((entry) => entryAndRiders(entry.says, entry.names_spot, entry.with)),
+    ...tells.map((entry): MockEntry => ({ text: entry.does, seen: true, ...(entry.names_spot ? { names_spot: entry.names_spot } : {}) })),
+    ...secretWords.flatMap((entry) => entryAndRiders(entry.says, entry.names_spot, entry.with)),
   ]);
   const plain = character.account.flatMap((entry) => (entry.clue === undefined ? [entry.text] : []));
   const shared = /\bknow\b/.test(line) ? [...plain, ...context.common_knowledge] : [];
@@ -313,7 +302,6 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
       : `[Mock] ${character.name} says: "I don't know."`,
     opened: opened.filter(({ secret }) => !chained.has(secret.id)).map(({ secret, by }) => ({ id: secret.id, by })),
     answered: [...answers, ...tells].map((entry) => entry.id),
-    notebook,
     input_understood: true,
     lore: [],
     lies: lies.filter((lie) => !lie.told).map(({ says, why }) => ({ says, why })),
@@ -351,7 +339,6 @@ export function mockGraphSearch(context: GraphSearchContext): Record<string, unk
       revealed_clue_id: null,
       costs_turn: false,
       input_understood: false,
-      notebook: [],
       lore: [],
     };
   }
@@ -370,7 +357,6 @@ export function mockGraphSearch(context: GraphSearchContext): Record<string, unk
     revealed_clue_id: found?.id ?? null,
     costs_turn: true,
     input_understood: true,
-    notebook: found ? [{ id: found.id, line: mockNotebookLine(found.text, found.names_spot) }] : [],
     lore,
   };
 }

@@ -1,18 +1,18 @@
 // A clue-graph case's talk and search turns (`docs/clue-graph.md`). The engine
 // derives what can come out from the graph and the events; the narrator plays
-// it, reports what a line earned, and writes a notebook line for every clue
-// that comes out. A report the state did not offer, lines that are not
-// exactly the clues that come out, or narration that never says one of them,
-// fail the turn before anything is saved.
+// it, reports what a line earned, and the engine writes the notebook from
+// the case facts. An unoffered report or a clue omitted from narration fails
+// before anything is saved.
 // Each turn that counts saves its `ClueGraphEvent`, lines included, in
 // `payload.clue_graph`, the record the play is folded from.
 
 import type { RevealedClue } from "../../../shared/src/mystery-api-contracts.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
-import { parseGraphSearchOutput, parseGraphTalkOutput, type NotebookLine, type OpenedSecret } from "../ai-contracts.ts";
+import { parseGraphSearchOutput, parseGraphTalkOutput, type OpenedSecret } from "../ai-contracts.ts";
 import { playOf } from "../clue-graph/history.ts";
 import { acceptLore, type LoreEntry, type SavedLie, type TalkLie } from "../clue-graph/lore.ts";
 import { resolveGraphSearchWords, spotsToSearchLine } from "../clue-graph/narrator-context.ts";
+import { notebookLine } from "../clue-graph/notebook-view.ts";
 import {
   applyEvent,
   chainOf,
@@ -23,7 +23,6 @@ import {
   type ClueGraphEvent,
   type ClueGraphPlay,
   type ClueGraphStep,
-  type NotebookLines,
 } from "../clue-graph/play.ts";
 import { narrationSays } from "../clue-graph/spoken.ts";
 import { hasSomethingToHide, talkState } from "../clue-graph/talk-state.ts";
@@ -59,53 +58,33 @@ function recordsFor(game: TurnGame, step: ClueGraphStep): RevealedClue[] {
   });
 }
 
-/**
- * The event with the narrator's notebook lines, and its fold. The lines must be
- * exactly the clues the event brings out, each once: a missing or extra line
- * fails the turn. The narration must say every one of them: the notebook line
- * never stands in for it. A line for a clue the player already holds, which
- * the narrator restated, is dropped, as a repeated report is.
- */
+/** Record the case's wording for every clue newly revealed by this event. */
 function withNotebook<E extends Exclude<ClueGraphEvent, { type: "move" }>>(
-  game: TurnGame,
-  runtime: TurnRuntime,
+  graph: ClueGraphCase,
   play: ClueGraphPlay,
   event: E,
-  reply: { action: string; narration: string; lines: NotebookLine[] },
 ): { event: E; step: ClueGraphStep } {
-  const { action, narration, lines } = reply;
-  const graph = graphOf(game);
-  const revealed = applyEvent(graph, play, event).revealed;
-  const notebook: NotebookLines = {};
-  const extra: string[] = [];
-  const twice: string[] = [];
-  const restated: string[] = [];
-  for (const { id, line } of lines) {
-    if (Object.hasOwn(notebook, id)) twice.push(id);
-    else if (revealed.includes(id)) notebook[id] = line;
-    else if (play.held.includes(id)) restated.push(id);
-    else extra.push(id);
-  }
-  const missing = revealed.filter((id) => !Object.hasOwn(notebook, id));
-  if (missing.length > 0 || extra.length > 0 || twice.length > 0) {
-    rejectOutput(runtime, action, "Clue-graph notebook lines are not the clues the turn brings out", {
-      expected_clue_ids: revealed,
-      missing_clue_ids: missing,
-      extra_clue_ids: extra,
-      repeated_clue_ids: twice,
-    });
-  }
+  const step = applyEvent(graph, play, event);
+  if (step.revealed.length === 0) return { event, step };
+
+  const notebook = Object.fromEntries(step.revealed.map((id) => [id, notebookLine(graph, id)]));
+  step.play.lines = { ...step.play.lines, ...notebook };
+  return { event: { ...event, notebook }, step };
+}
+
+function requireSpokenClues(
+  graph: ClueGraphCase,
+  runtime: TurnRuntime,
+  action: string,
+  narration: string,
+  revealed: string[],
+): void {
   const unsaid = revealed.filter((id) => !narrationSays(narration, graph.clues[id].fact));
   if (unsaid.length > 0) {
     rejectOutput(runtime, action, "Clue-graph narration never says a clue the turn brings out", {
       unsaid_clue_ids: unsaid,
     });
   }
-  if (restated.length > 0) {
-    runtime.logger.log("notebook.line_for_held_clue", { game_id: game.game_id, action, clue_ids: restated });
-  }
-  const recorded = revealed.length > 0 ? { ...event, notebook } : event;
-  return { event: recorded, step: applyEvent(graph, play, recorded) };
 }
 
 /**
@@ -167,8 +146,7 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
     throw new RequestRejectedError(400, `Character ${characterId} not found in current location`, "character_not_found_in_location");
   }
   const play = playOf(graph, game.history);
-  const talk = { type: "talk" as const, character: character.id };
-  const greeted = applyEvent(graph, play, talk);
+  const { event, step } = withNotebook(graph, play, { type: "talk", character: character.id });
 
   const { prompt, context } = await buildRoleRequest({
     role: "graph_talk",
@@ -181,13 +159,13 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
     player_input: null,
     conversation_history: game.history,
   });
-  // A greeting has no words to misunderstand: its first words always come out, with their lines.
+  // A greeting has no words to misunderstand: its first words always come out.
   const parse = (value: unknown) =>
     parseGraphTalkOutput(typeof value === "object" && value !== null ? { ...value, input_understood: true } : value);
   const output = await askRole(runtime, "talk", { role: "graph_talk", prompt, context, parse });
   // A greeting offers only its first words, which come out regardless; a
   // revisit may restate what the player already holds.
-  const harmless = new Set([...greeted.revealed, ...play.held]);
+  const harmless = new Set([...step.revealed, ...play.held]);
   const unoffered = [...output.opened.map((secret) => secret.id), ...output.answered].filter((id) => !harmless.has(id));
   if (unoffered.length > 0) {
     rejectOutput(runtime, "talk", "Clue-graph greeting reported clues it did not offer", {
@@ -195,10 +173,10 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
       clue_ids: unoffered,
     });
   }
-  const { event, step } = withNotebook(game, runtime, play, talk, { action: "talk", narration: output.narration, lines: output.notebook });
   // A greeting answers nothing, so it has nothing to lie about.
   const lies = liesField(game, runtime, { action: "talk", character_id: character.id, may: false, narration: output.narration }, output.lies);
   const kept = step.revealed;
+  requireSpokenClues(graph, runtime, "talk", output.narration, kept);
   const portrait = character.portrait_image_id ?? null;
 
   return {
@@ -327,10 +305,11 @@ export async function resolveGraphLine(
   const output = await askRole(runtime, "ask", { role: "graph_talk", prompt, context, parse: parseGraphTalkOutput });
   // A line not understood is no line: nothing comes out, first words included.
   const accepted = output.input_understood
-    ? withNotebook(game, runtime, play, acceptLine(game, runtime, play, character.id, output), { action: "ask", narration: output.narration, lines: output.notebook })
+    ? withNotebook(graph, play, acceptLine(game, runtime, play, character.id, output))
     : null;
   const event = accepted?.event ?? null;
   const kept = accepted?.step.revealed ?? [];
+  requireSpokenClues(graph, runtime, "ask", output.narration, kept);
   // Whether they may lie is read before the line: what it opens is what they were hiding.
   const may = hasSomethingToHide(graph, play, character.id);
   const lies = liesField(game, runtime, { action: "ask", character_id: character.id, may, narration: output.narration }, output.lies);
@@ -419,14 +398,11 @@ export async function resolveGraphSearch(game: TurnGame, runtime: TurnRuntime, q
   const output = await askRole(runtime, "search", { role: "graph_search", prompt, context, parse: parseGraphSearchOutput });
   // Gibberish searches nothing and costs nothing.
   const accepted = output.input_understood
-    ? withNotebook(game, runtime, play, searchEvent(runtime, resolveGraphSearchWords(graph, play, query), output.revealed_clue_id), {
-        action: "search",
-        narration: output.narration,
-        lines: output.notebook,
-      })
+    ? withNotebook(graph, play, searchEvent(runtime, resolveGraphSearchWords(graph, play, query), output.revealed_clue_id))
     : null;
   const event = accepted?.event ?? null;
   const kept = accepted?.step.revealed ?? [];
+  requireSpokenClues(graph, runtime, "search", output.narration, kept);
   const clueId = kept[0] ?? null;
   const spotsLine = spotsToSearchLine(graph, accepted?.step.play ?? play, event?.spot);
 

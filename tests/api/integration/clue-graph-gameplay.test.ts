@@ -12,7 +12,6 @@ import {
   validateClueGraph,
 } from "@my2/shared";
 import { API_URL, TEST_CONFIG_ROOT, patchStoredSession, readStoredEvents, sendLine, setupApiTestAuth } from "./helpers.ts";
-import { mockNotebookLine } from "../../../packages/game-engine/src/ai-provider.ts";
 import { clueGraphEvents } from "../../../packages/game-engine/src/clue-graph/history.ts";
 import { notebook } from "../../../packages/game-engine/src/clue-graph/leads.ts";
 import { replay } from "../../../packages/game-engine/src/clue-graph/play.ts";
@@ -65,7 +64,7 @@ describe("selectable clue-graph case", () => {
 
       writeFixture("EDITED ON DISK");
       const turn = GameTurnResponseSchema.parse(await (await sendLine(auth, started.game_id, "search the smashed pumpkin")).json());
-      const line = mockNotebookLine("Small club-welly prints squelch through the pumpkin mush.");
+      const line = "Small club-welly prints squelch through the pumpkin mush.";
       expect(turn.kind === "turn" && turn.revealed_clues.map((clue) => clue.text)).toEqual([line]);
       const stored = readStoredEvents(started.game_id).at(-1);
       expect(stored?.payload?.clue_graph).toEqual({
@@ -170,10 +169,10 @@ describe("selectable clue-graph case", () => {
     };
 
     const first = await playGame("clue-graph-replay-a");
-    // Tells are in it, and every entry is the narrator's line, not the fact.
+    // Tells are in it, and the entries match the case facts.
     expect(first.live.map(([id]) => id)).toContain("react_dobbs_slippers");
     expect(first.live.length).toBeGreaterThan(8);
-    for (const [id, text] of first.live) expect(text).toBe(mockNotebookLine(graph.clues[id].fact));
+    for (const [id, text] of first.live) expect(text).toBe(graph.clues[id].fact);
     expect(first.resumed).toEqual(first.live);
     expect(first.replayed).toEqual(first.live);
     // The same lines played again give the same notebook.

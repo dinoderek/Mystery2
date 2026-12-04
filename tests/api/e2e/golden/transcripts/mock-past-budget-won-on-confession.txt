@@ -96,4 +96,4 @@ pages
     step 23 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
     step 24 | You (investigator): "Nobody else could have."
     step 24 | Narrator (narrator): "[Mock] Proven: your argument holds."
-    step 24 | Narrator (narrator): "[Mock] You solved it! Alice did it. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. You could tell: [Mock] Alice admits she ate all the cookies herself and hid her crumby apron in the laundry basket. The case took 11 actions. Ask me anything about the case."
+    step 24 | Narrator (narrator): "[Mock] You solved it! Alice did it. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. You could tell: Alice admits she ate all the cookies herself and hid her crumby apron in the laundry basket. The case took 11 actions. Ask me anything about the case."

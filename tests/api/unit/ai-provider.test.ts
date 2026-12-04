@@ -264,7 +264,6 @@ describe("ai-provider mock role output", () => {
     expect(output.narration).toContain("Kitchen");
     expect(output.narration).toContain("A crumb on the floor.");
     expect(output.revealed_clue_id).toBe("clue-crumb");
-    expect(output.notebook.map((entry) => entry.id)).toEqual(["clue-crumb"]);
   });
 
   it("fails parsing when output shape is invalid", async () => {

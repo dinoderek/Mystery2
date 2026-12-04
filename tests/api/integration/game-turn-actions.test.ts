@@ -79,7 +79,7 @@ describe("game-turn actions", () => {
       expect(first.revealed_clues).toHaveLength(1);
       expect(first.revealed_clues[0]).toMatchObject({
         id: "clue_score_sheet",
-        text: `[Mock] ${SCORE_SHEET}`,
+        text: SCORE_SHEET,
         source: "search",
         origin: { kind: "location" },
         off_script: false,
@@ -100,12 +100,12 @@ describe("game-turn actions", () => {
       const searches = readStoredEvents(gameId).filter((event) => event.event_type === "search");
       expect(searches[0].payload).toMatchObject({
         revealed_clue_id: "clue_score_sheet",
-        revealed_clue_text: `[Mock] ${SCORE_SHEET}`,
+        revealed_clue_text: SCORE_SHEET,
         revealed_clue_ids: ["clue_score_sheet"],
       });
       expect(searches[1].payload).toMatchObject({
         revealed_clue_id: "clue_bookshelf_toy",
-        revealed_clue_text: `[Mock] ${TOY_MOUSE}`,
+        revealed_clue_text: TOY_MOUSE,
         revealed_clue_ids: ["clue_bookshelf_toy"],
       });
       expect(searches[2].payload).toMatchObject({

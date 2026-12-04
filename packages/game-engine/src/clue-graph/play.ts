@@ -13,7 +13,7 @@ import {
 } from "../../../shared/src/clue-graph-schema.ts";
 
 /**
- * The narrator's notebook line for each clue a turn brought out, by clue ID:
+ * The saved notebook line for each clue a turn brought out, by clue ID:
  * saved with the event, and what every later reader shows for that clue.
  */
 export type NotebookLines = Record<string, string>;

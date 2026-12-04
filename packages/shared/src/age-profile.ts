@@ -258,17 +258,11 @@ export function renderGuidance(id: InteractionId, age: number, mustSay?: string)
   return `${renderComplexityGuidance(age)}\n${renderLengthGuidance(id, age, mustSay)}`;
 }
 
-/**
- * Two lines the narrator writes outside an interaction, each with an explicit
- * word budget per age: a case's menu line (the `one_liner` role, from the
- * case's first opening fact) and a notebook line (a clue as the investigator
- * noted it).
- */
-export type LineId = "menu_line" | "notebook_line";
+/** Age-specific word budget for a case's menu line, outside an interaction. */
+export type LineId = "menu_line";
 
 const LINE_BUDGET: Record<LineId, Record<number, number>> = {
   menu_line: { 6: 8, 7: 10, 8: 12, 9: 14, 10: 16, 11: 18 },
-  notebook_line: { 6: 12, 7: 14, 8: 16, 9: 20, 10: 24, 11: 28 },
 };
 
 /** The explicit target word budget for a line at a given age. */

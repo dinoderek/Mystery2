@@ -23,7 +23,7 @@
  */
 
 import type { AIPromptKey, AIRoleName } from "./ai-contracts.ts";
-import { lineBudget, type InteractionId } from "../../shared/src/age-profile.ts";
+import type { InteractionId } from "../../shared/src/age-profile.ts";
 import {
   type AIContext,
   type BlueprintContext,
@@ -175,11 +175,6 @@ export type RoleRequestInput = GameRoleInput | OneLinerRoleInput;
 
 type InputFor<R extends RoleRequestName> = Extract<RoleRequestInput, { role: R }>;
 
-/** How long a notebook line runs at the reader's age. */
-function notebookWords(readingAge: number): number {
-  return lineBudget("notebook_line", readingAge);
-}
-
 function locationNameFor(blueprint: BlueprintContext, locationId: string | null | undefined): string {
   if (!locationId) return "";
   return findLocationById(blueprint, locationId)?.name ?? locationId;
@@ -303,7 +298,6 @@ const REGISTRY: Record<RoleRequestName, any> = {
         ...names,
         location_name: locationNameFor(input.blueprint, input.location_id),
         turn: renderPrompt(input.player_input === null ? GRAPH_TALK_GREETING_TURN : GRAPH_TALK_LINE_TURN, names),
-        notebook_words: notebookWords(input.reading_age),
       };
     },
     interaction: (input: InputFor<"graph_talk">) =>
@@ -325,7 +319,6 @@ const REGISTRY: Record<RoleRequestName, any> = {
     vars: (input: InputFor<"graph_search">) => ({
       location_name: locationNameFor(input.blueprint, input.location_id),
       search_target: input.search_query ? `: "${input.search_query}"` : "",
-      notebook_words: notebookWords(input.reading_age),
     }),
     // A known outcome has one budget; a judged one states both.
     interaction: (input: InputFor<"graph_search">) => {

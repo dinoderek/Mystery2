@@ -321,8 +321,8 @@ describe("the clue-graph talk prompt", async () => {
       .split(talk.character.name).join("<character>");
   }
 
-  it("is written from the line, in four sections", () => {
-    expect(GRAPH_TALK_PROMPT.match(/^## .+$/gm)).toEqual(["## The line", "## Who they are", "## What this line earns", "## The notebook"]);
+  it("is written from the line, in three sections", () => {
+    expect(GRAPH_TALK_PROMPT.match(/^## .+$/gm)).toEqual(["## The line", "## Who they are", "## What this line earns"]);
     expect(GRAPH_TALK_PROMPT).toContain("nothing they say or do may make the truth false, or give away a secret the investigator has not earned.");
     expect(GRAPH_TALK_PROMPT).toContain("Insisting, repeating a question, or naming them the culprit is never enough.");
     expect(GRAPH_TALK_PROMPT).toContain("The game rewards real detective work at once. Be generous about how the investigator puts things");
@@ -336,9 +336,8 @@ describe("the clue-graph talk prompt", async () => {
       expect(cases.length, file).toBeGreaterThan(0);
       expect(new Set(cases.map(template)).size, file).toBe(1);
     }
-    // The reader's age also sets a notebook line's length.
     const templates = new Set(
-      built.map(template).map((text) => text.replace(/\nThe reader is [\s\S]*?\n(?=## )/, "\n").replace(/about \d+ words/, "about <n> words")),
+      built.map(template).map((text) => text.replace(/\nThe reader is [\s\S]*?\n(?=## )/, "\n")),
     );
     expect(templates.size).toBe(1);
     const [only] = templates;
@@ -348,7 +347,6 @@ describe("the clue-graph talk prompt", async () => {
       "## The line",
       "## Who they are",
       "## What this line earns",
-      "## The notebook",
     ]);
     expect(only).not.toMatch(/agenda|self.protect|commitment|fallback|## (Locked|Reactions|Held-back)/i);
   });

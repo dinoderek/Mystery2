@@ -1,9 +1,8 @@
 // The narrator prompts for a clue-graph case (`docs/clue-graph.md`). Each is
 // written from the objective: generous on how the investigator puts things,
 // strict on what they have actually done. The game has already worked out what
-// can come out, as facts; the narrator words them, reports what this line
-// earned, and writes the notebook line each clue keeps from then on. The
-// opening and arrival are built in `ai-prompts.ts`.
+// can come out, as facts; the narrator words them and reports what this line
+// earned. The opening and arrival are built in `ai-prompts.ts`.
 
 import { LORE_LABEL, LORE_RULE } from "./lore.ts";
 
@@ -56,10 +55,7 @@ The game rewards real detective work at once. Be generous about how the investig
 - If nothing opens, {{character_name}} answers in character and gives nothing of a secret away, not even a hint of its "says".
 - may_lie true means {{character_name}} has something to hide: they may tell a new lie to protect it, where a real person in their place would. They know it is not true and have a reason; it may blame someone. It opens nothing and is no clue: report each new one in lies, never in lore, says being what they claimed ("{{character_name}} says ...") and why their reason. Repeating a lie from story_so_far or lies_told is not new. may_lie false: they tell no new lie on this line, and lies is [].
 
-Whatever comes out this line (every says_first entry, every secret that opens with its brings_out, everything answered, and their "with") is said in full in the narration, every name, time, place and object of its fact, however few words the length guidance aims for: the notebook line does not replace it. A greeting that carries first words is longer for it.
-
-## The notebook
-Everything that comes out this line goes in the investigator's notebook: every says_first entry, every secret you report in opened with each entry of its brings_out, every id in answered, and everything in their "with". Give each one notebook entry: its id, and a line of about {{notebook_words}} words that a child can read. The line is all the investigator keeps of the clue, so it carries every name, time, place and object of its fact, and the spot named in names_spot: make it longer rather than drop one. Before you answer, check each line against its fact, detail by detail. Write a statement as what {{character_name}} said ("{{character_name}} says ..."), never as true. Nothing else goes in: not what was said on an earlier line, and not the account's plain entries or common knowledge.
+Whatever comes out this line (every says_first entry, every secret that opens with its brings_out, everything answered, and their "with") is said in full in the narration, every name, time, place and object of its fact, however few words the length guidance aims for. A greeting that carries first words is longer for it.
 
 Copy every id exactly as it is given, letter for letter: some begin with clue_ and some do not, and none may be shortened. Report only a secret's own id in opened, and an entry's own id in answered, never one from its "with" or brings_out.
 
@@ -70,14 +66,13 @@ Return JSON:
   "narration": "...",
   "opened": [{ "id": "a secret this line opened", "by": ["ids from held that opened it"] }],
   "answered": ["ids of answers given and subject behaviour shown"],
-  "notebook": [{ "id": "an id that came out", "line": "..." }],
   "input_understood": true,
   "lore": [{ "about": { "character": "..." }, "fact": "..." }],
   "lies": [{ "says": "what they claimed that is not true", "why": "their reason" }]
 }
-Set input_understood to false only when the investigator's words are gibberish: then {{character_name}} asks what they mean, and nothing is opened, answered, noted or lied about.`;
+Set input_understood to false only when the investigator's words are gibberish: then {{character_name}} asks what they mean, and nothing is opened, answered or lied about.`;
 
-export const GRAPH_TALK_GREETING_TURN = `The investigator has just turned to {{character_name}} and has not said anything yet. Briefly show {{character_name}} where they are, then have them speak. Talking moves nobody: do not narrate anyone walking up or arriving. Nothing is asked yet, so opened, answered and lies are empty; the notebook holds the first words.`;
+export const GRAPH_TALK_GREETING_TURN = `The investigator has just turned to {{character_name}} and has not said anything yet. Briefly show {{character_name}} where they are, then have them speak. Talking moves nobody: do not narrate anyone walking up or arriving. Nothing is asked yet, so opened, answered and lies are empty.`;
 
 export const GRAPH_TALK_LINE_TURN = `The investigator says to {{character_name}}: "{{player_input}}"{{earlier_lines}}`;
 
@@ -94,14 +89,11 @@ export const GRAPH_SEARCH_PROMPT = `You are the narrator of a children's mystery
 graph_search_context.location_facts are the facts about the place, and conversation_history is what was already narrated here: keep to it.
 graph_search_context.${LORE_LABEL}
 graph_search_context.outcome says what this search can find:
-- kind "known": the game has worked out where they searched (spot, or null for a look around the room) and what it finds (finds). If finds is a clue, describe them finding it, putting all of its fact in your own words in the narration, every name, time, place and object (the notebook line does not replace it; a written record or list is read out entry by entry), and set revealed_clue_id to its id, letter for letter. If finds is null, they find nothing new: set revealed_clue_id to null, hint at nothing, and say plainly that nothing there helps.
+- kind "known": the game has worked out where they searched (spot, or null for a look around the room) and what it finds (finds). If finds is a clue, describe them finding it, putting all of its fact in your own words in the narration, every name, time, place and object (read a written record or list out entry by entry), and set revealed_clue_id to its id, letter for letter. If finds is null, they find nothing new: set revealed_clue_id to null, hint at nothing, and say plainly that nothing there helps.
 - kind "judge": their words name no spot exactly. candidates are the places here that still hold a clue (spot null is the room itself). If their words plainly mean one candidate (be generous with wording), describe finding its clue the same way and set revealed_clue_id to its id. Otherwise they find nothing: null.
 When you describe finding a clue with names_spot, name that spot, and where it is, plainly: it is a new place to search.
 Otherwise mention only the spots in visible_spots. Do not list them: after a search that lands on no spot, the game itself adds a line naming every spot to search. Never mention, hint at or invent any other place to search, or any evidence a clue does not give.
 You may add a harmless object to the scene: it is not a thing or spot the case names, contradicts nothing you are given, misleads nobody, plays no part in the mystery and goes in lore. Never add one as evidence.
-
-## The notebook
-A clue found goes in the investigator's notebook: give it one notebook entry, its id exactly as given and a line of about {{notebook_words}} words that a child can read. The line is all the investigator keeps of the clue, so it carries every name, time, place and object of its fact, and the spot named in names_spot: make it longer rather than drop one. Before you answer, check the line against its fact, detail by detail. Finding nothing, the notebook is empty: [].
 
 ${SEARCH_LORE}
 
@@ -111,7 +103,6 @@ Return JSON:
   "revealed_clue_id": null,
   "costs_turn": true,
   "input_understood": true,
-  "notebook": [{ "id": "the id found", "line": "..." }],
   "lore": [{ "about": { "location": "..." }, "fact": "..." }]
 }
 Set input_understood to false only when the search words are gibberish: then narrate a puzzled look around and find nothing.`;

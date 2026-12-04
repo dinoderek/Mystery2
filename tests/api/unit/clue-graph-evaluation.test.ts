@@ -239,26 +239,24 @@ describe("the runtime harness on a clue-graph case", () => {
     expect(resolveRoleName("accuse", accusing, { type: "accuse" }, blueprint, [])).toBe("accusation_start");
   });
 
-  it("reads what a clue-graph talk reply opened and answered, and the line it wrote for each", () => {
-    const notebook = [{ id: "toby_blames_mia", line: "Toby says it could have been Mia." }, { id: "toby_no_key", line: "Toby says he has not seen the key." }];
+  it("reads what a clue-graph talk reply opened and answered, from the reported IDs", () => {
     const turn = {
       action: { type: "ask" },
-      response: { output_role: "graph_talk", raw: { narration: "Hm.", opened: ["toby_blames_mia"], answered: ["toby_no_key"], notebook, input_understood: true } },
+      response: { output_role: "graph_talk", raw: { narration: "Hm.", opened: ["toby_blames_mia"], answered: ["toby_no_key"], input_understood: true } },
     } as unknown as Parameters<typeof outputSays>[0];
     expect(outputSays(turn)).toEqual({
       revealed: ["toby_blames_mia", "toby_no_key"],
       used: [],
       understood: true,
-      lines: { toby_blames_mia: "Toby says it could have been Mia.", toby_no_key: "Toby says he has not seen the key." },
     });
   });
 
-  it("reads a clue-graph search reply's find and its line", () => {
+  it("reads a clue-graph search reply's reported find", () => {
     const turn = {
       action: { type: "search" },
-      response: { output_role: "graph_search", raw: { narration: "Glass.", revealed_clue_id: "clue_glass_outside", costs_turn: true, input_understood: true, notebook: [{ id: "clue_glass_outside", line: "The glass is outside." }] } },
+      response: { output_role: "graph_search", raw: { narration: "Glass.", revealed_clue_id: "clue_glass_outside", costs_turn: true, input_understood: true } },
     } as unknown as Parameters<typeof outputSays>[0];
-    expect(outputSays(turn)).toEqual({ revealed: ["clue_glass_outside"], used: [], understood: true, lines: { clue_glass_outside: "The glass is outside." } });
+    expect(outputSays(turn)).toEqual({ revealed: ["clue_glass_outside"], used: [], understood: true });
   });
 
   it("seeds the private snapshot beside the session, so the server plays the case and not the file", async () => {

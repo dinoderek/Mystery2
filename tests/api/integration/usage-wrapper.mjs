@@ -37,7 +37,7 @@ function narrate(raw) {
     narration: role.startsWith("talk") ? '"Of course," comes the friendly reply. "Ask me whatever you like."' : LOOK,
     revealed_clue_ids: [],
     input_understood: true,
-    ...(role.startsWith("graph_") ? { opened: [], answered: [], notebook: [] } : {}),
+    ...(role.startsWith("graph_") ? { opened: [], answered: [] } : {}),
     // The judge, blueprint-blind, names nobody and asks: a move that claims nothing.
     ...(role === "graph_judge" ? { accused_character_id: null, cited_clue_ids: [], move: "clarify", ruling: null, hole: null } : {}),
   });

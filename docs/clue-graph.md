@@ -119,9 +119,8 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 - **Search** (`graph_search`) gives one clue. The engine names the spot from
   the words, else the narrator picks a visible spot's clue, the room's, or
   none ([hidden spots](ai-runtime.md#what-each-role-sees)).
-- **Notebook lines**, one per clue a turn brings out, are saved in the event's
-  `notebook`; a missing, extra, blank or repeated line fails the turn, one for
-  a held clue is dropped. Every reader uses it.
+- **Notebook lines** come from the case facts, with the speaker for a statement
+  and any search spots the clue names. Each new clue gets a line in the event's `notebook`. Saved lines keep their wording.
 - **Notebook**: every held clue, with kind and whether taken back, then the
   leads: someone unmet, someone with more to give, a hidden spot newly shown,
   each new on its turn. No conclusion, truth, rule or gate wording reaches

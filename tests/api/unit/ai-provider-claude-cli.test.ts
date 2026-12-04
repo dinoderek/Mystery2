@@ -79,7 +79,6 @@ describe("claude-cli provider requests", () => {
         narration: "I saw a fox.",
         opened: [],
         answered: ["clue-fox"],
-        notebook: [{ id: "clue-fox", line: "Sam saw a fox." }],
         input_understood: true,
       }),
     );
@@ -90,7 +89,6 @@ describe("claude-cli provider requests", () => {
       narration: "I saw a fox.",
       opened: [],
       answered: ["clue-fox"],
-      notebook: [{ id: "clue-fox", line: "Sam saw a fox." }],
       input_understood: true,
       lore: [],
       lies: [],

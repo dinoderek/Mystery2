@@ -139,7 +139,7 @@ describe("guidance rendering", () => {
   });
 });
 
-describe("line budgets (menu and notebook lines)", () => {
+describe("menu line budgets", () => {
   it("covers every line at every age, rising with age", () => {
     for (const id of allLines()) {
       for (let age = MIN_READING_AGE; age <= MAX_READING_AGE; age++) {

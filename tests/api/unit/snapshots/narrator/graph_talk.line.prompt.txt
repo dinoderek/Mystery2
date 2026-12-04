@@ -60,23 +60,19 @@ The game rewards real detective work at once. Be generous about how the investig
 - If nothing opens, Mr. Thorne answers in character and gives nothing of a secret away, not even a hint of its "says".
 - may_lie true means Mr. Thorne has something to hide: they may tell a new lie to protect it, where a real person in their place would. They know it is not true and have a reason; it may blame someone. It opens nothing and is no clue: report each new one in lies, never in lore, says being what they claimed ("Mr. Thorne says ...") and why their reason. Repeating a lie from story_so_far or lies_told is not new. may_lie false: they tell no new lie on this line, and lies is [].
 
-Whatever comes out this line (every says_first entry, every secret that opens with its brings_out, everything answered, and their "with") is said in full in the narration, every name, time, place and object of its fact, however few words the length guidance aims for: the notebook line does not replace it. A greeting that carries first words is longer for it.
-
-## The notebook
-Everything that comes out this line goes in the investigator's notebook: every says_first entry, every secret you report in opened with each entry of its brings_out, every id in answered, and everything in their "with". Give each one notebook entry: its id, and a line of about 24 words that a child can read. The line is all the investigator keeps of the clue, so it carries every name, time, place and object of its fact, and the spot named in names_spot: make it longer rather than drop one. Before you answer, check each line against its fact, detail by detail. Write a statement as what Mr. Thorne said ("Mr. Thorne says ..."), never as true. Nothing else goes in: not what was said on an earlier line, and not the account's plain entries or common knowledge.
+Whatever comes out this line (every says_first entry, every secret that opens with its brings_out, everything answered, and their "with") is said in full in the narration, every name, time, place and object of its fact, however few words the length guidance aims for. A greeting that carries first words is longer for it.
 
 Copy every id exactly as it is given, letter for letter: some begin with clue_ and some do not, and none may be shortened. Report only a secret's own id in opened, and an entry's own id in answered, never one from its "with" or brings_out.
 
-Anything you make up and tell on this turn that is worth keeping goes in lore, so that it is told the same way later. At most 4 entries, each one fact of 40 words or fewer, about a person ("about": { "character": their id }, Mr. Thorne's is graph_talk_context.character.id) or the place ("about": { "location": graph_talk_context.location_id }). Lore goes in no notebook. Nothing made up: [].
+Anything you make up and tell on this turn that is worth keeping goes in lore, so that it is told the same way later. At most 4 entries, each one fact of 40 words or fewer, about a person ("about": { "character": their id }, Mr. Thorne's is graph_talk_context.character.id) or the place ("about": { "location": graph_talk_context.location_id }). Nothing made up: [].
 
 Return JSON:
 {
   "narration": "...",
   "opened": [{ "id": "a secret this line opened", "by": ["ids from held that opened it"] }],
   "answered": ["ids of answers given and subject behaviour shown"],
-  "notebook": [{ "id": "an id that came out", "line": "..." }],
   "input_understood": true,
   "lore": [{ "about": { "character": "..." }, "fact": "..." }],
   "lies": [{ "says": "what they claimed that is not true", "why": "their reason" }]
 }
-Set input_understood to false only when the investigator's words are gibberish: then Mr. Thorne asks what they mean, and nothing is opened, answered, noted or lied about.
+Set input_understood to false only when the investigator's words are gibberish: then Mr. Thorne asks what they mean, and nothing is opened, answered or lied about.

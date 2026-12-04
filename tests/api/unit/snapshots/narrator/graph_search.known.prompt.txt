@@ -24,16 +24,13 @@ You may add scenery, manner and harmless things to bring the scene to life, unde
 graph_search_context.location_facts are the facts about the place, and conversation_history is what was already narrated here: keep to it.
 graph_search_context.lore: details already told in this game. Repeat them the same way; never contradict them.
 graph_search_context.outcome says what this search can find:
-- kind "known": the game has worked out where they searched (spot, or null for a look around the room) and what it finds (finds). If finds is a clue, describe them finding it, putting all of its fact in your own words in the narration, every name, time, place and object (the notebook line does not replace it; a written record or list is read out entry by entry), and set revealed_clue_id to its id, letter for letter. If finds is null, they find nothing new: set revealed_clue_id to null, hint at nothing, and say plainly that nothing there helps.
+- kind "known": the game has worked out where they searched (spot, or null for a look around the room) and what it finds (finds). If finds is a clue, describe them finding it, putting all of its fact in your own words in the narration, every name, time, place and object (read a written record or list out entry by entry), and set revealed_clue_id to its id, letter for letter. If finds is null, they find nothing new: set revealed_clue_id to null, hint at nothing, and say plainly that nothing there helps.
 - kind "judge": their words name no spot exactly. candidates are the places here that still hold a clue (spot null is the room itself). If their words plainly mean one candidate (be generous with wording), describe finding its clue the same way and set revealed_clue_id to its id. Otherwise they find nothing: null.
 When you describe finding a clue with names_spot, name that spot, and where it is, plainly: it is a new place to search.
 Otherwise mention only the spots in visible_spots. Do not list them: after a search that lands on no spot, the game itself adds a line naming every spot to search. Never mention, hint at or invent any other place to search, or any evidence a clue does not give.
 You may add a harmless object to the scene: it is not a thing or spot the case names, contradicts nothing you are given, misleads nobody, plays no part in the mystery and goes in lore. Never add one as evidence.
 
-## The notebook
-A clue found goes in the investigator's notebook: give it one notebook entry, its id exactly as given and a line of about 24 words that a child can read. The line is all the investigator keeps of the clue, so it carries every name, time, place and object of its fact, and the spot named in names_spot: make it longer rather than drop one. Before you answer, check the line against its fact, detail by detail. Finding nothing, the notebook is empty: [].
-
-Anything you make up and tell on this turn that is worth keeping goes in lore, so that it is told the same way later. At most 4 entries, each one fact of 40 words or fewer, about the place ("about": { "location": graph_search_context.location_id }). Lore goes in no notebook. Nothing made up: [].
+Anything you make up and tell on this turn that is worth keeping goes in lore, so that it is told the same way later. At most 4 entries, each one fact of 40 words or fewer, about the place ("about": { "location": graph_search_context.location_id }). Nothing made up: [].
 
 Return JSON:
 {
@@ -41,7 +38,6 @@ Return JSON:
   "revealed_clue_id": null,
   "costs_turn": true,
   "input_understood": true,
-  "notebook": [{ "id": "the id found", "line": "..." }],
   "lore": [{ "about": { "location": "..." }, "fact": "..." }]
 }
 Set input_understood to false only when the search words are gibberish: then narrate a puzzled look around and find nothing.

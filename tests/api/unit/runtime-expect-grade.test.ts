@@ -19,7 +19,7 @@ function searchTurn(raw: Record<string, unknown>): StoredTurn {
 /** A CLI narrator's talk reply: the gates it opened and the questions it answered. */
 function askTurn(raw: Record<string, unknown>): StoredTurn {
   const turn = makeTurn();
-  return { ...turn, response: { ...turn.response, raw: { narration: "Alice shrugs.", opened: [], answered: [], notebook: [], ...raw } } };
+  return { ...turn, response: { ...turn.response, raw: { narration: "Alice shrugs.", opened: [], answered: [], ...raw } } };
 }
 
 /** A talk turn as a server saved it, which is where a recorded use is read from. */
@@ -129,11 +129,21 @@ describe("grading a clue-graph reply", () => {
     const turn = makeTurn();
     return {
       ...turn,
-      response: { ...turn.response, output_role: "graph_talk", narration_text: narration, raw: { narration, opened: [], answered: [], notebook: [], input_understood: true, ...reply } },
+      response: { ...turn.response, output_role: "graph_talk", narration_text: narration, raw: { narration, opened: [], answered: [], input_understood: true, ...reply } },
     };
   }
   const CAKE = { revealed_clue_ids: ["cake"], whole_fact: { cake: ["Mia", ["nine", "9:00"], "cake tent"] } };
-  const said = (narration: string, line: string) => graphTalk(narration, { answered: ["cake"], notebook: [{ id: "cake", line }] });
+  const said = (narration: string, line: string) => {
+    const turn = graphTalk(narration, {});
+    return {
+      ...turn,
+      narrator: "server",
+      response: {
+        ...turn.response,
+        raw: { kind: "turn", events: [{ payload: { revealed_clue_ids: ["cake"], clue_graph: { notebook: { cake: line } } } }] },
+      },
+    };
+  };
   const missing = (verdict: Verdict) => (verdict.details as { missing_details: unknown[] }).missing_details;
 
   it("is right when the narration and the clue's line both carry every detail, in any accepted spelling", () => {
@@ -171,17 +181,12 @@ describe("grading a clue-graph reply", () => {
     expect(missing(verdict)).toEqual([]);
   });
 
-  it("reads the line a server saved, keyed by clue", () => {
-    const turn = said("At nine he bought cake from Mia at the cake tent.", "");
-    const served = {
-      ...turn,
-      narrator: "server",
-      response: {
-        ...turn.response,
-        raw: { kind: "turn", events: [{ payload: { revealed_clue_ids: ["cake"], clue_graph: { notebook: { cake: "Mia sold him cake at the cake tent at nine." } } } }] },
-      },
-    };
-    expect(gradeExpect(CAKE, served, []).status).toBe("pass");
+  it("grades the narrator's CLI reply using the reported IDs and scene", () => {
+    const reply = { answered: ["cake"] };
+    expect(gradeExpect(CAKE, graphTalk("At nine he bought cake from Mia at the cake tent.", reply), []).status).toBe("pass");
+    expect(missing(gradeExpect(CAKE, graphTalk("At nine he bought cake from Mia.", reply), []))).toEqual([
+      { clue: "cake", detail: "cake tent", from: "narration" },
+    ]);
   });
 
   it("counts a tell that comes out with its statement whether or not the reply listed it", () => {

@@ -18,7 +18,10 @@
 
 import { runModel } from "../../core/runner.ts";
 import { judgeLineParser, type JudgedLine } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
-import { roleOutputJsonSchema, parseRoleOutput, parseGraphEndingOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
+import type { AIContext } from "../../../packages/game-engine/src/ai-context.ts";
+import { notebookLine } from "../../../packages/game-engine/src/clue-graph/notebook-view.ts";
+import { ridersOf } from "../../../packages/game-engine/src/clue-graph/play.ts";
+import { roleOutputJsonSchema, parseRoleOutput, parseGraphEndingOutput, type GraphTalkOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import type { ResolvedBinding } from "../../core/config.ts";
 import type { ModelCall } from "../../core/result.ts";
 import type {
@@ -89,6 +92,34 @@ export function modelLabel(binding: ResolvedBinding): string {
   return `${binding.name}${binding.model ? `:${binding.model}` : ""}`;
 }
 
+/**
+ * Give CLI judges the case's notebook lines and automatic reveals. The reply's
+ * reported IDs are still graded separately, including inadmissible ones.
+ */
+function replayNotebook(
+  graph: BlueprintLike["clue_graph"],
+  context: unknown,
+  output: Record<string, unknown>,
+): Array<{ id: string; line: string }> {
+  if (output.input_understood !== true) return [];
+  const { graph_talk_context: talk, graph_search_context: search } = (context ?? {}) as AIContext;
+  if (talk) {
+    const { opened, answered } = output as unknown as GraphTalkOutput;
+    const { state } = talk;
+    const reported = new Set([...opened.map(({ id }) => id), ...answered]);
+    const secrets = state.secrets.filter(({ id }) => reported.has(id)).flatMap((secret) => [...secret.brings_out, secret]);
+    const offered = [...secrets, ...state.answers_if_asked.filter(({ id }) => reported.has(id)), ...state.shows_when.filter(({ id }) => reported.has(id))];
+    const ids = [...state.says_first, ...offered].map((entry) => entry.id);
+    const revealed = new Set(ids.flatMap((id) => [id, ...ridersOf(graph, id)]));
+    return [...revealed].map((id) => ({ id, line: notebookLine(graph, id) }));
+  }
+  const id = output.revealed_clue_id;
+  if (!search || typeof id !== "string") return [];
+  const outcome = search.outcome;
+  const offered = outcome.kind === "known" ? outcome.finds?.id === id : outcome.candidates.some((entry) => entry.clue.id === id);
+  return offered ? [{ id, line: notebookLine(graph, id) }] : [];
+}
+
 export async function replayThroughNarrator(replay: CliReplayRequest): Promise<Collected> {
   const { testCase, blueprint, binding, logDir } = replay;
   // An accusation with reasoning is a line the judge answers; without, it opens the scene.
@@ -125,13 +156,14 @@ export async function replayThroughNarrator(replay: CliReplayRequest): Promise<C
   const roleOutput = result.value as Record<string, unknown>;
   const text = typeof roleOutput.narration === "string" ? roleOutput.narration : "";
   const speaker = action.speaker(testCase.given, testCase.action, blueprint);
+  const notebook = replayNotebook(blueprint.clue_graph, request.context, roleOutput);
 
   const response = makeResponse({
     action: testCase.action.type,
     request: { ...testCase.action },
     parts: text ? [{ text, speaker }] : [],
     prompt: request.prompt,
-    raw: roleOutput,
+    raw: notebook.length > 0 ? { ...roleOutput, notebook } : roleOutput,
     outputRole: request.role ?? undefined,
   });
   return { response, model: modelLabel(binding), calls: [result.call] };

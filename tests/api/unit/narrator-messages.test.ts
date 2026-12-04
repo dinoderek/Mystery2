@@ -99,12 +99,12 @@ describe("captured live and replay messages", () => {
   });
 });
 
-it("never infers a graph-search contract from an invalid notebook's shape", () => {
+it("validates the requested search contract and ignores extra notebook data", () => {
   const turn = makeTurn({ action: { type: "search" } });
   turn.response.output_role = "graph_search";
   turn.response.raw = { narration: "Nothing here.", revealed_clue_id: null, notebook: {} };
-  expect(gradeExpect({ revealed_clue_id: null }, turn, []).status).toBe("error");
-  turn.response.raw = { kind: "turn", events: [{ payload: { revealed_clue_id: null } }], notebook: {} };
+  expect(gradeExpect({ revealed_clue_id: null }, turn, []).status).toBe("pass");
+  turn.response.raw = { kind: "turn", events: [{ payload: { revealed_clue_id: null } }] };
   expect(gradeExpect({ revealed_clue_id: null }, turn, []).status).toBe("error");
   delete turn.response.output_role;
   expect(gradeExpect({ revealed_clue_id: null }, turn, []).status).toBe("error");

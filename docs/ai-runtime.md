@@ -20,18 +20,17 @@ messages byte for byte (`tests/api/unit/narrator-messages.test.ts`).
 ## Roles
 
 The roles and their output contracts are `ai-contracts.ts`. `graph_talk` plays
-a greeting and every line of a conversation, and `graph_search` a search; both
-return notebook lines. `graph_judge` answers each line of an accusation and
-rules on it; `graph_ending`
+a greeting and every line of a conversation, and `graph_search` a search.
+The engine writes their notebook lines from case facts.
+`graph_judge` answers each line of an accusation and rules on it; `graph_ending`
 tells the closing scene, `graph_case_question` answers questions after a win
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
 and `talk_end` closes a conversation, moving nobody; `gm_fabrication`
 reports invented movement.
 
 `one_liner`, outside a game, words every listed case's line in one call, from
-its first opening fact, at the profile's age and `lineBudget`. A case without
-exactly one line fails the call; the endpoint logs it once and answers the
-titles alone. Nothing caches a line.
+the first opening fact at the profile's age and `lineBudget`. If a case lacks
+exactly one line, the endpoint logs the failure and returns titles alone. Nothing caches a line.
 
 ## Narration style
 
@@ -94,8 +93,7 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
   the character the narrator's beat.
 - The backend re-checks every reported clue against what the state offered
   (`turn/resolve-clue-graph.ts`): a report not offered, a secret on clues not
-  held, notebook lines that
-  are not exactly the clues that came out, narration using too few of a
+  held, narration using too few of a
   clue's fact words to have said it (`clue-graph/spoken.ts`), or a lie from a
   character with nothing to hide, fail the turn before anything is saved.
 - When the model reports `input_understood: false` (gibberish), the parser
@@ -109,9 +107,9 @@ only `packages/game-engine/src/clue-discovery.ts` knows how.
 `game_sessions.discovered_clues` is a cache; `game-get` rebuilds the notebook
 from history.
 
-A character may restate a held clue, but it is not recorded again: the report
-is dropped and logged
-(`ask.clue_already_discovered`, `notebook.line_for_held_clue`).
+A clue is discovered once. A character may restate a clue the player already
+holds, but it is not recorded again: the restated report is dropped and logged
+(`ask.clue_already_discovered`).
 
 ## Earned, not free
 

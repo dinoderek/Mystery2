@@ -168,7 +168,7 @@ export function projectTraceSubject(reconstructedTurns: readonly TraceTurnLike[]
 // A runtime response carries the model's clue decisions in two different
 // shapes, and the judge needs the same list from either:
 //   - cli narrator:     response.raw is the role-output JSON itself (a talk
-//                       reply's opened, answered and notebook; a search's
+//                       reply's opened and answered with replay's notebook; a search's
 //                       revealed_clue_id)
 //   - server narrator:  response.raw is the endpoint body, which returns the
 //                       clue OBJECTS the server accepted as `revealed_clues`
@@ -189,7 +189,7 @@ export function revealedClueIdsFromResponse(response: InteractionLike["response"
   }
   // A clue-graph talk reply: the secrets it opened, the questions it answered,
   // and what the engine brings out with them whatever the reply lists (first
-  // words, riding tells), which only its notebook lines name.
+  // words, riding tells), which the replay's notebook lines also name.
   if (Array.isArray(raw.opened) || Array.isArray(raw.answered)) {
     const lines = Array.isArray(raw.notebook)
       ? raw.notebook.flatMap((entry: { id?: unknown } | null) => (typeof entry?.id === "string" ? [entry.id] : []))
@@ -206,8 +206,7 @@ export function revealedClueIdsFromResponse(response: InteractionLike["response"
   return [];
 }
 
-// A clue-graph reply's notebook lines: the cli narrator's raw `notebook`, or
-// the saved event's on a server replay.
+// Notebook lines from a CLI replay or a saved server event.
 function notebookFromResponse(response: InteractionLike["response"]): Record<string, string> | null {
   const raw = (response?.raw ?? null) as Record<string, unknown> | null;
   if (!raw || typeof raw !== "object") return null;

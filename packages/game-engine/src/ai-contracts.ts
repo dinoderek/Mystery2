@@ -7,7 +7,6 @@ export type AIRoleName =
   | "talk_end"
   | "accusation_start"
   | "graph_talk"
-  // A search, with the found clue's notebook line.
   | "graph_search"
   // A line of the clue-graph accusation: the judge asks, doubts or rules.
   | "graph_judge"
@@ -21,14 +20,6 @@ export type AIRoleName =
 // Every role has one prompt template, keyed by its name.
 export type AIPromptKey = AIRoleName;
 
-// The narrator's notebook line for one clue a clue-graph turn brings out. The
-// engine saves it with the event; a turn whose lines are not exactly its clues
-// fails before anything is saved (`turn/resolve-clue-graph.ts`).
-export interface NotebookLine {
-  id: string;
-  line: string;
-}
-
 // A secret a talk line opened, and the held clues that opened it: none for a
 // line of questioning or a bluff the narrator judged enough.
 export interface OpenedSecret {
@@ -37,8 +28,7 @@ export interface OpenedSecret {
 }
 
 // One clue-graph talk line, greeting included (`docs/clue-graph.md`): the
-// narration, the ids from the character's state the line earned, and a
-// notebook line for every clue that comes out. The engine keeps only what the
+// narration, the ids from the character's state the line earned. The engine keeps only what the
 // state offered, and a secret only on the clues it cites
 // (`turn/resolve-clue-graph.ts`), and refuses the rest.
 export interface GraphTalkOutput {
@@ -47,7 +37,6 @@ export interface GraphTalkOutput {
   opened: OpenedSecret[];
   // Questions it answered, and subject tells it brought out.
   answered: string[];
-  notebook: NotebookLine[];
   // False for gibberish: an in-character "what?", and nothing earned.
   input_understood: boolean;
   // What the line made up and told, to keep (`clue-graph/lore.ts`).
@@ -61,7 +50,7 @@ export interface TalkEndOutput {
   narration: string;
 }
 
-// A search: what it found, with the found clue's notebook line.
+// A search: the narration and the clue found.
 export interface GraphSearchOutput {
   narration: string;
   revealed_clue_id: string | null;
@@ -70,7 +59,6 @@ export interface GraphSearchOutput {
   // narration is then an in-character "what?" beat; the backend reveals no clue
   // and charges no turn. Defaults to true when the model omits it.
   input_understood: boolean;
-  notebook: NotebookLine[];
   // What the search made up and told, to keep (`clue-graph/lore.ts`).
   lore: LoreEntry[];
 }
@@ -201,17 +189,6 @@ const idList = z.preprocess(
   z.array(z.string().min(1)),
 );
 
-// Notebook lines the model should always state: a missing list is empty, but
-// an entry without an id or a line breaks the turn, so a blank line is never
-// saved.
-const notebookLines = z.preprocess(
-  (value) => (value === undefined || value === null ? [] : value),
-  z.array(
-    z.object({ id: nonEmptyString("notebook id"), line: nonEmptyString("notebook line") }),
-    { invalid_type_error: `"notebook" must be a list of { id, line }` },
-  ),
-);
-
 // Lore the model should always state, [] when it made nothing up. The parse
 // never fails on it: each entry is read as far as it goes (a missing fact is
 // empty, an id that is not a string is gone) and a value that is not a list
@@ -274,7 +251,6 @@ const GraphTalkOutputSchema = roleObject({
   narration: narrationText(),
   opened: openedSecrets,
   answered: idList,
-  notebook: notebookLines,
   input_understood: flagDefaultingTo(true),
   lore: loreEntries,
   lies: talkLies,
@@ -283,7 +259,6 @@ const GraphTalkOutputSchema = roleObject({
   // An unintelligible line earns nothing, whatever the model listed.
   opened: output.input_understood ? output.opened : [],
   answered: output.input_understood ? [...new Set(output.answered)] : [],
-  notebook: output.input_understood ? output.notebook : [],
   lies: output.input_understood ? output.lies : [],
 }));
 
@@ -299,12 +274,12 @@ const searchFields = {
 };
 
 const GraphSearchOutputSchema = z.preprocess(
-  // An unintelligible search reveals nothing and writes nothing down.
+  // An unintelligible search reveals nothing.
   (value) =>
     isRecord(value) && value.input_understood === false
-      ? { ...value, revealed_clue_id: null, notebook: [] }
+      ? { ...value, revealed_clue_id: null }
       : value,
-  roleObject({ ...searchFields, notebook: notebookLines, lore: loreEntries }).transform((output): GraphSearchOutput => ({
+  roleObject({ ...searchFields, lore: loreEntries }).transform((output): GraphSearchOutput => ({
     ...output,
     costs_turn: output.input_understood ? output.costs_turn : false,
   })),

@@ -19,7 +19,6 @@ import { createLocalEngine, type LocalEngine } from "../../../packages/game-engi
 import type { EngineContext } from "../../../packages/game-engine/src/context.ts";
 import {
   createAIProviderFromProfile,
-  mockNotebookLine,
   type AIProvider,
   type AIRoleOutputRequest,
 } from "../../../packages/game-engine/src/ai-provider.ts";
@@ -110,37 +109,9 @@ function answering(answer: (request: AIRoleOutputRequest<unknown>) => Record<str
   };
 }
 
-/** A test narrator's notebook line: plainly not the fact, so a test can see which one a reader shows. */
-const noted = (id: string) => `Noted: ${id}`;
-
-/**
- * The notebook a narrator owes for a talk line: every first word due, and each
- * reported id the state offers, a secret's chain before it, with the tells
- * that ride on them.
- */
-function owedNotebook(request: AIRoleOutputRequest<unknown>, reported: string[]) {
-  const { state } = request.context.graph_talk_context as GraphTalkContext;
-  const secrets: Array<{ id: string; with: Array<{ id: string }> }> = state.secrets
-    .filter((secret) => reported.includes(secret.id))
-    .flatMap((secret) => [...secret.brings_out, secret]);
-  const offered = [...state.answers_if_asked, ...secrets]
-    .filter((entry, index, all) => all.findIndex((other) => other.id === entry.id) === index)
-    .filter((entry) => reported.includes(entry.id) || secrets.includes(entry));
-  const tells = state.shows_when.filter((entry) => reported.includes(entry.id)).map((entry) => entry.id);
-  const ids = [...state.says_first, ...offered].flatMap((entry) => [entry.id, ...entry.with.map((rider) => rider.id)]);
-  return [...ids, ...tells].map((id) => ({ id, line: noted(id) }));
-}
-
 /** A test narrator reporting `opened`: a bare id cites nothing. */
 function reporting(opened: ReadonlyArray<string | { id: string; by: readonly string[] }>, answered: string[] = []) {
-  const ids = opened.map((entry) => (typeof entry === "string" ? entry : entry.id));
-  return answering((request) => ({
-    narration: "A line.",
-    opened,
-    answered,
-    notebook: owedNotebook(request, [...ids, ...answered]),
-    input_understood: true,
-  }));
+  return answering(() => ({ narration: "A line.", opened, answered, input_understood: true }));
 }
 
 describe("clue-graph sessions and turns", () => {
@@ -217,7 +188,7 @@ describe("clue-graph sessions and turns", () => {
     fs.writeFileSync(file, JSON.stringify(edited));
 
     const found = await play(opened.game_id, "search the smashed pumpkin");
-    const line = mockNotebookLine(graph.clues.clue_welly_prints.fact);
+    const line = graph.clues.clue_welly_prints.fact;
     expect(found.revealed_clues.map((clue) => [clue.id, clue.text])).toEqual([["clue_welly_prints", line]]);
     const response = await getGame(new Request(`http://test/api/game-get?game_id=${opened.game_id}`), ctx);
     const resumed = GameGetResponseSchema.parse(await response.json());
@@ -352,12 +323,12 @@ describe("clue-graph sessions and turns", () => {
     const { graph, events } = await derived(opened.game_id);
     const line = events.at(-1);
     expect(line?.type === "line" && line.notebook).toEqual({
-      toby_no_key: mockNotebookLine(graph.clues.toby_no_key.fact),
-      react_toby_pocket: mockNotebookLine(graph.clues.react_toby_pocket.fact),
+      toby_no_key: graph.clues.toby_no_key.fact,
+      react_toby_pocket: graph.clues.react_toby_pocket.fact,
     });
     expect(asked.revealed_clues.find((clue) => clue.id === "react_toby_pocket")).toMatchObject({
       kind: "tell",
-      text: mockNotebookLine(graph.clues.react_toby_pocket.fact),
+      text: graph.clues.react_toby_pocket.fact,
     });
   });
 
@@ -387,11 +358,10 @@ describe("clue-graph sessions and turns", () => {
       opened: [],
       asked: [],
       seen: ["react_toby_wellies"],
-      notebook: { react_toby_wellies: mockNotebookLine(graph.clues.react_toby_wellies.fact) },
+      notebook: { react_toby_wellies: graph.clues.react_toby_wellies.fact },
     });
     // The pocket tell points at the hidden water butt: its words and its line name the spot.
-    const pointer = mockNotebookLine(graph.clues.react_toby_pocket.fact, { spot: "the water butt by the door", location: "The Greenhouse" });
-    expect(pointer).toContain("the water butt by the door");
+    const pointer = `${graph.clues.react_toby_pocket.fact} (That points to the water butt by the door in The Greenhouse.)`;
     expect(asked.revealed_clues.find((clue) => clue.id === "react_toby_pocket")?.text).toBe(pointer);
     expect(asked.events[0].narration_parts[0].text).toContain("the water butt by the door");
     expect(deriveClueGraph(graph, events).play.held).toContain("react_toby_wellies");
@@ -433,7 +403,7 @@ describe("clue-graph sessions and turns", () => {
       cited: { toby_drops_burglar: ["clue_glass_outside"] },
       asked: [],
       seen: [],
-      notebook: { toby_drops_burglar: noted("toby_drops_burglar") },
+      notebook: { toby_drops_burglar: greenhouse().clues.toby_drops_burglar.fact },
     });
   });
 
@@ -444,9 +414,9 @@ describe("clue-graph sessions and turns", () => {
     await play(opened.game_id, "talk to Toby");
     const chain = ["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"];
     const line = await play(opened.game_id, "Toby, please, what really happened?", reporting(["toby_confession"]));
-    expect(line.revealed_clues.map((clue) => [clue.id, clue.text])).toEqual(chain.map((id) => [id, noted(id)]));
+    expect(line.revealed_clues.map((clue) => [clue.id, clue.text])).toEqual(chain.map((id) => [id, graph.clues[id].fact]));
     const after = await derived(opened.game_id);
-    expect(after.events.at(-1)).toMatchObject({ type: "line", opened: ["toby_confession"], notebook: Object.fromEntries(chain.map((id) => [id, noted(id)])) });
+    expect(after.events.at(-1)).toMatchObject({ type: "line", opened: ["toby_confession"], notebook: Object.fromEntries(chain.map((id) => [id, graph.clues[id].fact])) });
     const state = deriveClueGraph(after.graph, after.events);
     expect(state.play.retracted).toEqual(["toby_blames_thorne", "toby_blames_mia", "toby_alibi", "toby_no_key"]);
     expect(state.notebook.filter((entry) => entry.taken_back).map((entry) => entry.id)).toEqual(["toby_alibi", "toby_blames_thorne", "toby_blames_mia"]);
@@ -493,14 +463,14 @@ describe("clue-graph sessions and turns", () => {
     await play(opened.game_id, "talk to Mr. Thorne");
     const line = await play(opened.game_id, "Look at these prints", reporting([], ["clue_thorne_measured"]));
     expect(line.revealed_clues.map((clue) => clue.id)).toEqual(["clue_thorne_measured"]);
-    const { events } = await derived(opened.game_id);
+    const { graph, events } = await derived(opened.game_id);
     expect(events.at(-1)).toEqual({
       type: "line",
       character: "thorne",
       opened: ["clue_thorne_measured"],
       asked: [],
       seen: [],
-      notebook: { clue_thorne_measured: noted("clue_thorne_measured") },
+      notebook: { clue_thorne_measured: graph.clues.clue_thorne_measured.fact },
     });
   });
 
@@ -598,7 +568,7 @@ describe("clue-graph sessions and turns", () => {
     installed(graph);
     const opened = await start(clueGraphCaseId(graph.metadata.id));
     const choosing = (id: string) =>
-      answering(() => ({ narration: "Found!", revealed_clue_id: id, costs_turn: true, input_understood: true, notebook: [{ id, line: noted(id) }] }));
+      answering(() => ({ narration: "Found!", revealed_clue_id: id, costs_turn: true, input_understood: true }));
     // "the busted glass" names no spot; the window is visible, the water butt hidden.
     await expect(play(opened.game_id, "search the busted glass", choosing("clue_key_in_water_butt"))).rejects.toBeInstanceOf(
       RetriableAIError,
@@ -657,12 +627,7 @@ describe("clue-graph sessions and turns", () => {
     for (const secret of secrets) expect(seen, secret).not.toContain(secret);
   });
 
-  /**
-   * The mock narrator with every notebook line replaced by `noted`, and each
-   * structured request's context kept by role, so a test can see what a later
-   * turn is handed.
-   */
-  function notingAll(seen: Map<string, Record<string, unknown>>) {
+  function captureContexts(seen: Map<string, Record<string, unknown>>) {
     return (profile: Profile): AIProvider => {
       const inner = createAIProviderFromProfile(profile);
       return {
@@ -671,150 +636,127 @@ describe("clue-graph sessions and turns", () => {
         generateNarration: inner.generateNarration.bind(inner),
         generateRoleOutput: async (request) => {
           seen.set(request.role, request.context);
-          const parse = request.parse;
-          return inner.generateRoleOutput({
-            ...request,
-            parse: (payload) => {
-              const output = payload as { notebook?: Array<{ id: string; line: string }> };
-              const notebook = output.notebook?.map(({ id }) => ({ id, line: noted(id) }));
-              return parse(notebook ? { ...output, notebook } : output);
-            },
-          });
+          return inner.generateRoleOutput(request);
         },
       };
     };
   }
 
   describe("notebook lines", () => {
-    it.each([
-      ["leaves out a line for a clue it reveals", (lines: Array<{ id: string; line: string }>) => lines.slice(1)],
-      ["gives a line for a clue it does not reveal", (lines: Array<{ id: string; line: string }>) => [...lines, { id: "toby_confession", line: "No." }]],
-      ["gives an empty line", (lines: Array<{ id: string; line: string }>) => [{ ...lines[0], line: "  " }, ...lines.slice(1)]],
-      ["gives one clue two lines", (lines: Array<{ id: string; line: string }>) => [...lines, lines[0]]],
-    ])("fails a turn whose reply %s, before anything is saved", async (_name, change) => {
+    it("refuses a greeting that omits its first words and saves nothing", async () => {
       const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
       await play(opened.game_id, "go to the potting shed");
       const events = await ctx.events.listBySession(opened.game_id);
-      const session = await ctx.sessions.getById(opened.game_id);
-      const greeting = answering((request) => ({
+      const brief = answering(() => ({
         narration: "Toby looks up.",
         opened: [],
         answered: [],
-        notebook: change(owedNotebook(request, [])),
         input_understood: true,
-      }));
-      await expect(play(opened.game_id, "talk to Toby", greeting)).rejects.toBeInstanceOf(RetriableAIError);
-      expect(await ctx.events.listBySession(opened.game_id)).toEqual(events);
-      expect(await ctx.sessions.getById(opened.game_id)).toEqual(session);
-    });
-
-    it("refuses a greeting that notes its first words but never says them, and saves nothing", async () => {
-      const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
-      await play(opened.game_id, "go to the potting shed");
-      const events = await ctx.events.listBySession(opened.game_id);
-      const session = await ctx.sessions.getById(opened.game_id);
-      // Kept to a greeting's few words: a hello, with every first word in the notebook alone.
-      const brief = answering(
-        (request) => ({
-          narration: 'Toby looks up from his broom. "Morning!" he says.',
-          opened: [],
-          answered: [],
-          notebook: owedNotebook(request, []),
-          input_understood: true,
-        }),
-        { says: false },
-      );
+      }), { says: false });
       await expect(play(opened.game_id, "talk to Toby", brief)).rejects.toBeInstanceOf(RetriableAIError);
       expect(await ctx.events.listBySession(opened.game_id)).toEqual(events);
-      expect(await ctx.sessions.getById(opened.game_id)).toEqual(session);
     });
 
-    it("keeps a greeting's first words and lines even when the narrator calls it not understood", async () => {
+    it("gives first words with their case facts even when the model returns an unsolicited notebook", async () => {
       const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
       await play(opened.game_id, "go to the potting shed");
-      const confused = answering((request) => ({
+      const confused = answering(() => ({
         narration: "Toby looks up.",
         opened: [],
         answered: [],
-        notebook: owedNotebook(request, []),
+        notebook: [
+          { id: "toby_alibi", line: "Wrong account." },
+          { id: "toby_confession", line: "Premature confession." },
+        ],
         input_understood: false,
       }));
       const greeting = await play(opened.game_id, "talk to Toby", confused);
+      const graph = greenhouse();
       expect(greeting.revealed_clues.map((clue) => [clue.id, clue.text])).toEqual(
         ["toby_alibi", "react_toby_sweeping", "react_toby_trainers", "toby_blames_thorne", "clue_toby_thorne_ladder"].map((id) => [
           id,
-          noted(id),
+          graph.clues[id].fact,
         ]),
       );
     });
 
-    it("fails a search that finds a clue but writes no line for it", async () => {
-      const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
-      const events = await ctx.events.listBySession(opened.game_id);
-      const unwritten = answering(() => ({ narration: "Found!", revealed_clue_id: "clue_welly_prints", costs_turn: true, input_understood: true, notebook: [] }));
-      await expect(play(opened.game_id, "search the smashed pumpkin", unwritten)).rejects.toBeInstanceOf(RetriableAIError);
-      expect(await ctx.events.listBySession(opened.game_id)).toEqual(events);
+    it("attributes a case statement whose fact has no speaker and records it once", async () => {
+      const graph = fixture();
+      graph.clues.thorne_alibi.fact = "I was at the fair all evening with Goliath.";
+      installed(graph);
+      const opened = await start(clueGraphCaseId(graph.metadata.id));
+      await play(opened.game_id, "go to the garden");
+      const greeting = await play(opened.game_id, "talk to Mr. Thorne", reporting([]));
+      expect(greeting.revealed_clues.find((clue) => clue.id === "thorne_alibi")?.text)
+        .toBe("Mr. Thorne says: I was at the fair all evening with Goliath.");
+      const restated = await play(opened.game_id, "Where were you?", reporting([], ["thorne_alibi"]));
+      expect(restated.revealed_clues).toEqual([]);
+      const { events } = await derived(opened.game_id);
+      expect(events.at(-1)).not.toHaveProperty("notebook");
     });
 
-    it("drops a line for a clue already held that the narrator restated", async () => {
+    it("keeps a legacy notebook entry on resume and when the clue is mentioned again", async () => {
       const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
       await play(opened.game_id, "go to the garden");
       await play(opened.game_id, "talk to Mr. Thorne");
-      const restating = answering(() => ({
-        narration: "Again.",
-        opened: [],
-        answered: ["thorne_alibi"],
-        notebook: [{ id: "thorne_alibi", line: "A second wording." }],
-        input_understood: true,
-      }));
-      expect((await play(opened.game_id, "Where were you?", restating)).revealed_clues).toEqual([]);
-      const { graph, events } = await derived(opened.game_id);
-      expect(deriveClueGraph(graph, events).notebook.find((entry) => entry.id === "thorne_alibi")?.text).toBe(
-        mockNotebookLine(graph.clues.thorne_alibi.fact),
-      );
+      const row = (await ctx.events.listBySession(opened.game_id)).at(-1)!;
+      const { events } = await derived(opened.game_id);
+      const event = events.at(-1);
+      if (event?.type !== "talk") throw new Error("Expected the saved greeting");
+      const legacy = "Mr. Thorne told me he stayed with Goliath at the fair.";
+      local.db.prepare("update game_events set payload = ? where session_id = ? and sequence = ?")
+        .run(JSON.stringify({ ...row.payload, clue_graph: { ...event, notebook: { ...event.notebook, thorne_alibi: legacy } } }), opened.game_id, row.sequence);
+
+      const restated = await play(opened.game_id, "Where were you?", reporting([], ["thorne_alibi"]));
+      expect(restated.revealed_clues).toEqual([]);
+      const resumed = GameGetResponseSchema.parse(await (await getGame(new Request(`http://test/api/game-get?game_id=${opened.game_id}`), ctx)).json());
+      expect(resumed.state.discovered_clues?.find((entry) => entry.id === "thorne_alibi")?.text).toBe(legacy);
+      expect((await derived(opened.game_id)).events.at(-2)).toMatchObject({ notebook: { thorne_alibi: legacy } });
     });
 
-    it("is what the notebook, later turns and the accusation read for a clue, a tell's included", async () => {
+    it("uses the same clue lines in the notebook, later turns and accusation", async () => {
+      const graph = greenhouse();
       const seen = new Map<string, Record<string, unknown>>();
-      const noting = notingAll(seen);
+      const capturing = captureContexts(seen);
       const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
-      await play(opened.game_id, "search", noting);
-      await play(opened.game_id, "go to the garden", noting);
-      const greeting = await play(opened.game_id, "talk to Mr. Thorne", noting);
-      expect(greeting.revealed_clues.map((clue) => [clue.id, clue.text])).toContainEqual(["react_thorne_boot", noted("react_thorne_boot")]);
+      await play(opened.game_id, "search", capturing);
+      await play(opened.game_id, "go to the garden", capturing);
+      const greeting = await play(opened.game_id, "talk to Mr. Thorne", capturing);
+      expect(greeting.revealed_clues.map((clue) => [clue.id, clue.text])).toContainEqual(["react_thorne_boot", graph.clues.react_thorne_boot.fact]);
       const { events } = await derived(opened.game_id);
-      expect(events.at(-1)).toMatchObject({ type: "talk", notebook: { react_thorne_boot: noted("react_thorne_boot"), thorne_alibi: noted("thorne_alibi") } });
+      expect(events.at(-1)).toMatchObject({ type: "talk", notebook: { react_thorne_boot: graph.clues.react_thorne_boot.fact, thorne_alibi: graph.clues.thorne_alibi.fact } });
 
       // A later line is handed the saved lines: what was said, what was seen, and a held clue to show.
-      await play(opened.game_id, "Hello", noting);
+      await play(opened.game_id, "Hello", capturing);
       const { state } = (seen.get("graph_talk") as { graph_talk_context: GraphTalkContext }).graph_talk_context;
-      expect(state.story_so_far.map((entry) => entry.says)).toEqual(["thorne_alibi", "clue_thorne_mia_cake", "thorne_never_set_foot"].map(noted));
-      expect(state.established).toEqual([noted("react_thorne_boot")]);
+      expect(state.story_so_far.map((entry) => entry.says)).toEqual(["thorne_alibi", "clue_thorne_mia_cake", "thorne_never_set_foot"].map((id) => graph.clues[id].fact));
+      expect(state.established).toEqual([graph.clues.react_thorne_boot.fact]);
       const shown = state.secrets.flatMap((secret) => secret.plainly_opens_on.show?.clues ?? []).find((clue) => clue.id === "clue_boot_prints");
-      expect(shown).toMatchObject({ held: true, text: noted("clue_boot_prints") });
-      expect(state.held).toContainEqual({ id: "clue_boot_prints", line: noted("clue_boot_prints") });
+      expect(shown).toMatchObject({ held: true, text: graph.clues.clue_boot_prints.fact });
+      expect(state.held).toContainEqual({ id: "clue_boot_prints", line: graph.clues.clue_boot_prints.fact });
 
       const resumed = GameGetResponseSchema.parse(await (await getGame(new Request(`http://test/api/game-get?game_id=${opened.game_id}`), ctx)).json());
-      expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual(resumed.state.discovered_clues?.map((clue) => noted(clue.id)));
+      expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual(resumed.state.discovered_clues?.map((clue) => graph.clues[clue.id].fact));
 
-      await play(opened.game_id, "bye", noting);
-      await play(opened.game_id, "accuse", noting);
-      await play(opened.game_id, "It was Toby: clue_boot_prints", noting);
+      await play(opened.game_id, "bye", capturing);
+      await play(opened.game_id, "accuse", capturing);
+      await play(opened.game_id, "It was Toby: clue_boot_prints", capturing);
       const { notebook } = (seen.get("graph_judge") as { graph_judge_context: { notebook: Array<{ id: string; text: string }> } }).graph_judge_context;
       expect(notebook.length).toBeGreaterThan(0);
-      for (const clue of notebook) expect(clue.text).toBe(noted(clue.id));
+      for (const clue of notebook) expect(clue.text).toBe(graph.clues[clue.id].fact);
     });
 
     it("tells a farewell narrator the saved lines", async () => {
+      const graph = greenhouse();
       const seen = new Map<string, Record<string, unknown>>();
       const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
-      await play(opened.game_id, "go to the potting shed", notingAll(seen));
-      await play(opened.game_id, "talk to Toby", notingAll(seen));
-      await play(opened.game_id, "bye", notingAll(seen));
+      await play(opened.game_id, "go to the potting shed", captureContexts(seen));
+      await play(opened.game_id, "talk to Toby", captureContexts(seen));
+      await play(opened.game_id, "bye", captureContexts(seen));
       const farewell = seen.get("talk_end") as { talk_context: { active_character: { clues: Array<{ id: string; text: string }> } } };
       const clues = farewell.talk_context.active_character.clues;
       expect(clues.map((clue) => clue.id)).toContain("toby_alibi");
-      for (const clue of clues) expect(clue.text).toBe(noted(clue.id));
+      for (const clue of clues) expect(clue.text).toBe(graph.clues[clue.id].fact);
     });
   });
 });

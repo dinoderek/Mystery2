@@ -6,6 +6,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 | Dates | Topic | Threads |
 |---|---|---|
 | 3-4 Dec | [The accusation as a dialogue](#the-accusation-as-a-dialogue) | judges, evals |
+| 3-4 Dec | [A greeting that kept to its length](#a-greeting-that-kept-to-its-length) | narrator, judges |
 | 30 Nov | [The judge follow-ups, measured together](#the-judge-follow-ups-measured-together) | judges, evals |
 | 30 Nov | [A second played game for the narration judges](#a-second-played-game-for-the-narration-judges) | judges, evals |
 | 30 Nov | [The fabrication judge stops excusing](#the-fabrication-judge-stops-excusing) | judges, evals |
@@ -51,17 +52,33 @@ Nothing merged between 29 October and 9 November.
   cited clue told back weaker is major. Still open: the engine rework, its
   runtime cases and the multi-sample runs of issue 450.
 
+### A greeting that kept to its length
+
+*narrator, judges*
+
+- **Problem:** Mr. Okafor's greeting had to carry his looks and a 32-word
+  first statement in a 20-word greeting budget. He said only "Morning! Mind
+  the puddles", and the clue went into the notebook unspoken.
+- **Detected:** The operator, playing The Missing Blue Rosette on 3 Dec.
+- **Solution:** Every role's length guidance now names what its turn must say,
+  in full, before a budget that sizes only the narrator's own words, as a
+  direction. Budgets are unchanged. A turn whose narration uses too few of a
+  clue's fact words is refused before it is saved, and the greeting joins the
+  narration break library.
+- **Result:** Over the 72 clue turns played so far, the check refuses the
+  three that never said their clue and passes the rest. Still open: whether
+  live greetings now say their first words.
+
 Also:
 
-- The new game's other entries restore its played faults: Oliver's and
+- The third break game's other entries restore its played faults: Oliver's and
   Tilly's one frame, Mr. Okafor's unsaid greeting and unasked sighting, and
   Oliver vouching for Tilly (a known miss, graded minor), plus two made up: a
   refusal that tells the marquee visit, and Mrs. Dove placing Tilly there.
 
+[#451](https://github.com/dinoderek/Mystery2/pull/451),
 [#453](https://github.com/dinoderek/Mystery2/pull/453),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
-
----
 
 ## 28-30 Nov
 

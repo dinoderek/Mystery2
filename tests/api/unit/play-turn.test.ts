@@ -394,6 +394,37 @@ describe("playTurn, when it cannot finish", () => {
     expect(storedEvents()).toHaveLength(1);
   });
 
+  it("writes nothing when the narration never says a clue the notebook records", async () => {
+    const before = await ctx.sessions.getById(gameId);
+    const log = vi.fn();
+    // The clue is found and noted, but the narration keeps to a few words and never says it.
+    const terse = (profile: EngineAIProfile): AIProvider => {
+      const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
+      return {
+        profile: inner.profile,
+        get resolvedModel() {
+          return inner.resolvedModel;
+        },
+        generateNarration: (prompt, metadata) => inner.generateNarration(prompt, metadata),
+        generateRoleOutput: async (request) => ({
+          ...((await inner.generateRoleOutput(request)) as Record<string, unknown>),
+          narration: "You look around. Mind the puddles!",
+        }) as never,
+      };
+    };
+
+    await expect(play("search", { createProvider: terse, logger: { log, logError: vi.fn() } })).rejects.toMatchObject({
+      name: "RetriableAIError",
+      details: { code: "AI_INVALID_OUTPUT" },
+    });
+    expect(log).toHaveBeenCalledWith(
+      "request.ai_retriable",
+      expect.objectContaining({ error: "Clue-graph narration never says a clue the turn brings out", unsaid_clue_ids: ["clue_crumbs"] }),
+    );
+    expect(await ctx.sessions.getById(gameId)).toEqual(before);
+    expect(storedEvents()).toHaveLength(1);
+  });
+
   it("saves one of two turns that read the same game, and refuses the other", async () => {
     // Both turns are held at the narrator until both have read the game.
     let release!: () => void;

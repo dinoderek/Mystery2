@@ -122,6 +122,13 @@ describe("an account", () => {
     ]);
   });
 
+  it("is checked with the story checks, so a saved game's snapshot skips it", () => {
+    const graph = mock();
+    bob(graph).account!.splice(1, 1);
+    expect(issues(graph)).toHaveLength(1);
+    expect(() => validateClueGraph(graph, { story: false })).not.toThrow();
+  });
+
   it("rejects a day named after a first entry with none", () => {
     const graph = mock();
     bob(graph).account![2].at = "Saturday 12:30";

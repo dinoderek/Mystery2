@@ -33,7 +33,7 @@ A gate has up to three parts:
 With `after` alone, it comes when asked once those are out (a confession).
 With `use` and `line`, either opens it. `physical: true` cannot be bluffed:
 its `use` clues must be held. A
-gated statement may `takes_back` the character's earlier false statements.
+gated statement may `takes_back` their earlier false statements.
 Holding a clue is not [using it](ai-runtime.md).
 
 ## The case file
@@ -46,10 +46,10 @@ time, place and object. Beyond the schema:
 - `personality` (a range of manner) and `demeanor` (by stance) direct the
   narrator; `knows`: true facts, never clues; `does_not_know`: what they
   would not know, and why.
-- `account`: their day in time order; an entry is one of their clues,
-  worded only by its `fact`, or `text`. Every true statement once, tells
-  optionally, lies never (`why` is the reason). Anything hidden is a clue,
-  secret until out. No account, no checks.
+- `account`: their day in time order, each entry one of their clues,
+  worded only by its `fact`, or `text`. True statements once, tells
+  optionally, lies never. Anything hidden is a clue; an entry is secret
+  while its gated clue is not out. No account, no checks.
 - `wants`: `want` and `fear` today; `common_knowledge`, per case: who people
   are, how the day runs.
 - `colour: true`: a clue nothing depends on.
@@ -60,8 +60,8 @@ time, place and object. Beyond the schema:
 
 `npm run validate:clue-graph -- <file>`: each fault names its field.
 
-`node scripts/print-clue-graph-trails.mjs <file>` prints each
-conclusion's routes.
+`node scripts/print-clue-graph-trails.mjs <file>` prints the
+routes.
 
 References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues;
 `points_at` and the cover name what the case holds;

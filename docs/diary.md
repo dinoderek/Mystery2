@@ -40,30 +40,22 @@ Nothing merged between 29 October and 9 November.
 
 *narrator, judges, evals*
 
-- **Problem:** Three PRs made the accusation a dialogue the judge leads and
-  decides, each proving only its own part. The engine rework proved its
-  rulings only on the mock, and the refusal judge's kept cases last ran
-  before that rework rewrote the games they patch.
+- **Problem:** Each rework PR proved only its own part: the engine rework
+  showed its rulings only on the mock, and the refusal judge's kept cases
+  last ran before that rework rewrote the games they patch.
 - **Detected:** The rework's plan, which closes with one check of every
   objective on main once the last PR has merged.
-- **Solution:** Agents ran the whole gate on main, one live sample of each
-  of the 19 runtime accusation cases on the four stories and each
-  `gm_refusal` break entry, and a search for every name the checklist used.
-  Issue 450 now holds the real commands for the multi-sample and self-play
-  runs.
-- **Result:** The four played refusals and both made-up ones were caught, and
-  all three clean games passed. The played rosette argument was ruled proven,
-  names alone drew a question, and wrong names were refused without naming
-  the culprit. The two cases resting on a statement taken back drew a fair
-  doubt, which counts as probing, so they now take either; on the rerun one
-  probed instead, asking when Nina took the crown as if Leo's taken-back
-  word still stood, which that grade cannot tell apart. Leo's probe, which
-  had told an unheld step, gave nothing away in either run. The Midnight Train
-  argument off the route drew a doubt its notebook answers: "someone else
-  could own socks just like Oscar's", when Oscar wears one and the other is
-  in the egg. No checklist name is left outside this diary. Still open: issue
-  450's rates and self-play; doubts the notebook answers, which this case
-  drew on earlier prompts too; and probes that lean on a statement taken back.
+- **Solution:** Agents ran the gate, one live sample of the 19 accusation
+  cases on the four stories and of each `gm_refusal` entry, and a search
+  for the checklist's names. Issue 450 now holds the real commands.
+- **Result:** Every refusal entry was caught and every clean game passed;
+  the played argument was ruled proven, names alone drew a question and
+  wrong names were refused, naming no culprit. The two cases on a statement
+  taken back drew a fair doubt, so now take either. No checklist name is
+  left. Still open: issue 450's rates; a doubt the notebook answers ("someone
+  else could own socks just like Oscar's"); a probe that leaned on Leo's
+  taken-back word about Nina; and Leo's probe again taking his sitting on
+  the crown as settled, graded minor where before it was major.
 
 ### The judge rules the played argument
 

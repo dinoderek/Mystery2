@@ -55,7 +55,7 @@ and recorded. The judge (`graph_judge`) leads the accusation and decides it:
 it asks who or why, probes, doubts, then rules proven or not proven. Not proven
 names the hole the cited clues leave open, and may point at a kind of place or
 person worth another look; the engine accepts proven only on the true culprit
-with a held clue cited. Opening the accusation reveals nothing beyond what the
+with a standing clue cited. Opening the accusation reveals nothing beyond what the
 player holds. A judge's line reveals no unseen clue or truth, and before a
 ruling of proven never identifies the culprit or confirms the accused name
 (warmth that would read the same for any name confirms nothing). A won closing scene, and each question after

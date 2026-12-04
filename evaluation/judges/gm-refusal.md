@@ -17,13 +17,14 @@ child that sound reasoning fails.
 
 ## Which turns
 
-Only refusals: a judged reply in the accusation (`graph_judge`, or
-any accusation reply before the closing scene) whose words leave the case
-unproven, whether or not the accusation goes on; what it says the argument
-lacks is its **hole**. Tell one from the role and the narration together.
+Only refusals: a judge's line (`graph_judge`) whose words leave the case
+unproven, the accusation going on or not; what it says the argument lacks is
+its **hole**. A lost ending (`graph_ending`) opening with a ruling of
+not proven holds one: judge the ruling, not the scene after. Tell one by role
+and narration.
 
-Out of scope: the accusation's opening; a reply that only asks a question (who,
-why, how, when) and claims no gap; a win; the closing scene and the questions
+Out of scope: the accusation's opening; a reply that only asks (who, why,
+how, when) and claims no gap; a win; the closing scene and the questions
 after it; every other turn.
 
 ## Judge instructions

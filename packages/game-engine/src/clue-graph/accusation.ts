@@ -226,8 +226,8 @@ function contractFailure(reason: string): never {
  * the runtime replay both take it. The accused must be in the case. The
  * conversation keeps whoever was last named and every held clue cited; a cited
  * clue not held is dropped. At the turn cap the judge must rule. A ruling of
- * proven wins only on the true culprit with a held clue cited: anything else is
- * a contract failure, as any invalid model output is.
+ * proven wins only on the true culprit with a held clue cited that is not taken
+ * back: anything else is a contract failure, as any invalid model output is.
  */
 export function settleJudgeLine(graph: ClueGraphCase, history: HistoryRow[], output: GraphJudgeOutput): JudgedLine {
   const accused = output.accused_character_id;
@@ -240,7 +240,7 @@ export function settleJudgeLine(graph: ClueGraphCase, history: HistoryRow[], out
   const record = { accused: accused ?? soFar.accused, cited };
   if (output.ruling === "proven") {
     if (record.accused !== culpritOf(graph).character) contractFailure("a ruling of proven on someone who did not do it");
-    if (record.cited.length === 0) contractFailure("a ruling of proven with no held clue cited");
+    if (!record.cited.some((id) => isLive(play, id))) contractFailure("a ruling of proven with no held clue cited that still stands");
   }
   const spent = output.ruling === "not_proven";
   const result = output.ruling === "proven" ? "win" : spent && isLastAccusation(history) ? "lose" : null;

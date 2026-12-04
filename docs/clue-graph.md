@@ -137,7 +137,7 @@ It returns who is accused, the held clues cited, its move (`clarify`, `probe`,
 `hole` it names).
 
 The engine checks it before saving: cited clues not held are dropped; at the
-sixth line it must rule; `proven` needs the culprit named and a held clue
+sixth line it must rule; `proven` needs the culprit named and a standing clue
 cited. Anything else fails the turn as invalid output. Each line saves its
 `move`, `ruling` and `hole`, which replay and trace read and never ask again.
 Won endings (`graph_ending`) explain, `graph_case_question` answers; losses,

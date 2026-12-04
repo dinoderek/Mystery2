@@ -105,9 +105,17 @@ describe("the judge's answer, as the engine settles it", () => {
     expect(() => settleJudgeLine(graph, OPENED, answer({ accused_character_id: null, move: "rule", ruling: "proven", cited_clue_ids: WELLY_ROUTE }))).toThrow(/did not do it/);
   });
 
-  it("never wins a ruling of proven with no held clue cited: a right name alone, or clues not held", () => {
-    expect(() => settleJudgeLine(graph, OPENED, answer({ move: "rule", ruling: "proven" }))).toThrow("a ruling of proven with no held clue cited");
+  it("never wins a ruling of proven with no held clue cited that still stands: a right name alone, clues not held, or a statement taken back", () => {
+    expect(() => settleJudgeLine(graph, OPENED, answer({ move: "rule", ruling: "proven" }))).toThrow("a ruling of proven with no held clue cited that still stands");
     expect(() => settleJudgeLine(graph, OPENED, answer({ move: "rule", ruling: "proven", cited_clue_ids: ["toby_confession"] }))).toThrow(/no held clue cited/);
+    // Mr. Thorne's measuring takes back that he never set foot there: held, but no longer standing.
+    const measured = history([
+      { type: "search", spot: "the smashed pumpkin", notebook: { clue_boot_prints: "Saved: boot prints." } },
+      { type: "move", location: "thorne_garden" },
+      { type: "talk", character: "thorne", notebook: { thorne_never_set_foot: "Saved: never." } },
+      { type: "line", character: "thorne", opened: ["clue_thorne_measured"], notebook: { clue_thorne_measured: "Saved: measured it." } },
+    ], [{ event_type: "accuse_start", payload: { role: "accusation_start" } }]);
+    expect(() => settleJudgeLine(graph, measured, answer({ move: "rule", ruling: "proven", cited_clue_ids: ["thorne_never_set_foot"] }))).toThrow(/still stands/);
   });
 
   it("drops a cited clue the investigator does not hold", () => {
@@ -232,7 +240,8 @@ describe("what the judge is given", () => {
       "proven when a fair adult would accept it",
       "A right name earns nothing by itself",
       "Never confirm or deny whether the name is right, before a ruling or in a ruling of not_proven",
-      "once more questions would not change your ruling, rule",
+      "once you have probed at least once and more questions would not change your ruling, rule",
+      "a statement taken back proves nothing",
       "when must_rule is true you must rule now",
       "turns_left counts your answers left",
       "never state a fact the notebook does not hold",

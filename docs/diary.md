@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 4 Dec | [Judges that read the account](#judges-that-read-the-account) | blueprints, judges, evals |
 | 4 Dec | [The clock fair, remembered by its people](#the-clock-fair-remembered-by-its-people) | blueprints |
 | 4 Dec | [The accusation rework, checked on main](#the-accusation-rework-checked-on-main) | narrator, judges, evals |
 | 4 Dec | [The judge rules the played argument](#the-judge-rules-the-played-argument) | narrator, judges, evals |
@@ -36,6 +37,28 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-4 Dec
+
+### Judges that read the account
+
+*blueprints, judges, evals*
+
+- **Problem:** Every case now carries an account of each character's day,
+  but the case judges still checked `knows`, `does_not_know` and the
+  demeanor lines, which the format is about to drop.
+- **Detected:** The character-sheet plan following the operator's 3 Dec
+  playtest; the judges had to move before those fields could go.
+- **Solution:** Truth agreement now checks each account's own text against
+  the timeline and the clues; character knowledge asks whether the account
+  and the shared facts let a character talk without giving a clue away;
+  grounding reads wants in place of demeanor. The break library's entries
+  moved onto accounts, with two new ones in which an account contradicts
+  the timeline.
+- **Result:** The new judges found four account lines in The Stopped Clock
+  that gave secrets away ("she cannot say what was inside the paper bag"),
+  and a sheepdog in The Missing Blue Rosette still being scrubbed after
+  "every other dog had already been washed"; all are fixed. In one sample
+  of the whole library every entry was caught, both new ones included.
+  Still open: the rates at three samples.
 
 ### The clock fair, remembered by its people
 

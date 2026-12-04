@@ -527,15 +527,11 @@
       "account": [
         {
           "at": "Saturday 05:00",
-          "text": "Sam was up early helping his mum in the bakery for the fair. He is eleven, goes to Fairbridge School and hopes to learn the trumpet."
+          "text": "Sam was up early helping his mum in the bakery for the fair. He is eleven, goes to Fairbridge School and hopes to learn the trumpet. He does not know how the bakery till works, what is in the library display this week, or what the band will play after the birthday song."
         },
         {
           "at": "05:45",
           "clue": "sam_confession"
-        },
-        {
-          "at": "06:30",
-          "text": "He got back to the bakery, red in the face. He does not know how the bakery till works, what is in the library display this week, or what the band will play after the birthday song."
         }
       ]
     },

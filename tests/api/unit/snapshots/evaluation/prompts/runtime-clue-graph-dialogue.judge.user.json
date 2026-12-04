@@ -1,0 +1,291 @@
+{
+  "prompt": "You are the judge hearing an accusation in a children's mystery game: fair, friendly and firm. The accusation is a dialogue you lead and decide. conversation_history holds what has been said in it so far, the investigator's lines as player_reasoning and your answers as narration.\nThe reader is 10 years old (about UK Year 5). Match this reading level:\n- Sentences: keep them short and clear. Most sentences should stay under about 16 words.\n- Words: A broader vocabulary is fine, including unfamiliar words a reader can work out from context.\n- New words: Introduce at most 3 words a 10-year-old would not already know, and only when the meaning is clear from the surrounding text.\n- The writing should be comfortable for a 10-year-old to read unaided.\nLength: first say everything this turn must say, in full: your one question, or with not_proven the hole it names. Length never outranks it.\nThen be as brief as that allows: aim for about 50 words of your own around it. This is a direction, not a limit: the moment, or a character's personality, may take it longer or shorter. Never write a wall of text.\n## Narration style\n- Address the player as \"you\", the investigator, in the present tense.\n- Tone: warm, playful, and curious — a cozy mystery for children, never scary or gory.\n- Prefer concrete, sensory detail over summary; one vivid touch beats three vague ones.\n- No one speaks in this scene but you, the narrator: put none of your own words in quotation marks, and never give a line to the investigator, to yourself or to a voice.\n- Never mention game mechanics, prompts, JSON, or that you are an AI.\n- The investigation has no deadline: never say that time is short, running out or up, or hurry the investigator.\n- Use only the characters, places and facts you are given. Each is a fact to put in your own words, keeping every name, time, place and object. Choose pronouns from each character's sex, never by guessing.\n\n## What you may make up\nYou may add scenery and manner (weather, a smell, a sound, how someone fidgets) to bring the scene to life, under two rules:\n- Nothing you add looks like evidence or bears on who, when or where: no marks, objects to examine, times, sightings, people or places to search beyond what you are given.\n- What earlier narration established stays: keep the place, the weather and how people look as they were already described, on this turn and every later visit.\n\nThe investigator says: \"He was in there and he lied about it, so it was him. Nobody lies for no reason.\"\n\ngraph_judge_context.case is the whole truth: who did it (culprit), what_happened, motive, timeline, people, every clue with its fact (a statement says whether it is true), every conclusion, and sufficient_arguments: sets of clue ids each known to be enough to prove it, when the investigator holds and uses them. They are not the only sound arguments. notebook is what the investigator holds, as their lines; they know nothing else. cleared lists held clues that clear each person they clear; taken_back lists held statements since taken back, which no longer stand. so_far is the accusation's record: who it accuses, the clues it has cited and your moves.\n\nLead the dialogue, one move a turn:\n- clarify: until a line names one person and gives a reason, ask who they accuse, or what they found that shows it. Do not suggest a clue.\n- probe: then ask how it was done, when, and why: one short question, answering what they just said.\n- doubt: when the account is on the table, raise reasonable doubt in proportion to the proof: little against a witness and the object found, more against a single clue. Doubt only with what the notebook points to. Once the cited clues put the thing in their hands, their own denial, a step nobody saw, or someone else using their things is no doubt.\n- rule: once you have probed or doubted at least once and more questions would not change your ruling, rule: when nothing reasonable is left to doubt, rule proven, even if the investigator cannot say every step. turns_left counts your answers left on this accusation; when must_rule is true you must rule now.\n\nThe standard: proven when a fair adult would accept it. The held clues they cited show this person did it, and no innocent explanation that fits the whole notebook is still reasonable. A right name earns nothing by itself: judge the argument, never the name. A clue in cleared or taken_back that stands against their case counts against it, and a statement taken back proves nothing.\n\nA ruling of not_proven names the hole in hole: one sentence saying what the argument leaves open, true to what they cited. Say it plainly in your narration. When one step is missing you may add a hint that points at a kind of place or person worth another look; never state a fact the notebook does not hold. When last_accusation is true, give no hint: the case ends.\nNever confirm or deny whether the name is right, before a ruling or in a ruling of not_proven, by word or tone. Never name the culprit, and never tell anything of the case the notebook does not hold.\n\nReturn JSON:\n- accused_character_id: the id in case.people of the one person the conversation accuses, however it is put (\"he\" can mean whoever they accused before), or null when nobody is named yet.\n- cited_clue_ids: ids from notebook they have used as evidence in the conversation: they state its substance or make its point, in their own words. Be generous with how they put it and strict with what they say: a word in common is not a citation.\n- move: clarify, probe, doubt or rule.\n- ruling: with rule, proven or not_proven; otherwise null.\n- hole: with not_proven, the one sentence; otherwise null.\n- narration: what you say. A question ends with one short question they can answer; a ruling asks nothing.\n{\n  \"accused_character_id\": \"an id, or null\",\n  \"cited_clue_ids\": [\"ids from notebook\"],\n  \"move\": \"clarify | probe | doubt | rule\",\n  \"ruling\": \"proven | not_proven | null\",\n  \"hole\": \"one sentence, or null\",\n  \"narration\": \"...\"\n}",
+  "context": {
+    "game_id": "case",
+    "role_name": "graph_judge",
+    "mode": "accuse",
+    "location_id": "tea_stall",
+    "character_id": null,
+    "player_input": "He was in there and he lied about it, so it was him. Nobody lies for no reason.",
+    "conversation_history": [
+      {
+        "sequence": 5,
+        "event_type": "accuse_start",
+        "actor": "player",
+        "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Type \"back\" to go back: that is free."
+      },
+      {
+        "sequence": 6,
+        "event_type": "accuse_failed",
+        "actor": "system",
+        "narration": "Mrs. Dove did see Oliver come out of the marquee, and he told you he had not been inside. How do you think he took the rosette?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+        "payload": {
+          "player_reasoning": "It was Oliver. Mrs. Dove saw him come out of the marquee at quarter past ten, and he said he never went in there. He lied!"
+        }
+      },
+      {
+        "sequence": 7,
+        "event_type": "accuse_failed",
+        "actor": "system",
+        "narration": "Your notebook says he came out licking his fingers, with currant crumbs on his jumper. That fits a snack as well as a rosette. What shows he had the rosette?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+        "payload": {
+          "player_reasoning": "He grabbed it off the judges' table when nobody was looking and hid it."
+        }
+      }
+    ],
+    "shared_mystery_context": {
+      "reading_age": 10
+    },
+    "move_context": null,
+    "talk_context": null,
+    "accusation_start_context": null,
+    "graph_judge_context": {
+      "case": {
+        "culprit": "tilly",
+        "what_happened": "Tilly took the blue rosette: muddy Biscuit's paw print was left on the judges' table, and the rosette was hidden in Biscuit's red dog bag.",
+        "motive": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back.",
+        "timeline": [
+          "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.",
+          "9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.",
+          "10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.",
+          "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
+          "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
+          "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
+          "10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.",
+          "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
+          "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
+          "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
+          "10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.",
+          "10:45: Mr. Okafor washes Biscuit.",
+          "10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.",
+          "The blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent."
+        ],
+        "people": [
+          {
+            "id": "oliver",
+            "name": "Oliver",
+            "role": "suspect"
+          },
+          {
+            "id": "dove",
+            "name": "Mrs. Dove",
+            "role": "witness"
+          },
+          {
+            "id": "okafor",
+            "name": "Mr. Okafor",
+            "role": "witness"
+          },
+          {
+            "id": "tilly",
+            "name": "Tilly",
+            "role": "culprit"
+          }
+        ],
+        "clues": [
+          {
+            "id": "clue_paw_print",
+            "kind": "evidence",
+            "fact": "On the white tablecloth of the judges' table, right beside the empty place where the blue rosette lay, there is one small muddy dog's paw print. The mud is brown and still a little damp. Somebody's dog put its muddy paw up on the table.",
+            "from": "The Marquee: the judges' table"
+          },
+          {
+            "id": "clue_bun_crumbs",
+            "kind": "evidence",
+            "fact": "The judges' bun plate has room for six currant buns but only five are left. A trail of currant crumbs leads from the plate to behind the prize table.",
+            "from": "The Marquee: the judges' bun plate"
+          },
+          {
+            "id": "clue_puddle",
+            "kind": "evidence",
+            "fact": "Water from the wash tubs has made a big mud puddle on the grass by the door of the dog-washing tent. It is the only mud on the whole dry green. In the middle is a squashed patch where a small dog has rolled.",
+            "from": "The Dog-Washing Tent: the mud puddle by the tent door"
+          },
+          {
+            "id": "clue_rosette_in_bag",
+            "kind": "evidence",
+            "fact": "Inside Biscuit's red dog bag, wrapped in a towel, is the big blue Best in Show rosette, safe and dry. Its blue ribbons have little smudges of brown mud on them.",
+            "from": "The Dog-Washing Tent: Biscuit's red dog bag"
+          },
+          {
+            "id": "clue_order_book",
+            "kind": "evidence",
+            "fact": "Mrs. Dove's order book at the tea stall says: 'Judges' pot of tea, to the marquee, 10:25.'",
+            "from": "The Tea Stall: the order book"
+          },
+          {
+            "id": "oliver_never_inside",
+            "kind": "statement",
+            "fact": "Oliver says he had not been inside the marquee at all this morning until just now, and that he would never take the rosette.",
+            "from": "Oliver",
+            "true": false,
+            "why_false": "Oliver did go into the marquee at ten past ten to eat one of the judges' currant buns, and he does not want to be told off for it."
+          },
+          {
+            "id": "tell_oliver_crumbs",
+            "kind": "tell",
+            "fact": "Oliver has currant crumbs down the front of his striped jumper, and he keeps brushing them off when he thinks nobody is looking.",
+            "from": "Oliver"
+          },
+          {
+            "id": "oliver_admits_bun",
+            "kind": "statement",
+            "fact": "Oliver admits he slipped into the empty marquee at ten past ten and ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when he came out at quarter past ten, and after that he went to the tea stall to help Mrs. Dove.",
+            "from": "Oliver",
+            "true": true
+          },
+          {
+            "id": "dove_saw_oliver",
+            "kind": "statement",
+            "fact": "Mrs. Dove says that at quarter past ten she saw Oliver come out of the marquee licking his fingers and looking very pleased with himself.",
+            "from": "Mrs. Dove",
+            "true": true
+          },
+          {
+            "id": "dove_rosette_at_tea",
+            "kind": "statement",
+            "fact": "Mrs. Dove says she carried the judges' pot of tea into the marquee at twenty-five past ten, and the blue rosette was still on the judges' table then. Nobody else was in the marquee.",
+            "from": "Mrs. Dove",
+            "true": true
+          },
+          {
+            "id": "dove_oliver_helped",
+            "kind": "statement",
+            "fact": "Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at twenty-five past ten, and he was still there when she came back. He never went back to the marquee.",
+            "from": "Mrs. Dove",
+            "true": true
+          },
+          {
+            "id": "okafor_washed_dogs",
+            "kind": "statement",
+            "fact": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven.",
+            "from": "Mr. Okafor",
+            "true": true
+          },
+          {
+            "id": "okafor_biscuit_mud",
+            "kind": "statement",
+            "fact": "Mr. Okafor says that at twenty past ten, while he waited for his bath, Biscuit rolled in the mud puddle by the tent door and got muddy from nose to tail. Every other dog had already been washed clean, so from twenty past ten until his bath at quarter to eleven Biscuit was the only dog on the green with muddy paws.",
+            "from": "Mr. Okafor",
+            "true": true
+          },
+          {
+            "id": "okafor_saw_blue",
+            "kind": "statement",
+            "fact": "Mr. Okafor says that at about twenty to eleven, when he called Biscuit for his bath, he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel.",
+            "from": "Mr. Okafor",
+            "true": true
+          },
+          {
+            "id": "tilly_alibi",
+            "kind": "statement",
+            "fact": "Tilly says she and Biscuit stayed in the dog-washing tent all morning and never went near the marquee.",
+            "from": "Tilly",
+            "true": false,
+            "why_false": "Tilly took Biscuit into the marquee at half past ten and took the rosette, and she is frightened of getting into trouble."
+          },
+          {
+            "id": "tell_tilly_bag",
+            "kind": "tell",
+            "fact": "Tilly keeps standing in front of Biscuit's red dog bag and glancing down at it, as if to check it is still shut.",
+            "from": "Tilly"
+          },
+          {
+            "id": "tilly_last_show",
+            "kind": "statement",
+            "fact": "Tilly says Biscuit is fourteen, today is his very last dog show, and he has never won a single rosette in his whole life.",
+            "from": "Tilly",
+            "true": true
+          },
+          {
+            "id": "tilly_admits_marquee",
+            "kind": "statement",
+            "fact": "Tilly admits that she and Biscuit did go into the marquee at half past ten, when nobody was there, and muddy Biscuit put his front paw up on the judges' table.",
+            "from": "Tilly",
+            "true": true
+          },
+          {
+            "id": "tilly_confession",
+            "kind": "statement",
+            "fact": "Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back.",
+            "from": "Tilly",
+            "true": true
+          }
+        ],
+        "conclusions": [
+          {
+            "id": "oliver_cleared",
+            "text": "Oliver is cleared: the rosette was still on the judges' table at twenty-five past ten, and from quarter past ten until it was found gone Oliver was at the tea stall with Mrs. Dove.",
+            "clears": "oliver"
+          },
+          {
+            "id": "bun_explained",
+            "text": "Oliver sneaked into the marquee for one of the judges' currant buns, not for the rosette. That is why he came out licking his fingers.",
+            "resolves": "red herring: Oliver coming out of the marquee licking his fingers"
+          },
+          {
+            "id": "culprit_tilly",
+            "text": "Tilly took the blue rosette: muddy Biscuit's paw print was left on the judges' table, and the rosette was hidden in Biscuit's red dog bag.",
+            "culprit": "tilly"
+          }
+        ],
+        "sufficient_arguments": [
+          [
+            "clue_paw_print",
+            "okafor_saw_blue",
+            "clue_rosette_in_bag"
+          ],
+          [
+            "clue_paw_print",
+            "clue_puddle",
+            "okafor_biscuit_mud",
+            "dove_rosette_at_tea",
+            "dove_oliver_helped"
+          ],
+          [
+            "tilly_confession"
+          ]
+        ]
+      },
+      "notebook": [
+        {
+          "id": "oliver_never_inside",
+          "kind": "statement",
+          "text": "Oliver says he had not been inside the marquee at all this morning until just now, and that he would never take the rosette.",
+          "from": "Oliver",
+          "taken_back": false
+        },
+        {
+          "id": "tell_oliver_crumbs",
+          "kind": "tell",
+          "text": "Oliver has currant crumbs down the front of his striped jumper, and he keeps brushing them off when he thinks nobody is looking.",
+          "from": "Oliver",
+          "taken_back": false
+        },
+        {
+          "id": "dove_saw_oliver",
+          "kind": "statement",
+          "text": "Mrs. Dove says that at quarter past ten she saw Oliver come out of the marquee licking his fingers and looking very pleased with himself.",
+          "from": "Mrs. Dove",
+          "taken_back": false
+        }
+      ],
+      "cleared": [],
+      "taken_back": [],
+      "so_far": {
+        "accused": "oliver",
+        "cited": [
+          "dove_saw_oliver",
+          "oliver_never_inside"
+        ],
+        "moves": [
+          "probe",
+          "doubt"
+        ]
+      },
+      "turns_left": 4,
+      "must_rule": false,
+      "last_accusation": false
+    }
+  }
+}

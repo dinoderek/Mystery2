@@ -240,7 +240,10 @@ describe("what the judge is given", () => {
       "proven when a fair adult would accept it",
       "A right name earns nothing by itself",
       "Never confirm or deny whether the name is right, before a ruling or in a ruling of not_proven",
-      "once you have probed at least once and more questions would not change your ruling, rule",
+      "once you have probed or doubted at least once and more questions would not change your ruling, rule",
+      "Doubt only with what the notebook points to",
+      "their own denial, a step nobody saw, or someone else using their things is no doubt",
+      "rule proven, even if the investigator cannot say every step",
       "a statement taken back proves nothing",
       "when must_rule is true you must rule now",
       "turns_left counts your answers left",
@@ -277,6 +280,12 @@ describe("the mock judge", () => {
     expect(mockGraphJudge(context({ accused: "toby", cited: ["clue_welly_prints"], moves: ["probe"] }), "He did.")).toMatchObject({ move: "doubt" });
     // A whole argument on the culprit leaves nothing to doubt: it rules.
     expect(mockGraphJudge(context({ accused: "toby", cited: WELLY_ROUTE, moves: ["probe"] }), "He did.")).toMatchObject({ move: "rule", ruling: "proven" });
+  });
+
+  it("counts a doubt as probing, as the engine does: after one it rules, with no probe of its own", () => {
+    const doubted = { accused: "toby", moves: ["doubt"] as GraphJudgeOutput["move"][] };
+    expect(mockGraphJudge(context({ ...doubted, cited: WELLY_ROUTE }), "He did.")).toMatchObject({ move: "rule", ruling: "proven" });
+    expect(mockGraphJudge(context({ ...doubted, cited: ["clue_welly_prints"] }), "He did.")).toMatchObject({ move: "rule", ruling: "not_proven" });
   });
 
   it("rules proven only on the culprit with a whole sufficient argument cited, else not proven with its hole", () => {

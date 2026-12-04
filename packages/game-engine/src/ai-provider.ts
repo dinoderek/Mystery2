@@ -7,6 +7,7 @@ import {
   type ClaudeCliRuntimeConfig,
 } from "./ai-provider-claude-cli.ts";
 import { RetriableAIError } from "./errors.ts";
+import { isProbing } from "./accusations.ts";
 import type { GraphSearchContext, GraphTalkContext } from "./clue-graph/narrator-context.ts";
 import type { GraphCaseFile, GraphEndingContext, GraphJudgeContext } from "./clue-graph/accusation.ts";
 import type { NamedSpot, Rider } from "./clue-graph/talk-state.ts";
@@ -169,7 +170,8 @@ export function mockGraphJudge(context: GraphJudgeContext, playerInput: string):
   if (context.must_rule) return rule();
   if (accused === null) return reply("clarify", "[Mock] Who do you accuse?");
   if (cited.length === 0) return reply("clarify", "[Mock] What in your notebook shows it?");
-  if (!moves.includes("probe")) return reply("probe", "[Mock] How was it done, and when?");
+  // A doubt counts as probing, as the engine counts it.
+  if (!moves.some(isProbing)) return reply("probe", "[Mock] How was it done, and when?");
   // Doubt in proportion to the proof: none against a whole argument, once against less.
   if (proven || moves.includes("doubt")) return rule();
   return reply("doubt", "[Mock] Could anyone else have done it?");

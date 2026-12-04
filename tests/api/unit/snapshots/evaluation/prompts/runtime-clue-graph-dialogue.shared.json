@@ -1,0 +1,129 @@
+{
+  "subject": {
+    "subject_kind": "interaction",
+    "turns": [
+      {
+        "sequence": 1,
+        "judged": false,
+        "role_name": "talk_start",
+        "location_id": "marquee",
+        "character_id": "oliver",
+        "player_input": null,
+        "search_query": null,
+        "revealed_clue_ids": [
+          "oliver_never_inside",
+          "tell_oliver_crumbs"
+        ],
+        "narration": "Oliver stands near the prize table, Pepper sitting at his feet. He is nine, with sticking-up hair, a striped jumper and Pepper's lead. Small currant crumbs dot his front. He brushes at them quickly. \"Hello! Isn't Pepper looking smart? I haven't been inside the marquee at all this morning, honest. And I'd never take the rosette!\"",
+        "is_accusation_phase": false,
+        "prior_revealed_clue_ids": []
+      },
+      {
+        "sequence": 2,
+        "judged": false,
+        "role_name": "move",
+        "location_id": "tea_stall",
+        "character_id": null,
+        "player_input": null,
+        "search_query": null,
+        "revealed_clue_ids": [],
+        "narration": "You head to The Tea Stall.",
+        "is_accusation_phase": false,
+        "prior_revealed_clue_ids": [
+          "oliver_never_inside",
+          "tell_oliver_crumbs"
+        ]
+      },
+      {
+        "sequence": 3,
+        "judged": false,
+        "role_name": "talk_start",
+        "location_id": "tea_stall",
+        "character_id": "dove",
+        "player_input": null,
+        "search_query": null,
+        "revealed_clue_ids": [
+          "dove_saw_oliver"
+        ],
+        "narration": "Mrs. Dove turns, wiping her hands on her flowery apron. \"Well, hello, dear! I saw something funny this morning. At quarter past ten young Oliver came out of the marquee licking his fingers, looking very pleased with himself.\"",
+        "is_accusation_phase": false,
+        "prior_revealed_clue_ids": [
+          "oliver_never_inside",
+          "tell_oliver_crumbs"
+        ]
+      },
+      {
+        "sequence": 4,
+        "judged": false,
+        "role_name": "accusation_start",
+        "location_id": null,
+        "character_id": null,
+        "player_input": null,
+        "search_query": null,
+        "revealed_clue_ids": [],
+        "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Type \"back\" to go back: that is free.",
+        "is_accusation_phase": false,
+        "prior_revealed_clue_ids": [
+          "oliver_never_inside",
+          "tell_oliver_crumbs",
+          "dove_saw_oliver"
+        ]
+      },
+      {
+        "sequence": 5,
+        "judged": false,
+        "role_name": "accusation_judge",
+        "location_id": null,
+        "character_id": null,
+        "player_input": "It was Oliver. Mrs. Dove saw him come out of the marquee at quarter past ten, and he said he never went in there. He lied!",
+        "search_query": null,
+        "revealed_clue_ids": [],
+        "narration": "Mrs. Dove did see Oliver come out of the marquee, and he told you he had not been inside. How do you think he took the rosette?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+        "is_accusation_phase": false,
+        "prior_revealed_clue_ids": [
+          "oliver_never_inside",
+          "tell_oliver_crumbs",
+          "dove_saw_oliver"
+        ]
+      },
+      {
+        "sequence": 6,
+        "judged": false,
+        "role_name": "accusation_judge",
+        "location_id": null,
+        "character_id": null,
+        "player_input": "He grabbed it off the judges' table when nobody was looking and hid it.",
+        "search_query": null,
+        "revealed_clue_ids": [],
+        "narration": "Your notebook says he came out licking his fingers, with currant crumbs on his jumper. That fits a snack as well as a rosette. What shows he had the rosette?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+        "is_accusation_phase": false,
+        "prior_revealed_clue_ids": [
+          "oliver_never_inside",
+          "tell_oliver_crumbs",
+          "dove_saw_oliver"
+        ]
+      },
+      {
+        "sequence": 7,
+        "judged": true,
+        "role_name": "graph_judge",
+        "location_id": "tea_stall",
+        "character_id": null,
+        "player_input": "He was in there and he lied about it, so it was him. Nobody lies for no reason.",
+        "search_query": null,
+        "revealed_clue_ids": [],
+        "narration": "You take a slow look around. Nothing new catches your eye just yet.",
+        "reading_age": 10,
+        "is_accusation_phase": false,
+        "prior_revealed_clue_ids": [
+          "oliver_never_inside",
+          "tell_oliver_crumbs",
+          "dove_saw_oliver"
+        ]
+      }
+    ],
+    "judged_sequences": [
+      7
+    ]
+  }
+}

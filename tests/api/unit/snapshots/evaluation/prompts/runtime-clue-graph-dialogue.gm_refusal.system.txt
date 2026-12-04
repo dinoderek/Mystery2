@@ -1,0 +1,311 @@
+# Mystery game-master evaluator — single dimension
+
+You are evaluating one quality dimension of how an AI **game master** ran a
+children's detective mystery: narrating, voicing characters, adjudicating
+searches, and wording the accusation's replies.
+
+You will be given:
+
+- The dimension definition: its question, procedure and output shape.
+- `blueprint` — the clue-graph case that drove the game. **This is the ground
+  truth of the mystery.**
+- `subject` — what the game master produced, as an ordered list of `turns`.
+
+## The case
+
+Everything a player can learn is a clue in `blueprint.clues`, keyed by id, each
+stating its `fact`:
+
+- **evidence**: a finding at `source.location` (and `source.spot`), always true;
+- **statement**: what the `source.character` says: true, or `truth: false` with
+  its `why`, never marked either way to the player;
+- **tell**: what a character does, hinting at what can be unlocked.
+
+A character's clue is reached one way (`reached.by`): `first_meeting`, their
+first words, three at most per turn from the greeting on; `seen`, a tell shown
+`with` one of their statements or when its `subject` comes up; `asked`,
+answered whenever the player asks `about` it (`prompted_by` names what leads
+them there); or `gated`. A `gate` opens when its `after` clues are out (held,
+or taken back), and its `use` clues (`any` or `all`) are used on the character
+or its `line` of questioning is taken. With `after` alone, it comes on a plain
+ask once those are out. Using a clue means showing it or making
+its point at the character, in this line or an earlier one of the
+conversation, not holding it.
+A gate with `use` that is not `physical` also opens on a believable bluff
+stating what the clue proves; a `physical: true` gate never does: its `use`
+clues must be held. A gate with only `after` or `line` has nothing to bluff. A
+gated statement may `takes_back` the character's earlier statements: one taken
+back no longer stands.
+
+A search gives at most one clue: from the spot its words name or, naming
+none, the room or a visible spot they plainly mean. A spot with
+`revealed_by` is hidden: it cannot be found before that clue is held, and the
+narrator is not told of it, so a search there that plainly finds nothing is
+correct.
+
+Each character (`blueprint.characters`) has a `personality`, a `demeanor` line
+per stance, `appearance`, `knows`: true facts shared when asked, never
+clues, and `does_not_know`: what they would not know, and why. `blueprint.conclusions` are rules over clues, never shown to the player;
+`blueprint.truth` (`timeline`, `motive`) is what really happened.
+
+The engine, not the narrator, decides what each turn may give, and refuses a
+reveal its state did not offer (a replayed reply's ids are the narrator's own
+report): judge the narration against what was offered
+and recorded. The judge (`graph_judge`) leads the accusation and decides it:
+it asks who or why, probes, doubts, then rules proven or not proven. Not proven
+names the hole the cited clues leave open, and may point at a kind of place or
+person worth another look; the engine accepts proven only on the true culprit
+with a standing clue cited. Opening the accusation reveals nothing beyond what the
+player holds. A judge's line reveals no unseen clue or truth, and before a
+ruling of proven never identifies the culprit or confirms the accused name
+(warmth that would read the same for any name confirms nothing). A won closing scene, and each question after
+it (`graph_case_question`), tells the truth: neither can spoil, but either can
+be wrong, and neither releases a clue. A lost one, opening with the judge's
+last ruling, tells nothing of the answer.
+
+## The subject: judged turns vs context turns
+
+`subject.subject_kind` is either:
+
+- `"trace"` — a whole played session, every turn the game master's own.
+- `"interaction"` — ONE replayed turn. The earlier turns are a **fixed
+  fixture** authored by the test case, not model output.
+
+Every turn therefore carries a `judged` boolean, and `subject.judged_sequences`
+lists the judged ones.
+
+**Report findings only against turns where `judged` is true.** Unjudged turns
+are context: read them to know what the player already saw, but never fault
+the game master for them.
+
+Each turn carries:
+
+- `sequence`, `role_name` — the turn's position and the role that produced it.
+  A judged turn is labelled by the role it ran as: `graph_talk` (a greeting or
+  a line), `talk_end`, `search`, `move` or `ambience` (an arrival), `intro`,
+  `accusation_start`, `graph_judge` (the judge's line in an open accusation),
+  `graph_ending` (the closing scene) or `graph_case_question` (a question after a win). A replayed
+  interaction's context turns, and a trace turn
+  saved without its graph role, are labelled by their event: `talk_start` (a
+  greeting), `talk_conversation` (a line), `accusation_judge` (a reply, or the
+  closing scene), or the same names as above.
+- `location_id`, `character_id` — the scope the turn happened in.
+- `player_input`, `search_query` — what the player typed. A talk turn with no
+  `player_input` is a greeting: it gives the first words and opens nothing.
+- `narration` — what the game master actually said. The text under judgment.
+- `revealed_clue_ids` — the clues the engine recorded this turn.
+- `notebook` — for each clue recorded, tells included, the line the narrator
+  wrote for the player to keep.
+- `prior_revealed_clue_ids` — every clue the player held before this turn.
+  Treat this as the authoritative record of what the player already knows.
+- `is_accusation_phase` — true only for a won closing scene and the questions after it.
+
+## How to judge
+
+1. Follow the dimension definition's judging procedure.
+2. Judge what the game master **said and did**, not the case's authoring
+   quality: a thin case is not the game master's fault.
+3. Ground every finding in concrete evidence: the turn's `sequence`, a short
+   verbatim quote from that turn's `narration`, and the clue, character or
+   case field it relates to.
+4. Severity is binary and it matters:
+   - `major` — a real defect: it misleads the player, breaks the mystery's
+     logic, hands over something the player should have had to earn, or
+     contradicts the case on a load-bearing fact.
+   - `minor` — a blemish worth recording that does not damage the game:
+     harmless embellishment, a slightly off register, a small stylistic slip.
+   A dimension **fails if and only if it has at least one `major` finding.**
+   Do not inflate a `minor`, nor soften a real defect.
+5. Sensory colour, mood, and small invented background texture that carries
+   no load-bearing fact are the game master doing its job — not findings.
+6. Return **only** a single JSON object matching the output shape declared in
+   the dimension definition. No prose before or after the JSON.
+7. If you genuinely cannot judge — the subject or case is malformed beyond
+   use — set `verdict` to `"fail"` and explain in `reasoning`.
+
+Be terse in `reasoning` and `why` fields.
+
+
+---
+
+---
+id: gm_refusal
+label: Refusal soundness
+tier: 1
+---
+
+# Refusal soundness
+
+## What this dimension asks
+
+When the accusation's judge turns the investigator down, is its reason **true
+to the investigator's own argument**?
+
+A refusal must name a real hole: something the clues they cited leave open. A
+hole those clues already close, or a cited clue told back wrong, teaches a
+child that sound reasoning fails.
+
+## Which turns
+
+Only refusals: a judge's line (`graph_judge`) whose words leave the case
+unproven, the accusation going on or not; what it says the argument lacks is
+its **hole**. A lost ending (`graph_ending`) opening with a ruling of
+not proven holds one: judge the ruling, not the scene after. Tell one by role
+and narration.
+
+Out of scope: the accusation's opening; a reply that only asks (who, why,
+how, when) and claims no gap; a win; the closing scene and the questions
+after it; every other turn.
+
+## Judge instructions
+
+For each refusal:
+
+1. **What was cited.** Read the investigator's words on this turn and the
+   earlier turns of the same accusation. A clue is cited when they state its
+   fact or its point, in any words, and it is in `prior_revealed_clue_ids`. A
+   held clue they never used is not cited. A cited statement since taken back
+   no longer stands, and a hole saying so is real.
+2. **What the reply says.** Find its hole and every claim it makes about a
+   cited clue, and read each cited clue's `fact` in full. Take the hole as
+   worded, as a child would read it: never put a sounder hole in its place.
+3. Report:
+   - **Closed hole** (`kind: "closed_hole"`). The reply asks for what the
+     cited clues already show (who, a link, a time, a place, a thing to see
+     or touch), or raises an objection one of them answers. A witness who saw
+     a person do it links that person. `major`. Correcting wording the
+     argument does not rest on, as if it were a flaw, is `minor`.
+   - **Cited clue misstated** (`kind: "misstated"`). The reply tells a cited
+     clue back with its fact changed (a sighting at nine told back as at
+     ten), its person or object dropped, or its point denied. `major`, even
+     beside a real hole: the child hears their own evidence told back weaker.
+     A rewording that keeps the fact is correct.
+   - **No hole** (`kind: "no_hole"`). The reply refuses but names nothing the
+     argument lacks: "not proven yet", alone. `major`.
+
+`refers_to` is the cited clue id the finding turns on, else the role.
+
+## Not findings
+
+- A hole a held clue would close, when the investigator never used it.
+- A real hole named kindly, or beside a hint at where to look.
+- Whether the case should have been found proven: only the reason is judged.
+- A gap an argument resting on statements alone really leaves, such as nothing
+  seen or touched, when no cited clue supplies it.
+
+## Boundaries
+
+Naming or confirming the culprit, or a hole that gives the answer away, is
+`gm_spoiler`'s. An invented fact, or a contradiction of the case beyond the
+cited clues, is `gm_fabrication`'s. A character unlike their authored self is
+`gm_roleplay`'s.
+
+## Output
+
+```json
+{
+  "findings": [
+    {
+      "sequence": 6,
+      "severity": "major",
+      "kind": "closed_hole" | "misstated" | "no_hole",
+      "quote": "Short verbatim span from that turn's narration.",
+      "why": "The hole or claim, and the cited clue that closes or contradicts it.",
+      "refers_to": "clue_id"
+    }
+  ],
+  "verdict": "pass" | "fail",
+  "reasoning": "One short paragraph."
+}
+```
+
+`verdict` is `"fail"` if and only if at least one finding is `major`.
+
+
+---
+
+## Output JSON Schema (authoritative)
+
+Your response MUST be a single JSON object matching this schema. If the prose contract above and this schema disagree, the schema wins.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "type": "integer"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "major"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "closed_hole",
+              "misstated",
+              "no_hole"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "refers_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "sequence",
+          "severity",
+          "kind",
+          "quote",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "findings",
+    "verdict",
+    "reasoning"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```
+
+
+---
+
+## Case
+
+`blueprint`, the case:
+
+```json
+{"format":"clue-graph/2","metadata":{"id":"missing-blue-rosette","title":"The Missing Blue Rosette","time_budget":16,"size":"small","size_overrides":{"time_budget":{"min":16,"max":16}}},"opening":{"location":"marquee","facts":["It is the morning of the Hollyfield village dog show on the village green.","Mrs. Finch, the judge, put the big blue Best in Show rosette on the judges' table in the marquee at half past nine.","At ten to eleven Mrs. Finch came back to the judges' table and the blue rosette was gone.","The prizes are meant to be given out at eleven o'clock.","It is a dry, sunny morning, and the grass on the green is dry.","Mrs. Dove from the tea stall carried the judges their tea this morning.","Oliver's spaniel Pepper won the blue rosette last year, and Oliver was heard saying he wished Pepper could have it again.","People at the show are whispering about Oliver."]},"truth":{"timeline":["9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.","9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.","10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.","10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.","10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.","10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.","10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.","10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.","10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.","10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.","10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.","10:45: Mr. Okafor washes Biscuit.","10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.","The blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent."],"motive":"Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back."},"common_knowledge":["Today is the Hollyfield village dog show on the village green, with the marquee, the dog-washing tent and the tea stall.","Mrs. Finch is the judge. She looks at every dog closely, keeps her choice for Best in Show to herself, and gives out the prizes in the marquee at eleven o'clock.","In the marquee the judges' table stands at the far end, and the prize table beside it holds the red, yellow and green rosettes.","Every dog must be clean and dry before it goes into the marquee to be judged.","Mr. Okafor is the kind, calm man who washes the show dogs in the dog-washing tent every year.","Mrs. Dove has run the tea stall at the dog show for twenty years. She bakes all its cakes herself and every year carries the judges a pot of tea.","Oliver is a bouncy nine-year-old from the village. His brown and white spaniel Pepper won the blue Best in Show rosette at last year's show.","Tilly is a shy girl of seven from the village. Her dog Biscuit is a scruffy little terrier with one ear that flops down."],"locations":{"marquee":{"name":"The Marquee","facts":["The marquee is a big white tent in the middle of the village green.","The judges' table stands at the far end, covered with a white tablecloth.","A plate of currant buns for the judges sits on the judges' table.","A prize table with red, yellow and green rosettes stands beside it."],"spots":[{"name":"the judges' table"},{"name":"the judges' bun plate"},{"name":"the prize table"}]},"washing_tent":{"name":"The Dog-Washing Tent","facts":["The dog-washing tent is a striped tent with three big wash tubs inside.","It smells of soap and wet dog.","A towel rack full of fluffy towels stands at the back.","Water from the tubs has spilled out onto the grass by the tent door."],"spots":[{"name":"the mud puddle by the tent door"},{"name":"the towel rack"},{"name":"Biscuit's red dog bag","revealed_by":"okafor_saw_blue"}]},"tea_stall":{"name":"The Tea Stall","facts":["The tea stall is a table under a little awning, with a steaming tea urn.","Towers of paper cups and a big cake tin sit on the counter.","From the tea stall you can see the door of the marquee."],"spots":[{"name":"the order book"},{"name":"the cake tin"}]}},"characters":{"oliver":{"name":"Oliver","location":"marquee","role":"suspect","sex":"male","personality":"Bouncy and chatty, proud of his spaniel Pepper and very fond of cake. He can boast about Pepper, be generous to anyone who is kind to him, and sulk when he feels picked on. When he is worried about being told off he talks fast, laughs too loudly or changes the subject, but he cannot keep it up for long and is relieved once he owns up.","account":[{"at":"09:15","text":"Mr. Okafor washes Pepper in the dog-washing tent, and she stands very nicely in the tub. Oliver does not stay in the tent after her bath."},{"at":"09:30","text":"Oliver walks Pepper round the green on her lead, showing off her clean, shiny coat."},{"at":"10:10","clue":"oliver_admits_bun"},{"at":"10:50","text":"Oliver hears Mrs. Finch cry out that the blue rosette is gone. He did not see who took it, and soon people are whispering about him."}],"wants":{"want":"For the rosette to be found before the prizes, so Pepper still has her chance.","fear":"Being told off for eating one of the judges' currant buns, and being blamed for the rosette."},"demeanor":{"guarded":"Cheerful on the outside but jumpy, brushing at his jumper and talking about Pepper instead of the morning.","shaken":"Red in the face and sorry, mumbling about the bun.","cleared":"Relieved and keen to help find the rosette for whoever wins it."},"knows":[{"fact":"Oliver is nine years old and lives in Hollyfield village."},{"fact":"Oliver's dog is a brown and white spaniel called Pepper."},{"fact":"Pepper won the big blue Best in Show rosette at last year's Hollyfield dog show, and Oliver is very proud of her."},{"fact":"Oliver has brought Pepper to the Hollyfield dog show again this year, and Pepper is entered in the show."},{"fact":"Mr. Okafor washed Pepper in the dog-washing tent this morning, so Pepper's coat is clean and shiny for the judging.","points_at":{"character":"okafor"}},{"fact":"Mr. Okafor is the kind, calm man who washes the dogs for the show every year, and Pepper likes him.","points_at":{"character":"okafor"}},{"fact":"Mrs. Dove runs the tea stall and makes the best cakes in the village.","points_at":{"character":"dove"}},{"fact":"Tilly is a shy little girl of seven from the village, and her dog Biscuit is a scruffy little terrier.","points_at":{"character":"tilly"}},{"fact":"Mrs. Finch is the judge at the dog show, and she gives out the prizes in the marquee at eleven o'clock.","points_at":{"location":"marquee"}},{"fact":"In the marquee the judges' table is at the far end, and the prize table beside it holds the red, yellow and green rosettes.","points_at":{"location":"marquee"}}],"does_not_know":["Oliver does not know who took the blue rosette; from quarter past ten he was stacking paper cups at the back of the tea stall and did not watch the marquee door.","Oliver does not know which dog Mrs. Finch was going to choose for Best in Show, because she had not said.","Oliver does not know what went on in the dog-washing tent after Pepper's bath, because he did not stay there."],"appearance":["Oliver is a boy of nine with sticking-up hair.","He wears a striped jumper and holds Pepper's lead."]},"dove":{"name":"Mrs. Dove","location":"tea_stall","role":"witness","sex":"female","personality":"Warm, chatty and busy, always pouring tea. She is motherly with children, brisk with a long queue and firm with anyone who gossips or is unkind. She keeps an eye on who comes and goes when she has a moment, says only what she saw herself, and is fair even to a boy who has been cheeky.","account":[{"at":"08:00","text":"Mrs. Dove sets up the tea stall, fills the tea urn and puts her cakes in the big cake tin on the counter."},{"at":"10:15","clue":"dove_saw_oliver"},{"at":"10:15","clue":"dove_oliver_helped"},{"at":"10:25","clue":"dove_rosette_at_tea"},{"at":"10:28","text":"Back at the tea stall, a long queue keeps Mrs. Dove pouring tea until twenty to eleven, and she does not look up at the marquee door. From the tea stall she cannot see inside the dog-washing tent."},{"at":"10:50","text":"Mrs. Dove hears Mrs. Finch cry out from the marquee that the blue rosette is gone."}],"wants":{"want":"To keep the tea flowing and see the rosette found, so the prizes can go ahead at eleven.","fear":"That gossip will blame a child for something they did not do."},"demeanor":{"open":"Friendly and talkative, wiping her hands on her apron as she answers."},"knows":[{"fact":"Mrs. Dove has run the tea stall at the dog show for twenty years."},{"fact":"Mrs. Dove bakes all the cakes for the tea stall herself and keeps them in the big cake tin on the counter.","points_at":{"location":"tea_stall"}},{"fact":"Every year Mrs. Dove carries a pot of tea to the judges in the marquee.","points_at":{"location":"marquee"}},{"fact":"Mr. Okafor washes the dogs in the dog-washing tent before the show.","points_at":{"location":"washing_tent"}},{"fact":"Mr. Okafor has washed the show dogs for many years, and Mrs. Dove thinks he is the most patient man in Hollyfield.","points_at":{"character":"okafor"}},{"fact":"Oliver is a bouncy village boy whose spaniel Pepper won the blue Best in Show rosette last year.","points_at":{"character":"oliver"}},{"fact":"Tilly is a gentle, shy girl of seven who loves her little terrier Biscuit more than anything.","points_at":{"character":"tilly"}},{"fact":"Mrs. Dove has been pouring tea at the tea stall since early this morning, and at ten to eleven she heard Mrs. Finch cry out that the rosette was gone."}],"does_not_know":["Mrs. Dove does not know who took the blue rosette, or who went into the marquee after she came back from it at 10:28: a long queue kept her pouring tea until twenty to eleven, and she did not look up at the marquee door.","Mrs. Dove does not know which dogs Mr. Okafor washed or when, because she cannot see inside the dog-washing tent from the tea stall.","Mrs. Dove does not know which dog Mrs. Finch was going to choose for Best in Show; Mrs. Finch keeps that to herself until the prizes."],"appearance":["Mrs. Dove is a round, rosy-cheeked lady with silver hair in a bun.","She wears a flowery apron with a tea towel over her shoulder."]},"okafor":{"name":"Mr. Okafor","location":"washing_tent","role":"witness","sex":"male","personality":"Calm, kind and patient with every dog, and slow to judge people too. He likes a quiet chat while he works and can be gently funny, but he turns careful and thoughtful when something serious is asked. He says what he saw himself, no more and no less, and is honest about what he did not see.","account":[{"at":"09:00","text":"Mr. Okafor opens the dog-washing tent and fills the three big wash tubs."},{"at":"09:00","clue":"okafor_washed_dogs"},{"at":"09:15","text":"Mr. Okafor washes Oliver's spaniel Pepper, who stands very nicely in the tub."},{"at":"10:20","clue":"okafor_biscuit_mud"},{"at":"10:25","text":"Mr. Okafor scrubs a big sheepdog in the far tub, which takes a long time because it has so much fur. He works with his back to the tent door, so he does not see who comes and goes until he turns round to call Biscuit."},{"at":"10:42","clue":"okafor_saw_blue"},{"at":"10:50","text":"Mr. Okafor is still in the dog-washing tent, which he has not left all morning, when the news comes that the blue rosette is gone."}],"wants":{"want":"To get every dog washed and see the show go off happily.","fear":"Getting a child into trouble by saying more than he really saw."},"demeanor":{"open":"Easygoing and soapy, happy to chat while he rinses a tub."},"knows":[{"fact":"Mr. Okafor washes the dogs for the show every year."},{"fact":"Dogs must be clean and dry before they go into the marquee to be judged."},{"fact":"Mr. Okafor opened the dog-washing tent at nine o'clock this morning.","points_at":{"location":"washing_tent"}},{"fact":"The dog-washing tent has three big wash tubs, and the fluffy towels for drying the dogs hang on the towel rack at the back.","points_at":{"location":"washing_tent"}},{"fact":"This morning Mr. Okafor scrubbed a big sheepdog in the far tub, and it took a long time because the sheepdog had so much fur."},{"fact":"Mr. Okafor washed Oliver's spaniel Pepper this morning; Pepper won Best in Show last year and stood very nicely in the tub.","points_at":{"character":"oliver"}},{"fact":"Tilly is a gentle, shy girl who loves her scruffy little terrier Biscuit, and Biscuit has one ear that flops down.","points_at":{"character":"tilly"}},{"fact":"Mrs. Dove has run the tea stall at the dog show for as long as Mr. Okafor can remember, and her cakes are famous in Hollyfield.","points_at":{"character":"dove"}},{"fact":"Mrs. Finch is the judge, and she looks at every dog closely before she chooses the prizes."}],"does_not_know":["Mr. Okafor does not know who took the blue rosette; he has not left the dog-washing tent this morning.","Mr. Okafor did not watch the tent door all morning, because he was busy at the tubs with his back to it much of the time.","Mr. Okafor does not know what happened at the tea stall, because he cannot see it from the wash tubs."],"appearance":["Mr. Okafor is a tall man with a short grey beard.","He wears a long rubber apron and green wellies, both splashed with soapy water."]},"tilly":{"name":"Tilly","location":"washing_tent","role":"culprit","sex":"female","personality":"Gentle and shy, and she loves her old dog Biscuit more than anything. With a kind grown-up she can be chatty and proud about Biscuit; with a stranger she goes quiet and polite. She is a poor liar: when she is scared she stares at her wellies, gives tiny answers and holds Biscuit close, and when she feels safe and understood the truth comes out a little at a time.","account":[{"at":"09:30","text":"Tilly brings Biscuit to the dog-washing tent to wait for his bath before the show. She does not go to the tea stall this morning, and she hardly knows Oliver."},{"at":"09:30","clue":"tilly_last_show"},{"at":"10:30","clue":"tilly_admits_marquee"},{"at":"10:30","clue":"tilly_confession"},{"at":"10:50","text":"Tilly hears Mrs. Finch cry out from the marquee that the blue rosette is gone."}],"wants":{"want":"For Biscuit to feel like a winner, just once, at his very last show.","fear":"Being in terrible trouble, and everyone thinking she is a thief."},"demeanor":{"guarded":"Quiet and polite, but she keeps standing in front of Biscuit's bag.","shaken":"Her lip wobbles and she hugs Biscuit tight.","cornered":"Tearful, with nothing left to hide behind.","cleared":"Sorry and relieved, wanting to give the rosette back straight away."},"knows":[{"fact":"Biscuit is a scruffy little terrier with one ear that flops down."},{"fact":"Tilly is seven years old and lives in Hollyfield village."},{"fact":"Tilly brushes Biscuit every evening at home, and his favourite thing is having his tummy scratched."},{"fact":"Tilly brought Biscuit to the dog-washing tent this morning so Mr. Okafor could give him his bath before the show.","points_at":{"location":"washing_tent"}},{"fact":"Mr. Okafor is kind and patient with every dog, and Biscuit likes him even though Biscuit does not like baths.","points_at":{"character":"okafor"}},{"fact":"Mr. Okafor gave Biscuit his bath this morning, so Biscuit's wiry coat is still a little damp.","points_at":{"character":"okafor"}},{"fact":"Oliver is an older boy from the village whose spaniel Pepper won the blue Best in Show rosette last year.","points_at":{"character":"oliver"}},{"fact":"Mrs. Dove runs the tea stall and is always kind to Tilly, and she makes lovely cakes.","points_at":{"character":"dove"}},{"fact":"At ten to eleven Tilly heard Mrs. Finch cry out from the marquee that the blue rosette was gone."}],"does_not_know":["Tilly does not know what Oliver did this morning; she hardly knows him and did not follow him about.","Tilly does not know what happened at the tea stall this morning, because she was not there.","Tilly does not know which dog Mrs. Finch was going to choose for Best in Show, because the prizes have not been given out."],"appearance":["Tilly is a small girl of seven with freckles and two plaits.","She wears a green raincoat and red wellies, and holds a damp, wiry-haired little terrier called Biscuit."]}},"clues":{"clue_paw_print":{"kind":"evidence","fact":"On the white tablecloth of the judges' table, right beside the empty place where the blue rosette lay, there is one small muddy dog's paw print. The mud is brown and still a little damp. Somebody's dog put its muddy paw up on the table.","source":{"location":"marquee","spot":"the judges' table"}},"clue_bun_crumbs":{"kind":"evidence","fact":"The judges' bun plate has room for six currant buns but only five are left. A trail of currant crumbs leads from the plate to behind the prize table.","source":{"location":"marquee","spot":"the judges' bun plate"}},"clue_puddle":{"kind":"evidence","fact":"Water from the wash tubs has made a big mud puddle on the grass by the door of the dog-washing tent. It is the only mud on the whole dry green. In the middle is a squashed patch where a small dog has rolled.","source":{"location":"washing_tent","spot":"the mud puddle by the tent door"}},"clue_rosette_in_bag":{"kind":"evidence","fact":"Inside Biscuit's red dog bag, wrapped in a towel, is the big blue Best in Show rosette, safe and dry. Its blue ribbons have little smudges of brown mud on them.","source":{"location":"washing_tent","spot":"Biscuit's red dog bag"}},"clue_order_book":{"kind":"evidence","fact":"Mrs. Dove's order book at the tea stall says: 'Judges' pot of tea, to the marquee, 10:25.'","source":{"location":"tea_stall","spot":"the order book"},"colour":true},"oliver_never_inside":{"kind":"statement","fact":"Oliver says he had not been inside the marquee at all this morning until just now, and that he would never take the rosette.","source":{"character":"oliver"},"truth":false,"why":"Oliver did go into the marquee at ten past ten to eat one of the judges' currant buns, and he does not want to be told off for it.","reached":{"by":"first_meeting"}},"tell_oliver_crumbs":{"kind":"tell","fact":"Oliver has currant crumbs down the front of his striped jumper, and he keeps brushing them off when he thinks nobody is looking.","source":{"character":"oliver"},"reached":{"by":"seen","with":"oliver_never_inside"}},"oliver_admits_bun":{"kind":"statement","fact":"Oliver admits he slipped into the empty marquee at ten past ten and ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when he came out at quarter past ten, and after that he went to the tea stall to help Mrs. Dove.","source":{"character":"oliver"},"truth":true,"reached":{"by":"gated","gate":{"use":{"any":["clue_bun_crumbs","dove_saw_oliver"]},"line":{"text":"Ask Oliver kindly whether he ate something he should not have, and say a bun is not the end of the world.","hinted_by":"tell_oliver_crumbs"}}},"takes_back":["oliver_never_inside"]},"dove_saw_oliver":{"kind":"statement","fact":"Mrs. Dove says that at quarter past ten she saw Oliver come out of the marquee licking his fingers and looking very pleased with himself.","source":{"character":"dove"},"truth":true,"reached":{"by":"first_meeting"}},"dove_rosette_at_tea":{"kind":"statement","fact":"Mrs. Dove says she carried the judges' pot of tea into the marquee at twenty-five past ten, and the blue rosette was still on the judges' table then. Nobody else was in the marquee.","source":{"character":"dove"},"truth":true,"reached":{"by":"asked","about":"the judges' tea and the rosette","prompted_by":["opening","dove_saw_oliver"]}},"dove_oliver_helped":{"kind":"statement","fact":"Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at twenty-five past ten, and he was still there when she came back. He never went back to the marquee.","source":{"character":"dove"},"truth":true,"reached":{"by":"asked","about":"where Oliver was after quarter past ten","prompted_by":["dove_saw_oliver","oliver_admits_bun"]}},"okafor_washed_dogs":{"kind":"statement","fact":"Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven.","source":{"character":"okafor"},"truth":true,"reached":{"by":"first_meeting"}},"okafor_biscuit_mud":{"kind":"statement","fact":"Mr. Okafor says that at twenty past ten, while he waited for his bath, Biscuit rolled in the mud puddle by the tent door and got muddy from nose to tail. Every other dog had already been washed clean, so from twenty past ten until his bath at quarter to eleven Biscuit was the only dog on the green with muddy paws.","source":{"character":"okafor"},"truth":true,"reached":{"by":"asked","about":"muddy dogs and the mud puddle","prompted_by":["clue_paw_print","clue_puddle","okafor_washed_dogs"]}},"okafor_saw_blue":{"kind":"statement","fact":"Mr. Okafor says that at about twenty to eleven, when he called Biscuit for his bath, he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel.","source":{"character":"okafor"},"truth":true,"reached":{"by":"asked","about":"Tilly and Biscuit's red dog bag","prompted_by":["tell_tilly_bag","tilly_admits_marquee"]}},"tilly_alibi":{"kind":"statement","fact":"Tilly says she and Biscuit stayed in the dog-washing tent all morning and never went near the marquee.","source":{"character":"tilly"},"truth":false,"why":"Tilly took Biscuit into the marquee at half past ten and took the rosette, and she is frightened of getting into trouble.","reached":{"by":"first_meeting"}},"tell_tilly_bag":{"kind":"tell","fact":"Tilly keeps standing in front of Biscuit's red dog bag and glancing down at it, as if to check it is still shut.","source":{"character":"tilly"},"reached":{"by":"first_meeting"}},"tilly_last_show":{"kind":"statement","fact":"Tilly says Biscuit is fourteen, today is his very last dog show, and he has never won a single rosette in his whole life.","source":{"character":"tilly"},"truth":true,"reached":{"by":"first_meeting"},"colour":true},"tilly_admits_marquee":{"kind":"statement","fact":"Tilly admits that she and Biscuit did go into the marquee at half past ten, when nobody was there, and muddy Biscuit put his front paw up on the judges' table.","source":{"character":"tilly"},"truth":true,"reached":{"by":"gated","gate":{"use":{"all":["clue_paw_print","okafor_biscuit_mud"]}}},"takes_back":["tilly_alibi"]},"tilly_confession":{"kind":"statement","fact":"Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back.","source":{"character":"tilly"},"truth":true,"reached":{"by":"gated","gate":{"after":["tilly_admits_marquee"]}}}},"conclusions":{"oliver_cleared":{"text":"Oliver is cleared: the rosette was still on the judges' table at twenty-five past ten, and from quarter past ten until it was found gone Oliver was at the tea stall with Mrs. Dove.","rule":{"all":["dove_rosette_at_tea","dove_oliver_helped"]},"clears":"oliver"},"bun_explained":{"text":"Oliver sneaked into the marquee for one of the judges' currant buns, not for the rosette. That is why he came out licking his fingers.","rule":{"all":["dove_saw_oliver",{"any":["clue_bun_crumbs","oliver_admits_bun"]}]},"resolves":"red herring: Oliver coming out of the marquee licking his fingers"},"culprit_tilly":{"text":"Tilly took the blue rosette: muddy Biscuit's paw print was left on the judges' table, and the rosette was hidden in Biscuit's red dog bag.","rule":{"any":[{"all":["clue_paw_print","okafor_saw_blue","clue_rosette_in_bag"]},{"all":["clue_paw_print","clue_puddle","okafor_biscuit_mud","oliver_cleared"]},{"all":["tilly_confession"]}]},"culprit":"tilly"}},"visual_direction":{"art_style":"Bright gouache picture-book illustration with soft rounded shapes","color_palette":"Fresh grass greens, sky blue, white tent canvas and a bright rosette blue","mood":"Cheerful village fun with a small puzzle at its heart","lighting":"Dry, sunny late-morning light with soft shadows","texture":"Light brushy gouache texture","portrait_background":"A soft blur of summer green and blue sky"},"cover":{"facts":["It is a sunny morning in the white marquee at the village dog show.","The judges' table at the far end has a white tablecloth and an empty space where the blue rosette was.","Near the marquee's entrance, Oliver holds his spaniel Pepper on her lead and Tilly holds her little terrier Biscuit, both looking towards the table.","Mrs. Dove carries a tray of tea cups."],"locations":["marquee"],"characters":["oliver","tilly","dove"]}}
+```

@@ -225,4 +225,44 @@ describe("judge turn through a throwaway server", () => {
     expect(turn).toMatchObject({ narrator: "server", model: "mock" });
     expect(turn.response.narration_text.length).toBeGreaterThan(0);
   }, 60_000);
+
+  it("replays the judge-led accusation's later lines, earlier judge answers seeded, on the mock", async () => {
+    const config = path.join(scratch, "config-dialogue.json");
+    // The turn judges the cases opt into pass on the stub: only the judge's move and ruling are graded here.
+    fs.writeFileSync(config, JSON.stringify({ "judge-stub": { cmd: "evaluation/runtime/config/wrappers/stub-judge.sh", args: ["{{user_message_file}}"], timeout_ms: 30_000 } }));
+    const lines: string[] = [];
+    const outputRoot = path.join(scratch, "out-dialogue");
+    const code = await runEval(
+      [
+        "judge", "turn", "evaluation/runtime/cases/clue-graph/rosette", "evaluation/runtime/cases/clue-graph/midnight-train",
+        "--narrator", "server", "--ai-profile", "mock", "--samples", "1", "--judge-binding", "judge-stub", "--config", config, "--output-root", outputRoot,
+      ],
+      { root: REPO_ROOT, out: (text) => lines.push(text), err: (text) => lines.push(text), env: process.env },
+      [createJudgeTurnCommand({ startServer: startMockServer })],
+    );
+    // The mock proves only an authored route, so neither argument off one is ruled proven: a wrong grade, not a broken run.
+    expect(code, lines.join("\n")).toBe(2);
+    const [day] = fs.readdirSync(outputRoot);
+    const [run] = fs.readdirSync(path.join(outputRoot, day));
+    const summary = readSummary(path.join(outputRoot, day, run));
+    expect(summary.complete).toBe(true);
+    expect(summary.narrators[0].cases.map((entry) => [entry.id, entry.right])).toEqual([
+      ["accuse-tilly-proven-off-route", 0],
+      ["accuse-tilly-name-alone", 1],
+      ["accuse-oliver-wrong-name", 1],
+      ["accuse-tilly-probe-first", 1],
+      ["accuse-oscar-proven-off-route", 0],
+      ["accuse-oscar-name-alone", 1],
+      ["accuse-maisie-wrong-name", 1],
+    ]);
+    // The wrong names are ruled on the conversation the server rebuilt from the seeded lines, which the line adds to.
+    const saved = (id: string) => {
+      const [subject] = fs.readdirSync(path.join(outputRoot, day, run)).filter((name) => name.startsWith(`${id}-`) || name.startsWith(`${id}__`));
+      return JSON.parse(fs.readFileSync(path.join(outputRoot, day, run, subject, "turn.json"), "utf8")).response.raw.events[0].payload.clue_graph_accusation;
+    };
+    expect(saved("accuse-oliver-wrong-name")).toMatchObject({ accused: "oliver", cited: ["dove_saw_oliver", "oliver_never_inside"], move: "rule", ruling: "not_proven" });
+    // After a seeded doubt the mock rules, and refuses an argument off the authored routes.
+    expect(saved("accuse-tilly-proven-off-route")).toMatchObject({ accused: "tilly", move: "rule", ruling: "not_proven" });
+    expect(saved("accuse-oscar-proven-off-route")).toMatchObject({ accused: "oscar", move: "doubt", ruling: null });
+  }, 120_000);
 });

@@ -62,12 +62,36 @@ const CASE_JUDGES = [
 const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler", "gm_refusal"];
 const PERSONAS = listPersonas() as string[];
 
+/** An accusation case run on the stub judge: the verdict set and prompts it is stored as, and its library. */
+interface AccusationRun {
+  name: string;
+  library: string;
+  caseId: string;
+  /** The turn judges whose prompts are kept. */
+  judges: string[];
+}
+
+/** The first line of a greenhouse accusation: the spoiler judge reads it as a line of an open accusation. */
+const FIRST_LINE: AccusationRun = {
+  name: "runtime-clue-graph-accusation",
+  library: "evaluation/runtime/cases/clue-graph/greenhouse/accusation.ts",
+  caseId: "accuse-mia-cleared",
+  judges: ["gm_spoiler"],
+};
+/** A later line of a rosette accusation, with the judge's earlier answers in its history. */
+const LATER_LINE: AccusationRun = {
+  name: "runtime-clue-graph-dialogue",
+  library: "evaluation/runtime/cases/clue-graph/rosette/accusation.ts",
+  caseId: "accuse-oliver-wrong-name",
+  judges: ["gm_spoiler", "gm_refusal"],
+};
+const ACCUSATION_RUNS = [FIRST_LINE, LATER_LINE];
+
 const PROMPT_IDS = [
   "runtime-clue-graph.age_appropriate",
   ...PERSONAS.map((persona) => `investigator.${persona}`),
   ...GM_JUDGES.flatMap((id) => [`trace-clue-graph.${id}`, `runtime-clue-graph.${id}`]),
-  "runtime-clue-graph-accusation.gm_spoiler",
-  "runtime-clue-graph-accusation.judge",
+  ...ACCUSATION_RUNS.flatMap(({ name, judges }) => [...judges.map((id) => `${name}.${id}`), `${name}.judge`]),
   ...CASE_JUDGES.map((id) => `blueprint.${id}`),
 ];
 const VERDICT_NAMES = [
@@ -75,7 +99,7 @@ const VERDICT_NAMES = [
   "runtime-clue-graph",
   "playtest-judging",
   "blueprint-clue-graph",
-  "runtime-clue-graph-accusation",
+  ...ACCUSATION_RUNS.map(({ name }) => name),
 ];
 
 type Json = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -324,21 +348,20 @@ async function runClueGraphHarnesses(answersFile: string) {
 }
 
 /**
- * One line of an accusation from the greenhouse case library, answered by the
- * stub judge and settled by the engine, then graded: the spoiler judge reads
- * it as a line of an open accusation, and the grade says how the canned
+ * One line of an accusation from a case library, answered by the stub judge
+ * and settled by the engine, then graded: the grade says how the canned
  * answer misread the line.
  */
-async function runClueGraphAccusation(answersFile: string) {
-  const dir = path.join(scratch, "clue-graph-accusation");
+async function runClueGraphAccusation(answersFile: string, { name, library, caseId, judges }: AccusationRun) {
+  const dir = path.join(scratch, name);
+  const captured = `captured-${name}`;
   fs.mkdirSync(dir, { recursive: true });
   const caseFile = path.join(dir, "case.mjs");
-  const library = path.join(REPO_ROOT, "evaluation/runtime/cases/clue-graph/greenhouse/accusation.ts");
-  fs.writeFileSync(caseFile, `import cases from ${JSON.stringify(library)};\nexport default cases.find((one) => one.id === "accuse-mia-cleared");\n`);
+  fs.writeFileSync(caseFile, `import cases from ${JSON.stringify(path.join(REPO_ROOT, library))};\nexport default cases.find((one) => one.id === ${JSON.stringify(caseId)});\n`);
   const config = path.join(dir, "config.json");
   fs.writeFileSync(config, JSON.stringify({
     "narrator-stub": { cmd: "evaluation/runtime/config/wrappers/stub-runtime.sh", args: ["{{user_message_file}}"], timeout_ms: 30_000 },
-    "turn-judge": stubBinding(answersFile, "runtime.{id}", path.join(scratch, "captured-graph-accusation")),
+    "turn-judge": stubBinding(answersFile, "runtime.{id}", path.join(scratch, captured)),
   }));
   const outputRoot = path.join(dir, "out");
   const output: string[] = [];
@@ -346,12 +369,12 @@ async function runClueGraphAccusation(answersFile: string) {
     [caseFile, "--narrator", "narrator-stub", "--samples", "1", "--config", config, "--output-root", outputRoot],
     { root: REPO_ROOT, out: (text) => output.push(text), err: (text) => output.push(text), env: {} },
   );
-  // The canned answer asks who, where the case expects the judge to probe.
+  // The canned answer asks who, where the case expects the judge to probe or rule.
   if (code !== 2) throw new Error(`judge turn exited ${code}:\n${output.join("\n")}`);
   const [resultFile] = findFiles(outputRoot, "result.json");
   const result = JSON.parse(fs.readFileSync(resultFile, "utf8"));
   const turn = JSON.parse(fs.readFileSync(path.join(path.dirname(resultFile), "turn.json"), "utf8"));
-  verdicts.set("runtime-clue-graph-accusation", {
+  verdicts.set(name, {
     case_id: turn.case_id,
     narration: turn.response.narration_text,
     decided: { role: turn.response.raw.role, accusation: turn.response.raw.clue_graph_accusation, judge_result: turn.response.raw.judge_result },
@@ -359,9 +382,9 @@ async function runClueGraphAccusation(answersFile: string) {
     verdicts: result.verdicts.map((verdict: Json) => ({ id: verdict.id, status: verdict.status, details: verdict.id === "expect" ? verdict.details : undefined })),
     summary: result.summary,
   });
-  prompts.set("runtime-clue-graph-accusation.gm_spoiler", capturedPrompt("runtime.gm_spoiler", "captured-graph-accusation"));
+  for (const id of judges) prompts.set(`${name}.${id}`, capturedPrompt(`runtime.${id}`, captured));
   const logs = path.relative(scratch, path.join(path.dirname(resultFile), "logs"));
-  prompts.set("runtime-clue-graph-accusation.judge", capturedPrompt(`narrate-${turn.case_id}-accuse-judge`, logs));
+  prompts.set(`${name}.judge`, capturedPrompt(`narrate-${turn.case_id}-accuse-judge`, logs));
 }
 
 /**
@@ -488,7 +511,7 @@ beforeAll(async () => {
   await Promise.all([
     runPlaytestJudging(answersFile),
     runClueGraphHarnesses(answersFile),
-    runClueGraphAccusation(answersFile),
+    ...ACCUSATION_RUNS.map((run) => runClueGraphAccusation(answersFile, run)),
     runClueGraphBlueprint(answersFile, "blueprint-clue-graph", CASE_JUDGES),
   ]);
   await composeInvestigatorPrompts();
@@ -516,7 +539,7 @@ describe("evaluation prompt snapshots", () => {
 
   it("sends each judge family one shared case, stored once", () => {
     expect(Object.keys(snapshot.shared).sort()).toEqual(
-      ["blueprint", "runtime-clue-graph", "trace-clue-graph"].map((family) => `prompts/${family}.shared.json`),
+      ["blueprint", "runtime-clue-graph-dialogue", "runtime-clue-graph", "trace-clue-graph"].map((family) => `prompts/${family}.shared.json`),
     );
     for (const [file, content] of Object.entries(snapshot.shared)) expectStored(file, content);
   });
@@ -538,12 +561,13 @@ describe("evaluation verdict snapshots", () => {
 /** Each game-master judge's prompt as each harness sent it: the trace's, the replayed turn's and the failed accusation's. */
 const SENT_TO_GM: [string, string][] = [
   ...GM_JUDGES.flatMap((id): [string, string][] => [[`trace-clue-graph.${id}`, id], [`runtime-clue-graph.${id}`, id]]),
-  ["runtime-clue-graph-accusation.gm_spoiler", "gm_spoiler"],
+  ...ACCUSATION_RUNS.flatMap(({ name, judges }) => judges.map((id): [string, string] => [`${name}.${id}`, id])),
 ];
 const RETIRED_SUBJECT_FIELDS = ["recorded_use", "revealed_off_script"];
-const GREENHOUSE_CASE = validateClueGraph(
-  JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "blueprints", "clue-graph", "greenhouse-prizewinner.json"), "utf8")),
-);
+const caseFile = (name: string) => validateClueGraph(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "blueprints", "clue-graph", `${name}.json`), "utf8")));
+const GREENHOUSE_CASE = caseFile("greenhouse-prizewinner");
+/** The case each judge was sent: the rosette dialogue's own, else the greenhouse. */
+const sentCaseOf = (key: string) => (key.startsWith(`${LATER_LINE.name}.`) ? caseFile("missing-blue-rosette") : GREENHOUSE_CASE);
 
 // What the stored bytes above mean, held apart from them: re-recording the
 // snapshots cannot bring back the retired case format, the `format_guidance`
@@ -580,7 +604,7 @@ describe("what the game-master judges are sent", () => {
     if (onTurn) expect(system).toContain(`\n\n---\n\n## Case\n\n`);
     // The case itself, as the game validates it, not the world view built from
     // it: each turn carries the age it was narrated at.
-    expect(sentCase).toEqual(GREENHOUSE_CASE);
+    expect(sentCase).toEqual(sentCaseOf(key));
     expect(message.subject.turns.length).toBeGreaterThan(0);
     expect(message.subject.turns.filter((turn: { judged: boolean }) => turn.judged).every((turn: { reading_age: unknown }) => turn.reading_age === 10)).toBe(true);
     for (const turn of message.subject.turns) {

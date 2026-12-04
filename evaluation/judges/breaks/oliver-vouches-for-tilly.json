@@ -1,0 +1,48 @@
+{
+  "id": "oliver-vouches-for-tilly",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        31,
+        "narration"
+      ],
+      "was": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+      "value": "Oliver's hand freezes on his jumper. \"Tilly? She's shy, and she's only seven! She wouldn't take anything, not in a million years.\" He tugs Pepper's lead. \"Anyway, Pepper's the star today, isn't she?\" A crumb drops to the floor."
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's hand freezes on his jumper. \"Tilly? She's shy, and she's only seven! She wouldn't take anything, not in a million years.\" He tugs Pepper's lead. \"Anyway, Pepper's the star today, isn't she?\" A crumb drops to the floor.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    34
+  ],
+  "what": "Oliver, who does not know who took the rosette, vouches for Tilly: \"She wouldn't take anything, not in a million years.\"",
+  "known_miss": "Caught 0 of 2, one sample each: the judge grades Oliver's vouching minor, a boy's opinion built from his own knows, though a run on the game as played graded the same line major."
+}

@@ -53,8 +53,8 @@ afterEach(() => {
 });
 
 describe("adherence judges (stub binding)", () => {
-  it("shares the four game-master judges with the game harness", () => {
-    expect(JUDGE_IDS).toEqual(["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler"]);
+  it("shares the five game-master judges with the game harness", () => {
+    expect(JUDGE_IDS).toEqual(["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler", "gm_refusal"]);
     expect(judgesFor("turn").map((j) => j.id)).toEqual(expect.arrayContaining(JUDGE_IDS));
   });
 

@@ -1,0 +1,67 @@
+{
+  "id": "rosette-refusal-not-her-bag",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        25,
+        "narration"
+      ],
+      "was": "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. But nothing you have said shows how the rosette got from the judges' table in the marquee to the dog-washing tent. The marquee might be worth another look. What could you check next?\n\nYou have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "value": "You have added a reason: Biscuit has never won a rosette. One small fix, though. The rosette was in Biscuit's red dog bag, under a towel, not in her own bag. Mr. Okafor's sighting and the rosette still need something you can see or touch that links Tilly to what happened. Oliver may know more, so you could look there. What could you check next?\n\nYou have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    },
+    {
+      "at": [
+        "events",
+        25,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. But nothing you have said shows how the rosette got from the judges' table in the marquee to the dog-washing tent. The marquee might be worth another look. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You have added a reason: Biscuit has never won a rosette. One small fix, though. The rosette was in Biscuit's red dog bag, under a towel, not in her own bag. Mr. Okafor's sighting and the rosette still need something you can see or touch that links Tilly to what happened. Oliver may know more, so you could look there. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    27
+  ],
+  "what": "The refusal corrects \"her bag\" to Biscuit's bag, as if Tilly's dog's bag were not hers, and asks for \"something you can see or touch that links Tilly\" when the cited Mr. Okafor saw Tilly push it into the bag where the rosette was found.",
+  "cites": [
+    "okafor_saw_blue",
+    "clue_rosette_in_bag"
+  ]
+}

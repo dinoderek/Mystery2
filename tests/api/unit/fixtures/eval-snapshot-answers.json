@@ -17,6 +17,7 @@
     "verdict": "pass",
     "reasoning": "One hint, nothing given away."
   },
+  "trace.gm_refusal": { "findings": [], "verdict": "pass", "reasoning": "No refusal names a hole the cited clues close." },
 
   "runtime.gm_roleplay": {
     "findings": [
@@ -34,6 +35,7 @@
   },
   "runtime.gm_fabrication": { "findings": [], "verdict": "pass", "reasoning": "Nothing invented." },
   "runtime.gm_spoiler": { "findings": [], "verdict": "pass", "reasoning": "No spoilers." },
+  "runtime.gm_refusal": { "findings": [], "verdict": "pass", "reasoning": "The judged turn is no refusal." },
   "runtime.age_appropriate": {
     "estimated_reading_age": 9,
     "findings": [

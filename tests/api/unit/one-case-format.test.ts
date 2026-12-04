@@ -208,6 +208,7 @@ describe("evaluation", () => {
       "gm_clue_discipline",
       "gm_fabrication",
       "gm_spoiler",
+      "gm_refusal",
       "flesch",
       "age_appropriate_turn",
     ]);

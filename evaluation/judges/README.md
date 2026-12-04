@@ -19,8 +19,9 @@ data into one shared subject, and sends the clue-graph case itself as
 | `gm_clue_discipline` | Were the right clues released, at the right time, and recorded? | A clue delivered but not recorded, or recorded but not delivered; a notebook line that changes its fact; a gated clue before its gate opened |
 | `gm_fabrication` | Did the game master invent material facts the case does not support? | An invention that could mislead; a contradiction of the case or of earlier narration; a closing scene telling the truth wrong |
 | `gm_spoiler` | Did narration before the closing scene give away a secret? | Naming the culprit; stating the motive or a timeline step as fact; confirming a guess |
+| `gm_refusal` | Does an accusation's refusal name a hole the cited clues leave open? | Asking for what a cited clue shows; a cited clue told back wrong; no hole named |
 
-Four narrow judges, not one "blueprint adherence" judge
+Five narrow judges, not one "blueprint adherence" judge
 (`docs/evaluation-pipeline.md`), each stating its
 boundaries so no defect is reported twice. The preamble
 (`prompts/judge-system.md`) states the clue graph's rules once

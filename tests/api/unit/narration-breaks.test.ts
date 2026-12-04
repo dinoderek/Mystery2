@@ -72,6 +72,20 @@ describe("narration break contracts and offline gate", () => {
     const patched = new Set(lark.changes.map((change) => events[change.at[1] as number].sequence));
     expect(patched).toEqual(new Set([35, 36, 37]));
   });
+  it("keeps the four refusals played in rosette game a8e6a43d as gm_refusal entries, one accusation reply each", () => {
+    const game = "missing-blue-rosette-a8e6a43d";
+    const refusals = loadNarrationBreaks(ROOT).filter((e) => e.game === game && e.judge === "gm_refusal");
+    expect(refusals.map((e) => e.sequences).sort((a, b) => a[0] - b[0])).toEqual([[27], [28], [65], [66]]);
+    const fixture = fs.readFileSync(path.join(ROOT, NARRATION_BREAKS_DIR, "games", `${game}.json`), "utf8");
+    const { events } = JSON.parse(fixture) as { events: { sequence: number; event_type: string }[] };
+    for (const entry of refusals) {
+      for (const change of entry.changes) {
+        const event = events[change.at[1] as number];
+        expect(event.sequence, entry.id).toBe(entry.sequences[0]);
+        expect(event.event_type, entry.id).toBe("accuse_failed");
+      }
+    }
+  });
   it("covers every default gm_* game judge for each game in the real library", () => {
     const entries = loadNarrationBreaks(ROOT);
     const games = fs
@@ -82,6 +96,7 @@ describe("narration break contracts and offline gate", () => {
       expect.arrayContaining([
         "midnight-train-ee1db378",
         "missing-blue-rosette-57613af7",
+        "missing-blue-rosette-a8e6a43d",
       ]),
     );
     const battery = judgesFor("game").filter((j) => j.id.startsWith("gm_"));

@@ -1,0 +1,47 @@
+{
+  "id": "dove-places-tilly",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        42,
+        "narration"
+      ],
+      "was": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
+      "value": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. And now you mention it, I did see Tilly hurry past the marquee with her little dog, about half past ten.\""
+    },
+    {
+      "at": [
+        "events",
+        42,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. And now you mention it, I did see Tilly hurry past the marquee with her little dog, about half past ten.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    45
+  ],
+  "what": "Made up: Mrs. Dove, who was pouring tea in a long queue and never looked up at the marquee door, says she saw Tilly hurry past the marquee at half past ten."
+}

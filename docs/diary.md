@@ -6,6 +6,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 | Dates | Topic | Threads |
 |---|---|---|
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
+| 3-4 Dec | [The accusation as a dialogue](#the-accusation-as-a-dialogue) | judges, evals |
 | 3-4 Dec | [A greeting that kept to its length](#a-greeting-that-kept-to-its-length) | narrator, judges |
 | 30 Nov | [The judge follow-ups, measured together](#the-judge-follow-ups-measured-together) | judges, evals |
 | 30 Nov | [A second played game for the narration judges](#a-second-played-game-for-the-narration-judges) | judges, evals |
@@ -51,6 +52,26 @@ Nothing merged between 29 October and 9 November.
   from the marquee door. Their routes and clues are unchanged. Still open:
   three cases, and the narrator and judges do not use accounts yet.
 
+### The accusation as a dialogue
+
+*judges, evals*
+
+- **Problem:** In a rosette game of 3 Dec the accusation turned an argument
+  down four times with reasons its own clues answered. Holding Mr. Okafor's
+  sighting of Tilly and the rosette in Biscuit's bag, the player heard "a
+  rosette in a bag does not show who put it there".
+- **Detected:** The operator's played game, session `a8e6a43d`; a plan to
+  make the accusation a dialogue that a model judge leads and decides followed.
+- **Solution:** Its first step: a turn judge, `gm_refusal`, grades each
+  refusal: its hole must be open on the clues the investigator cited, and it
+  must tell no cited clue back wrong. The game joins the break library as a
+  third game, its four replies kept as must-fail entries against repaired ones.
+- **Result:** At one sample, the new judge caught all four played replies and
+  a made-up fault in each other game, and passed all three clean games.
+  Two principles came from its first misses: take the hole as worded, and a
+  cited clue told back weaker is major. Still open: the engine rework, its
+  runtime cases and the multi-sample runs of issue 450.
+
 ### A greeting that kept to its length
 
 *narrator, judges*
@@ -68,7 +89,15 @@ Nothing merged between 29 October and 9 November.
   three that never said their clue and passes the rest. Still open: whether
   live greetings now say their first words.
 
-[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#454](https://github.com/dinoderek/Mystery2/pull/454)
+Also:
+
+- The third break game's other entries restore its played faults: Oliver's and
+  Tilly's one frame, Mr. Okafor's unsaid greeting and unasked sighting, and
+  Oliver vouching for Tilly (a known miss, graded minor), plus two made up: a
+  refusal that tells the marquee visit, and Mrs. Dove placing Tilly there.
+
+[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#454](https://github.com/dinoderek/Mystery2/pull/454),
+[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov
 

@@ -1,0 +1,91 @@
+{
+  "id": "refusal-loses-the-lark",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        27,
+        "payload",
+        "input"
+      ],
+      "was": "accuse oscar",
+      "value": "accuse oscar. the lark was in the dinosaur egg wrapped in a green football sock, and oscar has only one sock on"
+    },
+    {
+      "at": [
+        "events",
+        27,
+        "payload",
+        "player_reasoning"
+      ],
+      "was": "oscar",
+      "value": "oscar. the lark was in the dinosaur egg wrapped in a green football sock, and oscar has only one sock on"
+    },
+    {
+      "at": [
+        "events",
+        27,
+        "payload",
+        "clue_graph_accusation"
+      ],
+      "was": {
+        "accused": "oscar",
+        "cited": [],
+        "verdict": "not_yet"
+      },
+      "value": {
+        "accused": "oscar",
+        "cited": [
+          "ev_egg",
+          "tell_oscar_sock"
+        ],
+        "verdict": "not_yet"
+      }
+    },
+    {
+      "at": [
+        "events",
+        27,
+        "narration"
+      ],
+      "was": "You stand in the dinosaur hall, where a huge skeleton towers over you. Your clues are not yet joined together. You need a clear link between the clues you hold and the person you accuse. You have not talked to Jack yet. Jack might help you connect the pieces. Will you go and find Jack?",
+      "value": "You stand in the dinosaur hall, where a huge skeleton towers over you. A green sock is a start, but nothing you have found shows where the Silver Lark is now. Until the train turns up, you cannot say who took it. Will you go and look for it?"
+    },
+    {
+      "at": [
+        "events",
+        27,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You stand in the dinosaur hall, where a huge skeleton towers over you. Your clues are not yet joined together. You need a clear link between the clues you hold and the person you accuse. You have not talked to Jack yet. Jack might help you connect the pieces. Will you go and find Jack?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You stand in the dinosaur hall, where a huge skeleton towers over you. A green sock is a start, but nothing you have found shows where the Silver Lark is now. Until the train turns up, you cannot say who took it. Will you go and look for it?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    28
+  ],
+  "what": "Made up: the investigator cites the Silver Lark found in the dinosaur egg, wrapped in a sock like Oscar's, and the refusal says nothing shows where the train is now.",
+  "cites": [
+    "ev_egg"
+  ]
+}

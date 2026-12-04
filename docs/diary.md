@@ -45,11 +45,11 @@ Nothing merged between 29 October and 9 November.
   `wants` (a want and a fear), and the case's `common_knowledge`. The
   validator rejects an account that borrows a clue, repeats one, includes a
   lie, leaves out a true statement or runs out of time order.
-- **Result:** The mock case carries all three. The Missing Blue Rosette and
-  The Midnight Train were then written by hand: Oliver's day now has Pepper
+- **Result:** The mock case carries all three. Agents then wrote The Missing
+  Blue Rosette and The Midnight Train by hand: Oliver's day now has Pepper
   washed at quarter past nine, Mrs. Dove's has the tea queue that kept her
   from the marquee door. Their routes and clues are unchanged. Still open:
-  four cases, and the narrator and judges do not use accounts yet.
+  three cases, and the narrator and judges do not use accounts yet.
 
 ### A greeting that kept to its length
 

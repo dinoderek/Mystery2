@@ -57,8 +57,8 @@ Nothing merged between 29 October and 9 November.
   down four times with reasons its own clues answered. Holding Mr. Okafor's
   sighting of Tilly and the rosette in Biscuit's bag, the player heard "a
   rosette in a bag does not show who put it there".
-- **Detected:** The operator's played game, session `a8e6a43d`; a plan to make the
-  accusation a dialogue that a model judge leads and decides followed.
+- **Detected:** The operator's played game, session `a8e6a43d`; a plan to
+  make the accusation a dialogue that a model judge leads and decides followed.
 - **Solution:** Its first step: a turn judge, `gm_refusal`, grades each
   refusal: its hole must be open on the clues the investigator cited, and it
   must tell no cited clue back wrong. The game joins the break library as a

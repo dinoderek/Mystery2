@@ -21,9 +21,8 @@ import { runEval } from "../../core/dispatch.ts";
 import type { EvalContext } from "../../core/dispatch.ts";
 import { readResult } from "../../core/result.ts";
 import type { Result, RunError } from "../../core/result.ts";
-import { isNarrated, playedEvents, readingAgeOf } from "../../lib/game-events.ts";
+import { isNarrated, narratorParts, narratorText, playedEvents, readingAgeOf } from "../../lib/game-events.ts";
 import { judge as fleschJudge } from "../../runtime/lib/flesch.ts";
-import { partsToText } from "../../runtime/lib/transcript.ts";
 import { judgeGame } from "../../trace/judge-game.ts";
 import { createLocalTraceSource, extractSessionTrace } from "../../trace/lib/datasource.ts";
 import type { RawEvent, RawTrace } from "../../trace/lib/normalize.ts";
@@ -69,23 +68,24 @@ type ReadableEvent = Pick<RawEvent, "sequence" | "event_type" | "narration" | "n
 
 /**
  * Every narration the narrator wrote in a raw trace, scored for reading level
- * at the age its event records. Engine-written lines are fixed text, not
- * scored; a narrated event without its age (an old trace) is refused.
+ * at the age its event records. Engine-written lines, and the lines the game
+ * adds to a narration, are fixed text, not scored; a narrated event without its age (an old trace) is refused.
  */
 export function scoreReadability(trace: { events: ReadableEvent[] }): Readability {
   const narrations = playedEvents(trace.events)
     .filter((event: ReadableEvent) => isNarrated(event))
     .map((event: ReadableEvent) => ({
       event,
-      text: partsToText(event.narration_parts as Array<{ text?: unknown }>) || event.narration.trim(),
+      text: narratorText(event),
+      parts: narratorParts(event) ?? event.narration_parts,
     }))
     .filter(({ text }: { text: string }) => text.length > 0)
-    .map(({ event, text }: { event: ReadableEvent; text: string }): NarrationGrade => {
+    .map(({ event, text, parts }: { event: ReadableEvent; text: string; parts: unknown }): NarrationGrade => {
       const readingAge = readingAgeOf(event);
       const verdict = fleschJudge({
         reading_age: readingAge,
         action: { type: event.event_type },
-        response: { narration_text: text, narration_parts: event.narration_parts },
+        response: { narration_text: text, narration_parts: parts },
       } as unknown as FleschTurn);
       const details = verdict.details as Record<string, unknown>;
       return {

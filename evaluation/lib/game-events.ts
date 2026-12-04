@@ -114,6 +114,32 @@ export function isNarrated(event: { model?: string | null }): boolean {
   return typeof event.model === "string" && event.model.length > 0;
 }
 
+/** A narration part as a stored event holds it. */
+export interface StoredPart {
+  text?: unknown;
+  speaker?: { kind?: unknown } | null;
+}
+
+/**
+ * The parts of an event the narrator wrote: its parts less the lines the game
+ * adds itself (a search's spot list), or null for an event stored without parts.
+ */
+export function narratorParts(event: { narration_parts?: unknown }): StoredPart[] | null {
+  const parts = event.narration_parts;
+  if (!Array.isArray(parts) || parts.length === 0) return null;
+  return (parts as StoredPart[]).filter((part) => part?.speaker?.kind !== "system");
+}
+
+/** What the narrator wrote in an event, its parts joined; its narration when it has no parts. */
+export function narratorText(event: { narration?: string | null; narration_parts?: unknown }): string {
+  const parts = narratorParts(event);
+  if (parts === null) return (event.narration ?? "").trim();
+  return parts
+    .map((part) => (typeof part.text === "string" ? part.text.trim() : ""))
+    .filter((text) => text.length > 0)
+    .join("\n\n");
+}
+
 // The age a narrated event was written at, as the engine recorded it in its
 // payload. Each turn is judged at its own: the reader's age can change between
 // two turns, and the case has none. A game recorded before events carried it

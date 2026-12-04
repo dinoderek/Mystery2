@@ -161,6 +161,24 @@ export function resolveGraphSearchWords(
   return { outcome: { kind: "judge", candidates }, spot: null };
 }
 
+/**
+ * The line the game adds after a search that landed on no visible spot (the
+ * room itself, words naming no spot, a hidden spot, or gibberish): every spot
+ * the player can search here, by the name `search <spot>` takes, in the case's
+ * order. Null after a search of a visible spot, or where no spot is visible.
+ * `play` is the play after the search.
+ */
+export function spotsToSearchLine(
+  graph: ClueGraphCase,
+  play: ClueGraphPlay,
+  landed: string | undefined,
+): string | null {
+  const spots = visibleSpots(graph, play, play.at);
+  if (spots.length === 0 || (landed !== undefined && spots.includes(landed))) return null;
+  const listed = spots.length === 1 ? spots[0] : `${spots.slice(0, -1).join(", ")} or ${spots.at(-1)}`;
+  return `You could search ${listed}.`;
+}
+
 export interface GraphSearchContext {
   location_id: string;
   location_name: string;

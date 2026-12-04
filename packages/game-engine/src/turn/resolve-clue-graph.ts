@@ -12,7 +12,7 @@ import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import { parseGraphSearchOutput, parseGraphTalkOutput, type NotebookLine } from "../ai-contracts.ts";
 import { playOf } from "../clue-graph/history.ts";
 import { acceptLore, type LoreEntry } from "../clue-graph/lore.ts";
-import { resolveGraphSearchWords } from "../clue-graph/narrator-context.ts";
+import { resolveGraphSearchWords, spotsToSearchLine } from "../clue-graph/narrator-context.ts";
 import {
   applyEvent,
   lineOf,
@@ -27,7 +27,7 @@ import { talkState } from "../clue-graph/talk-state.ts";
 import { RequestRejectedError } from "../errors.ts";
 import { createNarrationPart } from "../narration.ts";
 import { buildRoleRequest } from "../role-request.ts";
-import { createCharacterSpeaker, NARRATOR_SPEAKER } from "../speaker.ts";
+import { createCharacterSpeaker, NARRATOR_SPEAKER, SYSTEM_SPEAKER } from "../speaker.ts";
 import { askRole, rejectOutput } from "./narrator.ts";
 import type { ActionOutcome, TurnGame, TurnRuntime } from "./types.ts";
 
@@ -368,6 +368,7 @@ export async function resolveGraphSearch(game: TurnGame, runtime: TurnRuntime, q
   const event = accepted?.event ?? null;
   const kept = accepted?.step.revealed ?? [];
   const clueId = kept[0] ?? null;
+  const spotsLine = spotsToSearchLine(graph, accepted?.step.play ?? play, event?.spot);
 
   return {
     event: {
@@ -388,7 +389,10 @@ export async function resolveGraphSearch(game: TurnGame, runtime: TurnRuntime, q
         ...(event ? { clue_graph: event } : {}),
         ...loreField(game, runtime, { action: "search", location_id: play.at }, output.lore),
       },
-      narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER)],
+      narration_parts: [
+        createNarrationPart(output.narration, NARRATOR_SPEAKER),
+        ...(spotsLine ? [createNarrationPart(spotsLine, SYSTEM_SPEAKER)] : []),
+      ],
       model: runtime.provider.resolvedModel,
       action: "search",
       mode: session.mode,

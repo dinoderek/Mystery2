@@ -72,14 +72,14 @@ and the notebook marks it ([clue graph](clue-graph.md)).
 ## Searching
 
 Each location has clues in the place itself and in two to four named spots
-("under the desk"), some holding none. Arrival mentions the spots, except a
-hidden one, unmentioned until a clue points to it.
+("under the desk"), some holding none.
 
-- `search` searches the place itself; `search <anything>` searches the spot it
-  names, judged with a game master's leeway. Each search gives at most one
-  clue, and a nonsensical one is not counted.
-- A hidden spot finds nothing until its clue is held, whatever the words.
-- Once everything is found, searches still narrate but reveal nothing new.
+- `search` searches the place itself; `search <anything>` the spot it names,
+  judged leniently. Each gives at most one clue; nonsense is not counted.
+- Arrival names the visible spots; so does the game's own line ending a search
+  that lands on none, as `search <spot>` takes them, hinting at none.
+- A hidden spot is invisible, and finds nothing, until its pointer is held.
+- Once everything is found, searches reveal nothing new.
 
 ## Moving
 

@@ -67,6 +67,13 @@ export interface Grades {
 /** The parts of a trace's event that a reading level is scored from. */
 type ReadableEvent = Pick<RawEvent, "sequence" | "event_type" | "narration" | "narration_parts" | "payload" | "model">;
 
+/** What the narrator wrote in an event: its parts less the lines the game adds (a search's spot list). */
+function narratorText(event: ReadableEvent): string {
+  const parts = event.narration_parts as Array<{ text?: unknown; speaker?: { kind?: unknown } }> | undefined;
+  if (!Array.isArray(parts) || parts.length === 0) return event.narration.trim();
+  return partsToText(parts.filter((part) => part.speaker?.kind !== "system"));
+}
+
 /**
  * Every narration the narrator wrote in a raw trace, scored for reading level
  * at the age its event records. Engine-written lines are fixed text, not
@@ -77,7 +84,7 @@ export function scoreReadability(trace: { events: ReadableEvent[] }): Readabilit
     .filter((event: ReadableEvent) => isNarrated(event))
     .map((event: ReadableEvent) => ({
       event,
-      text: partsToText(event.narration_parts as Array<{ text?: unknown }>) || event.narration.trim(),
+      text: narratorText(event),
     }))
     .filter(({ text }: { text: string }) => text.length > 0)
     .map(({ event, text }: { event: ReadableEvent; text: string }): NarrationGrade => {

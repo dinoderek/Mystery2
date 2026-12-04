@@ -70,6 +70,12 @@ describe('playtest reading level', () => {
 		expect(score.max_grade).toBeGreaterThan(4);
 	});
 
+	it("scores a search without the game's spot list", () => {
+		const search = event(1, 'search', 'The cat sat. The dog ran.');
+		search.narration_parts.push({ text: HARD, speaker: { kind: 'system' } });
+		expect(scoreReadability({ events: [search] }).narrations[0]).toMatchObject({ status: 'pass' });
+	});
+
 	it('refuses a narrated event recorded without its age, by name', () => {
 		const old = { ...event(3, 'search', HARD), payload: {} };
 		expect(() => scoreReadability({ events: [event(1, 'start', 'The cat sat.'), old] })).toThrow(

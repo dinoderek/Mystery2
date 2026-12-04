@@ -28,7 +28,7 @@ describe("ai-prompts", () => {
       // callers never pass them.
       const template = await loadPromptTemplate(role, 10);
       expect(template).toContain("10 years old");
-      expect(template.toLowerCase()).toContain("guidance");
+      expect(template).toContain("Length never outranks it.");
       expect(template).toContain("Narration style");
       expect(template).not.toContain("{{age_guidance}}");
       expect(template).not.toContain("{{style_guidance}}");
@@ -102,6 +102,30 @@ describe("ai-prompts", () => {
     expect(voiced).toContain("## What you may make up");
   });
 
+  it("has every narrating role say what its turn must say before it minds the length", async () => {
+    for (const role of ROLES) {
+      const template = await loadPromptTemplate(role, 11);
+      const contentFirst = template.indexOf("Length: first say everything");
+      expect(contentFirst, role).toBeGreaterThanOrEqual(0);
+      expect(template, role).toContain("Length never outranks it.");
+      expect(contentFirst, role).toBeLessThan(template.indexOf("aim for about"));
+      expect(template, role).not.toContain("Prefer shorter");
+    }
+  });
+
+  it("names a greeting's appearance and first words as what it must say, however short its budget", async () => {
+    const greeting = await loadPromptTemplate("graph_talk", 11, { interaction: "talk_greeting" });
+    expect(greeting).toContain('must say, in full: how they look, on a first meeting, and every says_first entry with its "with"');
+    expect(greeting).toContain("aim for about 20 words of your own");
+    expect(greeting).toContain("is said in full in the narration, every name, time, place and object of its fact, however few words");
+    const line = await loadPromptTemplate("graph_talk", 11);
+    expect(line).toContain("everything this line opens or answers");
+    const found = await loadPromptTemplate("graph_search", 11, { interaction: "search_find" });
+    expect(found).toContain("must say, in full: all of the found clue's fact");
+    const ending = await loadPromptTemplate("graph_ending", 11);
+    expect(ending).toContain("each clue in showed_it");
+  });
+
   it("states both search budgets when the outcome is the model's to judge", async () => {
     const judged = await loadPromptTemplate("graph_search", 10);
 
@@ -150,6 +174,25 @@ describe("ai-prompts", () => {
     expect(prompt).toContain("Narration style");
     expect(prompt).toContain("Tell every fact below in your own words; leave none out.");
     expect(prompt).toContain("Opening facts:\n- Someone stole the cake.\n- The baker was out at noon.");
+  });
+
+  it("has the opening and an arrival say their facts in full before they mind the length", () => {
+    const opening = buildGameStartPrompt({ reading_age: 8, facts: ["Someone stole the cake."] });
+    const arrival = buildGameMovePrompt({
+      reading_age: 8,
+      destination_name: "Kitchen",
+      destination_facts: ["A messy kitchen."],
+      has_visited_before: false,
+      destination_characters_json: "[]",
+    });
+    for (const [prompt, mustSay] of [
+      [opening, "every opening fact below"],
+      [arrival, "every fact about the place, each person here and how they look, and the searchable areas"],
+    ]) {
+      const first = prompt.indexOf(`Length: first say everything this turn must say, in full: ${mustSay}.`);
+      expect(first).toBeGreaterThanOrEqual(0);
+      expect(first).toBeLessThan(prompt.indexOf("aim for about"));
+    }
   });
 
   it("builds a revisit-aware move prompt", () => {

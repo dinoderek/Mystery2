@@ -32,7 +32,7 @@ your notebook, then answer each question it asks. All you say counts together.
 It rules when it has heard enough: proven wins; not proven says what is
 missing.
 
-You have three. `back` is free until the judge asks how, then uses one up, as
+You have three. `back` is free until the judge probes or doubts, then uses one up, as
 does not proven. The third used up loses.
 Back out for a clue you lack. There is no time limit.
 

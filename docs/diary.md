@@ -48,8 +48,9 @@ Nothing merged between 29 October and 9 November.
   argument off every authored route, a name alone, a wrong name argued, and a
   first argument. The judge prompt gained a principle: once the cited clues
   put the thing in their hands, a denial, an unseen step or someone else
-  using their things is no doubt. The self-play investigator now answers the
-  judge's questions.
+  using their things is no doubt, and a doubt counts as having probed, as the
+  engine counts it. The self-play investigator now answers the judge's
+  questions.
 - **Result:** On the final prompt all seven passed: the played argument is
   ruled proven without the paw print; the wrong names are refused, naming no
   culprit, and pass `gm_spoiler` and `gm_refusal`. Still open: rates, in issue

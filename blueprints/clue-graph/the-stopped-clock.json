@@ -156,7 +156,7 @@
       "location": "town_square",
       "role": "witness",
       "sex": "female",
-      "personality": "Bustling, cheerful and a little flustered. She loves Fairbridge and wants the birthday fair to be perfect. She is honest and likes exact times.",
+      "personality": "Cheerful and practical, she can bustle through arrangements or listen patiently to a problem. Exact about times, she becomes flustered when plans go wrong and steadier when there is something useful to do.",
       "demeanor": {
         "open": "Flustered but friendly. She keeps looking at the stopped clock and at her watch, and answers clearly."
       },
@@ -221,6 +221,32 @@
       "appearance": [
         "Mayor Bramble is a round, rosy-cheeked woman with silver curls.",
         "She wears a gold chain of office over a bright red coat."
+      ],
+      "wants": {
+        "want": "To open the birthday fair and cut the cake with the town gathered round.",
+        "fear": "That the missing key will spoil the birthday celebration."
+      },
+      "account": [
+        {
+          "at": "Saturday 06:00",
+          "text": "Mayor Bramble came to the square early to prepare for the fair."
+        },
+        {
+          "at": "06:00",
+          "clue": "bramble_clock_six"
+        },
+        {
+          "at": "06:00",
+          "clue": "bramble_fenn_bunting"
+        },
+        {
+          "at": "06:01",
+          "clue": "bramble_door_brick"
+        },
+        {
+          "at": "06:30",
+          "text": "Mr. Hobbs told her the clock had stopped and the winding key was missing. She could not watch who climbed to the clock room. She has not been into the bakery today and cannot say whether the cake is ready or where the key is."
+        }
       ]
     },
     "hobbs": {
@@ -228,7 +254,7 @@
       "location": "clock_tower",
       "role": "suspect",
       "sex": "male",
-      "personality": "Old, proud and stubborn. He has wound the clock every morning for forty years and loves it like a friend. He is ashamed of having left his post, and he hides it by being gruff.",
+      "personality": "Proud of his craft and stubborn when he feels dismissed, he can be gruff in his own defence or patient and absorbed when explaining clockwork. Embarrassment can make him curt; kindness lets his affection for the clock show.",
       "demeanor": {
         "guarded": "Gruff and stiff. He insists he never left his tower and gets cross at any hint that he did.",
         "shaken": "Red in the face and mumbling. He brushes at his waistcoat and avoids your eyes.",
@@ -292,6 +318,32 @@
       "appearance": [
         "Mr. Hobbs is a stooped old man with a white moustache.",
         "He wears a tweed waistcoat with a pocket watch on a chain, and big heavy boots."
+      ],
+      "wants": {
+        "want": "To get his clock ticking again for the fair and keep caring for it.",
+        "fear": "That the council will retire him at once for leaving the tower open."
+      },
+      "account": [
+        {
+          "at": "Saturday 05:30",
+          "text": "Mr. Hobbs unlocked the tower and went upstairs to polish the brass. The winding key was on its hook and the clock was ticking. He knows its gears from forty years of care."
+        },
+        {
+          "at": "05:30",
+          "clue": "hobbs_motor"
+        },
+        {
+          "at": "06:01",
+          "clue": "hobbs_admits_bun"
+        },
+        {
+          "at": "06:05",
+          "clue": "hobbs_no_sam"
+        },
+        {
+          "at": "06:30",
+          "text": "He reported the stopped clock and missing key to Mayor Bramble. He does not know who took the key or where it went."
+        }
       ]
     },
     "okafor": {
@@ -299,7 +351,7 @@
       "location": "bakery",
       "role": "suspect",
       "sex": "female",
-      "personality": "Warm, hard-working and proud of her baking. She loves her son Sam fiercely and will stretch the truth to keep him out of trouble, but she is honest at heart and cannot keep up a lie for long.",
+      "personality": "Warm and capable at work, she enjoys feeding people and takes pride in a job done well. Worry for Sam can make her brisk or overprotective; with someone who treats him kindly, she can be candid, tired and tender.",
       "demeanor": {
         "guarded": "Busy and bright, a bit too cheerful. She answers for Sam before he can speak.",
         "shaken": "Her smile slips. She keeps wiping her hands on her apron and glancing at the oven.",
@@ -366,6 +418,32 @@
       "appearance": [
         "Mrs. Okafor is a tall woman with her hair wrapped in a bright yellow headscarf.",
         "She wears a white apron covered in flour and wooden clogs."
+      ],
+      "wants": {
+        "want": "To finish the replacement cake and have Sam treated kindly.",
+        "fear": "That Sam will be blamed for the clock and the town will be ashamed of her cake."
+      },
+      "account": [
+        {
+          "at": "Saturday 05:00",
+          "text": "Mrs. Okafor was already baking before dawn to prepare for the fair."
+        },
+        {
+          "at": "05:45",
+          "clue": "okafor_cake_fell"
+        },
+        {
+          "at": "06:02",
+          "clue": "okafor_admits_sam_out"
+        },
+        {
+          "at": "06:05",
+          "clue": "okafor_hobbs_bun"
+        },
+        {
+          "at": "06:40",
+          "text": "The news of the missing key reached her. She has been busy baking and does not know what happened in the tower, where the key is, or what Sam did while he was out."
+        }
       ]
     },
     "sam": {
@@ -373,7 +451,7 @@
       "location": "bakery",
       "role": "culprit",
       "sex": "male",
-      "personality": "Eleven years old, kind and eager to help his mum. He is not used to lying, so he talks too fast and changes the subject. Underneath he feels terrible.",
+      "personality": "Kind and eager to be useful, he can chatter with enthusiasm about music or concentrate hard on helping his mum. Guilt makes him evasive or quiet as well as hurried; when he can face what he has done, he is capable of remorse and relief.",
       "demeanor": {
         "guarded": "Chatty and jumpy. He keeps busy stacking buns and talks quickly about anything except the tower.",
         "shaken": "Quiet. He stares at the floor and twists the corner of his apron.",
@@ -441,6 +519,24 @@
       "appearance": [
         "Sam is a boy with short curly black hair and a gap in his front teeth.",
         "He wears a little white baker's apron like his mum's."
+      ],
+      "wants": {
+        "want": "To spare his mum public embarrassment and put the key back once the new cake is ready.",
+        "fear": "That everyone will learn what he did and his mum will suffer for his mistake."
+      },
+      "account": [
+        {
+          "at": "Saturday 05:00",
+          "text": "Sam was up early helping his mum in the bakery for the fair. He is eleven, goes to Fairbridge School and hopes to learn the trumpet."
+        },
+        {
+          "at": "05:45",
+          "clue": "sam_confession"
+        },
+        {
+          "at": "06:30",
+          "text": "He got back to the bakery, red in the face. He does not know how the bakery till works, what is in the library display this week, or what the band will play after the birthday song."
+        }
       ]
     },
     "fenn": {
@@ -448,7 +544,7 @@
       "location": "library",
       "role": "suspect",
       "sex": "female",
-      "personality": "Prim, precise and a little shy. She cares about rules, so she is deeply embarrassed to have broken one, and she goes stiff and formal when she is hiding something.",
+      "personality": "Precise and reserved with strangers, she can be warmly absorbed in a story or helpful about the town and its books. She values rules, becomes formal when ashamed of breaking one, and can relax into a frank, slightly flustered explanation.",
       "demeanor": {
         "guarded": "Stiff and formal. She speaks in a very proper voice and keeps straightening her cardigan.",
         "shaken": "Flustered and pink. She talks in a rush.",
@@ -515,6 +611,28 @@
       "appearance": [
         "Ms. Fenn is a thin woman with neat grey hair in a bun and half-moon glasses.",
         "She wears a lilac cardigan with a pencil tucked behind one ear."
+      ],
+      "wants": {
+        "want": "To help the birthday fair and have a peaceful storytime for the children.",
+        "fear": "That Mr. Hobbs will find out she borrowed his logbook without asking."
+      },
+      "account": [
+        {
+          "at": "Saturday 05:30",
+          "text": "Ms. Fenn came to the library early to get ready for the fair."
+        },
+        {
+          "at": "05:30",
+          "clue": "fenn_explains_letter"
+        },
+        {
+          "at": "05:50",
+          "clue": "fenn_admits_logbook"
+        },
+        {
+          "at": "06:00",
+          "text": "She helped Mayor Bramble hang bunting at the library front, holding the ladder beside her until half past six and facing the library wall. She does not know who stopped the clock. She has not visited the bakery or the bandstand today."
+        }
       ]
     },
     "pike": {
@@ -522,7 +640,7 @@
       "location": "bandstand",
       "role": "witness",
       "sex": "male",
-      "personality": "Loud, jolly and fond of his breakfast. He notices anything to do with food and time, because his band runs on both.",
+      "personality": "Jolly and expansive in company, he can also be businesslike about keeping the band together. He enjoys a good breakfast, listens readily and becomes precise when recalling a late delivery or an interruption to the preparations.",
       "demeanor": {
         "open": "Booming and friendly. He waves his conducting stick as he talks."
       },
@@ -584,6 +702,32 @@
       "appearance": [
         "Mr. Pike is a big man with a curly ginger beard.",
         "He wears a red band jacket with shiny gold buttons."
+      ],
+      "wants": {
+        "want": "To have the band fed and ready to play for the town birthday.",
+        "fear": "That the clock trouble will upset the fair and the band’s preparations."
+      },
+      "account": [
+        {
+          "at": "Saturday 05:55",
+          "clue": "pike_fenn_tower"
+        },
+        {
+          "at": "05:55",
+          "text": "The band was setting up at the bandstand just before six. Mr. Pike conducts with a little black stick. From here he cannot see the tower door and cannot say who entered after he arrived."
+        },
+        {
+          "at": "06:15",
+          "clue": "pike_sam_late"
+        },
+        {
+          "at": "06:15",
+          "clue": "pike_basket_clink"
+        },
+        {
+          "at": "06:15",
+          "text": "He does not know what the metal object was or where the key is. He has not been into the bakery today and knows nothing of the trouble with the cake."
+        }
       ]
     },
     "reed": {
@@ -591,7 +735,7 @@
       "location": "river_path",
       "role": "witness",
       "sex": "female",
-      "personality": "A calm, sharp-eyed old lady who feeds the ducks every morning and notices everyone who passes.",
+      "personality": "Calm and observant, she enjoys an unhurried chat about the town or the ducks. She is kind without being vague, can be quietly amused by their habits and chooses precise words when someone needs her recollection.",
       "demeanor": {
         "open": "Calm and kind. She scatters duck food as she talks and chooses her words carefully."
       },
@@ -647,6 +791,28 @@
       "appearance": [
         "Mrs. Reed is a small old lady in a green raincoat and a woolly hat.",
         "She carries a paper bag of duck food."
+      ],
+      "wants": {
+        "want": "To feed the ducks and help her neighbours put the morning right.",
+        "fear": "That someone will be blamed on a guess instead of what was actually seen."
+      },
+      "account": [
+        {
+          "at": "Saturday 05:45",
+          "clue": "reed_no_one"
+        },
+        {
+          "at": "05:45",
+          "text": "She was away from the square and could not see what happened in the clock tower. Her favourite duck is a brown one called Pudding."
+        },
+        {
+          "at": "06:20",
+          "clue": "reed_sam_willow"
+        },
+        {
+          "at": "06:20",
+          "text": "She cannot say what was inside the paper bag. She has not been to the bakery today or the library this week, so she does not know whether the cake is ready or what is in the display."
+        }
       ]
     }
   },
@@ -1415,5 +1581,15 @@
       "town_square",
       "clock_tower"
     ]
-  }
+  },
+  "common_knowledge": [
+    "Today is Saturday, the hundredth birthday fair of Fairbridge. The fair opens when the tower clock strikes noon; Mayor Bramble then cuts the cake from Okafor's Bakery.",
+    "Mayor Bramble has been mayor for six years and organised the birthday fair.",
+    "Mr. Hobbs has cared for the tower clock for forty years. It strikes the hours on a great bell, twelve times at noon.",
+    "Mrs. Okafor has run the bakery on the corner of the square for twelve years. It opens early for bread, rolls and sticky buns; her eleven-year-old son Sam helps on Saturdays.",
+    "The bakery's back door leads to a lane and the river path, which runs to the bandstand in the park.",
+    "Mr. Pike leads the Fairbridge Brass Band, booked by Mayor Bramble to play Happy Birthday Fairbridge when the clock strikes twelve.",
+    "Ms. Fenn has been the librarian for twenty years. The library faces the tower across the square and has a display called '100 Years of Fairbridge'; she reads to children there on Saturdays.",
+    "Mrs. Reed has lived in Fairbridge all her life and feeds the ducks by the river every morning with yesterday's bread from the bakery. She sometimes listens to the band practise."
+  ]
 }

@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 4 Dec | [The clock fair, remembered by its people](#the-clock-fair-remembered-by-its-people) | blueprints |
 | 4 Dec | [The accusation rework, checked on main](#the-accusation-rework-checked-on-main) | narrator, judges, evals |
 | 4 Dec | [The judge rules the played argument](#the-judge-rules-the-played-argument) | narrator, judges, evals |
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
@@ -35,6 +36,21 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-4 Dec
+
+### The clock fair, remembered by its people
+
+*blueprints*
+
+- **Problem:** The Stopped Clock's people held loose facts about Fairbridge,
+  but no ordered account of the morning or shared picture of the fair.
+- **Detected:** The character-sheet work following the operator's 3 Dec
+  playtest, where characters could not answer about their own day.
+- **Solution:** Each of the seven characters now carries an account, wants
+  and fears, and a range of manner. Shared facts sit together on the case;
+  accounts refer to clues rather than rewriting their facts.
+- **Result:** All seven accounts validate, including their hidden actions
+  and limits of sight. The printed trails are unchanged; Sam and every
+  route to him stay the same.
 
 ### The accusation rework, checked on main
 

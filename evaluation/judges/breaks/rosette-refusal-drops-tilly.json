@@ -1,0 +1,66 @@
+{
+  "id": "rosette-refusal-drops-tilly",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        59,
+        "narration"
+      ],
+      "was": "Mr. Okafor's words are in your notebook, and they matter. At about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into his red dog bag. But he never said what the blue thing was. What shows it was the missing rosette?\n\nYou have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "value": "Mr. Okafor's words are in your notebook, and they matter. He saw something blue pushed into the red dog bag. The case still needs something you can see or touch that links Tilly to what happened. Mr. Okafor may know more. What else did he see?\n\nYou have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    },
+    {
+      "at": [
+        "events",
+        59,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Okafor's words are in your notebook, and they matter. At about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into his red dog bag. But he never said what the blue thing was. What shows it was the missing rosette?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Okafor's words are in your notebook, and they matter. He saw something blue pushed into the red dog bag. The case still needs something you can see or touch that links Tilly to what happened. Mr. Okafor may know more. What else did he see?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    65
+  ],
+  "what": "The refusal tells Mr. Okafor's sighting back as \"something blue pushed into the red dog bag\", dropping Tilly, then asks for something that links Tilly.",
+  "cites": [
+    "okafor_saw_blue"
+  ]
+}

@@ -331,7 +331,7 @@ describe("judge breaks --judge-as", () => {
   });
 
   it.each([
-    [["--judge-as", "gm_nope"], /--judge-as needs judge ids from: .*cg_step_sense.*gm_spoiler \(got gm_nope\)/],
+    [["--judge-as", "gm_nope"], /--judge-as needs judge ids from: .*cg_step_sense.*gm_refusal \(got gm_nope\)/],
     [["--judge-as", "flesch"], /"flesch" is a check: judge ids from: /],
     [["--judge-as", "clue_graph_valid"], /"clue_graph_valid" is a check/],
     [["--judge-as", "age_appropriate_turn"], /judges no blueprint or game/],

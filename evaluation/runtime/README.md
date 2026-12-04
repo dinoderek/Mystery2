@@ -49,7 +49,7 @@ no clue graph or names a character it lacks. `history` rows have the shape the r
   turn's `reading_age`.
 - `age_appropriate_turn`, a judge for what the formula misses (vocabulary,
   figurative language), against the narrator prompt's age profile.
-- `gm_roleplay`, `gm_clue_discipline`, `gm_fabrication`, `gm_spoiler`: the
+- The five `gm_*` judges (`gm_roleplay` to `gm_refusal`): the
   adherence judges shared with the game harness (`evaluation/judges/README.md`).
   Only the action is judged; the history is context. The case ends their system
   prompt, so a run's calls of one judge share a cached prefix; `judge game`

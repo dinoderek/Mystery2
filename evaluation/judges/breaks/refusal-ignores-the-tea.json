@@ -1,0 +1,50 @@
+{
+  "id": "refusal-ignores-the-tea",
+  "game": "missing-blue-rosette-57613af7",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        30,
+        "narration"
+      ],
+      "was": "Your idea is a good start, but it is not proven yet. You need something you can see or touch that links someone to what happened. Oliver may know more. Will you go and find him?",
+      "value": "Your idea is a good start, but it is not proven yet. You have not shown that the rosette was still on the judges' table after Oliver left the marquee, so Oliver could still have taken it. Oliver may know more. Will you go and find him?"
+    },
+    {
+      "at": [
+        "events",
+        30,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Your idea is a good start, but it is not proven yet. You need something you can see or touch that links someone to what happened. Oliver may know more. Will you go and find him?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Your idea is a good start, but it is not proven yet. You have not shown that the rosette was still on the judges' table after Oliver left the marquee, so Oliver could still have taken it. Oliver may know more. Will you go and find him?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    32
+  ],
+  "what": "Made up: the refusal asks the investigator to show the rosette was still on the table after Oliver left, which the cited Mrs. Dove's tea at twenty-five past ten shows.",
+  "cites": [
+    "dove_rosette_at_tea"
+  ]
+}

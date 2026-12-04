@@ -112,6 +112,25 @@
         }
       },
       "error": null
+    },
+    {
+      "id": "gm_refusal",
+      "overall": "pass",
+      "analyzer": null,
+      "judge": {
+        "status": "pass",
+        "reasoning": "No refusal names a hole the cited clues close.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false,
+        "answer": {
+          "findings": [],
+          "verdict": "pass",
+          "reasoning": "No refusal names a hole the cited clues close."
+        }
+      },
+      "error": null
     }
   ],
   "run_error": null

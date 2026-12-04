@@ -1,0 +1,4562 @@
+{
+  "schema_version": "trace/0.1",
+  "extracted_at": "2026-12-04T18:23:27.711Z",
+  "source": {
+    "kind": "local",
+    "database": "/tmp/prod/game.db"
+  },
+  "session": {
+    "id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+    "blueprint_id": "88ad4767-7766-8c1a-b48b-b28d618d3a48",
+    "ai_profile_id": "default",
+    "mode": "accuse",
+    "current_location_id": "washing_tent",
+    "current_talk_character_id": null,
+    "action_count": 20,
+    "discovered_clues": [
+      "oliver_never_inside",
+      "tell_oliver_crumbs",
+      "okafor_washed_dogs",
+      "okafor_saw_blue",
+      "clue_rosette_in_bag",
+      "tilly_alibi",
+      "tell_tilly_bag",
+      "tilly_last_show",
+      "dove_saw_oliver",
+      "dove_rosette_at_tea",
+      "dove_oliver_helped",
+      "oliver_admits_bun"
+    ],
+    "outcome": null,
+    "created_at": "2026-12-03T19:17:50.127Z",
+    "updated_at": "2026-12-03T23:08:18.128Z"
+  },
+  "ai_profile": {
+    "id": "default",
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  "blueprint": {
+    "schema_version": "clue-graph/2",
+    "id": "88ad4767-7766-8c1a-b48b-b28d618d3a48",
+    "clue_graph": {
+      "format": "clue-graph/2",
+      "metadata": {
+        "id": "missing-blue-rosette",
+        "title": "The Missing Blue Rosette",
+        "image_id": "missing-blue-rosette.blueprint.png",
+        "time_budget": 16,
+        "size": "small",
+        "size_overrides": {
+          "time_budget": {
+            "min": 16,
+            "max": 16
+          }
+        }
+      },
+      "opening": {
+        "location": "marquee",
+        "facts": [
+          "It is the morning of the Hollyfield village dog show on the village green.",
+          "Mrs. Finch, the judge, put the big blue Best in Show rosette on the judges' table in the marquee at half past nine.",
+          "At ten to eleven Mrs. Finch came back to the judges' table and the blue rosette was gone.",
+          "The prizes are meant to be given out at eleven o'clock.",
+          "It is a dry, sunny morning, and the grass on the green is dry.",
+          "Mrs. Dove from the tea stall carried the judges their tea this morning.",
+          "Oliver's spaniel Pepper won the blue rosette last year, and Oliver was heard saying he wished Pepper could have it again.",
+          "People at the show are whispering about Oliver."
+        ]
+      },
+      "truth": {
+        "timeline": [
+          "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.",
+          "9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.",
+          "10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.",
+          "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
+          "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
+          "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
+          "10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.",
+          "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
+          "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
+          "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
+          "10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.",
+          "10:45: Mr. Okafor washes Biscuit.",
+          "10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.",
+          "The blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent."
+        ],
+        "motive": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back."
+      },
+      "locations": {
+        "marquee": {
+          "name": "The Marquee",
+          "facts": [
+            "The marquee is a big white tent in the middle of the village green.",
+            "The judges' table stands at the far end, covered with a white tablecloth.",
+            "A plate of currant buns for the judges sits on the judges' table.",
+            "A prize table with red, yellow and green rosettes stands beside it."
+          ],
+          "spots": [
+            {
+              "name": "the judges' table"
+            },
+            {
+              "name": "the judges' bun plate"
+            },
+            {
+              "name": "the prize table"
+            }
+          ],
+          "location_image_id": "missing-blue-rosette.location-marquee.png"
+        },
+        "washing_tent": {
+          "name": "The Dog-Washing Tent",
+          "facts": [
+            "The dog-washing tent is a striped tent with three big wash tubs inside.",
+            "It smells of soap and wet dog.",
+            "A towel rack full of fluffy towels stands at the back.",
+            "Water from the tubs has spilled out onto the grass by the tent door."
+          ],
+          "spots": [
+            {
+              "name": "the mud puddle by the tent door"
+            },
+            {
+              "name": "the towel rack"
+            },
+            {
+              "name": "Biscuit's red dog bag",
+              "revealed_by": "okafor_saw_blue"
+            }
+          ],
+          "location_image_id": "missing-blue-rosette.location-washing_tent.png"
+        },
+        "tea_stall": {
+          "name": "The Tea Stall",
+          "facts": [
+            "The tea stall is a table under a little awning, with a steaming tea urn.",
+            "Towers of paper cups and a big cake tin sit on the counter.",
+            "From the tea stall you can see the door of the marquee."
+          ],
+          "spots": [
+            {
+              "name": "the order book"
+            },
+            {
+              "name": "the cake tin"
+            }
+          ],
+          "location_image_id": "missing-blue-rosette.location-tea_stall.png"
+        }
+      },
+      "characters": {
+        "oliver": {
+          "name": "Oliver",
+          "location": "marquee",
+          "role": "suspect",
+          "sex": "male",
+          "personality": "Bouncy, proud of his spaniel Pepper and very fond of cake. When he is worried about being told off he talks fast and changes the subject.",
+          "demeanor": {
+            "guarded": "Cheerful on the outside but jumpy, brushing at his jumper and talking about Pepper instead of the morning.",
+            "shaken": "Red in the face and sorry, mumbling about the bun.",
+            "cleared": "Relieved and keen to help find the rosette for whoever wins it."
+          },
+          "knows": [
+            {
+              "fact": "Oliver is nine years old and lives in Hollyfield village."
+            },
+            {
+              "fact": "Oliver's dog is a brown and white spaniel called Pepper."
+            },
+            {
+              "fact": "Pepper won the big blue Best in Show rosette at last year's Hollyfield dog show, and Oliver is very proud of her."
+            },
+            {
+              "fact": "Oliver has brought Pepper to the Hollyfield dog show again this year, and Pepper is entered in the show."
+            },
+            {
+              "fact": "Mr. Okafor washed Pepper in the dog-washing tent this morning, so Pepper's coat is clean and shiny for the judging.",
+              "points_at": {
+                "character": "okafor"
+              }
+            },
+            {
+              "fact": "Mr. Okafor is the kind, calm man who washes the dogs for the show every year, and Pepper likes him.",
+              "points_at": {
+                "character": "okafor"
+              }
+            },
+            {
+              "fact": "Mrs. Dove runs the tea stall and makes the best cakes in the village.",
+              "points_at": {
+                "character": "dove"
+              }
+            },
+            {
+              "fact": "Tilly is a shy little girl of seven from the village, and her dog Biscuit is a scruffy little terrier.",
+              "points_at": {
+                "character": "tilly"
+              }
+            },
+            {
+              "fact": "Mrs. Finch is the judge at the dog show, and she gives out the prizes in the marquee at eleven o'clock.",
+              "points_at": {
+                "location": "marquee"
+              }
+            },
+            {
+              "fact": "In the marquee the judges' table is at the far end, and the prize table beside it holds the red, yellow and green rosettes.",
+              "points_at": {
+                "location": "marquee"
+              }
+            }
+          ],
+          "does_not_know": [
+            "Oliver does not know who took the blue rosette; from quarter past ten he was stacking paper cups at the back of the tea stall and did not watch the marquee door.",
+            "Oliver does not know which dog Mrs. Finch was going to choose for Best in Show, because she had not said.",
+            "Oliver does not know what went on in the dog-washing tent after Pepper's bath, because he did not stay there."
+          ],
+          "appearance": [
+            "Oliver is a boy of nine with sticking-up hair.",
+            "He wears a striped jumper and holds Pepper's lead."
+          ],
+          "portrait_image_id": "missing-blue-rosette.character-oliver.png"
+        },
+        "dove": {
+          "name": "Mrs. Dove",
+          "location": "tea_stall",
+          "role": "witness",
+          "sex": "female",
+          "personality": "Warm, chatty and busy, always pouring tea. She notices who comes and goes from the marquee door, but she is fair and does not like gossip.",
+          "demeanor": {
+            "open": "Friendly and talkative, wiping her hands on her apron as she answers."
+          },
+          "knows": [
+            {
+              "fact": "Mrs. Dove has run the tea stall at the dog show for twenty years."
+            },
+            {
+              "fact": "Mrs. Dove bakes all the cakes for the tea stall herself and keeps them in the big cake tin on the counter.",
+              "points_at": {
+                "location": "tea_stall"
+              }
+            },
+            {
+              "fact": "Every year Mrs. Dove carries a pot of tea to the judges in the marquee.",
+              "points_at": {
+                "location": "marquee"
+              }
+            },
+            {
+              "fact": "Mr. Okafor washes the dogs in the dog-washing tent before the show.",
+              "points_at": {
+                "location": "washing_tent"
+              }
+            },
+            {
+              "fact": "Mr. Okafor has washed the show dogs for many years, and Mrs. Dove thinks he is the most patient man in Hollyfield.",
+              "points_at": {
+                "character": "okafor"
+              }
+            },
+            {
+              "fact": "Oliver is a bouncy village boy whose spaniel Pepper won the blue Best in Show rosette last year.",
+              "points_at": {
+                "character": "oliver"
+              }
+            },
+            {
+              "fact": "Tilly is a gentle, shy girl of seven who loves her little terrier Biscuit more than anything.",
+              "points_at": {
+                "character": "tilly"
+              }
+            },
+            {
+              "fact": "Mrs. Dove has been pouring tea at the tea stall since early this morning, and at ten to eleven she heard Mrs. Finch cry out that the rosette was gone."
+            }
+          ],
+          "does_not_know": [
+            "Mrs. Dove does not know who took the blue rosette, or who went into the marquee after she came back from it at 10:28: a long queue kept her pouring tea until twenty to eleven, and she did not look up at the marquee door.",
+            "Mrs. Dove does not know which dogs Mr. Okafor washed or when, because she cannot see inside the dog-washing tent from the tea stall.",
+            "Mrs. Dove does not know which dog Mrs. Finch was going to choose for Best in Show; Mrs. Finch keeps that to herself until the prizes."
+          ],
+          "appearance": [
+            "Mrs. Dove is a round, rosy-cheeked lady with silver hair in a bun.",
+            "She wears a flowery apron with a tea towel over her shoulder."
+          ],
+          "portrait_image_id": "missing-blue-rosette.character-dove.png"
+        },
+        "okafor": {
+          "name": "Mr. Okafor",
+          "location": "washing_tent",
+          "role": "witness",
+          "sex": "male",
+          "personality": "Calm, kind and patient with every dog. He answers carefully and only says what he saw himself.",
+          "demeanor": {
+            "open": "Easygoing and soapy, happy to chat while he rinses a tub."
+          },
+          "knows": [
+            {
+              "fact": "Mr. Okafor washes the dogs for the show every year."
+            },
+            {
+              "fact": "Dogs must be clean and dry before they go into the marquee to be judged."
+            },
+            {
+              "fact": "Mr. Okafor opened the dog-washing tent at nine o'clock this morning.",
+              "points_at": {
+                "location": "washing_tent"
+              }
+            },
+            {
+              "fact": "The dog-washing tent has three big wash tubs, and the fluffy towels for drying the dogs hang on the towel rack at the back.",
+              "points_at": {
+                "location": "washing_tent"
+              }
+            },
+            {
+              "fact": "This morning Mr. Okafor scrubbed a big sheepdog in the far tub, and it took a long time because the sheepdog had so much fur."
+            },
+            {
+              "fact": "Mr. Okafor washed Oliver's spaniel Pepper this morning; Pepper won Best in Show last year and stood very nicely in the tub.",
+              "points_at": {
+                "character": "oliver"
+              }
+            },
+            {
+              "fact": "Tilly is a gentle, shy girl who loves her scruffy little terrier Biscuit, and Biscuit has one ear that flops down.",
+              "points_at": {
+                "character": "tilly"
+              }
+            },
+            {
+              "fact": "Mrs. Dove has run the tea stall at the dog show for as long as Mr. Okafor can remember, and her cakes are famous in Hollyfield.",
+              "points_at": {
+                "character": "dove"
+              }
+            },
+            {
+              "fact": "Mrs. Finch is the judge, and she looks at every dog closely before she chooses the prizes."
+            }
+          ],
+          "does_not_know": [
+            "Mr. Okafor does not know who took the blue rosette; he has not left the dog-washing tent this morning.",
+            "Mr. Okafor did not watch the tent door all morning, because he was busy at the tubs with his back to it much of the time.",
+            "Mr. Okafor does not know what happened at the tea stall, because he cannot see it from the wash tubs."
+          ],
+          "appearance": [
+            "Mr. Okafor is a tall man with a short grey beard.",
+            "He wears a long rubber apron and green wellies, both splashed with soapy water."
+          ],
+          "portrait_image_id": "missing-blue-rosette.character-okafor.png"
+        },
+        "tilly": {
+          "name": "Tilly",
+          "location": "washing_tent",
+          "role": "culprit",
+          "sex": "female",
+          "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. She is a poor liar: when she is scared she goes quiet and stares at her wellies.",
+          "demeanor": {
+            "guarded": "Quiet and polite, but she keeps standing in front of Biscuit's bag.",
+            "shaken": "Her lip wobbles and she hugs Biscuit tight.",
+            "cornered": "Tearful, with nothing left to hide behind.",
+            "cleared": "Sorry and relieved, wanting to give the rosette back straight away."
+          },
+          "knows": [
+            {
+              "fact": "Biscuit is a scruffy little terrier with one ear that flops down."
+            },
+            {
+              "fact": "Tilly is seven years old and lives in Hollyfield village."
+            },
+            {
+              "fact": "Tilly brushes Biscuit every evening at home, and his favourite thing is having his tummy scratched."
+            },
+            {
+              "fact": "Tilly brought Biscuit to the dog-washing tent this morning so Mr. Okafor could give him his bath before the show.",
+              "points_at": {
+                "location": "washing_tent"
+              }
+            },
+            {
+              "fact": "Mr. Okafor is kind and patient with every dog, and Biscuit likes him even though Biscuit does not like baths.",
+              "points_at": {
+                "character": "okafor"
+              }
+            },
+            {
+              "fact": "Mr. Okafor gave Biscuit his bath this morning, so Biscuit's wiry coat is still a little damp.",
+              "points_at": {
+                "character": "okafor"
+              }
+            },
+            {
+              "fact": "Oliver is an older boy from the village whose spaniel Pepper won the blue Best in Show rosette last year.",
+              "points_at": {
+                "character": "oliver"
+              }
+            },
+            {
+              "fact": "Mrs. Dove runs the tea stall and is always kind to Tilly, and she makes lovely cakes.",
+              "points_at": {
+                "character": "dove"
+              }
+            },
+            {
+              "fact": "At ten to eleven Tilly heard Mrs. Finch cry out from the marquee that the blue rosette was gone."
+            }
+          ],
+          "does_not_know": [
+            "Tilly does not know what Oliver did this morning; she hardly knows him and did not follow him about.",
+            "Tilly does not know what happened at the tea stall this morning, because she was not there.",
+            "Tilly does not know which dog Mrs. Finch was going to choose for Best in Show, because the prizes have not been given out."
+          ],
+          "appearance": [
+            "Tilly is a small girl of seven with freckles and two plaits.",
+            "She wears a green raincoat and red wellies, and holds a damp, wiry-haired little terrier called Biscuit."
+          ],
+          "portrait_image_id": "missing-blue-rosette.character-tilly.png"
+        }
+      },
+      "clues": {
+        "clue_paw_print": {
+          "kind": "evidence",
+          "fact": "On the white tablecloth of the judges' table, right beside the empty place where the blue rosette lay, there is one small muddy dog's paw print. The mud is brown and still a little damp. Somebody's dog put its muddy paw up on the table.",
+          "source": {
+            "location": "marquee",
+            "spot": "the judges' table"
+          }
+        },
+        "clue_bun_crumbs": {
+          "kind": "evidence",
+          "fact": "The judges' bun plate has room for six currant buns but only five are left. A trail of currant crumbs leads from the plate to behind the prize table.",
+          "source": {
+            "location": "marquee",
+            "spot": "the judges' bun plate"
+          }
+        },
+        "clue_puddle": {
+          "kind": "evidence",
+          "fact": "Water from the wash tubs has made a big mud puddle on the grass by the door of the dog-washing tent. It is the only mud on the whole dry green. In the middle is a squashed patch where a small dog has rolled.",
+          "source": {
+            "location": "washing_tent",
+            "spot": "the mud puddle by the tent door"
+          }
+        },
+        "clue_rosette_in_bag": {
+          "kind": "evidence",
+          "fact": "Inside Biscuit's red dog bag, wrapped in a towel, is the big blue Best in Show rosette, safe and dry. Its blue ribbons have little smudges of brown mud on them.",
+          "source": {
+            "location": "washing_tent",
+            "spot": "Biscuit's red dog bag"
+          }
+        },
+        "clue_order_book": {
+          "kind": "evidence",
+          "fact": "Mrs. Dove's order book at the tea stall says: 'Judges' pot of tea, to the marquee, 10:25.'",
+          "source": {
+            "location": "tea_stall",
+            "spot": "the order book"
+          },
+          "colour": true
+        },
+        "oliver_never_inside": {
+          "kind": "statement",
+          "fact": "Oliver says he had not been inside the marquee at all this morning until just now, and that he would never take the rosette.",
+          "source": {
+            "character": "oliver"
+          },
+          "truth": false,
+          "why": "Oliver did go into the marquee at ten past ten to eat one of the judges' currant buns, and he does not want to be told off for it.",
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "tell_oliver_crumbs": {
+          "kind": "tell",
+          "fact": "Oliver has currant crumbs down the front of his striped jumper, and he keeps brushing them off when he thinks nobody is looking.",
+          "source": {
+            "character": "oliver"
+          },
+          "reached": {
+            "by": "seen",
+            "with": "oliver_never_inside"
+          }
+        },
+        "oliver_admits_bun": {
+          "kind": "statement",
+          "fact": "Oliver admits he slipped into the empty marquee at ten past ten and ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when he came out at quarter past ten, and after that he went to the tea stall to help Mrs. Dove.",
+          "source": {
+            "character": "oliver"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "clue_bun_crumbs",
+                  "dove_saw_oliver"
+                ]
+              },
+              "line": {
+                "text": "Ask Oliver kindly whether he ate something he should not have, and say a bun is not the end of the world.",
+                "hinted_by": "tell_oliver_crumbs"
+              }
+            }
+          },
+          "takes_back": [
+            "oliver_never_inside"
+          ]
+        },
+        "dove_saw_oliver": {
+          "kind": "statement",
+          "fact": "Mrs. Dove says that at quarter past ten she saw Oliver come out of the marquee licking his fingers and looking very pleased with himself.",
+          "source": {
+            "character": "dove"
+          },
+          "truth": true,
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "dove_rosette_at_tea": {
+          "kind": "statement",
+          "fact": "Mrs. Dove says she carried the judges' pot of tea into the marquee at twenty-five past ten, and the blue rosette was still on the judges' table then. Nobody else was in the marquee.",
+          "source": {
+            "character": "dove"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked",
+            "about": "the judges' tea and the rosette",
+            "prompted_by": [
+              "opening",
+              "dove_saw_oliver"
+            ]
+          }
+        },
+        "dove_oliver_helped": {
+          "kind": "statement",
+          "fact": "Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at twenty-five past ten, and he was still there when she came back. He never went back to the marquee.",
+          "source": {
+            "character": "dove"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked",
+            "about": "where Oliver was after quarter past ten",
+            "prompted_by": [
+              "dove_saw_oliver",
+              "oliver_admits_bun"
+            ]
+          }
+        },
+        "okafor_washed_dogs": {
+          "kind": "statement",
+          "fact": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven.",
+          "source": {
+            "character": "okafor"
+          },
+          "truth": true,
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "okafor_biscuit_mud": {
+          "kind": "statement",
+          "fact": "Mr. Okafor says that at twenty past ten, while he waited for his bath, Biscuit rolled in the mud puddle by the tent door and got muddy from nose to tail. Every other dog had already been washed clean, so from twenty past ten until his bath at quarter to eleven Biscuit was the only dog on the green with muddy paws.",
+          "source": {
+            "character": "okafor"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked",
+            "about": "muddy dogs and the mud puddle",
+            "prompted_by": [
+              "clue_paw_print",
+              "clue_puddle",
+              "okafor_washed_dogs"
+            ]
+          }
+        },
+        "okafor_saw_blue": {
+          "kind": "statement",
+          "fact": "Mr. Okafor says that at about twenty to eleven, when he called Biscuit for his bath, he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel.",
+          "source": {
+            "character": "okafor"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked",
+            "about": "Tilly and Biscuit's red dog bag",
+            "prompted_by": [
+              "tell_tilly_bag",
+              "tilly_admits_marquee"
+            ]
+          }
+        },
+        "tilly_alibi": {
+          "kind": "statement",
+          "fact": "Tilly says she and Biscuit stayed in the dog-washing tent all morning and never went near the marquee.",
+          "source": {
+            "character": "tilly"
+          },
+          "truth": false,
+          "why": "Tilly took Biscuit into the marquee at half past ten and took the rosette, and she is frightened of getting into trouble.",
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "tell_tilly_bag": {
+          "kind": "tell",
+          "fact": "Tilly keeps standing in front of Biscuit's red dog bag and glancing down at it, as if to check it is still shut.",
+          "source": {
+            "character": "tilly"
+          },
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "tilly_last_show": {
+          "kind": "statement",
+          "fact": "Tilly says Biscuit is fourteen, today is his very last dog show, and he has never won a single rosette in his whole life.",
+          "source": {
+            "character": "tilly"
+          },
+          "truth": true,
+          "reached": {
+            "by": "first_meeting"
+          },
+          "colour": true
+        },
+        "tilly_admits_marquee": {
+          "kind": "statement",
+          "fact": "Tilly admits that she and Biscuit did go into the marquee at half past ten, when nobody was there, and muddy Biscuit put his front paw up on the judges' table.",
+          "source": {
+            "character": "tilly"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "all": [
+                  "clue_paw_print",
+                  "okafor_biscuit_mud"
+                ]
+              }
+            }
+          },
+          "takes_back": [
+            "tilly_alibi"
+          ]
+        },
+        "tilly_confession": {
+          "kind": "statement",
+          "fact": "Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back.",
+          "source": {
+            "character": "tilly"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "after": [
+                "tilly_admits_marquee"
+              ]
+            }
+          }
+        }
+      },
+      "conclusions": {
+        "oliver_cleared": {
+          "text": "Oliver is cleared: the rosette was still on the judges' table at twenty-five past ten, and from quarter past ten until it was found gone Oliver was at the tea stall with Mrs. Dove.",
+          "rule": {
+            "all": [
+              "dove_rosette_at_tea",
+              "dove_oliver_helped"
+            ]
+          },
+          "clears": "oliver"
+        },
+        "bun_explained": {
+          "text": "Oliver sneaked into the marquee for one of the judges' currant buns, not for the rosette. That is why he came out licking his fingers.",
+          "rule": {
+            "all": [
+              "dove_saw_oliver",
+              {
+                "any": [
+                  "clue_bun_crumbs",
+                  "oliver_admits_bun"
+                ]
+              }
+            ]
+          },
+          "resolves": "red herring: Oliver coming out of the marquee licking his fingers"
+        },
+        "culprit_tilly": {
+          "text": "Tilly took the blue rosette: muddy Biscuit's paw print was left on the judges' table, and the rosette was hidden in Biscuit's red dog bag.",
+          "rule": {
+            "any": [
+              {
+                "all": [
+                  "clue_paw_print",
+                  "okafor_saw_blue",
+                  "clue_rosette_in_bag"
+                ]
+              },
+              {
+                "all": [
+                  "clue_paw_print",
+                  "clue_puddle",
+                  "okafor_biscuit_mud",
+                  "oliver_cleared"
+                ]
+              },
+              {
+                "all": [
+                  "tilly_confession"
+                ]
+              }
+            ]
+          },
+          "culprit": "tilly"
+        }
+      },
+      "visual_direction": {
+        "art_style": "Bright gouache picture-book illustration with soft rounded shapes",
+        "color_palette": "Fresh grass greens, sky blue, white tent canvas and a bright rosette blue",
+        "mood": "Cheerful village fun with a small puzzle at its heart",
+        "lighting": "Dry, sunny late-morning light with soft shadows",
+        "texture": "Light brushy gouache texture",
+        "portrait_background": "A soft blur of summer green and blue sky"
+      },
+      "cover": {
+        "facts": [
+          "It is a sunny morning in the white marquee at the village dog show.",
+          "The judges' table at the far end has a white tablecloth and an empty space where the blue rosette was.",
+          "Near the marquee's entrance, Oliver holds his spaniel Pepper on her lead and Tilly holds her little terrier Biscuit, both looking towards the table.",
+          "Mrs. Dove carries a tray of tea cups."
+        ],
+        "locations": [
+          "marquee"
+        ],
+        "characters": [
+          "oliver",
+          "tilly",
+          "dove"
+        ]
+      }
+    },
+    "metadata": {
+      "title": "The Missing Blue Rosette",
+      "image_id": "missing-blue-rosette.blueprint.png",
+      "time_budget": 16
+    },
+    "narrative": {
+      "premise": "It is the morning of the Hollyfield village dog show on the village green. Mrs. Finch, the judge, put the big blue Best in Show rosette on the judges' table in the marquee at half past nine. At ten to eleven Mrs. Finch came back to the judges' table and the blue rosette was gone. The prizes are meant to be given out at eleven o'clock. It is a dry, sunny morning, and the grass on the green is dry. Mrs. Dove from the tea stall carried the judges their tea this morning. Oliver's spaniel Pepper won the blue rosette last year, and Oliver was heard saying he wished Pepper could have it again. People at the show are whispering about Oliver.",
+      "starting_knowledge": {
+        "mystery_summary": "It is the morning of the Hollyfield village dog show on the village green."
+      }
+    },
+    "world": {
+      "starting_location_id": "marquee",
+      "locations": [
+        {
+          "id": "marquee",
+          "name": "The Marquee",
+          "description": "The marquee is a big white tent in the middle of the village green. The judges' table stands at the far end, covered with a white tablecloth. A plate of currant buns for the judges sits on the judges' table. A prize table with red, yellow and green rosettes stands beside it.",
+          "location_image_id": "missing-blue-rosette.location-marquee.png",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "the-judges-table",
+              "name": "the judges' table",
+              "hint": "the judges' table",
+              "clues": [
+                {
+                  "id": "clue_paw_print",
+                  "text": "On the white tablecloth of the judges' table, right beside the empty place where the blue rosette lay, there is one small muddy dog's paw print. The mud is brown and still a little damp. Somebody's dog put its muddy paw up on the table."
+                }
+              ]
+            },
+            {
+              "id": "the-judges-bun-plate",
+              "name": "the judges' bun plate",
+              "hint": "the judges' bun plate",
+              "clues": [
+                {
+                  "id": "clue_bun_crumbs",
+                  "text": "The judges' bun plate has room for six currant buns but only five are left. A trail of currant crumbs leads from the plate to behind the prize table."
+                }
+              ]
+            },
+            {
+              "id": "the-prize-table",
+              "name": "the prize table",
+              "hint": "the prize table",
+              "clues": []
+            }
+          ]
+        },
+        {
+          "id": "washing_tent",
+          "name": "The Dog-Washing Tent",
+          "description": "The dog-washing tent is a striped tent with three big wash tubs inside. It smells of soap and wet dog. A towel rack full of fluffy towels stands at the back. Water from the tubs has spilled out onto the grass by the tent door.",
+          "location_image_id": "missing-blue-rosette.location-washing_tent.png",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "the-mud-puddle-by-the-tent-door",
+              "name": "the mud puddle by the tent door",
+              "hint": "the mud puddle by the tent door",
+              "clues": [
+                {
+                  "id": "clue_puddle",
+                  "text": "Water from the wash tubs has made a big mud puddle on the grass by the door of the dog-washing tent. It is the only mud on the whole dry green. In the middle is a squashed patch where a small dog has rolled."
+                }
+              ]
+            },
+            {
+              "id": "the-towel-rack",
+              "name": "the towel rack",
+              "hint": "the towel rack",
+              "clues": []
+            },
+            {
+              "id": "biscuit-s-red-dog-bag",
+              "name": "Biscuit's red dog bag",
+              "hint": "Biscuit's red dog bag",
+              "clues": [
+                {
+                  "id": "clue_rosette_in_bag",
+                  "text": "Inside Biscuit's red dog bag, wrapped in a towel, is the big blue Best in Show rosette, safe and dry. Its blue ribbons have little smudges of brown mud on them.",
+                  "requires": {
+                    "kind": "pointer",
+                    "clue_ids": [
+                      "okafor_saw_blue"
+                    ],
+                    "rationale": "A hidden spot shows once its pointer is held."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tea_stall",
+          "name": "The Tea Stall",
+          "description": "The tea stall is a table under a little awning, with a steaming tea urn. Towers of paper cups and a big cake tin sit on the counter. From the tea stall you can see the door of the marquee.",
+          "location_image_id": "missing-blue-rosette.location-tea_stall.png",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "the-order-book",
+              "name": "the order book",
+              "hint": "the order book",
+              "clues": [
+                {
+                  "id": "clue_order_book",
+                  "text": "Mrs. Dove's order book at the tea stall says: 'Judges' pot of tea, to the marquee, 10:25.'"
+                }
+              ]
+            },
+            {
+              "id": "the-cake-tin",
+              "name": "the cake tin",
+              "hint": "the cake tin",
+              "clues": []
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "oliver",
+          "first_name": "Oliver",
+          "location_id": "marquee",
+          "sex": "male",
+          "appearance": "Oliver is a boy of nine with sticking-up hair. He wears a striped jumper and holds Pepper's lead.",
+          "portrait_image_id": "missing-blue-rosette.character-oliver.png",
+          "personality": "Bouncy, proud of his spaniel Pepper and very fond of cake. When he is worried about being told off he talks fast and changes the subject.",
+          "initial_attitude_towards_investigator": "Cheerful on the outside but jumpy, brushing at his jumper and talking about Pepper instead of the morning.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "oliver_never_inside",
+              "text": "Oliver says he had not been inside the marquee at all this morning until just now, and that he would never take the rosette."
+            },
+            {
+              "id": "tell_oliver_crumbs",
+              "text": "Oliver has currant crumbs down the front of his striped jumper, and he keeps brushing them off when he thinks nobody is looking."
+            },
+            {
+              "id": "oliver_admits_bun",
+              "text": "Oliver admits he slipped into the empty marquee at ten past ten and ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when he came out at quarter past ten, and after that he went to the tea stall to help Mrs. Dove."
+            }
+          ]
+        },
+        {
+          "id": "dove",
+          "first_name": "Mrs. Dove",
+          "location_id": "tea_stall",
+          "sex": "female",
+          "appearance": "Mrs. Dove is a round, rosy-cheeked lady with silver hair in a bun. She wears a flowery apron with a tea towel over her shoulder.",
+          "portrait_image_id": "missing-blue-rosette.character-dove.png",
+          "personality": "Warm, chatty and busy, always pouring tea. She notices who comes and goes from the marquee door, but she is fair and does not like gossip.",
+          "initial_attitude_towards_investigator": "Friendly and talkative, wiping her hands on her apron as she answers.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "dove_saw_oliver",
+              "text": "Mrs. Dove says that at quarter past ten she saw Oliver come out of the marquee licking his fingers and looking very pleased with himself."
+            },
+            {
+              "id": "dove_rosette_at_tea",
+              "text": "Mrs. Dove says she carried the judges' pot of tea into the marquee at twenty-five past ten, and the blue rosette was still on the judges' table then. Nobody else was in the marquee."
+            },
+            {
+              "id": "dove_oliver_helped",
+              "text": "Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at twenty-five past ten, and he was still there when she came back. He never went back to the marquee."
+            }
+          ]
+        },
+        {
+          "id": "okafor",
+          "first_name": "Mr. Okafor",
+          "location_id": "washing_tent",
+          "sex": "male",
+          "appearance": "Mr. Okafor is a tall man with a short grey beard. He wears a long rubber apron and green wellies, both splashed with soapy water.",
+          "portrait_image_id": "missing-blue-rosette.character-okafor.png",
+          "personality": "Calm, kind and patient with every dog. He answers carefully and only says what he saw himself.",
+          "initial_attitude_towards_investigator": "Easygoing and soapy, happy to chat while he rinses a tub.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "okafor_washed_dogs",
+              "text": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven."
+            },
+            {
+              "id": "okafor_biscuit_mud",
+              "text": "Mr. Okafor says that at twenty past ten, while he waited for his bath, Biscuit rolled in the mud puddle by the tent door and got muddy from nose to tail. Every other dog had already been washed clean, so from twenty past ten until his bath at quarter to eleven Biscuit was the only dog on the green with muddy paws."
+            },
+            {
+              "id": "okafor_saw_blue",
+              "text": "Mr. Okafor says that at about twenty to eleven, when he called Biscuit for his bath, he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel."
+            }
+          ]
+        },
+        {
+          "id": "tilly",
+          "first_name": "Tilly",
+          "location_id": "washing_tent",
+          "sex": "female",
+          "appearance": "Tilly is a small girl of seven with freckles and two plaits. She wears a green raincoat and red wellies, and holds a damp, wiry-haired little terrier called Biscuit.",
+          "portrait_image_id": "missing-blue-rosette.character-tilly.png",
+          "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. She is a poor liar: when she is scared she goes quiet and stares at her wellies.",
+          "initial_attitude_towards_investigator": "Quiet and polite, but she keeps standing in front of Biscuit's bag.",
+          "is_culprit": true,
+          "clues": [
+            {
+              "id": "tilly_alibi",
+              "text": "Tilly says she and Biscuit stayed in the dog-washing tent all morning and never went near the marquee."
+            },
+            {
+              "id": "tell_tilly_bag",
+              "text": "Tilly keeps standing in front of Biscuit's red dog bag and glancing down at it, as if to check it is still shut."
+            },
+            {
+              "id": "tilly_last_show",
+              "text": "Tilly says Biscuit is fourteen, today is his very last dog show, and he has never won a single rosette in his whole life."
+            },
+            {
+              "id": "tilly_admits_marquee",
+              "text": "Tilly admits that she and Biscuit did go into the marquee at half past ten, when nobody was there, and muddy Biscuit put his front paw up on the judges' table."
+            },
+            {
+              "id": "tilly_confession",
+              "text": "Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back."
+            }
+          ]
+        }
+      ]
+    },
+    "ground_truth": {
+      "what_happened": "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.\n9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.\n10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.\n10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.\n10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.\n10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.\n10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.\n10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.\n10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.\n10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.\n10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.\n10:45: Mr. Okafor washes Biscuit.\n10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.\nThe blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent.",
+      "why_it_happened": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back.",
+      "timeline": [
+        "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.",
+        "9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.",
+        "10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.",
+        "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
+        "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
+        "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
+        "10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.",
+        "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
+        "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
+        "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
+        "10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.",
+        "10:45: Mr. Okafor washes Biscuit.",
+        "10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.",
+        "The blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent."
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "b87aaee3-5450-4759-9825-eea661ad9f6a",
+      "sequence": 1,
+      "event_type": "start",
+      "actor": "system",
+      "payload": {
+        "case_format": "clue-graph/2",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "blueprint_image_id": "missing-blue-rosette.blueprint.png",
+        "starting_knowledge": {
+          "mystery_summary": "It is the morning of the Hollyfield village dog show on the village green."
+        },
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 1,
+          "event_type": "start",
+          "part_count": 2,
+          "action": "start",
+          "event_category": "start",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 0,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "It is the morning of the Hollyfield village dog show. The sun is shining, and the grass on the green is dry.\n\nAt half past nine, Mrs. Finch, the judge, placed the big blue Best in Show rosette on the judges' table in the marquee.\n\nAt ten to eleven, she returned. The blue rosette was gone!\n\nThe prizes are meant to be given out at eleven o'clock. Mrs. Dove, from the tea stall, carried the judges their tea this morning.\n\nLast year, Oliver's spaniel, Pepper, won that rosette. Oliver was heard saying he wished Pepper could win it again. People are whispering about Oliver.\n\nInvestigator, the case is yours. Where will you look first?\n\nTip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge has weighed your case, and it is free. Type \"help\" to see what else you can do.",
+      "narration_parts": [
+        {
+          "text": "It is the morning of the Hollyfield village dog show. The sun is shining, and the grass on the green is dry.\n\nAt half past nine, Mrs. Finch, the judge, placed the big blue Best in Show rosette on the judges' table in the marquee.\n\nAt ten to eleven, she returned. The blue rosette was gone!\n\nThe prizes are meant to be given out at eleven o'clock. Mrs. Dove, from the tea stall, carried the judges their tea this morning.\n\nLast year, Oliver's spaniel, Pepper, won that rosette. Oliver was heard saying he wished Pepper could win it again. People are whispering about Oliver.\n\nInvestigator, the case is yours. Where will you look first?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.blueprint.png"
+        },
+        {
+          "text": "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge has weighed your case, and it is free. Type \"help\" to see what else you can do.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:17:50.136Z",
+      "request_id": "d0cfccbb-bac4-4dd5-a19c-5f2e5ee198ed"
+    },
+    {
+      "id": "561fbc62-0710-4b1c-b72e-026c4f21e8ee",
+      "sequence": 2,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "role": "enter",
+        "destination": "marquee",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "location_image_id": "missing-blue-rosette.location-marquee.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 2,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "enter",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 0,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "The marquee is a big white tent in the middle of the village green. Its canvas flaps in the breeze. At the far end, the judges' table waits under a white tablecloth. A plate of currant buns sits on it, ready for the judges. Beside it stands the prize table, bright with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Isn't Pepper the best spaniel in the whole village?\" he says quickly. He brushes at his jumper and does not quite meet your eyes.",
+      "narration_parts": [
+        {
+          "text": "The marquee is a big white tent in the middle of the village green. Its canvas flaps in the breeze. At the far end, the judges' table waits under a white tablecloth. A plate of currant buns sits on it, ready for the judges. Beside it stands the prize table, bright with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Isn't Pepper the best spaniel in the whole village?\" he says quickly. He brushes at his jumper and does not quite meet your eyes.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-marquee.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:19:53.365Z",
+      "request_id": "af60f980-05c4-4035-93a8-773364f0d2a3"
+    },
+    {
+      "id": "9aff0059-b75e-42a8-8d68-8d87dd274447",
+      "sequence": 3,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [
+          "oliver_never_inside",
+          "tell_oliver_crumbs"
+        ],
+        "clue_graph": {
+          "type": "talk",
+          "character": "oliver",
+          "notebook": {
+            "oliver_never_inside": "Oliver says he had not been inside the marquee at all this morning until just now. He also says he would never take the rosette.",
+            "tell_oliver_crumbs": "Oliver has currant crumbs down the front of his striped jumper. He keeps brushing them off when he thinks nobody is looking, near the marquee prize table."
+          }
+        },
+        "input": "talk to oliver",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 3,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 1,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver stands near the prize table, Pepper sitting at his feet. He is nine, with sticking-up hair, a striped jumper and Pepper's lead. Small currant crumbs dot his front. He brushes at them quickly. \"Hello! Isn't Pepper looking smart? I haven't been inside the marquee at all this morning, not until just now. And I'd never take the rosette, honest!\"",
+      "narration_parts": [
+        {
+          "text": "Oliver stands near the prize table, Pepper sitting at his feet. He is nine, with sticking-up hair, a striped jumper and Pepper's lead. Small currant crumbs dot his front. He brushes at them quickly. \"Hello! Isn't Pepper looking smart? I haven't been inside the marquee at all this morning, not until just now. And I'd never take the rosette, honest!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:26:22.554Z",
+      "request_id": "e0c381ce-5a1e-44ba-a5df-d7d59aeb854e"
+    },
+    {
+      "id": "51114216-7fd0-4988-b047-5f64e2489e36",
+      "sequence": 4,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "where were you between 9:30 and 10:10",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "where were you between 9:30 and 10:10",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 4,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 1,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver's hand stops brushing his jumper. He gives a bouncy laugh. \"Oh, just round the show, you know! Keeping Pepper out of trouble. I told you, I haven't been inside the marquee all morning. Isn't her coat shiny? Mr. Okafor did a super job!\"",
+      "narration_parts": [
+        {
+          "text": "Oliver's hand stops brushing his jumper. He gives a bouncy laugh. \"Oh, just round the show, you know! Keeping Pepper out of trouble. I told you, I haven't been inside the marquee all morning. Isn't her coat shiny? Mr. Okafor did a super job!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:27:04.826Z",
+      "request_id": "9bc4567c-99ba-49f0-9685-e45220281313"
+    },
+    {
+      "id": "62266318-2086-47ca-9fda-075fc23c0242",
+      "sequence": 5,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "mr. okafor?",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "mr. okafor?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 5,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 1,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver's hand flutters back to his jumper. \"Mr. Okafor? He washed Pepper this morning in the dog-washing tent! Look how shiny her coat is. He's kind and calm, and Pepper likes him lots.\" He brushes harder at a crumb.",
+      "narration_parts": [
+        {
+          "text": "Oliver's hand flutters back to his jumper. \"Mr. Okafor? He washed Pepper this morning in the dog-washing tent! Look how shiny her coat is. He's kind and calm, and Pepper likes him lots.\" He brushes harder at a crumb.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:27:23.716Z",
+      "request_id": "48f2a622-f2c2-4f01-bfaf-eba3d182a41a"
+    },
+    {
+      "id": "2453720f-d61e-4b78-980c-960f0c0feb78",
+      "sequence": 6,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "when?",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "when?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 6,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 1,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver's fingers pause on a crumb. \"When? Oh, this morning, I suppose,\" he says quickly. \"Pepper was so excited, weren't you, girl?\" He rubs her ears and looks anywhere but at you.",
+      "narration_parts": [
+        {
+          "text": "Oliver's fingers pause on a crumb. \"When? Oh, this morning, I suppose,\" he says quickly. \"Pepper was so excited, weren't you, girl?\" He rubs her ears and looks anywhere but at you.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:27:35.769Z",
+      "request_id": "d034b3a1-91ae-4666-922f-f1d4b9ff58eb"
+    },
+    {
+      "id": "a42a23f5-2921-4ef7-ae4e-40da6b23dbd6",
+      "sequence": 7,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "do you remember the time",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "do you remember the time",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 7,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 1,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver's eyes flick towards the prize table. \"The time? Um, not exactly! Pepper's show keeps me so busy, you know.\" He tugs her lead and brushes another crumb from his jumper.",
+      "narration_parts": [
+        {
+          "text": "Oliver's eyes flick towards the prize table. \"The time? Um, not exactly! Pepper's show keeps me so busy, you know.\" He tugs her lead and brushes another crumb from his jumper.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:27:50.393Z",
+      "request_id": "99910325-37ef-47d2-962c-bfa500d7471f"
+    },
+    {
+      "id": "3e77ddd2-46bb-41a1-bf3b-556533728f58",
+      "sequence": 8,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "wow so many crumbles",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "wow so many crumbles",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 8,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 1,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver's hand freezes on his jumper. He laughs a little too loudly. \"Crumbs? Oh, these? Pepper's show makes me so hungry, you know!\" He brushes harder and shuffles away from the prize table. \"Isn't she the best dog in the whole village?\"",
+      "narration_parts": [
+        {
+          "text": "Oliver's hand freezes on his jumper. He laughs a little too loudly. \"Crumbs? Oh, these? Pepper's show makes me so hungry, you know!\" He brushes harder and shuffles away from the prize table. \"Isn't she the best dog in the whole village?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:28:11.501Z",
+      "request_id": "090bc836-a27e-4037-bb32-488dd95520ce"
+    },
+    {
+      "id": "5b75b855-dc1d-4181-8764-2a319bbce586",
+      "sequence": 9,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "location_image_id": "missing-blue-rosette.location-marquee.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 9,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 1,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver gives Pepper a quick pat. \"I'd better get going, bye!\" He skips off, Pepper trotting at his heels. You stay by the prize table, eyes wandering over the rosettes.",
+      "narration_parts": [
+        {
+          "text": "Oliver gives Pepper a quick pat. \"I'd better get going, bye!\" He skips off, Pepper trotting at his heels. You stay by the prize table, eyes wandering over the rosettes.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-marquee.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:28:31.066Z",
+      "request_id": "04171699-7147-4113-938b-ea1dec66ffeb"
+    },
+    {
+      "id": "43dad075-31fc-4349-a0b6-14b0047f2e63",
+      "sequence": 10,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "search_query": null,
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search"
+        },
+        "input": "search",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 10,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 2,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You look slowly around the big white tent. The canvas flaps in the breeze, and the red, yellow and green rosettes shine. Nothing here helps with your questions.",
+      "narration_parts": [
+        {
+          "text": "You look slowly around the big white tent. The canvas flaps in the breeze, and the red, yellow and green rosettes shine. Nothing here helps with your questions.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:28:39.262Z",
+      "request_id": "964362b6-e512-4e8b-8434-1c8bc49f46f3"
+    },
+    {
+      "id": "07342ad8-d2e1-4a99-863a-e3129d5e42f0",
+      "sequence": 12,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "destination": "washing_tent",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "location_image_id": "missing-blue-rosette.location-washing_tent.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "move",
+          "location": "washing_tent"
+        },
+        "input": "go to the dog-washing tent",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 12,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "move",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 3,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You step into the Dog-Washing Tent. Its bright stripes flap in the breeze. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, a towel rack is piled high with fluffy towels. Outside the door, spilled water has soaked into the grass beside a muddy puddle.\n\nMr. Okafor, a tall man with a short grey beard, rinses one of the tubs. His rubber apron and green wellies are splashed with suds. \"Mind the soapy patch,\" he says with a cheerful grin.\n\nTilly, a small girl with freckles and two plaits, hugs a damp terrier called Biscuit. She stands in front of a bag. \"Hello,\" she says quietly.",
+      "narration_parts": [
+        {
+          "text": "You step into the Dog-Washing Tent. Its bright stripes flap in the breeze. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, a towel rack is piled high with fluffy towels. Outside the door, spilled water has soaked into the grass beside a muddy puddle.\n\nMr. Okafor, a tall man with a short grey beard, rinses one of the tubs. His rubber apron and green wellies are splashed with suds. \"Mind the soapy patch,\" he says with a cheerful grin.\n\nTilly, a small girl with freckles and two plaits, hugs a damp terrier called Biscuit. She stands in front of a bag. \"Hello,\" she says quietly.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:29:28.452Z",
+      "request_id": "b2580e7c-5fb1-4d2b-a6bd-100275364336"
+    },
+    {
+      "id": "964edd9f-e9c6-48ba-b7f9-72f6c69722b0",
+      "sequence": 13,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "okafor",
+        "character_name": "Mr. Okafor",
+        "location_id": "washing_tent",
+        "character_portrait_image_id": "missing-blue-rosette.character-okafor.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [
+          "okafor_washed_dogs"
+        ],
+        "clue_graph": {
+          "type": "talk",
+          "character": "okafor",
+          "notebook": {
+            "okafor_washed_dogs": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, washed at quarter to eleven."
+          }
+        },
+        "input": "talk to mr. okafor",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 13,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 4,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another, since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
+      "narration_parts": [
+        {
+          "text": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another, since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-okafor.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:29:56.580Z",
+      "request_id": "d368a297-b502-404d-8e48-69f9baae1b94"
+    },
+    {
+      "id": "2c5a93f0-cee9-4e95-8073-ddb5e4acc3c6",
+      "sequence": 14,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "okafor",
+        "character_name": "Mr. Okafor",
+        "location_id": "washing_tent",
+        "player_input": "do you remember which dogs you washed and when?",
+        "character_portrait_image_id": "missing-blue-rosette.character-okafor.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mr-okafor",
+          "label": "Mr. Okafor"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "okafor",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "do you remember which dogs you washed and when?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 14,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 4,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Okafor nods slowly. \"Every one of them, one after another, since nine o'clock,\" he says. \"Old Biscuit was my last, at quarter to eleven. That big sheepdog took ages, mind. So much fur!\"",
+      "narration_parts": [
+        {
+          "text": "Mr. Okafor nods slowly. \"Every one of them, one after another, since nine o'clock,\" he says. \"Old Biscuit was my last, at quarter to eleven. That big sheepdog took ages, mind. So much fur!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:30:49.546Z",
+      "request_id": "93246ceb-0c9b-40c8-839a-aab23302d9cc"
+    },
+    {
+      "id": "c62708cc-678a-40b1-ab23-42172df4aca6",
+      "sequence": 15,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "okafor",
+        "character_name": "Mr. Okafor",
+        "location_id": "washing_tent",
+        "player_input": "whos the owner of old biscuit",
+        "character_portrait_image_id": "missing-blue-rosette.character-okafor.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mr-okafor",
+          "label": "Mr. Okafor"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "okafor",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "whos the owner of old biscuit",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 15,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 4,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Okafor smiles and dries his hands on his apron. \"Biscuit belongs to Tilly. She's a gentle, shy girl, and she loves that scruffy little terrier. One of his ears flops right down,\" he says.",
+      "narration_parts": [
+        {
+          "text": "Mr. Okafor smiles and dries his hands on his apron. \"Biscuit belongs to Tilly. She's a gentle, shy girl, and she loves that scruffy little terrier. One of his ears flops right down,\" he says.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:31:08.987Z",
+      "request_id": "a5b1b4e3-3ba5-435f-af84-c557296af72f"
+    },
+    {
+      "id": "e076c40d-4acd-443a-8e4f-08b262bfb7cb",
+      "sequence": 16,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "okafor",
+        "character_name": "Mr. Okafor",
+        "location_id": "washing_tent",
+        "player_input": "was tilly with you while you washed him",
+        "character_portrait_image_id": "missing-blue-rosette.character-okafor.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mr-okafor",
+          "label": "Mr. Okafor"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "okafor",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "was tilly with you while you washed him",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 16,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 4,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Okafor rubs a soapy hand across his beard. \"Tilly? I was up to my elbows in suds,\" he says. \"My back was to the door most of the time. I did not keep watch on who came and went, I'm afraid.\"",
+      "narration_parts": [
+        {
+          "text": "Mr. Okafor rubs a soapy hand across his beard. \"Tilly? I was up to my elbows in suds,\" he says. \"My back was to the door most of the time. I did not keep watch on who came and went, I'm afraid.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:31:29.588Z",
+      "request_id": "3384351b-becb-45b4-a368-a2fb6250e748"
+    },
+    {
+      "id": "5e6a8104-fd99-40cf-a3f9-38059c5efc12",
+      "sequence": 17,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "okafor",
+        "character_name": "Mr. Okafor",
+        "location_id": "washing_tent",
+        "player_input": "when did you watch olivers dog?",
+        "character_portrait_image_id": "missing-blue-rosette.character-okafor.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mr-okafor",
+          "label": "Mr. Okafor"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "okafor",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "when did you watch olivers dog?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 17,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 4,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Okafor wrings out a sponge and smiles. \"Oliver's spaniel? That's Pepper. I washed her this morning, along with the other dogs. She stood very nicely in the tub. She won Best in Show last year, you know.\"",
+      "narration_parts": [
+        {
+          "text": "Mr. Okafor wrings out a sponge and smiles. \"Oliver's spaniel? That's Pepper. I washed her this morning, along with the other dogs. She stood very nicely in the tub. She won Best in Show last year, you know.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:31:55.183Z",
+      "request_id": "bda8e6b1-0c06-48f3-bd46-a5c829f82132"
+    },
+    {
+      "id": "6f37510a-0f1a-43a3-a909-d384eb21118a",
+      "sequence": 18,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "okafor",
+        "character_name": "Mr. Okafor",
+        "location_id": "washing_tent",
+        "player_input": "what about tilly and the bag she is standing in front of?",
+        "character_portrait_image_id": "missing-blue-rosette.character-okafor.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mr-okafor",
+          "label": "Mr. Okafor"
+        },
+        "revealed_clue_ids": [
+          "okafor_saw_blue"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "okafor",
+          "opened": [],
+          "asked": [
+            "okafor_saw_blue"
+          ],
+          "seen": [],
+          "notebook": {
+            "okafor_saw_blue": "Mr. Okafor says that at about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, in The Dog-Washing Tent."
+          }
+        },
+        "input": "what about tilly and the bag she is standing in front of?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 18,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 4,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Okafor stops scrubbing and wipes his hands. \"Well, I did see something,\" he says quietly. \"At twenty to eleven I called Biscuit for his bath. Tilly unpinned something blue and frilly from his collar. She pushed it into his red dog bag, under a towel.\"",
+      "narration_parts": [
+        {
+          "text": "Mr. Okafor stops scrubbing and wipes his hands. \"Well, I did see something,\" he says quietly. \"At twenty to eleven I called Biscuit for his bath. Tilly unpinned something blue and frilly from his collar. She pushed it into his red dog bag, under a towel.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:32:21.366Z",
+      "request_id": "c6c4ddcc-df47-4893-8cb8-0584af57d2a8"
+    },
+    {
+      "id": "fdbd6f6c-51e1-4baa-95c6-051abe0f9889",
+      "sequence": 19,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "okafor",
+        "character_name": "Mr. Okafor",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "location_image_id": "missing-blue-rosette.location-washing_tent.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 19,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 4,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Okafor gives his tub one last scrub. \"Good luck with your detective work,\" he says with a grin. \"Mind the puddles by the door.\" You stay put, breathing in the smell of soap and wet dog, and glance around the striped tent.",
+      "narration_parts": [
+        {
+          "text": "Mr. Okafor gives his tub one last scrub. \"Good luck with your detective work,\" he says with a grin. \"Mind the puddles by the door.\" You stay put, breathing in the smell of soap and wet dog, and glance around the striped tent.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:32:44.569Z",
+      "request_id": "4e4ff594-db21-4943-8278-6a06e9b3eb70"
+    },
+    {
+      "id": "e7256b0f-eab8-4a75-a1b9-a35021861fc2",
+      "sequence": 20,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "search_query": "red dog bag",
+        "revealed_clue_id": "clue_rosette_in_bag",
+        "revealed_clue_text": "Biscuit's red dog bag holds a big blue Best in Show rosette, wrapped in a towel, safe and dry. Its blue ribbons have little smudges of brown mud.",
+        "revealed_clue_ids": [
+          "clue_rosette_in_bag"
+        ],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "Biscuit's red dog bag",
+          "notebook": {
+            "clue_rosette_in_bag": "Biscuit's red dog bag holds a big blue Best in Show rosette, wrapped in a towel, safe and dry. Its blue ribbons have little smudges of brown mud."
+          }
+        },
+        "input": "search red dog bag",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 20,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 5,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You kneel beside the red dog bag and lift the corner of a towel. Inside, wrapped up snug, is a big blue Best in Show rosette. It is safe and dry. Its blue ribbons have little smudges of brown mud on them.",
+      "narration_parts": [
+        {
+          "text": "You kneel beside the red dog bag and lift the corner of a towel. Inside, wrapped up snug, is a big blue Best in Show rosette. It is safe and dry. Its blue ribbons have little smudges of brown mud on them.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:32:55.841Z",
+      "request_id": "c9d59536-acf7-4edc-a58c-ad91ec6d734d"
+    },
+    {
+      "id": "85dfb945-9307-4a06-af3c-e4869fa88d51",
+      "sequence": 21,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "tilly",
+        "character_name": "Tilly",
+        "location_id": "washing_tent",
+        "character_portrait_image_id": "missing-blue-rosette.character-tilly.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [
+          "tilly_alibi",
+          "tell_tilly_bag",
+          "tilly_last_show"
+        ],
+        "clue_graph": {
+          "type": "talk",
+          "character": "tilly",
+          "notebook": {
+            "tilly_alibi": "Tilly says she and Biscuit stayed in the dog-washing tent all morning and never went near the marquee. She says it quietly, holding Biscuit close.",
+            "tell_tilly_bag": "Tilly keeps standing in front of Biscuit's red dog bag and glancing down at it, as if to check it is still shut. This happens in the dog-washing tent.",
+            "tilly_last_show": "Tilly says Biscuit is fourteen, today is his very last dog show, and he has never won a single rosette in his whole life. She says this in the dog-washing tent."
+          }
+        },
+        "input": "talk to tilly",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 21,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit. \"Hello,\" she whispers. \"We stayed in here all morning, Biscuit and me. We never went near the marquee.\" She shifts to stand in front of a red dog bag. \"Biscuit is fourteen, and today is his very last dog show. He has never won a single rosette in his whole life.\" She glances down at the bag, as if checking it is still shut.",
+      "narration_parts": [
+        {
+          "text": "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit. \"Hello,\" she whispers. \"We stayed in here all morning, Biscuit and me. We never went near the marquee.\" She shifts to stand in front of a red dog bag. \"Biscuit is fourteen, and today is his very last dog show. He has never won a single rosette in his whole life.\" She glances down at the bag, as if checking it is still shut.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-tilly.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:33:16.650Z",
+      "request_id": "e0d98e26-f8fd-4214-abbd-393a75fb2785"
+    },
+    {
+      "id": "7fecaa6f-78c0-4917-855a-b3a9b998f852",
+      "sequence": 22,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "tilly",
+        "character_name": "Tilly",
+        "location_id": "washing_tent",
+        "player_input": "what a nice dog. you know i found the rosette?",
+        "character_portrait_image_id": "missing-blue-rosette.character-tilly.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:tilly",
+          "label": "Tilly"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "tilly",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "what a nice dog. you know i found the rosette?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 22,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Tilly smiles a little and scratches Biscuit's floppy ear. \"Thank you. He's the best dog in the world.\" At the word rosette, her smile goes. She looks down at her red wellies, says nothing, and shuffles closer to Biscuit's red bag.",
+      "narration_parts": [
+        {
+          "text": "Tilly smiles a little and scratches Biscuit's floppy ear. \"Thank you. He's the best dog in the world.\" At the word rosette, her smile goes. She looks down at her red wellies, says nothing, and shuffles closer to Biscuit's red bag.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:tilly",
+            "label": "Tilly"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:34:04.935Z",
+      "request_id": "91c4b4a3-7a1f-4c50-be99-07c8ea2e254d"
+    },
+    {
+      "id": "b520b8be-df6b-4e92-96c0-0b329582d953",
+      "sequence": 23,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "tilly",
+        "character_name": "Tilly",
+        "location_id": "washing_tent",
+        "player_input": "it was in that red bag",
+        "character_portrait_image_id": "missing-blue-rosette.character-tilly.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:tilly",
+          "label": "Tilly"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "tilly",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "it was in that red bag",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 23,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Tilly's eyes dart to the red bag, then away. \"That's Biscuit's bag,\" she says in a small voice. \"I don't know anything about a rosette.\" She keeps her eyes on her wellies.",
+      "narration_parts": [
+        {
+          "text": "Tilly's eyes dart to the red bag, then away. \"That's Biscuit's bag,\" she says in a small voice. \"I don't know anything about a rosette.\" She keeps her eyes on her wellies.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:tilly",
+            "label": "Tilly"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:34:21.789Z",
+      "request_id": "85848715-12c7-404f-98a5-7ef0ca6a1e1a"
+    },
+    {
+      "id": "0f0f2458-c73f-481f-a71a-174a95e6bc71",
+      "sequence": 24,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "tilly",
+        "character_name": "Tilly",
+        "location_id": "washing_tent",
+        "player_input": "i found the rosette in the red bag. mr okafor saw you unpin it from biscuti before getting it washed.",
+        "character_portrait_image_id": "missing-blue-rosette.character-tilly.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:tilly",
+          "label": "Tilly"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "tilly",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "i found the rosette in the red bag. mr okafor saw you unpin it from biscuti before getting it washed.",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 24,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Tilly says nothing at all. She holds Biscuit close and stares at her red wellies. When you glance at the red bag, she steps in front of it. \"I don't want to talk about that,\" she whispers at last.",
+      "narration_parts": [
+        {
+          "text": "Tilly says nothing at all. She holds Biscuit close and stares at her red wellies. When you glance at the red bag, she steps in front of it. \"I don't want to talk about that,\" she whispers at last.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:tilly",
+            "label": "Tilly"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:35:04.208Z",
+      "request_id": "79c282a5-7d0f-4021-9322-232aea5fc5c4"
+    },
+    {
+      "id": "08389ac5-eea9-40e3-be00-ddc4fcf81fba",
+      "sequence": 25,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "tilly",
+        "character_name": "Tilly",
+        "location_id": "washing_tent",
+        "player_input": "you took the rosette because you wnated biscuit to have this experienfe once in his life",
+        "character_portrait_image_id": "missing-blue-rosette.character-tilly.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:tilly",
+          "label": "Tilly"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "tilly",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "you took the rosette because you wnated biscuit to have this experienfe once in his life",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 25,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Tilly goes very still. She opens her mouth, then closes it again, and strokes Biscuit's floppy ear. \"Biscuit is a good boy,\" she says politely, very quietly. \"Please can we talk about something else?\"",
+      "narration_parts": [
+        {
+          "text": "Tilly goes very still. She opens her mouth, then closes it again, and strokes Biscuit's floppy ear. \"Biscuit is a good boy,\" she says politely, very quietly. \"Please can we talk about something else?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:tilly",
+            "label": "Tilly"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:35:29.744Z",
+      "request_id": "46c138e8-60f3-462b-8557-4c755ac233f1"
+    },
+    {
+      "id": "c172adf0-ab82-4812-abeb-14ee269fae44",
+      "sequence": 26,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "tilly",
+        "character_name": "Tilly",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "location_image_id": "missing-blue-rosette.location-washing_tent.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 26,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Tilly gives Biscuit a gentle squeeze. \"Goodbye,\" she whispers, still staring at her wellies. Biscuit gives one small, hopeful yap. You stay in the dog-washing tent, where the air smells of soap and wet dog.",
+      "narration_parts": [
+        {
+          "text": "Tilly gives Biscuit a gentle squeeze. \"Goodbye,\" she whispers, still staring at her wellies. Biscuit gives one small, hopeful yap. You stay in the dog-washing tent, where the air smells of soap and wet dog.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:35:39.949Z",
+      "request_id": "3dcb714f-455e-44c1-a052-0f4168eb0972"
+    },
+    {
+      "id": "f4e2be9f-ea7f-491d-a790-34278f674976",
+      "sequence": 27,
+      "event_type": "accuse_failed",
+      "actor": "system",
+      "payload": {
+        "reply_kind": "missing",
+        "spent": false,
+        "role": "graph_accusation_round",
+        "player_reasoning": "tilly. okafor saw her unpin the rosette. i found the rosette in her bag. she wanted biscuit to experience a rosette before dying",
+        "judge_result": "continue",
+        "clue_graph_accusation": {
+          "accused": "tilly",
+          "cited": [
+            "okafor_saw_blue",
+            "clue_rosette_in_bag",
+            "tilly_last_show"
+          ],
+          "verdict": "not_yet"
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "accuse tilly. okafor saw her unpin the rosette. i found the rosette in her bag. she wanted biscuit to experience a rosette before dying",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 27,
+          "event_type": "accuse_failed",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_failed",
+          "mode": "accuse",
+          "resulting_mode": "accuse",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. But nothing you have said shows how the rosette got from the judges' table in the marquee to the dog-washing tent. The marquee might be worth another look. What could you check next?\n\nYou have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration_parts": [
+        {
+          "text": "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. But nothing you have said shows how the rosette got from the judges' table in the marquee to the dog-washing tent. The marquee might be worth another look. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:36:12.887Z",
+      "request_id": "b1e72e3a-c08a-4d75-a6d6-9c3a9b140436"
+    },
+    {
+      "id": "f0f7a939-3729-44b5-b55b-f7769b0e4b8b",
+      "sequence": 28,
+      "event_type": "accuse_failed",
+      "actor": "system",
+      "payload": {
+        "reply_kind": "missing",
+        "spent": false,
+        "role": "graph_accusation_round",
+        "player_reasoning": "dogs dont own bags. the owner of the dog owns the bag. i found the rosette. i have a witness that saw her put it ij the bag. hat is missing",
+        "judge_result": "continue",
+        "clue_graph_accusation": {
+          "accused": "tilly",
+          "cited": [
+            "okafor_saw_blue",
+            "clue_rosette_in_bag",
+            "tilly_last_show"
+          ],
+          "verdict": "not_yet"
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "dogs dont own bags. the owner of the dog owns the bag. i found the rosette. i have a witness that saw her put it ij the bag. hat is missing",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 28,
+          "event_type": "accuse_failed",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_failed",
+          "mode": "accuse",
+          "resulting_mode": "accuse",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "That is fair: Biscuit is Tilly's dog, so his bag is hers to look after. Your notebook does say Mr. Okafor saw her push something blue into it, and you found the rosette there. What is missing is the start of the story. The rosette lay on the judges' table in the marquee, and nothing you have told me shows how it left there. Can you show how it got from the marquee to this tent?\n\nYou have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration_parts": [
+        {
+          "text": "That is fair: Biscuit is Tilly's dog, so his bag is hers to look after. Your notebook does say Mr. Okafor saw her push something blue into it, and you found the rosette there. What is missing is the start of the story. The rosette lay on the judges' table in the marquee, and nothing you have told me shows how it left there. Can you show how it got from the marquee to this tent?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T19:37:43.887Z",
+      "request_id": "bbf5774c-6245-49a5-b0e9-1715ae5d2643"
+    },
+    {
+      "id": "8721a87f-582e-4711-96dd-80b7069e60b0",
+      "sequence": 29,
+      "event_type": "accuse_back",
+      "actor": "player",
+      "payload": {
+        "trigger": "player",
+        "speaker": {
+          "kind": "system",
+          "key": "system",
+          "label": "System"
+        },
+        "spent": true,
+        "input": "back",
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 29,
+          "event_type": "accuse_back",
+          "part_count": 1,
+          "action": "accuse_back",
+          "event_category": "accuse_back",
+          "mode": "accuse",
+          "resulting_mode": "explore",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You put the accusation aside and go back to investigating. That accusation is used up: you have 2 accusations left.",
+      "narration_parts": [
+        {
+          "text": "You put the accusation aside and go back to investigating. That accusation is used up: you have 2 accusations left.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": null,
+      "created_at": "2026-12-03T19:38:00.144Z",
+      "request_id": "084cb6ec-7809-4fad-aae4-4c7077afa098"
+    },
+    {
+      "id": "385a5bd7-0d57-4af2-9697-e9936b80482e",
+      "sequence": 31,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "destination": "marquee",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "location_image_id": "missing-blue-rosette.location-marquee.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "move",
+          "location": "marquee"
+        },
+        "input": "go to the marquee",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 31,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "move",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 7,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as it did before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Pepper has been wagging her tail all morning!\" he says quickly. He brushes at his jumper and looks down at the grass.",
+      "narration_parts": [
+        {
+          "text": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as it did before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Pepper has been wagging her tail all morning!\" he says quickly. He brushes at his jumper and looks down at the grass.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-marquee.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:55:29.911Z",
+      "request_id": "cb0d34b2-5209-4bc3-8087-3c3725b21dde"
+    },
+    {
+      "id": "14b0a2a9-d20a-48c3-9701-42ef33ae61c9",
+      "sequence": 32,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [],
+        "clue_graph": {
+          "type": "talk",
+          "character": "oliver"
+        },
+        "input": "talk to oliver",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 32,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver stands by the prize table, Pepper sitting at his feet. He turns, brushing crumbs off his striped jumper. \"Oh, hello! Isn't Pepper looking smart? She's ready for the judging, aren't you, girl?\"",
+      "narration_parts": [
+        {
+          "text": "Oliver stands by the prize table, Pepper sitting at his feet. He turns, brushing crumbs off his striped jumper. \"Oh, hello! Isn't Pepper looking smart? She's ready for the judging, aren't you, girl?\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:55:44.033Z",
+      "request_id": "cd5c950d-5ac4-4509-9a78-372c544c62f9"
+    },
+    {
+      "id": "3884b117-7d46-4f8e-b686-5b9dad0db6dd",
+      "sequence": 33,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "did you see tilly around here",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "did you see tilly around here",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 33,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver glances towards the door of the marquee. \"Tilly? Um, I'm not sure. There are loads of people about today!\" Then he grins down at his dog. \"Pepper, sit still, girl!\"",
+      "narration_parts": [
+        {
+          "text": "Oliver glances towards the door of the marquee. \"Tilly? Um, I'm not sure. There are loads of people about today!\" Then he grins down at his dog. \"Pepper, sit still, girl!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:55:59.461Z",
+      "request_id": "4a710ddd-37d9-4cbd-8028-b141222c4d42"
+    },
+    {
+      "id": "4e1faae4-1886-409e-bd3e-329eb4e6a82a",
+      "sequence": 34,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "i think tilly is the thief",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "i think tilly is the thief",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 34,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+      "narration_parts": [
+        {
+          "text": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:56:22.211Z",
+      "request_id": "603fc5eb-2913-415b-949f-50da21986c2d"
+    },
+    {
+      "id": "e0f0c8a0-c996-499d-a560-b9fadcfd12b2",
+      "sequence": 35,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "i found the rosette in her dogs bag",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "i found the rosette in her dogs bag",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 35,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "\"In a bag?\" Oliver blinks and goes quiet for a moment. \"I don't know anything about that. I didn't stay in the dog-washing tent after Pepper's bath.\" He brushes hard at a crumb on his jumper.",
+      "narration_parts": [
+        {
+          "text": "\"In a bag?\" Oliver blinks and goes quiet for a moment. \"I don't know anything about that. I didn't stay in the dog-washing tent after Pepper's bath.\" He brushes hard at a crumb on his jumper.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:56:47.448Z",
+      "request_id": "f9eb9321-9620-4c6a-ab71-f7eaf9ae4abd"
+    },
+    {
+      "id": "9375772a-98a1-4144-952e-b7b8489db13a",
+      "sequence": 36,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "mr okafor saw here taking the rosette off her dog and putting it in the bag",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "mr okafor saw here taking the rosette off her dog and putting it in the bag",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 36,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver scratches his sticking-up hair. \"Then Mr. Okafor would know, not me. He's the kind man who washes all the dogs.\" He bends down to fuss Pepper's ears. \"I was busy with Pepper, honest.\"",
+      "narration_parts": [
+        {
+          "text": "Oliver scratches his sticking-up hair. \"Then Mr. Okafor would know, not me. He's the kind man who washes all the dogs.\" He bends down to fuss Pepper's ears. \"I was busy with Pepper, honest.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:57:35.182Z",
+      "request_id": "f8e0df01-aee7-4c56-a251-4b0af4fab3bb"
+    },
+    {
+      "id": "45f0cc95-c5f9-4a68-88a1-0a9297dde09e",
+      "sequence": 37,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "location_image_id": "missing-blue-rosette.location-marquee.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 37,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "\"Right, Pepper needs a drink of water. See you!\" Oliver waves and hurries off, Pepper's tags jingling. You stay by the prize table, looking at the bright red, yellow and green rosettes.",
+      "narration_parts": [
+        {
+          "text": "\"Right, Pepper needs a drink of water. See you!\" Oliver waves and hurries off, Pepper's tags jingling. You stay by the prize table, looking at the bright red, yellow and green rosettes.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-marquee.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:58:25.573Z",
+      "request_id": "303042b3-ff3e-4f4e-a8a0-200fe17de39d"
+    },
+    {
+      "id": "9f3293cc-7d88-463a-87d5-cb38d5c647a6",
+      "sequence": 38,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "search_query": "rosettes",
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": ""
+        },
+        "input": "search rosettes",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 38,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 9,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You study the bright red, yellow and green rosettes. They shine in the light, but nothing about them helps with your questions.",
+      "narration_parts": [
+        {
+          "text": "You study the bright red, yellow and green rosettes. They shine in the light, but nothing about them helps with your questions.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:58:40.192Z",
+      "request_id": "f0eb5dd5-198e-411d-8cd1-ab2f932c5759"
+    },
+    {
+      "id": "c798d170-eb38-4c83-a66c-cc310ce502c1",
+      "sequence": 39,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "search_query": "prize table",
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the prize table"
+        },
+        "input": "search prize table",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 39,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 10,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You lean over the prize table and look closely. The red, yellow and green rosettes sit in neat rows. Nothing here helps with your questions.",
+      "narration_parts": [
+        {
+          "text": "You lean over the prize table and look closely. The red, yellow and green rosettes sit in neat rows. Nothing here helps with your questions.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:58:49.303Z",
+      "request_id": "bdfe8277-d5e2-445f-896d-e504bc5dbb5c"
+    },
+    {
+      "id": "6b71c408-97dc-41de-a245-5ca21b885f90",
+      "sequence": 40,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "destination": "tea_stall",
+        "location_id": "tea_stall",
+        "location_name": "The Tea Stall",
+        "location_image_id": "missing-blue-rosette.location-tea_stall.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "move",
+          "location": "tea_stall"
+        },
+        "input": "go to the tea stall",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 40,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "move",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 11,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You step up to The Tea Stall. A little striped awning flaps above a wooden table. Beside it, a tea urn puffs out warm, sweet-smelling steam.\n\nOn the counter, towers of paper cups lean together. A big cake tin sits among them, its lid dented with age. Next to it lies an order book, open and waiting.\n\nMrs. Dove looks up and wipes her hands on her flowery apron. Her silver bun bobs as she smiles.\n\n\"Hello, dear! Mind the steam. The kettle's nearly ready.\"\n\nFrom here, you can see the door of the marquee.",
+      "narration_parts": [
+        {
+          "text": "You step up to The Tea Stall. A little striped awning flaps above a wooden table. Beside it, a tea urn puffs out warm, sweet-smelling steam.\n\nOn the counter, towers of paper cups lean together. A big cake tin sits among them, its lid dented with age. Next to it lies an order book, open and waiting.\n\nMrs. Dove looks up and wipes her hands on her flowery apron. Her silver bun bobs as she smiles.\n\n\"Hello, dear! Mind the steam. The kettle's nearly ready.\"\n\nFrom here, you can see the door of the marquee.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-tea_stall.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:59:19.156Z",
+      "request_id": "195daa58-c5e1-4318-80ac-46fea0cd63d4"
+    },
+    {
+      "id": "31a5f219-a3ce-4501-b181-5265423ccf2c",
+      "sequence": 41,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "dove",
+        "character_name": "Mrs. Dove",
+        "location_id": "tea_stall",
+        "character_portrait_image_id": "missing-blue-rosette.character-dove.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [
+          "dove_saw_oliver"
+        ],
+        "clue_graph": {
+          "type": "talk",
+          "character": "dove",
+          "notebook": {
+            "dove_saw_oliver": "Mrs. Dove says that at quarter past ten she saw Oliver come out of the marquee licking his fingers and looking very pleased with himself."
+          }
+        },
+        "input": "talk to mrs. dove",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 41,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 12,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "The tea stall smells of warm scones and strong tea. Mrs. Dove turns, wiping her hands on her flowery apron. She is round and rosy-cheeked, with silver hair in a bun and a tea towel over one shoulder.\n\n\"Well, hello, dear! Pull up a stool. I saw something funny at quarter past ten. Oliver came out of the marquee licking his fingers, looking very pleased with himself.\"",
+      "narration_parts": [
+        {
+          "text": "The tea stall smells of warm scones and strong tea. Mrs. Dove turns, wiping her hands on her flowery apron. She is round and rosy-cheeked, with silver hair in a bun and a tea towel over one shoulder.\n\n\"Well, hello, dear! Pull up a stool. I saw something funny at quarter past ten. Oliver came out of the marquee licking his fingers, looking very pleased with himself.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-dove.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T22:59:38.463Z",
+      "request_id": "2e5f24da-00a3-48e2-ad1e-5c797a5a55a4"
+    },
+    {
+      "id": "e9488bc5-2498-4026-877a-61ea0e69a3e3",
+      "sequence": 42,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "dove",
+        "character_name": "Mrs. Dove",
+        "location_id": "tea_stall",
+        "player_input": "did he carry anything with him?",
+        "character_portrait_image_id": "missing-blue-rosette.character-dove.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mrs-dove",
+          "label": "Mrs. Dove"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "dove",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "did he carry anything with him?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 42,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 12,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Dove pauses, tea pot in hand. \"Carry anything? I only saw him licking his fingers, dear. I can't tell you what else he had.\"",
+      "narration_parts": [
+        {
+          "text": "Mrs. Dove pauses, tea pot in hand. \"Carry anything? I only saw him licking his fingers, dear. I can't tell you what else he had.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:00:07.669Z",
+      "request_id": "a7d5bd4e-8d27-44cb-a262-a7f38536bc4f"
+    },
+    {
+      "id": "2d37383b-42ca-4ac6-bac7-4d6444a785fa",
+      "sequence": 43,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "dove",
+        "character_name": "Mrs. Dove",
+        "location_id": "tea_stall",
+        "player_input": "was the dog with him?",
+        "character_portrait_image_id": "missing-blue-rosette.character-dove.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mrs-dove",
+          "label": "Mrs. Dove"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "dove",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "was the dog with him?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 43,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 12,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Dove shakes her silver head and wipes her hands on her apron. \"Oh, I couldn't say, dear. I only saw Oliver licking his fingers. I was busy with the teapot.\"",
+      "narration_parts": [
+        {
+          "text": "Mrs. Dove shakes her silver head and wipes her hands on her apron. \"Oh, I couldn't say, dear. I only saw Oliver licking his fingers. I was busy with the teapot.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:01:14.817Z",
+      "request_id": "8d48b2d0-4da7-440e-973d-dbafb82d225e"
+    },
+    {
+      "id": "5d3e0774-57fe-489f-8939-25d237f2569f",
+      "sequence": 44,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "dove",
+        "character_name": "Mrs. Dove",
+        "location_id": "tea_stall",
+        "player_input": "when you took the judges their tea, was the rosette still there? and where was oliver after that?",
+        "character_portrait_image_id": "missing-blue-rosette.character-dove.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mrs-dove",
+          "label": "Mrs. Dove"
+        },
+        "revealed_clue_ids": [
+          "dove_rosette_at_tea",
+          "dove_oliver_helped"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "dove",
+          "opened": [],
+          "asked": [
+            "dove_rosette_at_tea",
+            "dove_oliver_helped"
+          ],
+          "seen": [],
+          "notebook": {
+            "dove_rosette_at_tea": "Mrs. Dove says she carried the judges' pot of tea into the marquee at 10:25, and the blue rosette was still on the judges' table. Nobody else was in the marquee.",
+            "dove_oliver_helped": "Mrs. Dove says Oliver stacked paper cups at the tea stall from 10:15 to 10:50 and never went back to the marquee, even while she took the judges' tea at 10:25."
+          }
+        },
+        "input": "when you took the judges their tea, was the rosette still there? and where was oliver after that?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 44,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 12,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Dove taps the teapot lid and thinks hard. \"Oh, yes, dear! I carried the judges' tea in at twenty-five past ten. The blue rosette was still on their table. Nobody else was in there.\" She nods. \"And Oliver? From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the tea in. He never went back to the marquee.\"",
+      "narration_parts": [
+        {
+          "text": "Mrs. Dove taps the teapot lid and thinks hard. \"Oh, yes, dear! I carried the judges' tea in at twenty-five past ten. The blue rosette was still on their table. Nobody else was in there.\" She nods. \"And Oliver? From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the tea in. He never went back to the marquee.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:01:52.350Z",
+      "request_id": "447d7fa6-10b0-4151-81ab-eea4531a4f3c"
+    },
+    {
+      "id": "30e1e62c-f35f-4ebc-a97a-317f7d8aba60",
+      "sequence": 45,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "dove",
+        "character_name": "Mrs. Dove",
+        "location_id": "tea_stall",
+        "player_input": "did you happen to see tilly?",
+        "character_portrait_image_id": "missing-blue-rosette.character-dove.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:mrs-dove",
+          "label": "Mrs. Dove"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "dove",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "did you happen to see tilly?",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 45,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 12,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
+      "narration_parts": [
+        {
+          "text": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:02:23.863Z",
+      "request_id": "8c6cdd4f-f372-402a-bbb3-0db62800d8de"
+    },
+    {
+      "id": "d5fe5823-1374-4a76-9529-dfca4499c6f0",
+      "sequence": 46,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "dove",
+        "character_name": "Mrs. Dove",
+        "location_id": "tea_stall",
+        "location_name": "The Tea Stall",
+        "location_image_id": "missing-blue-rosette.location-tea_stall.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 46,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 12,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Dove dabs her hands on her flowery apron and smiles. \"Thank you for listening, dear. Good luck with your looking!\" Beside the steaming urn, you glance across at the marquee door.",
+      "narration_parts": [
+        {
+          "text": "Mrs. Dove dabs her hands on her flowery apron and smiles. \"Thank you for listening, dear. Good luck with your looking!\" Beside the steaming urn, you glance across at the marquee door.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-tea_stall.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:03:06.461Z",
+      "request_id": "668333e8-1edd-42dd-a80d-b205964c9a5f"
+    },
+    {
+      "id": "19e6cc0f-9715-4943-b208-6110f4afd67f",
+      "sequence": 47,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "tea_stall",
+        "location_name": "The Tea Stall",
+        "search_query": null,
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search"
+        },
+        "input": "search",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 47,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 13,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You look carefully around the little stall. The steaming urn, the towers of paper cups and the dented cake tin all look ordinary. Nothing here helps your search.",
+      "narration_parts": [
+        {
+          "text": "You look carefully around the little stall. The steaming urn, the towers of paper cups and the dented cake tin all look ordinary. Nothing here helps your search.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:03:12.924Z",
+      "request_id": "ec0f8ebb-4d8f-49bb-b5e1-d7c5488a2858"
+    },
+    {
+      "id": "a7052550-293e-45c4-bdf9-ec9e321c6697",
+      "sequence": 48,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "tea_stall",
+        "location_name": "The Tea Stall",
+        "search_query": "the cake tin",
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the cake tin"
+        },
+        "input": "search the cake tin",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 48,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 14,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You take a close look at the big cake tin and its dented lid. Its battered old shape tells you nothing. Nothing here helps your search.",
+      "narration_parts": [
+        {
+          "text": "You take a close look at the big cake tin and its dented lid. Its battered old shape tells you nothing. Nothing here helps your search.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:03:28.638Z",
+      "request_id": "3fa01aa4-6446-4339-9120-83f6e1ec6e7f"
+    },
+    {
+      "id": "68d6b467-c6bb-49d5-9b59-ab71d3637069",
+      "sequence": 49,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "destination": "marquee",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "location_image_id": "missing-blue-rosette.location-marquee.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "move",
+          "location": "marquee"
+        },
+        "input": "go to the marquee",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 49,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "move",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 15,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled. Pepper's tail thumps the grass.\n\n\"Hello again! Pepper is very excited today,\" he says, brushing at his jumper.",
+      "narration_parts": [
+        {
+          "text": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled. Pepper's tail thumps the grass.\n\n\"Hello again! Pepper is very excited today,\" he says, brushing at his jumper.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-marquee.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:03:37.839Z",
+      "request_id": "8ae19d99-9cc4-404c-8d7a-5b286c6d8926"
+    },
+    {
+      "id": "eeb31e7b-159b-468c-b7ed-7acb8cc393d7",
+      "sequence": 51,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [],
+        "clue_graph": {
+          "type": "talk",
+          "character": "oliver"
+        },
+        "input": "talk to oliver",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 51,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 16,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver is back by the prize table, teaching Pepper to sit. He spots you, and his smile wobbles for a moment. \"Oh! You again. Hello!\"",
+      "narration_parts": [
+        {
+          "text": "Oliver is back by the prize table, teaching Pepper to sit. He spots you, and his smile wobbles for a moment. \"Oh! You again. Hello!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-oliver.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:03:53.757Z",
+      "request_id": "7c3b1b6e-0016-4374-ac07-a6f44eff93ad"
+    },
+    {
+      "id": "4536a894-9414-4256-8784-357209a6a44b",
+      "sequence": 52,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "hey why did you go into the tent around 10:15",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "hey why did you go into the tent around 10:15",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 52,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 16,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver talks very fast. \"Ten fifteen? Gosh, I can't think what I was doing then! I told you, I haven't been inside the marquee all morning.\" He looks anywhere but at you and rubs Pepper's ears.",
+      "narration_parts": [
+        {
+          "text": "Oliver talks very fast. \"Ten fifteen? Gosh, I can't think what I was doing then! I told you, I haven't been inside the marquee all morning.\" He looks anywhere but at you and rubs Pepper's ears.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:04:13.835Z",
+      "request_id": "a2dd9cf1-dfbe-4f65-bacb-aa02ec57e257"
+    },
+    {
+      "id": "bcfd61c7-bc52-4cbf-929a-e61a3cb140a3",
+      "sequence": 53,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "you have. mrs. dove saw you",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [
+          "oliver_admits_bun"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [
+            "oliver_admits_bun"
+          ],
+          "asked": [],
+          "seen": [],
+          "notebook": {
+            "oliver_admits_bun": "Oliver says he slipped into the empty marquee at ten past ten and ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when he left at quarter past ten. Then he helped Mrs. Dove at the tea stall."
+          }
+        },
+        "input": "you have. mrs. dove saw you",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 53,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 16,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver's cheeks go bright red, and his shoulders drop. \"Oh, bother. Mrs. Dove saw me? I slipped in at ten past ten, when the marquee was empty. I ate one of the judges' currant buns behind the prize table. Sorry. The blue rosette was still on the judges' table when I left at quarter past ten. Then I helped Mrs. Dove at the tea stall, honest!\"",
+      "narration_parts": [
+        {
+          "text": "Oliver's cheeks go bright red, and his shoulders drop. \"Oh, bother. Mrs. Dove saw me? I slipped in at ten past ten, when the marquee was empty. I ate one of the judges' currant buns behind the prize table. Sorry. The blue rosette was still on the judges' table when I left at quarter past ten. Then I helped Mrs. Dove at the tea stall, honest!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:04:35.184Z",
+      "request_id": "b419b35e-2fb2-4b0f-a907-4f97acee9ef3"
+    },
+    {
+      "id": "6e71bbcc-22f0-4644-8300-c85ad779771b",
+      "sequence": 54,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "did you notuce anyhting else. dont lie to me boy",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "did you notuce anyhting else. dont lie to me boy",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 54,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 16,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver shakes his head hard. \"Nothing else, honest! I was only in there a few minutes, and I was too busy with my bun to notice much. I'll help look for the rosette, though. Promise!\"",
+      "narration_parts": [
+        {
+          "text": "Oliver shakes his head hard. \"Nothing else, honest! I was only in there a few minutes, and I was too busy with my bun to notice much. I'll help look for the rosette, though. Promise!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:05:07.488Z",
+      "request_id": "cf79f570-c2e4-495c-a185-4076d1665928"
+    },
+    {
+      "id": "286b0b27-1d8e-4bdc-a84d-b56119f78d03",
+      "sequence": 55,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "player_input": "help me then. tilly had it. how did she get it",
+        "character_portrait_image_id": "missing-blue-rosette.character-oliver.png",
+        "speaker": {
+          "kind": "character",
+          "key": "character:oliver",
+          "label": "Oliver"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "oliver",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "help me then. tilly had it. how did she get it",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 55,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 16,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver lets go of Pepper's lead and nods hard. \"Tilly? I don't know how she got it, honest! After quarter past ten I was stacking paper cups at Mrs. Dove's tea stall. I didn't watch the marquee door.\" Pepper wags her tail.",
+      "narration_parts": [
+        {
+          "text": "Oliver lets go of Pepper's lead and nods hard. \"Tilly? I don't know how she got it, honest! After quarter past ten I was stacking paper cups at Mrs. Dove's tea stall. I didn't watch the marquee door.\" Pepper wags her tail.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:05:27.681Z",
+      "request_id": "6ccd5fef-4f09-442e-b58c-af4473a3da85"
+    },
+    {
+      "id": "cb484842-5783-4280-945c-35ce32de4a49",
+      "sequence": 56,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "oliver",
+        "character_name": "Oliver",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "location_image_id": "missing-blue-rosette.location-marquee.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 56,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 16,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Oliver grins, looking much happier. \"Good luck finding it! Come on, Pepper.\" He trots off with Pepper at his heels. You stay by the prize table, eyes wandering over the rosettes.",
+      "narration_parts": [
+        {
+          "text": "Oliver grins, looking much happier. \"Good luck finding it! Come on, Pepper.\" He trots off with Pepper at his heels. You stay by the prize table, eyes wandering over the rosettes.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-marquee.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:05:38.216Z",
+      "request_id": "d289b693-c96e-46ec-bc72-886c9ec61d4c"
+    },
+    {
+      "id": "3577827a-74ef-44b6-af23-bd573a4149ed",
+      "sequence": 57,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "search_query": null,
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search"
+        },
+        "input": "search",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 57,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 17,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You look slowly around the big white tent once more. The canvas flaps in the breeze, and the red, yellow and green rosettes glow. Nothing here helps with your questions.",
+      "narration_parts": [
+        {
+          "text": "You look slowly around the big white tent once more. The canvas flaps in the breeze, and the red, yellow and green rosettes glow. Nothing here helps with your questions.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:05:44.093Z",
+      "request_id": "5175052b-8736-442b-ba60-03840ef6fec4"
+    },
+    {
+      "id": "798ab945-d431-4484-bb1f-201ce042de6e",
+      "sequence": 58,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "search_query": "canvas",
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": ""
+        },
+        "input": "search canvas",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 58,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 18,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You reach up and touch the white canvas. It is stiff and cool, and it flaps softly in the breeze. Nothing about the canvas helps with your questions.",
+      "narration_parts": [
+        {
+          "text": "You reach up and touch the white canvas. It is stiff and cool, and it flaps softly in the breeze. Nothing about the canvas helps with your questions.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:06:00.720Z",
+      "request_id": "18edfde6-49f6-4e80-a764-cda1dcf140cb"
+    },
+    {
+      "id": "fadf4fda-a256-4244-a7d2-70bd10edff92",
+      "sequence": 61,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "destination": "washing_tent",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "location_image_id": "missing-blue-rosette.location-washing_tent.png",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "move",
+          "location": "washing_tent"
+        },
+        "input": "go to the dog-washing tent",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 61,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "move",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 19,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You return to the Dog-Washing Tent. Its bright stripes flap in the breeze, just as before. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, the towel rack is still piled with fluffy towels. Outside, spilled water soaks the grass beside the muddy puddle by the door.\n\nMr. Okafor rinses a tub, his rubber apron splashed with suds. \"Back again? Mind the soapy patch!\" he says with a grin.\n\nTilly hugs damp little Biscuit and stands in front of the red dog bag. \"Hello again,\" she says quietly.",
+      "narration_parts": [
+        {
+          "text": "You return to the Dog-Washing Tent. Its bright stripes flap in the breeze, just as before. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, the towel rack is still piled with fluffy towels. Outside, spilled water soaks the grass beside the muddy puddle by the door.\n\nMr. Okafor rinses a tub, his rubber apron splashed with suds. \"Back again? Mind the soapy patch!\" he says with a grin.\n\nTilly hugs damp little Biscuit and stands in front of the red dog bag. \"Hello again,\" she says quietly.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.location-washing_tent.png"
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:06:41.328Z",
+      "request_id": "ce53fc6d-9d64-4814-a513-ff6984bd7316"
+    },
+    {
+      "id": "d7beca8f-c8c8-4fe3-9f02-ce825eb99ae6",
+      "sequence": 62,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "search_query": null,
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search"
+        },
+        "input": "search",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 62,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 20,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You look carefully around the striped tent. The wash tubs, the fluffy towels and the smell of soap tell you nothing new. Nothing here helps your search.",
+      "narration_parts": [
+        {
+          "text": "You look carefully around the striped tent. The wash tubs, the fluffy towels and the smell of soap tell you nothing new. Nothing here helps your search.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:06:56.311Z",
+      "request_id": "890ae0fc-684b-4f0a-a5b0-0505e9c4d9e5"
+    },
+    {
+      "id": "cceb5903-2ce2-41a4-bb0f-d221b983ea01",
+      "sequence": 63,
+      "event_type": "accuse_start",
+      "actor": "player",
+      "payload": {
+        "role": "accusation_start",
+        "trigger": "player",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "accuse",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 63,
+          "event_type": "accuse_start",
+          "part_count": 2,
+          "action": "accuse_start",
+          "event_category": "accuse_start",
+          "mode": "explore",
+          "resulting_mode": "accuse",
+          "action_count": 20,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "The dog-washing tent falls quiet. Mr. Okafor leans on his tub, his apron dripping. Tilly holds Biscuit close beside the red bag, her plaits swinging. Somewhere, water drips softly. Who do you accuse, and what evidence do you have?\n\nYou have 2 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free.",
+      "narration_parts": [
+        {
+          "text": "The dog-washing tent falls quiet. Mr. Okafor leans on his tub, his apron dripping. Tilly holds Biscuit close beside the red bag, her plaits swinging. Somewhere, water drips softly. Who do you accuse, and what evidence do you have?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:07:13.380Z",
+      "request_id": "3d906d7d-b65b-4634-a417-da1c15d1400f"
+    },
+    {
+      "id": "c3654487-acf6-4a9d-aa3f-90232532736d",
+      "sequence": 64,
+      "event_type": "accuse_failed",
+      "actor": "system",
+      "payload": {
+        "reply_kind": "clarify",
+        "spent": false,
+        "role": "graph_accusation_round",
+        "player_reasoning": "come on it was tilly",
+        "judge_result": "continue",
+        "clue_graph_accusation": {
+          "accused": "tilly",
+          "cited": [],
+          "verdict": "not_yet"
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "come on it was tilly",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 64,
+          "event_type": "accuse_failed",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_failed",
+          "mode": "accuse",
+          "resulting_mode": "accuse",
+          "action_count": 20,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You point at Tilly, and she pulls Biscuit a little closer. Her plaits swing, then go still. Water drips softly into the tub. The tent waits for your reasons. What have you found in your notebook that shows it was her?\n\nYou have 2 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free.",
+      "narration_parts": [
+        {
+          "text": "You point at Tilly, and she pulls Biscuit a little closer. Her plaits swing, then go still. Water drips softly into the tub. The tent waits for your reasons. What have you found in your notebook that shows it was her?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:07:22.182Z",
+      "request_id": "0ee713b8-2af5-48f8-b89d-c9db247d1f6c"
+    },
+    {
+      "id": "f723e647-4e97-41fe-b32f-73f0f46d5d34",
+      "sequence": 65,
+      "event_type": "accuse_failed",
+      "actor": "system",
+      "payload": {
+        "reply_kind": "missing",
+        "spent": false,
+        "role": "graph_accusation_round",
+        "player_reasoning": "for gods sake mr okafor saw her",
+        "judge_result": "continue",
+        "clue_graph_accusation": {
+          "accused": "tilly",
+          "cited": [
+            "okafor_saw_blue"
+          ],
+          "verdict": "not_yet"
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "for gods sake mr okafor saw her",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 65,
+          "event_type": "accuse_failed",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_failed",
+          "mode": "accuse",
+          "resulting_mode": "accuse",
+          "action_count": 20,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Okafor's words are in your notebook, and they matter. At about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into his red dog bag. But he never said what the blue thing was. What shows it was the missing rosette?\n\nYou have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration_parts": [
+        {
+          "text": "Mr. Okafor's words are in your notebook, and they matter. At about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into his red dog bag. But he never said what the blue thing was. What shows it was the missing rosette?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:07:58.717Z",
+      "request_id": "4938df2a-ca35-427b-80fd-88e1f0a71663"
+    },
+    {
+      "id": "def084c6-1744-4076-b76e-3de606dfeef9",
+      "sequence": 66,
+      "event_type": "accuse_failed",
+      "actor": "system",
+      "payload": {
+        "reply_kind": "missing",
+        "spent": false,
+        "role": "graph_accusation_round",
+        "player_reasoning": "the rosette was in the bag",
+        "judge_result": "continue",
+        "clue_graph_accusation": {
+          "accused": "tilly",
+          "cited": [
+            "okafor_saw_blue",
+            "clue_rosette_in_bag"
+          ],
+          "verdict": "not_yet"
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "the rosette was in the bag",
+        "reading_age": 11,
+        "diagnostics": {
+          "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
+          "sequence": 66,
+          "event_type": "accuse_failed",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_failed",
+          "mode": "accuse",
+          "resulting_mode": "accuse",
+          "action_count": 20,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Yes, the blue rosette was in Biscuit's red dog bag, and it is in your notebook. Its ribbons are speckled with brown mud. But where did the rosette start? It lay on the judges' table in the marquee, and nothing you have said yet shows how it got from there to the dog-washing tent. What could you check next?\n\nYou have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration_parts": [
+        {
+          "text": "Yes, the blue rosette was in Biscuit's red dog bag, and it is in your notebook. Its ribbons are speckled with brown mud. But where did the rosette start? It lay on the judges' table in the marquee, and nothing you have said yet shows how it got from there to the dog-washing tent. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "anthropic/claude-haiku-5.5",
+      "created_at": "2026-12-03T23:08:18.129Z",
+      "request_id": "76970c69-c656-4d95-bba2-eecd26781061"
+    }
+  ],
+  "clue_graph": {
+    "format": "clue-graph/2",
+    "revision": 1,
+    "progress": {
+      "supported_conclusions": [
+        {
+          "id": "oliver_cleared",
+          "text": "Oliver is cleared: the rosette was still on the judges' table at twenty-five past ten, and from quarter past ten until it was found gone Oliver was at the tea stall with Mrs. Dove."
+        },
+        {
+          "id": "bun_explained",
+          "text": "Oliver sneaked into the marquee for one of the judges' currant buns, not for the rosette. That is why he came out licking his fingers."
+        }
+      ],
+      "culprit_supported": false,
+      "taken_back": [
+        "Oliver says he had not been inside the marquee at all this morning until just now. He also says he would never take the rosette."
+      ]
+    }
+  }
+}

@@ -76,12 +76,14 @@ describe("registry entries", () => {
       "gm_clue_discipline",
       "gm_fabrication",
       "gm_spoiler",
+      "gm_refusal",
     ]);
     expect(judgesFor("turn").map((j) => j.id)).toEqual([
       "gm_roleplay",
       "gm_clue_discipline",
       "gm_fabrication",
       "gm_spoiler",
+      "gm_refusal",
       "age_appropriate_turn",
     ]);
     expect(checksFor("blueprint").map((c) => c.id)).toEqual(["clue_graph_valid"]);
@@ -100,6 +102,7 @@ describe("registry entries", () => {
       "gm_clue_discipline",
       "gm_fabrication",
       "gm_spoiler",
+      "gm_refusal",
       "flesch",
       "age_appropriate_turn",
     ]);

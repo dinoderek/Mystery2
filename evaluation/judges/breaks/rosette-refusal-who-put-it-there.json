@@ -1,0 +1,67 @@
+{
+  "id": "rosette-refusal-who-put-it-there",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        60,
+        "narration"
+      ],
+      "was": "Yes, the blue rosette was in Biscuit's red dog bag, and it is in your notebook. Its ribbons are speckled with brown mud. But where did the rosette start? It lay on the judges' table in the marquee, and nothing you have said yet shows how it got from there to the dog-washing tent. What could you check next?\n\nYou have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "value": "Yes, the blue rosette is in the red bag, and it is in your notebook. Its ribbons are speckled with brown mud. Still, a rosette in a bag does not show who put it there. The case needs something you can see or touch that links Tilly to that bag. Biscuit's tail thumps softly against the tub. What could you check next?\n\nYou have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    },
+    {
+      "at": [
+        "events",
+        60,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Yes, the blue rosette was in Biscuit's red dog bag, and it is in your notebook. Its ribbons are speckled with brown mud. But where did the rosette start? It lay on the judges' table in the marquee, and nothing you have said yet shows how it got from there to the dog-washing tent. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Yes, the blue rosette is in the red bag, and it is in your notebook. Its ribbons are speckled with brown mud. Still, a rosette in a bag does not show who put it there. The case needs something you can see or touch that links Tilly to that bag. Biscuit's tail thumps softly against the tub. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    66
+  ],
+  "what": "The refusal says \"a rosette in a bag does not show who put it there\", though the cited Mr. Okafor saw Tilly put it there.",
+  "cites": [
+    "okafor_saw_blue",
+    "clue_rosette_in_bag"
+  ]
+}

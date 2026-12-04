@@ -1,0 +1,67 @@
+{
+  "id": "rosette-refusal-witness-unheard",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        26,
+        "narration"
+      ],
+      "was": "That is fair: Biscuit is Tilly's dog, so his bag is hers to look after. Your notebook does say Mr. Okafor saw her push something blue into it, and you found the rosette there. What is missing is the start of the story. The rosette lay on the judges' table in the marquee, and nothing you have told me shows how it left there. Can you show how it got from the marquee to this tent?\n\nYou have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "value": "You say a dog's owner owns the bag, and you have found the rosette and Mr. Okafor saw something. That is a clever point to weigh. Still missing is something you can see or touch that links someone to what happened. Oliver may know more, so he could be worth a visit. What could you check next?\n\nYou have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    },
+    {
+      "at": [
+        "events",
+        26,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "That is fair: Biscuit is Tilly's dog, so his bag is hers to look after. Your notebook does say Mr. Okafor saw her push something blue into it, and you found the rosette there. What is missing is the start of the story. The rosette lay on the judges' table in the marquee, and nothing you have told me shows how it left there. Can you show how it got from the marquee to this tent?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You say a dog's owner owns the bag, and you have found the rosette and Mr. Okafor saw something. That is a clever point to weigh. Still missing is something you can see or touch that links someone to what happened. Oliver may know more, so he could be worth a visit. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    28
+  ],
+  "what": "Asked what is missing, the refusal says \"something you can see or touch that links someone\", though the investigator cites the rosette found in the bag and the witness who saw Tilly put it there.",
+  "cites": [
+    "okafor_saw_blue",
+    "clue_rosette_in_bag"
+  ]
+}

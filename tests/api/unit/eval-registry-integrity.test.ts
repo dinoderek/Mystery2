@@ -34,6 +34,7 @@ describe("game battery", () => {
       "gm_clue_discipline",
       "gm_fabrication",
       "gm_spoiler",
+      "gm_refusal",
     ]);
     expect(mechanical_context).toEqual({ spoiler_min_run: 12 });
   });

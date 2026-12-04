@@ -59,7 +59,7 @@ const CASE_JUDGES = [
   "cg_character_knowledge",
   "cg_step_sense",
 ];
-const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler"];
+const GM_JUDGES = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler", "gm_refusal"];
 const PERSONAS = listPersonas() as string[];
 
 const PROMPT_IDS = [

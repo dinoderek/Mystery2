@@ -134,8 +134,8 @@ export function buildJudgeUserMessage(judgeId: string, turn: StoredTurn, bluepri
 
 /**
  * The role an accusation's narration was worded in, as the turn saved it: a
- * clue-graph accusation is reported in one role and worded in another
- * (`graph_accusation_round` or `graph_ending`), and the judge reads the wording.
+ * clue-graph accusation line is the judge's (`graph_judge`), or ends in the
+ * closing scene (`graph_ending`), and the judge reads the wording.
  * A CLI narrator's raw output names it; a played turn's saved event does.
  */
 function narratedRole(turn: StoredTurn): string | null {
@@ -147,13 +147,13 @@ function narratedRole(turn: StoredTurn): string | null {
 /**
  * Whether the turn is the closing scene: only that tells the truth. A played
  * turn's raw answer names the event it saved first; a turn replayed on a model
- * CLI holds the role's own output, ended by its resolution or by its role; a
+ * CLI holds the judge's output, ended by its result or by its role; a
  * turn taken from a stored game names its event as its action.
  */
 function isClosingScene(turn: StoredTurn, roleName: string | null): boolean {
   if (roleName === "graph_ending" || roleName === "graph_case_question") return true;
-  const raw = turn.response?.raw as { events?: Array<{ event_type?: unknown }>; accusation_resolution?: unknown } | null | undefined;
-  if (raw?.accusation_resolution === "win" || raw?.accusation_resolution === "lose") return true;
+  const raw = turn.response?.raw as { events?: Array<{ event_type?: unknown }>; judge_result?: unknown } | null | undefined;
+  if (raw?.judge_result === "win" || raw?.judge_result === "lose") return true;
   const eventType = Array.isArray(raw?.events) ? raw.events[0]?.event_type : turn.response?.action;
   return typeof eventType === "string" && CLOSING_SCENE_EVENT_TYPES.has(eventType);
 }

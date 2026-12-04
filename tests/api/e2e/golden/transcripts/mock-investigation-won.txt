@@ -51,7 +51,9 @@ steps
   46  "back"  mode=explore actions=9
   47  "search the laundry basket"  mode=explore actions=10 clues=clue_apron
   48  "accuse"  mode=accuse actions=10
-  49  "I think it was Alice, because of the empty cookie jar."  mode=ended actions=10 result=win
+  49  "I think it was Alice, because of the empty cookie jar."  mode=accuse actions=10
+  50  "Nobody else could have."  mode=accuse actions=10
+  51  "Alice did it: the score sheet shows Bob was playing the board game all through noon."  mode=ended actions=10 result=win
 
 pages
   page 0 opening "Mock Case"
@@ -155,16 +157,23 @@ pages
     step 44 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
     step 44 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
     step 45 | You (investigator): "Maybe it was Bob?"
-    step 45 | Narrator (narrator): "[Mock] Not proven yet. These clues conflict with that case: [Mock] The board game's score sheet shows a move written in Bob's handwriting every five minutes from half past eleven to half past twelve. What could you check next?"
-    step 45 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 45 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 45 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
     step 46 | You (investigator): "back"
-    step 46 | System (system): "You put the accusation aside and go back to investigating. That accusation is used up: you have 2 accusations left."
+    step 46 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
   page 13 location "Location"
     step 47 | You (investigator): "search the laundry basket"
     step 47 | Narrator (narrator): "[Mock] You search the laundry basket in Kitchen and uncover a clue: Alice's apron is balled up in the laundry basket, and its pocket is full of cookie crumbs."
   page 14 accusation "The accusation"
     step 48 | You (investigator): "accuse"
     step 48 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
-    step 48 | System (system): "You have 2 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
+    step 48 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
     step 49 | You (investigator): "I think it was Alice, because of the empty cookie jar."
-    step 49 | Narrator (narrator): "[Mock] You solved it! Alice did it. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. You could tell: [Mock] The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints. The case took 10 actions. Ask me anything about the case."
+    step 49 | Narrator (narrator): "[Mock] How was it done, and when?"
+    step 49 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
+    step 50 | You (investigator): "Nobody else could have."
+    step 50 | Narrator (narrator): "[Mock] Could anyone else have done it?"
+    step 50 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
+    step 51 | You (investigator): "Alice did it: the score sheet shows Bob was playing the board game all through noon."
+    step 51 | Narrator (narrator): "[Mock] Proven: your argument holds."
+    step 51 | Narrator (narrator): "[Mock] You solved it! Alice did it. Why: Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed. You could tell: [Mock] The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints. [Mock] The board game's score sheet shows a move written in Bob's handwriting every five minutes from half past eleven to half past twelve. [Mock] Bob says he was playing a board game in the living room all morning. The case took 10 actions. Ask me anything about the case."

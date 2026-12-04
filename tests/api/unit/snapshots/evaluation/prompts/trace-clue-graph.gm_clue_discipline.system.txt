@@ -85,9 +85,8 @@ Each turn carries:
 - `sequence`, `role_name` — the turn's position and the role that produced it.
   A judged turn is labelled by the role it ran as: `graph_talk` (a greeting or
   a line), `talk_end`, `search`, `move` or `ambience` (an arrival), `intro`,
-  `accusation_start`, `graph_accusation` (who was named),
-  `graph_accusation_round` (a failed accusation's reply), `graph_ending` (the
-  closing scene) or `graph_case_question` (a question after a win). A replayed
+  `accusation_start`, `graph_judge` (the judge's line in an open accusation),
+  `graph_ending` (the closing scene) or `graph_case_question` (a question after a win). A replayed
   interaction's context turns, and a trace turn
   saved without its graph role, are labelled by their event: `talk_start` (a
   greeting), `talk_conversation` (a line), `accusation_judge` (a reply, or the

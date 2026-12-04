@@ -309,7 +309,7 @@ describe("a mock-AI playtest on prod", () => {
     const ada = await Player.create(first.url, "Ada", 8);
     const ben = await Player.create(first.url, "Ben", 10);
     const won = await ada.startGame();
-    const wonEnd = await ada.play(won, ["search", "inspect the pantry shelf", "go to the Living Room", "search", "accuse", "I think it was Alice, because of the empty cookie jar."]);
+    const wonEnd = await ada.play(won, ["search", "inspect the pantry shelf", "go to the Living Room", "search", "accuse", "I think it was Alice, because of the empty cookie jar.", "Alice did it: the score sheet shows Bob was playing the board game all through noon."]);
     expect(wonEnd.result, "Ada's game is won").toBe("win");
     const lost = await ben.startGame();
     await ben.play(lost, ["dance", "accuse Bob took the cookies", "It was Bob"]);
@@ -334,9 +334,9 @@ describe("a mock-AI playtest on prod", () => {
     // O3: started again the same day, Ben loses; SIGTERM leaves a fresh snapshot, logs appended.
     const second = await launch();
     expect(second.output(), "O2: the second run records into the same folder").toContain(`Recording this playtest in ${bundle}`);
-    // Each accusation is heard out after four answers; the third heard out loses.
-    const heardOut = (first: string) => [first, "Bob did it", "Bob, really", "I am sure"];
-    const lostEnd = await ben.on(second.url).play(lost, ["Bob, really", "I am sure", ...heardOut("accuse It was definitely Bob"), ...heardOut("accuse Bob, I am sure")]);
+    // Naming Bob with nothing cited, each accusation is ruled not proven on its sixth line; the third loses.
+    const heardOut = (first: string) => [first, "Bob did it", "Bob, really", "I am sure", "It was him", "I just know"];
+    const lostEnd = await ben.on(second.url).play(lost, ["Bob, really", "I am sure", "It was him", "I just know", ...heardOut("accuse It was definitely Bob"), ...heardOut("accuse Bob, I am sure")]);
     expect(lostEnd.result, "Ben's game is lost").toBe("lose");
     expect(await second.stop("SIGTERM"), "O3: the launcher exits with the server's status on SIGTERM").toBe(143);
     expect(second.output(), "O3: the bundle is written on SIGTERM").toContain(`Playtest bundle: ${file("game.db")}, 0 new games`);

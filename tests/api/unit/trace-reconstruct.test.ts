@@ -20,7 +20,8 @@ type Turn = {
     mode?: string;
     graph_search_context?: { location_name?: string; visible_spots?: string[] } | null;
     graph_talk_context?: { character?: { id?: string } } | null;
-    graph_accusation_context?: { reply?: { kind?: string } } | null;
+    graph_judge_context?: { so_far?: { accused?: string | null; cited?: string[]; moves?: string[] }; must_rule?: boolean } | null;
+    graph_accusation_context?: { ending?: { outcome?: string } } | null;
     move_context?: { has_visited_before?: boolean } | null;
     shared_mystery_context?: { reading_age?: number };
   } | null;
@@ -115,7 +116,7 @@ describe("reconstructTrace", () => {
     for (const key of ["recorded_use", "revealed_off_script"]) expect(turnBySeq(replayed, 4), key).not.toHaveProperty(key);
   });
 
-  it("builds the verdict context only for an accusation turn, and never for another role", () => {
+  it("builds the closing scene's context only for an accusation turn, and never for another role", () => {
     expect(turnBySeq(turns, 9).reconstructed_context?.graph_accusation_context).toBeTruthy();
     // Spoiler safety, enforced by the real builder's assertRoleContextSafety.
     expect(turnBySeq(turns, 2).reconstructed_context?.graph_accusation_context).toBeUndefined();
@@ -138,20 +139,17 @@ describe("reconstructTrace — accusation fidelity", () => {
     expect(turnBySeq(turns, 6).player_input).toBe("No, it was Alice. Her fingerprints are on the jar.");
   });
 
-  it("words an unproven round from the engine's saved decision", () => {
-    const failed = turnBySeq(turns, 5);
-    expect(failed.role_name).toBe("graph_accusation_round");
-    expect(failed.context_error).toBeNull();
-    expect(failed.reconstructed_context?.graph_accusation_context?.reply?.kind).toBe("clarify");
-  });
-
-  it("rebuilds no context for an accusation saved before the engine decided it, and reports no error", () => {
-    const events = makeMultiStepEvents().map((event) =>
-      event.sequence === 5 ? { ...event, payload: { ...event.payload, clue_graph_accusation: undefined } } : event,
-    );
-    const failed = turnBySeq(reconstructTrace(makeRawTrace({ events })).turns, 5);
-    expect(failed.reconstructed_context).toBeNull();
-    expect(failed.context_error).toBeNull();
+  it("rebuilds the judge's context for a line from the lines before it, and the closing scene's from the saved ruling", () => {
+    const first = turnBySeq(turns, 5);
+    expect(first.role_name).toBe("graph_judge");
+    expect(first.context_error).toBeNull();
+    expect(first.reconstructed_context?.graph_judge_context).toMatchObject({ so_far: { accused: null, cited: [], moves: [] }, must_rule: false });
+    expect(first.reconstructed_context?.graph_accusation_context).toBeUndefined();
+    // The won line is rebuilt as the closing scene, on the clues its saved ruling cited; no model is asked.
+    const won = turnBySeq(turns, 6);
+    expect(won.role_name).toBe("graph_ending");
+    expect(won.reconstructed_context?.graph_judge_context).toBeUndefined();
+    expect(won.reconstructed_context?.graph_accusation_context?.ending).toMatchObject({ outcome: "win" });
   });
 
   it("keeps the accusation open after an unproven round, and folds one that closed it back to exploring", () => {

@@ -8,7 +8,7 @@ import {
 } from "./ai-provider-claude-cli.ts";
 import { RetriableAIError } from "./errors.ts";
 import type { GraphSearchContext, GraphTalkContext } from "./clue-graph/narrator-context.ts";
-import type { GraphAccusationContext, GraphCaseFile, GraphVerdictContext } from "./clue-graph/accusation.ts";
+import type { GraphCaseFile, GraphEndingContext, GraphJudgeContext } from "./clue-graph/accusation.ts";
 import type { NamedSpot, Rider } from "./clue-graph/talk-state.ts";
 import type { OneLinerContext } from "./role-request.ts";
 
@@ -127,63 +127,61 @@ function mockWords(text: string): Set<string> {
 }
 
 /**
- * The mock's reading of an accusation: the person named earliest in the line,
- * and the held clues the investigator cited: named by ID, or sharing two
- * telling words with the clue's line.
+ * The mock judge, deterministic so the mock suites cover every move. It reads
+ * the person named earliest in the line, else the one accused so far, and the
+ * notebook clues cited: named by id, or sharing two telling words with the
+ * clue's line. Until someone is named it asks who, and until a clue is cited
+ * why; then it probes once. Proven when the accused did it and the cited
+ * clues hold a whole sufficient argument, which it rules at once; against
+ * less it doubts once, then rules not proven. At the cap it rules at once.
  */
-function mockGraphAccusation(context: GraphAccusationContext, playerInput: string): Record<string, unknown> {
+export function mockGraphJudge(context: GraphJudgeContext, playerInput: string): Record<string, unknown> {
   const line = playerInput.toLowerCase();
   const nameWords = (name: string) => name.toLowerCase().match(/[a-z]{3,}/g)?.filter((word) => !["mrs", "miss"].includes(word)) ?? [];
-  const named = context.people
+  const people = context.case.people;
+  const named = people
     .map((person) => ({
       id: person.id,
       at: Math.min(...nameWords(person.name).map((word) => line.search(new RegExp(`\\b${word}\\b`))).filter((at) => at >= 0)),
     }))
     .filter((person) => Number.isFinite(person.at))
     .sort((a, b) => a.at - b.at);
-  const names = new Set(context.people.flatMap((person) => nameWords(person.name)));
-  const said = playerInput;
-  const saidWords = mockWords(said);
-  const cited = context.held
+  const names = new Set(people.flatMap((person) => nameWords(person.name)));
+  const saidWords = mockWords(playerInput);
+  const citedNow = context.notebook
     .filter((entry) => {
-      if (said.toLowerCase().includes(entry.id.toLowerCase())) return true;
+      if (line.includes(entry.id.toLowerCase())) return true;
       const shared = [...mockWords(entry.text)].filter((word) => saidWords.has(word) && !names.has(word) && !MOCK_PLAIN_WORDS.has(word));
       return shared.length >= 2;
     })
     .map((entry) => entry.id);
-  return { accused_character_id: named[0]?.id ?? null, cited_clue_ids: cited };
+  const accused = named[0]?.id ?? context.so_far.accused;
+  const cited = [...new Set([...context.so_far.cited, ...citedNow])];
+  const reply = (move: string, narration: string, ruling: string | null = null, hole: string | null = null) =>
+    ({ accused_character_id: accused, cited_clue_ids: cited, move, ruling, hole, narration });
+  const moves = context.so_far.moves;
+  const proven = accused === context.case.culprit &&
+    context.case.sufficient_arguments.some((argument) => argument.every((id) => cited.includes(id)));
+  const hole = "Nothing you cited shows it was this person and no one else.";
+  const rule = () => proven
+    ? reply("rule", "[Mock] Proven: your argument holds.", "proven")
+    : reply("rule", `[Mock] Not proven. ${hole}`, "not_proven", hole);
+  if (context.must_rule) return rule();
+  if (accused === null) return reply("clarify", "[Mock] Who do you accuse?");
+  if (cited.length === 0) return reply("clarify", "[Mock] What in your notebook shows it?");
+  if (!moves.includes("probe")) return reply("probe", "[Mock] How was it done, and when?");
+  // Doubt in proportion to the proof: none against a whole argument, once against less.
+  if (proven || moves.includes("doubt")) return rule();
+  return reply("doubt", "[Mock] Could anyone else have done it?");
 }
 
-/** The mock's wording of what the engine decided: the judge's answer to a round, or the closing scene: a short explanation on a win, nothing of the answer on a loss. */
-function mockGraphVerdict(context: GraphVerdictContext): string {
-  if (context.ending) {
-    const { ending } = context;
-    const took = `The case took ${ending.action_count === 1 ? "1 action" : `${ending.action_count} actions`}.`;
-    if (ending.outcome === "lose") return `[Mock] The case ends here. This time the answer got away. ${took} Try it again from New game.`;
-    const shown = context.held.filter((entry) => ending.showed_it.includes(entry.id)).map((entry) => entry.text);
-    return `[Mock] You solved it! ${ending.culprit} did it. Why: ${ending.motive} You could tell: ${shown.join(" ")} ${took} Ask me anything about the case.`;
-  }
-  const reply = context.reply;
-  if (!reply) throw new Error("Mock AI unproven round requires reply material");
-  if (reply.kind === "clarify") {
-    if (context.closing) return "[Mock] I have heard this accusation out: it stays unproven for now.";
-    return reply.need === "who"
-      ? "[Mock] Who do you accuse?"
-      : "[Mock] What in your notebook shows it?";
-  }
-  const close = context.closing
-    ? "I have heard this accusation out: it stays unproven for now."
-    : "What could you check next?";
-  if (reply.kind === "flaw") {
-    const flaw = "cleared_by" in reply
-      ? `These clues conflict with that case: ${reply.cleared_by.map((entry) => entry.text).join(" ")}`
-      : reply.retracted.map(({ statement, taken_back_by }) => `${taken_back_by} took back this statement: ${statement.text}`).join(" ");
-    return `[Mock] Not proven yet. ${flaw} ${close}`;
-  }
-  const explanation = reply.kind === "alternative"
-    ? `Those clues also fit ${reply.people.map((person) => person.name).join(" and ")}; they do not settle who did it.`
-    : `Your case needs ${reply.fact_kind}.`;
-  return `[Mock] Not proven yet. ${explanation} ${reply.lead ? `Think about this: ${reply.lead} ` : ""}${close}`;
+/** The mock's closing scene: a short explanation on a win, nothing of the answer on a loss. */
+function mockGraphEnding(context: GraphEndingContext): string {
+  const { ending } = context;
+  const took = `The case took ${ending.action_count === 1 ? "1 action" : `${ending.action_count} actions`}.`;
+  if (ending.outcome === "lose") return `[Mock] The case ends here. This time the answer got away. ${took} Try it again from New game.`;
+  const shown = context.held.filter((entry) => ending.showed_it.includes(entry.id)).map((entry) => entry.text);
+  return `[Mock] You solved it! ${ending.culprit} did it. Why: ${ending.motive} You could tell: ${shown.join(" ")} ${took} Ask me anything about the case.`;
 }
 
 /** The mock's notebook line for a clue: its wording, marked as the narrator's, so a test can tell it from the fact. */
@@ -453,16 +451,15 @@ class MockAIProvider implements AIProvider {
         if (!graphSearch) throw new Error("Mock AI graph_search requires graph_search_context");
         return mockGraphSearch(graphSearch);
       }
-      case "graph_accusation": {
-        const accusation = context.graph_accusation_context as GraphAccusationContext | undefined;
-        if (!accusation) throw new Error("Mock AI graph_accusation requires graph_accusation_context");
-        return mockGraphAccusation(accusation, readOptionalContextString(context, "player_input") ?? "");
+      case "graph_judge": {
+        const judge = context.graph_judge_context as GraphJudgeContext | undefined;
+        if (!judge) throw new Error("Mock AI graph_judge requires graph_judge_context");
+        return mockGraphJudge(judge, readOptionalContextString(context, "player_input") ?? "");
       }
-      case "graph_accusation_round":
       case "graph_ending": {
-        const verdict = context.graph_accusation_context as GraphVerdictContext | undefined;
-        if (!verdict) throw new Error(`Mock AI ${role} requires graph_accusation_context`);
-        return { narration: mockGraphVerdict(verdict) };
+        const ending = context.graph_accusation_context as GraphEndingContext | undefined;
+        if (!ending) throw new Error("Mock AI graph_ending requires graph_accusation_context");
+        return { narration: mockGraphEnding(ending) };
       }
       case "graph_case_question": {
         const file = context.graph_case_question_context as GraphCaseFile | undefined;

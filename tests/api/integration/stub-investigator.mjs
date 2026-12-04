@@ -22,8 +22,9 @@ const INPUTS = [
   "go to living room",
   "search",
   "accuse",
-  "Bob did it, he was in the living room.",
-  "accuse Alice took the cookies: the cookie crumbs and the empty cookie jar both point to her.",
+  "Bob did it, I just know it.",
+  "accuse Alice took the cookies: the empty cookie jar, and the score sheet shows Bob was playing the board game.",
+  "Nobody else could have.",
 ];
 
 const mode = process.env.STUB_INVESTIGATOR_MODE ?? "ok";

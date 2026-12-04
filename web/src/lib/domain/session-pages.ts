@@ -56,8 +56,8 @@ export const PAGE_OPENING_EVENT_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * What stays on an accusation page: the conversation with the judge, round by
- * round. Once it closes (`back`, or the round limit) the player is exploring
+ * What stays on an accusation page: the conversation with the judge, line by
+ * line. Once it closes (`back`, or a ruling) the player is exploring
  * again, so whatever they do next there opens a location page.
  */
 const ACCUSATION_PAGE_EVENT_TYPES: ReadonlySet<string> = new Set([

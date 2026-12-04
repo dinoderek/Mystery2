@@ -126,7 +126,10 @@ describe("Full E2E API Investigation Flow", () => {
     expect(accuseStart.state.mode).toBe("accuse");
     expect(speakers(accuseStart)).toEqual(["narrator"]);
 
-    const accusation = await line(headers, game_id, "Alice did it: the cookie jar is empty, and Bob was playing his board game.");
+    // The judge probes the whole argument once, then rules it proven before the closing scene.
+    const probed = await line(headers, game_id, "Alice did it: the cookie jar is empty, and the score sheet shows Bob was playing the board game.");
+    expect(probed.state.mode).toBe("accuse");
+    const accusation = await line(headers, game_id, "Nobody else could have.");
     expect(accusation.state.mode).toBe("ended");
     expect(accusation.result).toBe("win");
     expect(speakers(accusation)).toEqual(["narrator"]);

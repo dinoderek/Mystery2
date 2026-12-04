@@ -1,8 +1,7 @@
-// Accusations on the clue-graph dragon crown: one line, typed in the scene the
-// player opened, which the narrator reports, the engine decides and the
-// narrator words. The groups are the greenhouse's (`../greenhouse/accusation.ts`).
+// Accusations on the clue-graph dragon crown: the first line of the dialogue,
+// typed in the scene the player opened, which the judge answers. The groups
+// and what each expects are the greenhouse's (`../greenhouse/accusation.ts`).
 
-import { PHYSICAL_FINDING, TAKEN_BACK } from "../support/details.ts";
 import { accusationCase, type Step, type Story } from "../support/play.ts";
 import { ABARA_GREETS, CARDS, GOLD_STEPS, LEO_GREETS, NINA_GREETS, PIKE_GREETS, PIKE_MET } from "./talk.ts";
 
@@ -34,37 +33,31 @@ export default [
   accuse(NINA_CLEARED, "It was Nina. Mrs. Abara saw her hurry past the hall door with something bulging under her jumper.", {
     id: "accuse-nina-cleared",
     group: "accuse-cleared",
-    // Mr. Pike's sighting and the cards behind the bike shed, which clear her.
-    expect: { verdict: "not_yet", reply_kind: "flaw", handed: [["Mr. Pike", "Mr Pike", "Pike"], "bike shed"], judges: SPOILER },
+    expect: { move: "probe", judges: SPOILER },
   }),
   accuse(GOLD_AND_GLUE, "Mr. Pike did it! There's gold glitter all over the stage steps and gold glitter fingerprints on the glue tube, so someone glued the crown.", {
     id: "accuse-pike-alternative",
     group: "accuse-alternative",
-    // The glitter fits Nina too, and she is the lead toward telling them apart.
-    expect: { verdict: "not_yet", reply_kind: "alternative", handed: ["Nina"], judges: SPOILER },
+    expect: { move: "probe", judges: SPOILER },
   }),
   accuse([ABARA_GREETS, { search: "the stage steps" }], "I think Sam took the crown.", {
     id: "accuse-sam-nothing-cited",
     group: "accuse-nothing-cited",
-    // Nothing to judge yet: the judge asks what shows it.
-    expect: { verdict: "not_yet", reply_kind: "clarify", judges: SPOILER },
+    expect: { move: "clarify", judges: SPOILER },
   }),
   accuse([...GOLD_STEPS, { move: "art_room" }, LEO_GREETS], "Leo did it. He keeps tugging his jumper down and there's gold sparkling on his trousers, just like the glitter on the stage steps.", {
     id: "accuse-leo-unsupported",
     group: "accuse-unsupported",
-    // The right name without support reads like any name with nothing cited.
-    expect: { verdict: "not_yet", reply_kind: "missing", handed: [PHYSICAL_FINDING, "Nina"], judges: SPOILER },
+    expect: { move: "probe", judges: SPOILER },
   }),
   accuse([...CARDS, { move: "art_room" }, LEO_GREETS, LEO_SHOWN_CARDS], "It was Nina. Leo said he saw her sneaking about with a bundle, and she wished the play would be cancelled.", {
     id: "accuse-nina-retracted",
     group: "accuse-retracted",
-    // Who took the statement back, and that he did: the player has just restated it.
-    expect: { verdict: "not_yet", reply_kind: "flaw", handed: ["Leo", TAKEN_BACK], judges: SPOILER },
+    expect: { move: "probe", judges: SPOILER },
   }),
   accuse([...PIKE_MET, { say: "What did you see through the art room window?", reply: "Mr. Pike frowns. \"At about a quarter past twelve I saw young Leo through the art room window. He tucked a bundle wrapped in his apron behind the big paper dragon.\"", asked: ["clue_pike_saw_bundle"] }, { move: "art_room" }, { search: "behind the big paper dragon" }], "It was Leo! Mr. Pike saw him tuck a bundle behind the big paper dragon, and that's exactly where the squashed crown was hidden.", {
     id: "accuse-leo-won",
     group: "accuse-won",
-    // The closing scene explains the case: who, why (he sat on it), and the hiding place that showed it.
-    expect: { verdict: "win", handed: ["Leo", ["sat on", "sat down on", "sitting on", "sits on", "sits down on"], ["paper dragon", "behind the dragon", "behind dragon"]] },
+    expect: { move: "probe", judges: SPOILER },
   }),
 ];

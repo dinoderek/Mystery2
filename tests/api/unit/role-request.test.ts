@@ -87,9 +87,8 @@ function inputFor(role: RoleRequestName, readingAge = 8): any {
         location_id: "greenhouse",
         search_query: null,
       };
-    case "graph_accusation":
+    case "graph_judge":
       return { ...common, role, blueprint: graphBlueprint, session: { ...session({ mode: "accuse" }), current_location_id: "greenhouse" }, player_input: "It was Toby." };
-    case "graph_accusation_round":
     case "graph_ending":
       return {
         ...common,
@@ -97,8 +96,7 @@ function inputFor(role: RoleRequestName, readingAge = 8): any {
         blueprint: graphBlueprint,
         session: { ...session({ mode: "accuse" }), current_location_id: "greenhouse" },
         player_input: "It was Toby.",
-        verdict: role === "graph_ending" ? "lose" : "not_yet",
-        accused: "toby",
+        outcome: "lose",
         cited: [],
       };
     case "graph_case_question":
@@ -132,10 +130,9 @@ describe("role coverage", () => {
     expect(allRoleRequestNames().sort()).toEqual([
       "accusation_start",
       "ambience",
-      "graph_accusation",
-      "graph_accusation_round",
       "graph_case_question",
       "graph_ending",
+      "graph_judge",
       "graph_search",
       "graph_talk",
       "intro",
@@ -160,7 +157,7 @@ describe("role coverage", () => {
 
 const NARRATING: RoleRequestName[] = [
   "intro", "ambience", "talk_end", "accusation_start", "graph_talk", "graph_search",
-  "graph_accusation_round", "graph_ending", "graph_case_question",
+  "graph_judge", "graph_ending", "graph_case_question",
 ];
 // Narrated, but on the menu rather than in a scene: the reader's age, and no scene's style.
 const MENU: RoleRequestName[] = ["one_liner"];
@@ -192,7 +189,7 @@ describe("every assembled prompt carries the request's reading age", () => {
   it("covers every registered role in the assertions above", () => {
     // Guards the hand-written lists against a role being added to the
     // registry but not to them.
-    const asserted = new Set<string>([...NARRATING, ...MENU, "graph_accusation"]);
+    const asserted = new Set<string>([...NARRATING, ...MENU]);
     for (const role of allRoleRequestNames()) {
       expect(asserted.has(role), `role "${role}" is not asserted above`).toBe(true);
     }
@@ -256,14 +253,6 @@ describe("one case's prompts at two ages", () => {
       expect(ageless(await at(YOUNG))).toEqual(ageless(await at(OLD)));
     },
   );
-});
-
-describe("the accusation's judge", () => {
-  it("writes nothing the player reads, so its prompt carries no reading age or voice", async () => {
-    const prompt = await promptFor("graph_accusation");
-    expect(prompt).not.toMatch(/years old|Length \(guidance/);
-    expect(prompt).not.toContain("## Narration style");
-  });
 });
 
 describe("the menu's one-liners", () => {

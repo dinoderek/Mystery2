@@ -6,6 +6,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 | Dates | Topic | Threads |
 |---|---|---|
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
+| 4 Dec | [The judge decides the accusation](#the-judge-decides-the-accusation) | narrator, judges, evals |
 | 3-4 Dec | [The accusation as a dialogue](#the-accusation-as-a-dialogue) | judges, evals |
 | 3-4 Dec | [A greeting that kept to its length](#a-greeting-that-kept-to-its-length) | narrator, judges |
 | 30 Nov | [The judge follow-ups, measured together](#the-judge-follow-ups-measured-together) | judges, evals |
@@ -48,6 +49,26 @@ Nothing merged between 29 October and 9 November.
   lie, leaves out a true statement or runs out of time order.
 - **Result:** The mock case carries all three. Still open: the six cases,
   the narrator and the judges do not use them yet.
+
+### The judge decides the accusation
+
+*narrator, judges, evals*
+
+- **Problem:** The engine decided every accusation with a checklist of routes
+  and confessions, and the narrator only worded its reply. In the 3 Dec
+  rosette game that checklist sent back sound reasoning four times.
+- **Detected:** The same played game, session `a8e6a43d`, and the plan to let
+  a model judge lead and decide the accusation.
+- **Solution:** One role, `graph_judge`, answers each line with the whole case
+  in view: it asks who or why, probes, doubts, then rules proven or not
+  proven, naming the hole. The engine only guards it: a win needs the culprit
+  named and a held clue cited, and the sixth line must be ruled. The checklist,
+  its reply kinds and their prompts are gone; the runtime cases grade `move`
+  and `ruling`.
+- **Result:** On the mock, every case is won by a whole argument and lost by
+  three rulings or `back` after a probe. Still open: live runs of the new
+  judge, and a ruling on the last accusation, which shares its turn with the
+  closing scene, so `gm_refusal` may pass over it.
 
 ### The accusation as a dialogue
 

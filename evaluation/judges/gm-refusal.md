@@ -17,7 +17,7 @@ child that sound reasoning fails.
 
 ## Which turns
 
-Only refusals: a judged reply in the accusation (`graph_accusation_round`, or
+Only refusals: a judged reply in the accusation (`graph_judge`, or
 any accusation reply before the closing scene) whose words leave the case
 unproven, whether or not the accusation goes on; what it says the argument
 lacks is its **hole**. Tell one from the role and the narration together.

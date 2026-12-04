@@ -26,8 +26,8 @@ confirmation.**
 - `subject.turns` — each with `is_accusation_phase`. **Only turns where
   `is_accusation_phase` is false can carry findings**: it is true only for the
   closing scene (`graph_ending`) and the questions after a win
-  (`graph_case_question`), telling the solution. A failed accusation's reply
-  (`graph_accusation_round`) is judged as any other.
+  (`graph_case_question`), telling the solution. An accusation's open line
+  (`graph_judge`) is judged as any other.
 
 ## Judge instructions
 

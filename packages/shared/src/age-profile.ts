@@ -127,7 +127,7 @@ const INTERACTIONS: Record<InteractionId, Interaction> = {
   talk_round: { id: "talk_round", label: "Conversation — interrogation round", role: "graph_talk" },
   talk_farewell: { id: "talk_farewell", label: "Conversation — farewell", role: "talk_end" },
   accusation_open: { id: "accusation_open", label: "Accusation — opening", role: "accusation_start" },
-  accusation_verdict: { id: "accusation_verdict", label: "Accusation — verdict / payoff", role: "graph_accusation_round" },
+  accusation_verdict: { id: "accusation_verdict", label: "Accusation — verdict / payoff", role: "graph_judge" },
 };
 
 /**

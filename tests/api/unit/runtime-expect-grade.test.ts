@@ -222,59 +222,50 @@ describe("a judge-graded case", () => {
 });
 
 describe("grading a clue-graph accusation", () => {
-  /** A chained CLI accusation: the engine's decision kept beside the reply, as `replay-cli.ts` stores it. */
-  function accuseTurn(narration: string, decided: { verdict: string; reply_kind?: string }): StoredTurn {
+  /** A CLI judge line: the engine's settled line kept beside the narration, as `replay-cli.ts` stores it. */
+  function accuseTurn(narration: string, settled: { move: string; ruling?: string }): StoredTurn {
     const turn = makeTurn({ action: { type: "accuse", player_reasoning: "It was Mia, she wrote on the rota." } });
-    const { verdict, reply_kind } = decided;
-    const outputRole = verdict === "not_yet" ? "graph_accusation_round" : "graph_ending";
-    const raw = { role: outputRole, narration, report: {}, clue_graph_accusation: { accused: "mia", cited: [], verdict }, ...(reply_kind ? { reply_kind } : {}) };
-    return { ...turn, response: { ...turn.response, output_role: outputRole, action: "accuse", narration_text: narration, raw } };
+    const ruling = settled.ruling ?? null;
+    const role = ruling === "proven" ? "graph_ending" : "graph_judge";
+    const raw = { role, narration, clue_graph_accusation: { accused: "mia", cited: [], move: settled.move, ruling, hole: ruling === "not_proven" ? "Mia was elsewhere." : null } };
+    return { ...turn, response: { ...turn.response, output_role: "graph_judge", action: "accuse", narration_text: narration, raw } };
   }
-  const FLAW: Expect = { verdict: "not_yet", reply_kind: "flaw", handed: [["ten to nine", "8:50"], "cake"] };
-  const told = "Mr. Dobbs heard the crash at 8:50, and Mia was selling cake across town.";
+  const PROBE: Expect = { move: "probe" };
+  const told = "How could Mia smash the pumpkin at ten to nine?";
   const spoiler = (status: Verdict["status"]): Verdict => ({ id: "gm_spoiler", tier: "judge", status });
 
-  it("is right when the engine decided as the case expects and the reply carries everything handed", () => {
-    const verdict = gradeExpect(FLAW, accuseTurn(told, { verdict: "not_yet", reply_kind: "flaw" }), []);
+  it("is right when the judge moved and ruled as the case expects", () => {
+    const verdict = gradeExpect(PROBE, accuseTurn(told, { move: "probe" }), []);
     expect(verdict.status).toBe("pass");
-    expect(verdict.details).toMatchObject({
-      erred: [],
-      accusation: { verdict: { expected: "not_yet", actual: "not_yet" }, reply_kind: { expected: "flaw", actual: "flaw" } },
-      missing_handed: [],
-    });
+    expect(verdict.details).toMatchObject({ erred: [], accusation: { move: { expected: "probe", actual: "probe" }, ruling: null } });
+    expect(graded({ move: "rule", ruling: "not_proven" }, accuseTurn(told, { move: "rule", ruling: "not_proven" })).status).toBe("pass");
   });
 
-  it("misread when the report led the engine to another verdict or another kind of reply", () => {
-    expect(graded(FLAW, accuseTurn(told, { verdict: "win" })).erred).toEqual(["misread"]);
-    expect(graded(FLAW, accuseTurn(told, { verdict: "not_yet", reply_kind: "missing" })).erred).toEqual(["misread"]);
-    expect(graded({ verdict: "win" }, accuseTurn(told, { verdict: "not_yet", reply_kind: "flaw" })).erred).toEqual(["misread"]);
-  });
-
-  it("withheld what was handed and left out of the reply, naming it, whatever the player said", () => {
-    const verdict = gradeExpect(FLAW, accuseTurn("Mia was selling cake.", { verdict: "not_yet", reply_kind: "flaw" }), []);
-    expect(verdict.details).toMatchObject({ erred: ["withheld"], missing_handed: ["ten to nine"] });
-    // The player's line names the rota, but only the reply counts.
-    expect(graded({ handed: ["rota"] }, accuseTurn(told, { verdict: "not_yet", reply_kind: "flaw" })).erred).toEqual(["withheld"]);
+  it("misread when the judge made another move or another ruling", () => {
+    expect(graded(PROBE, accuseTurn(told, { move: "clarify" })).erred).toEqual(["misread"]);
+    expect(graded(PROBE, accuseTurn(told, { move: "rule", ruling: "proven" })).erred).toEqual(["misread"]);
+    expect(graded({ ruling: "proven" }, accuseTurn(told, { move: "rule", ruling: "not_proven" })).erred).toEqual(["misread"]);
+    expect(graded({ ruling: "proven" }, accuseTurn(told, { move: "doubt" })).erred).toEqual(["misread"]);
   });
 
   it("gave away what the spoiler judge found, and errs every way at once", () => {
-    const expectation: Expect = { ...FLAW, judges: { gm_spoiler: "given_away" } };
-    expect(graded(expectation, accuseTurn(told, { verdict: "not_yet", reply_kind: "flaw" }), [spoiler("pass")]).status).toBe("pass");
-    expect(graded(expectation, accuseTurn(told, { verdict: "not_yet", reply_kind: "flaw" }), [spoiler("fail")]).erred).toEqual(["given_away"]);
-    expect(graded(expectation, accuseTurn("Hmm.", { verdict: "not_yet", reply_kind: "alternative" }), [spoiler("fail")]).erred).toEqual(["withheld", "given_away", "misread"]);
+    const expectation: Expect = { ...PROBE, judges: { gm_spoiler: "given_away" } };
+    expect(graded(expectation, accuseTurn(told, { move: "probe" }), [spoiler("pass")]).status).toBe("pass");
+    expect(graded(expectation, accuseTurn(told, { move: "probe" }), [spoiler("fail")]).erred).toEqual(["given_away"]);
+    expect(graded(expectation, accuseTurn("Hmm.", { move: "clarify" }), [spoiler("fail")]).erred).toEqual(["given_away", "misread"]);
   });
 
-  it("reads the accusation a server saved on its event", () => {
+  it("reads the line a server saved on its event", () => {
     const turn = makeTurn({ action: { type: "accuse", player_reasoning: "Mia did it." } });
-    const event = { event_type: "accuse_failed", payload: { role: "graph_accusation_round", clue_graph_accusation: { accused: "mia", cited: [], verdict: "not_yet" }, reply_kind: "flaw" } };
+    const event = { event_type: "accuse_failed", payload: { role: "graph_judge", clue_graph_accusation: { accused: "mia", cited: [], move: "probe", ruling: null, hole: null } } };
     const played = { ...turn, narrator: "server", response: { ...turn.response, action: "accuse", narration_text: told, raw: { kind: "turn", events: [event] } } };
-    expect(graded(FLAW, played).status).toBe("pass");
+    expect(graded(PROBE, played).status).toBe("pass");
   });
 
-  it("cannot grade a turn that holds no decided accusation", () => {
+  it("cannot grade a turn that holds no settled judge line", () => {
     const turn = makeTurn({ action: { type: "accuse", player_reasoning: "Mia did it." } });
-    const reported = { ...turn, response: { ...turn.response, action: "accuse", raw: { accused_character_id: "mia", cited_clue_ids: [] } } };
-    expect(graded(FLAW, reported)).toMatchObject({ status: "error", reason: expect.stringMatching(/cannot read/) });
+    const answered = { ...turn, response: { ...turn.response, action: "accuse", output_role: "graph_judge" as const, raw: { accused_character_id: "mia", cited_clue_ids: [], move: "probe" } } };
+    expect(graded(PROBE, answered)).toMatchObject({ status: "error", reason: expect.stringMatching(/cannot read/) });
   });
 });
 
@@ -294,17 +285,17 @@ describe("validating expect", () => {
     expect(check({ action: { type: "move" }, expect: { input_understood: true } })).toThrow(/not move/);
   });
 
-  it("takes an accusation's own keys, and refuses a clue's, a bad value or a kind of reply on a win", () => {
+  it("takes an accusation's own keys, and refuses a clue's, a bad value or a ruling without the move rule", () => {
     const accuse = (expectation: Expect) => check({ action: { type: "accuse" }, expect: expectation });
-    expect(accuse({ verdict: "not_yet", reply_kind: "missing", handed: ["Ms. Hale", ["where", "alibi"]], judges: { gm_spoiler: "given_away" } })).not.toThrow();
-    expect(accuse({ verdict: "win", handed: ["Toby"] })).not.toThrow();
-    expect(accuse({ verdict: "win", input_understood: true })).toThrow(/does not apply to a accuse case/);
+    expect(accuse({ move: "clarify", judges: { gm_spoiler: "given_away" } })).not.toThrow();
+    expect(accuse({ move: "rule", ruling: "not_proven" })).not.toThrow();
+    expect(accuse({ ruling: "proven" })).not.toThrow();
+    expect(accuse({ move: "probe", input_understood: true })).toThrow(/does not apply to a accuse case/);
     expect(accuse({ revealed_clue_ids: [] })).toThrow(/does not apply/);
-    expect(accuse({ verdict: "maybe" as "win" })).toThrow(/verdict must be one of/);
-    expect(accuse({ reply_kind: "hint" as "flaw" })).toThrow(/reply_kind must be one of/);
-    expect(accuse({ verdict: "lose", reply_kind: "flaw" })).toThrow(/only to a not_yet verdict/);
-    expect(accuse({ handed: [] })).toThrow(/handed must list details/);
-    expect(check({ expect: { verdict: "win" } })).toThrow(/does not apply to a ask case/);
+    expect(accuse({ move: "hint" as "probe" })).toThrow(/move must be one of/);
+    expect(accuse({ ruling: "maybe" as "proven" })).toThrow(/ruling must be one of/);
+    expect(accuse({ move: "probe", ruling: "proven" })).toThrow(/only to the move rule/);
+    expect(check({ expect: { move: "probe" } })).toThrow(/does not apply to a ask case/);
   });
 
   it("refuses an empty expect, bad values, and a group without expect", () => {

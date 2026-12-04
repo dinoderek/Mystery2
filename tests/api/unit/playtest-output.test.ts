@@ -167,12 +167,12 @@ describe('counting accusations', () => {
 		expect(countAccusations([turn('search'), refused], null)).toEqual({ accusations_spent: 0, won_on_third_accusation: false });
 	});
 
-	it('spends nothing for rounds the conversation kept open, nor for the win', () => {
+	it('spends nothing for lines the conversation kept open, nor for the win', () => {
 		const steps = [turn('accuse_start'), withEvents([round(false)]), withEvents([round(false)]), withEvents([won])];
 		expect(countAccusations(steps, 'win')).toEqual({ accusations_spent: 0, won_on_third_accusation: false });
 	});
 
-	it('spends one for each accusation closed unproven, by back or the round limit', () => {
+	it('spends one for each accusation closed unproven, by back or a ruling', () => {
 		const back = { event_type: 'accuse_back', payload: { spent: true } };
 		const steps = [withEvents([round(false)]), withEvents([back]), turn('search'), withEvents([round(true)]), withEvents([won])];
 		expect(countAccusations(steps, 'win')).toEqual({ accusations_spent: 2, won_on_third_accusation: true });

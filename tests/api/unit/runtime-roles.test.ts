@@ -223,8 +223,8 @@ describe("ACTIONS local-replay mapping", () => {
       blueprint,
       [{ event_type: "accuse_failed" }] as never,
     );
-    // A clue-graph accusation's one judgement is the report of who was named and what was cited.
-    expect(judge.role).toBe("graph_accusation");
+    // A line of the accusation is the judge's to answer.
+    expect(judge.role).toBe("graph_judge");
     expect(judge.player_input).toBe("It was Ann");
     expect(judge).not.toHaveProperty("last_accusation");
   });

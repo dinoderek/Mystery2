@@ -58,6 +58,7 @@ const WIN = [
   "accuse",
   "It was Toby.",
   "accuse Toby did it: his welly prints are in the pumpkin.",
+  "He did it: there was a big thud and smashing glass at ten to nine, while the carrot cake was sold across town at nine.",
 ];
 
 describe("a clue-graph game, extracted and judged", () => {
@@ -232,9 +233,9 @@ describe("the runtime harness on a clue-graph case", () => {
     expect(resolveRoleName("talk", given, { type: "talk", character_id: "toby" }, blueprint, [])).toBe("graph_talk");
     expect(resolveRoleName("ask", { ...given, mode: "talk", talk_character_id: "toby" }, { type: "ask", player_input: "Hi" }, blueprint, [])).toBe("graph_talk");
     expect(resolveRoleName("search", given, { type: "search", search_query: "the pegs" }, blueprint, [])).toBe("search");
-    // An accusation's one judgement is who was named and what was cited.
+    // A line of the accusation is the judge's to answer.
     const accusing = { ...given, mode: "accuse" };
-    expect(resolveRoleName("accuse", accusing, { type: "accuse", player_reasoning: "It was Toby." }, blueprint, [])).toBe("graph_accusation");
+    expect(resolveRoleName("accuse", accusing, { type: "accuse", player_reasoning: "It was Toby." }, blueprint, [])).toBe("graph_judge");
     expect(resolveRoleName("accuse", accusing, { type: "accuse" }, blueprint, [])).toBe("accusation_start");
   });
 

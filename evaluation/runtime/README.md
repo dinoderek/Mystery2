@@ -80,14 +80,14 @@ clue's details (spellings each): its notebook line, and the narration or the
 player's words it answers, must hold each. A tell riding on a
 statement counts with it.
 
-An accusation chains the game's steps: the narrator reports the name and
-citations, the engine decides, the narrator words the reply. `verdict`
-(`win`, `not_yet`, `lose`) and `reply_kind` (`flaw`, `alternative`, `missing`, `clarify`)
-grade the decision; the narration must hold each `handed` detail.
+An accusation line replays as the game plays it: the judge answers, the
+engine settles the answer, and a ruling that ends the case adds the closing
+scene. `move` (`clarify`, `probe`, `doubt`, `rule`) and `ruling` (`proven`,
+`not_proven`) grade it.
 
 It runs `--samples` times per narrator (default 5): `<case>__<narrator>__s<n>`.
-A wrong sample **withheld** (an expected clue, use or handed detail missing), **gave away** (one
-not expected), **misread** (an accusation: another verdict or reply kind), or was **judged** (an `either` judge failed); one that
+A wrong sample **withheld** (an expected clue or use missing), **gave away** (one
+not expected), **misread** (an accusation: another move or ruling), or was **judged** (an `either` judge failed); one that
 withheld on a case expecting a use went **unseen** or was **refused**.
 `expect.json`, also printed, holds each case's and `group`'s share
 right; `ungraded: true` keeps a case out of its group. A sample that did not run

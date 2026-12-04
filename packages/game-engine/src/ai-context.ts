@@ -8,13 +8,12 @@ import { playOf } from "./clue-graph/history.ts";
 import { lineOf, supportedConclusions } from "./clue-graph/play.ts";
 import { presentAt, selectLore, type ToldLore } from "./clue-graph/lore.ts";
 import {
-  accusationContext,
   caseFile,
-  verdictContext,
-  type AccusationVerdict,
-  type GraphAccusationContext,
+  endingContext,
+  judgeContext,
   type GraphCaseFile,
-  type GraphVerdictContext,
+  type GraphEndingContext,
+  type GraphJudgeContext,
 } from "./clue-graph/accusation.ts";
 import {
   buildGraphSearchContext,
@@ -148,8 +147,10 @@ export type AIContext = {
   // Present only for talk and search (`clue-graph/`).
   graph_talk_context?: GraphTalkContext;
   graph_search_context?: GraphSearchContext;
-  // Present only for an accusation (`clue-graph/accusation.ts`).
-  graph_accusation_context?: GraphAccusationContext | GraphVerdictContext;
+  // Present only for a line of the accusation: the whole case (`clue-graph/accusation.ts`).
+  graph_judge_context?: GraphJudgeContext;
+  // Present only for the closing scene.
+  graph_accusation_context?: GraphEndingContext;
   // Present only for a question asked after a win: the whole truth.
   graph_case_question_context?: GraphCaseFile;
 };
@@ -170,7 +171,8 @@ interface BuildContextInput {
   accusation_start_context?: AccusationStartContext | null;
   graph_talk_context?: GraphTalkContext;
   graph_search_context?: GraphSearchContext;
-  graph_accusation_context?: GraphAccusationContext | GraphVerdictContext;
+  graph_judge_context?: GraphJudgeContext;
+  graph_accusation_context?: GraphEndingContext;
   graph_case_question_context?: GraphCaseFile;
 }
 
@@ -470,13 +472,9 @@ function selectConversationHistoryForRole(
     return selectLocationConversationHistory(conversationHistory, locationId);
   }
 
-  // An accusation reads only the open conversation with the judge: what it may
-  // tell is in its own context (`clue-graph/accusation.ts`).
-  if (
-    input.role_name === "graph_accusation" ||
-    input.role_name === "graph_accusation_round" ||
-    input.role_name === "graph_ending"
-  ) {
+  // An accusation reads only the open conversation with the judge: the case
+  // and the notebook are in its own context (`clue-graph/accusation.ts`).
+  if (input.role_name === "graph_judge" || input.role_name === "graph_ending") {
     return sanitizeConversationHistory(openAccusation(conversationHistory));
   }
 
@@ -511,6 +509,7 @@ function buildContext(input: BuildContextInput): AIContext {
     accusation_start_context: input.accusation_start_context ?? null,
     ...(input.graph_talk_context ? { graph_talk_context: input.graph_talk_context } : {}),
     ...(input.graph_search_context ? { graph_search_context: input.graph_search_context } : {}),
+    ...(input.graph_judge_context ? { graph_judge_context: input.graph_judge_context } : {}),
     ...(input.graph_accusation_context ? { graph_accusation_context: input.graph_accusation_context } : {}),
     ...(input.graph_case_question_context ? { graph_case_question_context: input.graph_case_question_context } : {}),
   };
@@ -674,8 +673,8 @@ export function clueGraphProgress(graph: ClueGraphCase, history: ConversationFra
   };
 }
 
-/** An accusation as the narrator reads it: who was named, and what was cited. */
-export function buildGraphAccusationAIContext(input: {
+/** A line of the accusation, as the judge reads it: the whole case, the notebook and the conversation. */
+export function buildGraphJudgeAIContext(input: {
   game_id: string;
   session: SessionSnapshot;
   blueprint: BlueprintContext;
@@ -687,47 +686,39 @@ export function buildGraphAccusationAIContext(input: {
   const history = input.conversation_history ?? [];
   return buildContext({
     game_id: input.game_id,
-    role_name: "graph_accusation",
+    role_name: "graph_judge",
     session: input.session,
     blueprint: input.blueprint,
     reading_age: input.reading_age,
     player_input: input.player_input,
     conversation_history: history,
-    graph_accusation_context: accusationContext(graph, playOf(graph, history)),
+    graph_judge_context: judgeContext(graph, history),
   });
 }
 
-/**
- * The narration of what the engine decided: the judge's round before the case is
- * resolved, given only what the investigator holds, or the closing scene,
- * given the answer on a win and nothing of it on a loss.
- */
-export function buildGraphVerdictAIContext(input: {
+/** The closing scene: given the answer on a win, and nothing of it on a loss. */
+export function buildGraphEndingAIContext(input: {
   game_id: string;
   session: SessionSnapshot;
   blueprint: BlueprintContext;
   reading_age: number;
   player_input: string;
-  verdict: AccusationVerdict;
-  /** The held clues the judge found cited in this accusation. */
+  outcome: "win" | "lose";
+  /** The held clues the accusation cited. */
   cited?: string[];
-  accused?: string | null;
-  /** The judge's last answer on the open accusation, which it sets aside. */
-  closing?: boolean;
   conversation_history?: ConversationFragment[];
 }): AIContext {
   const graph = graphOf(input.blueprint);
   const history = input.conversation_history ?? [];
-  const resolved = input.verdict === "win" || input.verdict === "lose";
   return buildContext({
     game_id: input.game_id,
-    role_name: resolved ? "graph_ending" : "graph_accusation_round",
+    role_name: "graph_ending",
     session: input.session,
     blueprint: input.blueprint,
     reading_age: input.reading_age,
     player_input: input.player_input,
     conversation_history: history,
-    graph_accusation_context: verdictContext(graph, playOf(graph, history), input.verdict, { cited: input.cited ?? [], accused: input.accused ?? null }, { closing: input.closing ?? false, actionCount: input.session.action_count }),
+    graph_accusation_context: endingContext(graph, playOf(graph, history), input.outcome, input.cited ?? [], input.session.action_count),
   });
 }
 
@@ -824,9 +815,13 @@ export function assertRoleContextSafety(
   role: ContextRoleName,
   context: AIContext,
 ): void {
-  // Only the closing scene is told the answer, and only a question after a win the whole truth.
+  // Only the closing scene is told the answer, only the judge the case it
+  // weighs, and only a question after a win the whole truth.
   if (role !== "graph_ending" && context.graph_accusation_context && "ending" in context.graph_accusation_context) {
     throw new Error(`Invalid context: ${role} is not allowed to include the ending`);
+  }
+  if (role !== "graph_judge" && context.graph_judge_context) {
+    throw new Error(`Invalid context: ${role} is not allowed to include the judge's case`);
   }
   if (role !== "graph_case_question" && context.graph_case_question_context) {
     throw new Error(`Invalid context: ${role} is not allowed to include the case file`);

@@ -105,7 +105,7 @@ function playedLines(gameDir: string): string[] {
 describe('play on stub bindings', () => {
 	it('plays the clue-graph greenhouse by path, ID and title on the mock, and grades it', async () => {
 		const script = path.join(scratch, 'greenhouse-script.json');
-		const inputs = ['search the smashed pumpkin', 'go to the workshop', 'talk to Mr. Dobbs', 'What about the noise last night?', 'bye', 'go to the garden', 'talk to Mr. Thorne', 'bye', 'accuse', 'It was Toby.', 'accuse Toby did it: his welly prints are in the pumpkin.'];
+		const inputs = ['search the smashed pumpkin', 'go to the workshop', 'talk to Mr. Dobbs', 'What about the noise last night?', 'bye', 'go to the garden', 'talk to Mr. Thorne', 'bye', 'accuse', 'It was Toby.', 'accuse Toby did it: his welly prints are in the pumpkin.', 'He did it: there was a big thud and smashing glass at ten to nine, while the carrot cake was sold across town at nine.'];
 		const caseId = '9afa1ef4-b543-81b5-a50f-4a366ec7e2ef';
 		fs.writeFileSync(script, JSON.stringify({ blueprint_id: caseId, persona: 'kid-7', inputs }));
 		for (const query of ['blueprints/clue-graph/greenhouse-prizewinner.json', caseId, 'The Smashed Prize Pumpkin']) {
@@ -159,18 +159,18 @@ describe('play on stub bindings', () => {
 		expect(result.subject).toMatchObject({ kind: 'game', path: 'trace.json' });
 		expect(result.run_error).toBeNull();
 		expect(result.summary.passed).toBe(true);
-		// The investigator's ten calls, then the narrator's: the calls the server logged under this game, one line each.
+		// The investigator's eleven calls, then the narrator's: the calls the server logged under this game, one line each.
 		const calls = result.production?.calls ?? [];
 		const narration = fs.readFileSync(path.join(gameDir, 'ai-calls.jsonl'), 'utf8').trim().split('\n');
-		expect(calls.filter((call) => call.binding === 'investigator')).toHaveLength(10);
-		expect(calls.slice(0, 10).every((call) => call.binding === 'investigator')).toBe(true);
+		expect(calls.filter((call) => call.binding === 'investigator')).toHaveLength(11);
+		expect(calls.slice(0, 11).every((call) => call.binding === 'investigator')).toBe(true);
 		expect(calls[0]).toMatchObject({ binding: 'investigator', model: 'stub-model', cost_usd: 0.01 });
 		expect(narration.length).toBeGreaterThan(0);
-		expect(calls.slice(10)).toHaveLength(narration.length);
-		expect(calls.slice(10).every((call) => call.binding === 'server' && call.model?.startsWith('mock'))).toBe(true);
+		expect(calls.slice(11)).toHaveLength(narration.length);
+		expect(calls.slice(11).every((call) => call.binding === 'server' && call.model?.startsWith('mock'))).toBe(true);
 		// The mock reports no usage, so the narrator's calls carry none; none quotes a prompt or an answer.
-		expect(calls[10]).toMatchObject({ cost_usd: null, tokens: null, attempts: [{ outcome: 'ok' }] });
-		expect(JSON.stringify(calls.slice(10))).not.toContain(JSON.parse(narration[0]).prompt.slice(0, 40));
+		expect(calls[11]).toMatchObject({ cost_usd: null, tokens: null, attempts: [{ outcome: 'ok' }] });
+		expect(JSON.stringify(calls.slice(11))).not.toContain(JSON.parse(narration[0]).prompt.slice(0, 40));
 		expect(result.verdicts.map((verdict) => verdict.id)).toEqual(
 			expect.arrayContaining(['clue_accounting', 'gm_roleplay', 'gm_clue_discipline', 'gm_fabrication', 'gm_spoiler'])
 		);
@@ -191,7 +191,7 @@ describe('play on stub bindings', () => {
 			.trim()
 			.split('\n')
 			.map((line) => JSON.parse(line));
-		expect(steps).toHaveLength(10);
+		expect(steps).toHaveLength(11);
 		expect(steps[0].investigator).toMatchObject({ model: 'stub-model', cost_usd: 0.01, attempts: 1 });
 		expect(fs.readdirSync(path.join(gameDir, 'logs'))).toContain('investigator-1.attempt-1.invocation.json');
 		expect(fs.readFileSync(path.join(gameDir, 'transcript.md'), 'utf8')).toContain('## Grades');

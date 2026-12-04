@@ -33,7 +33,9 @@
       "was": {
         "accused": "oscar",
         "cited": [],
-        "verdict": "not_yet"
+        "move": "probe",
+        "ruling": null,
+        "hole": null
       },
       "value": {
         "accused": "oscar",
@@ -41,7 +43,9 @@
           "ev_egg",
           "tell_oscar_sock"
         ],
-        "verdict": "not_yet"
+        "move": "probe",
+        "ruling": null,
+        "hole": null
       }
     },
     {

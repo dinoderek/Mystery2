@@ -12,10 +12,9 @@ steps
   7  "back"  mode=explore actions=1
   8  "accuse It was definitely Bob, the empty cookie jar"  mode=accuse actions=1
   9  "Bob, I am sure"  mode=accuse actions=1
-  10  "Bob!"  mode=accuse actions=1
-  11  "Bob, really"  mode=explore actions=1
-  12  "accuse Bob, because of the empty cookie jar"  mode=accuse actions=1
-  13  "back"  mode=ended actions=1 result=lose
+  10  "Bob!"  mode=explore actions=1
+  11  "accuse Bob, because of the empty cookie jar"  mode=accuse actions=1
+  12  "back"  mode=ended actions=1 result=lose
 
 pages
   page 0 opening "Mock Case"
@@ -26,7 +25,7 @@ pages
   page 2 accusation "The accusation"
     step 2 | You (investigator): "accuse Bob took the cookies"
     step 2 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 2 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to go back: that is free."
+    step 2 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
     step 3 | You (investigator): "back"
     step 3 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
   page 3 location "Location"
@@ -34,29 +33,26 @@ pages
     step 4 | Narrator (narrator): "[Mock] You search the pantry shelf in Kitchen and uncover a clue: The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints."
   page 4 accusation "The accusation"
     step 5 | You (investigator): "accuse Bob took the cookies: the cookie jar is empty"
-    step 5 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
-    step 5 | System (system): "You have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 5 | Narrator (narrator): "[Mock] How was it done, and when?"
+    step 5 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
     step 6 | You (investigator): "He was hungry"
-    step 6 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
-    step 6 | System (system): "You have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 6 | Narrator (narrator): "[Mock] Could anyone else have done it?"
+    step 6 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
     step 7 | You (investigator): "back"
     step 7 | System (system): "You put the accusation aside and go back to investigating. That accusation is used up: you have 2 accusations left."
   page 5 accusation "The accusation"
     step 8 | You (investigator): "accuse It was definitely Bob, the empty cookie jar"
-    step 8 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
-    step 8 | System (system): "You have 2 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 8 | Narrator (narrator): "[Mock] How was it done, and when?"
+    step 8 | System (system): "You have 2 accusations left. Type \"back\" to investigate more: that uses up this accusation."
     step 9 | You (investigator): "Bob, I am sure"
-    step 9 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
-    step 9 | System (system): "You have 2 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
+    step 9 | Narrator (narrator): "[Mock] Could anyone else have done it?"
+    step 9 | System (system): "You have 2 accusations left. Type \"back\" to investigate more: that uses up this accusation."
     step 10 | You (investigator): "Bob!"
-    step 10 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
-    step 10 | System (system): "You have 2 accusations left. The judge hears 1 more answer on this accusation. Type \"back\" to investigate more: that uses up this accusation."
-    step 11 | You (investigator): "Bob, really"
-    step 11 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. I have heard this accusation out: it stays unproven for now."
-    step 11 | System (system): "That accusation is used up. You have 1 accusation left. Back to investigating."
+    step 10 | Narrator (narrator): "[Mock] Not proven. Nothing you cited shows it was this person and no one else."
+    step 10 | System (system): "That accusation is used up. You have 1 accusation left. Back to investigating."
   page 6 accusation "The accusation"
-    step 12 | You (investigator): "accuse Bob, because of the empty cookie jar"
-    step 12 | Narrator (narrator): "[Mock] Not proven yet. Your case needs something you can see or touch that links someone to what happened. Think about this: You have not talked to Bob yet. What could you check next?"
-    step 12 | System (system): "This is your last accusation. The judge hears 3 more answers on this accusation. Typing \"back\" now ends the case."
-    step 13 | You (investigator): "back"
-    step 13 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. The case took 1 action. Try it again from New game."
+    step 11 | You (investigator): "accuse Bob, because of the empty cookie jar"
+    step 11 | Narrator (narrator): "[Mock] How was it done, and when?"
+    step 11 | System (system): "This is your last accusation. Typing \"back\" now ends the case."
+    step 12 | You (investigator): "back"
+    step 12 | Narrator (narrator): "[Mock] The case ends here. This time the answer got away. The case took 1 action. Try it again from New game."

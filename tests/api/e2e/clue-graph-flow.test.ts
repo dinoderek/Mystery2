@@ -1,6 +1,6 @@
 // The clue-graph cases played start to finish over HTTP on the mock narrator:
-// the greenhouse to a win after the judge asks what shows it, and a question
-// about it; to a loss on three accusations heard out, which keeps the answer;
+// the greenhouse to a win after the judge asks what shows it and probes, and a
+// question about it; to a loss on three accusations heard out, which keeps the answer;
 // and past its turn budget with nothing forced; the kid-7
 // self-play loss replayed into a win, and the dragon crown to a win through a
 // retracted alibi and a hidden spot.
@@ -45,14 +45,14 @@ async function playThrough(
   return { last, clues, takenBack, narration, gameId, answers };
 }
 
-/** Four answers naming `who` and citing nothing: the judge hears one accusation out. */
-const HEARD_OUT = (who: string) => [`It was ${who}`, "Because I say so", `${who}, really`, `I am sure it was ${who}`];
+/** Six lines naming `who` and citing nothing: the judge asks why until it must rule, and rules it not proven. */
+const HEARD_OUT = (who: string) => [`It was ${who}`, "Because I say so", `${who}, really`, `I am sure it was ${who}`, "I just know", `${who}, honestly`];
 
 const greenhouse = () =>
   validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/greenhouse-prizewinner.json", "utf8")));
 
 describe("the greenhouse clue-graph case", () => {
-  it("is won on the welly prints with Mia cleared, after the judge asks what shows it, a free back and more exploring", async () => {
+  it("is won on the welly prints with Mia cleared, after the judge asks what shows it, a free back, more exploring and a probe", async () => {
     const { last, clues, answers, narration } = await playThrough("clue-graph-win", [
       "search the smashed pumpkin",
       "go to the workshop",
@@ -66,10 +66,11 @@ describe("the greenhouse clue-graph case", () => {
       "talk to Mr. Thorne",
       "bye",
       "accuse Toby did it: his welly prints are in the pumpkin.",
+      "He did it: there was a big thud and smashing glass at ten to nine, while the carrot cake was sold across town at nine.",
       "Why did Toby do it?",
     ]);
     const asked = answers[6];
-    expect(asked.kind === "turn" && asked.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { reply_kind: "clarify" } });
+    expect(asked.kind === "turn" && asked.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { clue_graph_accusation: { move: "clarify" } } });
     expect(asked.kind === "turn" && asked.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
     expect(answers[7].kind === "turn" && answers[7].state).toMatchObject({ mode: "explore", accusations_left: 3 });
     expect(clues).toEqual(expect.arrayContaining(["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"]));
@@ -90,8 +91,8 @@ describe("the greenhouse clue-graph case", () => {
       "accuse Mr. Thorne, I am sure",
       ...HEARD_OUT("Mr. Thorne").slice(1),
     ]);
-    // The scene, then four rounds an accusation: the fourth sets it aside, spent.
-    expect(answers.map((answer) => answer.kind === "turn" && answer.state.accusations_left)).toEqual([3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0]);
+    // The scene, then six lines an accusation: on the sixth the judge must rule, and rules it not proven.
+    expect(answers.map((answer) => answer.kind === "turn" && answer.state.accusations_left)).toEqual([3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 0]);
     expect(last?.kind === "turn" && last.result).toBe("lose");
     const { truth, conclusions } = greenhouse();
     for (const kept of [conclusions.culprit_toby.text, truth.motive, ...truth.timeline, "Toby"]) expect(narration).not.toContain(kept);
@@ -109,6 +110,8 @@ describe("the greenhouse clue-graph case", () => {
       ["explore", 41, 3],
       ["accuse", 41, 3],
       ["explore", 41, 3],
+      ["accuse", 41, 3],
+      ["accuse", 41, 3],
       ["accuse", 41, 3],
       ["accuse", 41, 3],
       ["accuse", 41, 3],
@@ -143,6 +146,8 @@ describe("the greenhouse clue-graph case", () => {
       "accuse",
       "It was Mr. Dobbs. He would not give me a straight answer.",
       "accuse Toby! The key was hidden in the water butt, and he kept patting his pocket.",
+      // The judge probes; the answer makes the rest of the key's argument.
+      "Toby took the key. The glass is outside, so nobody climbed in. Ms. Hale's key was on its hook, then only Toby and Mia were in the shed. The key book shows Mia had the spare. Mr. Dobbs heard the crash at ten to nine, and Mia was selling carrot cake across town at nine.",
     ]);
     expect(clues).toEqual(
       expect.arrayContaining([
@@ -158,14 +163,15 @@ describe("the greenhouse clue-graph case", () => {
     expect(clues).not.toContain("toby_confession");
     expect(last?.kind === "turn" && last.result).toBe("win");
     expect(narration).toContain(greenhouse().truth.motive);
-    // The engine decided it, on the key the player cited.
-    const decisions = readStoredEvents(gameId).flatMap((event) => {
+    // The judge ruled it, on the key the player cited: one conversation, a new name and the probe answered.
+    const lines = readStoredEvents(gameId).flatMap((event) => {
       const saved = event.payload?.clue_graph_accusation;
       return saved ? [saved] : [];
     });
-    expect(decisions).toEqual([
-      expect.objectContaining({ accused: "dobbs", verdict: "not_yet" }),
-      expect.objectContaining({ accused: "toby", verdict: "win", cited: expect.arrayContaining(["clue_key_in_water_butt"]) }),
+    expect(lines).toEqual([
+      expect.objectContaining({ accused: "dobbs", move: "clarify" }),
+      expect.objectContaining({ accused: "toby", move: "probe" }),
+      expect.objectContaining({ accused: "toby", move: "rule", ruling: "proven", cited: expect.arrayContaining(["clue_key_in_water_butt"]) }),
     ]);
   });
 });
@@ -192,6 +198,7 @@ describe("the dragon-crown clue-graph case", () => {
         "accuse",
         "It was Leo.",
         "accuse Leo did it: Mr. Pike saw him hide the crown behind the dragon, and it is there.",
+        "Nobody else could have.",
       ],
       "dragon-crown",
     );

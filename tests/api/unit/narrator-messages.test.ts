@@ -46,7 +46,7 @@ describe("captured live and replay messages", () => {
           role, blueprint, game_id: "case",
           session: { mode: "accuse", current_location_id: location, current_talk_character_id: character, action_count: 3 },
           location_id: location, destination_id: location, character_id: character,
-          player_input: playerLine, last_accusation: false, verdict: role === "graph_ending" ? "lose" : "not_yet",
+          player_input: playerLine, last_accusation: false, outcome: "lose",
           cited: [], accused: character, next_clue: null, revealed_clue_ids: [], search_query: searchQuery,
           conversation_history: [
             { sequence: 1, event_type: "move", actor: "narrator", narration: priorReply, payload: { destination: location } },

@@ -150,7 +150,9 @@ describe('session list resume/view API flows', () => {
     // One route to the culprit: the empty jar, and the score sheet that clears Bob.
     for (const line of ['search the pantry shelf', 'go to the Living Room', 'search']) await playLine(auth, gameId, line);
 
-    const verdict = await playLine(auth, gameId, 'accuse Alice: the cookie jar is empty, and Bob was playing his board game.');
+    // The judge probes the whole argument once, then rules it proven.
+    await playLine(auth, gameId, 'accuse Alice: the cookie jar is empty, and the score sheet shows Bob was playing the board game.');
+    const verdict = await playLine(auth, gameId, 'Nobody else could have.');
     expect(verdict.state.mode).toBe('ended');
 
     const preResumeData = await loadSessionTranscript(auth, gameId);
@@ -176,7 +178,7 @@ describe('session list resume/view API flows', () => {
     expect(lastEventParts.some((p: { speaker: { kind: string } }) => p.speaker.kind === 'narrator')).toBe(true);
     expect(
       getData.narration_events.map((entry: { event_type: string }) => entry.event_type),
-    ).toEqual(['start', 'search', 'move', 'search', 'accuse_resolved']);
+    ).toEqual(['start', 'search', 'move', 'search', 'accuse_failed', 'accuse_resolved']);
     expect(getData.narration_events).toEqual(preResumeData.narration_events);
   });
 });
@@ -188,10 +190,10 @@ describe('three accusations, each a conversation with the judge', () => {
     auth = await setupApiTestAuth('accusations-flow');
   });
 
-  /** Four answers in one accusation: the judge hears it out and sets it aside. */
+  /** Six lines naming Bob and citing nothing: the judge asks why until it must rule, and rules it not proven. */
   async function heardOut(gameId: string, first: string): Promise<number[]> {
     const left: number[] = [];
-    for (const line of [first, 'Bob did it', 'Bob, really', 'I am sure']) {
+    for (const line of [first, 'Bob did it', 'Bob, really', 'I am sure', 'It was him', 'I just know']) {
       left.push((await playLine(auth, gameId, line)).state.accusations_left);
     }
     return left;
@@ -201,7 +203,7 @@ describe('three accusations, each a conversation with the judge', () => {
     const gameId = await startSession(auth);
 
     const asked = await playLine(auth, gameId, 'accuse Bob because he was in the living room');
-    expect(asked.events[0]).toMatchObject({ event_type: 'accuse_failed', payload: { reply_kind: 'clarify' } });
+    expect(asked.events[0]).toMatchObject({ event_type: 'accuse_failed', payload: { clue_graph_accusation: { move: 'clarify' } } });
     expect(asked.state).toMatchObject({ mode: 'accuse', accusations_left: 3 });
     expect((await playLine(auth, gameId, 'back')).state).toMatchObject({ mode: 'explore', accusations_left: 3 });
 
@@ -210,7 +212,8 @@ describe('three accusations, each a conversation with the judge', () => {
 
     for (const line of ['search the pantry shelf', 'go to the Living Room', 'search']) await playLine(auth, gameId, line);
     await playLine(auth, gameId, 'accuse');
-    const won = await playLine(auth, gameId, 'Alice took them: the cookie jar is empty, and Bob was playing his board game.');
+    await playLine(auth, gameId, 'Alice took them: the cookie jar is empty, and the score sheet shows Bob was playing the board game.');
+    const won = await playLine(auth, gameId, 'Nobody else could have.');
     expect(won.result).toBe('win');
     expect(won.state).toMatchObject({ mode: 'ended', accusations_left: 3 });
   });
@@ -223,12 +226,12 @@ describe('three accusations, each a conversation with the judge', () => {
       ...(await heardOut(gameId, 'accuse Bob, again')),
       ...(await heardOut(gameId, 'accuse Bob, for sure')),
     ];
-    expect(left).toEqual([3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0]);
+    expect(left).toEqual([3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 0]);
 
     const resumed = await loadSessionTranscript(auth, gameId);
     expect(resumed.state).toMatchObject({ mode: 'ended', accusations_left: 0 });
     const types = resumed.narration_events.map((event: { event_type: string }) => event.event_type);
-    expect(types).toEqual(['start', ...Array(11).fill('accuse_failed'), 'accuse_resolved']);
+    expect(types).toEqual(['start', ...Array(17).fill('accuse_failed'), 'accuse_resolved']);
     expect(resumed.narration_events.at(-1).payload).toMatchObject({ judge_result: 'lose' });
   });
 
@@ -240,10 +243,10 @@ describe('three accusations, each a conversation with the judge', () => {
     expect((await playLine(auth, gameId, 'accuse')).state).toMatchObject({ mode: 'accuse' });
     expect((await playLine(auth, gameId, 'back')).state).toMatchObject({ mode: 'explore', action_count: 41, accusations_left: 3 });
 
-    expect(await heardOut(gameId, 'accuse It was Bob')).toEqual([3, 3, 3, 2]);
+    expect(await heardOut(gameId, 'accuse It was Bob')).toEqual([3, 3, 3, 3, 3, 2]);
     expect((await loadSessionTranscript(auth, gameId)).state).toMatchObject({ mode: 'explore' });
-    expect(await heardOut(gameId, 'accuse It was Bob, I said')).toEqual([2, 2, 2, 1]);
-    expect(await heardOut(gameId, 'accuse Bob!')).toEqual([1, 1, 1, 0]);
+    expect(await heardOut(gameId, 'accuse It was Bob, I said')).toEqual([2, 2, 2, 2, 2, 1]);
+    expect(await heardOut(gameId, 'accuse Bob!')).toEqual([1, 1, 1, 1, 1, 0]);
     expect((await loadSessionTranscript(auth, gameId)).state).toMatchObject({ mode: 'ended', action_count: 41 });
   });
 });

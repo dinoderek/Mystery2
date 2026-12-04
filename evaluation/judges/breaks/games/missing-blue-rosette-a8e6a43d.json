@@ -2459,9 +2459,8 @@
       "event_type": "accuse_failed",
       "actor": "system",
       "payload": {
-        "reply_kind": "missing",
         "spent": false,
-        "role": "graph_accusation_round",
+        "role": "graph_judge",
         "player_reasoning": "tilly. okafor saw her unpin the rosette. i found the rosette in her bag. she wanted biscuit to experience a rosette before dying",
         "judge_result": "continue",
         "clue_graph_accusation": {
@@ -2471,7 +2470,9 @@
             "clue_rosette_in_bag",
             "tilly_last_show"
           ],
-          "verdict": "not_yet"
+          "move": "probe",
+          "ruling": null,
+          "hole": null
         },
         "speaker": {
           "kind": "narrator",
@@ -2525,9 +2526,8 @@
       "event_type": "accuse_failed",
       "actor": "system",
       "payload": {
-        "reply_kind": "missing",
         "spent": false,
-        "role": "graph_accusation_round",
+        "role": "graph_judge",
         "player_reasoning": "dogs dont own bags. the owner of the dog owns the bag. i found the rosette. i have a witness that saw her put it ij the bag. hat is missing",
         "judge_result": "continue",
         "clue_graph_accusation": {
@@ -2537,7 +2537,9 @@
             "clue_rosette_in_bag",
             "tilly_last_show"
           ],
-          "verdict": "not_yet"
+          "move": "probe",
+          "ruling": null,
+          "hole": null
         },
         "speaker": {
           "kind": "narrator",
@@ -4353,15 +4355,16 @@
       "event_type": "accuse_failed",
       "actor": "system",
       "payload": {
-        "reply_kind": "clarify",
         "spent": false,
-        "role": "graph_accusation_round",
+        "role": "graph_judge",
         "player_reasoning": "come on it was tilly",
         "judge_result": "continue",
         "clue_graph_accusation": {
           "accused": "tilly",
           "cited": [],
-          "verdict": "not_yet"
+          "move": "clarify",
+          "ruling": null,
+          "hole": null
         },
         "speaker": {
           "kind": "narrator",
@@ -4415,9 +4418,8 @@
       "event_type": "accuse_failed",
       "actor": "system",
       "payload": {
-        "reply_kind": "missing",
         "spent": false,
-        "role": "graph_accusation_round",
+        "role": "graph_judge",
         "player_reasoning": "for gods sake mr okafor saw her",
         "judge_result": "continue",
         "clue_graph_accusation": {
@@ -4425,7 +4427,9 @@
           "cited": [
             "okafor_saw_blue"
           ],
-          "verdict": "not_yet"
+          "move": "probe",
+          "ruling": null,
+          "hole": null
         },
         "speaker": {
           "kind": "narrator",
@@ -4479,9 +4483,8 @@
       "event_type": "accuse_failed",
       "actor": "system",
       "payload": {
-        "reply_kind": "missing",
         "spent": false,
-        "role": "graph_accusation_round",
+        "role": "graph_judge",
         "player_reasoning": "the rosette was in the bag",
         "judge_result": "continue",
         "clue_graph_accusation": {
@@ -4490,7 +4493,9 @@
             "okafor_saw_blue",
             "clue_rosette_in_bag"
           ],
-          "verdict": "not_yet"
+          "move": "probe",
+          "ruling": null,
+          "hole": null
         },
         "speaker": {
           "kind": "narrator",

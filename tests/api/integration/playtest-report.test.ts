@@ -38,7 +38,8 @@ const INPUTS = [
 	'accuse',
 	'Bob did it: the cookie jar is empty.',
 	'back',
-	'accuse Alice took the cookies: the cookie crumbs and the empty cookie jar both point to her.'
+	'accuse Alice took the cookies: the empty cookie jar, and the score sheet shows Bob was playing the board game.',
+	'Nobody else could have.'
 ];
 
 interface Turn {

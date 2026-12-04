@@ -10,7 +10,7 @@ import { openNewProfileForm } from '../test-profile';
 // page.
 //
 // The win is the shortest the case allows: the empty jar, Bob cleared by his
-// score sheet, and Alice accused citing the jar (`blueprints/clue-graph/mock-case.json`).
+// score sheet, and Alice accused citing both (`blueprints/clue-graph/mock-case.json`).
 
 test('a player plays a whole case to its end by touch and text entry only', async ({ page }) => {
   await page.addInitScript(() => {
@@ -109,8 +109,12 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   await input.fill('accuse');
   await page.getByTestId('send-button').tap();
   await expect(narration.getByText(/Who did it, and how do you know\?/)).toBeVisible();
-  await input.fill('Alice did it: the cookie jar is empty and has floury fingerprints.');
+  await input.fill('Alice did it: the cookie jar is empty, and the score sheet shows Bob was playing the board game.');
   await form.evaluate((element: HTMLFormElement) => element.requestSubmit());
+  // The judge probes once; with the whole argument made, it rules.
+  await expect(narration.getByText(/How was it done, and when\?/)).toBeVisible();
+  await input.fill('Nobody else could have.');
+  await page.getByTestId('send-button').tap();
   await expect(narration.getByText(/You solved it! Alice did it\./)).toBeVisible();
   await expect(page.getByTestId('return-to-list-prompt')).toBeVisible();
 
@@ -141,7 +145,8 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
     'search',
     'help',
     'accuse',
-    'Alice did it: the cookie jar is empty and has floury fingerprints.',
+    'Alice did it: the cookie jar is empty, and the score sheet shows Bob was playing the board game.',
+    'Nobody else could have.',
   ]);
   expect(await page.evaluate(() => (window as unknown as { __keys: string[] }).__keys)).toEqual([]);
 });

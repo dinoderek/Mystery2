@@ -61,7 +61,7 @@ describe.each(STORIES)("the generated story $file", ({ file, brief }) => {
     expect(graph.metadata.size_overrides).toEqual(asked.sizeOverrides);
   });
 
-  it("is won on the mock by the shortest route without the confession, citing one of its clues", async () => {
+  it("is won on the mock by the shortest route without the confession, citing its clues", async () => {
     const [route] = culpritRoutes(graph)
       .flatMap((entry) => (entry.confession || entry.turns === null ? [] : [{ ...entry, turns: entry.turns }]))
       .sort((a, b) => a.turns - b.turns);
@@ -98,7 +98,9 @@ describe.each(STORIES)("the generated story $file", ({ file, brief }) => {
 
     await play("accuse");
     const culprit = Object.values(graph.characters).find((person) => person.role === "culprit")!;
-    const verdict = await play(`It was ${culprit.name}: ${route.clues[0]}`);
+    // The judge probes a whole argument once, then rules it proven.
+    expect((await play(`It was ${culprit.name}: ${route.clues.join(", ")}`)).result).toBeNull();
+    const verdict = await play("Nobody else could have done it.");
     expect(verdict.result).toBe("win");
   });
 });

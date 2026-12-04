@@ -34,8 +34,8 @@ describes the arrival.
 | any line while talking | Ask the character | 0 |
 | `bye`, `goodbye`, `see you`, `leave`, `end` | End the conversation | 0 |
 | `accuse` | Open the accusation | 0 |
-| `accuse <who> because <why>`, or a line in it | A round with the judge | 0 |
-| `back`, `cancel`, `never mind`, `nevermind` | Leave it; spends it once judged | 0 |
+| `accuse <who> because <why>`, or a line in it | A line to the judge | 0 |
+| `back`, `cancel`, `never mind`, `nevermind` | Leave it; spends it once probed | 0 |
 | `notebook`, `n`, `Tab` | Open the case notebook | 0 |
 | `locations`, `characters` | Open the notebook at Places or People | 0 |
 | `age <n>` | Set the reading age, 6 to 11 | 0 |
@@ -99,13 +99,12 @@ line of reasoning they serve, which would tell the child which are dead ends.
 ## The accusation
 
 A conversation with the judge: `accuse` sets the scene; `accuse <who> because
-<why>` is its first round. The judge weighs all of it
-([rule](clue-graph.md#accusation)); a lucky guess is not a win. Otherwise the
-judge argues back: what stands against the case, who is not ruled out, or what
-fact is missing, never confirming a name; or asks who, or why.
+<why>` is its first line. The judge asks who or why, probes, doubts, then rules
+proven or not ([rule](clue-graph.md#accusation)), never confirming a name; a
+right name alone is not a win. The sixth line gets a ruling.
 
-Of three accusations, `back` after a judged round, or any fourth
-round, spends one. Spending the last loses, kindly, without the answer, to replay. Either ending says how many actions it took.
+Of three accusations, a ruling of not proven, or `back` once the judge has
+probed, spends one. Spending the last loses, kindly, without the answer, to replay. Either ending says how many actions it took.
 
 ## When a case ends
 

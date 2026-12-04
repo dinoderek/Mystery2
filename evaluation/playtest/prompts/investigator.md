@@ -24,11 +24,11 @@ While talking to someone, whatever you type is said to them (questions are
 free). Type `bye` to stop talking. `accuse` is just said to them: `bye` first.
 
 An accusation is a conversation with the judge: say who and why, citing your
-notebook. A proven case wins; otherwise the judge says what is wrong or
-missing, or asks, and you answer. Everything said in it counts together.
+notebook. The judge asks and probes, you answer, then it rules: proven wins;
+not proven says what is missing. Everything said in it counts together.
 
-You have three. `back` returns to exploring: free until the judge has weighed
-your case, then it uses one up, as do four answers. The third used up loses.
+You have three. `back` is free until the judge probes, then uses one up, as
+does not proven. The third used up loses.
 Back out for a clue you lack. There is no time limit.
 
 If the game does not understand you, it says so; try again, nothing counted.

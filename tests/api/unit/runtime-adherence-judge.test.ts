@@ -184,8 +184,8 @@ describe("buildJudgeUserMessage", () => {
       const message = JSON.parse(buildJudgeUserMessage("gm_spoiler", makeTurn({ given, action, response }), mockBlueprint()));
       return message.subject.turns.at(-1);
     };
-    expect(judgedAs("accuse_resolved")).toMatchObject({ role_name: "graph_accusation", is_accusation_phase: true });
-    expect(judgedAs("accuse_failed")).toMatchObject({ role_name: "graph_accusation", is_accusation_phase: false });
+    expect(judgedAs("accuse_resolved")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: true });
+    expect(judgedAs("accuse_failed")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: false });
     // A turn taken from a stored game has no raw answer: its action names the event.
     const stored = (eventType: string) => {
       const response = { ...makeTurn().response, action: eventType, raw: null };
@@ -193,9 +193,9 @@ describe("buildJudgeUserMessage", () => {
     };
     expect(stored("accuse_resolved").is_accusation_phase).toBe(true);
     expect(stored("accuse_failed").is_accusation_phase).toBe(false);
-    // A turn replayed on a model CLI holds the judge's own output, its action the case's.
+    // A turn replayed on a model CLI holds the judge's result, its action the case's.
     const replayed = (resolution: string) => {
-      const response = { ...makeTurn().response, action: "accuse", raw: { narration: "…", accusation_resolution: resolution } };
+      const response = { ...makeTurn().response, action: "accuse", raw: { narration: "…", judge_result: resolution } };
       return JSON.parse(buildJudgeUserMessage("gm_spoiler", makeTurn({ given, action, response }), mockBlueprint())).subject.turns.at(-1);
     };
     expect(["win", "lose", "continue"].map((resolution) => replayed(resolution).is_accusation_phase)).toEqual([true, true, false]);

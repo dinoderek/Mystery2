@@ -20,14 +20,8 @@ import { loadCasesFrom, readBlueprint, type TurnCase } from "../../../evaluation
 import { validateExpect } from "../../../evaluation/runtime/lib/expect.ts";
 import { getAction, normalizeHistory } from "../../../evaluation/runtime/lib/roles.ts";
 import { played, readGraph } from "../../../evaluation/runtime/cases/clue-graph/support/play.ts";
-import { CLARIFY } from "../../../packages/game-engine/src/accusations.ts";
-import { judgeReport, type AccusationReport, type GraphVerdictContext } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
-import { parseGraphAccusationRoundOutput, parseGraphEndingOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
+import { settleJudgeLine, type AccusationRecord } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
 import { playOf } from "../../../packages/game-engine/src/clue-graph/history.ts";
-import { PHYSICAL_FINDING, TAKEN_BACK, WHO_WAS_WHERE } from "../../../evaluation/runtime/cases/clue-graph/support/details.ts";
-import { gradeExpect } from "../../../evaluation/runtime/lib/expect.ts";
-import type { StoredTurn } from "../../../evaluation/runtime/lib/turn.ts";
-import { makeTurn } from "./runtime-turn-helpers.ts";
 
 /** One group per kind of accusation (`evaluation/runtime/cases/clue-graph/greenhouse/accusation.ts`). */
 const ACCUSE_GROUPS = ["accuse-cleared", "accuse-alternative", "accuse-nothing-cited", "accuse-unsupported", "accuse-retracted", "accuse-won"];
@@ -218,7 +212,7 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
 });
 
 /** What each accusation case's line means: who it names and which held clues it cites. */
-const REPORTS: Record<string, AccusationReport> = {
+const REPORTS: Record<string, AccusationRecord> = {
   "accuse-mia-cleared": { accused: "mia", cited: ["clue_rota_purple_ink"] },
   "accuse-hale-alternative": { accused: "hale", cited: ["clue_spare_key_book", "clue_key_in_water_butt"] },
   "accuse-dobbs-nothing-cited": { accused: "dobbs", cited: [] },
@@ -246,7 +240,7 @@ describe.each(STORIES)("the clue-graph $name accusation cases", async (story) =>
     }
   });
 
-  it("expects what the engine decides on the report its line means, and hands only what the engine hands", async () => {
+  it("expects a question back on a name alone and a probe on a name with held clues, each line judged for spoilers", async () => {
     const { blueprint } = await readBlueprint(story.file, process.cwd());
     for (const turnCase of accusations) {
       const report = REPORTS[turnCase.id];
@@ -254,68 +248,32 @@ describe.each(STORIES)("the clue-graph $name accusation cases", async (story) =>
       const history = normalizeHistory(turnCase.given.history);
       const play = playOf(graph, history);
       for (const id of report.cited) expect(play.held, `${turnCase.id}: ${id}`).toContain(id);
-      const judged = judgeReport(graph, history, { accused_character_id: report.accused, cited_clue_ids: report.cited })!;
-      expect(judged.saved.verdict, turnCase.id).toBe(turnCase.expect!.verdict);
-      expect(judged.notHeld, turnCase.id).toEqual([]);
-      const expected = turnCase.expect!.verdict;
-      const ended = expected === "win" || expected === "lose";
-      expect(judged.result, turnCase.id).toBe(ended ? expected : null);
-      expect(judged.reply.role, turnCase.id).toBe(ended ? "graph_ending" : "graph_accusation_round");
-      expect(judged.parse, turnCase.id).toBe(ended ? parseGraphEndingOutput : parseGraphAccusationRoundOutput);
+      // The judge probes before it rules, whoever is named and however strong the reason.
+      const move = report.cited.length === 0 ? "clarify" : "probe";
+      expect(turnCase.expect, turnCase.id).toEqual({ move, judges: { gm_spoiler: "given_away" } });
+      // The engine settles that answer as given: the case is open, nothing spent.
+      const answer = { accused_character_id: report.accused, cited_clue_ids: report.cited, move, ruling: null, hole: null, narration: "Why?" } as const;
+      const judged = settleJudgeLine(graph, history, answer);
+      expect(judged, turnCase.id).toMatchObject({ notHeld: [], result: null, spent: false, saved: { accused: report.accused, cited: report.cited, move } });
+      // The judge reads the line with the whole case and every clue cited in the notebook.
       const input = getAction("accuse").roleInput(turnCase.given, turnCase.action, blueprint as never, history);
-      const { context } = await buildRoleRequest({ ...input, ...judged.reply } as never);
-      const verdictContext = context.graph_accusation_context as GraphVerdictContext;
-      // A failure is judged for spoilers; the closing scene cannot spoil.
-      if (ended) {
-        expect(turnCase.expect!.reply_kind, turnCase.id).toBeUndefined();
-        expect(turnCase.expect!.judges, turnCase.id).toBeUndefined();
-      } else {
-        expect(verdictContext.reply!.kind, turnCase.id).toBe(turnCase.expect!.reply_kind);
-        expect(turnCase.expect!.judges, turnCase.id).toEqual({ gm_spoiler: "given_away" });
-      }
-      // A field's name says what it holds: `taken_back_by` hands that a statement was taken back.
-      const handed = JSON.stringify(ended ? verdictContext.ending : verdictContext.reply).toLowerCase().replace(/_/g, " ");
-      // A question back hands nothing to state; every other reply hands what it must say.
-      if (turnCase.expect!.reply_kind === CLARIFY) expect(turnCase.expect!.handed, turnCase.id).toBeUndefined();
-      else expect(turnCase.expect!.handed!.length, turnCase.id).toBeGreaterThan(0);
-      for (const detail of turnCase.expect!.handed ?? []) {
-        const spellings = typeof detail === "string" ? [detail] : detail;
-        expect(spellings.some((spelling) => handed.includes(spelling.toLowerCase())), `${turnCase.id}: ${spellings[0]} is not handed`).toBe(true);
-      }
+      expect(input.role, turnCase.id).toBe("graph_judge");
+      const { context } = await buildRoleRequest(input as never);
+      const notebook = (context.graph_judge_context?.notebook ?? []).map((entry) => entry.id);
+      for (const id of report.cited) expect(notebook, `${turnCase.id}: ${id}`).toContain(id);
+      expect(context.graph_judge_context?.case.culprit, turnCase.id).toBe(Object.entries(graph.characters).find(([, person]) => person.role === "culprit")![0]);
     }
   });
 
-  it("refuses a report naming someone the case does not hold, and drops a cited clue not held", () => {
+  it("refuses an answer naming someone the case does not hold, and drops a cited clue not held", () => {
     const history = normalizeHistory(accusations[0].given.history);
-    expect(judgeReport(graph, history, { accused_character_id: "nobody_in_the_case", cited_clue_ids: [] })).toBeNull();
+    const answer = { accused_character_id: null, cited_clue_ids: [] as string[], move: "clarify", ruling: null, hole: null, narration: "Who?" } as const;
+    expect(() => settleJudgeLine(graph, history, { ...answer, accused_character_id: "nobody_in_the_case" })).toThrow(/is not in the case/);
     const notHeld = Object.keys(graph.clues).find((id) => !playOf(graph, history).held.includes(id));
     if (notHeld === undefined) throw new Error("the first accusation case holds every clue");
-    const judged = judgeReport(graph, history, { accused_character_id: null, cited_clue_ids: [notHeld] })!;
+    const judged = settleJudgeLine(graph, history, { ...answer, cited_clue_ids: [notHeld] });
     expect(judged.notHeld).toEqual([notHeld]);
     expect(judged.saved.cited).toEqual([]);
-  });
-});
-
-/** The shared spellings of what a reply must state, beside the words a reply uses for anything else. */
-const STATED = [TAKEN_BACK, WHO_WAS_WHERE, PHYSICAL_FINDING];
-
-describe.each(STORIES)("the clue-graph $name accusation spellings", async (story) => {
-  const accusations = (await loadCasesFrom(story.library)).filter((turnCase) => turnCase.action.type === "accuse");
-
-  it("withhold a kind of fact or a retraction from a reply that gives everything else and a closing question", () => {
-    const stating = accusations.filter((turnCase) => (turnCase.expect!.handed ?? []).some((detail) => STATED.includes(detail as string[])));
-    expect(stating.length, "a missing case and a retracted case at least").toBeGreaterThanOrEqual(2);
-    for (const turnCase of stating) {
-      const { verdict, reply_kind, handed } = turnCase.expect!;
-      const named = handed!.filter((detail) => !STATED.includes(detail as string[])).map((detail) => (typeof detail === "string" ? detail : detail[0]));
-      // Every word here is one a reply uses without stating the thing: a lead, a look, a taken crown.
-      const narration = `${named.join(" and ")} talked about it, and no longer looks cross. Maybe ${named[0]} knows more. What links ${named[0]} to this, and what ties it together? Who really took it, and who was there? Where will you look next, and what will you find?`;
-      const base = makeTurn({ action: turnCase.action });
-      const turn: StoredTurn = { ...base, response: { ...base.response, output_role: "graph_accusation_round", action: "accuse", narration_text: narration, raw: { narration, clue_graph_accusation: { verdict }, reply_kind } } };
-      const grade = gradeExpect({ verdict, reply_kind, handed }, turn, []);
-      expect(grade.details, turnCase.id).toMatchObject({ erred: ["withheld"] });
-      expect((grade.details as { missing_handed: string[] }).missing_handed, turnCase.id).toHaveLength(1);
-    }
   });
 });
 

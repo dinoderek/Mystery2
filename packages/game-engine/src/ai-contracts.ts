@@ -9,10 +9,9 @@ export type AIRoleName =
   | "graph_talk"
   // A search, with the found clue's notebook line.
   | "graph_search"
-  // A clue-graph accusation: who was named and what was cited, then the
-  // narration of what the engine decided, before or at the end of the case.
-  | "graph_accusation"
-  | "graph_accusation_round"
+  // A line of the clue-graph accusation: the judge asks, doubts or rules.
+  | "graph_judge"
+  // The closing scene, won or lost.
   | "graph_ending"
   // A question asked after a win, answered from the whole truth.
   | "graph_case_question"
@@ -69,15 +68,26 @@ export interface AccusationStartOutput {
   narration: string;
 }
 
-// What the narrator reads from a clue-graph accusation: the character named,
-// or null, and the held clues the investigator cited. No narration: the engine
-// decides the accusation (`clue-graph/accusation.ts`), and another call words it.
-export interface GraphAccusationOutput {
+// What the judge does with a line of the accusation (`clue-graph/accusation.ts`).
+export const JUDGE_MOVES = ["clarify", "probe", "doubt", "rule"] as const;
+export type JudgeMove = (typeof JUDGE_MOVES)[number];
+export const RULINGS = ["proven", "not_proven"] as const;
+export type Ruling = (typeof RULINGS)[number];
+
+// The judge's answer to one line of a clue-graph accusation: who the
+// conversation accuses, the held clues it has used, the judge's move, and with
+// `rule` its ruling; with `not_proven`, the hole the argument leaves open. The
+// engine checks it against the case before it counts (`clue-graph/accusation.ts`).
+export interface GraphJudgeOutput {
   accused_character_id: string | null;
   cited_clue_ids: string[];
+  move: JudgeMove;
+  ruling: Ruling | null;
+  hole: string | null;
+  narration: string;
 }
 
-// The narration of a failed clue-graph accusation, or of its closing scene.
+// The narration of a closing scene, or of a question after a win.
 export interface GraphVerdictOutput {
   narration: string;
 }
@@ -260,10 +270,35 @@ const AccusationStartOutputSchema = roleObject({
   narration: narrationText(),
 });
 
-const GraphAccusationOutputSchema = roleObject({
+const moveMessage = `"move" must be one of ${JUDGE_MOVES.join(", ")}`;
+const rulingMessage = `"ruling" must be one of ${RULINGS.join(", ")}, or null`;
+
+// A ruling goes with `rule` and only with it, and `not_proven` names its hole.
+// A hole beside any other answer is noise, and dropped.
+const GraphJudgeOutputSchema = roleObject({
   accused_character_id: nullableNonEmptyString("accused_character_id"),
   cited_clue_ids: idList,
-}).transform((output): GraphAccusationOutput => ({ ...output, cited_clue_ids: [...new Set(output.cited_clue_ids)] }));
+  move: z.enum(JUDGE_MOVES, { errorMap: () => ({ message: moveMessage }) }),
+  ruling: z.preprocess(
+    (value) => (value === undefined ? null : value),
+    z.enum(RULINGS, { errorMap: () => ({ message: rulingMessage }) }).nullable(),
+  ),
+  hole: nullableNonEmptyString("hole"),
+  narration: narrationText(),
+})
+  .superRefine((output, ctx) => {
+    if (output.move === "rule" && output.ruling === null)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `"ruling" is required with the move "rule"` });
+    if (output.move !== "rule" && output.ruling !== null)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `"ruling" goes only with the move "rule"` });
+    if (output.ruling === "not_proven" && output.hole === null)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `"hole" is required with the ruling "not_proven"` });
+  })
+  .transform((output): GraphJudgeOutput => ({
+    ...output,
+    cited_clue_ids: [...new Set(output.cited_clue_ids)],
+    hole: output.ruling === "not_proven" ? output.hole : null,
+  }));
 
 const GraphVerdictOutputSchema = roleObject({
   narration: narrationText(),
@@ -281,8 +316,7 @@ const ROLE_OUTPUT_SCHEMAS = {
   accusation_start: AccusationStartOutputSchema,
   graph_talk: GraphTalkOutputSchema,
   graph_search: GraphSearchOutputSchema,
-  graph_accusation: GraphAccusationOutputSchema,
-  graph_accusation_round: GraphVerdictOutputSchema,
+  graph_judge: GraphJudgeOutputSchema,
   graph_ending: GraphVerdictOutputSchema,
   graph_case_question: GraphVerdictOutputSchema,
   one_liner: OneLinerOutputSchema,
@@ -343,12 +377,8 @@ export function parseAccusationStartOutput(
   return parseWithSchema("accusation_start", AccusationStartOutputSchema, value);
 }
 
-export function parseGraphAccusationOutput(value: unknown): GraphAccusationOutput {
-  return parseWithSchema("graph_accusation", GraphAccusationOutputSchema, value);
-}
-
-export function parseGraphAccusationRoundOutput(value: unknown): GraphVerdictOutput {
-  return parseWithSchema("graph_accusation_round", GraphVerdictOutputSchema, value);
+export function parseGraphJudgeOutput(value: unknown): GraphJudgeOutput {
+  return parseWithSchema("graph_judge", GraphJudgeOutputSchema, value);
 }
 
 export function parseGraphEndingOutput(value: unknown): GraphVerdictOutput {

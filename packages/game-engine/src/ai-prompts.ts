@@ -10,10 +10,9 @@ import {
 import { GRAPH_SEARCH_PROMPT, GRAPH_TALK_PROMPT } from "./clue-graph/prompts.ts";
 import { LORE_LABEL, type ToldLore } from "./clue-graph/lore.ts";
 import {
-  GRAPH_ACCUSATION_PROMPT,
-  GRAPH_ACCUSATION_ROUND_PROMPT,
   GRAPH_CASE_QUESTION_PROMPT,
   GRAPH_ENDING_PROMPT,
+  GRAPH_JUDGE_PROMPT,
 } from "./clue-graph/judge-guidance.ts";
 
 // Each runtime role maps to one interaction, which sets its length guidance.
@@ -26,9 +25,7 @@ const INTERACTION_BY_ROLE: Record<Exclude<AIPromptKey, "one_liner">, Interaction
   // is known picks its budget (role-request.ts).
   graph_talk: "talk_round",
   graph_search: "search_find",
-  // Writes no narration, so its prompt has no length.
-  graph_accusation: "accusation_verdict",
-  graph_accusation_round: "accusation_verdict",
+  graph_judge: "accusation_verdict",
   graph_ending: "accusation_verdict",
   graph_case_question: "accusation_verdict",
 };
@@ -60,7 +57,7 @@ const MUST_SAY = {
   search_judged: "a clue you reveal, all of its fact, every name, time, place and object",
   talk_end: "the farewell, and the investigator still here",
   accusation_start: "the closing question: who they accuse, and what evidence they have",
-  graph_accusation_round: "everything the reply below gives, and its closing question",
+  graph_judge: "your one question, or on a ruling the hole it names",
   graph_ending: "everything the ending below asks for: on a win, who did it, why, and each clue in showed_it",
   graph_case_question: "the whole answer to their question",
   one_liner: "every name, place and object its case's opening fact gives",
@@ -76,7 +73,7 @@ function mustSayFor(role: AIPromptKey, interaction?: InteractionId): string | un
       return MUST_SAY.search_judged;
     case "talk_end":
     case "accusation_start":
-    case "graph_accusation_round":
+    case "graph_judge":
     case "graph_ending":
     case "graph_case_question":
     case "one_liner":
@@ -137,7 +134,7 @@ const DIALOGUE = "- Characters always speak in direct first-person dialogue with
 const NARRATOR_VOICE =
   "- No one speaks in this scene but you, the narrator: put none of your own words in quotation marks, and never give a line to the investigator, to yourself or to a voice.";
 const NARRATOR_VOICE_BY_ROLE: Partial<Record<AIPromptKey, string>> = {
-  graph_accusation_round: NARRATOR_VOICE,
+  graph_judge: NARRATOR_VOICE,
   graph_ending: NARRATOR_VOICE,
   graph_case_question: `${NARRATOR_VOICE} What a character said may be quoted as they said it.`,
 };
@@ -222,8 +219,7 @@ Return JSON:
 }`,
   graph_talk: GRAPH_TALK_PROMPT,
   graph_search: GRAPH_SEARCH_PROMPT,
-  graph_accusation: GRAPH_ACCUSATION_PROMPT,
-  graph_accusation_round: GRAPH_ACCUSATION_ROUND_PROMPT,
+  graph_judge: GRAPH_JUDGE_PROMPT,
   graph_ending: GRAPH_ENDING_PROMPT,
   graph_case_question: GRAPH_CASE_QUESTION_PROMPT,
   one_liner: `You write the line shown under each case's title on the menu of a children's mystery game, where the reader picks a case to play.

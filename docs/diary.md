@@ -50,7 +50,7 @@ Nothing merged between 29 October and 9 November.
   Blue Rosette and The Midnight Train by hand: Oliver's day now has Pepper
   washed at quarter past nine, Mrs. Dove's has the tea queue that kept her
   from the marquee door. Their routes and clues are unchanged. Still open:
-  three cases, and the narrator and judges do not use accounts yet.
+  one case, and the narrator and judges do not use accounts yet.
 
 ### The accusation as a dialogue
 
@@ -95,8 +95,11 @@ Also:
   Tilly's one frame, Mr. Okafor's unsaid greeting and unasked sighting, and
   Oliver vouching for Tilly (a known miss, graded minor), plus two made up: a
   refusal that tells the marquee visit, and Mrs. Dove placing Tilly there.
+- Agents wrote accounts, wants and common knowledge for The Squashed Dragon
+  Crown and The Smashed Prize Pumpkin by hand, and widened each personality
+  to a range of manner. Story, clues and routes are unchanged.
 
-[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#454](https://github.com/dinoderek/Mystery2/pull/454),
+[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#455](https://github.com/dinoderek/Mystery2/pull/455),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

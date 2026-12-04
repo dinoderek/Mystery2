@@ -120,7 +120,7 @@ Also:
   Crown and The Smashed Prize Pumpkin by hand, and widened each personality
   to a range of manner. Story, clues and routes are unchanged.
 
-[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#455](https://github.com/dinoderek/Mystery2/pull/455),
+[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

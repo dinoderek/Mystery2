@@ -171,6 +171,18 @@ describe("judge turn on a stored game", () => {
     expect(turns.map((turn) => [turn.sequence, turn.reading_age])).toEqual([[2, 7], [3, 10]]);
   });
 
+  it("judges a search on what the narrator wrote, without the game's spot list", () => {
+    const narrator = { text: "You find nothing.", speaker: { kind: "narrator" } };
+    const list = { text: "You could search the shelf.", speaker: { kind: "system" } };
+    const events = [{
+      sequence: 2, event_type: "search", narration: "You find nothing.\n\nYou could search the shelf.",
+      narration_parts: [narrator, list], model: "mock", payload: { reading_age: 7 },
+    }];
+    const [turn] = storedGameTurns({ blueprint: {}, events }, "medal");
+    expect(turn.response.narration_text).toBe("You find nothing.");
+    expect(turn.response.narration_parts).toEqual([narrator]);
+  });
+
   it("refuses a narrated event recorded without its age, by name", () => {
     const events = [{ sequence: 2, event_type: "search", narration: "You find a ribbon.", model: "mock", payload: {} }];
     expect(() => storedGameTurns({ blueprint: {}, events }, "medal")).toThrow(/event 2 \(search\) has no reading_age/);

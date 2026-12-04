@@ -12,7 +12,7 @@
 import fs from "node:fs/promises";
 
 import { UsageError } from "../../core/errors.ts";
-import { readingAgeOf } from "../../lib/game-events.ts";
+import { narratorParts, narratorText, readingAgeOf } from "../../lib/game-events.ts";
 import type { Given, TurnAction } from "./case.ts";
 import type { TurnResponse } from "./transcript.ts";
 
@@ -116,8 +116,8 @@ export interface StoredEvent {
 }
 
 /**
- * A turn as a played game already holds it. The narration is the event's own,
- * byte for byte, so a judge reads what the player was shown and no narrator is
+ * A turn as a played game already holds it. The narration is what the
+ * narrator wrote in the event, less the lines the game adds, so no narrator is
  * asked again, at the age the event records it was written at. `gameId` keeps
  * two games' turns apart in one run. An event without its age is refused.
  */
@@ -126,8 +126,8 @@ export function turnFromEvent(
   game: { id: string; blueprintPath: string },
 ): StoredTurn {
   const readingAge = readingAgeOf(event);
-  const narration = event.narration ?? "";
-  const parts = Array.isArray(event.narration_parts) ? (event.narration_parts as TurnResponse["narration_parts"]) : [];
+  const narration = narratorText(event);
+  const parts = (narratorParts(event) ?? []) as TurnResponse["narration_parts"];
   const playerInput = event.payload?.player_input;
   return {
     schema_version: TURN_SCHEMA_VERSION,

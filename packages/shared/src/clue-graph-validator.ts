@@ -317,9 +317,9 @@ function checkGraph(graph: ClueGraphCase, report: Report, story: boolean) {
 export interface ValidateOptions {
   /**
    * The story and account checks, for an authored case (`clue-graph-story.ts`,
-   * `clue-graph-account.ts`); on by default. A saved game's snapshot leaves them out: they judge how good a
-   * case is, not whether a game started on it can be played, and a stricter
-   * check must not lock a saved game out.
+   * `clue-graph-account.ts`); on by default. A saved game's snapshot leaves
+   * them out: they judge how good a case is, not whether a game started on it
+   * can be played, and a stricter check must not lock a saved game out.
    */
   story?: boolean;
 }

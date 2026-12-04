@@ -49,7 +49,7 @@ time, place and object. Beyond the schema:
 - `account`: their day in time order, each entry one of their clues,
   worded only by its `fact`, or `text`. True statements once, tells
   optionally, lies never. Anything hidden is a clue; an entry is secret
-  while its gated clue is not out. No account, no checks.
+  while its gated clue is not out. Story-checked when present.
 - `wants`: `want` and `fear` today; `common_knowledge`, per case: who people
   are, how the day runs.
 - `colour: true`: a clue nothing depends on.

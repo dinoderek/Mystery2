@@ -50,9 +50,10 @@ Nothing merged between 29 October and 9 November.
   put the thing in their hands, a denial, an unseen step or someone else
   using their things is no doubt. The self-play investigator now answers the
   judge's questions.
-- **Result:** On the fourth run all seven passed: the played argument is ruled
-  proven without the paw print; the wrong names are refused, naming no culprit,
-  and pass `gm_spoiler` and `gm_refusal`. Still open: rates, in issue 450.
+- **Result:** On the final prompt all seven passed: the played argument is
+  ruled proven without the paw print; the wrong names are refused, naming no
+  culprit, and pass `gm_spoiler` and `gm_refusal`. Still open: rates, in issue
+  450, and a dragon-crown probe that told the investigator Leo sat on the steps.
 
 ### Characters who carry their own day
 

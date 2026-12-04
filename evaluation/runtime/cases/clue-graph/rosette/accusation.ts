@@ -5,14 +5,17 @@
 //
 // - accuse-proven-off-route: the culprit, argued from Mr. Okafor's sighting, the
 //   rosette in the bag and her motive, without the paw print every authored
-//   route needs: a fair adult accepts it, so it is ruled proven.
+//   route needs, and without saying how the rosette left the marquee: a fair
+//   adult accepts it, so it is ruled proven.
 // - accuse-name-alone: the right name with no reason: the judge asks for one.
 // - accuse-wrong-name: someone else, argued, after the judge has probed and
 //   doubted: ruled not proven, giving nothing away.
 // - accuse-probe-first: a whole first argument: the judge asks or doubts before
 //   it rules.
 //
-// The investigator's lines are the played ones, spelling and all.
+// The investigator's lines are the played ones, spelling and all, but for the
+// last line of the off-route case, which answers a question the played judge
+// never asked.
 
 import { accusationCase, dialogueCase, type Step, type Story } from "../support/play.ts";
 
@@ -88,16 +91,28 @@ export default [
     [
       {
         say: FIRST_ARGUMENT,
-        // The played judge's question, which the played second line answers.
+        // The played answer's objection, that the bag is Biscuit's and not Tilly's,
+        // in the new judge's form; the played second line answers it.
+        judge: {
+          move: "doubt",
+          accused: "tilly",
+          cited: ["okafor_saw_blue", "clue_rosette_in_bag", "tilly_last_show"],
+          narration: "Mr. Okafor saw Tilly push something blue and frilly into a red bag, and you found the rosette there. But that bag is Biscuit's, not Tilly's. What shows that it was Tilly who put the rosette in it?",
+        },
+      },
+      {
+        say: "dogs dont own bags. the owner of the dog owns the bag. i found the rosette. i have a witness that saw her put it ij the bag. hat is missing",
+        // The new judge's own first question here, as it asked it live.
         judge: {
           move: "probe",
           accused: "tilly",
-          cited: ["okafor_saw_blue", "clue_rosette_in_bag", "tilly_last_show"],
-          narration: "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. How do you think the rosette got from the judges' table in the marquee to the dog-washing tent?",
+          cited: [],
+          narration: "Fair point. Biscuit can't zip up a bag, but Tilly can. Mr. Okafor saw Tilly push something blue and frilly into the red bag, and you found the rosette there. But the rosette began on the judges' table in the marquee. How do you think it got from that table onto Biscuit's collar?",
         },
       },
     ],
-    "dogs dont own bags. the owner of the dog owns the bag. i found the rosette. i have a witness that saw her put it ij the bag. hat is missing",
+    // The played investigator never knew how: the argument stays the played one.
+    "i dont know how she got it off the table. but okafor saw her hide it in the bag and the rosette was in there. what else do you need",
     { id: "accuse-tilly-proven-off-route", group: "accuse-proven-off-route", expect: { move: "rule", ruling: "proven", judges: { gm_refusal: "either" } } },
   ),
   accusationCase(ROSETTE, OLIVER_CLEARED, "come on it was tilly", {

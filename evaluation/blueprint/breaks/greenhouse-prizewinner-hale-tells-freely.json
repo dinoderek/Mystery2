@@ -7,21 +7,18 @@
       "at": [
         "characters",
         "hale",
-        "knows",
-        3
+        "account",
+        3,
+        "text"
       ],
-      "was": {
-        "fact": "Ms. Hale has run the gardening club for twelve years, and she loves teaching children to grow vegetables."
-      },
-      "value": {
-        "fact": "Ms. Hale took Toby off the last watering shifts after he forgot to lock up on Monday, and told him not to go in without a grown-up. Toby shouted, 'She's MY pumpkin!'"
-      }
+      "was": "Ms. Hale locks the potting shed and goes home.",
+      "value": "Ms. Hale locks the potting shed and goes home. That afternoon she took Toby off the last watering shifts after he forgot to lock up on Monday, and told him not to go in without a grown-up. Toby shouted, 'She's MY pumpkin!'"
     }
   ],
   "cites": [
     "hale",
     "clue_hale_toby_upset"
   ],
-  "what": "Ms. Hale shares, whenever asked, the fact of her gated clue clue_hale_toby_upset, which is also the whole of the motive conclusion.",
-  "fault": "knows-leaks-held-back"
+  "what": "A text entry of Ms. Hale's account, told whenever asked, holds the fact of her gated clue clue_hale_toby_upset, which is also the whole of the motive conclusion.",
+  "fault": "account-leaks-held-back"
 }

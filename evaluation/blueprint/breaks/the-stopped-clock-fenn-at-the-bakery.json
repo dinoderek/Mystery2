@@ -1,0 +1,24 @@
+{
+  "id": "the-stopped-clock-fenn-at-the-bakery",
+  "case": "the-stopped-clock",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "fenn",
+        "account",
+        3,
+        "text"
+      ],
+      "was": "She helped Mayor Bramble hang bunting at the library front, holding the ladder beside her until half past six and facing the library wall. She does not know who stopped the clock. She has not visited the bakery or the bandstand today.",
+      "value": "Ms. Fenn walked over to Okafor's Bakery for a sticky bun, and was back at the library at half past six. She does not know who stopped the clock."
+    }
+  ],
+  "cites": [
+    "fenn",
+    "bramble_fenn_bunting"
+  ],
+  "what": "Ms. Fenn's account has her at Okafor's Bakery from six to half past six, but the timeline, and Mayor Bramble's clue bramble_fenn_bunting, have her holding the Mayor's ladder outside the library the whole time.",
+  "fault": "account-off-timeline"
+}

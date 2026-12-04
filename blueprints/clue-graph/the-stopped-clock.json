@@ -442,7 +442,7 @@
         },
         {
           "at": "06:40",
-          "text": "The news of the missing key reached her. She has been busy baking and does not know what happened in the tower, where the key is, or what Sam did while he was out."
+          "text": "The news of the missing key reached her. She has been busy baking and does not know what happened in the tower or where the key is."
         }
       ]
     },
@@ -527,15 +527,11 @@
       "account": [
         {
           "at": "Saturday 05:00",
-          "text": "Sam was up early helping his mum in the bakery for the fair. He is eleven, goes to Fairbridge School and hopes to learn the trumpet."
+          "text": "Sam was up early helping his mum in the bakery for the fair. He is eleven, goes to Fairbridge School and hopes to learn the trumpet. He does not know how the bakery till works, what is in the library display this week, or what the band will play after the birthday song."
         },
         {
           "at": "05:45",
           "clue": "sam_confession"
-        },
-        {
-          "at": "06:30",
-          "text": "He got back to the bakery, red in the face. He does not know how the bakery till works, what is in the library display this week, or what the band will play after the birthday song."
         }
       ]
     },
@@ -726,7 +722,7 @@
         },
         {
           "at": "06:15",
-          "text": "He does not know what the metal object was or where the key is. He has not been into the bakery today and knows nothing of the trouble with the cake."
+          "text": "He does not know where the key is. He has not been into the bakery today."
         }
       ]
     },
@@ -811,7 +807,7 @@
         },
         {
           "at": "06:20",
-          "text": "She cannot say what was inside the paper bag. She has not been to the bakery today or the library this week, so she does not know whether the cake is ready or what is in the display."
+          "text": "She has not been to the bakery today or the library this week, so she does not know whether the cake is ready or what is in the display."
         }
       ]
     }

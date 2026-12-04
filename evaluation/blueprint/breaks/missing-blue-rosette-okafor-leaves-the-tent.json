@@ -1,0 +1,23 @@
+{
+  "id": "missing-blue-rosette-okafor-leaves-the-tent",
+  "case": "missing-blue-rosette",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "okafor",
+        "account",
+        4,
+        "text"
+      ],
+      "was": "Mr. Okafor towels and brushes dry a big sheepdog he has already washed, which takes a long time because it has so much fur. He works with his back to the tent door, so he does not see who comes and goes until he turns round to call Biscuit.",
+      "value": "Mr. Okafor leaves the dog-washing tent empty and goes to the tea stall for a cup of tea and a slice of cake. He is not back in the tent until twenty to eleven."
+    }
+  ],
+  "cites": [
+    "okafor"
+  ],
+  "what": "Mr. Okafor's account has him away at the tea stall from twenty-five past ten to twenty to eleven, but the timeline has him drying a sheepdog in the dog-washing tent then, and his own account says he never left the tent all morning.",
+  "fault": "account-off-timeline"
+}

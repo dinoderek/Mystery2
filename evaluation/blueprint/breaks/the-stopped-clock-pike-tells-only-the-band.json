@@ -1,0 +1,34 @@
+{
+  "id": "the-stopped-clock-pike-tells-only-the-band",
+  "case": "the-stopped-clock",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "pike",
+        "account",
+        1,
+        "text"
+      ],
+      "was": "The band was setting up at the bandstand just before six. Mr. Pike conducts with a little black stick. From here he cannot see the tower door and cannot say who entered after he arrived.",
+      "value": "The Fairbridge Brass Band has twelve players and wears red jackets with gold buttons."
+    },
+    {
+      "at": [
+        "characters",
+        "pike",
+        "account",
+        4,
+        "text"
+      ],
+      "was": "He does not know where the key is. He has not been into the bakery today.",
+      "value": "Mr. Pike polishes his trumpet every Sunday evening."
+    }
+  ],
+  "cites": [
+    "pike"
+  ],
+  "what": "Every text entry of Mr. Pike's account is about his band: beyond his clues he cannot say what he did at the bandstand this morning, that he could not see the tower door, or that he does not know where the key is.",
+  "fault": "thin-character"
+}

@@ -117,7 +117,7 @@ describe("ai-prompts", () => {
     const greeting = await loadPromptTemplate("graph_talk", 11, { interaction: "talk_greeting" });
     expect(greeting).toContain('must say, in full: how they look, on a first meeting, and every says_first entry with its "with"');
     expect(greeting).toContain("aim for about 20 words of your own");
-    expect(greeting).toContain("## Said in full");
+    expect(greeting).toContain("is said in full in the narration, every name, time, place and object of its fact, however few words");
     const line = await loadPromptTemplate("graph_talk", 11);
     expect(line).toContain("everything this line opens or answers");
     const found = await loadPromptTemplate("graph_search", 11, { interaction: "search_find" });

@@ -66,6 +66,29 @@ function fixture(): ClueGraphCase {
   return validateClueGraph(graph);
 }
 
+/**
+ * Everything a talk line or search could bring out, as the context words it:
+ * a test narrator says it all, so the engine's check that narration says each
+ * clue it records never stands in the way of what a test is about.
+ */
+function offeredWords(request: AIRoleOutputRequest<unknown>): string[] {
+  const talk = request.context.graph_talk_context as GraphTalkContext | undefined;
+  if (talk) {
+    const { state } = talk;
+    const spoken = [...state.says_first, ...state.answers_if_asked, ...state.gates];
+    return [
+      ...spoken.flatMap((entry) => [entry.says, ...entry.with.map((rider) => rider.does)]),
+      ...state.shows_when.map((entry) => entry.does),
+    ];
+  }
+  const search = request.context.graph_search_context as
+    | { outcome: { kind: "known"; finds: { text: string } | null } | { kind: "judge"; candidates: Array<{ clue: { text: string } }> } }
+    | undefined;
+  if (!search) return [];
+  const { outcome } = search;
+  return outcome.kind === "known" ? (outcome.finds ? [outcome.finds.text] : []) : outcome.candidates.map((candidate) => candidate.clue.text);
+}
+
 /** A narrator that answers every structured role with `answer`, and narrates as the mock does. */
 function answering(answer: (request: AIRoleOutputRequest<unknown>) => Record<string, unknown>) {
   return (profile: Profile): AIProvider => {
@@ -74,7 +97,12 @@ function answering(answer: (request: AIRoleOutputRequest<unknown>) => Record<str
       profile: inner.profile,
       resolvedModel: inner.resolvedModel,
       generateNarration: inner.generateNarration.bind(inner),
-      generateRoleOutput: async (request) => request.parse(answer(request as AIRoleOutputRequest<unknown>)),
+      generateRoleOutput: async (request) => {
+        const answered = answer(request as AIRoleOutputRequest<unknown>);
+        const said = offeredWords(request as AIRoleOutputRequest<unknown>);
+        const narration = typeof answered.narration === "string" && said.length > 0 ? [answered.narration, ...said].join(" ") : answered.narration;
+        return request.parse({ ...answered, narration });
+      },
     };
   };
 }

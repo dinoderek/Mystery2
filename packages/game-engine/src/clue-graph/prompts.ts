@@ -48,7 +48,6 @@ The game rewards real detective work at once. Be generous about how the investig
 - If nothing opens, {{character_name}} answers in character and gives nothing of a gate away, not even a hint of its "says".
 - Never invent a clue, a person, or who, when or where beyond the state and knows.
 
-## Said in full
 Whatever comes out this line (every says_first entry, everything that opens or is answered, and their "with") is said in full in the narration, every name, time, place and object of its fact, however few words the length guidance aims for: the notebook line does not replace it. A greeting that carries first words is longer for it.
 
 ## The notebook

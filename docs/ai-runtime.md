@@ -9,14 +9,12 @@ reach which output is `docs/blueprint-generation-flows.md`.
 
 Pure `packages/game-engine/src/role-request.ts` builds each role's authorised
 context (`ai-context.ts`) and renders its prompt (`ai-prompts.ts`) at the
-request's `reading_age`, the reader's, its own input
-(`packages/game-engine/src/reading-age.ts` reads it from the profile, per
-request); it imports no database, so the eval harness calls it too
+request's `reading_age` (`packages/game-engine/src/reading-age.ts` reads the
+profile's); it imports no database, so the eval harness calls it too
 (`tests/api/unit/role-request.test.ts`). `buildRoleMessages` and
-`buildNarrationMessages` construct the system/user pair for live OpenRouter,
-live Claude CLI and replay, including plain `intro` and `ambience`. The system
-message sets the output format. The user message carries the role prompt, its
-grounding rules and any structured context. Tests compare live and replay
+`buildNarrationMessages` build the system/user pair for every provider and
+replay: the system message sets the output format, the user message carries
+the prompt and context. Tests compare live and replay
 messages byte for byte (`tests/api/unit/narrator-messages.test.ts`).
 
 Recorded state replaces refereeing: the engine derives what a turn can bring
@@ -26,9 +24,7 @@ out from the graph and the events.
 
 The roles and their output contracts are `ai-contracts.ts`. `graph_talk` plays
 a greeting and every line of a conversation, and `graph_search` a search; both
-return notebook lines. `graph_search` states both word budgets unless the
-engine already knows the outcome (`OUTCOME_LENGTH_BY_ROLE` in
-`ai-prompts.ts`). `graph_accusation` reports who a line names and what it cites;
+return notebook lines. `graph_accusation` reports who a line names and what it cites;
 `graph_accusation_round`, the judge, argues the engine's reply; `graph_ending`
 tells the closing scene, `graph_case_question` answers questions after a win
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
@@ -51,6 +47,12 @@ within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators
 Talk and search return what they make up as `lore` (at most two 25-word facts
 about a place or person), saved in `payload.lore` for later turns
 (`clue-graph/lore.ts`). The reading level always wins.
+
+**Content outranks length.** Each role's length guidance first names what its
+turn must say in full (`MUST_SAY` in `ai-prompts.ts`); the word budget
+(`age-profile.ts`) sizes only the narrator's own words around it, a direction
+a character's personality may take either way. A search the engine cannot
+foresee states both budgets.
 
 ## What each role sees
 
@@ -91,18 +93,18 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
   the model says where speech ends, and a quote closed at the end would give
   the character the narrator's beat.
 - The backend re-checks every reported clue against what the state offered
-  (`turn/resolve-clue-graph.ts`): a report not offered, or notebook lines that
-  are not exactly the clues that came out, fail the turn before anything is
-  saved.
+  (`turn/resolve-clue-graph.ts`): a report not offered, notebook lines that
+  are not exactly the clues that came out, or narration using too few of a
+  clue's fact words to have said it (`clue-graph/spoken.ts`), fail the turn
+  before anything is saved.
 - When the model reports `input_understood: false` (gibberish), the parser
   empties what the turn earned; nothing is counted.
 - Rules that span fields are the parser's, never asked of the model.
 
 ## Clue discovery
 
-Discovery is event-sourced: a clue is discovered once a `search`, `ask` or
-`talk` event records its id. `packages/game-engine/src/clue-discovery.ts` is
-the only place that knows how a reveal is recorded.
+A clue is discovered once a `search`, `ask` or `talk` event records its id;
+only `packages/game-engine/src/clue-discovery.ts` knows how.
 `game_sessions.discovered_clues` is a cache; `game-get` rebuilds the notebook
 from history.
 
@@ -146,18 +148,16 @@ Contract, prompt, context and provider changes update its tests.
 
 ## Failures, logs and attribution
 
-- Provider calls retry with backoff. A retriable failure, including an output
-  that breaks its contract, answers `503` with `details.retriable: true`; the
-  web client owns the retry policy. The server logs each failed attempt once,
+- Provider calls retry with backoff. A retriable failure, a broken contract
+  included, answers `503` with `details.retriable: true`; the web client
+  retries. The server logs each failed attempt once,
   with its role and cause (`request.ai_retriable`); the player sees only the
   narrator thinking until an answer or the final failure.
 - A blueprint that cannot be read or parsed is logged (`blueprint.read_failed`,
   `blueprint.parse_failed`) and treated as missing; a parse failure is
   logged once per version of the file.
-- Every AI call logs one JSON line to stdout with the requested and reported
-  model; `AI_CALL_LOG` adds full prompts and outputs
-  (`docs/ai-configuration.md`).
-- Each AI-narrated event stores the model of its own call in
-  `game_events.model`, and the age it was
-  written at in its payload's `reading_age`; the trace pipeline reads both
-  from the event, not the session or its profile.
+- Every AI call logs one JSON line to stdout; `AI_CALL_LOG` adds full prompts
+  and outputs (`docs/ai-configuration.md`).
+- Each AI-narrated event stores its call's model in `game_events.model` and
+  its age in `payload.reading_age`; the trace pipeline reads both from the
+  event.

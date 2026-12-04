@@ -11,12 +11,16 @@
  *      unfamiliar words a passage may introduce. This does NOT change with the
  *      kind of interaction.
  *
- *   2. LENGTH (depends on interaction × age) — how many words to write. Each
- *      (interaction, age) pair has ONE explicit target word budget (see
- *      WORD_BUDGET). There is NO minimum and the budget is GUIDANCE: the
- *      narrator may go a little over when the character or moment needs it.
- *      Budgets are listed explicitly per age rather than derived from a
- *      multiplier, so the actual target at each age is legible at a glance.
+ *   2. LENGTH (depends on interaction × age) — how many words of its own the
+ *      narrator writes. Each (interaction, age) pair has ONE explicit target
+ *      word budget (see WORD_BUDGET). The budget is a direction, never a limit,
+ *      and it never outranks content: what a turn must say (a clue, the place's
+ *      facts, how someone looks) is said in full first, and the budget sizes
+ *      only what the narrator adds around it. A character may talk at length or
+ *      curtly, as their personality fits, and the moment may run longer. There
+ *      is no minimum. Budgets are listed explicitly per age rather than derived
+ *      from a multiplier, so the actual target at each age is legible at a
+ *      glance.
  *
  * The per-age levels are informed by UK National Curriculum English (KS1/KS2),
  * © Crown copyright, reused under the Open Government Licence v3.0, and by the
@@ -199,15 +203,31 @@ export function renderComplexityGuidance(age: number): string {
   ].join("\n");
 }
 
+// How every length guidance ends: the budget is a direction, and the moment or
+// a character's own way of talking may take it either way.
+const LENGTH_DIRECTION =
+  "This is a direction, not a limit: the moment, or a character's personality, may take it longer or shorter. Never write a wall of text.";
+
 /**
- * Length guidance for a specific interaction at an age: one explicit word
- * budget, framed as soft guidance biased short — never a hard cap.
+ * The first line of length guidance: what the turn must say comes first and in
+ * full, so no budget can cause the narrator to drop it. `mustSay` names it for
+ * the role; without one, the role's task is what it must say.
  */
-export function renderLengthGuidance(id: InteractionId, age: number): string {
+function contentFirst(mustSay?: string): string {
+  return mustSay
+    ? `Length: first say everything this turn must say, in full: ${mustSay}. Length never outranks it.`
+    : "Length: first say everything the task asks, in full. Length never outranks it.";
+}
+
+/**
+ * Length guidance for a specific interaction at an age: content first, then
+ * one explicit word budget for the narrator's own words, as a direction.
+ */
+export function renderLengthGuidance(id: InteractionId, age: number, mustSay?: string): string {
   const target = wordBudget(id, age);
   return [
-    `Length (guidance, not a hard limit): aim for about ${target} words. Prefer shorter; never write a wall of text.`,
-    `Go a little over only if the character or the moment truly needs it.`,
+    contentFirst(mustSay),
+    `Then be as brief as that allows: aim for about ${target} words of your own around it. ${LENGTH_DIRECTION}`,
   ].join("\n");
 }
 
@@ -222,19 +242,20 @@ export function renderLengthGuidance(id: InteractionId, age: number): string {
 export function renderOutcomeLengthGuidance(
   age: number,
   branches: readonly { id: InteractionId; when: string }[],
+  mustSay?: string,
 ): string {
   const clauses = branches.map(
     (b) => `${b.when}, aim for about ${wordBudget(b.id, age)} words`,
   );
   return [
-    `Length (guidance, not a hard limit): ${clauses.join("; ")}. Prefer shorter; never write a wall of text.`,
-    `Go a little over only if the character or the moment truly needs it.`,
+    contentFirst(mustSay),
+    `Then be as brief as that allows, in words of your own around it: ${clauses.join("; ")}. ${LENGTH_DIRECTION}`,
   ].join("\n");
 }
 
 /** Combined complexity + length guidance for an interaction at an age. */
-export function renderGuidance(id: InteractionId, age: number): string {
-  return `${renderComplexityGuidance(age)}\n${renderLengthGuidance(id, age)}`;
+export function renderGuidance(id: InteractionId, age: number, mustSay?: string): string {
+  return `${renderComplexityGuidance(age)}\n${renderLengthGuidance(id, age, mustSay)}`;
 }
 
 /**

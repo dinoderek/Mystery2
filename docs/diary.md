@@ -6,6 +6,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 | Dates | Topic | Threads |
 |---|---|---|
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
+| 3-4 Dec | [A greeting that kept to its length](#a-greeting-that-kept-to-its-length) | narrator, judges |
 | 30 Nov | [The judge follow-ups, measured together](#the-judge-follow-ups-measured-together) | judges, evals |
 | 30 Nov | [A second played game for the narration judges](#a-second-played-game-for-the-narration-judges) | judges, evals |
 | 30 Nov | [The fabrication judge stops excusing](#the-fabrication-judge-stops-excusing) | judges, evals |
@@ -29,7 +30,7 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 4 Dec
+## 3-4 Dec
 
 ### Characters who carry their own day
 
@@ -38,7 +39,7 @@ Nothing merged between 29 October and 9 November.
 - **Problem:** In the 3 Dec Missing Blue Rosette game, Oliver could not say
   when his own dog was washed, and Mrs. Dove recited Tilly's sheet as an
   answer. A character held loose facts, not the day they lived.
-- **Detected:** The 3 Dec playtest.
+- **Detected:** The operator's 3 Dec playtest.
 - **Solution:** Agents added to the case format each character's `account`
   (their day in time order, each entry one of their own clues or plain text),
   `wants` (a want and a fear), and the case's `common_knowledge`. The
@@ -47,7 +48,24 @@ Nothing merged between 29 October and 9 November.
 - **Result:** The mock case carries all three. Still open: the six cases,
   the narrator and the judges do not use them yet.
 
-[#452](https://github.com/dinoderek/Mystery2/pull/452)
+### A greeting that kept to its length
+
+*narrator, judges*
+
+- **Problem:** Mr. Okafor's greeting had to carry his looks and a 32-word
+  first statement in a 20-word greeting budget. He said only "Morning! Mind
+  the puddles", and the clue went into the notebook unspoken.
+- **Detected:** The operator, playing The Missing Blue Rosette on 3 Dec.
+- **Solution:** Every role's length guidance now names what its turn must say,
+  in full, before a budget that sizes only the narrator's own words, as a
+  direction. Budgets are unchanged. A turn whose narration uses too few of a
+  clue's fact words is refused before it is saved, and the greeting joins the
+  narration break library.
+- **Result:** Over the 72 clue turns played so far, the check refuses the
+  three that never said their clue and passes the rest. Still open: whether
+  live greetings now say their first words.
+
+[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#452](https://github.com/dinoderek/Mystery2/pull/452)
 
 ## 28-30 Nov
 

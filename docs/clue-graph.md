@@ -18,8 +18,8 @@ Everything a player can learn is a clue; what holds one back is a gate.
 | Tell | What a character does, hinting at more | Yes |
 | Conclusion | An all-of or any-of rule over clues and conclusions | No |
 
-A character's clue is reached one
-way (`reached.by`): `first_meeting`; `seen` (tells only), `with` one of their
+A character's clue is reached
+(`reached.by`): `first_meeting`; `seen` (tells only), `with` one of their
 statements or when a `subject` comes up; `asked` `about`, once one of
 `prompted_by` (clues, or `"opening"`) is held; or `gated`, when its `gate`
 opens.
@@ -33,32 +33,35 @@ A gate has up to three parts:
 With `after` alone, it comes when asked once those are out (a confession).
 With `use` and `line`, either opens it. `physical: true` cannot be bluffed:
 its `use` clues must be held. A
-gated statement may `takes_back` the character's earlier false statements.
-Using a clue means showing it or making its point, not holding it.
+gated statement may `takes_back` their earlier false statements.
+Holding a clue is not [using it](ai-runtime.md).
 
 ## The case file
 
 One JSON file, `"format": "clue-graph/2"`, maps keyed by ID; unknown fields
-and formats are rejected by name. It holds facts, not narration. Each states every name, time, place
-and object. Beyond the schema:
+and formats are rejected by name. Facts, not narration, stating every name,
+time, place and object. Beyond the schema:
 
 - A spot with `revealed_by` is hidden until the clue naming it is held.
-- `personality` and `demeanor` (by stance) direct the narrator; `knows`:
-  true facts on themselves, the place, others and the time, never clues;
-  `does_not_know`: what they would not know, and why.
+- `personality` (a range of manner) and `demeanor` (by stance) direct the
+  narrator; `knows`: true facts, never clues; `does_not_know`: what they
+  would not know, and why.
+- `account`: their day in time order, each entry one of their clues,
+  worded only by its `fact`, or `text`. True statements once, tells
+  optionally, lies never. Anything hidden is a clue; an entry is secret
+  while its gated clue is not out. Story-checked when present.
+- `wants`: `want` and `fear` today; `common_knowledge`, per case: who people
+  are, how the day runs.
 - `colour: true`: a clue nothing depends on.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
 
-Older saves are refused ([conventions](backend-conventions.md)).
-
 ## Validation
 
-`npm run validate:clue-graph -- <file>` exits 0 valid,
-1 invalid, 2 unreadable, 3 misuse; each fault names its field.
+`npm run validate:clue-graph -- <file>`: each fault names its field.
 
-`node scripts/print-clue-graph-trails.mjs <file>` prints each
-conclusion's routes.
+`node scripts/print-clue-graph-trails.mjs <file>` prints the
+routes.
 
 References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues;
 `points_at` and the cover name what the case holds;
@@ -114,8 +117,8 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
   or a tell seen with what came out, is dropped; gibberish records nothing.
 - **Search** (`graph_search`) gives one clue. The engine names the spot from
   the words, else the narrator picks a visible spot's clue, the room's, or
-  none. A hidden spot shows once its pointer is held; before, words fitting
-  it best find nothing, and the narrator never hears of it.
+  none. Until a hidden spot shows, words fitting it best find nothing; the
+  narrator never hears of it.
 - **Notebook lines**, one per clue a turn brings out, are saved in the event's
   `notebook`; a missing, extra, blank or repeated line fails the turn, one for
   a held clue is dropped. Every reader uses it.
@@ -128,10 +131,9 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 
 A [conversation](game.md#the-accusation): `graph_accusation` reports who a
 line names and the held clues it cites; the engine decides on the last name,
-every citation. Naming the culprit wins with the confession held (their gated
-true statements the culprit conclusion names), or that conclusion holding on
-live clues, one cited. `back` after a judged round, or the
-`ROUNDS_PER_ACCUSATION`th of any kind, spends one.
+every citation. Naming the culprit wins with the confession (their gated true statements
+the culprit conclusion names) held, or that conclusion met on live clues, one
+cited.
 
 An unproven round saves `accuse_failed`, `spent`, `reply_kind`: `clarify`
 judges nothing, else `flaw`, `alternative`, `missing`.
@@ -140,7 +142,7 @@ clues, or retracted statements with speaker (flaw first); people a cited
 culprit route must still clear (not accused or culprit), with a lead; else a
 missing fact type, lead.
 Missing types follow the nearest non-confession culprit route, never its facts;
-leads avoid the culprit. Replies never confirm names. Won endings
+leads avoid the culprit. Won endings
 (`graph_ending`) explain, `graph_case_question` answers; losses, nothing.
 
 ## The narrator's judgement
@@ -151,6 +153,5 @@ names; other scenes, only scenery and manner. Earlier narration stays. Who, when
 and where are never invented, nor "I didn't see" unless true. A clue that
 comes out is told whole in narration and notebook.
 
-Talk is generous on wording, strict on deeds; a clue shown and dodged opens
-on a follow-up. Cases:
+Talk is generous on wording, strict on deeds. Cases:
 `evaluation/runtime/cases/clue-graph/` ([grading](../evaluation/runtime/README.md)).

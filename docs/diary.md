@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
 | 3-4 Dec | [The accusation as a dialogue](#the-accusation-as-a-dialogue) | judges, evals |
 | 3-4 Dec | [A greeting that kept to its length](#a-greeting-that-kept-to-its-length) | narrator, judges |
 | 30 Nov | [The judge follow-ups, measured together](#the-judge-follow-ups-measured-together) | judges, evals |
@@ -32,6 +33,22 @@ Nothing merged between 29 October and 9 November.
 
 ## 3-4 Dec
 
+### Characters who carry their own day
+
+*blueprints*
+
+- **Problem:** In the 3 Dec Missing Blue Rosette game, Oliver could not say
+  when his own dog was washed, and Mrs. Dove recited Tilly's sheet as an
+  answer. A character held loose facts, not the day they lived.
+- **Detected:** The operator's 3 Dec playtest.
+- **Solution:** Agents added to the case format each character's `account`
+  (their day in time order, each entry one of their own clues or plain text),
+  `wants` (a want and a fear), and the case's `common_knowledge`. The
+  validator rejects an account that borrows a clue, repeats one, includes a
+  lie, leaves out a true statement or runs out of time order.
+- **Result:** The mock case carries all three. Still open: the six cases,
+  the narrator and the judges do not use them yet.
+
 ### The accusation as a dialogue
 
 *judges, evals*
@@ -40,7 +57,7 @@ Nothing merged between 29 October and 9 November.
   down four times with reasons its own clues answered. Holding Mr. Okafor's
   sighting of Tilly and the rosette in Biscuit's bag, the player heard "a
   rosette in a bag does not show who put it there".
-- **Detected:** The played game, session `a8e6a43d`; a plan to make the
+- **Detected:** The operator's played game, session `a8e6a43d`; a plan to make the
   accusation a dialogue that a model judge leads and decides followed.
 - **Solution:** Its first step: a turn judge, `gm_refusal`, grades each
   refusal: its hole must be open on the clues the investigator cited, and it
@@ -76,8 +93,7 @@ Also:
   Oliver vouching for Tilly (a known miss, graded minor), plus two made up: a
   refusal that tells the marquee visit, and Mrs. Dove placing Tilly there.
 
-[#451](https://github.com/dinoderek/Mystery2/pull/451),
-[#453](https://github.com/dinoderek/Mystery2/pull/453),
+[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#453](https://github.com/dinoderek/Mystery2/pull/453),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

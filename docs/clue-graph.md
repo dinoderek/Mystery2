@@ -47,7 +47,7 @@ time, place and object. Beyond the schema:
 - `account`, required: their day in time order, each entry one of their
   clues, worded only by its `fact`, or `text`. Every true statement once,
   tells optionally, lies never. Anything hidden is a clue; an entry is secret
-  while its gated clue, or a tell's statement, is not out.
+  while it, or a tell's statement, is gated and not out.
 - `common_knowledge`, per case: who people are, how the day runs.
 - `colour: true`: a clue nothing depends on.
 - Optional artwork: `visual_direction`, `cover` and image IDs

@@ -61,7 +61,7 @@ describe("selectable clue-graph case", () => {
       writeFixture("Small club-welly prints squelch through the pumpkin mush.");
       const auth = await setupApiTestAuth("clue-graph-snapshot");
       const started = await start(auth, clueGraphCaseId(FIXTURE_ID));
-      expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/2" });
+      expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/3" });
 
       writeFixture("EDITED ON DISK");
       const turn = GameTurnResponseSchema.parse(await (await sendLine(auth, started.game_id, "search the smashed pumpkin")).json());
@@ -143,7 +143,7 @@ describe("selectable clue-graph case", () => {
       "bye",
       "go to the potting shed",
       "talk to Toby",
-      "What about the missing key?",
+      "What about the greenhouse key?",
       "bye",
       "go to the garden",
       "talk to Mr. Thorne",

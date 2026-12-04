@@ -35,7 +35,7 @@ this workspace, and do not commit or run tests.
 
 ## Hard rules
 
-- `"format": "clue-graph/2"`. `metadata.id` is kebab-case and names this
+- `"format": "clue-graph/3"`. `metadata.id` is kebab-case and names this
   story.
 - `metadata.size` and `metadata.size_overrides` are the brief's `size` and
   `sizeOverrides`; leave `size_overrides` out when the brief has none. A case

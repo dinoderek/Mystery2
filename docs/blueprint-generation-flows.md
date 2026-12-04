@@ -7,7 +7,7 @@ store ids.
 
 ## Generating a clue-graph case
 
-`./dev generate` writes `clue-graph/2` cases only, with the Claude agent in a
+`./dev generate` writes `clue-graph/3` cases only, with the Claude agent in a
 workspace, from a brief (`packages/blueprint-generator/src/clue-graph-brief.ts`).
 Prompt: `packages/blueprint-generator/src/clue-graph-prompt.md`: a child's-game
 check, no age guidance or validator rule; workspace validator: the mechanical
@@ -67,10 +67,10 @@ Every row also gets the profile's `reading_age`.
 |---|---|---|---|---|
 | Menu line | `blueprints-list` (`one_liner`) | `metadata.title`, the first opening fact | — | — |
 | Opening | `game-start` (`intro`); the notebook's Story | `opening.facts` | — | `metadata.image_id` |
-| Arrival | the move action, `game-enter` (`ambience`) | The destination's name, `facts` and visible spot names; each character there's public face, `personality` and attitude | The last arrival there; whether visited before; lore | `location_image_id` |
+| Arrival | the move action, `game-enter` (`ambience`) | The destination's name, `facts` and visible spot names; each character there's public face and `personality` | The last arrival there; whether visited before; lore | `location_image_id` |
 | Search | the search action (`graph_search`) | The location's name, `facts` and visible spots; the named spot's clue, or candidates | History there; `search_query`; lore | — |
-| Talk | the talk and ask actions (`graph_talk`) | The character's state: first words, answers, tells, gates, what they keep back; `knows`; `does_not_know`; first-meeting appearance | History with that character; the line and earlier lines; lore | `portrait_image_id` (talk) |
-| Farewell | the end-talk action (`talk_end`) | Location summaries; the public roster; the character's `personality`, attitude and found clues as notebook lines | History with that character; lore | `location_image_id` |
+| Talk | the talk and ask actions (`graph_talk`) | Their state: first words, answers, tells, gates, what they keep back; `wants`; `account`, secrets marked; `common_knowledge`; first-meeting appearance | History with that character; the line and earlier lines; lore | `portrait_image_id` (talk) |
+| Farewell | the end-talk action (`talk_end`) | Location summaries; the public roster; the character's `personality` and found clues as notebook lines | History with that character; lore | `location_image_id` |
 | Accusation start | the accuse action (`accusation_start`) | Location and timing; the public roster | All history, or none | — |
 | Accusation | the accuse action (`graph_judge`; `graph_ending` when it ends) | The whole case and held clues; on a win the culprit conclusion and motive; the action count | The accusation so far; turns left; reasoning | — |
 | Case questions | a post-win line (`graph_case_question`) | `truth`, conclusions, false statements' `why`, held clues | Ending, earlier questions | — |

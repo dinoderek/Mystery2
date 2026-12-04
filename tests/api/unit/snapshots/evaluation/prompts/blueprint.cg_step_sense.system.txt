@@ -16,17 +16,15 @@ facts, not their style.
 - `characters`: `role` (`culprit`, `suspect` or `witness`), `location`,
   `personality`, `wants`, `appearance` and `account`: their day in time
   order, each entry one of their clues or `text` told freely, secret while
-  it names a gated clue not out. Judge nothing by `knows`, `does_not_know`
-  or `demeanor`.
+  it names a gated clue not out.
 - `common_knowledge`: who people are, told freely.
 - `clues`, by `kind`. Evidence is found by searching its source. What it
   shows is true, and proves only what it shows. A statement is what a
   character claims: `truth: false`, with its `why`, is a lie the case means
   them to tell. A tell is what is observed of a character. `reached` says
   how a character's clue comes out: `first_meeting`; `seen` (a tell, with
-  one of their statements or when a subject comes up); `asked` about a
-  subject once one of `prompted_by` is held (`opening` stands for the
-  opening); or `gated`. A gate opens once its `after` clues are out, when
+  one of their statements or when a subject comes up); `asked`, told
+  when the talk reaches its fact, with nothing held; or `gated`. A gate opens once its `after` clues are out, when
   the player shows a `use` clue (any or all of them), or takes its `line` of
   questioning, which its `hinted_by` tell hints at. A gated statement may
   `takes_back` the character's earlier false ones.
@@ -39,8 +37,8 @@ facts, not their style.
 
 The case passed `validateClueGraph`, or its failures are reported
 separately. It checks shape and references; that every clue is reached
-from the opening without a bluff; that an asked clue has a prompt and a
-worded gate a hinting tell; that every false statement is taken back, by a
+from the opening without a bluff; that a
+worded gate has a hinting tell; that every false statement is taken back, by a
 clue not reached before it; that every conclusion is reached and every suspect
 cleared by one; that the culprit has a route within the turn budget; that no
 spot or plain search holds two clues; that `after` links have no cycle;
@@ -79,10 +77,9 @@ it, reading only what they hold at that point?
 
 Code derives `player_view`. `waves` lists clues by the earliest point they can
 be held. `steps` lists each clue the player must do
-something to get, by its `way`:
+something to get, by its `way` (a character answers a plain question with
+nothing held, so asking is no step):
 
-- `ask`: ask the character about `about`. The `prompt` leads should make a
-  child think to ask this person that.
 - `gate`: open the character's gate, by showing a `show` lead (making its
   point), or by taking the `line` of questioning that a `hint` tell suggests.
   `after` leads are the character's earlier clues, already out; with nothing
@@ -99,8 +96,6 @@ step's leads, and nothing else: no timeline, no conclusion, no `why`, no later
 clue. A narrator words each fact in play, so judge whether the facts carry the
 lead, not their wording. Ask:
 
-- ask: does a lead mention `about`, or make the child wonder about it, and
-  point at this person?
 - show: would the child see that the lead bears on what this person said or
   did, and bring it to them? Shown against a claim, do the leads contradict
   it or its grounds, with no innocent reading?

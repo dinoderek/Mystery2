@@ -5,8 +5,7 @@ import { ACCOUNT_TIME, type ClueGraphAccountEntry, type ClueGraphCase } from "./
  * The checks on a character's `account` (`docs/clue-graph.md`, "The case
  * file"): each entry references one of the character's own statements or
  * tells, never a false statement, never twice; every true statement of theirs
- * is in it; and it runs in time order. A character with no account is not
- * checked.
+ * is in it; and it runs in time order.
  */
 
 type Report = (path: (string | number)[], message: string) => void;
@@ -63,6 +62,5 @@ function checkAccount(graph: ClueGraphCase, character: string, account: ClueGrap
 }
 
 export function checkAccounts(graph: ClueGraphCase, report: Report) {
-  for (const [id, character] of Object.entries(graph.characters))
-    if (character.account) checkAccount(graph, id, character.account, report);
+  for (const [id, character] of Object.entries(graph.characters)) checkAccount(graph, id, character.account, report);
 }

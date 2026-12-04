@@ -68,17 +68,17 @@ describe("the hand-written stories", () => {
   it("declare no size, so fit none and are checked for none", () => {
     expect(GREENHOUSE.metadata.size).toBeUndefined();
     expect(DRAGON.metadata.size).toBeUndefined();
-    // Sam's alibi for Nina is the dragon crown's false alibi for someone else.
-    expect(measureCase(DRAGON)).toMatchObject({ false_alibis: 1, hidden_spots: 1, shortest_route: 2 });
+    // Sam's alibi for Nina is false, but no route without the confession draws on it.
+    expect(measureCase(DRAGON)).toMatchObject({ false_alibis: 0, hidden_spots: 1, shortest_route: 2 });
     expect(measureCase(GREENHOUSE)).toMatchObject({ false_alibis: 0, cleared_on_every_route: 1 });
   });
 
   it("counts a false alibi only where a route without the confession draws on it", () => {
     const graph = dragon();
-    // Mr. Pike's sighting of Nina no longer follows from Sam taking his alibi back.
-    clue(graph, "clue_pike_saw_nina").reached = { by: "asked", about: "Nina at lunchtime", prompted_by: ["nina_admits_practising"] };
+    // Mr. Pike tells his sighting of Nina only when shown Sam taking his alibi back.
+    clue(graph, "clue_pike_saw_nina").reached = { by: "gated", gate: { use: { any: ["sam_retracts"] } } };
     expect(issues(graph)).toEqual([]);
-    expect(measureCase(graph).false_alibis).toBe(0);
+    expect(measureCase(graph).false_alibis).toBe(1);
   });
 });
 
@@ -96,6 +96,8 @@ describe("the story checks", () => {
     const graph = greenhouse();
     graph.conclusions.culprit_toby.rule = { all: ["clue_welly_prints", "mia_cleared"] };
     clue(graph, "clue_spare_key_book").colour = true;
+    // Ms. Hale's key sighting served only the spare-key route.
+    clue(graph, "clue_hale_key_last_seen").colour = true;
     expect(issues(graph)).toEqual([
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit within the turn budget; it needs two',
     ]);
@@ -106,6 +108,8 @@ describe("the story checks", () => {
     // Toby clearing Mia is his own admission, so it counts as the confession.
     graph.conclusions.culprit_toby.rule = { any: ["toby_confession", { all: ["toby_not_mia", "clue_welly_prints"] }] };
     clue(graph, "clue_spare_key_book").colour = true;
+    // Ms. Hale's key sighting served only the spare-key route.
+    clue(graph, "clue_hale_key_last_seen").colour = true;
     expect(issues(graph)).toEqual([
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route within the turn budget without the confession',
     ]);
@@ -123,6 +127,8 @@ describe("the story checks", () => {
     const hammerRoutes = [{ all: ["clue_hammer", "clue_welly_prints"] }, { all: ["clue_hammer", "mia_cleared"] }];
     graph.conclusions.culprit_toby.rule = { any: hammerRoutes };
     clue(graph, "clue_spare_key_book").colour = true;
+    // Ms. Hale's key sighting served only the spare-key route.
+    clue(graph, "clue_hale_key_last_seen").colour = true;
     expect(culpritRoutes(graph).map((route) => route.confession)).toEqual([true, true]);
     expect(issues(graph)).toEqual([
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route within the turn budget without the confession',
@@ -159,6 +165,16 @@ describe("the story checks", () => {
     expect(issues(graph)).toEqual([]);
   });
 
+  it("counts an asked clue as free: only a gate, a hidden spot or a held statement holds one back", () => {
+    const graph = sizedCase({ ...floors("small"), clues: 15 });
+    for (const [id, entry] of Object.entries(graph.clues))
+      if (entry.kind === "tell") clue(graph, id).reached = { by: "seen", subject: "the weather" };
+    expect(issues(graph)).toEqual([]);
+    // The aside told when asked, not behind its gate, tips the story over.
+    clue(graph, "extra_1").reached = { by: "asked" };
+    expect(issues(graph)).toEqual(["clues: 13 of 15 clues are free from the opening; at most four in five may be"]);
+  });
+
   it("rejects a character with more first words than a greeting carries", () => {
     const graph = greenhouse();
     clue(graph, "react_toby_trainers").reached = { by: "first_meeting" };
@@ -171,7 +187,7 @@ describe("the story checks", () => {
     clue(graph, "clue_glass_outside").colour = true;
     expect(issues(graph)).toEqual([
       'clues.clue_glass_outside.colour: Clue "clue_glass_outside" is marked colour, but something depends on it',
-      'clues.dobbs_rounds: Clue "dobbs_rounds" supports, opens and prompts nothing, and is not marked colour',
+      'clues.dobbs_rounds: Clue "dobbs_rounds" supports, opens, points to and hints at nothing, and is not marked colour',
     ]);
   });
 
@@ -182,6 +198,7 @@ describe("the story checks", () => {
       by: "gated",
       gate: { after: ["thorne_never_set_foot"], use: { any: ["clue_boot_prints", "thorne_alibi"] } },
     };
+    delete clue(graph, "thorne_alibi").colour;
     expect(issues(graph)).toEqual([
       'clues.clue_thorne_measured.reached.gate: Clue "clue_thorne_measured" opens on "thorne"\'s own statements alone',
     ]);
@@ -208,7 +225,6 @@ const PATHS: Record<SizeCount, string> = {
   culprit_routes: "conclusions.culprit_named.rule",
   false_alibis: "clues",
   cleared_on_every_route: "conclusions.culprit_named.rule",
-  knows_per_character: "characters.culprit.knows",
 };
 
 describe.each(["small", "medium", "large"] as ClueGraphSize[])("a %s case", (size) => {

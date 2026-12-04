@@ -338,12 +338,8 @@ describe("arrival (ambience) derives its inputs from the session history", () =>
     const characters = charactersIn(prompt);
     expect(characters.map((c) => c.id)).toEqual(["char-alice"]);
     expect(Object.keys(characters[0]).sort()).toEqual([
-      "appearance", "first_name", "id", "initial_attitude_towards_investigator",
-      "personality", "sex",
+      "appearance", "first_name", "id", "personality", "sex",
     ]);
-    expect(characters[0].initial_attitude_towards_investigator).toBe(
-      blueprint.world.characters[0].initial_attitude_towards_investigator,
-    );
     expect(prompt).not.toContain(blueprint.world.characters[0].clues[0].text);
     expect(prompt).not.toContain(blueprint.world.characters[1].appearance);
     expect(prompt).toContain("## Characters present");

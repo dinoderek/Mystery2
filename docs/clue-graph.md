@@ -18,10 +18,9 @@ Everything a player can learn is a clue; what holds one back is a gate.
 | Tell | What a character does, hinting at more | Yes |
 | Conclusion | An all-of or any-of rule over clues and conclusions | No |
 
-A character's clue is reached
-(`reached.by`): `first_meeting`; `seen` (tells only), `with` one of their
-statements or when a `subject` comes up; `asked` `about`, once one of
-`prompted_by` (clues, or `"opening"`) is held; or `gated`, when its `gate`
+A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
+only), `with` one of their statements or when a `subject` comes up; `asked`,
+with nothing held, when the talk reaches it; or `gated`, when its `gate`
 opens.
 
 A gate has up to three parts:
@@ -38,20 +37,18 @@ Holding a clue is not [using it](ai-runtime.md).
 
 ## The case file
 
-One JSON file, `"format": "clue-graph/2"`, maps keyed by ID; unknown fields
-and formats are rejected by name. Facts, not narration, stating every name,
+One JSON file, `"format": "clue-graph/3"`, maps keyed by ID; unknown fields,
+removed fields and other formats (`clue-graph/2` too) are rejected by name. Facts, not narration, stating every name,
 time, place and object. Beyond the schema:
 
 - A spot with `revealed_by` is hidden until the clue naming it is held.
-- `personality` (a range of manner) and `demeanor` (by stance) direct the
-  narrator; `knows`: true facts, never clues; `does_not_know`: what they
-  would not know, and why.
-- `account`: their day in time order, each entry one of their clues,
-  worded only by its `fact`, or `text`. True statements once, tells
-  optionally, lies never. Anything hidden is a clue; an entry is secret
-  while its gated clue is not out. Story-checked when present.
-- `wants`: `want` and `fear` today; `common_knowledge`, per case: who people
-  are, how the day runs.
+- `personality` (a range of manner) and `wants` (`want` and `fear` today)
+  direct the narrator.
+- `account`, required: their day in time order, each entry one of their
+  clues, worded only by its `fact`, or `text`. Every true statement once,
+  tells optionally, lies never. Anything hidden is a clue; an entry is secret
+  while it, or a tell's statement, is gated and not out.
+- `common_knowledge`, per case: who people are, how the day runs.
 - `colour: true`: a clue nothing depends on.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
@@ -64,10 +61,10 @@ time, place and object. Beyond the schema:
 routes.
 
 References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues;
-`points_at` and the cover name what the case holds;
+the cover names what the case holds;
 `clears` names a suspect; one culprit, named by one conclusion. From the opening, adding reachable clues without bluffs, it rejects:
 
-- a clue never reached, or an asked clue with no prompt;
+- a clue never reached;
 - a worded gate no tell hints at;
 - a false statement never taken back, or only by a clue reached first;
 - a conclusion never reached, or a suspect no conclusion clears;
@@ -81,8 +78,10 @@ Story checks, for authored cases:
 - a culprit with fewer than two routes, or none without the confession (the
   culprit's gated true statements, never held on it), or over 256 to check;
 - a clue nothing names unless marked `colour`, or a colour clue something does;
-- over four clues in five free (reached holding nothing);
+- over four clues in five free: only a gate, a hidden spot or a held
+  statement holds one back;
 - a character with more first words than a greeting carries;
+- an account out of order, or missing a true statement;
 - a case outside its size.
 
 A statement taken back counts as held. Routes use the game's costs
@@ -100,7 +99,7 @@ exact, clues a range, the rest floors.
 |---|---|---|---|
 | Turns, locations, suspects, witnesses | 8, 3, 1, 2 | 12, 4, 2, 2 | 16, 6, 3, 3 |
 | Clues | 15–20 | 25–35 | 40–55 |
-| Gated, false, hidden spots, routes, `knows` each | 3, 1, 0, 2, 6 | 5, 2, 1, 2, 6 | 8, 4, 2, 3, 6 |
+| Gated, false, hidden spots, routes | 3, 1, 0, 2 | 5, 2, 1, 2 | 8, 4, 2, 3 |
 | Without the confession: shortest route, false alibis, suspects always cleared | 3, 0, 0 | 4, 1, 0 | 5, 1, 1 |
 
 The shortest counts its rule's clues. A false alibi clears someone else and
@@ -111,8 +110,9 @@ is false; such a route draws on it or its retraction.
 Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns without story checks. Each turn that counts saves its event in
 `payload.clue_graph`; all else derives from it.
 
-- **Talk** (`graph_talk`): the narrator gets `talkState`, `knows`,
-  `does_not_know` and first-meeting appearance, and reports what the line `opened` and
+- **Talk** (`graph_talk`): the narrator gets `talkState`, the account
+  (secret entries marked), wants, common knowledge and first-meeting
+  appearance, and reports what the line `opened` and
   `answered`. A report not offered fails the turn, unsaved; one already held,
   or a tell seen with what came out, is dropped; gibberish records nothing.
 - **Search** (`graph_search`) gives one clue. The engine names the spot from

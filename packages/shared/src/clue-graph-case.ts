@@ -59,7 +59,6 @@ export interface ClueGraphWorldCharacter {
   appearance: string;
   portrait_image_id?: string;
   personality: string;
-  initial_attitude_towards_investigator: string;
   is_culprit: boolean;
   /** Every statement and tell the character holds; the graph says when each comes out. */
   clues: ClueGraphWorldClue[];
@@ -134,7 +133,6 @@ export function buildClueGraphWorld(graph: ClueGraphCase): ClueGraphWorld {
     appearance: person.appearance.join(" "),
     ...(person.portrait_image_id ? { portrait_image_id: person.portrait_image_id } : {}),
     personality: person.personality,
-    initial_attitude_towards_investigator: Object.values(person.demeanor).find(Boolean) ?? "",
     is_culprit: person.role === "culprit",
     clues: Object.entries(graph.clues).flatMap(([clueId, clue]) =>
       clue.kind !== "evidence" && clue.source.character === id ? [{ id: clueId, text: clue.fact }] : [],

@@ -5,7 +5,7 @@ steps
   0  (start)  mode=explore actions=0
   1  (enter)  mode=explore actions=0
   2  "talk to Ms. Hale"  mode=talk actions=1 clues=hale_found_locked
-  3  "What about the missing key?"  mode=talk actions=1 clues=clue_hale_key_last_seen
+  3  "What about the greenhouse key?"  mode=talk actions=1 clues=clue_hale_key_last_seen
   4  "bye"  mode=explore actions=1
   5  "accuse"  mode=accuse actions=1
   6  "It was Toby"  mode=accuse actions=1
@@ -36,7 +36,7 @@ pages
   page 2 conversation "Ms. Hale"
     step 2 | You (investigator): "talk to Ms. Hale"
     step 2 | Narrator (narrator): "[Mock] Ms. Hale is here in The Greenhouse. Ms. Hale has short grey hair and muddy knees. She wears a green apron with gardening gloves in the pocket. Ms. Hale hums the same little tune when thinking. Ms. Hale says: Ms. Hale says she unlocked the greenhouse door at half past seven. It was still locked, and Bertha was smashed inside."
-    step 3 | You (investigator): "What about the missing key?"
+    step 3 | You (investigator): "What about the greenhouse key?"
     step 3 | Ms. Hale (character): "[Mock] Ms. Hale says: Ms. Hale says that on Wednesday at half past three the greenhouse key was on its hook. After that, only Toby and Mia were in the shed until she locked it. The next day, the key was gone."
   page 3 location "The Greenhouse"
     step 4 | You (investigator): "bye"

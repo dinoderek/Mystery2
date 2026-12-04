@@ -107,10 +107,10 @@ describe("each judge's prompt and answer", () => {
     expect((answer as { messages: string[] }).messages.join("\n")).toMatch(/no_such_clue/);
   });
 
-  it("lets a finding cite the opening, which a step can lead from", async () => {
+  it("lets a finding cite the opening", async () => {
     const definition = await loadJudge("cg_step_sense");
     const good = ANSWERS["blueprint.cg_step_sense"];
-    const finding = { severity: "minor", kind: "weak_way", ids: ["clue_hale_key_last_seen", "opening"], explanation: "The opening only hints." };
+    const finding = { severity: "minor", kind: "weak_way", ids: ["clue_hale_borrowed_pen", "opening"], explanation: "The opening only hints." };
     expect(validateJudgeAnswer(definition, { ...good, findings: [finding] }, greenhouse)).toMatchObject({ ok: true });
   });
 
@@ -159,30 +159,25 @@ describe("the player's view", () => {
     expect(view.reading_age).toBe(MIN_READING_AGE);
   });
 
-  it("makes a step of each ask, gate and hidden spot, leading with what is held before it", () => {
-    expect(step("clue_pike_saw_bundle")).toEqual({
-      clue_id: "clue_pike_saw_bundle",
+  it("makes a step of each gate and hidden spot, leading with what is held before it", () => {
+    expect(step("clue_crown_behind_dragon")).toEqual({
+      clue_id: "clue_crown_behind_dragon",
       wave: 1,
-      way: "ask",
-      from: { character: "pike" },
-      about: "the art room window",
-      leads: [{ id: "pike_roof", role: "prompt", fact: dragon.clues.pike_roof.fact }],
-    });
-    expect(step("clue_crown_behind_dragon")).toMatchObject({
       way: "hidden_spot",
       from: { location: "art_room", spot: "behind the big paper dragon" },
-      leads: [{ id: "clue_pike_saw_bundle", role: "pointer" }],
+      leads: [{ id: "clue_pike_saw_bundle", role: "pointer", fact: dragon.clues.clue_pike_saw_bundle.fact }],
     });
     expect(step("nina_admits_practising")?.leads.map((lead) => `${lead.role}:${lead.id}`)).toEqual([
       "show:clue_script_cards",
       "hint:react_nina_cards",
     ]);
     expect(step("leo_confession")?.leads.map((lead) => lead.role)).toEqual(["after", "after"]);
-    expect(step("abara_nina_wish")?.leads).toEqual([{ id: "opening", role: "prompt", fact: dragon.opening.facts.join(" ") }]);
   });
 
-  it("leaves out free clues: first words, tells and visible spots", () => {
-    for (const id of ["pike_roof", "react_leo_seat", "clue_gold_on_steps"]) expect(step(id), id).toBeUndefined();
+  it("leaves out free clues: first words, answers to questions, tells and visible spots", () => {
+    for (const id of ["pike_roof", "clue_pike_saw_bundle", "abara_nina_wish", "react_leo_seat", "clue_gold_on_steps"])
+      expect(step(id), id).toBeUndefined();
+    expect(view.waves[0]).toEqual(expect.arrayContaining(["clue_pike_saw_bundle", "abara_nina_wish", "clue_pike_saw_nina"]));
   });
 
   it("counts a tell seen with a held statement as in hand", () => {
@@ -244,7 +239,7 @@ describe("the break library", () => {
     const entry = entries.find((candidate) => candidate.id === "midnight-train-undated-cafe")!;
     const moved = structuredClone(readCase(ROOT, entry.case)) as ClueGraphCase;
     moved.clues.ev_cafe_tin.fact = "The biscuit tin is gone.";
-    expect(() => brokenCopy(entry, moved)).toThrow("midnight-train-undated-cafe: midnight-train no longer holds the entry's `was` at clues.ev_cafe_tin.fact");
+    expect(() => brokenCopy(entry, moved)).toThrow("midnight-train-undated-cafe: midnight-train no longer holds the entry's `was` at clues.ev_cafe_tin");
     delete (moved.clues as Record<string, unknown>).jack_admits;
     expect(staleChanges(entry, moved)).toContain("midnight-train-undated-cafe: midnight-train has nothing at clues.jack_admits.reached.gate.use");
   });
@@ -334,7 +329,7 @@ describe("judge blueprint on a clue-graph case", () => {
 
   it("validates a case with no model, and fails one that is not valid", async () => {
     expect(await run(["validate", path.join(dir, "dragon-crown.json"), "--output-root", path.join(dir, "out")])).toBe(0);
-    fs.writeFileSync(path.join(dir, "dragon-crown.json"), JSON.stringify({ format: "clue-graph/2" }));
+    fs.writeFileSync(path.join(dir, "dragon-crown.json"), JSON.stringify({ format: "clue-graph/3" }));
     expect(await run(["validate", path.join(dir, "dragon-crown.json"), "--output-root", path.join(dir, "out2")])).toBe(2);
   });
 });

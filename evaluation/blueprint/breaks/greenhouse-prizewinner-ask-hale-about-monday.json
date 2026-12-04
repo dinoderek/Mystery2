@@ -1,0 +1,25 @@
+{
+  "id": "greenhouse-prizewinner-ask-hale-about-monday",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_step_sense",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "clue_hale_toby_upset",
+        "reached",
+        "gate",
+        "line",
+        "text"
+      ],
+      "was": "They promise to be fair to Toby, say something kind about him, or suggest it was an accident.",
+      "value": "They ask Ms. Hale whether Toby shouted at her on Monday when she took him off the last watering shifts."
+    }
+  ],
+  "cites": [
+    "clue_hale_toby_upset",
+    "react_hale_gloves"
+  ],
+  "what": "Ms. Hale's gate opens only on a question about Toby shouting on Monday, which only a child who already knows what she hides would ask; her tell, a worry that Toby is made a villain, leads to kindness, not to that.",
+  "fault": "narrow-trigger"
+}

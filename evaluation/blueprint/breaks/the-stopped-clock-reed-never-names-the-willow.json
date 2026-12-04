@@ -1,0 +1,22 @@
+{
+  "id": "the-stopped-clock-reed-never-names-the-willow",
+  "case": "the-stopped-clock",
+  "judge": "cg_step_sense",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "reed_sam_willow",
+        "fact"
+      ],
+      "was": "Mrs. Reed says that at about twenty past six she saw Sam, the baker's boy, come along the river path from the bandstand with an empty basket. He stopped at the old willow, pushed something wrapped in a paper bag into the hollow in its trunk, and ran off toward the bakery.",
+      "value": "Mrs. Reed says that at about twenty past six she saw Sam, the baker's boy, come along the river path from the bandstand with an empty basket. He stopped for a moment, then ran off toward the bakery."
+    }
+  ],
+  "cites": [
+    "key_in_willow",
+    "reed_sam_willow"
+  ],
+  "what": "Mrs. Reed no longer says Sam pushed something into the hollow of the old willow, so nothing points a child at the spot where the winding key is.",
+  "fault": "unled-question"
+}

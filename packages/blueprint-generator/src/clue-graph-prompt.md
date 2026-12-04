@@ -32,8 +32,9 @@ In short:
   explains a red herring. The child never sees one; the game checks the
   child's notebook against them when they accuse.
 
-A character gives some statements on first meeting, others when asked about
-something once a prompt is held, and others only through a gate: after their
+A character gives some statements on first meeting, others when asked, with
+nothing held (so an asked statement is no step on a route), and others only
+through a gate: after their
 earlier clues are out, when the child shows them the right clue, or when the
 child presses a line of questioning that a tell hints at. A gated statement
 can take back an earlier false one. That is how a lie is caught: the child
@@ -41,8 +42,8 @@ finds what contradicts it, shows it, and the person admits the truth.
 
 Each fact states what it establishes plainly and completely, with every name,
 time, place and object it depends on. Names of people, places and spots stay
-as you write them. A character's `personality` and `demeanor` lines are
-direction for the narrator, not lines for the child.
+as you write them. A character's `personality` and `wants` (what they want
+and fear today) are direction for the narrator, not lines for the child.
 
 ## The order of work
 
@@ -71,12 +72,10 @@ Build the case in this order; each step needs the one before it.
    hints at it. A lie should fall to something the child can find, and a
    clue shown to break it must contradict it or knock out its grounds, with
    what the child holds, leaving no innocent reading.
-6. **Prompts.** For every statement a character gives when asked, write what
-   it is about and which clues prompt the question, so the child has a reason
-   to ask.
+6. **Accounts.** Write each character's `account` from the timeline (below),
+   their `wants`, and the case's `common_knowledge`.
 7. **Check, then finish the people.** Run the validator and fix everything it
-   names. Then write each character's `knows` and `does_not_know` (below),
-   `appearance` (how they look), and a demeanor line for each stance.
+   names. Then write each character's `appearance` (how they look).
 8. **The pictures.** Every portrait, place and the cover is drawn from the
    case, so write how they should look. `visual_direction` sets one style for
    all of them: the art style, palette, mood and lighting, and a
@@ -89,15 +88,15 @@ Build the case in this order; each step needs the one before it.
 
 ## What each person knows
 
-A character who can answer only their clues sounds like a machine. Give
-each at least six `knows` facts, shared when asked, covering: themselves
-(role, routine), the place, each other character as they see them (a teacher
-knows her pupils' hobbies), and what they did and saw that night, short of
-the clues. Each is true to the timeline and is no clue: what places someone
-at the deed, shows what a gated clue shows, or lets the child skip a step
-goes in a gated clue, or nowhere. No `knows` exposes a lie before it is caught.
-Then write `does_not_know`: what they would plausibly not know, and why
-("She slept all night, so she heard nobody get up").
+A character who can answer only their clues sounds like a machine. Their
+`account` is their day around the mystery, from the timeline in time order,
+each entry `at` its time: one of their clues, or plain `text`. Name every
+true statement of theirs; a tell may be named too. Plain entries, told
+freely, fill in the rest of what they did and saw. Each is true to the
+timeline and no clue: what places someone at the deed, shows what a gated
+clue shows, or lets the child skip a step goes in a gated clue, or nowhere.
+No entry exposes a lie before it is caught. `common_knowledge` is what
+everyone knows: who each person is, and how the place and day run.
 
 Size the case to the brief: its `size` sets how many places, people and clues
 the case has and how long the shortest route is. `schema/clue-graph-sizes.ts`
@@ -113,7 +112,7 @@ holds the numbers.
   `node scripts/print-clue-graph-trails.mjs ./case.json`. It prints every
   route to every conclusion, step by step. Read each route as the child
   would, holding only what they hold at that step. Would they think to search
-  there, ask that, or show that? If not, add the prompt, the tell or the
+  there, take that line, or show that? If not, add the gate, the tell or the
   pointer that would lead them.
 - **A child's game.** Play the case through as a careful child would, from
   the opening: searching where they stand, talking to whoever is there, and
@@ -128,9 +127,9 @@ holds the numbers.
     statement already says what a finding shows, the child skips the finding.
 - **The timeline.** Read every true fact against `truth.timeline` and every
   false one against it too. Check that each place, time and object agrees
-  everywhere it appears, and that no `knows` fact, appearance or opening fact
+  everywhere it appears, and that no plain account entry, common knowledge, appearance or opening fact
   gives away a clue that should be earned.
-- **The people.** Each character's lies, tells and demeanor should fit who
+- **The people.** Each character's lies, tells, wants and account should fit who
   they are and what they did. An innocent suspect has a reason to look guilty
   and a reason to hide it; the culprit has a reason to lie.
 

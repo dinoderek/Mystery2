@@ -3,7 +3,7 @@
 // the notebook never shows a conclusion.
 
 import { gateOpens } from "../../../shared/src/clue-graph-reach.ts";
-import { OPENING_PROMPT, type ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
+import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import {
   askable,
   availableGates,
@@ -57,21 +57,14 @@ export function notebook(graph: ClueGraphCase, play: ClueGraphPlay): NotebookEnt
 
 /**
  * Whether a met character has something the player can get now: first words
- * not yet said, a question a held clue prompts, or an available gate that what
- * is held opens (its clues, its hinting tell, or a plain question).
+ * not yet said, an answer not yet asked for (which needs nothing held), or an
+ * available gate that what is held opens (its clues, its hinting tell, or a
+ * plain question).
  */
 function mayKnowMore(graph: ClueGraphCase, play: ClueGraphPlay, character: string): boolean {
   const held = holds(play);
   if (nextFirstWords(graph, play, character).length > 0) return true;
-  const prompted = askable(graph, play, character).some((id) => {
-    const clue = graph.clues[id];
-    return (
-      clue.kind === "statement" &&
-      clue.reached.by === "asked" &&
-      clue.reached.prompted_by.some((prompt) => prompt !== OPENING_PROMPT && held(prompt))
-    );
-  });
-  if (prompted) return true;
+  if (askable(graph, play, character).length > 0) return true;
   return availableGates(graph, play, character).some(
     // Availability has settled `after`; what is left is whether what is held opens it.
     ({ id }) => gateOpens({ ...gateOf(graph.clues[id])!, after: undefined }, held) !== null,

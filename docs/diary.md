@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 4 Dec | [One account per character, and questions that need nothing](#one-account-per-character-and-questions-that-need-nothing) | blueprints, judges, narrator, evals |
 | 4 Dec | [Judges that read the account](#judges-that-read-the-account) | blueprints, judges, evals |
 | 4 Dec | [The clock fair, remembered by its people](#the-clock-fair-remembered-by-its-people) | blueprints |
 | 4 Dec | [The accusation rework, checked on main](#the-accusation-rework-checked-on-main) | narrator, judges, evals |
@@ -37,6 +38,33 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-4 Dec
+
+### One account per character, and questions that need nothing
+
+*blueprints, judges, narrator, evals*
+
+- **Problem:** A character's talk drew on two overlapping sources, the new
+  account and the old `knows` list, and a fixed stance line ("Prickly and
+  defensive") set Mr. Thorne's manner whatever the player did. An asked clue
+  waited for a prompt: Mia would not say where Mr. Thorne was on Friday
+  evening until the player held a clue about him.
+- **Detected:** The character-sheet plan following the operator's 3 Dec
+  playtest, once every case carried accounts and the judges read them.
+- **Solution:** The case format is now `clue-graph/3`: account, wants and
+  common knowledge are required, and an account names every true statement.
+  `knows`, `does_not_know`, `demeanor`, and an asked clue's `about` and
+  `prompted_by` are gone, so an asked clue is told whenever the talk reaches
+  it. The narrator plays from the account, with its gated entries marked
+  secret, and from the character's wants. The six cases, the generator
+  prompt and the judges moved with it.
+- **Result:** Every case still has the same number of culprit routes; five
+  of them, in three cases, take a turn fewer, since an asked clue no longer
+  waits for its prompt. With Mr. Pike's sighting of Nina free, no route of
+  The Squashed Dragon Crown needs Sam's false alibi. In The Stopped Clock,
+  Mr. Pike's basket clink waited only on his own sighting, now free, so it
+  became a plain question. The step-sense entries in the break library,
+  which tested prompts, now test gates and hidden spots. Still open: their
+  catch rates, which no live run has measured yet.
 
 ### Judges that read the account
 
@@ -207,6 +235,7 @@ Also:
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
+[#463](https://github.com/dinoderek/Mystery2/pull/463),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

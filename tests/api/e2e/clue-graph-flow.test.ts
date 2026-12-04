@@ -127,7 +127,7 @@ describe("the greenhouse clue-graph case", () => {
   it("is won by a game that named Toby with the key and his pocket after a wrong first name", async () => {
     const { last, clues, narration, gameId } = await playThrough("clue-graph-kid-7", [
       "talk to Ms. Hale",
-      "What about the missing key?",
+      "What about the greenhouse key?",
       "bye",
       "search the broken side window",
       "search the water butt by the door",
@@ -141,7 +141,7 @@ describe("the greenhouse clue-graph case", () => {
       "bye",
       "go to the potting shed",
       "talk to Toby",
-      "What about the missing key?",
+      "What about the greenhouse key?",
       "bye",
       "accuse",
       "It was Mr. Dobbs. He would not give me a straight answer.",

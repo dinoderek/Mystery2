@@ -49,7 +49,7 @@ pages
     step 6 | You (investigator): "talk to alice"
     step 6 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
     step 7 | You (investigator): "Where were you?"
-    step 7 | Alice (character): "[Mock] Alice says: \"I don't know.\" Alice does not know the rules of Bob's board game; she has never played it."
+    step 7 | Alice (character): "[Mock] Alice says: \"I don't know.\""
     step 8 | You (investigator): "Look at this: clue_score_sheet"
     step 8 | Alice (character): "[Mock] Alice says: Alice admits she never really saw Bob in the kitchen."
     step 9 | You (investigator): "And this jar: clue_jar"

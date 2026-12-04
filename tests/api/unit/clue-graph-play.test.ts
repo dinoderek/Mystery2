@@ -11,7 +11,6 @@ import {
 } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import { talkState } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
 import {
-  currentLeads,
   deriveClueGraph,
   notebook,
 } from "../../../packages/game-engine/src/clue-graph/leads.ts";
@@ -59,7 +58,6 @@ interface Step {
 }
 
 interface TalkSummary {
-  stance: string;
   says_first: string[];
   asks: string[];
   gates: string[];
@@ -113,7 +111,6 @@ const SCRIPT: Step[] = [
     retracted: [],
     conclusions: ["nobody_broke_in"],
     talk: {
-      stance: "guarded",
       says_first: [],
       asks: ["toby_no_key"],
       gates: ["clue_toby_mia_splat~", "toby_drops_burglar~", "toby_blames_mia~"],
@@ -130,7 +127,6 @@ const SCRIPT: Step[] = [
     retracted: ["toby_blames_thorne"],
     conclusions: ["nobody_broke_in"],
     talk: {
-      stance: "shaken",
       says_first: [],
       asks: ["toby_no_key"],
       gates: ["clue_toby_mia_splat~", "toby_blames_mia~"],
@@ -143,11 +139,10 @@ const SCRIPT: Step[] = [
     event: line("toby", { opened: ["toby_blames_mia"] }),
     turns: 5,
     revealed: ["toby_blames_mia"],
-    leads: ["meet:hale", "meet:mia", "meet:dobbs", "meet:thorne"],
+    leads: ["meet:hale", "talk:toby", "meet:mia", "meet:dobbs", "meet:thorne"],
     retracted: ["toby_blames_thorne"],
     conclusions: ["nobody_broke_in"],
     talk: {
-      stance: "shaken",
       says_first: [],
       asks: ["toby_no_key"],
       gates: ["clue_toby_mia_splat~", "toby_not_mia~"],
@@ -160,11 +155,10 @@ const SCRIPT: Step[] = [
     event: { type: "talk", character: "mia" },
     turns: 6,
     revealed: ["mia_alibi", "react_mia_pen"],
-    leads: ["meet:hale", "*talk:mia", "meet:dobbs", "meet:thorne"],
+    leads: ["meet:hale", "talk:toby", "*talk:mia", "meet:dobbs", "meet:thorne"],
     retracted: ["toby_blames_thorne"],
     conclusions: ["nobody_broke_in"],
     talk: {
-      stance: "open",
       says_first: [],
       asks: ["clue_mia_thorne_barbecue"],
       gates: ["mia_admits_splat~"],
@@ -177,7 +171,7 @@ const SCRIPT: Step[] = [
     event: { type: "move", location: "thorne_garden" },
     turns: 7,
     revealed: [],
-    leads: ["meet:hale", "talk:mia", "meet:dobbs", "meet:thorne"],
+    leads: ["meet:hale", "talk:toby", "talk:mia", "meet:dobbs", "meet:thorne"],
     retracted: ["toby_blames_thorne"],
     conclusions: ["nobody_broke_in"],
   },
@@ -185,11 +179,10 @@ const SCRIPT: Step[] = [
     event: { type: "talk", character: "thorne" },
     turns: 8,
     revealed: ["thorne_alibi", "clue_thorne_mia_cake", "thorne_never_set_foot", "react_thorne_boot"],
-    leads: ["meet:hale", "*talk:toby", "talk:mia", "meet:dobbs", "*talk:thorne"],
+    leads: ["meet:hale", "talk:toby", "talk:mia", "meet:dobbs", "*talk:thorne"],
     retracted: ["toby_blames_thorne"],
     conclusions: ["nobody_broke_in"],
     talk: {
-      stance: "guarded",
       says_first: [],
       asks: [],
       gates: ["clue_thorne_measured~", "thorne_ladder_thursday~"],
@@ -206,7 +199,6 @@ const SCRIPT: Step[] = [
     retracted: ["toby_blames_thorne", "thorne_never_set_foot"],
     conclusions: ["nobody_broke_in", "prints_explained"],
     talk: {
-      stance: "cleared",
       says_first: [],
       asks: [],
       gates: ["thorne_ladder_thursday~"],
@@ -231,7 +223,6 @@ const SCRIPT: Step[] = [
     retracted: ["toby_blames_thorne", "thorne_never_set_foot"],
     conclusions: ["nobody_broke_in", "prints_explained"],
     talk: {
-      stance: "open",
       says_first: [],
       asks: ["clue_dobbs_crash_time"],
       gates: [],
@@ -248,7 +239,6 @@ const SCRIPT: Step[] = [
     retracted: ["toby_blames_thorne", "thorne_never_set_foot"],
     conclusions: SOLVED,
     talk: {
-      stance: "open",
       says_first: [],
       asks: [],
       gates: [],
@@ -273,7 +263,6 @@ const SCRIPT: Step[] = [
     retracted: ["toby_blames_thorne", "thorne_never_set_foot"],
     conclusions: SOLVED,
     talk: {
-      stance: "shaken",
       says_first: [],
       asks: ["toby_no_key"],
       gates: ["clue_toby_mia_splat~", "toby_not_mia~"],
@@ -290,7 +279,6 @@ const SCRIPT: Step[] = [
     retracted: ["toby_blames_thorne", "thorne_never_set_foot", "toby_blames_mia"],
     conclusions: SOLVED,
     talk: {
-      stance: "cornered",
       says_first: [],
       asks: ["toby_no_key"],
       gates: ["clue_toby_mia_splat~", "toby_confession"],
@@ -320,7 +308,6 @@ const SCRIPT: Step[] = [
     ],
     conclusions: SOLVED,
     talk: {
-      stance: "cleared",
       says_first: [],
       asks: [],
       gates: ["clue_toby_mia_splat~"],
@@ -345,7 +332,6 @@ function summarise(graph: ClueGraphCase, events: ClueGraphEvent[], character: st
   const state = talkState(graph, play, character);
   const idOf = (says: string) => Object.keys(graph.clues).find((id) => graph.clues[id].fact === says)!;
   return {
-    stance: state.stance,
     says_first: state.says_first.map((entry) => entry.id),
     asks: state.answers_if_asked.map((entry) => entry.id),
     gates: state.gates.map((gate) => gate.id + (gate.bluffable ? "~" : "")),
@@ -400,8 +386,8 @@ describe("the greenhouse scripted play", () => {
   it("keeps Toby, before his first word, to the stories a withheld gate would take back", () => {
     const shed: ClueGraphEvent[] = [{ type: "move", location: "potting_shed" }];
     const state = talkState(graph, replay(graph, shed), "toby");
-    expect(state.stance).toBe("guarded");
-    expect(state.demeanor).toBe(graph.characters.toby.demeanor.guarded);
+    expect(state).not.toHaveProperty("stance");
+    expect(state).not.toHaveProperty("demeanor");
     expect(state.keeps_back).toEqual([graph.clues.toby_blames_thorne.fact, graph.clues.toby_alibi.fact]);
     const greeted = talkState(graph, replay(graph, [SHED, { type: "talk", character: "toby" }]), "toby");
     expect(greeted.keeps_back).toEqual([graph.clues.toby_alibi.fact]);
@@ -415,7 +401,7 @@ describe("the greenhouse scripted play", () => {
       ],
     });
     expect(greeted.answers_if_asked).toEqual([
-      { id: "toby_no_key", about: "the missing key", says: graph.clues.toby_no_key.fact, with: [{ id: "react_toby_pocket", does: graph.clues.react_toby_pocket.fact }] },
+      { id: "toby_no_key", says: graph.clues.toby_no_key.fact, with: [{ id: "react_toby_pocket", does: graph.clues.react_toby_pocket.fact }] },
     ]);
   });
 });
@@ -528,7 +514,6 @@ describe("gates", () => {
     const upset = talkState(graph, hale, "hale").gates.find((gate) => gate.id === "clue_hale_toby_upset");
     expect(upset?.opens_with).toMatchObject({ line: expect.stringContaining("They promise to be fair to Toby") });
     expect(upset?.with).toEqual([]);
-    expect(talkState(graph, hale, "hale").stance).toBe("guarded");
   });
 });
 
@@ -551,7 +536,7 @@ describe("narrator reports", () => {
     expect(() => applyEvent(graph, searched.play, line("toby", {}))).toThrow(/outside a conversation/);
   });
 
-  it("records a subject tell once shown, in the notebook when a question depends on it", () => {
+  it("records a subject tell once shown, in the notebook, and refuses it again", () => {
     const changed = greenhouse();
     changed.clues.react_dobbs_slippers = {
       ...changed.clues.react_dobbs_slippers,
@@ -561,11 +546,9 @@ describe("narrator reports", () => {
     const events: ClueGraphEvent[] = [{ type: "move", location: "workshop" }, { type: "talk", character: "dobbs" }];
     const state = talkState(changed, replay(changed, events), "dobbs");
     expect(state.shows_when).toEqual([{ id: "react_dobbs_slippers", subject: "the noise last night", does: changed.clues.react_dobbs_slippers.fact }]);
-    expect(currentLeads(changed, replay(changed, events)).map((lead) => lead.key)).not.toContain("talk:dobbs");
     events.push(line("dobbs", { seen: ["react_dobbs_slippers"] }));
     const derived = deriveClueGraph(changed, events);
     expect(derived.notebook.map((entry) => entry.id)).toEqual(["dobbs_rounds", "react_dobbs_slippers"]);
-    expect(derived.leads).toContainEqual(expect.objectContaining({ key: "talk:dobbs", new: true }));
     expect(applyEvent(changed, derived.play, line("dobbs", { seen: ["react_dobbs_slippers"] })).rejected).toEqual(["react_dobbs_slippers"]);
   });
 

@@ -1,5 +1,4 @@
 import {
-  OPENING_PROMPT,
   type ClueGraphCase,
   type ClueGraphClue,
   type ClueGraphGate,
@@ -67,14 +66,8 @@ export function reachReason(
       return reached.with !== undefined && holds(reached.with)
         ? `seen with ${reached.with}`
         : null;
-    case "asked": {
-      const prompts = reached.prompted_by.filter(
-        (prompt) => prompt === OPENING_PROMPT || holds(prompt),
-      );
-      return prompts.length > 0
-        ? `ask about ${reached.about} (prompted by ${prompts.join(", ")})`
-        : null;
-    }
+    case "asked":
+      return "asked";
     case "gated":
       return gateOpens(reached.gate, holds);
   }

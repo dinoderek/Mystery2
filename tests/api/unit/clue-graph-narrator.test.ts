@@ -110,14 +110,28 @@ describe("the clue-graph talk contract and mock", () => {
     expect(parseGraphTalkOutput(mockGraphTalk(state, "Tell me the truth")).opened).toEqual([plain.id]);
   });
 
-  it("shares what the character knows when asked, and says plainly it does not know otherwise", () => {
+  it("tells the plain entries of the account and the common knowledge when asked, and says plainly it does not know otherwise", () => {
     const context = buildGraphTalkContext(graph, replay(graph, [...atThorne, { type: "talk", character: "thorne" }]), "thorne", false);
     const knows = parseGraphTalkOutput(mockGraphTalk(context, "What do you know about prizes?"));
-    for (const known of graph.characters.thorne.knows) expect(knows.narration).toContain(known.fact);
+    for (const entry of graph.characters.thorne.account)
+      if (entry.text !== undefined) expect(knows.narration).toContain(entry.text);
+    for (const fact of graph.common_knowledge) expect(knows.narration).toContain(fact);
+    expect(knows.narration).not.toContain(graph.clues.thorne_ladder_thursday.fact);
     expect(knows).toMatchObject({ opened: [], answered: [], notebook: [] });
     const unknown = parseGraphTalkOutput(mockGraphTalk(context, "Where were the swings?"));
     expect(unknown.narration).toContain("I don't know.");
     expect(unknown).toMatchObject({ opened: [], answered: [], notebook: [] });
+  });
+
+  it("answers no asked clue on a line that shares only everyday words with it", () => {
+    const crown = validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/dragon-crown.json", "utf8")));
+    for (const [character, location] of [["pike", "playground"], ["abara", "hall"]] as const) {
+      const met = replay(crown, [{ type: "move", location }, { type: "talk", character }]);
+      const context = buildGraphTalkContext(crown, met, character, false);
+      expect(context.state.answers_if_asked.length, character).toBeGreaterThan(0);
+      for (const line of ["Tell me about the zebra", "What do you know?", "Where would you like to sit?"])
+        expect(parseGraphTalkOutput(mockGraphTalk(context, line)).answered, `${character}: ${line}`).toEqual([]);
+    }
   });
 
   it("earns nothing from gibberish, whatever was listed", () => {
@@ -243,18 +257,42 @@ describe("what a clue-graph narrator is handed", () => {
   const atThorne: ClueGraphEvent[] = [{ type: "move", location: "thorne_garden" }];
   const metThorne: ClueGraphEvent[] = [...atThorne, { type: "talk", character: "thorne" }];
 
-  it("carries what a character knows and does not know on every talk, with what each fact points at", () => {
+  it("carries the account, wants and common knowledge on every talk: a clue as its fact until held, a gated one marked secret until out", () => {
     const thorne = graph.characters.thorne;
-    const greeting = buildGraphTalkContext(graph, replay(graph, atThorne), "thorne", true).character;
-    const later = buildGraphTalkContext(graph, replay(graph, metThorne), "thorne", false).character;
-    expect(greeting.knows.slice(0, 2)).toEqual([
-      { fact: thorne.knows[0].fact },
-      { fact: thorne.knows[1].fact, about: "Mr. Thorne's Garden" },
+    const greeting = buildGraphTalkContext(graph, replay(graph, atThorne), "thorne", true);
+    expect(greeting.character.wants).toEqual(thorne.wants);
+    expect(greeting.common_knowledge).toEqual(graph.common_knowledge);
+    expect(greeting.character.account).toEqual([
+      { at: "Thursday 16:30", clue: "thorne_ladder_thursday", text: graph.clues.thorne_ladder_thursday.fact, secret: true },
+      { at: "Friday 16:00", clue: "clue_thorne_measured", text: graph.clues.clue_thorne_measured.fact, secret: true },
+      { at: "18:30", text: "Mr. Thorne takes Goliath to the town fair for the weigh-in." },
+      { at: "19:00", clue: "thorne_alibi", text: graph.clues.thorne_alibi.fact },
+      { at: "21:00", clue: "clue_thorne_mia_cake", text: graph.clues.clue_thorne_mia_cake.fact },
+      { at: "23:00", text: "Mr. Thorne leaves the growers' barbecue and goes home." },
+      { at: "Saturday 08:00", text: "Mr. Thorne hears that Bertha has been smashed, and that people are blaming him." },
     ]);
-    expect(greeting.knows.map((known) => known.fact)).toEqual(thorne.knows.map((known) => known.fact));
-    expect(later.knows).toEqual(greeting.knows);
-    expect(greeting.does_not_know).toEqual(thorne.does_not_know);
-    expect(later.does_not_know).toEqual(thorne.does_not_know);
+    // Once out, a clue reads as the notebook line it was saved with, and is no longer secret.
+    const measured = replay(graph, [...metThorne, { type: "line", character: "thorne", opened: ["clue_thorne_measured"], notebook: { clue_thorne_measured: "Mr. Thorne says he measured Bertha." } }]);
+    const later = buildGraphTalkContext(graph, measured, "thorne", false);
+    expect(later.character.account[1]).toEqual({ at: "Friday 16:00", clue: "clue_thorne_measured", text: "Mr. Thorne says he measured Bertha." });
+    expect(later.character.account[0].secret).toBe(true);
+    expect(later.common_knowledge).toEqual(graph.common_knowledge);
+  });
+
+  it("marks a tell in the account secret while the statement it is seen with is secret", () => {
+    const told = structuredClone(graph);
+    told.clues.react_thorne_ladder = {
+      kind: "tell",
+      fact: "Mr. Thorne rubs a ladder mark on his trousers.",
+      source: { character: "thorne" },
+      reached: { by: "seen", with: "clue_thorne_measured" },
+    };
+    told.characters.thorne.account.splice(2, 0, { at: "Friday 16:05", clue: "react_thorne_ladder" });
+    const entry = (events: ClueGraphEvent[]) =>
+      buildGraphTalkContext(told, replay(told, events), "thorne", false).character.account.find((line) => line.clue === "react_thorne_ladder");
+    expect(entry(metThorne)?.secret).toBe(true);
+    const out = [...metThorne, { type: "line" as const, character: "thorne", opened: ["clue_thorne_measured"], notebook: { clue_thorne_measured: "Mr. Thorne says he measured Bertha." } }];
+    expect(entry(out)?.secret).toBeUndefined();
   });
 
   it("carries how a character looks on the first meeting only", () => {
@@ -285,9 +323,9 @@ describe("what a clue-graph narrator is handed", () => {
     });
   });
 
-  it("never carries a gated clue's fact before its gate is open to it", () => {
+  it("never carries a gated clue's fact before its gate is open to it, but as a secret entry of its own character's account", () => {
     // A gate is open to its clue once it is available: then the narrator holds its fact, to say when it opens,
-    // and a bluffable gate elsewhere may name it as a clue to show.
+    // and a bluffable gate elsewhere may name it as a clue to show. Its own character's account holds it, marked secret.
     const gated = Object.keys(graph.clues).filter((id) => {
       const clue = graph.clues[id];
       return clue.kind === "statement" && clue.reached.by === "gated";
@@ -299,10 +337,14 @@ describe("what a clue-graph narrator is handed", () => {
       const play = replay(graph, events);
       const available = new Set(Object.keys(graph.characters).flatMap((character) => availableGates(graph, play, character).map((gate) => gate.id)));
       const contexts = [
-        ...Object.keys(graph.characters).flatMap((character) => [
-          buildGraphTalkContext(graph, play, character, true),
-          buildGraphTalkContext(graph, play, character, false),
-        ]),
+        ...Object.keys(graph.characters).flatMap((character) =>
+          [buildGraphTalkContext(graph, play, character, true), buildGraphTalkContext(graph, play, character, false)].map((context) => {
+            for (const entry of context.character.account)
+              if (entry.clue !== undefined && gated.includes(entry.clue) && !play.held.includes(entry.clue))
+                expect(entry.secret, entry.clue).toBe(true);
+            return { ...context, character: { ...context.character, account: [] } };
+          }),
+        ),
         ...Object.keys(graph.locations).map((location) => buildGraphSearchContext(graph, { ...play, at: location }, null)),
       ].map((context) => JSON.stringify(context));
       for (const id of gated) {

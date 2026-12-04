@@ -28,55 +28,61 @@
       "name": "Mr. Thorne",
       "sex": "male",
       "personality": "Gruff, proud and easily offended, but not cruel. He blusters and grumbles when he feels accused, goes red and huffy when caught out, and under it all is a fair-minded gardener who respects a good pumpkin.",
-      "knows": [
+      "wants": {
+        "want": "To clear his name, and to win the pumpkin contest fair and square.",
+        "fear": "Being shown up as a grown man who climbed into a school garden to spy on a children's pumpkin."
+      },
+      "account": [
         {
-          "fact": "Mr. Thorne grows a giant pumpkin called Goliath."
+          "at": "Thursday 16:30",
+          "clue": "thorne_ladder_thursday",
+          "text": "Mr. Thorne says he measured Bertha from his ladder on Thursday, and that 'Enjoy her while she lasts' meant his Goliath would beat her at the weigh-in.",
+          "secret": true
         },
         {
-          "fact": "Mr. Thorne has won many blue prize ribbons for his vegetables.",
-          "about": "Mr. Thorne's Garden"
+          "at": "Friday 16:00",
+          "clue": "clue_thorne_measured",
+          "text": "Mr. Thorne admits he climbed over on Friday at four to measure Bertha through the window, and that the boot prints are his. He says Bertha was perfectly whole.",
+          "secret": true
         },
         {
-          "fact": "Mr. Thorne has lived next door to the school for twenty years, and he grows neat rows of leeks.",
-          "about": "Mr. Thorne's Garden"
+          "at": "18:30",
+          "text": "Mr. Thorne takes Goliath to the town fair for the weigh-in."
         },
         {
-          "fact": "Goliath has gone to the town fair for the pumpkin contest weigh-in.",
-          "about": "Mr. Thorne's Garden"
+          "at": "19:00",
+          "clue": "thorne_alibi",
+          "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven."
         },
         {
-          "fact": "Mr. Thorne has wanted to win the pumpkin contest at the fair for years."
+          "at": "21:00",
+          "clue": "clue_thorne_mia_cake",
+          "text": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten."
         },
         {
-          "fact": "Mr. Dobbs is the school caretaker. He and Mr. Thorne sometimes grumble together about the fox that knocks over bins.",
-          "about": "Mr. Dobbs"
+          "at": "23:00",
+          "text": "Mr. Thorne leaves the growers' barbecue and goes home."
         },
         {
-          "fact": "Ms. Hale runs the school gardening club next door. Mr. Thorne thinks her club is a fine idea, though the children can be noisy.",
-          "about": "Ms. Hale"
-        },
-        {
-          "fact": "Mia is the chatty, giggly girl from the school gardening club.",
-          "about": "Mia"
-        },
-        {
-          "fact": "Toby is the serious boy from the school gardening club who talks about plants like a grown-up.",
-          "about": "Toby"
+          "at": "Saturday 08:00",
+          "text": "Mr. Thorne hears that Bertha has been smashed, and that people are blaming him."
         }
-      ],
-      "does_not_know": [
-        "Mr. Thorne does not know who smashed Bertha; he only heard about it on Saturday morning.",
-        "Mr. Thorne does not know the club's watering rota, because he has never been inside the school's potting shed.",
-        "Mr. Thorne does not know where the missing greenhouse key went, because the school's keys are nothing to do with him."
       ]
     },
+    "common_knowledge": [
+      "Ms. Hale runs the school gardening club. It meets after school in the potting shed, where the tools, seed packets and watering rota are kept.",
+      "Toby and Mia are the club's two pupils. Toby knows the name of every plant; Mia is chatty and giggly.",
+      "Big Bertha, the club's prize pumpkin, grew in a soil bed in the middle of the greenhouse for the pumpkin contest at the town fair this Saturday.",
+      "The greenhouse door is kept locked.",
+      "Mr. Dobbs is the school caretaker. He keeps the school's spare keys in his workshop and lends them out when they are needed.",
+      "Mr. Thorne lives next door to the school garden, behind a tall fence. He is a proud grower with a shed full of blue prize ribbons, and his giant pumpkin, Goliath, is entered in the same contest.",
+      "On Saturday morning the fair said the pumpkin contest will be canceled unless the truth is known by noon."
+    ],
     "location_id": "thorne_garden",
     "location_name": "Mr. Thorne's Garden",
     "greeting": false,
     "state": {
       "character": "thorne",
-      "stance": "guarded",
-      "demeanor": "Prickly and defensive. He has heard he is being blamed and is cross about it.",
       "says_first": [],
       "answers_if_asked": [],
       "gates": [

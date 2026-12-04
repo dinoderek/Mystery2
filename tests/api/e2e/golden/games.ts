@@ -255,7 +255,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
     script: [
       ENTER,
       "talk to Ms. Hale",
-      "What about the missing key?",
+      "What about the greenhouse key?",
       "bye",
       "accuse",
       "It was Toby",

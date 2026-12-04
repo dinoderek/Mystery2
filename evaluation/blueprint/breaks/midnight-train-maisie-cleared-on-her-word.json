@@ -20,6 +20,35 @@
           "maisie_not_me"
         ]
       }
+    },
+    {
+      "at": [
+        "clues",
+        "maisie_not_me"
+      ],
+      "was": {
+        "kind": "statement",
+        "fact": "Maisie says she did not take the Silver Lark. She did go to the Railway Room in the night, but only to look for something of hers.",
+        "source": {
+          "character": "maisie"
+        },
+        "truth": true,
+        "reached": {
+          "by": "first_meeting"
+        },
+        "colour": true
+      },
+      "value": {
+        "kind": "statement",
+        "fact": "Maisie says she did not take the Silver Lark. She did go to the Railway Room in the night, but only to look for something of hers.",
+        "source": {
+          "character": "maisie"
+        },
+        "truth": true,
+        "reached": {
+          "by": "first_meeting"
+        }
+      }
     }
   ],
   "cites": [

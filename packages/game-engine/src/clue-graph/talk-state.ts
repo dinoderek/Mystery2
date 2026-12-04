@@ -1,11 +1,7 @@
 // What the narrator is given to play a clue-graph character for one line:
 // derived from the graph and the play, never authored.
 
-import type {
-  ClueGraphCase,
-  ClueGraphGate,
-  Stance,
-} from "../../../shared/src/clue-graph-schema.ts";
+import type { ClueGraphCase, ClueGraphGate } from "../../../shared/src/clue-graph-schema.ts";
 import {
   askable,
   availableGates,
@@ -60,11 +56,9 @@ export interface TalkGate {
 
 export interface ClueGraphTalkState {
   character: string;
-  stance: Stance;
-  demeanor: string;
   /** First words not yet said: this line's share. */
   says_first: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
-  answers_if_asked: Array<{ id: string; about: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
+  answers_if_asked: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
   gates: TalkGate[];
   /** Tells shown when a subject comes up. */
   shows_when: Array<{ id: string; subject: string; does: string; names_spot?: NamedSpot }>;
@@ -74,49 +68,6 @@ export interface ClueGraphTalkState {
   established: string[];
   /** Standing statements a gate not yet open would take back: hold to them. */
   keeps_back: string[];
-}
-
-/** A missing demeanor line falls back from the stance towards `open`, then wraps around. */
-const STANCE_FALLBACK: Stance[] = ["cleared", "cornered", "shaken", "guarded", "open"];
-
-/**
- * Open with no lies; cleared once every lie is taken back; cornered when only
- * a plain question stands between them and the truth; shaken once one lie is
- * taken back; guarded otherwise. A lie counts once said, or when it is one of
- * their first words.
- */
-export function stanceOf(
-  graph: ClueGraphCase,
-  play: ClueGraphPlay,
-  character: string,
-): Stance {
-  const lies = cluesOf(graph, character).filter((id) => {
-    const clue = graph.clues[id];
-    return (
-      clue.kind === "statement" &&
-      !clue.truth &&
-      (play.held.includes(id) || clue.reached.by === "first_meeting")
-    );
-  });
-  const standing = lies.filter((id) => !play.retracted.includes(id));
-  const lastStep = availableGates(graph, play, character).some((gate) => {
-    const found = gateOf(graph.clues[gate.id])!;
-    return !found.use && !found.line;
-  });
-  if (lies.length === 0) return "open";
-  if (standing.length === 0) return "cleared";
-  if (lastStep) return "cornered";
-  if (standing.length < lies.length) return "shaken";
-  return "guarded";
-}
-
-function demeanorFor(graph: ClueGraphCase, character: string, stance: Stance): string {
-  const lines = graph.characters[character].demeanor;
-  const from = STANCE_FALLBACK.indexOf(stance);
-  const order = [...STANCE_FALLBACK.slice(from), ...STANCE_FALLBACK];
-  // The schema requires at least one line, so the fallback always finds one.
-  const found = order.find((entry) => lines[entry] !== undefined)!;
-  return lines[found]!;
 }
 
 /**
@@ -201,23 +152,21 @@ export function talkState(
 ): ClueGraphTalkState {
   const mine = new Set(cluesOf(graph, character));
   const gates = availableGates(graph, play, character);
-  const stance = stanceOf(graph, play, character);
   const said = play.held.filter((id) => mine.has(id));
   return {
     character,
-    stance,
-    demeanor: demeanorFor(graph, character, stance),
     says_first: nextFirstWords(graph, play, character).map((id) => ({
       id,
       says: text(graph, play, id),
       ...spotField(graph, id),
       with: riders(graph, play, id),
     })),
-    answers_if_asked: askable(graph, play, character).map((id) => {
-      const clue = graph.clues[id];
-      const about = clue.kind === "statement" && clue.reached.by === "asked" ? clue.reached.about : "";
-      return { id, about, says: clue.fact, ...spotField(graph, id), with: riders(graph, play, id) };
-    }),
+    answers_if_asked: askable(graph, play, character).map((id) => ({
+      id,
+      says: graph.clues[id].fact,
+      ...spotField(graph, id),
+      with: riders(graph, play, id),
+    })),
     gates: gates.map(({ id, bluffable }) => ({
       id,
       opens_with: openerOf(graph, play, gateOf(graph.clues[id])!),

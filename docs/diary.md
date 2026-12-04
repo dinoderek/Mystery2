@@ -48,7 +48,7 @@ Nothing merged between 29 October and 9 November.
   three that never said their clue and passes the rest. Still open: whether
   live greetings now say their first words.
 
-
+## 28-30 Nov
 
 ### The judge follow-ups, measured together
 

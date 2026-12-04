@@ -48,5 +48,5 @@
   "cites": [
     "okafor_washed_dogs"
   ],
-  "what": "Mr. Okafor's greeting records okafor_washed_dogs but, keeping to a 20-word greeting budget, says only \"Morning! Mind the puddles\". Played on 3 December 2026, session a8e6a43d, event 13."
+  "what": "Mr. Okafor's greeting records okafor_washed_dogs but says only \"Morning! Mind the puddles\", keeping to a 20-word greeting budget. Restores the greeting played on 3 December 2026 (session a8e6a43d, sequence 13) at this game's sequence 18."
 }

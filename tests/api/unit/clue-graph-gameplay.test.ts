@@ -89,8 +89,11 @@ function offeredWords(request: AIRoleOutputRequest<unknown>): string[] {
   return outcome.kind === "known" ? (outcome.finds ? [outcome.finds.text] : []) : outcome.candidates.map((candidate) => candidate.clue.text);
 }
 
-/** A narrator that answers every structured role with `answer`, and narrates as the mock does. */
-function answering(answer: (request: AIRoleOutputRequest<unknown>) => Record<string, unknown>) {
+/**
+ * A narrator that answers every structured role with `answer`, and narrates as
+ * the mock does. Unless `says` is false, it also says everything offered.
+ */
+function answering(answer: (request: AIRoleOutputRequest<unknown>) => Record<string, unknown>, { says = true } = {}) {
   return (profile: Profile): AIProvider => {
     const inner = createAIProviderFromProfile(profile);
     return {
@@ -99,7 +102,7 @@ function answering(answer: (request: AIRoleOutputRequest<unknown>) => Record<str
       generateNarration: inner.generateNarration.bind(inner),
       generateRoleOutput: async (request) => {
         const answered = answer(request as AIRoleOutputRequest<unknown>);
-        const said = offeredWords(request as AIRoleOutputRequest<unknown>);
+        const said = says ? offeredWords(request as AIRoleOutputRequest<unknown>) : [];
         const narration = typeof answered.narration === "string" && said.length > 0 ? [answered.narration, ...said].join(" ") : answered.narration;
         return request.parse({ ...answered, narration });
       },
@@ -646,6 +649,27 @@ describe("clue-graph sessions and turns", () => {
         input_understood: true,
       }));
       await expect(play(opened.game_id, "talk to Toby", greeting)).rejects.toBeInstanceOf(RetriableAIError);
+      expect(await ctx.events.listBySession(opened.game_id)).toEqual(events);
+      expect(await ctx.sessions.getById(opened.game_id)).toEqual(session);
+    });
+
+    it("refuses a greeting that notes its first words but never says them, and saves nothing", async () => {
+      const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
+      await play(opened.game_id, "go to the potting shed");
+      const events = await ctx.events.listBySession(opened.game_id);
+      const session = await ctx.sessions.getById(opened.game_id);
+      // Kept to a greeting's few words: a hello, with every first word in the notebook alone.
+      const brief = answering(
+        (request) => ({
+          narration: 'Toby looks up from his broom. "Morning!" he says.',
+          opened: [],
+          answered: [],
+          notebook: owedNotebook(request, []),
+          input_understood: true,
+        }),
+        { says: false },
+      );
+      await expect(play(opened.game_id, "talk to Toby", brief)).rejects.toBeInstanceOf(RetriableAIError);
       expect(await ctx.events.listBySession(opened.game_id)).toEqual(events);
       expect(await ctx.sessions.getById(opened.game_id)).toEqual(session);
     });

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { checkAccounts } from "./clue-graph-account.ts";
 import { has, reachClues, ruleMet } from "./clue-graph-reach.ts";
 import { cheapestRoute } from "./clue-graph-route.ts";
 import { checkStory } from "./clue-graph-story.ts";
@@ -11,8 +12,8 @@ import {
 } from "./clue-graph-schema.ts";
 
 /**
- * Validates a clue graph case: its shape, its references, then the graph
- * checks of `docs/clue-graph.md`, each naming the clue, conclusion, suspect or
+ * Validates a clue graph case: its shape, the characters' accounts, its
+ * references, then the graph checks of `docs/clue-graph.md`, each naming the clue, conclusion, suspect or
  * spot at fault. Throws a ZodError listing every issue.
  */
 
@@ -328,6 +329,7 @@ export function validateClueGraph(value: unknown, { story = true }: ValidateOpti
   const issues: z.ZodIssue[] = [];
   const report: Report = (path, message) =>
     issues.push({ code: z.ZodIssueCode.custom, path, message });
+  checkAccounts(graph, report);
   if (checkReferences(graph, report)) checkGraph(graph, report, story);
   if (issues.length > 0) throw new z.ZodError(issues);
   return graph;

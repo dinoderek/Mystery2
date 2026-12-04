@@ -23,6 +23,11 @@
     ],
     "motive": "Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed."
   },
+  "common_knowledge": [
+    "Alice lives in the house and does the baking; she bakes cookies every Saturday.",
+    "Bob is a weekend guest who arrived on Friday evening.",
+    "The kitchen opens onto the living room through a wide doorway."
+  ],
   "locations": {
     "loc-kitchen": {
       "name": "Kitchen",
@@ -56,6 +61,17 @@
       "role": "culprit",
       "sex": "female",
       "personality": "Cheerful and chatty, but she talks too fast when she is nervous.",
+      "account": [
+        { "at": "11:00", "text": "Alice bakes a batch of oat and raisin cookies and puts them in the jar on the pantry shelf." },
+        { "at": "12:00", "clue": "alice_noon" },
+        { "at": "12:00", "clue": "alice_takes_back" },
+        { "at": "12:05", "clue": "alice_confession" },
+        { "at": "12:10", "text": "Alice wipes the counter and starts singing, as if nothing has happened." }
+      ],
+      "wants": {
+        "want": "For nobody to find out that she ate every cookie.",
+        "fear": "Being laughed at if anyone finds her crumby apron."
+      },
       "demeanor": {
         "guarded": "Bright and helpful, and quick to point at Bob.",
         "cornered": "Red-faced, staring at her floury hands.",
@@ -85,6 +101,15 @@
       "role": "suspect",
       "sex": "male",
       "personality": "Quiet and careful, with a love of board games.",
+      "account": [
+        { "at": "11:30", "clue": "bob_alibi" },
+        { "at": "12:05", "clue": "bob_saw_apron" },
+        { "at": "12:30", "text": "Bob writes down his last move and leaves the game laid out on the low table." }
+      ],
+      "wants": {
+        "want": "To finish his board game in peace and be a good guest.",
+        "fear": "Being blamed for something in a house that is not his own."
+      },
       "demeanor": {
         "open": "Polite and a little shy.",
         "cleared": "Pleased to be believed."

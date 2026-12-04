@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
 | 30 Nov | [The judge follow-ups, measured together](#the-judge-follow-ups-measured-together) | judges, evals |
 | 30 Nov | [A second played game for the narration judges](#a-second-played-game-for-the-narration-judges) | judges, evals |
 | 30 Nov | [The fabrication judge stops excusing](#the-fabrication-judge-stops-excusing) | judges, evals |
@@ -27,6 +28,26 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 Nothing merged between 29 October and 9 November.
 
 ---
+
+## 4 Dec
+
+### Characters who carry their own day
+
+*blueprints*
+
+- **Problem:** In the 3 Dec Missing Blue Rosette game, Oliver could not say
+  when his own dog was washed, and Mrs. Dove recited Tilly's sheet as an
+  answer. A character held loose facts, not the day they lived.
+- **Detected:** The 3 Dec playtest.
+- **Solution:** Agents added to the case format each character's `account`
+  (their day in time order, each entry one of their own clues or plain text),
+  `wants` (a want and a fear), and the case's `common_knowledge`. The
+  validator rejects an account that borrows a clue, repeats one, includes a
+  lie, leaves out a true statement or runs out of time order.
+- **Result:** The mock case carries all three. Still open: the six cases,
+  the narrator and the judges do not use them yet.
+
+[#452](https://github.com/dinoderek/Mystery2/pull/452)
 
 ## 28-30 Nov
 

@@ -1,0 +1,149 @@
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { ClueGraphCaseSchema, validateClueGraph, type ClueGraphCase } from "@my2/shared";
+import { readMockCaseGraph } from "../../testkit/src/mock-case.ts";
+
+// A character's account, wants and the case's common knowledge
+// (`docs/clue-graph.md`, "The case file"), on the mock case, which carries all three.
+
+const committed = readMockCaseGraph();
+
+function mock(): ClueGraphCase {
+  return structuredClone(committed);
+}
+
+/** Every issue the validator raises, as `path: message` lines. */
+function issues(value: unknown): string[] {
+  try {
+    validateClueGraph(value);
+    return [];
+  } catch (error) {
+    if (!(error instanceof z.ZodError)) throw error;
+    return error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`);
+  }
+}
+
+const bob = (graph: ClueGraphCase) => graph.characters["char-bob"];
+const alice = (graph: ClueGraphCase) => graph.characters["char-alice"];
+
+describe("the mock case", () => {
+  it("carries an account and wants for each character, and common knowledge", () => {
+    expect(issues(committed)).toEqual([]);
+    expect(committed.common_knowledge?.length).toBeGreaterThan(0);
+    for (const character of Object.values(committed.characters)) {
+      expect(character.account?.length).toBeGreaterThan(0);
+      expect(character.wants).toEqual({ want: expect.any(String), fear: expect.any(String) });
+    }
+  });
+
+  it("stays valid with no account, wants or common knowledge", () => {
+    const graph = mock();
+    delete graph.common_knowledge;
+    for (const character of Object.values(graph.characters)) {
+      delete character.account;
+      delete character.wants;
+    }
+    expect(issues(graph)).toEqual([]);
+  });
+});
+
+describe("an account", () => {
+  it("passes with a true statement and plain text in time order", () => {
+    const graph = mock();
+    bob(graph).account = [
+      { at: "11:30", clue: "bob_alibi" },
+      { at: "12:05", clue: "bob_saw_apron" },
+      { at: "12:05", text: "Bob goes back to his board game." },
+    ];
+    expect(issues(graph)).toEqual([]);
+  });
+
+  it("may reference one of the character's tells, and need not", () => {
+    const graph = mock();
+    alice(graph).account!.push({ at: "12:15", clue: "alice_flour" });
+    expect(issues(graph)).toEqual([]);
+  });
+
+  it.each([
+    ["another character's clue", "alice_noon"],
+    ["an evidence clue", "clue_jar"],
+    ["no clue at all", "clue_missing"],
+  ])("rejects a reference to %s, naming the entry", (_name, clue) => {
+    const graph = mock();
+    bob(graph).account!.push({ at: "12:40", clue });
+    expect(issues(graph)).toEqual([
+      `characters.char-bob.account.3.clue: Reference "${clue}" must name a statement or tell of "char-bob"`,
+    ]);
+  });
+
+  it("rejects a clue referenced twice", () => {
+    const graph = mock();
+    bob(graph).account!.push({ at: "12:40", clue: "bob_saw_apron" });
+    expect(issues(graph)).toEqual([
+      'characters.char-bob.account.3.clue: Clue "bob_saw_apron" is already in the account, at entry 1',
+    ]);
+  });
+
+  it("rejects an account that leaves out a true statement", () => {
+    const graph = mock();
+    bob(graph).account!.splice(1, 1);
+    expect(issues(graph)).toEqual([
+      'characters.char-bob.account: The account leaves out true statement "bob_saw_apron"',
+    ]);
+  });
+
+  it("rejects a false statement", () => {
+    const graph = mock();
+    alice(graph).account!.splice(1, 0, { at: "11:30", clue: "alice_blames_bob" });
+    expect(issues(graph)).toEqual([
+      'characters.char-alice.account.1.clue: False statement "alice_blames_bob" stays out of the account: its why holds the reason',
+    ]);
+  });
+
+  it("rejects an entry out of time order", () => {
+    const graph = mock();
+    bob(graph).account![2].at = "11:45";
+    expect(issues(graph)).toEqual([
+      'characters.char-bob.account.2.at: Entry at "11:45" runs out of time order: it comes before "12:05" above it',
+    ]);
+  });
+
+  it("orders entries across named days, each unnamed one on the day before it", () => {
+    const graph = mock();
+    bob(graph).account = [
+      { at: "Friday 19:00", text: "Bob arrives for the weekend." },
+      { at: "Saturday 11:30", clue: "bob_alibi" },
+      { at: "12:05", clue: "bob_saw_apron" },
+    ];
+    expect(issues(graph)).toEqual([]);
+    bob(graph).account![0].at = "Sunday 19:00";
+    expect(issues(graph)).toEqual([
+      'characters.char-bob.account.1.at: Entry at "Saturday 11:30" runs out of time order: it comes before "Sunday 19:00" above it',
+    ]);
+  });
+
+  it("rejects a day named after a first entry with none", () => {
+    const graph = mock();
+    bob(graph).account![2].at = "Saturday 12:30";
+    expect(issues(graph)).toEqual([
+      "characters.char-bob.account.0.at: An account that names a day names one on its first entry",
+    ]);
+  });
+});
+
+describe("the account, wants and common knowledge shapes", () => {
+  it.each([
+    ["a time in words", (graph: ClueGraphCase) => (bob(graph).account![0].at = "noon"), "characters.char-bob.account.0.at", 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"'],
+    ["a twelve-hour time", (graph: ClueGraphCase) => (bob(graph).account![0].at = "7:30pm"), "characters.char-bob.account.0.at", 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"'],
+    ["an entry with both a clue and text", (graph: ClueGraphCase) => (bob(graph).account![0].text = "Bob plays."), "characters.char-bob.account.0", "An account entry is a clue or text, exactly one"],
+    ["an entry with neither", (graph: ClueGraphCase) => (bob(graph).account![0] = { at: "11:30" }), "characters.char-bob.account.0", "An account entry is a clue or text, exactly one"],
+    ["an empty account", (graph: ClueGraphCase) => (bob(graph).account = []), "characters.char-bob.account", "Array must contain at least 1 element(s)"],
+    ["wants without a fear", (graph: ClueGraphCase) => (bob(graph).wants = { want: "Peace." } as never), "characters.char-bob.wants.fear", "Required"],
+    ["empty common knowledge", (graph: ClueGraphCase) => (graph.common_knowledge = []), "common_knowledge", "Array must contain at least 1 element(s)"],
+  ])("rejects %s, naming the field", (_name, breakIt, at, message) => {
+    const graph = mock();
+    breakIt(graph);
+    const result = ClueGraphCaseSchema.safeParse(graph);
+    expect(result.error?.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`)).toContain(`${at}: ${message}`);
+  });
+});

@@ -160,8 +160,8 @@
           }
         ],
         "wants": {
-          "want": "To find out the truth before noon so the contest can go ahead, and to see Toby treated fairly.",
-          "fear": "That Toby gets blamed and his heart broken, and that the contest is lost."
+          "want": "To find out the truth before noon so the contest can go ahead, and to keep her club's spirits up.",
+          "fear": "That someone is blamed unfairly, and that the club's months of work go to waste."
         },
         "demeanor": {
           "open": "Relieved someone has come to help, and keen to get to the truth before noon.",
@@ -432,7 +432,7 @@
         "account": [
           {
             "at": "Thursday 17:00",
-            "text": "Mr. Dobbs starts lending Mia the spare greenhouse key for her watering shifts, and writes each loan in his key book."
+            "text": "Mr. Dobbs writes each loan of the spare greenhouse key in his key book."
           },
           {
             "at": "Friday 20:00",
@@ -445,10 +445,6 @@
           {
             "at": "21:00",
             "text": "Mr. Dobbs stays in his workshop with his tea and does not go out again that night."
-          },
-          {
-            "at": "Saturday 07:25",
-            "text": "Mr. Dobbs lends Ms. Hale the spare greenhouse key."
           }
         ],
         "wants": {

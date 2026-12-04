@@ -262,10 +262,6 @@
           {
             "at": "Saturday 07:40",
             "text": "Toby arrives at the school garden, where Bertha has been found smashed."
-          },
-          {
-            "at": "Saturday 07:40",
-            "clue": "react_toby_trainers"
           }
         ],
         "wants": {
@@ -457,7 +453,7 @@
         ],
         "wants": {
           "want": "To help put things right, plainly and in order.",
-          "fear": "That he could have saved Bertha if he had gone out when he heard the noise."
+          "fear": "That he let Bertha down by staying in with his slippers on last night."
         },
         "demeanor": {
           "open": "Friendly and helpful. He offers a cup of tea and answers plainly."

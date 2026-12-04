@@ -16,17 +16,15 @@ facts, not their style.
 - `characters`: `role` (`culprit`, `suspect` or `witness`), `location`,
   `personality`, `wants`, `appearance` and `account`: their day in time
   order, each entry one of their clues or `text` told freely, secret while
-  it names a gated clue not out. Judge nothing by `knows`, `does_not_know`
-  or `demeanor`.
+  it names a gated clue not out.
 - `common_knowledge`: who people are, told freely.
 - `clues`, by `kind`. Evidence is found by searching its source. What it
   shows is true, and proves only what it shows. A statement is what a
   character claims: `truth: false`, with its `why`, is a lie the case means
   them to tell. A tell is what is observed of a character. `reached` says
   how a character's clue comes out: `first_meeting`; `seen` (a tell, with
-  one of their statements or when a subject comes up); `asked` about a
-  subject once one of `prompted_by` is held (`opening` stands for the
-  opening); or `gated`. A gate opens once its `after` clues are out, when
+  one of their statements or when a subject comes up); `asked`, told
+  when the talk reaches its fact, with nothing held; or `gated`. A gate opens once its `after` clues are out, when
   the player shows a `use` clue (any or all of them), or takes its `line` of
   questioning, which its `hinted_by` tell hints at. A gated statement may
   `takes_back` the character's earlier false ones.
@@ -39,8 +37,8 @@ facts, not their style.
 
 The case passed `validateClueGraph`, or its failures are reported
 separately. It checks shape and references; that every clue is reached
-from the opening without a bluff; that an asked clue has a prompt and a
-worded gate a hinting tell; that every false statement is taken back, by a
+from the opening without a bluff; that a
+worded gate has a hinting tell; that every false statement is taken back, by a
 clue not reached before it; that every conclusion is reached and every suspect
 cleared by one; that the culprit has a route within the turn budget; that no
 spot or plain search holds two clues; that `after` links have no cycle;

@@ -215,7 +215,8 @@ describe("ai-prompts", () => {
     expect(prompt).toContain("Narration style");
     // Characters are present, so the arrival plays them as authored. The rules
     // name only fields the pack carries: no private field is listed to forbid it.
-    expect(prompt).toContain("initial_attitude_towards_investigator");
+    expect(prompt).toContain("from their appearance and personality");
+    expect(prompt).not.toContain("initial_attitude_towards_investigator");
     expect(prompt).toContain("has not asked them anything yet");
     const rules = prompt.slice(prompt.indexOf("## Characters present")).split("\nFacts about the place:")[0];
     for (const field of ["motive", "actual_actions", "stated_alibi", "flavor_knowledge", "background", "clue", "manner", "tells"]) {

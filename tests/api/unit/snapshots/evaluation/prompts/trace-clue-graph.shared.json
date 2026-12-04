@@ -1,6 +1,6 @@
 {
   "blueprint": {
-    "format": "clue-graph/2",
+    "format": "clue-graph/3",
     "metadata": {
       "id": "greenhouse-prizewinner",
       "title": "The Smashed Prize Pumpkin",
@@ -163,66 +163,6 @@
           "want": "To find out the truth before noon so the contest can go ahead, and to keep her club's spirits up.",
           "fear": "That someone is blamed unfairly, and that the club's months of work go to waste."
         },
-        "demeanor": {
-          "open": "Relieved someone has come to help, and keen to get to the truth before noon.",
-          "guarded": "Helpful on every fact, but she steps in front of Toby whenever his feelings come up.",
-          "cleared": "Sad and honest. She has said the hard thing and wants Toby treated fairly."
-        },
-        "knows": [
-          {
-            "fact": "Ms. Hale runs the school gardening club."
-          },
-          {
-            "fact": "Big Bertha was grown for the pumpkin contest at the fair."
-          },
-          {
-            "fact": "The fair will cancel the pumpkin contest unless the truth is known by noon."
-          },
-          {
-            "fact": "Ms. Hale has run the gardening club for twelve years, and she loves teaching children to grow vegetables."
-          },
-          {
-            "fact": "The gardening club meets after school in the potting shed, where the tools, seed packets and watering rota are kept.",
-            "points_at": {
-              "location": "potting_shed"
-            }
-          },
-          {
-            "fact": "Big Bertha grew in a soil bed in the middle of the greenhouse, and the greenhouse door is kept locked.",
-            "points_at": {
-              "location": "greenhouse"
-            }
-          },
-          {
-            "fact": "Toby is one of the club's two pupils. He knows the name of every plant and can be a little bossy about them.",
-            "points_at": {
-              "character": "toby"
-            }
-          },
-          {
-            "fact": "Mia is one of the club's two pupils. She is chatty, giggles a lot and always sticks up for her friends.",
-            "points_at": {
-              "character": "mia"
-            }
-          },
-          {
-            "fact": "Mr. Dobbs is the school caretaker. He keeps the spare greenhouse key in his workshop and lends it out when it is needed.",
-            "points_at": {
-              "character": "dobbs"
-            }
-          },
-          {
-            "fact": "Mr. Thorne lives next door to the school garden. He is a gruff, proud grower with a shed full of blue prize ribbons.",
-            "points_at": {
-              "character": "thorne"
-            }
-          }
-        ],
-        "does_not_know": [
-          "Ms. Hale was not at the school garden on Friday night, so she did not see who went near the greenhouse.",
-          "Ms. Hale does not know where the missing greenhouse key went; she has looked all over the potting shed without finding it.",
-          "Ms. Hale does not know what Mr. Thorne does in his own garden, because the tall fence hides it from the school."
-        ],
         "appearance": [
           "Ms. Hale has short grey hair and muddy knees.",
           "She wears a green apron with gardening gloves in the pocket."
@@ -268,61 +208,6 @@
           "want": "For nobody to find out that he took the key and was in the greenhouse when Bertha was smashed.",
           "fear": "Being in terrible trouble, and everyone knowing he wrecked Bertha himself."
         },
-        "demeanor": {
-          "guarded": "Jumpy and over-eager to help. He keeps bringing the talk back to Mr. Thorne.",
-          "shaken": "Quieter and slower. He stops offering theories and answers only what he is asked.",
-          "cornered": "Out of stories. He stares at the floor and his voice wobbles.",
-          "cleared": "In tears, and relieved it is out. He wants everyone to know it was an accident."
-        },
-        "knows": [
-          {
-            "fact": "Toby knows the name of every plant in the greenhouse.",
-            "points_at": {
-              "location": "greenhouse"
-            }
-          },
-          {
-            "fact": "Mr. Thorne grows a giant pumpkin called Goliath next door.",
-            "points_at": {
-              "character": "thorne"
-            }
-          },
-          {
-            "fact": "Toby has been in the school gardening club for two years, and his favourite thing is reading plant books."
-          },
-          {
-            "fact": "The gardening club keeps its trowels, flowerpots and seed packets in the potting shed.",
-            "points_at": {
-              "location": "potting_shed"
-            }
-          },
-          {
-            "fact": "Ms. Hale runs the gardening club. She is kind, and she teaches the pupils how to plant seeds and pot seedlings.",
-            "points_at": {
-              "character": "hale"
-            }
-          },
-          {
-            "fact": "Mia is the other pupil in the gardening club. She is Toby's friend, and she is chatty and giggly.",
-            "points_at": {
-              "character": "mia"
-            }
-          },
-          {
-            "fact": "Mr. Dobbs is the school caretaker. He mends things in his workshop and always has a kettle on.",
-            "points_at": {
-              "character": "dobbs"
-            }
-          },
-          {
-            "fact": "The pumpkin contest is at the town fair this Saturday."
-          }
-        ],
-        "does_not_know": [
-          "Toby does not know what is written in Mr. Dobbs's key book, because he has never borrowed the spare greenhouse key.",
-          "Toby does not know what Mr. Thorne did at the fair, because Toby was not at the fair.",
-          "Toby does not know how many pumpkins are entered in the contest, because the fair has not said."
-        ],
         "appearance": [
           "Toby is a boy with neat short hair.",
           "He wears a club hoodie with a big front pocket."
@@ -364,60 +249,6 @@
           "want": "To help find out what happened to Bertha, and to get back to her dance practice.",
           "fear": "Being blamed because she watered Bertha last, and everyone hearing what she said about Bertha going splat."
         },
-        "demeanor": {
-          "open": "Friendly and chatty.",
-          "guarded": "Friendly but a bit nervous. She worries she will be blamed because she watered Bertha last.",
-          "cleared": "Relieved and giggly again."
-        },
-        "knows": [
-          {
-            "fact": "Mia and Toby are the gardening club's two pupils.",
-            "points_at": {
-              "character": "toby"
-            }
-          },
-          {
-            "fact": "Mia joined the gardening club last spring, and her favourite flowers are sunflowers."
-          },
-          {
-            "fact": "Mia loves singing and telling jokes."
-          },
-          {
-            "fact": "Toby is Mia's friend. He knows the name of every plant and gets a little bossy about how to look after them.",
-            "points_at": {
-              "character": "toby"
-            }
-          },
-          {
-            "fact": "Ms. Hale runs the gardening club. She is kind and fair, and she makes tea for everyone in the potting shed.",
-            "points_at": {
-              "character": "hale"
-            }
-          },
-          {
-            "fact": "Mr. Dobbs is the school caretaker, and he looks after all the school's keys.",
-            "points_at": {
-              "character": "dobbs"
-            }
-          },
-          {
-            "fact": "Mr. Thorne is the grumpy neighbour next door, whose shed is covered in blue prize ribbons.",
-            "points_at": {
-              "character": "thorne"
-            }
-          },
-          {
-            "fact": "The potting shed has a row of key hooks by the window and welly pegs by the door.",
-            "points_at": {
-              "location": "potting_shed"
-            }
-          }
-        ],
-        "does_not_know": [
-          "Mia does not know what happened in the greenhouse after she locked up on Friday, because she did not come back to the school garden until Saturday morning.",
-          "Mia does not know where the greenhouse key went, because it was already gone from its hook when she started her watering shifts.",
-          "Mia does not know about Mr. Dobbs's evening rounds, because she is never at school at night."
-        ],
         "appearance": [
           "Mia is a girl with curly hair in a bouncy ponytail.",
           "She wears the club's leaf-pattern wellies."
@@ -451,67 +282,6 @@
           "want": "To help put things right, plainly and in order.",
           "fear": "That he let Bertha down by staying in with his slippers on last night."
         },
-        "demeanor": {
-          "open": "Friendly and helpful. He offers a cup of tea and answers plainly."
-        },
-        "knows": [
-          {
-            "fact": "Mr. Dobbs is the school caretaker."
-          },
-          {
-            "fact": "A fox keeps knocking over Mr. Dobbs's bins."
-          },
-          {
-            "fact": "Mr. Dobbs has been the school caretaker for thirty years, and he likes everything tidy and written down."
-          },
-          {
-            "fact": "Every evening at eight o'clock, Mr. Dobbs walks his rounds of the school with a torch.",
-            "points_at": {
-              "location": "greenhouse"
-            }
-          },
-          {
-            "fact": "Mr. Dobbs keeps the school's spare keys in his workshop.",
-            "points_at": {
-              "location": "workshop"
-            }
-          },
-          {
-            "fact": "Mr. Dobbs's workshop window looks out over the school garden, and he likes to drink tea beside it.",
-            "points_at": {
-              "location": "workshop"
-            }
-          },
-          {
-            "fact": "Ms. Hale runs the gardening club. Mr. Dobbs has known her for years, and she gives him tomatoes from the greenhouse.",
-            "points_at": {
-              "character": "hale"
-            }
-          },
-          {
-            "fact": "Toby is a serious boy in the gardening club who can name every plant.",
-            "points_at": {
-              "character": "toby"
-            }
-          },
-          {
-            "fact": "Mia is a chatty girl in the gardening club.",
-            "points_at": {
-              "character": "mia"
-            }
-          },
-          {
-            "fact": "Mr. Thorne is the neighbour over the fence. He grumbles a lot, and he is very proud of his prize ribbons.",
-            "points_at": {
-              "character": "thorne"
-            }
-          }
-        ],
-        "does_not_know": [
-          "Mr. Dobbs does not know who was in the greenhouse on Friday night, because he did not go out again after his eight o'clock rounds.",
-          "Mr. Dobbs does not know what is on the club's watering rota, because the rota is Ms. Hale's business, not his.",
-          "Mr. Dobbs does not know what happened at the fair, because he stayed at the school all Friday evening."
-        ],
         "appearance": [
           "Mr. Dobbs is an old man in brown overalls.",
           "He wears slippers indoors."
@@ -557,66 +327,6 @@
           "want": "To clear his name, and to win the pumpkin contest fair and square.",
           "fear": "Being shown up as a grown man who climbed into a school garden to spy on a children's pumpkin."
         },
-        "demeanor": {
-          "guarded": "Prickly and defensive. He has heard he is being blamed and is cross about it.",
-          "shaken": "Red-eared and huffy, but no longer shouting.",
-          "cleared": "Sheepish. Still gruff, but he wants the children's pumpkin done right by."
-        },
-        "knows": [
-          {
-            "fact": "Mr. Thorne grows a giant pumpkin called Goliath."
-          },
-          {
-            "fact": "Mr. Thorne has won many blue prize ribbons for his vegetables.",
-            "points_at": {
-              "location": "thorne_garden"
-            }
-          },
-          {
-            "fact": "Mr. Thorne has lived next door to the school for twenty years, and he grows neat rows of leeks.",
-            "points_at": {
-              "location": "thorne_garden"
-            }
-          },
-          {
-            "fact": "Goliath has gone to the town fair for the pumpkin contest weigh-in.",
-            "points_at": {
-              "location": "thorne_garden"
-            }
-          },
-          {
-            "fact": "Mr. Thorne has wanted to win the pumpkin contest at the fair for years."
-          },
-          {
-            "fact": "Mr. Dobbs is the school caretaker. He and Mr. Thorne sometimes grumble together about the fox that knocks over bins.",
-            "points_at": {
-              "character": "dobbs"
-            }
-          },
-          {
-            "fact": "Ms. Hale runs the school gardening club next door. Mr. Thorne thinks her club is a fine idea, though the children can be noisy.",
-            "points_at": {
-              "character": "hale"
-            }
-          },
-          {
-            "fact": "Mia is the chatty, giggly girl from the school gardening club.",
-            "points_at": {
-              "character": "mia"
-            }
-          },
-          {
-            "fact": "Toby is the serious boy from the school gardening club who talks about plants like a grown-up.",
-            "points_at": {
-              "character": "toby"
-            }
-          }
-        ],
-        "does_not_know": [
-          "Mr. Thorne does not know who smashed Bertha; he only heard about it on Saturday morning.",
-          "Mr. Thorne does not know the club's watering rota, because he has never been inside the school's potting shed.",
-          "Mr. Thorne does not know where the missing greenhouse key went, because the school's keys are nothing to do with him."
-        ],
         "appearance": [
           "Mr. Thorne is a big man with a bushy grey beard.",
           "He wears huge muddy boots."
@@ -706,11 +416,7 @@
         },
         "truth": true,
         "reached": {
-          "by": "asked",
-          "about": "the missing key",
-          "prompted_by": [
-            "opening"
-          ]
+          "by": "asked"
         }
       },
       "clue_hale_borrowed_pen": {
@@ -852,13 +558,7 @@
         "truth": false,
         "why": "He took it.",
         "reached": {
-          "by": "asked",
-          "about": "the missing key",
-          "prompted_by": [
-            "opening",
-            "clue_hale_key_last_seen",
-            "clue_key_in_water_butt"
-          ]
+          "by": "asked"
         }
       },
       "react_toby_pocket": {
@@ -1011,13 +711,7 @@
         },
         "truth": true,
         "reached": {
-          "by": "asked",
-          "about": "Mr. Thorne on Friday evening",
-          "prompted_by": [
-            "clue_thorne_mia_cake",
-            "toby_blames_thorne",
-            "thorne_alibi"
-          ]
+          "by": "asked"
         }
       },
       "mia_admits_splat": {
@@ -1059,7 +753,8 @@
         },
         "reached": {
           "by": "first_meeting"
-        }
+        },
+        "colour": true
       },
       "clue_dobbs_crash_time": {
         "kind": "statement",
@@ -1069,11 +764,7 @@
         },
         "truth": true,
         "reached": {
-          "by": "asked",
-          "about": "the noise last night",
-          "prompted_by": [
-            "react_dobbs_slippers"
-          ]
+          "by": "asked"
         }
       },
       "thorne_alibi": {
@@ -1085,7 +776,8 @@
         "truth": true,
         "reached": {
           "by": "first_meeting"
-        }
+        },
+        "colour": true
       },
       "clue_thorne_mia_cake": {
         "kind": "statement",

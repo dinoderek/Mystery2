@@ -1,7 +1,6 @@
 import { reachReason, ruleMet, type Holds } from "./clue-graph-reach.ts";
 import {
   FIRST_WORDS_PER_LINE,
-  OPENING_PROMPT,
   type ClueGraphCase,
   type ClueGraphRule,
 } from "./clue-graph-schema.ts";
@@ -32,7 +31,6 @@ export function prerequisites(graph: ClueGraphCase, id: string): string[] {
   }
   const { reached } = clue;
   if (reached.by === "seen") return reached.with === undefined ? [] : [reached.with];
-  if (reached.by === "asked") return reached.prompted_by;
   if (reached.by !== "gated") return [];
   const { after = [], use, line } = reached.gate;
   const shown = use ? ("any" in use ? use.any : use.all) : [];
@@ -67,10 +65,6 @@ function needed(graph: ClueGraphCase, id: string): string[] {
   if (clue.kind === "evidence") return prerequisites(graph, id);
   const { reached } = clue;
   if (reached.by === "seen") return prerequisites(graph, id);
-  if (reached.by === "asked") {
-    const prompts = reached.prompted_by.filter((prompt) => prompt !== OPENING_PROMPT);
-    return prompts.length === 1 && prompts.length === reached.prompted_by.length ? prompts : [];
-  }
   if (reached.by !== "gated") return [];
   const { after = [], use, line } = reached.gate;
   return [...after, ...(use && "all" in use && !line ? use.all : [])];

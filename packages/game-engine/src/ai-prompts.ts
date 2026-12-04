@@ -324,11 +324,11 @@ export function readOpeningFacts(prompt: string): string[] | null {
 }
 
 // Arrival is not a conversation: nobody has asked anything, so a character
-// arrives with their personality, a demeanor line and how they look; nothing
+// arrives with their personality and how they look; nothing
 // they know or hold.
 const ARRIVAL_CHARACTER_RULES = [
   "## Characters present",
-  "- Show each character from their appearance, personality and initial_attitude_towards_investigator.",
+  "- Show each character from their appearance and personality.",
   "- A character may react or say one short line in the first person. They do not start a conversation or share information; the investigator has not asked them anything yet.",
 ].join("\n");
 

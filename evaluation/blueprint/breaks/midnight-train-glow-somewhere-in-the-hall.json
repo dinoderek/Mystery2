@@ -1,0 +1,22 @@
+{
+  "id": "midnight-train-glow-somewhere-in-the-hall",
+  "case": "midnight-train",
+  "judge": "cg_step_sense",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "okafor_glow",
+        "fact"
+      ],
+      "was": "Ms. Okafor says that when she woke at half past six, she saw a faint little light glowing through the crack in the lid of the big dinosaur egg in the Dinosaur Hall. She thought the egg lit up as part of the display.",
+      "value": "Ms. Okafor says that when she woke at half past six, she saw a faint little light glowing somewhere in the Dinosaur Hall. She thought it was part of the display."
+    }
+  ],
+  "cites": [
+    "ev_egg",
+    "okafor_glow"
+  ],
+  "what": "Ms. Okafor no longer says the light glowed through the crack in the big dinosaur egg, so nothing points a child at the spot inside the egg.",
+  "fault": "unled-question"
+}

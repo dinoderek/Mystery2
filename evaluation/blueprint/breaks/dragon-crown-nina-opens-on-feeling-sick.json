@@ -1,0 +1,38 @@
+{
+  "id": "dragon-crown-nina-opens-on-feeling-sick",
+  "case": "dragon-crown",
+  "judge": "cg_step_sense",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "nina_admits_practising",
+        "reached",
+        "gate"
+      ],
+      "was": {
+        "use": {
+          "any": [
+            "clue_script_cards"
+          ]
+        },
+        "line": {
+          "text": "They say it is fine to be nervous, or promise not to tell the others.",
+          "hinted_by": "react_nina_cards"
+        }
+      },
+      "value": {
+        "line": {
+          "text": "They tell Nina that lots of people feel sick before a big speech.",
+          "hinted_by": "react_nina_cards"
+        }
+      }
+    }
+  ],
+  "cites": [
+    "nina_admits_practising",
+    "react_nina_cards"
+  ],
+  "what": "Nina's admission opens only when the child says people feel sick before a big speech, which only someone who already knows her secret would say: her tell, crumpled cards and a glance at the bike shed, leads a kind child to say it is fine to be nervous, and that no longer opens it.",
+  "fault": "narrow-trigger"
+}

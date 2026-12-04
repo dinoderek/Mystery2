@@ -12,6 +12,7 @@ import {
   validateClueGraph,
   type ClueGraphCase,
 } from "@my2/shared";
+import { reachReason } from "../../../packages/shared/src/clue-graph-reach.ts";
 
 const GREENHOUSE = "blueprints/clue-graph/greenhouse-prizewinner.json";
 const committed = validateClueGraph(JSON.parse(fs.readFileSync(GREENHOUSE, "utf8")));
@@ -72,7 +73,7 @@ describe("the greenhouse clue graph", () => {
       clue_boot_prints: "plain search",
       clue_glass_outside: "search the broken side window",
       hale_found_locked: "said on first meeting",
-      clue_hale_key_last_seen: "ask about the missing key (prompted by opening)",
+      clue_hale_key_last_seen: "asked",
       react_hale_gloves: "seen with hale_toby_fine",
       toby_blames_mia: "show clue_welly_prints or clue_key_in_water_butt",
       toby_confession: "asked once toby_drops_burglar and toby_not_mia are out",
@@ -88,19 +89,17 @@ describe("the greenhouse clue graph", () => {
 describe("the graph checks", () => {
   it("rejects a clue never reached", () => {
     const graph = greenhouse();
-    set(graph, "clues.clue_dobbs_crash_time.reached.prompted_by", ["clue_mia_thorne_barbecue"]);
-    set(graph, "clues.clue_mia_thorne_barbecue.reached.prompted_by", ["clue_dobbs_crash_time"]);
+    set(graph, "clues.clue_dobbs_crash_time.reached", { by: "gated", gate: { use: { any: ["clue_mia_thorne_barbecue"] } } });
+    set(graph, "clues.clue_mia_thorne_barbecue.reached", { by: "gated", gate: { use: { any: ["clue_dobbs_crash_time"] } } });
     expect(issues(graph)).toContain(
       'clues.clue_dobbs_crash_time: Clue "clue_dobbs_crash_time" is never reached from the opening',
     );
   });
 
-  it("rejects an asked clue with no prompt", () => {
+  it("reaches an asked clue with nothing held", () => {
     const graph = greenhouse();
-    set(graph, "clues.clue_hale_key_last_seen.reached.prompted_by", []);
-    expect(issues(graph)).toContain(
-      'clues.clue_hale_key_last_seen.reached.prompted_by: Clue "clue_hale_key_last_seen" is asked, but nothing prompts the question',
-    );
+    for (const id of ["clue_hale_key_last_seen", "toby_no_key", "clue_mia_thorne_barbecue", "clue_dobbs_crash_time"])
+      expect(reachReason(graph, graph.clues[id], () => false), id).toBe("asked");
   });
 
   it("rejects a worded gate with no tell that hints at it", () => {
@@ -203,7 +202,6 @@ describe("the graph checks", () => {
     graph.characters.mia.location = "fair";
     set(graph, "clues.clue_ladder_tape.source.spot", "the roof");
     set(graph, "clues.react_mia_pen.reached.with", "clue_spare_key_book");
-    set(graph, "clues.toby_no_key.reached.prompted_by", ["opening", "nothing"]);
     set(graph, "clues.clue_hale_toby_upset.reached.gate.line.hinted_by", "hale_toby_fine");
     set(graph, "clues.toby_not_mia.reached.gate.use.any", ["ghost"]);
     set(graph, "clues.toby_not_mia.reached.gate.after", ["mia_alibi"]);
@@ -220,7 +218,6 @@ describe("the graph checks", () => {
       'locations.workshop.spots.1.name: Spot "the window over the garden" is listed twice',
       'clues.clue_ladder_tape.source.spot: Spot "the roof" must be one of "thorne_garden"\'s spots',
       'clues.clue_hale_toby_upset.reached.gate.line.hinted_by: Reference "hale_toby_fine" must name another tell from "hale"',
-      'clues.toby_no_key.reached.prompted_by.1: Reference "nothing" must name another clue',
       'clues.toby_not_mia.reached.gate.after.0: Reference "mia_alibi" must name another clue from "toby"',
       'clues.toby_not_mia.reached.gate.use.any.0: Reference "ghost" must name another clue',
       'clues.toby_confession.takes_back.1: Reference "clue_toby_thorne_ladder" must name another false statement from "toby"',
@@ -261,11 +258,11 @@ describe("the graph checks", () => {
     set(graph, "clues.clue_ladder_tape.source.location", "toString");
     graph.conclusions.how.rule = "toString";
     graph.conclusions.thorne_cleared.clears = "valueOf";
-    set(graph, "clues.toby_no_key.reached.prompted_by", ["hasOwnProperty"]);
+    set(graph, "clues.toby_not_mia.reached.gate.use.any", ["hasOwnProperty"]);
     expect(issues(graph)).toEqual([
       'opening.location: Reference "constructor" must name a location',
       'clues.clue_ladder_tape.source.location: Reference "toString" must name a location',
-      'clues.toby_no_key.reached.prompted_by.0: Reference "hasOwnProperty" must name another clue',
+      'clues.toby_not_mia.reached.gate.use.any.0: Reference "hasOwnProperty" must name another clue',
       'conclusions.thorne_cleared: Reference "valueOf" must name a character',
       'conclusions.how.rule: Reference "toString" must name a clue or conclusion',
     ]);
@@ -273,7 +270,7 @@ describe("the graph checks", () => {
 
   it("rejects taking back a statement only reached after it", () => {
     const graph = greenhouse();
-    set(graph, "clues.toby_no_key.reached.prompted_by", ["toby_confession"]);
+    set(graph, "clues.toby_no_key.reached", { by: "gated", gate: { after: ["toby_confession"] } });
     expect(issues(graph)).toEqual([
       'clues.toby_confession.takes_back: Clue "toby_confession" takes back "toby_no_key", which is only reached after it',
     ]);
@@ -392,9 +389,15 @@ describe("the clue graph schema", () => {
     ["an ungated statement taking back", (graph: ClueGraphCase) => set(graph, "clues.dobbs_rounds.takes_back", ["toby_alibi"]), "clues.dobbs_rounds.takes_back", "Only a gated statement takes back earlier statements"],
     ["a seen tell naming both", (graph: ClueGraphCase) => set(graph, "clues.react_mia_pen.reached.subject", "shifts"), "clues.react_mia_pen.reached", "A seen tell names one statement (with) or one subject"],
     ["an empty gate", (graph: ClueGraphCase) => set(graph, "clues.toby_confession.reached.gate", {}), "clues.toby_confession.reached.gate", "A gate needs after, use or line"],
-    ["a character without demeanor", (graph: ClueGraphCase) => set(graph, "characters.dobbs.demeanor", {}), "characters.dobbs.demeanor", "At least one stance needs a demeanor line"],
+    ["a character without an account", (graph: ClueGraphCase) => set(graph, "characters.dobbs.account"), "characters.dobbs.account", "Required"],
+    ["a character without wants", (graph: ClueGraphCase) => set(graph, "characters.dobbs.wants"), "characters.dobbs.wants", "Required"],
+    ["a case without common knowledge", (graph: ClueGraphCase) => set(graph, "common_knowledge"), "common_knowledge", "Required"],
+    ["knows", (graph: ClueGraphCase) => set(graph, "characters.dobbs.knows", [{ fact: "Mr. Dobbs keeps bees." }]), "characters.dobbs.knows", "Removed in clue-graph/3: their day is the account, and what everyone knows is common_knowledge"],
+    ["does_not_know", (graph: ClueGraphCase) => set(graph, "characters.dobbs.does_not_know", ["Who did it."]), "characters.dobbs.does_not_know", "Removed in clue-graph/3: their day is the account"],
+    ["demeanor", (graph: ClueGraphCase) => set(graph, "characters.dobbs.demeanor", { open: "Kind." }), "characters.dobbs.demeanor", "Removed in clue-graph/3: personality and wants direct the narrator"],
+    ["an asked clue's about", (graph: ClueGraphCase) => set(graph, "clues.toby_no_key.reached.about", "the key"), "clues.toby_no_key.reached.about", "Removed in clue-graph/3: an asked clue is told when the talk reaches its fact"],
+    ["an asked clue's prompted_by", (graph: ClueGraphCase) => set(graph, "clues.toby_no_key.reached.prompted_by", ["opening"]), "clues.toby_no_key.reached.prompted_by", "Removed in clue-graph/3: an asked clue needs nothing held"],
     ["a conclusion clearing and naming", (graph: ClueGraphCase) => set(graph, "conclusions.mia_cleared.culprit", "toby"), "conclusions.mia_cleared", "A conclusion clears, names the culprit or resolves, at most one"],
-    ["a clue named opening", (graph: ClueGraphCase) => set(graph, "clues.opening", graph.clues.clue_boot_prints), "clues", 'Clue ID "opening" is reserved for the opening'],
     ["an empty map", (graph: ClueGraphCase) => set(graph, "conclusions", {}), "conclusions", "Must not be empty"],
     ["a duplicate reference", (graph: ClueGraphCase) => set(graph, "clues.toby_confession.reached.gate.after", ["toby_not_mia", "toby_not_mia"]), "clues.toby_confession.reached.gate.after.1", 'Duplicate reference "toby_not_mia"'],
   ])("rejects %s", (_name, breakIt, at, message) => {
@@ -405,7 +408,7 @@ describe("the clue graph schema", () => {
   });
 });
 
-describe("the clue graph/2 case file", () => {
+describe("the clue graph/3 case file", () => {
   const artwork = {
     visual_direction: {
       art_style: "soft watercolour",
@@ -416,9 +419,9 @@ describe("the clue graph/2 case file", () => {
     cover: { facts: ["Big Bertha lies smashed in the greenhouse."], locations: ["greenhouse"], characters: ["toby", "hale"] },
   };
 
-  it("rejects a clue-graph/1 file, naming the format", () => {
-    const old = { ...greenhouse(), format: "clue-graph/1" };
-    expect(issues(old)).toContain('format: Format "clue-graph/1" is not read: a case file is "clue-graph/2"');
+  it.each(["clue-graph/1", "clue-graph/2"])("rejects a %s file, naming the format", (format) => {
+    const old = { ...greenhouse(), format };
+    expect(issues(old)).toContain(`format: Format "${format}" is not read: a case file is "clue-graph/3"`);
   });
 
   it("rejects the clue-graph/1 fields", () => {
@@ -429,14 +432,13 @@ describe("the clue graph/2 case file", () => {
     expect(paths).toEqual(expect.arrayContaining(["clues.clue_boot_prints", "locations.workshop"]));
   });
 
-  it("parses a case with knows, appearance, motive and both artwork fields", () => {
+  it("parses a case with accounts, wants, common knowledge, appearance, motive and both artwork fields", () => {
     const graph = { ...greenhouse(), ...artwork };
     expect(issues(graph)).toEqual([]);
     const parsed = validateClueGraph(graph);
-    expect(parsed.characters.toby.knows[1]).toEqual({
-      fact: "Mr. Thorne grows a giant pumpkin called Goliath next door.",
-      points_at: { character: "thorne" },
-    });
+    expect(parsed.characters.toby.account.length).toBeGreaterThan(0);
+    expect(parsed.characters.toby.wants).toEqual(committed.characters.toby.wants);
+    expect(parsed.common_knowledge).toEqual(committed.common_knowledge);
     expect(parsed.truth.motive).toMatch(/^Bertha was Toby's pumpkin/);
     expect(parsed.cover?.characters).toEqual(["toby", "hale"]);
   });
@@ -451,7 +453,6 @@ describe("the clue graph/2 case file", () => {
   it.each([
     ["one appearance fact", (graph: ClueGraphCase) => set(graph, "characters.dobbs.appearance", ["Old."]), "characters.dobbs.appearance"],
     ["no motive", (graph: ClueGraphCase) => set(graph, "truth.motive"), "truth.motive"],
-    ["a pointer at two things", (graph: ClueGraphCase) => set(graph, "characters.toby.knows.0.points_at", { location: "greenhouse", character: "hale" }), "characters.toby.knows.0.points_at"],
     ["an empty cover", (graph: ClueGraphCase) => set(graph, "cover", { facts: [] }), "cover.facts"],
     ["unknown visual direction", (graph: ClueGraphCase) => set(graph, "visual_direction", { ...artwork.visual_direction, font: "serif" }), "visual_direction"],
   ])("rejects %s", (_name, breakIt, at) => {
@@ -460,13 +461,9 @@ describe("the clue graph/2 case file", () => {
     expect(ClueGraphCaseSchema.safeParse(graph).error?.issues.map((issue) => issue.path.join("."))).toContain(at);
   });
 
-  it("rejects a pointer or a cover naming nothing in the case", () => {
+  it("rejects a cover naming nothing in the case", () => {
     const graph = { ...greenhouse(), cover: { facts: ["A pumpkin."], locations: ["moon"], characters: ["ghost"] } };
-    set(graph, "characters.toby.knows.0.points_at", { location: "attic" });
-    set(graph, "characters.toby.knows.1.points_at", { character: "nobody" });
     expect(issues(graph)).toEqual([
-      'characters.toby.knows.0.points_at.location: Reference "attic" must name a location',
-      'characters.toby.knows.1.points_at.character: Reference "nobody" must name a character',
       'cover.locations.0: Reference "moon" must name a location',
       'cover.characters.0: Reference "ghost" must name a character',
     ]);
@@ -474,7 +471,7 @@ describe("the clue graph/2 case file", () => {
 
   it("gives the world view its facts, appearance and motive, and leaves artwork to the artwork view", () => {
     const view = buildClueGraphWorld(validateClueGraph({ ...greenhouse(), ...artwork }));
-    expect(view.schema_version).toBe("clue-graph/2");
+    expect(view.schema_version).toBe("clue-graph/3");
     expect(view.world.locations.find((place) => place.id === "workshop")?.description).toBe(
       committed.locations.workshop.facts.join(" "),
     );
@@ -553,7 +550,7 @@ describe("the clue graph command", () => {
     try {
       expect(run([GREENHOUSE])).toMatchObject({
         status: 0,
-        stdout: `OK: ${GREENHOUSE} (clue-graph/2, 39 clues, 8 conclusions)\n`,
+        stdout: `OK: ${GREENHOUSE} (clue-graph/3, 39 clues, 8 conclusions)\n`,
       });
       const broken = greenhouse();
       broken.metadata.time_budget = 4;
@@ -565,11 +562,11 @@ describe("the clue graph command", () => {
       fs.writeFileSync(file, JSON.stringify({ ...greenhouse(), format: "clue-graph/1" }));
       expect(run([file])).toMatchObject({
         status: 1,
-        stderr: expect.stringContaining('["format"]: Format "clue-graph/1" is not read: a case file is "clue-graph/2"'),
+        stderr: expect.stringContaining('["format"]: Format "clue-graph/1" is not read: a case file is "clue-graph/3"'),
       });
       fs.writeFileSync(file, "{");
       expect(run([file])).toMatchObject({ status: 2, stderr: expect.stringContaining(file) });
-      fs.writeFileSync(file, '{"format": "clue-graph/2", "format": "clue-graph/2"}');
+      fs.writeFileSync(file, '{"format": "clue-graph/3", "format": "clue-graph/3"}');
       expect(run([file])).toMatchObject({ status: 2, stderr: expect.stringContaining("Duplicate JSON key") });
       expect(run([path.join(dir, "missing.json")])).toMatchObject({
         status: 2,

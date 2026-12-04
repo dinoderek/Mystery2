@@ -113,7 +113,7 @@ describe("extractSessionTrace", () => {
     expect(trace.events).toHaveLength(9);
     expect(trace.source).toEqual({ kind: "local", database: "/tmp/mystery/game.db" });
     expect(trace.blueprint.clue_graph?.metadata.id).toBe("mock-case");
-    expect(trace.clue_graph).toMatchObject({ format: "clue-graph/2", revision: 1 });
+    expect(trace.clue_graph).toMatchObject({ format: "clue-graph/3", revision: 1 });
     expect(calls).toEqual(["session:sess-1", "events:sess-1"]);
   });
 

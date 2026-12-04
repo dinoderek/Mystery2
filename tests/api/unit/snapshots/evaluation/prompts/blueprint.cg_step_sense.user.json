@@ -21,8 +21,10 @@
         "clue_toby_thorne_ladder",
         "toby_no_key",
         "mia_alibi",
+        "clue_mia_thorne_barbecue",
         "dobbs_rounds",
         "react_dobbs_slippers",
+        "clue_dobbs_crash_time",
         "thorne_alibi",
         "clue_thorne_mia_cake",
         "thorne_never_set_foot"
@@ -37,8 +39,6 @@
         "toby_drops_burglar",
         "toby_blames_mia",
         "react_mia_pen",
-        "clue_mia_thorne_barbecue",
-        "clue_dobbs_crash_time",
         "react_thorne_boot",
         "clue_thorne_measured",
         "thorne_ladder_thursday"
@@ -54,38 +54,6 @@
       ]
     ],
     "steps": [
-      {
-        "clue_id": "clue_hale_key_last_seen",
-        "wave": 0,
-        "way": "ask",
-        "from": {
-          "character": "hale"
-        },
-        "about": "the missing key",
-        "leads": [
-          {
-            "id": "opening",
-            "role": "prompt",
-            "fact": "Big Bertha, the prize pumpkin, was smashed overnight. A greenhouse window is broken. The greenhouse key has been missing for days. Mr. Dobbs saw Bertha whole on his 8pm rounds. Ms. Hale found Bertha smashed at 7:30. Toby and Mia are the club's two pupils. Mr. Thorne is the rival grower next door, and he is being blamed."
-          }
-        ]
-      },
-      {
-        "clue_id": "toby_no_key",
-        "wave": 0,
-        "way": "ask",
-        "from": {
-          "character": "toby"
-        },
-        "about": "the missing key",
-        "leads": [
-          {
-            "id": "opening",
-            "role": "prompt",
-            "fact": "Big Bertha, the prize pumpkin, was smashed overnight. A greenhouse window is broken. The greenhouse key has been missing for days. Mr. Dobbs saw Bertha whole on his 8pm rounds. Ms. Hale found Bertha smashed at 7:30. Toby and Mia are the club's two pupils. Mr. Thorne is the rival grower next door, and he is being blamed."
-          }
-        ]
-      },
       {
         "clue_id": "clue_hale_borrowed_pen",
         "wave": 1,
@@ -168,48 +136,6 @@
             "id": "clue_key_in_water_butt",
             "role": "show",
             "fact": "A key with a green tag reading GREENHOUSE lies at the bottom of the murky water butt by the door. It is the missing greenhouse key."
-          }
-        ]
-      },
-      {
-        "clue_id": "clue_mia_thorne_barbecue",
-        "wave": 1,
-        "way": "ask",
-        "from": {
-          "character": "mia"
-        },
-        "about": "Mr. Thorne on Friday evening",
-        "leads": [
-          {
-            "id": "clue_thorne_mia_cake",
-            "role": "prompt",
-            "fact": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten."
-          },
-          {
-            "id": "toby_blames_thorne",
-            "role": "prompt",
-            "fact": "Toby says it was Mr. Thorne, who must have climbed over the fence and smashed the window to get in."
-          },
-          {
-            "id": "thorne_alibi",
-            "role": "prompt",
-            "fact": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven."
-          }
-        ]
-      },
-      {
-        "clue_id": "clue_dobbs_crash_time",
-        "wave": 1,
-        "way": "ask",
-        "from": {
-          "character": "dobbs"
-        },
-        "about": "the noise last night",
-        "leads": [
-          {
-            "id": "react_dobbs_slippers",
-            "role": "prompt",
-            "fact": "Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers."
           }
         ]
       },

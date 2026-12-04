@@ -69,7 +69,7 @@ Which case fields reach which role is the "Narration at play" table in
 - **A farewell sees only found clues**, as their saved notebook lines, and the
   roster sees identity and looks.
 - **Arrival gets only what an arrival can use.** Each present character comes
-  with name, `sex`, appearance, personality and attitude; nothing they know or
+  with name, `sex`, appearance and personality; nothing they know or
   hold. A return gets the last arrival's narration. `role-request.ts` derives
   it from history (`tests/api/unit/arrival-prompt.test.ts`).
 - **A hidden spot is never shown** to a search or an arrival until its pointer

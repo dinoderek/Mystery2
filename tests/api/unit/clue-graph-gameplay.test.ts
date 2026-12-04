@@ -195,7 +195,7 @@ describe("clue-graph sessions and turns", () => {
     expect(entries[index].blueprint.metadata.title).toBe("The Smashed Prize Pumpkin");
 
     const started = await start(clueGraphCaseId("greenhouse-prizewinner"));
-    expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/2" });
+    expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/3" });
     expect((await ctx.sessions.getById(started.game_id))?.clue_graph_snapshot).toEqual(greenhouse());
   });
 
@@ -225,6 +225,13 @@ describe("clue-graph sessions and turns", () => {
     other.metadata.id = "another-case";
     local.db.prepare("update game_sessions set clue_graph_snapshot = ? where id = ?").run(JSON.stringify(other), opened.game_id);
     await expect(ctx.sessions.getById(opened.game_id)).rejects.toThrow("does not match");
+  });
+
+  it("refuses a save of the format before accounts, naming it", async () => {
+    const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
+    const old = { ...greenhouse(), format: "clue-graph/2" };
+    local.db.prepare("update game_sessions set clue_graph_snapshot = ? where id = ?").run(JSON.stringify(old), opened.game_id);
+    await expect(ctx.sessions.getById(opened.game_id)).rejects.toThrow(/"received": "clue-graph\/2"[^]*"expected": "clue-graph\/3"/);
   });
 
   it("gives first words with the greeting, records an opened gate's clue that turn and applies its retraction", async () => {
@@ -317,7 +324,7 @@ describe("clue-graph sessions and turns", () => {
     const opened = await start(clueGraphCaseId("greenhouse-fixture"));
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");
-    const asked = await play(opened.game_id, "What about the missing key?");
+    const asked = await play(opened.game_id, "What about the greenhouse key?");
     expect(asked.leads).toContainEqual({
       key: expect.stringMatching(/^spot:/),
       text: "Something new to search at The Greenhouse: the water butt by the door.",
@@ -331,7 +338,7 @@ describe("clue-graph sessions and turns", () => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");
-    const asked = await play(opened.game_id, "What about the missing key?");
+    const asked = await play(opened.game_id, "What about the greenhouse key?");
     // The answer, and the tell that rides on it: every tell is recorded.
     expect(asked.revealed_clues.map((clue) => clue.id)).toEqual(["toby_no_key", "react_toby_pocket"]);
     const { graph, events } = await derived(opened.game_id);
@@ -351,7 +358,7 @@ describe("clue-graph sessions and turns", () => {
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");
     // The tell comes out with the answer anyway, so reporting it is harmless.
-    const asked = await play(opened.game_id, "What about the missing key?", reporting([], ["toby_no_key", "react_toby_pocket"]));
+    const asked = await play(opened.game_id, "What about the greenhouse key?", reporting([], ["toby_no_key", "react_toby_pocket"]));
     expect(asked.revealed_clues.map((clue) => clue.id)).toEqual(["toby_no_key", "react_toby_pocket"]);
     const { events } = await derived(opened.game_id);
     expect(events.at(-1)).toMatchObject({ type: "line", asked: ["toby_no_key"], seen: [] });
@@ -363,7 +370,7 @@ describe("clue-graph sessions and turns", () => {
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");
     await play(opened.game_id, "Nice wellies");
-    const asked = await play(opened.game_id, "What about the missing key?");
+    const asked = await play(opened.game_id, "What about the greenhouse key?");
     expect(asked.revealed_clues.map((clue) => clue.id)).toEqual(["toby_no_key", "react_toby_pocket"]);
     const { graph, events } = await derived(opened.game_id);
     expect(events.at(-2)).toEqual({
@@ -505,7 +512,7 @@ describe("clue-graph sessions and turns", () => {
 
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");
-    const pointer = await play(opened.game_id, "What about the missing key?");
+    const pointer = await play(opened.game_id, "What about the greenhouse key?");
     expect(pointer.revealed_clues.map((clue) => clue.id)).toContain("react_toby_pocket");
     await play(opened.game_id, "bye");
     await play(opened.game_id, "go to the greenhouse");
@@ -564,7 +571,7 @@ describe("clue-graph sessions and turns", () => {
     const graph = greenhouse();
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
     const answers = [JSON.stringify(opened)];
-    for (const line of ["search the smashed pumpkin", "go to the potting shed", "talk to Toby", "What about the missing key?"])
+    for (const line of ["search the smashed pumpkin", "go to the potting shed", "talk to Toby", "What about the greenhouse key?"])
       answers.push(JSON.stringify(await play(opened.game_id, line)));
     answers.push(JSON.stringify(await (await getGame(new Request(`http://test/api/game-get?game_id=${opened.game_id}`), ctx)).json()));
     const seen = answers.join("\n");

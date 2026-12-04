@@ -36,10 +36,10 @@
     "model": "anthropic/claude-haiku-5.5"
   },
   "blueprint": {
-    "schema_version": "clue-graph/2",
+    "schema_version": "clue-graph/3",
     "id": "88ad4767-7766-8c1a-b48b-b28d618d3a48",
     "clue_graph": {
-      "format": "clue-graph/2",
+      "format": "clue-graph/3",
       "metadata": {
         "id": "missing-blue-rosette",
         "title": "The Missing Blue Rosette",
@@ -85,6 +85,16 @@
         ],
         "motive": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back."
       },
+      "common_knowledge": [
+        "Today is the Hollyfield village dog show on the village green, with the marquee, the dog-washing tent and the tea stall.",
+        "Mrs. Finch is the judge. She looks at every dog closely, keeps her choice for Best in Show to herself, and gives out the prizes in the marquee at eleven o'clock.",
+        "In the marquee the judges' table stands at the far end, and the prize table beside it holds the red, yellow and green rosettes.",
+        "Every dog must be clean and dry before it goes into the marquee to be judged.",
+        "Mr. Okafor is the kind, calm man who washes the show dogs in the dog-washing tent every year.",
+        "Mrs. Dove has run the tea stall at the dog show for twenty years. She bakes all its cakes herself and every year carries the judges a pot of tea.",
+        "Oliver is a bouncy nine-year-old from the village. His brown and white spaniel Pepper won the blue Best in Show rosette at last year's show.",
+        "Tilly is a shy girl of seven from the village. Her dog Biscuit is a scruffy little terrier with one ear that flops down."
+      ],
       "locations": {
         "marquee": {
           "name": "The Marquee",
@@ -154,66 +164,28 @@
           "role": "suspect",
           "sex": "male",
           "personality": "Bouncy, proud of his spaniel Pepper and very fond of cake. When he is worried about being told off he talks fast and changes the subject.",
-          "demeanor": {
-            "guarded": "Cheerful on the outside but jumpy, brushing at his jumper and talking about Pepper instead of the morning.",
-            "shaken": "Red in the face and sorry, mumbling about the bun.",
-            "cleared": "Relieved and keen to help find the rosette for whoever wins it."
-          },
-          "knows": [
+          "account": [
             {
-              "fact": "Oliver is nine years old and lives in Hollyfield village."
+              "at": "09:15",
+              "text": "Mr. Okafor washes Pepper in the dog-washing tent, and she stands very nicely in the tub. Oliver does not stay in the tent after her bath."
             },
             {
-              "fact": "Oliver's dog is a brown and white spaniel called Pepper."
+              "at": "09:30",
+              "text": "Oliver walks Pepper round the green on her lead, showing off her clean, shiny coat."
             },
             {
-              "fact": "Pepper won the big blue Best in Show rosette at last year's Hollyfield dog show, and Oliver is very proud of her."
+              "at": "10:10",
+              "clue": "oliver_admits_bun"
             },
             {
-              "fact": "Oliver has brought Pepper to the Hollyfield dog show again this year, and Pepper is entered in the show."
-            },
-            {
-              "fact": "Mr. Okafor washed Pepper in the dog-washing tent this morning, so Pepper's coat is clean and shiny for the judging.",
-              "points_at": {
-                "character": "okafor"
-              }
-            },
-            {
-              "fact": "Mr. Okafor is the kind, calm man who washes the dogs for the show every year, and Pepper likes him.",
-              "points_at": {
-                "character": "okafor"
-              }
-            },
-            {
-              "fact": "Mrs. Dove runs the tea stall and makes the best cakes in the village.",
-              "points_at": {
-                "character": "dove"
-              }
-            },
-            {
-              "fact": "Tilly is a shy little girl of seven from the village, and her dog Biscuit is a scruffy little terrier.",
-              "points_at": {
-                "character": "tilly"
-              }
-            },
-            {
-              "fact": "Mrs. Finch is the judge at the dog show, and she gives out the prizes in the marquee at eleven o'clock.",
-              "points_at": {
-                "location": "marquee"
-              }
-            },
-            {
-              "fact": "In the marquee the judges' table is at the far end, and the prize table beside it holds the red, yellow and green rosettes.",
-              "points_at": {
-                "location": "marquee"
-              }
+              "at": "10:50",
+              "text": "Oliver hears Mrs. Finch cry out that the blue rosette is gone. He did not see who took it, and soon people are whispering about him."
             }
           ],
-          "does_not_know": [
-            "Oliver does not know who took the blue rosette; from quarter past ten he was stacking paper cups at the back of the tea stall and did not watch the marquee door.",
-            "Oliver does not know which dog Mrs. Finch was going to choose for Best in Show, because she had not said.",
-            "Oliver does not know what went on in the dog-washing tent after Pepper's bath, because he did not stay there."
-          ],
+          "wants": {
+            "want": "For the rosette to be found before the prizes, so Pepper still has her chance.",
+            "fear": "Being told off for eating one of the judges' currant buns, and being blamed for the rosette."
+          },
           "appearance": [
             "Oliver is a boy of nine with sticking-up hair.",
             "He wears a striped jumper and holds Pepper's lead."
@@ -226,58 +198,36 @@
           "role": "witness",
           "sex": "female",
           "personality": "Warm, chatty and busy, always pouring tea. She notices who comes and goes from the marquee door, but she is fair and does not like gossip.",
-          "demeanor": {
-            "open": "Friendly and talkative, wiping her hands on her apron as she answers."
-          },
-          "knows": [
+          "account": [
             {
-              "fact": "Mrs. Dove has run the tea stall at the dog show for twenty years."
+              "at": "08:00",
+              "text": "Mrs. Dove sets up the tea stall, fills the tea urn and puts her cakes in the big cake tin on the counter."
             },
             {
-              "fact": "Mrs. Dove bakes all the cakes for the tea stall herself and keeps them in the big cake tin on the counter.",
-              "points_at": {
-                "location": "tea_stall"
-              }
+              "at": "10:15",
+              "clue": "dove_saw_oliver"
             },
             {
-              "fact": "Every year Mrs. Dove carries a pot of tea to the judges in the marquee.",
-              "points_at": {
-                "location": "marquee"
-              }
+              "at": "10:15",
+              "clue": "dove_oliver_helped"
             },
             {
-              "fact": "Mr. Okafor washes the dogs in the dog-washing tent before the show.",
-              "points_at": {
-                "location": "washing_tent"
-              }
+              "at": "10:25",
+              "clue": "dove_rosette_at_tea"
             },
             {
-              "fact": "Mr. Okafor has washed the show dogs for many years, and Mrs. Dove thinks he is the most patient man in Hollyfield.",
-              "points_at": {
-                "character": "okafor"
-              }
+              "at": "10:28",
+              "text": "Back at the tea stall, a long queue keeps Mrs. Dove pouring tea until twenty to eleven, and she does not look up at the marquee door. From the tea stall she cannot see inside the dog-washing tent."
             },
             {
-              "fact": "Oliver is a bouncy village boy whose spaniel Pepper won the blue Best in Show rosette last year.",
-              "points_at": {
-                "character": "oliver"
-              }
-            },
-            {
-              "fact": "Tilly is a gentle, shy girl of seven who loves her little terrier Biscuit more than anything.",
-              "points_at": {
-                "character": "tilly"
-              }
-            },
-            {
-              "fact": "Mrs. Dove has been pouring tea at the tea stall since early this morning, and at ten to eleven she heard Mrs. Finch cry out that the rosette was gone."
+              "at": "10:50",
+              "text": "Mrs. Dove hears Mrs. Finch cry out from the marquee that the blue rosette is gone."
             }
           ],
-          "does_not_know": [
-            "Mrs. Dove does not know who took the blue rosette, or who went into the marquee after she came back from it at 10:28: a long queue kept her pouring tea until twenty to eleven, and she did not look up at the marquee door.",
-            "Mrs. Dove does not know which dogs Mr. Okafor washed or when, because she cannot see inside the dog-washing tent from the tea stall.",
-            "Mrs. Dove does not know which dog Mrs. Finch was going to choose for Best in Show; Mrs. Finch keeps that to herself until the prizes."
-          ],
+          "wants": {
+            "want": "To keep the tea flowing and see the rosette found, so the prizes can go ahead at eleven.",
+            "fear": "That gossip will blame a child for something they did not do."
+          },
           "appearance": [
             "Mrs. Dove is a round, rosy-cheeked lady with silver hair in a bun.",
             "She wears a flowery apron with a tea towel over her shoulder."
@@ -290,58 +240,40 @@
           "role": "witness",
           "sex": "male",
           "personality": "Calm, kind and patient with every dog. He answers carefully and only says what he saw himself.",
-          "demeanor": {
-            "open": "Easygoing and soapy, happy to chat while he rinses a tub."
-          },
-          "knows": [
+          "account": [
             {
-              "fact": "Mr. Okafor washes the dogs for the show every year."
+              "at": "09:00",
+              "text": "Mr. Okafor opens the dog-washing tent and fills the three big wash tubs."
             },
             {
-              "fact": "Dogs must be clean and dry before they go into the marquee to be judged."
+              "at": "09:00",
+              "clue": "okafor_washed_dogs"
             },
             {
-              "fact": "Mr. Okafor opened the dog-washing tent at nine o'clock this morning.",
-              "points_at": {
-                "location": "washing_tent"
-              }
+              "at": "09:15",
+              "text": "Mr. Okafor washes Oliver's spaniel Pepper, who stands very nicely in the tub."
             },
             {
-              "fact": "The dog-washing tent has three big wash tubs, and the fluffy towels for drying the dogs hang on the towel rack at the back.",
-              "points_at": {
-                "location": "washing_tent"
-              }
+              "at": "10:20",
+              "clue": "okafor_biscuit_mud"
             },
             {
-              "fact": "This morning Mr. Okafor scrubbed a big sheepdog in the far tub, and it took a long time because the sheepdog had so much fur."
+              "at": "10:25",
+              "text": "Mr. Okafor scrubs a big sheepdog in the far tub, which takes a long time because it has so much fur. He works with his back to the tent door, so he does not see who comes and goes until he turns round to call Biscuit."
             },
             {
-              "fact": "Mr. Okafor washed Oliver's spaniel Pepper this morning; Pepper won Best in Show last year and stood very nicely in the tub.",
-              "points_at": {
-                "character": "oliver"
-              }
+              "at": "10:42",
+              "clue": "okafor_saw_blue"
             },
             {
-              "fact": "Tilly is a gentle, shy girl who loves her scruffy little terrier Biscuit, and Biscuit has one ear that flops down.",
-              "points_at": {
-                "character": "tilly"
-              }
-            },
-            {
-              "fact": "Mrs. Dove has run the tea stall at the dog show for as long as Mr. Okafor can remember, and her cakes are famous in Hollyfield.",
-              "points_at": {
-                "character": "dove"
-              }
-            },
-            {
-              "fact": "Mrs. Finch is the judge, and she looks at every dog closely before she chooses the prizes."
+              "at": "10:50",
+              "text": "Mr. Okafor is still in the dog-washing tent, which he has not left all morning, when the news comes that the blue rosette is gone."
             }
           ],
-          "does_not_know": [
-            "Mr. Okafor does not know who took the blue rosette; he has not left the dog-washing tent this morning.",
-            "Mr. Okafor did not watch the tent door all morning, because he was busy at the tubs with his back to it much of the time.",
-            "Mr. Okafor does not know what happened at the tea stall, because he cannot see it from the wash tubs."
-          ],
+          "wants": {
+            "want": "To get every dog washed and see the show go off happily.",
+            "fear": "Getting a child into trouble by saying more than he really saw."
+          },
           "appearance": [
             "Mr. Okafor is a tall man with a short grey beard.",
             "He wears a long rubber apron and green wellies, both splashed with soapy water."
@@ -354,61 +286,32 @@
           "role": "culprit",
           "sex": "female",
           "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. She is a poor liar: when she is scared she goes quiet and stares at her wellies.",
-          "demeanor": {
-            "guarded": "Quiet and polite, but she keeps standing in front of Biscuit's bag.",
-            "shaken": "Her lip wobbles and she hugs Biscuit tight.",
-            "cornered": "Tearful, with nothing left to hide behind.",
-            "cleared": "Sorry and relieved, wanting to give the rosette back straight away."
-          },
-          "knows": [
+          "account": [
             {
-              "fact": "Biscuit is a scruffy little terrier with one ear that flops down."
+              "at": "09:30",
+              "text": "Tilly brings Biscuit to the dog-washing tent to wait for his bath before the show. She does not go to the tea stall this morning, and she hardly knows Oliver."
             },
             {
-              "fact": "Tilly is seven years old and lives in Hollyfield village."
+              "at": "09:30",
+              "clue": "tilly_last_show"
             },
             {
-              "fact": "Tilly brushes Biscuit every evening at home, and his favourite thing is having his tummy scratched."
+              "at": "10:30",
+              "clue": "tilly_admits_marquee"
             },
             {
-              "fact": "Tilly brought Biscuit to the dog-washing tent this morning so Mr. Okafor could give him his bath before the show.",
-              "points_at": {
-                "location": "washing_tent"
-              }
+              "at": "10:30",
+              "clue": "tilly_confession"
             },
             {
-              "fact": "Mr. Okafor is kind and patient with every dog, and Biscuit likes him even though Biscuit does not like baths.",
-              "points_at": {
-                "character": "okafor"
-              }
-            },
-            {
-              "fact": "Mr. Okafor gave Biscuit his bath this morning, so Biscuit's wiry coat is still a little damp.",
-              "points_at": {
-                "character": "okafor"
-              }
-            },
-            {
-              "fact": "Oliver is an older boy from the village whose spaniel Pepper won the blue Best in Show rosette last year.",
-              "points_at": {
-                "character": "oliver"
-              }
-            },
-            {
-              "fact": "Mrs. Dove runs the tea stall and is always kind to Tilly, and she makes lovely cakes.",
-              "points_at": {
-                "character": "dove"
-              }
-            },
-            {
-              "fact": "At ten to eleven Tilly heard Mrs. Finch cry out from the marquee that the blue rosette was gone."
+              "at": "10:50",
+              "text": "Tilly hears Mrs. Finch cry out from the marquee that the blue rosette is gone."
             }
           ],
-          "does_not_know": [
-            "Tilly does not know what Oliver did this morning; she hardly knows him and did not follow him about.",
-            "Tilly does not know what happened at the tea stall this morning, because she was not there.",
-            "Tilly does not know which dog Mrs. Finch was going to choose for Best in Show, because the prizes have not been given out."
-          ],
+          "wants": {
+            "want": "For Biscuit to feel like a winner, just once, at his very last show.",
+            "fear": "Being in terrible trouble, and everyone thinking she is a thief."
+          },
           "appearance": [
             "Tilly is a small girl of seven with freckles and two plaits.",
             "She wears a green raincoat and red wellies, and holds a damp, wiry-haired little terrier called Biscuit."
@@ -526,12 +429,7 @@
           },
           "truth": true,
           "reached": {
-            "by": "asked",
-            "about": "the judges' tea and the rosette",
-            "prompted_by": [
-              "opening",
-              "dove_saw_oliver"
-            ]
+            "by": "asked"
           }
         },
         "dove_oliver_helped": {
@@ -542,12 +440,7 @@
           },
           "truth": true,
           "reached": {
-            "by": "asked",
-            "about": "where Oliver was after quarter past ten",
-            "prompted_by": [
-              "dove_saw_oliver",
-              "oliver_admits_bun"
-            ]
+            "by": "asked"
           }
         },
         "okafor_washed_dogs": {
@@ -569,13 +462,7 @@
           },
           "truth": true,
           "reached": {
-            "by": "asked",
-            "about": "muddy dogs and the mud puddle",
-            "prompted_by": [
-              "clue_paw_print",
-              "clue_puddle",
-              "okafor_washed_dogs"
-            ]
+            "by": "asked"
           }
         },
         "okafor_saw_blue": {
@@ -586,12 +473,7 @@
           },
           "truth": true,
           "reached": {
-            "by": "asked",
-            "about": "Tilly and Biscuit's red dog bag",
-            "prompted_by": [
-              "tell_tilly_bag",
-              "tilly_admits_marquee"
-            ]
+            "by": "asked"
           }
         },
         "tilly_alibi": {
@@ -878,7 +760,6 @@
           "appearance": "Oliver is a boy of nine with sticking-up hair. He wears a striped jumper and holds Pepper's lead.",
           "portrait_image_id": "missing-blue-rosette.character-oliver.png",
           "personality": "Bouncy, proud of his spaniel Pepper and very fond of cake. When he is worried about being told off he talks fast and changes the subject.",
-          "initial_attitude_towards_investigator": "Cheerful on the outside but jumpy, brushing at his jumper and talking about Pepper instead of the morning.",
           "is_culprit": false,
           "clues": [
             {
@@ -903,7 +784,6 @@
           "appearance": "Mrs. Dove is a round, rosy-cheeked lady with silver hair in a bun. She wears a flowery apron with a tea towel over her shoulder.",
           "portrait_image_id": "missing-blue-rosette.character-dove.png",
           "personality": "Warm, chatty and busy, always pouring tea. She notices who comes and goes from the marquee door, but she is fair and does not like gossip.",
-          "initial_attitude_towards_investigator": "Friendly and talkative, wiping her hands on her apron as she answers.",
           "is_culprit": false,
           "clues": [
             {
@@ -928,7 +808,6 @@
           "appearance": "Mr. Okafor is a tall man with a short grey beard. He wears a long rubber apron and green wellies, both splashed with soapy water.",
           "portrait_image_id": "missing-blue-rosette.character-okafor.png",
           "personality": "Calm, kind and patient with every dog. He answers carefully and only says what he saw himself.",
-          "initial_attitude_towards_investigator": "Easygoing and soapy, happy to chat while he rinses a tub.",
           "is_culprit": false,
           "clues": [
             {
@@ -953,7 +832,6 @@
           "appearance": "Tilly is a small girl of seven with freckles and two plaits. She wears a green raincoat and red wellies, and holds a damp, wiry-haired little terrier called Biscuit.",
           "portrait_image_id": "missing-blue-rosette.character-tilly.png",
           "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. She is a poor liar: when she is scared she goes quiet and stares at her wellies.",
-          "initial_attitude_towards_investigator": "Quiet and polite, but she keeps standing in front of Biscuit's bag.",
           "is_culprit": true,
           "clues": [
             {
@@ -1008,7 +886,7 @@
       "event_type": "start",
       "actor": "system",
       "payload": {
-        "case_format": "clue-graph/2",
+        "case_format": "clue-graph/3",
         "speaker": {
           "kind": "narrator",
           "key": "narrator",
@@ -4545,7 +4423,7 @@
     }
   ],
   "clue_graph": {
-    "format": "clue-graph/2",
+    "format": "clue-graph/3",
     "revision": 1,
     "progress": {
       "supported_conclusions": [

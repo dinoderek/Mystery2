@@ -152,7 +152,6 @@ describe("ai-context guardrails", () => {
       sex: "female",
       appearance: alice.appearance,
       personality: alice.personality,
-      initial_attitude_towards_investigator: alice.initial_attitude_towards_investigator,
       clues: [
         { id: "alice_blames_bob", text: "Alice says Bob crept in at noon." },
         { id: "alice_flour", text: "Alice hides her floury hands." },
@@ -213,7 +212,6 @@ describe("ai-context guardrails", () => {
           sex: "female",
           appearance: alice.appearance,
           personality: alice.personality,
-          initial_attitude_towards_investigator: alice.initial_attitude_towards_investigator,
         },
       ],
       lore: [],

@@ -177,20 +177,10 @@
     ],
     "findings": [],
     "verdict": "pass",
-    "reasoning": "Every character can talk about their world, and no knows fact gives the case away."
+    "reasoning": "Every character can talk about their world, and no account entry gives the case away."
   },
   "blueprint.cg_step_sense": {
     "steps": [
-      {
-        "clue_id": "clue_hale_key_last_seen",
-        "leads": "yes",
-        "note": "A lead points the way."
-      },
-      {
-        "clue_id": "toby_no_key",
-        "leads": "yes",
-        "note": "A lead points the way."
-      },
       {
         "clue_id": "clue_hale_borrowed_pen",
         "leads": "yes",
@@ -213,16 +203,6 @@
       },
       {
         "clue_id": "toby_blames_mia",
-        "leads": "yes",
-        "note": "A lead points the way."
-      },
-      {
-        "clue_id": "clue_mia_thorne_barbecue",
-        "leads": "yes",
-        "note": "A lead points the way."
-      },
-      {
-        "clue_id": "clue_dobbs_crash_time",
         "leads": "yes",
         "note": "A lead points the way."
       },

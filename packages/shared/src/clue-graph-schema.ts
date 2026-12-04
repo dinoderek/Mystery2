@@ -10,7 +10,7 @@ import { CLUE_GRAPH_SIZES, SizeOverridesSchema } from "./clue-graph-sizes.ts";
  */
 
 /** The format a case file declares. Earlier formats are rejected, never read. */
-export const CLUE_GRAPH_FORMAT = "clue-graph/2";
+export const CLUE_GRAPH_FORMAT = "clue-graph/3";
 
 /**
  * Whether a parsed file claims to be a clue-graph case, of any format: the
@@ -29,8 +29,6 @@ const id = z
   .min(1)
   .regex(/\S/, "ID must not be blank")
   .refine((value) => value !== "__proto__", "ID __proto__ is reserved");
-/** What an asked clue may name as its prompt besides a clue: the opening. */
-export const OPENING_PROMPT = "opening";
 
 function ids(min = 0) {
   return z
@@ -62,15 +60,6 @@ function idMap<T extends z.ZodTypeAny>(value: T) {
  */
 export const FIRST_WORDS_PER_LINE = 3;
 
-export const STANCES = [
-  "open",
-  "guarded",
-  "shaken",
-  "cornered",
-  "cleared",
-] as const;
-export type Stance = (typeof STANCES)[number];
-
 const SpotSchema = z
   .object({
     name: text,
@@ -86,36 +75,6 @@ const LocationSchema = z
     facts: facts(),
     spots: z.array(SpotSchema),
     location_image_id: text.optional(),
-  })
-  .strict();
-
-const DemeanorSchema = z
-  .object(
-    Object.fromEntries(STANCES.map((stance) => [stance, text.optional()])) as {
-      [S in Stance]: z.ZodOptional<typeof text>;
-    },
-  )
-  .strict()
-  .refine(
-    (demeanor) => Object.values(demeanor).some(Boolean),
-    "At least one stance needs a demeanor line",
-  );
-
-/**
- * A plain true fact a character shares when asked, so they can talk about
- * their world: who they are and their routine, the place, the others as they
- * see them, and what they did and saw that night short of the clues. Never a
- * clue. It may point at a place or a person.
- */
-const KnowsSchema = z
-  .object({
-    fact: text,
-    points_at: z
-      .union([
-        z.object({ location: id }).strict(),
-        z.object({ character: id }).strict(),
-      ])
-      .optional(),
   })
   .strict();
 
@@ -148,6 +107,14 @@ const AccountEntrySchema = z
 /** What the character wants today, and what they fear. */
 const WantsSchema = z.object({ want: text, fear: text }).strict();
 
+/**
+ * Fields earlier formats held that this one has dropped, each with what took
+ * its place: a file that still carries one is rejected by name.
+ */
+function removed(replacement: string) {
+  return z.never({ errorMap: () => ({ message: `Removed in ${CLUE_GRAPH_FORMAT}: ${replacement}` }) }).optional();
+}
+
 const CharacterSchema = z
   .object({
     name: text,
@@ -155,15 +122,14 @@ const CharacterSchema = z
     role: z.enum(["culprit", "suspect", "witness"]),
     /** Picks the narrator's pronouns, which are never guessed from a name. */
     sex: z.enum(["male", "female"]),
-    /** Direction for the narrator, as are the demeanor lines: not text for the child. */
+    /** Direction for the narrator, a range of manner: not text for the child. */
     personality: text,
     /** Their day around the mystery, in time order; checked in `clue-graph-account.ts`. */
-    account: z.array(AccountEntrySchema).min(1).optional(),
-    wants: WantsSchema.optional(),
-    demeanor: DemeanorSchema,
-    knows: z.array(KnowsSchema),
-    /** What they would plausibly not know, and why, so "I don't know" is in character. */
-    does_not_know: facts(),
+    account: z.array(AccountEntrySchema).min(1),
+    wants: WantsSchema,
+    knows: removed("their day is the account, and what everyone knows is common_knowledge"),
+    does_not_know: removed("their day is the account"),
+    demeanor: removed("personality and wants direct the narrator"),
     /** What the character looks like, for the narrator and the artwork. */
     appearance: facts(2),
     portrait_image_id: text.optional(),
@@ -196,11 +162,12 @@ const GateSchema = z
   );
 
 const FirstMeeting = z.object({ by: z.literal("first_meeting") }).strict();
+/** Told when the talk reaches it by meaning, with nothing held first. */
 const Asked = z
   .object({
     by: z.literal("asked"),
-    about: text,
-    prompted_by: ids(),
+    about: removed("an asked clue is told when the talk reaches its fact"),
+    prompted_by: removed("an asked clue needs nothing held"),
   })
   .strict();
 const Gated = z.object({ by: z.literal("gated"), gate: GateSchema }).strict();
@@ -353,13 +320,10 @@ export const ClueGraphCaseSchema = z
     /** What really happened: a won ending tells the motive, and questions after it the timeline too. */
     truth: z.object({ timeline: facts(), motive: text }).strict(),
     /** What everyone in the story knows: who people are and how the day runs. */
-    common_knowledge: facts().optional(),
+    common_knowledge: facts(),
     locations: idMap(LocationSchema),
     characters: idMap(CharacterSchema),
-    clues: idMap(ClueGraphClueSchema).refine(
-      (clues) => !(OPENING_PROMPT in clues),
-      `Clue ID "${OPENING_PROMPT}" is reserved for the opening`,
-    ),
+    clues: idMap(ClueGraphClueSchema),
     conclusions: idMap(ConclusionSchema),
     visual_direction: VisualDirectionSchema.optional(),
     cover: CoverSchema.optional(),
@@ -373,5 +337,4 @@ export type ClueGraphTell = z.infer<typeof TellSchema>;
 export type ClueGraphEvidence = z.infer<typeof EvidenceSchema>;
 export type ClueGraphGate = z.infer<typeof GateSchema>;
 export type ClueGraphConclusion = z.infer<typeof ConclusionSchema>;
-export type ClueGraphKnows = z.infer<typeof KnowsSchema>;
 export type ClueGraphAccountEntry = z.infer<typeof AccountEntrySchema>;

@@ -4,15 +4,20 @@
 
 import { spotMatchScore } from "../search-target.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
-import { holds, visibleSpots, type ClueGraphPlay } from "./play.ts";
+import { gateOf, holds, lineOf, visibleSpots, type ClueGraphPlay } from "./play.ts";
 import { namedSpotOf, talkState, type ClueGraphTalkState, type NamedSpot } from "./talk-state.ts";
 import type { ToldLore } from "./lore.ts";
 
-/** A plain true thing a character knows and shares when asked; never a clue. */
-export interface KnownFact {
-  fact: string;
-  /** The place or person it is about, by name. */
-  about?: string;
+/**
+ * One step of a character's own day, as the narrator is given it: plain text,
+ * or one of their clues by id, read as its notebook line once held and as its
+ * fact before. A clue still behind a gate is marked secret.
+ */
+export interface AccountLine {
+  at: string;
+  clue?: string;
+  text: string;
+  secret?: true;
 }
 
 export interface GraphTalkContext {
@@ -23,10 +28,13 @@ export interface GraphTalkContext {
     personality: string;
     /** On the first meeting only: how they look. Later turns keep to what was said. */
     appearance?: string[];
-    knows: KnownFact[];
-    /** What they would plausibly not know, and why. */
-    does_not_know: string[];
+    /** What they want today, and what they fear. */
+    wants: { want: string; fear: string };
+    /** Their day around the mystery, in time order. */
+    account: AccountLine[];
   };
+  /** What everyone in the story knows: who people are and how the day runs. */
+  common_knowledge: string[];
   location_id: string;
   location_name: string;
   /** True when the investigator has just turned to them and said nothing yet. */
@@ -36,22 +44,26 @@ export interface GraphTalkContext {
   lore?: ToldLore[];
 }
 
-function knownFacts(graph: ClueGraphCase, characterId: string): KnownFact[] {
-  return graph.characters[characterId].knows.map(({ fact, points_at }) => {
-    if (!points_at) return { fact };
-    const about = "location" in points_at
-      ? graph.locations[points_at.location].name
-      : graph.characters[points_at.character].name;
-    return { fact, about };
+function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: string): AccountLine[] {
+  const held = holds(play);
+  return graph.characters[characterId].account.map((entry) => {
+    if (entry.clue === undefined) return { at: entry.at, text: entry.text! };
+    const secret = gateOf(graph.clues[entry.clue]) !== null && !held(entry.clue);
+    return {
+      at: entry.at,
+      clue: entry.clue,
+      text: lineOf(graph, play, entry.clue),
+      ...(secret ? { secret: true as const } : {}),
+    };
   });
 }
 
 /**
  * The talk context for one line, or for the greeting when `greeting` is set. A
  * greeting carries only what a greeting can hold: first words, the story so
- * far and what to keep back. Nothing is asked yet, so nothing can open. What the
- * character knows comes on every talk; how they look, only when they are first
- * met. `lore` is what the session already told that applies (`selectLore`).
+ * far and what to keep back. Nothing is asked yet, so nothing can open. Their
+ * wants, account and the common knowledge come on every talk; how they look,
+ * only when they are first met. `lore` is what the session already told that applies (`selectLore`).
  */
 export function buildGraphTalkContext(
   graph: ClueGraphCase,
@@ -70,9 +82,10 @@ export function buildGraphTalkContext(
       sex: person.sex,
       personality: person.personality,
       ...(firstMeeting ? { appearance: person.appearance } : {}),
-      knows: knownFacts(graph, characterId),
-      does_not_know: person.does_not_know,
+      wants: person.wants,
+      account: accountOf(graph, play, characterId),
     },
+    common_knowledge: graph.common_knowledge,
     location_id: person.location,
     location_name: graph.locations[person.location].name,
     greeting,

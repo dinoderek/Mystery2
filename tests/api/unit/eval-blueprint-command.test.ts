@@ -312,7 +312,7 @@ describe("validate", () => {
   });
 
   it("exits 2 for a case that fails the check, naming the faults", async () => {
-    const alone = write("alone/case.json", { format: "clue-graph/2" });
+    const alone = write("alone/case.json", { format: "clue-graph/3" });
     expect(await eval_(["validate", alone, "--output-root", path.join(dir, "out")])).toBe(2);
     expect(out.join("\n")).toContain("FAIL clue_graph_valid");
     expect((await theResult()).verdicts.map((v) => [v.id, v.status])).toEqual([["clue_graph_valid", "fail"]]);

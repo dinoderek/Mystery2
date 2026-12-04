@@ -115,7 +115,7 @@ describe('summarizing a game', () => {
 		expect(summary).toMatchObject({
 			game_number: 2,
 			game_id: 'game-1',
-			blueprint: { id: MOCK_CASE_ID, title: BLUEPRINT.metadata.title, format: 'clue-graph/2', revision: 1 },
+			blueprint: { id: MOCK_CASE_ID, title: BLUEPRINT.metadata.title, format: 'clue-graph/3', revision: 1 },
 			outcome: 'win',
 			stop_reason: 'ended',
 			final_mode: 'ended',

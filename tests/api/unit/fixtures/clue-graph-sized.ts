@@ -22,23 +22,27 @@ export function floors(size: ClueGraphSize): Shape {
   ) as Shape;
 }
 
-function person(name: string, role: "culprit" | "suspect" | "witness", knows: number) {
+/** A character whose account is a plain morning, then every true statement of theirs among `clues`. */
+function person(id: string, name: string, role: "culprit" | "suspect" | "witness", clues: Record<string, Clue>) {
+  const told = Object.keys(clues).filter((clue) => {
+    const found = clues[clue];
+    return found.kind === "statement" && found.truth && found.source.character === id;
+  });
   return {
     name,
     location: "place_0",
     role,
     sex: "female" as const,
     personality: "Calm.",
-    demeanor: { open: "Friendly." },
-    knows: Array.from({ length: knows }, (_, index) => ({ fact: `${name} knows harmless fact ${index + 1}.` })),
-    does_not_know: [`${name} does not know who took it.`],
+    account: [{ at: "09:00", text: `${name} has breakfast.` }, ...told.map((clue) => ({ at: "10:00", clue }))],
+    wants: { want: `${name} wants a quiet day.`, fear: `${name} fears being blamed.` },
     appearance: [`${name} is tall.`, `${name} wears a red coat.`],
   };
 }
 
 const statement = (character: string, fact: string, reached: unknown, extra: object = {}): Clue =>
   ({ kind: "statement", fact, source: { character }, truth: true, reached, ...extra }) as Clue;
-const asked = (about: string, prompted_by: string[]) => ({ by: "asked", about, prompted_by });
+const asked = { by: "asked" };
 const gated = (gate: object) => ({ by: "gated", gate });
 
 /** A valid case with exactly the counts of `shape`, declared as `size` unless that is null. */
@@ -51,7 +55,8 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
   const witnessLie = alibi || shape.false_statements > 3;
   const cleared = shape.cleared_on_every_route > 0;
   const lies = shape.false_statements - (witnessLie ? 1 : 0);
-  const extraGated = shape.gated_clues - shape.false_statements - 1;
+  // Gated: an admission per lie, the confession, and with a witness's lie its retraction and the sighting it opens.
+  const extraGated = shape.gated_clues - shape.false_statements - 1 - (witnessLie ? 1 : 0);
   // Each route without the confession: the shared evidence, one clue of its own, and a clearing.
   const shared = shape.shortest_route - 1 - (cleared ? 1 : 0);
   // One route without the confession at least; the confession's is the rest.
@@ -72,14 +77,14 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
   sharedIds.forEach((id, index) => {
     const hidden = index < shape.hidden_spots;
     const pointer = `pointer_${index}`;
-    if (hidden) clues[pointer] = statement(witness(index), `Look at ${id}.`, asked("where to look", ["opening"]));
+    if (hidden) clues[pointer] = statement(witness(index), `Look at ${id}.`, asked);
     evidence(id, hidden ? pointer : undefined);
   });
   const first = sharedIds[0];
 
   const ownClues = Array.from({ length: plainRoutes }, (_, index) => {
     if (index === 0 && witnessLie) {
-      clues.saw_culprit = statement(witness(1), "Someone saw the culprit.", asked("what was seen", ["alibi_retracted"]));
+      clues.saw_culprit = statement(witness(1), "Someone saw the culprit.", gated({ use: { any: ["alibi_retracted"] } }));
       return "saw_culprit";
     }
     evidence(`route_${index + 1}`);
@@ -105,7 +110,7 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
   const conclusions: ClueGraphCase["conclusions"] = {};
   suspects.forEach((suspect, index) => {
     const id = `${suspect}_cleared`;
-    clues[`clears_${suspect}`] = statement(witness(index), `${suspect} was elsewhere.`, asked(suspect, ["opening"]));
+    clues[`clears_${suspect}`] = statement(witness(index), `${suspect} was elsewhere.`, asked);
     conclusions[id] = { text: `${suspect} is cleared.`, rule: `clears_${suspect}`, clears: suspect };
   });
   if (witnessLie) {
@@ -142,12 +147,12 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
     ]),
   );
   const characters = Object.fromEntries([
-    ["culprit", person("Culprit", "culprit", shape.knows_per_character)],
-    ...suspects.map((id) => [id, person(id, "suspect", shape.knows_per_character)]),
-    ...witnesses.map((id) => [id, person(id, "witness", shape.knows_per_character)]),
+    ["culprit", person("culprit", "Culprit", "culprit", clues)],
+    ...suspects.map((id) => [id, person(id, id, "suspect", clues)]),
+    ...witnesses.map((id) => [id, person(id, id, "witness", clues)]),
   ]);
   return {
-    format: "clue-graph/2",
+    format: "clue-graph/3",
     metadata: {
       id: "sized-fixture",
       title: "A Sized Case",
@@ -156,6 +161,7 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
     },
     opening: { location: "place_0", facts: ["Something went missing."] },
     truth: { timeline: ["The culprit took it."], motive: "They wanted it." },
+    common_knowledge: ["Everyone here knows everyone else."],
     locations,
     characters,
     clues,

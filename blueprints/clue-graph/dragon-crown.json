@@ -1,5 +1,5 @@
 {
-  "format": "clue-graph/2",
+  "format": "clue-graph/3",
   "metadata": {
     "id": "dragon-crown",
     "title": "The Squashed Dragon Crown",
@@ -148,73 +148,6 @@
         "want": "To find the crown in time for the two o'clock curtain, with every child in the play brave enough to go on stage.",
         "fear": "That the play is ruined, and that a child is blamed unfairly before it is sorted out."
       },
-      "demeanor": {
-        "open": "Worried about the two o'clock curtain, but warm and glad of help."
-      },
-      "knows": [
-        {
-          "fact": "Mrs. Abara runs the school play, The Dragon's Birthday."
-        },
-        {
-          "fact": "Mrs. Abara has taught at the school for twelve years, and she puts on a play every year."
-        },
-        {
-          "fact": "Mrs. Abara cares most that every child in the play feels brave enough to go on stage."
-        },
-        {
-          "fact": "The dragon costumes for the play hang on the rail beside the stage.",
-          "points_at": {
-            "location": "hall"
-          }
-        },
-        {
-          "fact": "The props for the play are laid out on the props table beside the stage in the hall.",
-          "points_at": {
-            "location": "hall"
-          }
-        },
-        {
-          "fact": "The golden crown is the queen's crown in the play, and Mrs. Abara made it herself.",
-          "points_at": {
-            "location": "hall"
-          }
-        },
-        {
-          "fact": "Leo paints the scenery for the play in the art room, and he is cheerful, chatty and always keen to help.",
-          "points_at": {
-            "character": "leo"
-          }
-        },
-        {
-          "fact": "Nina plays the queen, and she learned all her lines faster than anyone in the class.",
-          "points_at": {
-            "character": "nina"
-          }
-        },
-        {
-          "fact": "Sam is Nina's best friend, and he would rather read a comic than be in a play.",
-          "points_at": {
-            "character": "sam"
-          }
-        },
-        {
-          "fact": "Mr. Pike is the school caretaker, and he polishes the hall floor every Friday.",
-          "points_at": {
-            "character": "pike"
-          }
-        },
-        {
-          "fact": "At twelve o'clock on Wednesday, when lunch began, Mrs. Abara was in the hall getting the props ready for the play.",
-          "points_at": {
-            "location": "hall"
-          }
-        }
-      ],
-      "does_not_know": [
-        "She was in the staff room from ten past twelve until a quarter to one, so she did not see who came into the hall while she was away.",
-        "Nina hurried past the hall door too quickly, so Mrs. Abara does not know what was under her jumper.",
-        "She was busy in the hall and the staff room all lunchtime, so she does not know where each child spent their lunch."
-      ],
       "appearance": [
         "Mrs. Abara is a teacher with a pencil tucked behind her ear.",
         "She wears a long cardigan with a rolled-up script in its pocket."
@@ -256,64 +189,6 @@
         "want": "For nobody to find out that he squashed the crown, and for the scenery to be ready by two.",
         "fear": "Getting into terrible trouble, and being taken off the scenery, if anyone finds out he broke the crown."
       },
-      "demeanor": {
-        "guarded": "Chatty and too keen to help. He keeps steering the talk towards Nina.",
-        "shaken": "Quieter. He has stopped pointing at anyone and answers in short bursts.",
-        "cornered": "Out of excuses. His eyes fill up and he chews his sleeve.",
-        "cleared": "Tearful but relieved. He wants everyone to know it was an accident."
-      },
-      "knows": [
-        {
-          "fact": "Leo paints the scenery for the school play.",
-          "points_at": {
-            "location": "art_room"
-          }
-        },
-        {
-          "fact": "Leo has been painting scenery for The Dragon's Birthday for three weeks, and painting is his favourite thing at school."
-        },
-        {
-          "fact": "Leo wants the scenery to be the best the school has ever had."
-        },
-        {
-          "fact": "The art room has paint pots, brushes and glittery scraps on every table, and its sink drips into a bucket.",
-          "points_at": {
-            "location": "art_room"
-          }
-        },
-        {
-          "fact": "Mrs. Abara runs the play, and she gave Leo the job of painting the scenery.",
-          "points_at": {
-            "character": "abara"
-          }
-        },
-        {
-          "fact": "Nina plays the queen in the play, and she is in Leo's class.",
-          "points_at": {
-            "character": "nina"
-          }
-        },
-        {
-          "fact": "Sam is Nina's best friend, and he always has a comic with him.",
-          "points_at": {
-            "character": "sam"
-          }
-        },
-        {
-          "fact": "Mr. Pike is the school caretaker, and he fixes anything that breaks.",
-          "points_at": {
-            "character": "pike"
-          }
-        },
-        {
-          "fact": "The play starts at two o'clock on Wednesday, and the scenery has to be ready by then."
-        }
-      ],
-      "does_not_know": [
-        "He was not in the library at lunchtime, so he does not know who was in there.",
-        "He only paints the scenery, so he does not know the lines of the play.",
-        "Fixing roofs is Mr. Pike's job, so Leo does not know what was wrong with the bike shed."
-      ],
       "appearance": [
         "Leo is a boy with messy hair and paint on his fingers.",
         "He wears a school jumper with paint-spattered sleeves."
@@ -351,62 +226,6 @@
         "want": "To get through her big speech without freezing, and for nobody to find out she hid to practise it.",
         "fear": "Being laughed at for her stage fright, and being blamed for a crown she never touched."
       },
-      "demeanor": {
-        "open": "Defensive and jumpy. She knows people are whispering about her.",
-        "cleared": "Relieved and a little embarrassed. She is ready to be brave."
-      },
-      "knows": [
-        {
-          "fact": "Nina plays the queen in The Dragon's Birthday and knows all her lines by heart."
-        },
-        {
-          "fact": "Nina loves reading and is the best in her class at remembering things."
-        },
-        {
-          "fact": "Sam is Nina's best friend.",
-          "points_at": {
-            "character": "sam"
-          }
-        },
-        {
-          "fact": "Sam spends most lunchtimes in the comic corner of the library.",
-          "points_at": {
-            "character": "sam"
-          }
-        },
-        {
-          "fact": "Mrs. Abara runs the play, and she is kind but always in a rush before a show.",
-          "points_at": {
-            "character": "abara"
-          }
-        },
-        {
-          "fact": "Leo paints the scenery for the play, and he talks a lot.",
-          "points_at": {
-            "character": "leo"
-          }
-        },
-        {
-          "fact": "Mr. Pike is the school caretaker, and he is always up a ladder fixing something.",
-          "points_at": {
-            "character": "pike"
-          }
-        },
-        {
-          "fact": "The playground has hopscotch squares, a climbing frame, a bike shed and a row of bikes.",
-          "points_at": {
-            "location": "playground"
-          }
-        },
-        {
-          "fact": "Lunch started at twelve o'clock on Wednesday, and the play starts at two."
-        }
-      ],
-      "does_not_know": [
-        "She was not in the hall at lunchtime, so she does not know who took the crown.",
-        "She did not see Leo at lunchtime, so she does not know what he was doing.",
-        "She does not know where Mrs. Abara put the crown; the props are Mrs. Abara's job."
-      ],
       "appearance": [
         "Nina is a girl with her hair in two tight plaits.",
         "She wears her school jumper with the sleeves pulled over her hands."
@@ -436,75 +255,6 @@
         "want": "To keep his promise to Nina, and to get back to his comic.",
         "fear": "Getting Nina into worse trouble, and being caught out in a fib."
       },
-      "demeanor": {
-        "open": "Easy and friendly, glad of company.",
-        "guarded": "Nervous. He holds his comic up high and answers a beat too fast.",
-        "cleared": "Sorry and relieved. He is glad to stop pretending."
-      },
-      "knows": [
-        {
-          "fact": "Sam is Nina's best friend.",
-          "points_at": {
-            "character": "nina"
-          }
-        },
-        {
-          "fact": "Sam and Nina have been best friends since they started school."
-        },
-        {
-          "fact": "Sam loves comics, and his favourite is about a space detective."
-        },
-        {
-          "fact": "Sam is not in the play; he would rather read than be on a stage."
-        },
-        {
-          "fact": "The library has a comic corner with beanbags.",
-          "points_at": {
-            "location": "library"
-          }
-        },
-        {
-          "fact": "The library is the quietest place in the school, and it smells of old paper and carpet.",
-          "points_at": {
-            "location": "library"
-          }
-        },
-        {
-          "fact": "Nina plays the queen in the play, and she is the cleverest person Sam knows.",
-          "points_at": {
-            "character": "nina"
-          }
-        },
-        {
-          "fact": "Leo paints the scenery for the play, and he always has paint on his fingers.",
-          "points_at": {
-            "character": "leo"
-          }
-        },
-        {
-          "fact": "Mrs. Abara runs the play, and she is a kind teacher with a pencil behind her ear.",
-          "points_at": {
-            "character": "abara"
-          }
-        },
-        {
-          "fact": "Mr. Pike is the school caretaker, and he is quiet and good at mending things.",
-          "points_at": {
-            "character": "pike"
-          }
-        },
-        {
-          "fact": "Sam spent lunchtime on Wednesday in the library, reading comics.",
-          "points_at": {
-            "location": "library"
-          }
-        }
-      ],
-      "does_not_know": [
-        "He was in the library all lunchtime, so he did not see anything that happened in the hall.",
-        "He does not know where the crown is now; he has never even held it.",
-        "He was not in the art room, so he does not know what Leo was painting today."
-      ],
       "appearance": [
         "Sam is a boy with round glasses.",
         "He carries a comic everywhere he goes."
@@ -542,76 +292,6 @@
         "want": "To finish the bike-shed roof properly, without being rushed.",
         "fear": "That the job gets rushed and done badly."
       },
-      "demeanor": {
-        "open": "Easygoing and helpful. He answers exactly what he is asked, no more."
-      },
-      "knows": [
-        {
-          "fact": "Mr. Pike is the school caretaker and mends whatever breaks."
-        },
-        {
-          "fact": "Mr. Pike has been the caretaker at the school for twenty years."
-        },
-        {
-          "fact": "Every day Mr. Pike unlocks the school at seven in the morning and locks it again at six in the evening."
-        },
-        {
-          "fact": "Mr. Pike likes a job done properly, and he does not like to rush."
-        },
-        {
-          "fact": "The bike-shed roof leaks when it rains, so Mr. Pike is putting new black roofing felt on it.",
-          "points_at": {
-            "location": "playground"
-          }
-        },
-        {
-          "fact": "The sink in the art room drips, and Mr. Pike has put a bucket under it until he can fix it.",
-          "points_at": {
-            "location": "art_room"
-          }
-        },
-        {
-          "fact": "Mr. Pike polishes the hall floor every Friday, which is why the hall smells of floor polish.",
-          "points_at": {
-            "location": "hall"
-          }
-        },
-        {
-          "fact": "Mrs. Abara runs the school play, and she asked Mr. Pike to mend the wobbly stage steps last month.",
-          "points_at": {
-            "character": "abara"
-          }
-        },
-        {
-          "fact": "Leo is the boy who paints the scenery, and he always has paint on his sleeves.",
-          "points_at": {
-            "character": "leo"
-          }
-        },
-        {
-          "fact": "Nina is the girl with two plaits who plays the queen in the play.",
-          "points_at": {
-            "character": "nina"
-          }
-        },
-        {
-          "fact": "Sam is the boy with round glasses who always has a comic.",
-          "points_at": {
-            "character": "sam"
-          }
-        },
-        {
-          "fact": "Mr. Pike came down from his ladder at a quarter to one on Wednesday.",
-          "points_at": {
-            "location": "playground"
-          }
-        }
-      ],
-      "does_not_know": [
-        "He was up on the bike-shed roof all lunchtime, so he could not see inside the hall.",
-        "He never goes into the library at lunchtime, so he does not know who signed in there.",
-        "The crown is Mrs. Abara's business, so he does not know what it is made of or where she kept it."
-      ],
       "appearance": [
         "Mr. Pike is a tall, thin man in blue overalls.",
         "He wears a tool belt and a flat cap."
@@ -690,12 +370,7 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked",
-        "about": "Nina and the play",
-        "prompted_by": [
-          "abara_nina_jumper",
-          "opening"
-        ]
+        "by": "asked"
       },
       "colour": true
     },
@@ -840,7 +515,8 @@
             "hinted_by": "react_nina_cards"
           }
         }
-      }
+      },
+      "colour": true
     },
     "sam_alibi_nina": {
       "kind": "statement",
@@ -896,7 +572,8 @@
       "truth": true,
       "reached": {
         "by": "first_meeting"
-      }
+      },
+      "colour": true
     },
     "clue_pike_saw_bundle": {
       "kind": "statement",
@@ -906,11 +583,7 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked",
-        "about": "the art room window",
-        "prompted_by": [
-          "pike_roof"
-        ]
+        "by": "asked"
       }
     },
     "clue_pike_saw_nina": {
@@ -921,12 +594,7 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked",
-        "about": "Nina at lunchtime",
-        "prompted_by": [
-          "sam_retracts",
-          "nina_admits_practising"
-        ]
+        "by": "asked"
       }
     }
   },

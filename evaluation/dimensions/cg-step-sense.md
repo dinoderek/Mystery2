@@ -13,10 +13,9 @@ it, reading only what they hold at that point?
 
 Code derives `player_view`. `waves` lists clues by the earliest point they can
 be held. `steps` lists each clue the player must do
-something to get, by its `way`:
+something to get, by its `way` (a character answers a plain question with
+nothing held, so asking is no step):
 
-- `ask`: ask the character about `about`. The `prompt` leads should make a
-  child think to ask this person that.
 - `gate`: open the character's gate, by showing a `show` lead (making its
   point), or by taking the `line` of questioning that a `hint` tell suggests.
   `after` leads are the character's earlier clues, already out; with nothing
@@ -33,8 +32,6 @@ step's leads, and nothing else: no timeline, no conclusion, no `why`, no later
 clue. A narrator words each fact in play, so judge whether the facts carry the
 lead, not their wording. Ask:
 
-- ask: does a lead mention `about`, or make the child wonder about it, and
-  point at this person?
 - show: would the child see that the lead bears on what this person said or
   did, and bring it to them? Shown against a claim, do the leads contradict
   it or its grounds, with no innocent reading?

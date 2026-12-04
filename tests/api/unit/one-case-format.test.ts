@@ -1,5 +1,5 @@
 // The clue graph is the one case format. These tests hold that end to end: the
-// catalog loads nothing else, the retired formats' code and names do not come
+// catalog loads nothing else, nor an earlier clue-graph format, the retired formats' code and names do not come
 // back anywhere in the repository, the evaluation registry and commands are
 // graph-only, and the truth set stays gone. Each part's own behaviour is in its
 // own tests; this file guards the whole.
@@ -65,8 +65,23 @@ describe("the catalog", () => {
 
     expect(fs.readdirSync(path.join(ROOT, "blueprints")).sort()).toEqual(["clue-graph"]);
     expect(entries.map(({ source }) => source).sort()).toEqual(committed.sort());
-    expect(new Set(entries.map(({ blueprint }) => blueprint.schema_version))).toEqual(new Set(["clue-graph/2"]));
+    expect(new Set(entries.map(({ blueprint }) => blueprint.schema_version))).toEqual(new Set(["clue-graph/3"]));
     expect(logger.errors).toEqual([]);
+  });
+
+  it("rejects a clue-graph/2 file, the format before accounts, by its name, and still lists the current one beside it", async () => {
+    const blueprints = path.join(dir, "blueprints");
+    fs.mkdirSync(blueprints);
+    fs.writeFileSync(path.join(blueprints, "case.json"), JSON.stringify(readMockCaseGraph()));
+    fs.writeFileSync(path.join(blueprints, "retired.json"), JSON.stringify({ ...readMockCaseGraph(), format: "clue-graph/2" }));
+    const logger = recordingLogger();
+
+    const entries = await catalog([blueprints]).listBlueprints(logger);
+
+    expect(entries.map(({ blueprint }) => blueprint.id)).toEqual([MOCK_CASE_ID]);
+    expect(logger.errors).toEqual([
+      { event: "blueprint.parse_failed", details: { object: "retired.json", error: "Unknown case format: clue-graph/2" } },
+    ]);
   });
 
   it("rejects a V2 file and an MSF file by their format's name, and still lists the clue graph beside them", async () => {

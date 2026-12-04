@@ -70,7 +70,6 @@ export interface ArrivalCharacterContext {
   sex: "male" | "female";
   appearance: string;
   personality: string;
-  initial_attitude_towards_investigator: string;
 }
 
 export interface TalkLocationSummary {
@@ -94,7 +93,6 @@ export interface TalkCharacterPublicSummary {
 // of theirs the player has found, as their notebook lines.
 export interface TalkCharacterPrivateContext extends TalkCharacterPublicSummary {
   personality: string;
-  initial_attitude_towards_investigator: string;
   clues: ClueRef[];
   player_known_clues: ClueRef[];
 }
@@ -363,7 +361,6 @@ function buildTalkCharacterPrivateContext(
     sex: character.sex,
     appearance: character.appearance,
     personality: character.personality,
-    initial_attitude_towards_investigator: character.initial_attitude_towards_investigator,
     clues: character.clues.map((clue) => ({ id: clue.id, text: clue.text })),
     player_known_clues: playerKnownClues,
   };
@@ -371,7 +368,7 @@ function buildTalkCharacterPrivateContext(
 
 /**
  * Every character standing at a location, as arrival narration needs them:
- * looks, personality and attitude. Nobody has asked anything yet, so nothing
+ * looks and personality. Nobody has asked anything yet, so nothing
  * they know, did or claim is passed.
  */
 export function buildArrivalCharacterContexts(
@@ -386,7 +383,6 @@ export function buildArrivalCharacterContexts(
       sex: character.sex,
       appearance: character.appearance,
       personality: character.personality,
-      initial_attitude_towards_investigator: character.initial_attitude_towards_investigator,
     }));
 }
 

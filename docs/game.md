@@ -63,9 +63,9 @@ While talking, every line is said to the character except the end-talk words,
 `age <n>`, `help`, `quit`/`exit` and `notebook`/`n`. That includes `accuse …`:
 "I think you took it!" is answered in character. To accuse, say `bye` first.
 
-Some of what a character knows is gated, held back until the player uses its
-clues in the conversation, not merely holds them, or takes its line of
-questioning. A convincing bluff can stand in, unless the gate is physical.
+A character talks freely about their own day, but some of what they know is
+gated, held back until the player uses its clues in the conversation, not
+merely holds them, or takes its line of questioning. A convincing bluff can stand in, unless the gate is physical.
 Accusing them earns nothing. A statement given up may take back an earlier one,
 and the notebook marks it ([clue graph](clue-graph.md)).
 

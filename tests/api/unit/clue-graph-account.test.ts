@@ -29,21 +29,23 @@ const alice = (graph: ClueGraphCase) => graph.characters["char-alice"];
 describe("the mock case", () => {
   it("carries an account and wants for each character, and common knowledge", () => {
     expect(issues(committed)).toEqual([]);
-    expect(committed.common_knowledge?.length).toBeGreaterThan(0);
+    expect(committed.common_knowledge.length).toBeGreaterThan(0);
     for (const character of Object.values(committed.characters)) {
-      expect(character.account?.length).toBeGreaterThan(0);
+      expect(character.account.length).toBeGreaterThan(0);
       expect(character.wants).toEqual({ want: expect.any(String), fear: expect.any(String) });
     }
   });
 
-  it("stays valid with no account, wants or common knowledge", () => {
-    const graph = mock();
+  it("is rejected without an account, wants or common knowledge, each named", () => {
+    const graph = mock() as unknown as Record<string, unknown> & { characters: Record<string, Record<string, unknown>> };
     delete graph.common_knowledge;
-    for (const character of Object.values(graph.characters)) {
-      delete character.account;
-      delete character.wants;
-    }
-    expect(issues(graph)).toEqual([]);
+    delete graph.characters["char-bob"].account;
+    delete graph.characters["char-alice"].wants;
+    expect(issues(graph)).toEqual([
+      "common_knowledge: Required",
+      "characters.char-alice.wants: Required",
+      "characters.char-bob.account: Required",
+    ]);
   });
 });
 
@@ -60,7 +62,7 @@ describe("an account", () => {
 
   it("may reference one of the character's tells, and need not", () => {
     const graph = mock();
-    alice(graph).account!.push({ at: "12:15", clue: "alice_flour" });
+    alice(graph).account.push({ at: "12:15", clue: "alice_flour" });
     expect(issues(graph)).toEqual([]);
   });
 
@@ -70,7 +72,7 @@ describe("an account", () => {
     ["no clue at all", "clue_missing"],
   ])("rejects a reference to %s, naming the entry", (_name, clue) => {
     const graph = mock();
-    bob(graph).account!.push({ at: "12:40", clue });
+    bob(graph).account.push({ at: "12:40", clue });
     expect(issues(graph)).toEqual([
       `characters.char-bob.account.3.clue: Reference "${clue}" must name a statement or tell of "char-bob"`,
     ]);
@@ -78,7 +80,7 @@ describe("an account", () => {
 
   it("rejects a clue referenced twice", () => {
     const graph = mock();
-    bob(graph).account!.push({ at: "12:40", clue: "bob_saw_apron" });
+    bob(graph).account.push({ at: "12:40", clue: "bob_saw_apron" });
     expect(issues(graph)).toEqual([
       'characters.char-bob.account.3.clue: Clue "bob_saw_apron" is already in the account, at entry 1',
     ]);
@@ -86,7 +88,7 @@ describe("an account", () => {
 
   it("rejects an account that leaves out a true statement", () => {
     const graph = mock();
-    bob(graph).account!.splice(1, 1);
+    bob(graph).account.splice(1, 1);
     expect(issues(graph)).toEqual([
       'characters.char-bob.account: The account leaves out true statement "bob_saw_apron"',
     ]);
@@ -94,7 +96,7 @@ describe("an account", () => {
 
   it("rejects a false statement", () => {
     const graph = mock();
-    alice(graph).account!.splice(1, 0, { at: "11:30", clue: "alice_blames_bob" });
+    alice(graph).account.splice(1, 0, { at: "11:30", clue: "alice_blames_bob" });
     expect(issues(graph)).toEqual([
       'characters.char-alice.account.1.clue: False statement "alice_blames_bob" stays out of the account: its why holds the reason',
     ]);
@@ -124,7 +126,7 @@ describe("an account", () => {
 
   it("is checked with the story checks, so a saved game's snapshot skips it", () => {
     const graph = mock();
-    bob(graph).account!.splice(1, 1);
+    bob(graph).account.splice(1, 1);
     expect(issues(graph)).toHaveLength(1);
     expect(() => validateClueGraph(graph, { story: false })).not.toThrow();
   });

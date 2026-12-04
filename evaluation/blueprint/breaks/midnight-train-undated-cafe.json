@@ -6,11 +6,25 @@
     {
       "at": [
         "clues",
-        "ev_cafe_tin",
-        "fact"
+        "ev_cafe_tin"
       ],
-      "was": "The lid is off the biscuit tin on the café counter, and half the chocolate biscuits are gone.",
-      "value": "The lid is off the biscuit tin on the café counter, and half the chocolate biscuits are gone. Someone had a midnight feast."
+      "was": {
+        "kind": "evidence",
+        "fact": "The lid is off the biscuit tin on the café counter, and half the chocolate biscuits are gone.",
+        "source": {
+          "location": "cafe",
+          "spot": "the biscuit tin on the counter"
+        },
+        "colour": true
+      },
+      "value": {
+        "kind": "evidence",
+        "fact": "The lid is off the biscuit tin on the café counter, and half the chocolate biscuits are gone. Someone had a midnight feast.",
+        "source": {
+          "location": "cafe",
+          "spot": "the biscuit tin on the counter"
+        }
+      }
     },
     {
       "at": [

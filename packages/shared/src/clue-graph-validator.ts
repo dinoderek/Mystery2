@@ -5,7 +5,6 @@ import { cheapestRoute } from "./clue-graph-route.ts";
 import { checkStory } from "./clue-graph-story.ts";
 import {
   ClueGraphCaseSchema,
-  OPENING_PROMPT,
   type ClueGraphCase,
   type ClueGraphClue,
   type ClueGraphRule,
@@ -102,11 +101,6 @@ function checkClueReferences(
   const at = [...path, "reached"];
   if (reached.by === "seen" && reached.with !== undefined)
     refs.clue([...at, "with"], reached.with, { self: id, kind: "statement", from });
-  if (reached.by === "asked")
-    reached.prompted_by.forEach((prompt, index) => {
-      if (prompt !== OPENING_PROMPT)
-        refs.clue([...at, "prompted_by", index], prompt, { self: id });
-    });
   if (reached.by === "gated") {
     const { gate } = reached;
     // A self-reference in `after` is reported as a cycle, with the others.
@@ -139,14 +133,8 @@ function checkClueReferences(
 function checkReferences(graph: ClueGraphCase, report: Report): boolean {
   const refs = new References(graph, report);
   refs.location(["opening", "location"], graph.opening.location);
-  for (const [id, character] of Object.entries(graph.characters)) {
+  for (const [id, character] of Object.entries(graph.characters))
     refs.location(["characters", id, "location"], character.location);
-    character.knows.forEach(({ points_at }, index) => {
-      const at = ["characters", id, "knows", index, "points_at"];
-      if (points_at && "location" in points_at) refs.location([...at, "location"], points_at.location);
-      if (points_at && "character" in points_at) refs.character([...at, "character"], points_at.character);
-    });
-  }
   graph.cover?.locations?.forEach((location, index) => refs.location(["cover", "locations", index], location));
   graph.cover?.characters?.forEach((character, index) => refs.character(["cover", "characters", index], character));
   for (const [id, location] of Object.entries(graph.locations)) {
@@ -257,8 +245,6 @@ function checkShape(graph: ClueGraphCase, report: Report) {
     if (ring)
       report(["clues", id, "reached", "gate", "after"], `Clue "${id}" needs itself first: ${ring.join(" → ")}`);
     const { reached } = clue;
-    if (reached.by === "asked" && reached.prompted_by.length === 0)
-      report(["clues", id, "reached", "prompted_by"], `Clue "${id}" is asked, but nothing prompts the question`);
     if (reached.by === "gated" && reached.gate.line && reached.gate.line.hinted_by === undefined)
       report(["clues", id, "reached", "gate", "line"], `Clue "${id}" has a worded gate with no tell that hints at it`);
   }

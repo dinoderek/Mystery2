@@ -70,7 +70,7 @@
       "tier": "judge",
       "status": "pass",
       "details": {
-        "reasoning": "Every character can talk about their world, and no knows fact gives the case away.",
+        "reasoning": "Every character can talk about their world, and no account entry gives the case away.",
         "major_count": 0,
         "minor_count": 0,
         "model_verdict": "pass",

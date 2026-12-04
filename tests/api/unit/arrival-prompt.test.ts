@@ -67,11 +67,12 @@ describe("the arrival prompt, on the mock case", () => {
     expect(arrivalAt(sequence).length).toBeLessThanOrEqual(5000);
   });
 
-  it("shows a present character from how they look and carry themselves, never what they know", () => {
+  it("shows a present character from how they look and their personality, never what they know or did", () => {
     const prompt = arrivalAt(5);
     expect(prompt).toContain(bob.personality);
     for (const line of bob.appearance) expect(prompt).toContain(line);
-    for (const known of bob.knows) expect(prompt).not.toContain(known.fact);
+    for (const entry of bob.account) if (entry.text !== undefined) expect(prompt).not.toContain(entry.text);
+    expect(prompt).not.toContain(bob.wants.want);
     for (const clue of Object.values(graph.clues)) {
       if (clue.kind !== "evidence" && clue.source.character === "char-bob") expect(prompt).not.toContain(clue.fact);
     }

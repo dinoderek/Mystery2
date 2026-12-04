@@ -55,7 +55,7 @@ function caseSet(name: IdSetName, subject: Case): Set<string> {
     case "case_character_ids":
       return new Set(caseKeys(subject.characters));
     case "case_ids":
-      // `opening` stands for the opening's facts, as a lead and as a prompt.
+      // `opening` stands for the opening's facts.
       return new Set([...[subject.clues, subject.conclusions, subject.characters, subject.locations].flatMap(caseKeys), "opening"]);
     case "case_step_ids":
       return stepIds(subject);

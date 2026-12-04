@@ -21,16 +21,10 @@ Rule: all of (clue_dobbs_crash_time, clue_mia_thorne_barbecue)
 
 ### Trail 1 of 1
 
-- `toby_blames_thorne` (statement, false; Toby, The Potting Shed): Toby says it was Mr. Thorne, who must have climbed over the fence and smashed the window to get in.
-  - reached: said on first meeting
-  - why it is said: A burglar keeps eyes off him.
-  - taken back by: `toby_drops_burglar`
 - `clue_mia_thorne_barbecue` (statement, true; Mia, The Potting Shed): Mia says Mr. Thorne was at the growers' barbecue, right by her cake tent, all evening. At nine o'clock he bought carrot cake from her.
-  - reached: ask about Mr. Thorne on Friday evening (prompted by toby_blames_thorne)
-- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
-  - reached: said on first meeting
+  - reached: asked
 - `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
-  - reached: ask about the noise last night (prompted by react_dobbs_slippers)
+  - reached: asked
 
 ## `prints_explained`: resolves: red herring: the jealous rival
 
@@ -60,10 +54,8 @@ Rule: all of (clue_dobbs_crash_time, clue_thorne_mia_cake)
 
 ### Trail 1 of 1
 
-- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
-  - reached: said on first meeting
 - `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
-  - reached: ask about the noise last night (prompted by react_dobbs_slippers)
+  - reached: asked
 - `clue_thorne_mia_cake` (statement, true; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.
   - reached: said on first meeting
 
@@ -90,10 +82,8 @@ Rule: any of (all of (clue_welly_prints, mia_cleared), all of (nobody_broke_in, 
 
 - `clue_welly_prints` (evidence; the smashed pumpkin, The Greenhouse): Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies.
   - reached: search the smashed pumpkin
-- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
-  - reached: said on first meeting
 - `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
-  - reached: ask about the noise last night (prompted by react_dobbs_slippers)
+  - reached: asked
 - `clue_thorne_mia_cake` (statement, true; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.
   - reached: said on first meeting
 
@@ -106,11 +96,9 @@ Rule: any of (all of (clue_welly_prints, mia_cleared), all of (nobody_broke_in, 
 - `clue_spare_key_book` (evidence; Mr. Dobbs's Workshop): Mr. Dobbs's key book says: 'Greenhouse spare. Thursday: Mia, 5:05 to 5:20. Friday: Mia, 5:00 to 5:20. Saturday: Ms. Hale, 7:25.'
   - reached: plain search
 - `clue_hale_key_last_seen` (statement, true; Ms. Hale, The Greenhouse): Ms. Hale says that on Wednesday at half past three the greenhouse key was on its hook. After that, only Toby and Mia were in the shed until she locked it. The next day, the key was gone.
-  - reached: ask about the missing key (prompted by opening)
-- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
-  - reached: said on first meeting
+  - reached: asked
 - `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
-  - reached: ask about the noise last night (prompted by react_dobbs_slippers)
+  - reached: asked
 - `clue_thorne_mia_cake` (statement, true; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.
   - reached: said on first meeting
 

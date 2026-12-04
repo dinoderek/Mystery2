@@ -127,6 +127,11 @@ function mockWords(text: string): Set<string> {
   return new Set(text.toLowerCase().match(/[a-z]{4,}/g) ?? []);
 }
 
+/** The words of a person's name the mock listens for, titles aside. */
+function nameWords(name: string): string[] {
+  return name.toLowerCase().match(/[a-z]{3,}/g)?.filter((word) => !["mrs", "miss"].includes(word)) ?? [];
+}
+
 /**
  * The mock judge, deterministic so the mock suites cover every move. It reads
  * the person named earliest in the line, else the one accused so far, and the
@@ -138,7 +143,6 @@ function mockWords(text: string): Set<string> {
  */
 export function mockGraphJudge(context: GraphJudgeContext, playerInput: string): Record<string, unknown> {
   const line = playerInput.toLowerCase();
-  const nameWords = (name: string) => name.toLowerCase().match(/[a-z]{3,}/g)?.filter((word) => !["mrs", "miss"].includes(word)) ?? [];
   const people = context.case.people;
   const named = people
     .map((person) => ({
@@ -218,12 +222,14 @@ function mockSaid(entries: MockEntry[]): { said: string[]; notebook: Array<{ id:
 
 /**
  * The mock's clue-graph talk line, as the live narrator is asked to judge it
- * (`clue-graph/prompts.ts`), from the words alone: a question about an answer's
- * "about" answers it; naming a subject shows its tell; a gate opens when the
+ * (`clue-graph/prompts.ts`), from the words alone: a line sharing a telling
+ * word with an answer's fact, the speaker's own name aside, answers it; naming
+ * a subject shows its tell; a gate opens when the
  * line names its show clues (held, or any clue for a bluffable gate), names the
  * gate's own id for a worded line, or asks for "the truth" when it is asked
- * plainly. A line with "know" in it shares what the character knows; a line
- * that earns and shares nothing gets a plain "I don't know". Every clue that
+ * plainly. A line with "know" in it tells the plain entries of their account,
+ * and the common knowledge; a line that earns and tells nothing gets a plain
+ * "I don't know". Every clue that
  * comes out gets its notebook line; a first meeting shows how they look, and
  * tells one made-up detail about them, returned as lore.
  */
@@ -250,7 +256,11 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   }
   const line = playerInput.toLowerCase();
   const names = (text: string) => line.includes(text.toLowerCase());
-  const answers = state.answers_if_asked.filter((entry) => names(entry.about));
+  const said = mockWords(playerInput);
+  const own = new Set(nameWords(character.name));
+  const answers = state.answers_if_asked.filter((entry) =>
+    [...mockWords(entry.says)].some((word) => said.has(word) && !own.has(word) && !MOCK_PLAIN_WORDS.has(word)),
+  );
   const tells = state.shows_when.filter((entry) => names(entry.subject));
   const gates = state.gates.filter((gate) => {
     const { show, line: worded, asked_plainly } = gate.opens_with;
@@ -260,18 +270,19 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
     const usable = show.clues.filter((clue) => names(clue.id) && (clue.held || gate.bluffable));
     return show.match === "all" ? usable.length === show.clues.length : usable.length > 0;
   });
-  const { said, notebook } = mockSaid([
+  const { said: spokenClues, notebook } = mockSaid([
     ...firstWords,
     ...answers.flatMap((entry) => entryAndRiders(entry.id, entry.says, entry.names_spot, entry.with)),
     ...tells.map((entry): MockEntry => ({ id: entry.id, text: entry.does, seen: true, ...(entry.names_spot ? { names_spot: entry.names_spot } : {}) })),
     ...gates.flatMap((gate) => entryAndRiders(gate.id, gate.says, gate.names_spot, gate.with)),
   ]);
-  const shared = /\bknow\b/.test(line) ? character.knows.map((known) => known.fact) : [];
-  const spoken = [...said, ...shared];
+  const plain = character.account.flatMap((entry) => (entry.clue === undefined ? [entry.text] : []));
+  const shared = /\bknow\b/.test(line) ? [...plain, ...context.common_knowledge] : [];
+  const spoken = [...spokenClues, ...shared];
   return {
     narration: spoken.length > 0
       ? `[Mock] ${character.name} says: ${spoken.join(" ")}`
-      : `[Mock] ${character.name} says: "I don't know." ${character.does_not_know[0]}`,
+      : `[Mock] ${character.name} says: "I don't know."`,
     opened: gates.map((gate) => gate.id),
     answered: [...answers, ...tells].map((entry) => entry.id),
     notebook,

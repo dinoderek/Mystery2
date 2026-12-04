@@ -80,7 +80,7 @@ describe("listBlueprints", () => {
     const logger = recordingLogger();
     const entries = await store([path.resolve("blueprints")]).listBlueprints(logger);
     expect(entries.length).toBeGreaterThan(0);
-    expect(entries.every(({ blueprint }) => blueprint.schema_version === "clue-graph/2")).toBe(true);
+    expect(entries.every(({ blueprint }) => blueprint.schema_version === "clue-graph/3")).toBe(true);
     expect(logger.entries).toEqual([]);
   });
 

@@ -47,20 +47,23 @@ Nothing merged between 29 October and 9 November.
 - **Detected:** The rework's plan, which closes with one check of every
   objective on main once the last PR has merged.
 - **Solution:** Agents ran the whole gate on main, one live sample of each
-  of the 19 runtime accusation cases and each `gm_refusal` break entry, and
-  a search for every name the checklist used. Issue 450 now holds the real
-  commands for the multi-sample and self-play runs.
+  of the 19 runtime accusation cases on the four stories and each
+  `gm_refusal` break entry, and a search for every name the checklist used.
+  Issue 450 now holds the real commands for the multi-sample and self-play
+  runs.
 - **Result:** The four played refusals and both made-up ones were caught, and
   all three clean games passed. The played rosette argument was ruled proven,
   names alone drew a question, and wrong names were refused without naming
   the culprit. The two cases resting on a statement taken back drew a fair
-  doubt, which counts as probing, so they now take either. Leo's probe, which
+  doubt, which counts as probing, so they now take either; on the rerun one
+  probed instead, asking when Nina took the crown as if Leo's taken-back
+  word still stood, which that grade cannot tell apart. Leo's probe, which
   had told an unheld step, gave nothing away in either run. The Midnight Train
   argument off the route drew a doubt its notebook answers: "someone else
   could own socks just like Oscar's", when Oscar wears one and the other is
   in the egg. No checklist name is left outside this diary. Still open: issue
-  450's rates and self-play, and doubts the notebook answers, which this case
-  drew on earlier prompts too.
+  450's rates and self-play; doubts the notebook answers, which this case
+  drew on earlier prompts too; and probes that lean on a statement taken back.
 
 ### The judge rules the played argument
 

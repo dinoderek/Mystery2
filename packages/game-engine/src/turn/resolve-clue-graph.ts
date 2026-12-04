@@ -1,8 +1,9 @@
 // A clue-graph case's talk and search turns (`docs/clue-graph.md`). The engine
 // derives what can come out from the graph and the events; the narrator plays
 // it, reports what a line earned, and writes a notebook line for every clue
-// that comes out. A report the state did not offer, or lines that are not
-// exactly the clues that come out, fail the turn before anything is saved.
+// that comes out. A report the state did not offer, lines that are not
+// exactly the clues that come out, or narration that never says one of them,
+// fail the turn before anything is saved.
 // Each turn that counts saves its `ClueGraphEvent`, lines included, in
 // `payload.clue_graph`, the record the play is folded from.
 
@@ -21,6 +22,7 @@ import {
   type ClueGraphStep,
   type NotebookLines,
 } from "../clue-graph/play.ts";
+import { narrationSays } from "../clue-graph/spoken.ts";
 import { talkState } from "../clue-graph/talk-state.ts";
 import { RequestRejectedError } from "../errors.ts";
 import { createNarrationPart } from "../narration.ts";
@@ -57,17 +59,18 @@ function recordsFor(game: TurnGame, step: ClueGraphStep): RevealedClue[] {
 /**
  * The event with the narrator's notebook lines, and its fold. The lines must be
  * exactly the clues the event brings out, each once: a missing or extra line
- * fails the turn. A line for a clue the player already holds, which the
- * narrator restated, is dropped, as a repeated report is.
+ * fails the turn. The narration must say every one of them: the notebook line
+ * never stands in for it. A line for a clue the player already holds, which
+ * the narrator restated, is dropped, as a repeated report is.
  */
 function withNotebook<E extends Exclude<ClueGraphEvent, { type: "move" }>>(
   game: TurnGame,
   runtime: TurnRuntime,
   play: ClueGraphPlay,
   event: E,
-  reply: { action: string; lines: NotebookLine[] },
+  reply: { action: string; narration: string; lines: NotebookLine[] },
 ): { event: E; step: ClueGraphStep } {
-  const { action, lines } = reply;
+  const { action, narration, lines } = reply;
   const graph = graphOf(game);
   const revealed = applyEvent(graph, play, event).revealed;
   const notebook: NotebookLines = {};
@@ -87,6 +90,12 @@ function withNotebook<E extends Exclude<ClueGraphEvent, { type: "move" }>>(
       missing_clue_ids: missing,
       extra_clue_ids: extra,
       repeated_clue_ids: twice,
+    });
+  }
+  const unsaid = revealed.filter((id) => !narrationSays(narration, graph.clues[id].fact));
+  if (unsaid.length > 0) {
+    rejectOutput(runtime, action, "Clue-graph narration never says a clue the turn brings out", {
+      unsaid_clue_ids: unsaid,
     });
   }
   if (restated.length > 0) {
@@ -156,7 +165,7 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
       clue_ids: unoffered,
     });
   }
-  const { event, step } = withNotebook(game, runtime, play, talk, { action: "talk", lines: output.notebook });
+  const { event, step } = withNotebook(game, runtime, play, talk, { action: "talk", narration: output.narration, lines: output.notebook });
   const kept = step.revealed;
   const portrait = character.portrait_image_id ?? null;
 
@@ -262,7 +271,7 @@ export async function resolveGraphLine(
   const output = await askRole(runtime, "ask", { role: "graph_talk", prompt, context, parse: parseGraphTalkOutput });
   // A line not understood is no line: nothing comes out, first words included.
   const accepted = output.input_understood
-    ? withNotebook(game, runtime, play, acceptLine(game, runtime, play, character.id, output), { action: "ask", lines: output.notebook })
+    ? withNotebook(game, runtime, play, acceptLine(game, runtime, play, character.id, output), { action: "ask", narration: output.narration, lines: output.notebook })
     : null;
   const event = accepted?.event ?? null;
   const kept = accepted?.step.revealed ?? [];
@@ -352,6 +361,7 @@ export async function resolveGraphSearch(game: TurnGame, runtime: TurnRuntime, q
   const accepted = output.input_understood
     ? withNotebook(game, runtime, play, searchEvent(runtime, resolveGraphSearchWords(graph, play, query), output.revealed_clue_id), {
         action: "search",
+        narration: output.narration,
         lines: output.notebook,
       })
     : null;

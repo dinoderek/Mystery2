@@ -108,8 +108,19 @@ describe("guidance rendering", () => {
   it("length guidance states the explicit budget and stays soft", () => {
     const g = renderLengthGuidance("intro", 11);
     expect(g).toContain("about 50 words"); // explicit budget for intro@11
-    expect(g.toLowerCase()).toContain("guidance");
+    expect(g).toContain("a direction, not a limit");
+    expect(g).toContain("at length or curtly, as their personality fits");
     expect(g.toLowerCase()).toContain("wall of text");
+  });
+
+  it("puts what the turn must say before any word budget", () => {
+    const g = renderLengthGuidance("talk_greeting", 11, "every says_first entry");
+    const said = g.indexOf("first say everything this turn must say, in full: every says_first entry");
+    expect(said).toBeGreaterThanOrEqual(0);
+    expect(g).toContain("Length never outranks it.");
+    expect(said).toBeLessThan(g.indexOf("about 20 words"));
+    // Without a named content, the task is what must be said.
+    expect(renderLengthGuidance("talk_farewell", 11)).toContain("first say everything the task asks, in full");
   });
 
   it("renders for clamped ages without throwing", () => {
@@ -124,7 +135,7 @@ describe("guidance rendering", () => {
     ]);
     expect(g).toContain("if you reveal a clue, aim for about 35 words");
     expect(g).toContain("if you reveal nothing, aim for about 20 words");
-    expect(g.toLowerCase()).toContain("not a hard limit");
+    expect(g).toContain("a direction, not a limit");
   });
 });
 

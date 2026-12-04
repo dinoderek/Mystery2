@@ -47,6 +47,45 @@ const OUTCOME_LENGTH_BY_ROLE: Partial<
   ],
 };
 
+// What each role's turn must say in full, named in its length guidance so that
+// no word budget outranks it (`docs/ai-runtime.md`). A role without an entry
+// must say what its task asks.
+const MUST_SAY = {
+  intro: "every opening fact below",
+  ambience: "every fact about the place, each person here and how they look, and the searchable areas",
+  talk_greeting: 'how they look, on a first meeting, and every says_first entry with its "with", every name, time, place and object',
+  talk_round: 'every says_first entry and everything this line opens or answers, each with its "with", every name, time, place and object',
+  search_find: "all of the found clue's fact, every name, time, place and object",
+  search_empty: "plainly, that nothing here helps",
+  search_judged: "a clue you reveal, all of its fact, every name, time, place and object",
+  talk_end: "the farewell, and the investigator still here",
+  accusation_start: "the closing question: who they accuse, and what evidence they have",
+  graph_accusation_round: "everything the reply below gives, and its closing question",
+  graph_ending: "everything the ending below asks for: on a win, who did it, why, and each clue in showed_it",
+  graph_case_question: "the whole answer to their question",
+  one_liner: "each case's line keeps every name, place and object its opening fact gives",
+} as const;
+
+function mustSayFor(role: AIPromptKey, interaction?: InteractionId): string | undefined {
+  switch (role) {
+    case "graph_talk":
+      return interaction === "talk_greeting" ? MUST_SAY.talk_greeting : MUST_SAY.talk_round;
+    case "graph_search":
+      if (interaction === "search_find") return MUST_SAY.search_find;
+      if (interaction === "search_empty") return MUST_SAY.search_empty;
+      return MUST_SAY.search_judged;
+    case "talk_end":
+    case "accusation_start":
+    case "graph_accusation_round":
+    case "graph_ending":
+    case "graph_case_question":
+    case "one_liner":
+      return MUST_SAY[role];
+    default:
+      return undefined;
+  }
+}
+
 /**
  * Age-band guidance (complexity + length) for a role, honouring an explicit
  * interaction override before falling back to the role's own budget — branched
@@ -58,13 +97,14 @@ function renderRoleGuidance(
   interaction?: InteractionId,
 ): string {
   if (role === "one_liner") return renderOneLinerGuidance(readingAge);
+  const mustSay = mustSayFor(role, interaction);
   const branches = OUTCOME_LENGTH_BY_ROLE[role];
   if (!interaction && branches) {
     return `${renderComplexityGuidance(readingAge)}\n${
-      renderOutcomeLengthGuidance(readingAge, branches)
+      renderOutcomeLengthGuidance(readingAge, branches, mustSay)
     }`;
   }
-  return renderGuidance(interaction ?? INTERACTION_BY_ROLE[role], readingAge);
+  return renderGuidance(interaction ?? INTERACTION_BY_ROLE[role], readingAge, mustSay);
 }
 
 /**
@@ -74,7 +114,7 @@ function renderRoleGuidance(
 function renderOneLinerGuidance(readingAge: number): string {
   return [
     renderComplexityGuidance(readingAge),
-    `Length (guidance, not a hard limit): aim for about ${lineBudget("menu_line", readingAge)} words in each line, and one sentence. Prefer shorter.`,
+    `Length: first say, in full, what ${MUST_SAY.one_liner}. Length never outranks it. Then aim for about ${lineBudget("menu_line", readingAge)} words in each line, and one sentence: a direction, not a limit.`,
   ].join("\n");
 }
 
@@ -275,7 +315,7 @@ export function buildGameStartPrompt(input: { reading_age: number; facts: string
   return [
     "You are the narrator for a children's mystery game.",
     renderComplexityGuidance(input.reading_age),
-    renderLengthGuidance("intro", input.reading_age),
+    renderLengthGuidance("intro", input.reading_age, MUST_SAY.intro),
     buildStyleGuidance(),
     "Open the case and invite investigation. Tell every fact below in your own words; leave none out.",
     ...factLines(OPENING_FACTS_HEADER, input.facts),
@@ -320,7 +360,7 @@ export function buildGameMovePrompt(input: {
     "You are the narrator for a children's mystery game.",
     `Describe the player arriving at ${input.destination_name}.`,
     renderComplexityGuidance(input.reading_age),
-    renderLengthGuidance("ambience", input.reading_age),
+    renderLengthGuidance("ambience", input.reading_age, MUST_SAY.ambience),
     buildStyleGuidance(),
     revisitInstruction,
     "Describe the place from its facts, every one, and who is visibly here from their names and appearances.",

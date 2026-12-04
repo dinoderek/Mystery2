@@ -13,8 +13,9 @@ import {
 
 /**
  * Validates a clue graph case: its shape, the characters' accounts, its
- * references, then the graph checks of `docs/clue-graph.md`, each naming the clue, conclusion, suspect or
- * spot at fault. Throws a ZodError listing every issue.
+ * references, then the graph checks of `docs/clue-graph.md`, each naming the
+ * clue, conclusion, suspect or spot at fault. Throws a ZodError listing every
+ * issue.
  */
 
 type IssuePath = (string | number)[];

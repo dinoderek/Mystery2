@@ -78,11 +78,9 @@
         "cleared": "Sheepish and relieved to have owned up."
       },
       "knows": [
-        { "fact": "Alice bakes cookies every Saturday." },
         { "fact": "Alice baked a batch of cookies at eleven o'clock this morning and put them in the jar on the pantry shelf.", "points_at": { "location": "loc-kitchen" } },
         { "fact": "The kitchen has a big oven and a pantry.", "points_at": { "location": "loc-kitchen" } },
         { "fact": "Alice's favourite cookies are oat and raisin." },
-        { "fact": "Bob is staying for the weekend.", "points_at": { "character": "char-bob" } },
         { "fact": "Bob is quiet and polite, and he wears round glasses.", "points_at": { "character": "char-bob" } }
       ],
       "does_not_know": [
@@ -116,10 +114,8 @@
       },
       "knows": [
         { "fact": "Bob plays board games against himself when nobody else will play." },
-        { "fact": "Bob is a weekend guest and arrived on Friday evening." },
         { "fact": "The living room has a big rug, a sofa and a low table where Bob sets out his board game.", "points_at": { "location": "loc-living-room" } },
         { "fact": "Bob started a board game at half past eleven this morning.", "points_at": { "location": "loc-living-room" } },
-        { "fact": "Alice is the one who does the baking in the house.", "points_at": { "character": "char-alice" } },
         { "fact": "Alice is cheerful and chatty and likes to sing while she bakes.", "points_at": { "character": "char-alice" } }
       ],
       "does_not_know": [

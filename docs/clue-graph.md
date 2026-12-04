@@ -18,8 +18,8 @@ Everything a player can learn is a clue; what holds one back is a gate.
 | Tell | What a character does, hinting at more | Yes |
 | Conclusion | An all-of or any-of rule over clues and conclusions | No |
 
-A character's clue is reached one
-way (`reached.by`): `first_meeting`; `seen` (tells only), `with` one of their
+A character's clue is reached
+(`reached.by`): `first_meeting`; `seen` (tells only), `with` one of their
 statements or when a `subject` comes up; `asked` `about`, once one of
 `prompted_by` (clues, or `"opening"`) is held; or `gated`, when its `gate`
 opens.
@@ -55,8 +55,6 @@ time, place and object. Beyond the schema:
 - `colour: true`: a clue nothing depends on.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
-
-Older saves are refused ([conventions](backend-conventions.md)).
 
 ## Validation
 
@@ -119,8 +117,8 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
   or a tell seen with what came out, is dropped; gibberish records nothing.
 - **Search** (`graph_search`) gives one clue. The engine names the spot from
   the words, else the narrator picks a visible spot's clue, the room's, or
-  none. Until a hidden spot shows, words fitting it best find nothing, and
-  the narrator never hears of it.
+  none. Until a hidden spot shows, words fitting it best find nothing; the
+  narrator never hears of it.
 - **Notebook lines**, one per clue a turn brings out, are saved in the event's
   `notebook`; a missing, extra, blank or repeated line fails the turn, one for
   a held clue is dropped. Every reader uses it.
@@ -133,8 +131,9 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 
 A [conversation](game.md#the-accusation): `graph_accusation` reports who a
 line names and the held clues it cites; the engine decides on the last name,
-every citation. Naming the culprit wins with the confession held, or its conclusion
-holding on live clues, one cited.
+every citation. Naming the culprit wins with the confession (their gated true statements
+the culprit conclusion names) held, or that conclusion met on live clues, one
+cited.
 
 An unproven round saves `accuse_failed`, `spent`, `reply_kind`: `clarify`
 judges nothing, else `flaw`, `alternative`, `missing`.

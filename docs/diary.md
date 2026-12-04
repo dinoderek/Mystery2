@@ -92,8 +92,12 @@ Also:
   Tilly's one frame, Mr. Okafor's unsaid greeting and unasked sighting, and
   Oliver vouching for Tilly (a known miss, graded minor), plus two made up: a
   refusal that tells the marquee visit, and Mrs. Dove placing Tilly there.
+- Agents wrote accounts, wants and common knowledge for The Squashed Dragon
+  Crown and The Smashed Prize Pumpkin by hand, and widened each personality
+  to a range of manner. Story, clues and routes are unchanged.
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#453](https://github.com/dinoderek/Mystery2/pull/453),
+[#455](https://github.com/dinoderek/Mystery2/pull/455),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

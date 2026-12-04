@@ -73,7 +73,10 @@ describe('playtest reading level', () => {
 	it("scores a search without the game's spot list", () => {
 		const search = event(1, 'search', 'The cat sat. The dog ran.');
 		search.narration_parts.push({ text: HARD, speaker: { kind: 'system' } });
-		expect(scoreReadability({ events: [search] }).narrations[0]).toMatchObject({ status: 'pass' });
+		search.narration = `${search.narration}\n\n${HARD}`;
+		const [scored] = scoreReadability({ events: [search] }).narrations;
+		expect(scored).toMatchObject({ status: 'pass' });
+		expect(scored.parts).toHaveLength(1);
 	});
 
 	it('refuses a narrated event recorded without its age, by name', () => {

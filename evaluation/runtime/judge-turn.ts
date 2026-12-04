@@ -63,7 +63,7 @@ import { modelLabel, NarratorReplayError, replayThroughNarrator } from "./lib/re
 import type { Collected } from "./lib/replay-cli.ts";
 import { ServerNarrator, startThrowawayServer } from "./lib/replay-server.ts";
 import type { StartServer } from "./lib/replay-server.ts";
-import { isNarrated, playedEvents } from "../lib/game-events.ts";
+import { isNarrated, narratorText, playedEvents } from "../lib/game-events.ts";
 import { ridersOf } from "../../packages/game-engine/src/clue-graph/play.ts";
 import { TURN_FILE, buildTurn, isStoredTurn, readStoredTurn, turnFromEvent } from "./lib/turn.ts";
 import type { StoredEvent } from "./lib/turn.ts";
@@ -161,7 +161,7 @@ function isStoredGame(value: unknown): value is StoredGame {
 export function storedGameTurns(game: { blueprint: object; events: StoredEvent[] }, id: string): StoredTurn[] {
   const owner = { id, blueprintPath: "" };
   return playedEvents(game.events)
-    .filter((event) => isNarrated(event) && typeof event.narration === "string" && event.narration.trim().length > 0)
+    .filter((event) => isNarrated(event) && narratorText(event).length > 0)
     .sort((a, b) => a.sequence - b.sequence)
     .map((event) => turnFromEvent(event, owner));
 }

@@ -68,7 +68,7 @@ Nothing merged between 29 October and 9 November.
   three that never said their clue and passes the rest. Still open: whether
   live greetings now say their first words.
 
-[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#452](https://github.com/dinoderek/Mystery2/pull/452)
+[#451](https://github.com/dinoderek/Mystery2/pull/451)–[#454](https://github.com/dinoderek/Mystery2/pull/454)
 
 ## 28-30 Nov
 

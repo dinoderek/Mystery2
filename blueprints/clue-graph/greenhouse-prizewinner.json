@@ -160,7 +160,7 @@
       ],
       "wants": {
         "want": "To find out the truth before noon so the contest can go ahead, and to see Toby treated fairly.",
-        "fear": "That Toby, whom she was hard on, had something to do with it, and that she pushed him to it."
+        "fear": "That Toby gets blamed and his heart broken, and that the contest is lost."
       },
       "demeanor": {
         "open": "Relieved someone has come to help, and keen to get to the truth before noon.",
@@ -261,6 +261,10 @@
         {
           "at": "Saturday 07:40",
           "text": "Toby arrives at the school garden, where Bertha has been found smashed."
+        },
+        {
+          "at": "Saturday 07:40",
+          "clue": "react_toby_trainers"
         }
       ],
       "wants": {

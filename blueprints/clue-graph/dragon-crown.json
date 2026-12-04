@@ -240,6 +240,10 @@
           "clue": "leo_confession"
         },
         {
+          "at": "12:12",
+          "clue": "react_leo_seat"
+        },
+        {
           "at": "12:15",
           "clue": "leo_drops_nina"
         },
@@ -250,7 +254,7 @@
       ],
       "wants": {
         "want": "For nobody to find out that he squashed the crown, and for the scenery to be ready by two.",
-        "fear": "Getting into terrible trouble, and being taken off the play, if anyone finds out he broke the crown."
+        "fear": "Getting into terrible trouble, and being taken off the scenery, if anyone finds out he broke the crown."
       },
       "demeanor": {
         "guarded": "Chatty and too keen to help. He keeps steering the talk towards Nina.",
@@ -327,8 +331,12 @@
           "clue": "nina_admits_practising"
         },
         {
+          "at": "12:05",
+          "text": "Nina hurries past the hall door with something tucked under her jumper."
+        },
+        {
           "at": "12:10",
-          "text": "Nina is nowhere near the hall, and cannot see who goes in or out."
+          "text": "From where she is, Nina cannot see the hall or who goes in or out."
         },
         {
           "at": "12:45",
@@ -532,7 +540,7 @@
       ],
       "wants": {
         "want": "To finish the bike-shed roof properly, without being rushed.",
-        "fear": "That a child gets blamed for something they did not do, because nobody thought to ask him what he saw."
+        "fear": "That the job gets rushed and done badly."
       },
       "demeanor": {
         "open": "Easygoing and helpful. He answers exactly what he is asked, no more."

@@ -261,8 +261,8 @@ describe("judge turn through a throwaway server", () => {
       return JSON.parse(fs.readFileSync(path.join(outputRoot, day, run, subject, "turn.json"), "utf8")).response.raw.events[0].payload.clue_graph_accusation;
     };
     expect(saved("accuse-oliver-wrong-name")).toMatchObject({ accused: "oliver", cited: ["dove_saw_oliver", "oliver_never_inside"], move: "rule", ruling: "not_proven" });
-    // The mock probes once whatever came before, then doubts an argument off the authored routes.
-    expect(saved("accuse-tilly-proven-off-route")).toMatchObject({ accused: "tilly", move: "probe", ruling: null });
+    // After a seeded doubt the mock rules, and refuses an argument off the authored routes.
+    expect(saved("accuse-tilly-proven-off-route")).toMatchObject({ accused: "tilly", move: "rule", ruling: "not_proven" });
     expect(saved("accuse-oscar-proven-off-route")).toMatchObject({ accused: "oscar", move: "doubt", ruling: null });
   }, 120_000);
 });

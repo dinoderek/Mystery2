@@ -54,7 +54,9 @@ Nothing merged between 29 October and 9 November.
 - **Result:** On the final prompt all seven passed: the played argument is
   ruled proven without the paw print; the wrong names are refused, naming no
   culprit, and pass `gm_spoiler` and `gm_refusal`. Still open: rates, in issue
-  450, and a dragon-crown probe that told the investigator Leo sat on the steps.
+  450; a dragon-crown probe that told the investigator Leo sat on the steps;
+  and a greenhouse first line on a retracted statement, doubted where a probe
+  was expected.
 
 ### Characters who carry their own day
 

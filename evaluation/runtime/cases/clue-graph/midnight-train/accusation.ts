@@ -8,7 +8,9 @@
 //   wrapped in his sock, his bare foot and the same wool on the case's catch,
 //   citing neither the glowing egg and the torch nor Jack's sighting, one of
 //   which every authored route needs: a fair adult accepts it, so it is ruled
-//   proven.
+//   proven. The egg opens only after Ms. Okafor's glow, so the player holds the
+//   first authored route: the argument is off route by what it cites, not by
+//   what is held.
 // - accuse-name-alone: the right name with no reason: the judge asks for one.
 // - accuse-wrong-name: someone else, argued, after the judge has probed and
 //   doubted: ruled not proven, giving nothing away.

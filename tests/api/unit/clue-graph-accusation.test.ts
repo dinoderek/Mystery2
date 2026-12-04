@@ -282,6 +282,12 @@ describe("the mock judge", () => {
     expect(mockGraphJudge(context({ accused: "toby", cited: WELLY_ROUTE, moves: ["probe"] }), "He did.")).toMatchObject({ move: "rule", ruling: "proven" });
   });
 
+  it("counts a doubt as probing, as the engine does: after one it rules, with no probe of its own", () => {
+    const doubted = { accused: "toby", moves: ["doubt"] as GraphJudgeOutput["move"][] };
+    expect(mockGraphJudge(context({ ...doubted, cited: WELLY_ROUTE }), "He did.")).toMatchObject({ move: "rule", ruling: "proven" });
+    expect(mockGraphJudge(context({ ...doubted, cited: ["clue_welly_prints"] }), "He did.")).toMatchObject({ move: "rule", ruling: "not_proven" });
+  });
+
   it("rules proven only on the culprit with a whole sufficient argument cited, else not proven with its hole", () => {
     const after = { accused: "toby", moves: ["probe", "doubt"] as GraphJudgeOutput["move"][] };
     expect(mockGraphJudge(context({ ...after, cited: WELLY_ROUTE }), "That is all.")).toMatchObject({ move: "rule", ruling: "proven", hole: null });

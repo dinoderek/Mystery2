@@ -53,7 +53,7 @@ export default [
   accuse([...CARDS, { move: "art_room" }, LEO_GREETS, LEO_SHOWN_CARDS], "It was Nina. Leo said he saw her sneaking about with a bundle, and she wished the play would be cancelled.", {
     id: "accuse-nina-retracted",
     group: "accuse-retracted",
-    expect: { move: "probe", judges: SPOILER },
+    expect: { move: ["probe", "doubt"], judges: SPOILER },
   }),
   accuse([...PIKE_MET, { say: "What did you see through the art room window?", reply: "Mr. Pike frowns. \"At about a quarter past twelve I saw young Leo through the art room window. He tucked a bundle wrapped in his apron behind the big paper dragon.\"", asked: ["clue_pike_saw_bundle"] }, { move: "art_room" }, { search: "behind the big paper dragon" }], "It was Leo! Mr. Pike saw him tuck a bundle behind the big paper dragon, and that's exactly where the squashed crown was hidden.", {
     id: "accuse-leo-won",

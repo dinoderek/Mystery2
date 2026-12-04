@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 4 Dec | [The accusation rework, checked on main](#the-accusation-rework-checked-on-main) | narrator, judges, evals |
 | 4 Dec | [The judge rules the played argument](#the-judge-rules-the-played-argument) | narrator, judges, evals |
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
 | 4 Dec | [The judge decides the accusation](#the-judge-decides-the-accusation) | narrator, judges, evals |
@@ -34,6 +35,27 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-4 Dec
+
+### The accusation rework, checked on main
+
+*narrator, judges, evals*
+
+- **Problem:** Each rework PR proved only its own part: the engine rework
+  showed its rulings only on the mock, and the refusal judge's kept cases
+  last ran before that rework rewrote the games they patch.
+- **Detected:** The rework's plan, which closes with one check of every
+  objective on main once the last PR has merged.
+- **Solution:** Agents ran the gate, one live sample of the 19 accusation
+  cases on the four stories and of each `gm_refusal` entry, and a search
+  for the checklist's names. Issue 450 now holds the real commands.
+- **Result:** Every refusal entry was caught and every clean game passed;
+  the played argument was ruled proven, names alone drew a question and
+  wrong names were refused, naming no culprit. The two cases on a statement
+  taken back drew a fair doubt, so now take either. No checklist name is
+  left. Still open: issue 450's rates; a doubt the notebook answers ("someone
+  else could own socks just like Oscar's"); a probe that leaned on Leo's
+  taken-back word about Nina; and Leo's probe again taking his sitting on
+  the crown as settled, graded minor where before it was major.
 
 ### The judge rules the played argument
 
@@ -145,7 +167,7 @@ Also:
   to a range of manner. Story, clues and routes are unchanged.
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
-[#459](https://github.com/dinoderek/Mystery2/pull/459),
+[#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

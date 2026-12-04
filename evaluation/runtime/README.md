@@ -131,7 +131,7 @@ A narrator failure exits 1; a judge's, 2.
 To re-judge a stored turn:
 
 ```bash
-./dev eval judge turn <run>/<case>__<narrator>/turn.json
+./dev eval judge turn <run>/<case>-<narrator>[-s<n>]/turn.json
 ```
 
 Re-judging uses the adjacent result's judges, else `flesch`, or `--judges a,b`,

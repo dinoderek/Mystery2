@@ -57,6 +57,7 @@ Also:
   frame, Mr. Okafor's unsaid greeting, and Oliver vouching for Tilly (a known
   miss, graded minor), plus a made-up refusal that tells the marquee visit.
 
+[#453](https://github.com/dinoderek/Mystery2/pull/453),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ---

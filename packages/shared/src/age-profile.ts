@@ -17,7 +17,7 @@
  *      and it never outranks content: what a turn must say (a clue, the place's
  *      facts, how someone looks) is said in full first, and the budget sizes
  *      only what the narrator adds around it. A character may talk at length or
- *      curtly, as their personality fits. There is no minimum. Budgets are
+ *      curtly, as their personality fits, and the moment may run longer. There is no minimum. Budgets are
  *      listed explicitly per age rather than derived from a multiplier, so the
  *      actual target at each age is legible at a glance.
  *
@@ -202,10 +202,10 @@ export function renderComplexityGuidance(age: number): string {
   ].join("\n");
 }
 
-// How every length guidance ends: the budget is a direction, and a
-// character's own way of talking may take it either way.
+// How every length guidance ends: the budget is a direction, and the moment or
+// a character's own way of talking may take it either way.
 const LENGTH_DIRECTION =
-  "This is a direction, not a limit: a character may talk at length or curtly, as their personality fits. Never write a wall of text.";
+  "This is a direction, not a limit: the moment, or a character's personality, may take it longer or shorter. Never write a wall of text.";
 
 /**
  * The first line of length guidance: what the turn must say comes first and in

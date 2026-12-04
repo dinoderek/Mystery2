@@ -63,7 +63,7 @@ const MUST_SAY = {
   graph_accusation_round: "everything the reply below gives, and its closing question",
   graph_ending: "everything the ending below asks for: on a win, who did it, why, and each clue in showed_it",
   graph_case_question: "the whole answer to their question",
-  one_liner: "each case's line keeps every name, place and object its opening fact gives",
+  one_liner: "every name, place and object its case's opening fact gives",
 } as const;
 
 function mustSayFor(role: AIPromptKey, interaction?: InteractionId): string | undefined {
@@ -114,7 +114,7 @@ function renderRoleGuidance(
 function renderOneLinerGuidance(readingAge: number): string {
   return [
     renderComplexityGuidance(readingAge),
-    `Length: first say, in full, what ${MUST_SAY.one_liner}. Length never outranks it. Then aim for about ${lineBudget("menu_line", readingAge)} words in each line, and one sentence: a direction, not a limit.`,
+    `Length: first say, in each line, ${MUST_SAY.one_liner}. Length never outranks it. Then aim for about ${lineBudget("menu_line", readingAge)} words in each line, and one sentence: a direction, not a limit.`,
   ].join("\n");
 }
 

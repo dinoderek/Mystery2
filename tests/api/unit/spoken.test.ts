@@ -33,6 +33,10 @@ describe("narrationSays", () => {
     expect(spokenShare("Biscuit came at 9 o’clock.", "BISCUIT came at nine o'clock.")).toBe(1);
   });
 
+  it("meets a word told in the singular, the plural or another tense", () => {
+    expect(spokenShare("She baked one cake for the rosette.", "She bakes cakes for rosettes.")).toBe(1);
+  });
+
   it("treats a fact with no content words as said", () => {
     expect(spokenShare("Anything.", "He says it was all of them.")).toBe(1);
   });

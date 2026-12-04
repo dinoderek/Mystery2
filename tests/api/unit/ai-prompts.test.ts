@@ -176,6 +176,25 @@ describe("ai-prompts", () => {
     expect(prompt).toContain("Opening facts:\n- Someone stole the cake.\n- The baker was out at noon.");
   });
 
+  it("has the opening and an arrival say their facts in full before they mind the length", () => {
+    const opening = buildGameStartPrompt({ reading_age: 8, facts: ["Someone stole the cake."] });
+    const arrival = buildGameMovePrompt({
+      reading_age: 8,
+      destination_name: "Kitchen",
+      destination_facts: ["A messy kitchen."],
+      has_visited_before: false,
+      destination_characters_json: "[]",
+    });
+    for (const [prompt, mustSay] of [
+      [opening, "every opening fact below"],
+      [arrival, "every fact about the place, each person here and how they look, and the searchable areas"],
+    ]) {
+      const first = prompt.indexOf(`Length: first say everything this turn must say, in full: ${mustSay}.`);
+      expect(first).toBeGreaterThanOrEqual(0);
+      expect(first).toBeLessThan(prompt.indexOf("aim for about"));
+    }
+  });
+
   it("builds a revisit-aware move prompt", () => {
     const prompt = buildGameMovePrompt({
       reading_age: 9,

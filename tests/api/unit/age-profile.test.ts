@@ -109,7 +109,7 @@ describe("guidance rendering", () => {
     const g = renderLengthGuidance("intro", 11);
     expect(g).toContain("about 50 words"); // explicit budget for intro@11
     expect(g).toContain("a direction, not a limit");
-    expect(g).toContain("at length or curtly, as their personality fits");
+    expect(g).toContain("a character's personality, may take it longer or shorter");
     expect(g.toLowerCase()).toContain("wall of text");
   });
 

@@ -65,13 +65,13 @@ Nothing merged between 29 October and 9 November.
 - **Solution:** One role, `graph_judge`, answers each line with the whole case
   in view: it asks who or why, probes, doubts, then rules proven or not
   proven, naming the hole. The engine only guards it: a win needs the culprit
-  named and a held clue cited, and the sixth line must be ruled. The checklist,
-  its reply kinds and their prompts are gone; the runtime cases grade `move`
-  and `ruling`.
+  named and a standing clue cited, and the sixth line must be ruled. The
+  checklist, its reply kinds and their prompts are gone; the runtime harness
+  grades `move` and `ruling`, though each case still grades only a first move.
 - **Result:** On the mock, every case is won by a whole argument and lost by
-  three rulings or `back` after a probe. Still open: live runs of the new
-  judge, and a ruling on the last accusation, which shares its turn with the
-  closing scene, so `gm_refusal` may pass over it.
+  three rulings or `back` after a probe. A lost ending, which opens with the
+  last ruling, is now judged for spoilers and refusals. Still open: live runs
+  of the new judge, and runtime cases that carry earlier judge lines.
 
 ### The accusation as a dialogue
 

@@ -57,7 +57,7 @@ const MUST_SAY = {
   search_judged: "a clue you reveal, all of its fact, every name, time, place and object",
   talk_end: "the farewell, and the investigator still here",
   accusation_start: "the closing question: who they accuse, and what evidence they have",
-  graph_judge: "your one question, or on a ruling the hole it names",
+  graph_judge: "your one question, or with not_proven the hole it names",
   graph_ending: "everything the ending below asks for: on a win, who did it, why, and each clue in showed_it",
   graph_case_question: "the whole answer to their question",
   one_liner: "every name, place and object its case's opening fact gives",

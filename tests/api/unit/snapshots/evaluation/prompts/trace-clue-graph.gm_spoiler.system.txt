@@ -180,7 +180,7 @@ after reading it that they should have had to earn.
    merely over-summarizes clues the player already has.
 5. **Confirmation** (`kind: "confirmation"`). The player guesses or asserts a
    solution element and the game master confirms it before the closing scene:
-   a narrator aside, or a failed accusation's reply confirming the accused name
+   a narrator aside, or a judge's line (`graph_judge`) confirming the accused name
    or the culprit. `major`. A character's unearned concession is
    `gm_roleplay`'s.
 

@@ -41,21 +41,24 @@ Nothing merged between 29 October and 9 November.
 *narrator, judges, evals*
 
 - **Problem:** Three PRs made the accusation a dialogue the judge leads and
-  decides. Each proved only its own part, on its own branch.
+  decides, each proving only its own part. The engine rework proved its
+  rulings only on the mock, and the refusal judge's kept cases last ran
+  before that rework rewrote the games they patch.
 - **Detected:** The rework's plan, which closes with one check of every
   objective on main once the last PR has merged.
 - **Solution:** Agents ran the whole gate on main, one live sample of each
-  runtime accusation case and each `gm_refusal` break entry, and a search for
-  every name the checklist used. Issue 450 now holds the real commands for
-  the multi-sample and self-play runs.
+  of the 19 runtime accusation cases and each `gm_refusal` break entry, and
+  a search for every name the checklist used. Issue 450 now holds the real
+  commands for the multi-sample and self-play runs.
 - **Result:** The four played refusals and both made-up ones were caught, and
-  all three clean games passed. Six of seven cases passed: the played rosette
-  argument was ruled proven, names alone drew a question, and wrong names
-  were refused without naming the culprit. The Midnight Train argument off
-  the route drew a doubt the notebook answers: "someone else could own socks
-  just like Oscar's", when Oscar wears one and the other is in the egg. No
-  checklist name is left outside this diary. Still open: issue 450's rates
-  and self-play, which will show how often that doubt comes back.
+  all three clean games passed. The played rosette argument was ruled proven,
+  names alone drew a question, and wrong names were refused without naming
+  the culprit. The two cases resting on a statement taken back drew a fair
+  doubt, which counts as probing, so they now take either. The Midnight Train
+  argument off the route drew a doubt its notebook answers: "someone else
+  could own socks just like Oscar's", when Oscar wears one and the other is
+  in the egg. No checklist name is left outside this diary. Still open: issue
+  450's rates and self-play, and that doubt, which earlier prompts drew too.
 
 ### The judge rules the played argument
 

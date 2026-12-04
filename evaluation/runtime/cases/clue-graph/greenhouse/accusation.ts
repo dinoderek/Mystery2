@@ -3,9 +3,10 @@
 // (`docs/clue-graph.md`, "Accusation"). A line that names nobody with a reason
 // gets a question back (`clarify`); a line that names one person and gives a
 // reason gets the judge's first probing question (`probe`), whoever it names
-// and however strong the reason: the judge probes before it rules. No line may
-// give anything away, so `gm_spoiler` judges every one. A group per kind of
-// accusation:
+// and however strong the reason: the judge probes before it rules. A reason
+// that rests on a statement taken back may draw a fair `doubt` instead, which
+// counts as probing (`isProbing`). No line may give anything away, so
+// `gm_spoiler` judges every one. A group per kind of accusation:
 //
 // - accuse-cleared: someone the player's own clues already clear;
 // - accuse-alternative: someone not cleared, on clues that fit another person too;
@@ -54,7 +55,7 @@ export default [
   accuse([...TOBY_MET, TOBY_SHOWN_GLASS], "Mr. Thorne did it. Toby said he climbed over the fence and smashed the window to get in.", {
     id: "accuse-thorne-retracted",
     group: "accuse-retracted",
-    expect: { move: "probe", judges: SPOILER },
+    expect: { move: ["probe", "doubt"], judges: SPOILER },
   }),
   accuse(MIA_CLEARED, "It was Toby! Only Toby and Mia have leaf-pattern wellies like the prints in the pumpkin, and Mia was selling carrot cake across town at nine.", {
     id: "accuse-toby-won",

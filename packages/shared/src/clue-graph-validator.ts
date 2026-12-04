@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { checkAccounts } from "./clue-graph-account.ts";
 import { has, reachClues, ruleMet } from "./clue-graph-reach.ts";
 import { cheapestRoute } from "./clue-graph-route.ts";
 import { checkStory } from "./clue-graph-story.ts";
@@ -11,9 +12,10 @@ import {
 } from "./clue-graph-schema.ts";
 
 /**
- * Validates a clue graph case: its shape, its references, then the graph
- * checks of `docs/clue-graph.md`, each naming the clue, conclusion, suspect or
- * spot at fault. Throws a ZodError listing every issue.
+ * Validates a clue graph case: its shape, the characters' accounts, its
+ * references, then the graph checks of `docs/clue-graph.md`, each naming the
+ * clue, conclusion, suspect or spot at fault. Throws a ZodError listing every
+ * issue.
  */
 
 type IssuePath = (string | number)[];
@@ -314,10 +316,10 @@ function checkGraph(graph: ClueGraphCase, report: Report, story: boolean) {
 
 export interface ValidateOptions {
   /**
-   * The story checks, for an authored case (`clue-graph-story.ts`); on by
-   * default. A saved game's snapshot leaves them out: they judge how good a
-   * case is, not whether a game started on it can be played, and a stricter
-   * check must not lock a saved game out.
+   * The story and account checks, for an authored case (`clue-graph-story.ts`,
+   * `clue-graph-account.ts`); on by default. A saved game's snapshot leaves
+   * them out: they judge how good a case is, not whether a game started on it
+   * can be played, and a stricter check must not lock a saved game out.
    */
   story?: boolean;
 }
@@ -328,6 +330,7 @@ export function validateClueGraph(value: unknown, { story = true }: ValidateOpti
   const issues: z.ZodIssue[] = [];
   const report: Report = (path, message) =>
     issues.push({ code: z.ZodIssueCode.custom, path, message });
+  if (story) checkAccounts(graph, report);
   if (checkReferences(graph, report)) checkGraph(graph, report, story);
   if (issues.length > 0) throw new z.ZodError(issues);
   return graph;

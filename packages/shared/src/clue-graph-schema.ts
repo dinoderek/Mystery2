@@ -119,6 +119,35 @@ const KnowsSchema = z
   })
   .strict();
 
+/**
+ * When an account entry happened: 24-hour `HH:MM`, after a weekday when the
+ * account spans days ("Friday 19:30"). An entry with no weekday is on the day
+ * of the entry before it; an account runs within one week, Monday to Sunday.
+ */
+export const ACCOUNT_TIME =
+  /^(?:(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) )?([01]\d|2[0-3]):([0-5]\d)$/;
+
+/**
+ * One step of a character's own day: one of their own clues by ID, whose
+ * `fact` is its only wording, or plain text for what no clue covers.
+ */
+const AccountEntrySchema = z
+  .object({
+    at: z
+      .string()
+      .regex(ACCOUNT_TIME, 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"'),
+    clue: id.optional(),
+    text: text.optional(),
+  })
+  .strict()
+  .refine(
+    (entry) => (entry.clue === undefined) !== (entry.text === undefined),
+    "An account entry is a clue or text, exactly one",
+  );
+
+/** What the character wants today, and what they fear. */
+const WantsSchema = z.object({ want: text, fear: text }).strict();
+
 const CharacterSchema = z
   .object({
     name: text,
@@ -128,6 +157,9 @@ const CharacterSchema = z
     sex: z.enum(["male", "female"]),
     /** Direction for the narrator, as are the demeanor lines: not text for the child. */
     personality: text,
+    /** Their day around the mystery, in time order; checked in `clue-graph-account.ts`. */
+    account: z.array(AccountEntrySchema).min(1).optional(),
+    wants: WantsSchema.optional(),
     demeanor: DemeanorSchema,
     knows: z.array(KnowsSchema),
     /** What they would plausibly not know, and why, so "I don't know" is in character. */
@@ -320,6 +352,8 @@ export const ClueGraphCaseSchema = z
     opening: z.object({ location: id, facts: facts() }).strict(),
     /** What really happened: a won ending tells the motive, and questions after it the timeline too. */
     truth: z.object({ timeline: facts(), motive: text }).strict(),
+    /** What everyone in the story knows: who people are and how the day runs. */
+    common_knowledge: facts().optional(),
     locations: idMap(LocationSchema),
     characters: idMap(CharacterSchema),
     clues: idMap(ClueGraphClueSchema).refine(
@@ -340,3 +374,4 @@ export type ClueGraphEvidence = z.infer<typeof EvidenceSchema>;
 export type ClueGraphGate = z.infer<typeof GateSchema>;
 export type ClueGraphConclusion = z.infer<typeof ConclusionSchema>;
 export type ClueGraphKnows = z.infer<typeof KnowsSchema>;
+export type ClueGraphAccountEntry = z.infer<typeof AccountEntrySchema>;

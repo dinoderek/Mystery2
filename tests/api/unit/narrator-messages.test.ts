@@ -76,7 +76,7 @@ describe("captured live and replay messages", () => {
           const outputRole = role;
           messages = { system: `You are a strict JSON API for role "${outputRole}". Output JSON only.`, user: JSON.stringify({ prompt, context }) };
           expect(await replay.buildRoleRequest(input as unknown as TemplateRoleInput)).toMatchObject(messages);
-          if (["graph_talk", "graph_accusation", "graph_accusation_round", "graph_ending"].includes(role)) {
+          if (["graph_talk", "graph_judge", "graph_ending"].includes(role)) {
             expect(prompt).toContain(playerLine);
             expect(context.player_input).toBe(playerLine);
           }

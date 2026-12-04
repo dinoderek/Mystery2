@@ -173,7 +173,7 @@ describe("buildJudgeUserMessage", () => {
       return JSON.parse(buildJudgeUserMessage("gm_spoiler", makeTurn({ given, action, response }), mockBlueprint())).subject.turns.at(-1);
     };
     expect(judgedAs("graph_ending", "accuse_resolved")).toMatchObject({ role_name: "graph_ending", is_accusation_phase: true });
-    expect(judgedAs("graph_accusation_round", "accuse_failed")).toMatchObject({ role_name: "graph_accusation_round", is_accusation_phase: false });
+    expect(judgedAs("graph_judge", "accuse_failed")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: false });
   });
 
   it("marks only the closing scene so the spoiler judge stands down, never a failed accusation", () => {

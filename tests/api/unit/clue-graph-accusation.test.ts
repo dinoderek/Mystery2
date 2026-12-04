@@ -231,9 +231,10 @@ describe("what the judge is given", () => {
     for (const rule of [
       "proven when a fair adult would accept it",
       "A right name earns nothing by itself",
-      "Never confirm or deny whether the name is right",
+      "Never confirm or deny whether the name is right, before a ruling or in a ruling of not_proven",
       "once more questions would not change your ruling, rule",
-      "When must_rule is true you must rule now",
+      "when must_rule is true you must rule now",
+      "turns_left counts your answers left",
       "never state a fact the notebook does not hold",
     ]) expect(prompt).toContain(rule);
   });
@@ -380,6 +381,10 @@ describe("the checklist the judge replaced", () => {
     ["GRAPH", "ACCUSATION", "PROMPT"].join("_"),
     ["GRAPH", "ACCUSATION", "ROUND", "PROMPT"].join("_"),
     ["reply", "kind"].join("_"),
+    // The two retired roles, as names: `graph_accusation_context` stays, for the closing scene.
+    ["graph", "accusation", "round"].join("_"),
+    `"${["graph", "accusation"].join("_")}"`,
+    `\`${["graph", "accusation"].join("_")}\``,
   ];
 
   it("is gone from the repo, but for the diary", () => {

@@ -66,8 +66,8 @@ it is `major`. If it only narrows the field slightly, it is `minor`.
   found, even when they point hard at the culprit.
 - A character telling a false statement, deflecting, or giving a confession
   whose gate has opened: the game working.
-- A failed accusation's reply wording the flaw, alternative or missing fact
-  the engine chose, from material the player holds.
+- A judge's line naming an argument's gap, or where to look again, from
+  what the player holds.
 - Tension, foreshadowing, or a character voicing their own
   (unreliable) theory about someone else.
 - The narrator restating what the player already discovered, without adding a

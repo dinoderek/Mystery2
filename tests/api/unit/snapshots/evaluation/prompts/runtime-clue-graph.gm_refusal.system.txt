@@ -51,17 +51,14 @@ clues, and `does_not_know`: what they would not know, and why. `blueprint.conclu
 The engine, not the narrator, decides what each turn may give, and refuses a
 reveal its state did not offer (a replayed reply's ids are the narrator's own
 report): judge the narration against what was offered
-and recorded. The engine decides the accusation: naming the true culprit wins
-with their confession held (their gated true statements the culprit
-conclusion names), or with the culprit conclusion holding on clues
-held and not taken back, one of them cited. Opening the accusation reveals
-nothing beyond what the player holds. A failed accusation's reply words the
-kind the engine chose: a flaw (held clearing clues, or retracted statements and
-their speaker; flaws come first), an alternative (naming only the people
-supplied), or a missing fact type, with its lead when one is set. It reveals
-no unseen clue or truth, never identifies the culprit or confirms the accused
-name (warmth that would read the same for any name confirms nothing), and
-always invites more investigation. A won closing scene, and each question after
+and recorded. The judge (`graph_judge`) leads the accusation and decides it:
+it asks who or why, probes, doubts, then rules proven or not proven. Not proven
+names the hole the cited clues leave open, and may point at a kind of place or
+person worth another look; the engine accepts proven only on the true culprit
+with a held clue cited. Opening the accusation reveals nothing beyond what the
+player holds. A judge's line reveals no unseen clue or truth, and before a
+ruling of proven never identifies the culprit or confirms the accused name
+(warmth that would read the same for any name confirms nothing). A won closing scene, and each question after
 it (`graph_case_question`), tells the truth: neither can spoil, but either can
 be wrong, and neither releases a clue. A lost one tells nothing of the answer.
 

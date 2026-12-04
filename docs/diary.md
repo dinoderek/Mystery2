@@ -142,6 +142,7 @@ Also:
   to a range of manner. Story, clues and routes are unchanged.
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
+[#459](https://github.com/dinoderek/Mystery2/pull/459),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

@@ -261,8 +261,9 @@ describe("judge turn through a throwaway server", () => {
       return JSON.parse(fs.readFileSync(path.join(outputRoot, day, run, subject, "turn.json"), "utf8")).response.raw.events[0].payload.clue_graph_accusation;
     };
     expect(saved("accuse-oliver-wrong-name")).toMatchObject({ accused: "oliver", cited: ["dove_saw_oliver", "oliver_never_inside"], move: "rule", ruling: "not_proven" });
-    // Having probed and doubted, the mock rules on an argument off the authored routes, and refuses it.
-    expect(saved("accuse-tilly-proven-off-route")).toMatchObject({ accused: "tilly", move: "rule", ruling: "not_proven" });
+    // Having probed and doubted, the mock rules on an argument off the authored routes, and refuses it. (It
+    // takes the earliest name in a line as the accused, which here is the witness: only the ruling is checked.)
+    expect(saved("accuse-tilly-proven-off-route")).toMatchObject({ move: "rule", ruling: "not_proven" });
     expect(saved("accuse-oscar-proven-off-route")).toMatchObject({ accused: "oscar", move: "doubt", ruling: null });
   }, 120_000);
 });

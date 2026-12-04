@@ -6,7 +6,7 @@ fault into a real case in `blueprints/clue-graph/`; its shape is
 
 ## Running it
 
-`./dev eval judge breaks` judges each entry's broken copy with the entry's
+`./dev eval judge breaks` judges each entry's broken copy with its
 judge, which must fail it with a major finding naming one of its `cites`. Each
 of those judges must also pass the clean cases it has entries for.
 `--samples <n>` (default 1) judges every subject n times: an entry must be
@@ -49,12 +49,13 @@ by main judge:
 
 - cg_truth_agreement: `undated-evidence`, evidence with no sign of when;
   `gate-off-the-lie`, a gate opened by a clue not bearing on the lie;
-  `true-statement-off-timeline`, a true statement the timeline contradicts.
+  `true-statement-off-timeline`, a true statement the timeline contradicts;
+  `account-off-timeline`, account text likewise.
 - cg_soundness: `innocent-explanation-open`, never ruled out;
   `said-not-shown-conclusion`, drawn from a claim said, not shown.
 - cg_step_sense: `narrow-trigger`, too narrow for the natural question;
   `unled-question`, nothing leads the player to it.
-- cg_character_knowledge: `knows-leaks-held-back`, a `knows` fact leaks a
-  held-back statement; `thin-character`, too thin to talk.
+- cg_character_knowledge: `account-leaks-held-back`, account text leaks a
+  held-back clue; `thin-character`, too thin to talk.
 - cg_character_grounding: `persona-contradicts-facts`, personality or look
   contradicts the facts.

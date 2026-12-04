@@ -61,7 +61,7 @@ A clue-graph case (`docs/clue-graph.md`) is judged with no brief. Its check,
 `clue_graph_valid`, is `validateClueGraph`, and under `./dev generate` also its
 fit to the brief. Its judges, `cg_soundness`, `cg_truth_agreement`,
 `cg_character_grounding`, `cg_character_knowledge` (whether each character's
-`knows` lets them talk about their world, not give clues) and
+account lets them talk about their world, not give clues) and
 `cg_step_sense`, fail on a major finding and are told what the validator checks, so they judge only what
 the facts mean. Step sense also reads the player's view
 (`evaluation/blueprint/player-view.ts`): what can be held when, and what leads

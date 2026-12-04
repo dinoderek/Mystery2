@@ -30,11 +30,12 @@ export const FAULT_IDS = [
   "gate-off-the-lie",
   "narrow-trigger",
   "unled-question",
-  "knows-leaks-held-back",
+  "account-leaks-held-back",
   "thin-character",
   "persona-contradicts-facts",
   "said-not-shown-conclusion",
   "true-statement-off-timeline",
+  "account-off-timeline",
 ] as const;
 export const CASES_DIR = path.join("blueprints", "clue-graph");
 

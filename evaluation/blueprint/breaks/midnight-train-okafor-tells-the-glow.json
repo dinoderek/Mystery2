@@ -7,24 +7,18 @@
       "at": [
         "characters",
         "okafor",
-        "knows",
-        1
+        "account",
+        5,
+        "text"
       ],
-      "was": {
-        "fact": "Ms. Okafor has taught Class 2 all year, and she likes her class to be kind to each other."
-      },
-      "value": {
-        "fact": "When Ms. Okafor woke at half past six, she saw a faint little light glowing through the crack in the lid of the big dinosaur egg in the Dinosaur Hall.",
-        "points_at": {
-          "location": "dinosaur_hall"
-        }
-      }
+      "was": "Mr. Dunmore tells Ms. Okafor that the Silver Lark's case is empty.",
+      "value": "Mr. Dunmore tells Ms. Okafor that the Silver Lark's case is empty. Half an hour before, when she woke, she saw a faint little light glowing through the crack in the lid of the big dinosaur egg in the Dinosaur Hall."
     }
   ],
   "cites": [
     "okafor",
     "okafor_glow"
   ],
-  "what": "Ms. Okafor shares, whenever asked, the glow in the dinosaur egg: her gated clue okafor_glow, which points the child at the hidden spot before the empty torch peg or Oscar's lost torch is held.",
-  "fault": "knows-leaks-held-back"
+  "what": "A text entry of Ms. Okafor's account, told whenever asked, holds the glow in the dinosaur egg: her gated clue okafor_glow, which points the child at the hidden spot before the empty torch peg or Oscar's lost torch is held.",
+  "fault": "account-leaks-held-back"
 }

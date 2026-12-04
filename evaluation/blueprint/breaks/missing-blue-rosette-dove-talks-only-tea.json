@@ -7,86 +7,39 @@
       "at": [
         "characters",
         "dove",
-        "knows"
+        "account",
+        0,
+        "text"
       ],
-      "was": [
-        {
-          "fact": "Mrs. Dove has run the tea stall at the dog show for twenty years."
-        },
-        {
-          "fact": "Mrs. Dove bakes all the cakes for the tea stall herself and keeps them in the big cake tin on the counter.",
-          "points_at": {
-            "location": "tea_stall"
-          }
-        },
-        {
-          "fact": "Every year Mrs. Dove carries a pot of tea to the judges in the marquee.",
-          "points_at": {
-            "location": "marquee"
-          }
-        },
-        {
-          "fact": "Mr. Okafor washes the dogs in the dog-washing tent before the show.",
-          "points_at": {
-            "location": "washing_tent"
-          }
-        },
-        {
-          "fact": "Mr. Okafor has washed the show dogs for many years, and Mrs. Dove thinks he is the most patient man in Hollyfield.",
-          "points_at": {
-            "character": "okafor"
-          }
-        },
-        {
-          "fact": "Oliver is a bouncy village boy whose spaniel Pepper won the blue Best in Show rosette last year.",
-          "points_at": {
-            "character": "oliver"
-          }
-        },
-        {
-          "fact": "Tilly is a gentle, shy girl of seven who loves her little terrier Biscuit more than anything.",
-          "points_at": {
-            "character": "tilly"
-          }
-        },
-        {
-          "fact": "Mrs. Dove has been pouring tea at the tea stall since early this morning, and at ten to eleven she heard Mrs. Finch cry out that the rosette was gone."
-        }
+      "was": "Mrs. Dove sets up the tea stall, fills the tea urn and puts her cakes in the big cake tin on the counter.",
+      "value": "Mrs. Dove's favourite cake to bake is a lemon sponge with icing on top."
+    },
+    {
+      "at": [
+        "characters",
+        "dove",
+        "account",
+        4,
+        "text"
       ],
-      "value": [
-        {
-          "fact": "Mrs. Dove has run the tea stall at the dog show for twenty years."
-        },
-        {
-          "fact": "Mrs. Dove bakes all the cakes for the tea stall herself and keeps them in the big cake tin on the counter.",
-          "points_at": {
-            "location": "tea_stall"
-          }
-        },
-        {
-          "fact": "Every year Mrs. Dove carries a pot of tea to the judges in the marquee.",
-          "points_at": {
-            "location": "marquee"
-          }
-        },
-        {
-          "fact": "Mrs. Dove's favourite cake to bake is a lemon sponge with icing on top."
-        },
-        {
-          "fact": "Mrs. Dove keeps her tea urn polished until it shines."
-        },
-        {
-          "fact": "Mrs. Dove's tea stall sells cups of tea for ten pence and slices of cake for twenty pence.",
-          "points_at": {
-            "location": "tea_stall"
-          }
-        }
-      ]
+      "was": "Back at the tea stall, a long queue keeps Mrs. Dove pouring tea until twenty to eleven, and she does not look up at the marquee door. From the tea stall she cannot see inside the dog-washing tent.",
+      "value": "Mrs. Dove keeps her tea urn polished until it shines."
+    },
+    {
+      "at": [
+        "characters",
+        "dove",
+        "account",
+        5,
+        "text"
+      ],
+      "was": "Mrs. Dove hears Mrs. Finch cry out from the marquee that the blue rosette is gone.",
+      "value": "Mrs. Dove's tea stall sells cups of tea for ten pence and slices of cake for twenty pence."
     }
   ],
   "cites": [
     "dove"
   ],
-  "what": "Every one of Mrs. Dove's knows facts is about her tea and cakes: they say nothing of Oliver, Tilly or Mr. Okafor, or of what she did and heard this morning.",
+  "what": "Every text entry of Mrs. Dove's account is about her tea and cakes: beyond her clues she cannot say what she did this morning, that she never looked up at the marquee door or could see into the dog-washing tent, or when she heard the rosette was gone.",
   "fault": "thin-character"
 }

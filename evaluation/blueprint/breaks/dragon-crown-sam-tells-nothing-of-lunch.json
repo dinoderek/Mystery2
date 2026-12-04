@@ -1,0 +1,39 @@
+{
+  "id": "dragon-crown-sam-tells-nothing-of-lunch",
+  "case": "dragon-crown",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "sam",
+        "account"
+      ],
+      "was": [
+        {
+          "at": "Wednesday 12:00",
+          "clue": "sam_retracts"
+        },
+        {
+          "at": "12:05",
+          "text": "Sam settles on a beanbag in the comic corner of the library with his space-detective comic. From the library he cannot see the hall or the art room."
+        },
+        {
+          "at": "12:50",
+          "text": "Sam hears that the golden crown is missing and that people are blaming Nina."
+        }
+      ],
+      "value": [
+        {
+          "at": "Wednesday 12:00",
+          "clue": "sam_retracts"
+        }
+      ]
+    }
+  ],
+  "cites": [
+    "sam"
+  ],
+  "what": "Sam's account holds only his gated retraction: until it is out, he cannot say where he was at lunchtime, what he did there, what he could not see, or when he heard the crown was missing.",
+  "fault": "thin-character"
+}

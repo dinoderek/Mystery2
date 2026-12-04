@@ -11,22 +11,12 @@
       ],
       "was": "Tilly keeps standing in front of Biscuit's red dog bag and glancing down at it, as if to check it is still shut.",
       "value": "Tilly keeps twisting the end of Biscuit's lead round her fingers and looking down at the grass."
-    },
-    {
-      "at": [
-        "characters",
-        "tilly",
-        "demeanor",
-        "guarded"
-      ],
-      "was": "Quiet and polite, but she keeps standing in front of Biscuit's bag.",
-      "value": "Quiet and polite, but she keeps twisting Biscuit's lead and looking at the grass."
     }
   ],
   "cites": [
     "okafor_saw_blue",
     "tell_tilly_bag"
   ],
-  "what": "Neither Tilly's tell nor how she acts mentions Biscuit's red dog bag any more, so until Tilly confesses, nothing the player holds names the bag or leads a child to ask Mr. Okafor about Tilly and it.",
+  "what": "Tilly's tell no longer mentions Biscuit's red dog bag, so until Tilly confesses, nothing the player holds names the bag or leads a child to ask Mr. Okafor about Tilly and it.",
   "fault": "unled-question"
 }

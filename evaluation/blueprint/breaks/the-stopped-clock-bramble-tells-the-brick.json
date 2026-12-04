@@ -7,21 +7,12 @@
       "at": [
         "characters",
         "bramble",
-        "knows",
-        7
+        "account",
+        0,
+        "text"
       ],
-      "was": {
-        "fact": "Mayor Bramble came to the town square early this morning to hang bunting along the front of the library for the fair.",
-        "points_at": {
-          "location": "library"
-        }
-      },
-      "value": {
-        "fact": "Mayor Bramble came to the town square early this morning to hang bunting along the front of the library for the fair. At one minute past six, from her ladder, she saw Mr. Hobbs wedge the tower door open with a brick and walk off toward Okafor's Bakery.",
-        "points_at": {
-          "location": "library"
-        }
-      }
+      "was": "Mayor Bramble came to the square early to prepare for the fair.",
+      "value": "Mayor Bramble came to the square early to prepare for the fair. From her ladder, at one minute past six, she saw Mr. Hobbs wedge the tower door open with a brick and walk off toward Okafor's Bakery."
     }
   ],
   "cites": [
@@ -29,6 +20,6 @@
     "bramble_door_brick",
     "hobbs_never_left"
   ],
-  "what": "Mayor Bramble shares, whenever asked, that she saw Mr. Hobbs wedge the tower door and walk off at one minute past six: her asked clue bramble_door_brick, which gives away Mr. Hobbs's lie before it is taken back.",
-  "fault": "knows-leaks-held-back"
+  "what": "A text entry of Mayor Bramble's account, told whenever asked, says she saw Mr. Hobbs wedge the tower door and walk off at one minute past six: her asked clue bramble_door_brick, which gives away Mr. Hobbs's lie before it is taken back.",
+  "fault": "account-leaks-held-back"
 }

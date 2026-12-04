@@ -33,8 +33,10 @@ function narrate(raw) {
     return LOOK;
   }
   const role = payload.context?.role_name ?? "";
+  if (role === "graph_intent") return JSON.stringify({ input_understood: true, matched: [] });
+  const character = role.startsWith("talk") || (role === "graph_scene" && payload.context?.graph_talk_context != null);
   return JSON.stringify({
-    narration: role.startsWith("talk") ? '"Of course," comes the friendly reply. "Ask me whatever you like."' : LOOK,
+    narration: character ? '"Of course," comes the friendly reply. "Ask me whatever you like."' : LOOK,
     revealed_clue_ids: [],
     input_understood: true,
     ...(role.startsWith("graph_") ? { opened: [], answered: [] } : {}),

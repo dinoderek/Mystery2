@@ -8,6 +8,8 @@ export type AIRoleName =
   | "accusation_start"
   | "graph_talk"
   | "graph_search"
+  | "graph_intent"
+  | "graph_scene"
   // A line of the clue-graph accusation: the judge asks, doubts or rules.
   | "graph_judge"
   // The closing scene, won or lost.
@@ -18,7 +20,7 @@ export type AIRoleName =
   | "one_liner";
 
 // Every role has one prompt template, keyed by its name.
-export type AIPromptKey = AIRoleName;
+export type AIPromptKey = Exclude<AIRoleName, "graph_intent" | "graph_scene">;
 
 // A secret a talk line opened, and the held clues that opened it: none for a
 // line of questioning or a bluff the narrator judged enough.
@@ -262,6 +264,20 @@ const GraphTalkOutputSchema = roleObject({
   lies: output.input_understood ? output.lies : [],
 }));
 
+const ClueIntentOutputSchema = roleObject({
+  input_understood: z.boolean(),
+  matched: z.array(z.string().min(1)),
+  opened: openedSecrets,
+});
+export type ClueIntentOutput = z.output<typeof ClueIntentOutputSchema>;
+
+const ClueSceneOutputSchema = roleObject({
+  narration: narrationText(),
+  lore: loreEntries,
+  lies: talkLies,
+});
+export type ClueSceneOutput = z.output<typeof ClueSceneOutputSchema>;
+
 const TalkEndOutputSchema = roleObject({
   narration: narrationText(),
 });
@@ -335,6 +351,8 @@ const ROLE_OUTPUT_SCHEMAS = {
   accusation_start: AccusationStartOutputSchema,
   graph_talk: GraphTalkOutputSchema,
   graph_search: GraphSearchOutputSchema,
+  graph_intent: ClueIntentOutputSchema,
+  graph_scene: ClueSceneOutputSchema,
   graph_judge: GraphJudgeOutputSchema,
   graph_ending: GraphVerdictOutputSchema,
   graph_case_question: GraphVerdictOutputSchema,
@@ -376,6 +394,14 @@ export function roleOutputJsonSchema(role: AIRoleName): Record<string, unknown> 
   }) as Record<string, unknown>;
   const properties = schema.properties as Record<string, unknown>;
   return { ...schema, required: Object.keys(properties) };
+}
+
+export function parseClueIntentOutput(value: unknown): ClueIntentOutput {
+  return parseWithSchema("graph_intent", ClueIntentOutputSchema, value);
+}
+
+export function parseClueSceneOutput(value: unknown): ClueSceneOutput {
+  return parseWithSchema("graph_scene", ClueSceneOutputSchema, value);
 }
 
 export function parseGraphTalkOutput(value: unknown): GraphTalkOutput {

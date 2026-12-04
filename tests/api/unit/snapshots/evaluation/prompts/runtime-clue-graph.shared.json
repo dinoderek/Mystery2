@@ -48,7 +48,7 @@
         "player_input": "Where did you leave your wellies?",
         "search_query": null,
         "revealed_clue_ids": [],
-        "narration": "You take a slow look around. Nothing new catches your eye just yet.",
+        "narration": "\"Of course,\" comes the friendly reply. \"Ask me whatever you like.\"",
         "reading_age": 10,
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [

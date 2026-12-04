@@ -109,16 +109,11 @@ is false; such a route draws on it or its retraction.
 Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns without story checks. Each turn that counts saves its event in
 `payload.clue_graph`; all else derives from it.
 
-- **Talk** (`graph_talk`): the narrator gets `talkState` (secrets not out,
-  held clues), the account, wants, common knowledge and first-meeting
-  appearance. It reports what it `answered`, and each secret `opened` with
-  the held clues `cited` ([checked](ai-runtime.md#earned-not-free)); one
-  ahead of its `after` chain brings the chain out. A report refused or not
-  offered fails the turn, unsaved; one already held, or a tell seen with what
-  came out, is dropped; gibberish records nothing.
-- **Search** (`graph_search`) gives one clue. The engine names the spot from
-  the words, else the narrator picks a visible spot's clue, the room's, or
-  none ([hidden spots](ai-runtime.md#what-each-role-sees)).
+- **Talk**: an interpretation matches free text to topics and uses of evidence.
+  The engine checks cited evidence and decides what comes out before narration. A secret opened ahead of its chain brings the chain out. Greetings need no interpretation. Gibberish records nothing.
+- **Search** gives one clue. The engine resolves named targets directly and
+  uses interpretation for ambiguous ones. A hidden spot stays out of view
+  until its pointer is held. The narrator receives only the decided find.
 - **Notebook lines** come from the case facts, with the speaker for a statement
   and any search spots the clue names. Each new clue gets a line in the event's `notebook`. Saved lines keep their wording.
 - **Notebook**: every held clue, with kind and whether taken back, then the

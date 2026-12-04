@@ -64,7 +64,7 @@ levels above target, default 2), `readingAge` (`flesch`, `age_appropriate_turn`)
 stops the run before any replay.
 
 **Cost:** calls are cases × narrators × samples × (model judges + 1 for a model
-narrator, 2 for an accusation); `flesch` and `expect` cost nothing. A run's
+narrator, 2 for interpretation then narration); `flesch` and `expect` cost nothing. A run's
 first call per judge system prompt finishes before the others with it start,
 filling the CLI's one-hour cache; later calls read it.
 

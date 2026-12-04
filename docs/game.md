@@ -8,7 +8,7 @@ contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
 
 - **The investigator** is the child, typing commands.
 - **The narrator** is the AI: it describes, speaks as each character,
-  judges what searches and questions earn, never contradicting the blueprint.
+  describes the results decided by the engine from the case.
 - **The blueprint** is the case: who did what, why, and where the clues are
   ([clue graph](clue-graph.md)).
 - **The action count** (below) is shown and limits nothing;

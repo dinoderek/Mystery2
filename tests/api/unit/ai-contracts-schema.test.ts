@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   type AIRoleName,
   parseAccusationStartOutput,
+  parseClueIntentOutput,
+  parseClueSceneOutput,
   parseGraphJudgeOutput,
   parseGraphCaseQuestionOutput,
   parseGraphEndingOutput,
@@ -44,6 +46,16 @@ const MINIMAL_OUTPUTS: Record<
     fields: ["narration", "revealed_clue_id", "costs_turn", "input_understood", "lore"],
     sample: { narration: "Dust.", revealed_clue_id: null, costs_turn: true, input_understood: true, lore: [] },
     parse: parseGraphSearchOutput,
+  },
+  graph_intent: {
+    fields: ["input_understood", "matched", "opened"],
+    sample: { input_understood: true, matched: [], opened: [] },
+    parse: parseClueIntentOutput,
+  },
+  graph_scene: {
+    fields: ["narration", "lore", "lies"],
+    sample: { narration: "Hello.", lore: [], lies: [] },
+    parse: parseClueSceneOutput,
   },
   graph_judge: {
     fields: ["accused_character_id", "cited_clue_ids", "move", "ruling", "hole", "narration"],

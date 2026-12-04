@@ -30,8 +30,14 @@ const fs = require("fs");
 const replies = JSON.parse(process.env.EXPECT_STUB_REPLIES);
 const file = process.env.EXPECT_STUB_COUNTER;
 const n = fs.existsSync(file) ? Number(fs.readFileSync(file, "utf8")) : 0;
-fs.writeFileSync(file, String(n + 1));
-process.stdout.write(JSON.stringify(replies[n % replies.length]));
+const reply = replies[n % replies.length];
+const raw = fs.readFileSync(process.argv[2], "utf8");
+if (raw.startsWith("{") && JSON.parse(raw).context?.role_name === "graph_intent") {
+  process.stdout.write(JSON.stringify({ input_understood: true, matched: reply.revealed_clue_id ? [reply.revealed_clue_id] : [] }));
+} else {
+  fs.writeFileSync(file, String(n + 1));
+  process.stdout.write(JSON.stringify(reply));
+}
 `;
 
 interface Ran {
@@ -92,7 +98,7 @@ function searchOnly(extra: Record<string, unknown> = {}): string {
     reading_age: 10,
     group: "should-reveal",
     given: { mode: "explore", location_id: "loc-kitchen", action_count: 8, history: [] },
-    action: { type: "search", search_query: "the pantry shelf" },
+    action: { type: "search", search_query: "the snacks" },
     expect: { revealed_clue_id: "clue_jar" },
     ...extra,
   }));
@@ -332,7 +338,7 @@ describe("baseline save and compare", () => {
   /** Two search cases in one run, each in its own group. */
   const pair = () => [
     searchOnly(),
-    searchOnly({ id: "search-bare", group: "should-give", action: { type: "search" }, expect: { revealed_clue_id: "clue_crumbs" } }),
+    searchOnly({ id: "search-bare", group: "should-give", action: { type: "search", search_query: "the floor for snacks" }, expect: { revealed_clue_id: "clue_crumbs" } }),
   ];
 
   it("stores a run's summary and compares a later run against it per case and per group", async () => {

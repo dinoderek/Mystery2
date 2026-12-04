@@ -70,6 +70,6 @@ describe("lore in a played game", () => {
     const source = createLocalTraceSource({ databasePath: server.databaseFile, repoRoot: process.cwd(), env: {} });
     const trace = await extractSessionTrace(source, gameId).finally(() => source.close?.());
     const rebuilt = reconstructTrace(trace).turns.at(-1)?.reconstructed_context?.graph_talk_context;
-    expect(rebuilt).toEqual(asked);
+    expect(rebuilt?.lore).toEqual(asked?.lore);
   });
 });

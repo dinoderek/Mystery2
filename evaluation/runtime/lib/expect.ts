@@ -222,7 +222,7 @@ export function outputSays(turn: StoredTurn): Said {
     return { revealed: output.revealed_clue_id ? [output.revealed_clue_id] : [], used: [], understood: output.input_understood, ...savedLines };
   }
   // A talk reply lists the secrets it opened and the questions it answered.
-  if (role === "graph_talk" && "opened" in output) {
+  if (role === "graph_talk" && "answered" in output) {
     const opened = output.opened.map((secret) => secret.id);
     return { revealed: [...opened, ...output.answered], used: [], understood: output.input_understood, ...savedLines };
   }

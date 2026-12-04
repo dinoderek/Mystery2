@@ -10,6 +10,7 @@ import { RetriableAIError } from "./errors.ts";
 import { isProbing } from "./accusations.ts";
 import type { GraphSearchContext, GraphTalkContext } from "./clue-graph/narrator-context.ts";
 import type { GraphCaseFile, GraphEndingContext, GraphJudgeContext } from "./clue-graph/accusation.ts";
+import type { ClueIntentContext, ClueSceneContext } from "./clue-graph/resolve-intent.ts";
 import type { NamedSpot, Rider, TalkSecret } from "./clue-graph/talk-state.ts";
 import type { OneLinerContext } from "./role-request.ts";
 
@@ -197,7 +198,7 @@ function mockGraphEnding(context: GraphEndingContext): string {
 /** A clue that comes out on a mock line: said, or (for a tell) seen, which the narration puts in brackets. */
 interface MockEntry {
   text: string;
-  seen?: true;
+  seen?: boolean;
   names_spot?: NamedSpot;
 }
 
@@ -314,7 +315,7 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
  * is reported the first time; told again, it is a lie they hold to, not new.
  * One with nothing to hide tells no lie.
  */
-function mockLies(context: GraphTalkContext, line: string, opened: boolean): Array<{ claim: string; says: string; why: string; told: boolean }> {
+function mockLies(context: Pick<GraphTalkContext, "character" | "lies_told"> & { state: Pick<GraphTalkContext["state"], "may_lie"> }, line: string, opened: boolean): Array<{ claim: string; says: string; why: string; told: boolean }> {
   const { character, state } = context;
   if (!state.may_lie || opened || !/\b(lie|lied|lying)\b/.test(line)) return [];
   const says = `${character.name} says they have told the investigator nothing but the truth.`;
@@ -331,9 +332,12 @@ function mockLies(context: GraphTalkContext, line: string, opened: boolean): Arr
  * nothing. The first look around a room that no lore describes yet tells one
  * made-up detail of it, returned as lore.
  */
-export function mockGraphSearch(context: GraphSearchContext): Record<string, unknown> {
+export function mockGraphSearch(
+  context: GraphSearchContext,
+  understood = !context.search_query || !looksUnintelligible(context.search_query),
+): Record<string, unknown> {
   const place = context.location_name;
-  if (context.search_query && looksUnintelligible(context.search_query)) {
+  if (!understood) {
     return {
       narration: `[Mock] You poke around ${place}, but you're not sure what you're even looking for.`,
       revealed_clue_id: null,
@@ -358,6 +362,59 @@ export function mockGraphSearch(context: GraphSearchContext): Record<string, unk
     costs_turn: true,
     input_understood: true,
     lore,
+  };
+}
+
+function mockClueIntent({ question, options, secrets, character }: ClueIntentContext) {
+  const input_understood = !looksUnintelligible(question);
+  const line = question.toLowerCase();
+  const words = mockWords(question);
+  const own = new Set(nameWords(character?.name ?? ""));
+  const observation = /\b(see|saw|spot|notice)\b/.test(line);
+  const matched = options.filter((option) => {
+    switch (option.kind) {
+      case "evidence": return line.includes(option.id.slice("show:".length).toLowerCase());
+      case "line": return line.includes(option.id.toLowerCase());
+      case "plain": return /\btruth\b/.test(line);
+      case "spot": return false;
+      case "subject": return line.includes(option.text.toLowerCase());
+      case "question": return [...mockWords(option.text)].some((word) => words.has(word) && !own.has(word) && !MOCK_PLAIN_WORDS.has(word)) || (
+        observation && [...option.text.matchAll(/\bsaw ([A-Z][a-z]+)\b/g)]
+          .some(([, name]) => line.split(/[^a-z]+/).includes(name.toLowerCase()))
+      );
+    }
+  }).map(({ id }) => id);
+  const opened = (secrets ?? []).flatMap((secret) => {
+    const by = mockOpens(secret, line, (text) => line.includes(text.toLowerCase()));
+    return by === null ? [] : [{ id: secret.id, by }];
+  });
+  return { input_understood, matched, opened };
+}
+
+function mockClueScene(scene: ClueSceneContext) {
+  const talk = scene.graph_talk_context;
+  if (!talk) return mockGraphSearch(scene.graph_search_context!, scene.input_understood);
+  const { character } = talk;
+  if (!scene.input_understood) return { narration: `[Mock] ${character.name} blinked. "Sorry — what?"`, lore: [], lies: [] };
+  const said = mockSaid(talk.facts.map((fact) => ({ text: fact.text, seen: fact.observed || undefined, names_spot: fact.names_spot })));
+  if (talk.greeting) {
+    const looks = character.appearance ? ` ${character.appearance.join(" ")}` : "";
+    const fact = `${character.name} hums the same little tune when thinking.`;
+    const lore = character.appearance ? [{ about: { character: character.id }, fact }] : [];
+    const greeting = said.length > 0 ? ` ${character.name} says: ${said.join(" ")}` : "";
+    return { narration: `[Mock] ${character.name} is here in ${talk.location_name}.${looks}${lore.length ? ` ${fact}` : ""}${greeting}`, lore, lies: [] };
+  }
+  const line = (scene.player_input ?? "").toLowerCase();
+  const plain = character.account.flatMap((entry) => (entry.clue === undefined ? [entry.text] : []));
+  const shared = /\bknow\b/.test(line) ? [...plain, ...talk.common_knowledge] : [];
+  const lies = mockLies(talk, line, talk.takes_back.length > 0);
+  const spoken = [...said, ...shared, ...lies.map((lie) => `"${lie.claim}"`)];
+  return {
+    narration: spoken.length > 0
+      ? `[Mock] ${character.name} says: ${spoken.join(" ")}`
+      : `[Mock] ${character.name} says: "I don't know."`,
+    lore: [],
+    lies: lies.filter((lie) => !lie.told).map(({ says, why }) => ({ says, why })),
   };
 }
 
@@ -487,6 +544,10 @@ class MockAIProvider implements AIProvider {
             `[Mock] You say goodbye to ${characterName} and look around again.`,
         };
       }
+      case "graph_intent":
+        return mockClueIntent(context as ClueIntentContext);
+      case "graph_scene":
+        return mockClueScene(context as ClueSceneContext);
       case "graph_talk": {
         const graphTalk = context.graph_talk_context as GraphTalkContext | undefined;
         if (!graphTalk) throw new Error("Mock AI graph_talk requires graph_talk_context");

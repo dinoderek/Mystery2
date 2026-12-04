@@ -19,10 +19,11 @@ messages byte for byte (`tests/api/unit/narrator-messages.test.ts`).
 
 ## Roles
 
-The roles and their output contracts are `ai-contracts.ts`. `graph_talk` plays
-a greeting and every line of a conversation, and `graph_search` a search.
-The engine writes their notebook lines from case facts.
-`graph_judge` answers each line of an accusation and rules on it; `graph_ending`
+The output contracts are in `ai-contracts.ts`. `graph_intent` matches a
+question or ambiguous search to options and reports secrets earned with evidence or questioning. The engine applies the
+graph rules and gives `graph_scene` only the facts it can narrate. Greetings
+and searches with known targets go directly to the scene.
+`graph_judge` answers each line of an accusation and rules on it. `graph_ending`
 tells the closing scene, `graph_case_question` answers questions after a win
 ([accusation](clue-graph.md#accusation)). `accusation_start` opens the scene,
 and `talk_end` closes a conversation, moving nobody; `gm_fabrication`
@@ -92,12 +93,9 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
   the model says where speech ends, and a quote closed at the end would give
   the character the narrator's beat.
 - The backend re-checks every reported clue against what the state offered
-  (`turn/resolve-clue-graph.ts`): a report not offered, a secret on clues not
-  held, narration using too few of a
-  clue's fact words to have said it (`clue-graph/spoken.ts`), or a lie from a
-  character with nothing to hide, fail the turn before anything is saved.
-- When the model reports `input_understood: false` (gibberish), the parser
-  empties what the turn earned; nothing is counted.
+  (`turn/resolve-clue-graph.ts`): an unavailable option fails before narration.
+  Narration missing a clue (`clue-graph/spoken.ts`) or a lie from a character with nothing to hide fails before saving.
+- Unintelligible input releases no clues and costs no turn.
 - Rules that span fields are the parser's, never asked of the model.
 
 ## Clue discovery

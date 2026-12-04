@@ -96,10 +96,11 @@ describe("judge turn over a case set", () => {
         ["flesch", "mechanical", "pass"],
         ["age_appropriate_turn", "judge", "pass"],
       ]);
-      // The narrator's call is the subject's production; a judge's call is its own.
-      expect(result.production?.calls.map((call) => call.binding)).toEqual(["narrator-stub"]);
-      expect(result.verdicts[1].call?.binding).toBe("judge-stub");
       const turn = JSON.parse(fs.readFileSync(path.join(dir, "turn.json"), "utf8"));
+      // A question has interpretation and narration; a greeting has only narration.
+      const production = turn.action.type === "ask" ? ["narrator-stub", "narrator-stub"] : ["narrator-stub"];
+      expect(result.production?.calls.map((call) => call.binding)).toEqual(production);
+      expect(result.verdicts[1].call?.binding).toBe("judge-stub");
       expect(turn).toMatchObject({ narrator: "narrator-stub", reading_age: 10 });
       expect(turn.response.narration_text.length).toBeGreaterThan(0);
     }

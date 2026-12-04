@@ -113,10 +113,12 @@ describe("judge turn through a throwaway server", () => {
     for (const subject of subjects) {
       const result = await readResult(path.join(outputRoot, day, run, subject, "result.json"));
       expect(result.summary.passed).toBe(true);
-      // The narrator's call, which the game logged: on the mock it reports no usage, and is told apart by its binding.
-      expect(result.production?.calls).toHaveLength(1);
-      expect(result.production?.calls[0]).toMatchObject({ binding: "server", model: expect.stringMatching(/^mock/), cost_usd: null, tokens: null, attempts: [{ outcome: "ok" }] });
-      expect(result.production?.calls[0].duration_ms).toBeGreaterThanOrEqual(0);
+      // The server logs interpretation and narration for the question, and narration for the greeting.
+      expect(result.production?.calls).toHaveLength(subject.startsWith("ask-") ? 2 : 1);
+      for (const call of result.production?.calls ?? []) {
+        expect(call).toMatchObject({ binding: "server", model: expect.stringMatching(/^mock/), cost_usd: null, tokens: null, attempts: [{ outcome: "ok" }] });
+        expect(call.duration_ms).toBeGreaterThanOrEqual(0);
+      }
       const turn = JSON.parse(fs.readFileSync(path.join(outputRoot, day, run, subject, "turn.json"), "utf8"));
       expect(turn).toMatchObject({ narrator: "server", model: "mock" });
       expect(turn.response.narration_text.length).toBeGreaterThan(0);

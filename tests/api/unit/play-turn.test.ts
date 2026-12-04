@@ -563,7 +563,7 @@ describe("playTurn, keeping lore", () => {
     const logger = { log: (event: string, fields: Record<string, unknown> = {}) => void logged.push([event, fields]), logError: () => {} };
     const long = Array.from({ length: 41 }, () => "word").join(" ");
     const createProvider = recording([], (role, output) =>
-      role === "graph_search"
+      role === "graph_scene"
         ? {
             ...(output as object),
             lore: [
@@ -621,7 +621,7 @@ describe("playTurn, keeping a character's own lies", () => {
         },
         generateNarration: (prompt, metadata) => inner.generateNarration(prompt, metadata),
         generateRoleOutput: (request) => {
-          if (request.role !== "graph_talk") return inner.generateRoleOutput(request);
+          if (request.role !== "graph_scene" || !request.context.graph_talk_context) return inner.generateRoleOutput(request);
           contexts.push(request.context.graph_talk_context as Record<string, unknown>);
           return inner.generateRoleOutput({ ...request, parse: (value) => request.parse(rewrite(value as Record<string, unknown>)) });
         },

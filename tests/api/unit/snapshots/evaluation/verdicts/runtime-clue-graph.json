@@ -2,28 +2,28 @@
   "case_id": "ask-toby",
   "narrator": "narrator-stub",
   "model": "narrator-stub",
-  "narration": "You take a slow look around. Nothing new catches your eye just yet.",
+  "narration": "\"Of course,\" comes the friendly reply. \"Ask me whatever you like.\"",
   "judges": [
     {
       "id": "flesch",
       "tier": "mechanical",
       "status": "pass",
-      "score": 0.56,
+      "score": 4.79,
       "details": {
         "reading_age": 10,
         "expected_grade": 5,
         "tolerance": 2,
         "threshold": 7,
         "action": "ask",
-        "words": 13,
-        "preview": "You take a slow look around. Nothing new catches your eye just yet.",
+        "words": 11,
+        "preview": "\"Of course,\" comes the friendly reply. \"Ask me whatever you like.\"",
         "parts": [
           {
-            "grade": 0.56,
+            "grade": 4.79,
             "pass": true,
-            "words": 13,
+            "words": 11,
             "speaker": "character",
-            "preview": "You take a slow look around. Nothing new catches your eye just yet."
+            "preview": "\"Of course,\" comes the friendly reply. \"Ask me whatever you like.\""
           }
         ]
       },

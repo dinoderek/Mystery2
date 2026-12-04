@@ -43,7 +43,12 @@ node -e '
   // Character roles speak in first person; every other role is the narrator
   // talking to "you". role_name comes from the context the harness built.
   const roleName = isRoleOutput ? (JSON.parse(raw).context?.role_name ?? "") : "";
-  const isCharacterRole = roleName.startsWith("talk");
+  if (roleName === "graph_intent") {
+    process.stdout.write(JSON.stringify({ input_understood: true, matched: [] }));
+    process.exit(0);
+  }
+  const isCharacterRole = roleName.startsWith("talk") ||
+    (roleName === "graph_scene" && JSON.parse(raw).context?.graph_talk_context != null);
 
   process.stdout.write(
     isRoleOutput

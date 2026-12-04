@@ -18,10 +18,12 @@
 
 import { runModel } from "../../core/runner.ts";
 import { judgeLineParser, type JudgedLine } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
+import { buildRoleMessages } from "../../../packages/game-engine/src/role-request.ts";
 import type { AIContext } from "../../../packages/game-engine/src/ai-context.ts";
 import { notebookLine } from "../../../packages/game-engine/src/clue-graph/notebook-view.ts";
-import { ridersOf } from "../../../packages/game-engine/src/clue-graph/play.ts";
-import { roleOutputJsonSchema, parseRoleOutput, parseGraphEndingOutput, type GraphTalkOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
+import { playOf } from "../../../packages/game-engine/src/clue-graph/history.ts";
+import { buildClueScene, clueIntent, CLUE_INTENT_PROMPT, invalidIntent } from "../../../packages/game-engine/src/clue-graph/resolve-intent.ts";
+import { roleOutputJsonSchema, parseRoleOutput, parseGraphEndingOutput, parseClueIntentOutput, parseClueSceneOutput, type ClueIntentOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import type { ResolvedBinding } from "../../core/config.ts";
 import type { ModelCall } from "../../core/result.ts";
 import type {
@@ -92,32 +94,66 @@ export function modelLabel(binding: ResolvedBinding): string {
   return `${binding.name}${binding.model ? `:${binding.model}` : ""}`;
 }
 
-/**
- * Give CLI judges the case's notebook lines and automatic reveals. The reply's
- * reported IDs are still graded separately, including inadmissible ones.
- */
-function replayNotebook(
-  graph: BlueprintLike["clue_graph"],
-  context: unknown,
-  output: Record<string, unknown>,
-): Array<{ id: string; line: string }> {
-  if (output.input_understood !== true) return [];
-  const { graph_talk_context: talk, graph_search_context: search } = (context ?? {}) as AIContext;
-  if (talk) {
-    const { opened, answered } = output as unknown as GraphTalkOutput;
-    const { state } = talk;
-    const reported = new Set([...opened.map(({ id }) => id), ...answered]);
-    const secrets = state.secrets.filter(({ id }) => reported.has(id)).flatMap((secret) => [...secret.brings_out, secret]);
-    const offered = [...secrets, ...state.answers_if_asked.filter(({ id }) => reported.has(id)), ...state.shows_when.filter(({ id }) => reported.has(id))];
-    const ids = [...state.says_first, ...offered].map((entry) => entry.id);
-    const revealed = new Set(ids.flatMap((id) => [id, ...ridersOf(graph, id)]));
-    return [...revealed].map((id) => ({ id, line: notebookLine(graph, id) }));
+async function callClueRole<T>(
+  { testCase, binding, logDir }: CliReplayRequest,
+  { role, prompt, context }: { role: "graph_intent" | "graph_scene"; prompt: string; context: Record<string, unknown> },
+  parse: (value: unknown) => T,
+) {
+  const { system, user } = buildRoleMessages({ role, prompt, context });
+  return runModel({
+    binding, logDir,
+    step: `narrate-${testCase.id}-${role === "graph_scene" ? testCase.action.type : "intent"}`,
+    systemPrompt: system,
+    userMessage: user,
+    env: { EVAL_OUTPUT_FORMAT: "json" },
+    answerSchema: roleOutputJsonSchema(role),
+    output: "json",
+    parse: (answer) => parse(JSON.parse(answer)),
+  });
+}
+
+async function replayClueScene(replay: CliReplayRequest, context: AIContext, role: "graph_talk" | "graph_search"): Promise<Collected> {
+  const { testCase, blueprint, binding } = replay;
+  const graph = blueprint.clue_graph;
+  const history = normalizeHistory(testCase.given.history);
+  const play = playOf(graph, history);
+  // An isolated runtime case can provide the position directly in "given".
+  play.at = context.location_id ?? play.at;
+  if (testCase.action.type === "ask") play.talking = context.character_id;
+  const pending = clueIntent(context, history);
+  const calls: ModelCall[] = [];
+  let intent: ClueIntentOutput = { input_understood: true, matched: [], opened: [] };
+  if (pending) {
+    const result = await callClueRole(replay, { role: "graph_intent", prompt: CLUE_INTENT_PROMPT, context: pending }, parseClueIntentOutput);
+    calls.push(result.call);
+    if (!result.ok) failedCall(`clue intent failed: ${result.error}`, calls);
+    intent = result.value;
+    if (invalidIntent(pending, intent)) throw new NarratorReplayError("Clue intent matched unavailable options", calls, "parser");
   }
-  const id = output.revealed_clue_id;
-  if (!search || typeof id !== "string") return [];
-  const outcome = search.outcome;
-  const offered = outcome.kind === "known" ? outcome.finds?.id === id : outcome.candidates.some((entry) => entry.clue.id === id);
-  return offered ? [{ id, line: notebookLine(graph, id) }] : [];
+  const scene = buildClueScene(graph, play, context, intent, testCase.reading_age);
+  if (scene.rejected.length > 0) throw new NarratorReplayError("The clue graph refused the reported reveals", calls, "parser");
+  const result = await callClueRole(replay, scene.request, parseClueSceneOutput);
+  calls.push(result.call);
+  if (!result.ok) failedCall(`clue scene failed: ${result.error}`, calls);
+  const speaker = getAction(testCase.action.type).speaker(testCase.given, testCase.action, blueprint);
+  const line = scene.event?.type === "line" ? scene.event : null;
+  const raw = {
+    ...result.value,
+    input_understood: intent.input_understood,
+    ...(role === "graph_talk"
+      ? { opened: line?.opened?.map((id) => ({ id, by: line.cited?.[id] ?? [] })) ?? [], answered: [...(line?.asked ?? []), ...(line?.seen ?? [])] }
+      : { revealed_clue_id: scene.revealed[0] ?? null, costs_turn: intent.input_understood }),
+    notebook: scene.revealed.map((id) => ({ id, line: notebookLine(graph, id) })),
+  };
+  const response = makeResponse({
+    action: testCase.action.type,
+    request: { ...testCase.action },
+    parts: [{ text: result.value.narration, speaker }],
+    prompt: scene.request.prompt,
+    raw,
+    outputRole: role,
+  });
+  return { response, model: modelLabel(binding), calls };
 }
 
 export async function replayThroughNarrator(replay: CliReplayRequest): Promise<Collected> {
@@ -126,6 +162,9 @@ export async function replayThroughNarrator(replay: CliReplayRequest): Promise<C
   if (testCase.action.type === "accuse" && testCase.action.player_reasoning?.trim()) return replayGraphAccusation(replay);
   const action = getAction(testCase.action.type);
   const { request, narration } = await composeRequest(testCase, blueprint);
+  if (request.role === "graph_talk" || request.role === "graph_search") {
+    return replayClueScene(replay, request.context as AIContext, request.role);
+  }
 
   const result = await runModel({
     binding,
@@ -142,12 +181,7 @@ export async function replayThroughNarrator(replay: CliReplayRequest): Promise<C
     parse: narration ? (answer) => {
       if (!answer.trim()) throw new Error("Narrator returned empty prose");
       return { narration: answer.trim() };
-    } : (answer) => {
-      const value = JSON.parse(answer);
-      // The live greeting always counts as understood, before its normal parser.
-      const greeting = request.role === "graph_talk" && testCase.action.type === "talk";
-      return parseRoleOutput(request.role!, greeting && typeof value === "object" && value !== null ? { ...value, input_understood: true } : value);
-    },
+    } : (answer) => parseRoleOutput(request.role!, JSON.parse(answer)),
   });
   if (!result.ok) failedCall(`narrator ${testCase.action.type} failed: ${result.error}`, [result.call]);
 
@@ -156,14 +190,13 @@ export async function replayThroughNarrator(replay: CliReplayRequest): Promise<C
   const roleOutput = result.value as Record<string, unknown>;
   const text = typeof roleOutput.narration === "string" ? roleOutput.narration : "";
   const speaker = action.speaker(testCase.given, testCase.action, blueprint);
-  const notebook = replayNotebook(blueprint.clue_graph, request.context, roleOutput);
 
   const response = makeResponse({
     action: testCase.action.type,
     request: { ...testCase.action },
     parts: text ? [{ text, speaker }] : [],
     prompt: request.prompt,
-    raw: notebook.length > 0 ? { ...roleOutput, notebook } : roleOutput,
+    raw: roleOutput,
     outputRole: request.role ?? undefined,
   });
   return { response, model: modelLabel(binding), calls: [result.call] };

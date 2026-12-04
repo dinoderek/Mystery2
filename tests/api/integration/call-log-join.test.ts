@@ -29,6 +29,7 @@ afterAll(async () => {
 interface LoggedCall {
   game_id: string;
   endpoint: string;
+  role: string;
   request_id: string;
   latency_ms: unknown;
 }
@@ -67,7 +68,9 @@ describe("the call log and the events", () => {
     expect(events.map((event) => event.event_type)).toEqual(["start", "search", "move"]);
     for (const event of events) expect(event.request_id).toEqual(expect.any(String));
     expect(new Set(events.map((event) => event.request_id)).size).toBe(events.length);
-    expect(calls.map((call) => call.request_id)).toEqual(events.map((event) => event.request_id));
+    expect([...new Set(calls.map((call) => call.request_id))]).toEqual(events.map((event) => event.request_id));
+    expect(calls.filter((call) => call.request_id === events[1].request_id).map((call) => call.role))
+      .toEqual(["graph_intent", "graph_scene"]);
 
     for (const call of calls) expect(typeof call.latency_ms).toBe("number");
   });

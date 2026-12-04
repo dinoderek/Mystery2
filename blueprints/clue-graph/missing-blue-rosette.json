@@ -44,6 +44,16 @@
     ],
     "motive": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back."
   },
+  "common_knowledge": [
+    "Today is the Hollyfield village dog show on the village green, with the marquee, the dog-washing tent and the tea stall.",
+    "Mrs. Finch is the judge. She looks at every dog closely, keeps her choice for Best in Show to herself, and gives out the prizes in the marquee at eleven o'clock.",
+    "In the marquee the judges' table stands at the far end, and the prize table beside it holds the red, yellow and green rosettes.",
+    "Every dog must be clean and dry before it goes into the marquee to be judged.",
+    "Mr. Okafor is the kind, calm man who washes the show dogs in the dog-washing tent every year.",
+    "Mrs. Dove has run the tea stall at the dog show for twenty years. She bakes all its cakes herself and every year carries the judges a pot of tea.",
+    "Oliver is a bouncy nine-year-old from the village. His brown and white spaniel Pepper won the blue Best in Show rosette at last year's show.",
+    "Tilly is a shy girl of seven from the village. Her dog Biscuit is a scruffy little terrier with one ear that flops down."
+  ],
   "locations": {
     "marquee": {
       "name": "The Marquee",
@@ -109,7 +119,29 @@
       "location": "marquee",
       "role": "suspect",
       "sex": "male",
-      "personality": "Bouncy, proud of his spaniel Pepper and very fond of cake. When he is worried about being told off he talks fast and changes the subject.",
+      "personality": "Bouncy and chatty, proud of his spaniel Pepper and very fond of cake. He can boast about Pepper, be generous to anyone who is kind to him, and sulk when he feels picked on. When he is worried about being told off he talks fast, laughs too loudly or changes the subject, but he cannot keep it up for long and is relieved once he owns up.",
+      "account": [
+        {
+          "at": "09:15",
+          "text": "Mr. Okafor washes Pepper in the dog-washing tent, and she stands very nicely in the tub. Oliver does not stay in the tent after her bath."
+        },
+        {
+          "at": "09:30",
+          "text": "Oliver walks Pepper round the green on her lead, showing off her clean, shiny coat."
+        },
+        {
+          "at": "10:10",
+          "clue": "oliver_admits_bun"
+        },
+        {
+          "at": "10:50",
+          "text": "Oliver hears Mrs. Finch cry out that the blue rosette is gone. He did not see who took it, and soon people are whispering about him."
+        }
+      ],
+      "wants": {
+        "want": "For the rosette to be found before the prizes, so Pepper still has her chance.",
+        "fear": "Being told off for eating one of the judges' currant buns, and being blamed for the rosette."
+      },
       "demeanor": {
         "guarded": "Cheerful on the outside but jumpy, brushing at his jumper and talking about Pepper instead of the morning.",
         "shaken": "Red in the face and sorry, mumbling about the bun.",
@@ -180,7 +212,37 @@
       "location": "tea_stall",
       "role": "witness",
       "sex": "female",
-      "personality": "Warm, chatty and busy, always pouring tea. She notices who comes and goes from the marquee door, but she is fair and does not like gossip.",
+      "personality": "Warm, chatty and busy, always pouring tea. She is motherly with children, brisk with a long queue and firm with anyone who gossips or is unkind. She keeps an eye on who comes and goes when she has a moment, says only what she saw herself, and is fair even to a boy who has been cheeky.",
+      "account": [
+        {
+          "at": "08:00",
+          "text": "Mrs. Dove sets up the tea stall, fills the tea urn and puts her cakes in the big cake tin on the counter."
+        },
+        {
+          "at": "10:15",
+          "clue": "dove_saw_oliver"
+        },
+        {
+          "at": "10:15",
+          "clue": "dove_oliver_helped"
+        },
+        {
+          "at": "10:25",
+          "clue": "dove_rosette_at_tea"
+        },
+        {
+          "at": "10:28",
+          "text": "Back at the tea stall, a long queue keeps Mrs. Dove pouring tea until twenty to eleven, and she does not look up at the marquee door. From the tea stall she cannot see inside the dog-washing tent."
+        },
+        {
+          "at": "10:50",
+          "text": "Mrs. Dove hears Mrs. Finch cry out from the marquee that the blue rosette is gone."
+        }
+      ],
+      "wants": {
+        "want": "To keep the tea flowing and see the rosette found, so the prizes can go ahead at eleven.",
+        "fear": "That gossip will blame a child for something they did not do."
+      },
       "demeanor": {
         "open": "Friendly and talkative, wiping her hands on her apron as she answers."
       },
@@ -243,7 +305,41 @@
       "location": "washing_tent",
       "role": "witness",
       "sex": "male",
-      "personality": "Calm, kind and patient with every dog. He answers carefully and only says what he saw himself.",
+      "personality": "Calm, kind and patient with every dog, and slow to judge people too. He likes a quiet chat while he works and can be gently funny, but he turns careful and thoughtful when something serious is asked. He says what he saw himself, no more and no less, and is honest about what he did not see.",
+      "account": [
+        {
+          "at": "09:00",
+          "text": "Mr. Okafor opens the dog-washing tent and fills the three big wash tubs."
+        },
+        {
+          "at": "09:00",
+          "clue": "okafor_washed_dogs"
+        },
+        {
+          "at": "09:15",
+          "text": "Mr. Okafor washes Oliver's spaniel Pepper, who stands very nicely in the tub."
+        },
+        {
+          "at": "10:20",
+          "clue": "okafor_biscuit_mud"
+        },
+        {
+          "at": "10:25",
+          "text": "Mr. Okafor scrubs a big sheepdog in the far tub, which takes a long time because it has so much fur. He works with his back to the tent door, so he does not see who comes and goes until he turns round to call Biscuit."
+        },
+        {
+          "at": "10:42",
+          "clue": "okafor_saw_blue"
+        },
+        {
+          "at": "10:50",
+          "text": "Mr. Okafor is still in the dog-washing tent, which he has not left all morning, when the news comes that the blue rosette is gone."
+        }
+      ],
+      "wants": {
+        "want": "To get every dog washed and see the show go off happily.",
+        "fear": "Getting a child into trouble by saying more than he really saw."
+      },
       "demeanor": {
         "open": "Easygoing and soapy, happy to chat while he rinses a tub."
       },
@@ -306,7 +402,33 @@
       "location": "washing_tent",
       "role": "culprit",
       "sex": "female",
-      "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. She is a poor liar: when she is scared she goes quiet and stares at her wellies.",
+      "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. With a kind grown-up she can be chatty and proud about Biscuit; with a stranger she goes quiet and polite. She is a poor liar: when she is scared she stares at her wellies, gives tiny answers and holds Biscuit close, and when she feels safe and understood the truth comes out a little at a time.",
+      "account": [
+        {
+          "at": "09:30",
+          "text": "Tilly brings Biscuit to the dog-washing tent to wait for his bath before the show. She does not go to the tea stall this morning, and she hardly knows Oliver."
+        },
+        {
+          "at": "09:30",
+          "clue": "tilly_last_show"
+        },
+        {
+          "at": "10:30",
+          "clue": "tilly_admits_marquee"
+        },
+        {
+          "at": "10:30",
+          "clue": "tilly_confession"
+        },
+        {
+          "at": "10:50",
+          "text": "Tilly hears Mrs. Finch cry out from the marquee that the blue rosette is gone."
+        }
+      ],
+      "wants": {
+        "want": "For Biscuit to feel like a winner, just once, at his very last show.",
+        "fear": "Being in terrible trouble, and everyone thinking she is a thief."
+      },
       "demeanor": {
         "guarded": "Quiet and polite, but she keeps standing in front of Biscuit's bag.",
         "shaken": "Her lip wobbles and she hugs Biscuit tight.",

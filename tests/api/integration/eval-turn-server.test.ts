@@ -228,7 +228,8 @@ describe("judge turn through a throwaway server", () => {
 
   it("replays the judge-led accusation's later lines, earlier judge answers seeded, on the mock", async () => {
     const config = path.join(scratch, "config-dialogue.json");
-    fs.writeFileSync(config, JSON.stringify({}));
+    // The turn judges the cases opt into pass on the stub: only the judge's move and ruling are graded here.
+    fs.writeFileSync(config, JSON.stringify({ "judge-stub": { cmd: "evaluation/runtime/config/wrappers/stub-judge.sh", args: ["{{user_message_file}}"], timeout_ms: 30_000 } }));
     const lines: string[] = [];
     const outputRoot = path.join(scratch, "out-dialogue");
     const code = await runEval(

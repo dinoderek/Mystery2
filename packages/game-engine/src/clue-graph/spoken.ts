@@ -30,10 +30,13 @@ const NUMBER_WORDS: Record<string, string> = {
 };
 
 // A word's ending and a final "e" go, so "cakes", "cake" and "baked", "bake"
-// meet: "cak", "bak".
+// meet: "cak", "bak". "puppies" is "puppy", and "glass" keeps its "s".
 function stem(word: string): string {
   const bare = word.replace(/'s$/, "").replace(/'/g, "");
   if (NUMBER_WORDS[bare]) return NUMBER_WORDS[bare];
+  if (bare.length > 4 && bare.endsWith("ies")) return `${bare.slice(0, -3)}y`;
+  if (bare.endsWith("ss")) return bare;
+  if (bare.length > 4 && bare.endsWith("sses")) return bare.slice(0, -2);
   const suffix = ["ing", "ed", "s"].find((ending) => bare.length > ending.length + 2 && bare.endsWith(ending));
   const root = suffix ? bare.slice(0, -suffix.length) : bare;
   return root.length > 3 && root.endsWith("e") ? root.slice(0, -1) : root;

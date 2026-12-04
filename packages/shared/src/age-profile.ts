@@ -17,9 +17,10 @@
  *      and it never outranks content: what a turn must say (a clue, the place's
  *      facts, how someone looks) is said in full first, and the budget sizes
  *      only what the narrator adds around it. A character may talk at length or
- *      curtly, as their personality fits, and the moment may run longer. There is no minimum. Budgets are
- *      listed explicitly per age rather than derived from a multiplier, so the
- *      actual target at each age is legible at a glance.
+ *      curtly, as their personality fits, and the moment may run longer. There
+ *      is no minimum. Budgets are listed explicitly per age rather than derived
+ *      from a multiplier, so the actual target at each age is legible at a
+ *      glance.
  *
  * The per-age levels are informed by UK National Curriculum English (KS1/KS2),
  * © Crown copyright, reused under the Open Government Licence v3.0, and by the

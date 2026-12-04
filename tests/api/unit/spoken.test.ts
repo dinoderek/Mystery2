@@ -35,6 +35,7 @@ describe("narrationSays", () => {
 
   it("meets a word told in the singular, the plural or another tense", () => {
     expect(spokenShare("She baked one cake for the rosette.", "She bakes cakes for rosettes.")).toBe(1);
+    expect(spokenShare("One puppy saw the glass.", "The puppies saw glasses.")).toBe(1);
   });
 
   it("treats a fact with no content words as said", () => {

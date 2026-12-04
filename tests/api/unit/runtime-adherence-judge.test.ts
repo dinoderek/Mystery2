@@ -165,39 +165,44 @@ describe("buildJudgeUserMessage", () => {
     expect(roleOf({ type: "talk", character_id: "char-alice" })).toBe("graph_talk");
   });
 
-  it("marks only a clue-graph case's closing scene, by the role its accusation was worded in", () => {
+  it("marks only a won closing scene, by the result its line saved, whatever role worded it", () => {
     const given = { mode: "accuse", location_id: "loc-kitchen", history: [] };
     const action = { type: "accuse", player_reasoning: "It was Alice: the cookie jar is empty." };
-    const judgedAs = (role: string, eventType: string) => {
-      const response = { ...makeTurn().response, raw: { events: [{ event_type: eventType, payload: { role } }] } };
+    const judgedAs = (role: string, eventType: string, judgeResult?: string) => {
+      const response = { ...makeTurn().response, raw: { events: [{ event_type: eventType, payload: { role, judge_result: judgeResult } }] } };
       return JSON.parse(buildJudgeUserMessage("gm_spoiler", makeTurn({ given, action, response }), mockBlueprint())).subject.turns.at(-1);
     };
-    expect(judgedAs("graph_ending", "accuse_resolved")).toMatchObject({ role_name: "graph_ending", is_accusation_phase: true });
-    expect(judgedAs("graph_judge", "accuse_failed")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: false });
+    expect(judgedAs("graph_ending", "accuse_resolved", "win")).toMatchObject({ role_name: "graph_ending", is_accusation_phase: true });
+    // A lost ending opens with the judge's last ruling, written from the whole case: it is judged.
+    expect(judgedAs("graph_ending", "accuse_resolved", "lose")).toMatchObject({ role_name: "graph_ending", is_accusation_phase: false });
+    expect(judgedAs("graph_judge", "accuse_failed", "continue")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: false });
   });
 
-  it("marks only the closing scene so the spoiler judge stands down, never a failed accusation", () => {
+  it("lets the spoiler judge stand down only on a won ending and the questions after it, however the turn was taken", () => {
     const given = { mode: "accuse", location_id: "loc-kitchen", history: [] };
     const action = { type: "accuse", player_reasoning: "It was Alice, the crumbs prove it." };
-    const judgedAs = (eventType: string) => {
-      const response = { ...makeTurn().response, raw: { events: [{ event_type: eventType }] } };
+    const judgedAs = (eventType: string, judgeResult?: string) => {
+      const response = { ...makeTurn().response, raw: { events: [{ event_type: eventType, payload: { judge_result: judgeResult } }] } };
       const message = JSON.parse(buildJudgeUserMessage("gm_spoiler", makeTurn({ given, action, response }), mockBlueprint()));
       return message.subject.turns.at(-1);
     };
-    expect(judgedAs("accuse_resolved")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: true });
-    expect(judgedAs("accuse_failed")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: false });
-    // A turn taken from a stored game has no raw answer: its action names the event.
-    const stored = (eventType: string) => {
-      const response = { ...makeTurn().response, action: eventType, raw: null };
+    expect(judgedAs("accuse_resolved", "win")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: true });
+    expect(judgedAs("accuse_resolved", "lose").is_accusation_phase).toBe(false);
+    expect(judgedAs("accuse_failed", "continue")).toMatchObject({ role_name: "graph_judge", is_accusation_phase: false });
+    expect(judgedAs("case_question").is_accusation_phase).toBe(true);
+    // A turn taken from a stored game names its event as its action, and keeps its result.
+    const stored = (eventType: string, judgeResult?: string) => {
+      const response = { ...makeTurn().response, action: eventType, raw: judgeResult ? { judge_result: judgeResult } : null };
       return JSON.parse(buildJudgeUserMessage("gm_spoiler", makeTurn({ given, action, response }), mockBlueprint())).subject.turns.at(-1);
     };
-    expect(stored("accuse_resolved").is_accusation_phase).toBe(true);
+    expect(stored("accuse_resolved", "win").is_accusation_phase).toBe(true);
+    expect(stored("accuse_resolved", "lose").is_accusation_phase).toBe(false);
     expect(stored("accuse_failed").is_accusation_phase).toBe(false);
-    // A turn replayed on a model CLI holds the judge's result, its action the case's.
+    // A turn replayed on a model CLI holds the line's result, its action the case's.
     const replayed = (resolution: string) => {
       const response = { ...makeTurn().response, action: "accuse", raw: { narration: "…", judge_result: resolution } };
       return JSON.parse(buildJudgeUserMessage("gm_spoiler", makeTurn({ given, action, response }), mockBlueprint())).subject.turns.at(-1);
     };
-    expect(["win", "lose", "continue"].map((resolution) => replayed(resolution).is_accusation_phase)).toEqual([true, true, false]);
+    expect(["win", "lose", "continue"].map((resolution) => replayed(resolution).is_accusation_phase)).toEqual([true, false, false]);
   });
 });

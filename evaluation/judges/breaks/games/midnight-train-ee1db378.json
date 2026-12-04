@@ -2760,7 +2760,7 @@
         "clue_graph_accusation": {
           "accused": "oscar",
           "cited": [],
-          "move": "probe",
+          "move": "doubt",
           "ruling": null,
           "hole": null
         },

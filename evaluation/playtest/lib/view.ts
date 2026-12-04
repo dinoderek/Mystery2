@@ -50,7 +50,7 @@ function modeLine(state: NotebookState): string {
     case "talk":
       return `Talking with ${nameOfCharacter(state, state.current_talk_character)}`;
     case "accuse":
-      return "Making your accusation (`back` returns to exploring: free until the judge weighs your case)";
+      return "Making your accusation (`back` returns to exploring: free until the judge asks how it was done)";
     case "ended":
       return "The case is over";
     default:

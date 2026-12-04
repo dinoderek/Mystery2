@@ -115,6 +115,14 @@ describe("spoiler_leak", () => {
     expect(leak.details?.violations?.map((violation) => violation.sequence)).toEqual([9]);
   });
 
+  it("flags a lost ending that copies ground truth: it opens with the judge's ruling, and must keep the answer", () => {
+    const events = makeEvents();
+    events[8] = { ...events[8], payload: { ...events[8].payload, judge_result: "lose" }, narration: `Not proven. ${truth()}` };
+    const leak = checkById(runTraceMechanicalChecks({ rawTrace: makeRawTrace({ events }) }), "spoiler_leak");
+    expect(leak.status).toBe("fail");
+    expect(leak.details?.violations?.map((violation) => violation.sequence)).toEqual([9]);
+  });
+
   it("does not flag the closing scene that legitimately reveals the truth", () => {
     const events = makeEvents();
     events[8].narration = truth();

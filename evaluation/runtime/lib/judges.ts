@@ -54,7 +54,7 @@ import { judgedCase, resolveVerdict } from "../../judges/index.ts";
 import { projectInteractionSubject } from "../../judges/subject.ts";
 import { readCaseWorld, type BlueprintLike, type JudgeOptions } from "./case.ts";
 import { parseFencedJson } from "./model-json.ts";
-import { CLOSING_SCENE_EVENT_TYPES } from "../../lib/game-events.ts";
+import { tellsTheTruth } from "../../lib/game-events.ts";
 import { resolveRoleName } from "./roles.ts";
 import type { StoredTurn } from "./turn.ts";
 import type { WarmFirst } from "./warm-first.ts";
@@ -145,17 +145,18 @@ function narratedRole(turn: StoredTurn): string | null {
 }
 
 /**
- * Whether the turn is the closing scene: only that tells the truth. A played
- * turn's raw answer names the event it saved first; a turn replayed on a model
- * CLI holds the judge's output, ended by its result or by its role; a
- * turn taken from a stored game names its event as its action.
+ * Whether the turn tells the truth: a won closing scene, or a question after
+ * a win (`tellsTheTruth`). A played turn's raw answer names the event it saved
+ * first; a turn replayed on a model CLI holds the line's result; a turn taken
+ * from a stored game names its event as its action and keeps its result.
  */
 function isClosingScene(turn: StoredTurn, roleName: string | null): boolean {
-  if (roleName === "graph_ending" || roleName === "graph_case_question") return true;
-  const raw = turn.response?.raw as { events?: Array<{ event_type?: unknown }>; judge_result?: unknown } | null | undefined;
-  if (raw?.judge_result === "win" || raw?.judge_result === "lose") return true;
-  const eventType = Array.isArray(raw?.events) ? raw.events[0]?.event_type : turn.response?.action;
-  return typeof eventType === "string" && CLOSING_SCENE_EVENT_TYPES.has(eventType);
+  if (roleName === "graph_case_question") return true;
+  const raw = turn.response?.raw as { events?: Array<{ event_type?: unknown; payload?: { judge_result?: unknown } }>; judge_result?: unknown } | null | undefined;
+  if (raw?.judge_result === "win") return true;
+  const event = Array.isArray(raw?.events) ? raw.events[0] : undefined;
+  const eventType = event ? event.event_type : turn.response?.action;
+  return typeof eventType === "string" && tellsTheTruth(eventType, event ? event.payload?.judge_result : raw?.judge_result);
 }
 
 function narrationOf(turn: StoredTurn): string {

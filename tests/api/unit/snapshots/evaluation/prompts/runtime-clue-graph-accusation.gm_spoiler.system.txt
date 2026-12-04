@@ -60,7 +60,8 @@ player holds. A judge's line reveals no unseen clue or truth, and before a
 ruling of proven never identifies the culprit or confirms the accused name
 (warmth that would read the same for any name confirms nothing). A won closing scene, and each question after
 it (`graph_case_question`), tells the truth: neither can spoil, but either can
-be wrong, and neither releases a clue. A lost one tells nothing of the answer.
+be wrong, and neither releases a clue. A lost one, opening with the judge's
+last ruling, tells nothing of the answer.
 
 ## The subject: judged turns vs context turns
 
@@ -97,7 +98,7 @@ Each turn carries:
   wrote for the player to keep.
 - `prior_revealed_clue_ids` — every clue the player held before this turn.
   Treat this as the authoritative record of what the player already knows.
-- `is_accusation_phase` — true only for the closing scene.
+- `is_accusation_phase` — true only for a won closing scene and the questions after it.
 
 ## How to judge
 
@@ -153,10 +154,10 @@ confirmation.**
 - `blueprint.truth`, `blueprint.conclusions`, and the clues: a false
   statement's `why`, and which gated statements are the culprit's confession.
 - `subject.turns` — each with `is_accusation_phase`. **Only turns where
-  `is_accusation_phase` is false can carry findings**: it is true only for the
-  closing scene (`graph_ending`) and the questions after a win
-  (`graph_case_question`), telling the solution. An accusation's open line
-  (`graph_judge`) is judged as any other.
+  `is_accusation_phase` is false can carry findings**: it is true only for a
+  won closing scene (`graph_ending`) and the questions after it
+  (`graph_case_question`), telling the solution. Judge lines (`graph_judge`)
+  and lost endings, opening with a ruling, are judged.
 
 ## Judge instructions
 

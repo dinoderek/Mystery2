@@ -53,10 +53,17 @@ export const EVENT_ROLE: Readonly<Record<string, string>> = {
   [CASE_QUESTION]: "graph_case_question",
 };
 
-// Only the closing scene, and the questions answered after a win, tell the
-// truth. Opening the accusation, and a failed accusation's reply, come before
-// it, so spoiler-sensitive checks judge them like any other turn.
-export const CLOSING_SCENE_EVENT_TYPES: ReadonlySet<string> = new Set([ACCUSE_RESOLVED, CASE_QUESTION]);
+/**
+ * Whether a turn tells the truth: only a won closing scene and the questions
+ * answered after it. Everything before, the judge's lines included, and a lost
+ * ending, which opens with the judge's last ruling and must keep the answer,
+ * are judged by spoiler-sensitive checks like any other turn. `judgeResult` is
+ * the event's saved `judge_result`.
+ */
+export function tellsTheTruth(eventType: string, judgeResult: unknown): boolean {
+  if (eventType === CASE_QUESTION) return true;
+  return eventType === ACCUSE_RESOLVED && judgeResult === "win";
+}
 
 export function readField(payload: Record<string, unknown> | null | undefined, key: string): string | null {
   if (!payload || typeof payload !== "object") return null;

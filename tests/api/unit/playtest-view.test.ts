@@ -65,14 +65,14 @@ describe('playtest player view', () => {
 		const view = (overrides: Record<string, unknown>) =>
 			buildView({ title: 'Mock Blueprint', state: state(overrides), transcript: [] });
 
-		expect(view({ mode: 'accuse' })).toContain('Mode: Making your accusation (`back` returns to exploring: free until the judge weighs your case)');
+		expect(view({ mode: 'accuse' })).toContain('Mode: Making your accusation (`back` returns to exploring: free until the judge asks how it was done)');
 		// A failed accusation spends one and the state says exploring again.
 		const failed = view({ mode: 'explore', accusations_left: 2 });
 		expect(failed).toContain('Mode: Exploring');
 		expect(failed).toContain('Accusations left: 2 of 3');
 		// However many actions, the way back stays open.
 		const late = view({ mode: 'accuse', action_count: 40, accusations_left: 1 });
-		expect(late).toContain('Mode: Making your accusation (`back` returns to exploring: free until the judge weighs your case)');
+		expect(late).toContain('Mode: Making your accusation (`back` returns to exploring: free until the judge asks how it was done)');
 		expect(late).toContain('Accusations left: 1 of 3');
 	});
 

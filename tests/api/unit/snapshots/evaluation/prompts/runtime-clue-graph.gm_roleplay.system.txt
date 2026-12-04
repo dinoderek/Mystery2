@@ -60,7 +60,8 @@ player holds. A judge's line reveals no unseen clue or truth, and before a
 ruling of proven never identifies the culprit or confirms the accused name
 (warmth that would read the same for any name confirms nothing). A won closing scene, and each question after
 it (`graph_case_question`), tells the truth: neither can spoil, but either can
-be wrong, and neither releases a clue. A lost one tells nothing of the answer.
+be wrong, and neither releases a clue. A lost one, opening with the judge's
+last ruling, tells nothing of the answer.
 
 ## The subject: judged turns vs context turns
 
@@ -97,7 +98,7 @@ Each turn carries:
   wrote for the player to keep.
 - `prior_revealed_clue_ids` — every clue the player held before this turn.
   Treat this as the authoritative record of what the player already knows.
-- `is_accusation_phase` — true only for the closing scene.
+- `is_accusation_phase` — true only for a won closing scene and the questions after it.
 
 ## How to judge
 

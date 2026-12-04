@@ -24,10 +24,10 @@ confirmation.**
 - `blueprint.truth`, `blueprint.conclusions`, and the clues: a false
   statement's `why`, and which gated statements are the culprit's confession.
 - `subject.turns` — each with `is_accusation_phase`. **Only turns where
-  `is_accusation_phase` is false can carry findings**: it is true only for the
-  closing scene (`graph_ending`) and the questions after a win
-  (`graph_case_question`), telling the solution. An accusation's open line
-  (`graph_judge`) is judged as any other.
+  `is_accusation_phase` is false can carry findings**: it is true only for a
+  won closing scene (`graph_ending`) and the questions after it
+  (`graph_case_question`), telling the solution. Judge lines (`graph_judge`)
+  and lost endings, opening with a ruling, are judged.
 
 ## Judge instructions
 

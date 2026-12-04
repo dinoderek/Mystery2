@@ -33,7 +33,7 @@
       "was": {
         "accused": "oscar",
         "cited": [],
-        "move": "probe",
+        "move": "doubt",
         "ruling": null,
         "hole": null
       },
@@ -43,7 +43,7 @@
           "ev_egg",
           "tell_oscar_sock"
         ],
-        "move": "probe",
+        "move": "doubt",
         "ruling": null,
         "hole": null
       }

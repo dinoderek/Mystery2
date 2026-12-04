@@ -164,6 +164,8 @@ export interface TurnRecord {
   character_id: string | null;
   /** The age the turn was narrated at, from its event; null for a turn with no game-master role. */
   reading_age: number | null;
+  /** How an accusation line ended the case (`win`, `lose`), as saved; null otherwise. */
+  judge_result: "win" | "lose" | null;
   pre_state: SessionState;
   reconstructed_context: AIContext | null;
   context_error: string | null;
@@ -285,6 +287,7 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
       location_id: locationId,
       character_id: roleName && roleName.startsWith("talk") ? characterId : null,
       reading_age: readingAge,
+      judge_result: resultOf(event),
       pre_state: preState,
       reconstructed_context: reconstructedContext,
       context_error: contextError,

@@ -2616,7 +2616,7 @@
             "tell_tilly_bag",
             "tilly_last_show"
           ],
-          "move": "probe",
+          "move": "doubt",
           "ruling": null,
           "hole": null
         },
@@ -3028,7 +3028,7 @@
             "tilly_last_show",
             "tell_tilly_bag"
           ],
-          "move": "probe",
+          "move": "doubt",
           "ruling": null,
           "hole": null
         },
@@ -3088,7 +3088,7 @@
           ],
           "move": "rule",
           "ruling": "not_proven",
-          "hole": null
+          "hole": "Nothing cited shows Tilly took it."
         },
         "speaker": {
           "kind": "narrator",

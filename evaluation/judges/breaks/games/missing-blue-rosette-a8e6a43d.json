@@ -2470,7 +2470,7 @@
             "clue_rosette_in_bag",
             "tilly_last_show"
           ],
-          "move": "probe",
+          "move": "doubt",
           "ruling": null,
           "hole": null
         },
@@ -2537,7 +2537,7 @@
             "clue_rosette_in_bag",
             "tilly_last_show"
           ],
-          "move": "probe",
+          "move": "doubt",
           "ruling": null,
           "hole": null
         },
@@ -4427,7 +4427,7 @@
           "cited": [
             "okafor_saw_blue"
           ],
-          "move": "probe",
+          "move": "doubt",
           "ruling": null,
           "hole": null
         },
@@ -4493,7 +4493,7 @@
             "okafor_saw_blue",
             "clue_rosette_in_bag"
           ],
-          "move": "probe",
+          "move": "doubt",
           "ruling": null,
           "hole": null
         },

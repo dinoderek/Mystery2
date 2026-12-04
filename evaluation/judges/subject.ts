@@ -26,13 +26,13 @@
 // flag a single-interaction judge would blame the model for its fixture.
 
 import {
-  CLOSING_SCENE_EVENT_TYPES,
   EVENT_ROLE,
   type GameEventLike,
   notebookLinesForEvent,
   readField,
   readStringArray,
   revealedClueIdsForEvent,
+  tellsTheTruth,
 } from "../lib/game-events.ts";
 
 /** One turn of a judge subject, in the shape the judge briefs are written against. */
@@ -76,6 +76,8 @@ export interface TraceTurnLike {
   notebook?: Record<string, string> | null;
   narration: string;
   reading_age: number | null;
+  /** How an accusation line ended the case, as its event saved it; null otherwise. */
+  judge_result?: string | null;
 }
 
 /** One replayed interaction, as far as the projection reads it. */
@@ -144,7 +146,7 @@ export function projectTraceSubject(reconstructedTurns: readonly TraceTurnLike[]
       ...notebookField(t.notebook ?? null),
       narration: t.narration,
       ...readingAgeField(t.reading_age),
-      is_accusation_phase: CLOSING_SCENE_EVENT_TYPES.has(t.event_type),
+      is_accusation_phase: tellsTheTruth(t.event_type, t.judge_result),
     }));
   return finalizeSubject("trace", turns);
 }
@@ -217,7 +219,7 @@ function historyTurns(history: readonly GameEventLike[] | undefined): TurnBefore
     narration: event.narration ?? "",
     // A fixture row may record the age it stands for; a hand-written one need not.
     ...readingAgeField(event.payload?.reading_age),
-    is_accusation_phase: CLOSING_SCENE_EVENT_TYPES.has(event.event_type),
+    is_accusation_phase: tellsTheTruth(event.event_type, event.payload?.judge_result),
   }));
 }
 

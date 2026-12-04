@@ -20,6 +20,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 | 4 Dec | [The clock fair, remembered by its people](#the-clock-fair-remembered-by-its-people) | blueprints |
 | 4 Dec | [The accusation rework, checked on main](#the-accusation-rework-checked-on-main) | narrator, judges, evals |
 | 4 Dec | [The judge rules the played argument](#the-judge-rules-the-played-argument) | narrator, judges, evals |
+| 4 Dec | [A retraction that keeps the route open](#a-retraction-that-keeps-the-route-open) | blueprints, narrator |
 | 4 Dec | [Characters who carry their own day](#characters-who-carry-their-own-day) | blueprints |
 | 4 Dec | [The judge decides the accusation](#the-judge-decides-the-accusation) | narrator, judges, evals |
 | 3-4 Dec | [The accusation as a dialogue](#the-accusation-as-a-dialogue) | judges, evals |
@@ -371,6 +372,20 @@ Nothing merged between 29 October and 9 November.
   450; a dragon-crown probe that told the investigator Leo sat on the steps;
   and a greenhouse first line on a retracted statement, doubted where a probe
   was expected.
+
+### A retraction that keeps the route open
+
+*blueprints, narrator*
+
+- **Problem.** In The Midnight Train, the proof route could stop working
+  after Oscar corrected his false alibi.
+- **Detected.** The story audit replayed the accusation before and after
+  that retraction.
+- **Solution.** The route accepts the correction as evidence. A confession
+  proves the conclusion on its own. Play and validation require the
+  authored evidence for physical gates.
+- **Result.** The judge can use the proof route before and after the
+  correction. A hinted line alone cannot bypass a physical gate.
 
 ### Characters who carry their own day
 

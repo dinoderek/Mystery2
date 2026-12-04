@@ -4,7 +4,7 @@
 // every call; nothing is stored beside the events. The model is
 // `docs/clue-graph.md`.
 
-import { has, ruleMet } from "../../../shared/src/clue-graph-reach.ts";
+import { gateAvailable, has, physicalUseHeld, ruleMet } from "../../../shared/src/clue-graph-reach.ts";
 import {
   FIRST_WORDS_PER_LINE,
   type ClueGraphCase,
@@ -139,12 +139,6 @@ export function isLive(play: ClueGraphPlay, id: string): boolean {
   return play.held.includes(id) && !play.retracted.includes(id);
 }
 
-/** Whether the clues `holds` admits satisfy a gate's `use`. */
-export function useHeld(gate: ClueGraphGate, held: (id: string) => boolean): boolean {
-  if (!gate.use) return false;
-  return "any" in gate.use ? gate.use.any.some(held) : gate.use.all.every(held);
-}
-
 /**
  * A character's gated clues whose turn has come: not yet out nor taken back,
  * every `after` clue out (held, or taken back). A physical gate with `use` also needs those clues held; any other
@@ -156,14 +150,13 @@ export function availableGates(
   character: string,
 ): AvailableGate[] {
   const held = holds(play);
+  // A statement taken back before it was said still counts as out.
+  const isOut = (id: string) => held(id) || play.retracted.includes(id);
   const out: AvailableGate[] = [];
   for (const id of cluesOf(graph, character)) {
     const gate = gateOf(graph.clues[id]);
     if (!gate || held(id) || play.retracted.includes(id)) continue;
-    // A statement taken back before it was said still counts as out.
-    if (!(gate.after ?? []).every((earlier) => held(earlier) || play.retracted.includes(earlier)))
-      continue;
-    if (gate.physical && gate.use && !useHeld(gate, held)) continue;
+    if (!gateAvailable(gate, held, isOut)) continue;
     out.push({ id, bluffable: !gate.physical && gate.use !== undefined });
   }
   return out;
@@ -225,6 +218,14 @@ export function openRefusal(
   if (unheld.length > 0) return `cites clues not held: ${unheld.join(", ")}`;
   if (needsEvidence(graph, play, id) && cited.length === 0) return "a physical secret opened with no held clue cited";
   return null;
+}
+
+function hasRequiredEvidence(graph: ClueGraphCase, play: ClueGraphPlay, id: string): boolean {
+  const held = holds(play);
+  return chainOf(graph, play, id).every((clue) => {
+    const gate = gateOf(graph.clues[clue]);
+    return gate === null || physicalUseHeld(gate, held);
+  });
 }
 
 /** A character's asked clues not yet out and not already taken back. */
@@ -368,6 +369,7 @@ function applyLine(
   graph: ClueGraphCase,
   fold: Fold,
   event: Extract<ClueGraphEvent, { type: "line" }>,
+  requireAuthoredEvidence: boolean,
 ) {
   const { play } = fold;
   if (play.talking !== event.character)
@@ -375,7 +377,10 @@ function applyLine(
   // What the line may open is judged on the play before it was said.
   const before = structuredClone(play);
   const opened = new Set(event.opened ?? []);
-  const accepted = [...opened].filter((id) => openRefusal(graph, before, event.character, id, event.cited?.[id] ?? []) === null);
+  const accepted = [...opened].filter((id) =>
+    openRefusal(graph, before, event.character, id, event.cited?.[id] ?? []) === null &&
+    (!requireAuthoredEvidence || hasRequiredEvidence(graph, before, id))
+  );
   // A secret another opened one brings out with its chain is not refused.
   const chains = accepted.map((id) => chainOf(graph, before, id));
   for (const id of opened)
@@ -388,14 +393,11 @@ function applyLine(
   fold.give(seen);
 }
 
-/**
- * Applies one event. Narrator reports the state did not offer are dropped and
- * listed in `rejected`; an event the game could never record throws.
- */
-export function applyEvent(
+function foldEvent(
   graph: ClueGraphCase,
   before: ClueGraphPlay,
   event: ClueGraphEvent,
+  requireAuthoredEvidence: boolean,
 ): ClueGraphStep {
   const fold = new Fold(graph, before, event.type === "move" ? {} : event.notebook);
   const { play } = fold;
@@ -428,16 +430,26 @@ export function applyEvent(
       break;
     }
     case "line":
-      applyLine(graph, fold, event);
+      applyLine(graph, fold, event, requireAuthoredEvidence);
       break;
   }
   return { play, revealed: fold.revealed, rejected: fold.rejected };
 }
 
+/** Applies a new event, dropping and listing clues that the turn did not offer. */
+export function applyEvent(graph: ClueGraphCase, play: ClueGraphPlay, event: ClueGraphEvent): ClueGraphStep {
+  return foldEvent(graph, play, event, true);
+}
+
+/** Older saves can already contain answers given before their prompt was held. */
+export function applyRecordedEvent(graph: ClueGraphCase, play: ClueGraphPlay, event: ClueGraphEvent): ClueGraphStep {
+  return foldEvent(graph, play, event, false);
+}
+
 /** Folds every event from the opening. */
 export function replay(graph: ClueGraphCase, events: ClueGraphEvent[]): ClueGraphPlay {
   return events.reduce(
-    (play, event) => applyEvent(graph, play, event).play,
+    (play, event) => applyRecordedEvent(graph, play, event).play,
     startPlay(graph),
   );
 }

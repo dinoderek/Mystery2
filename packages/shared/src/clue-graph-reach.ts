@@ -24,9 +24,20 @@ function hiddenBy(
   return graph.locations[location].spots.find((entry) => entry.name === spot)?.revealed_by;
 }
 
+/** A gate can be attempted once its earlier clues are out and any required physical evidence is held. */
+export function gateAvailable(gate: ClueGraphGate, holds: Holds, isOut: Holds = holds): boolean {
+  return (gate.after ?? []).every(isOut) && physicalUseHeld(gate, holds);
+}
+
+/** A physical gate needs its authored evidence even when approached by a hinted line. */
+export function physicalUseHeld(gate: ClueGraphGate, holds: Holds): boolean {
+  const { use } = gate;
+  return !gate.physical || !use || ("any" in use ? use.any.some(holds) : use.all.every(holds));
+}
+
 /** Why a gate opens on what is held, without a bluff, or null while it stays shut. */
 export function gateOpens(gate: ClueGraphGate, holds: Holds): string | null {
-  if (!(gate.after ?? []).every(holds)) return null;
+  if (!gateAvailable(gate, holds)) return null;
   if (gate.use && "any" in gate.use) {
     const shown = gate.use.any.filter(holds);
     if (shown.length > 0) return `show ${shown.join(" or ")}`;
@@ -116,4 +127,14 @@ export function ruleMet(
   }
   if ("all" in rule) return rule.all.every((part) => ruleMet(graph, part, holds));
   return rule.any.some((part) => ruleMet(graph, part, holds));
+}
+
+/** A gated true statement from the culprit counts as a confession if it proves the conclusion alone. */
+export function confessionClues(graph: ClueGraphCase): string[] {
+  const verdict = Object.values(graph.conclusions).find(({ culprit }) => culprit !== undefined)!;
+  return Object.keys(graph.clues).filter((id) => {
+    const clue = graph.clues[id];
+    return clue.kind === "statement" && clue.truth && clue.reached.by === "gated" &&
+      clue.source.character === verdict.culprit && ruleMet(graph, verdict.rule, (held) => held === id);
+  });
 }

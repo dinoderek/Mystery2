@@ -50,23 +50,6 @@ function supportOf(graph: ClueGraphCase, rule: ClueGraphRule, live: (id: string)
     if (ruleMet(graph, part, live)) supportOf(graph, part, live, out);
 }
 
-/** The leaves a rule names, through the conclusions it names. */
-function leaves(graph: ClueGraphCase, rule: ClueGraphRule, out = new Set<string>()): Set<string> {
-  if (typeof rule !== "string") ("all" in rule ? rule.all : rule.any).forEach((part) => leaves(graph, part, out));
-  else if (Object.hasOwn(graph.conclusions, rule)) leaves(graph, graph.conclusions[rule].rule, out);
-  else out.add(rule);
-  return out;
-}
-
-/** The culprit's confession: their gated true statements the culprit conclusion names. */
-export function confessionClues(graph: ClueGraphCase): string[] {
-  const { conclusion, character } = culpritOf(graph);
-  return [...leaves(graph, graph.conclusions[conclusion].rule)].filter((id) => {
-    const clue = graph.clues[id];
-    return clue?.kind === "statement" && clue.truth && clue.reached.by === "gated" && clue.source.character === character;
-  });
-}
-
 /** Each way a rule can hold, as the clues it takes, through the conclusions it names. */
 function waysOf(graph: ClueGraphCase, rule: ClueGraphRule): string[][] {
   if (typeof rule === "string") {

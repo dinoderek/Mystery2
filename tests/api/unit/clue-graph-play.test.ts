@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
+import { reachReason } from "../../../packages/shared/src/clue-graph-reach.ts";
 import type { ClueGraphCase } from "../../../packages/shared/src/clue-graph-schema.ts";
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import {
   applyEvent,
+  applyRecordedEvent,
   availableGates,
   chainOf,
   openRefusal,
@@ -451,6 +453,24 @@ describe("first words past a greeting's worth", () => {
 });
 
 describe("secrets", () => {
+  it("holds a physical secret until the case's evidence is held, even when a hinted line is available", () => {
+    const train = validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/midnight-train.json", "utf8")));
+    const secret = train.clues.jack_admits;
+    if (secret.kind !== "statement" || secret.reached.by !== "gated") throw new Error("Jack's answer has a gate");
+    secret.reached.gate.physical = true;
+    const met = replay(train, [{ type: "move", location: "cafe" }, { type: "talk", character: "jack" }]);
+    expect(met.held).toContain("tell_jack_crumbs");
+    const report = line("jack", { opened: ["jack_admits"], cited: { jack_admits: ["tell_jack_crumbs"] } });
+    expect(reachReason(train, secret, (id) => met.held.includes(id))).toBeNull();
+    expect(availableGates(train, met, "jack").map(({ id }) => id)).not.toContain("jack_admits");
+    expect(applyEvent(train, met, report).rejected).toEqual(["jack_admits"]);
+    expect(applyRecordedEvent(train, met, report).revealed).toContain("jack_admits");
+
+    const withEvidence = { ...met, held: [...met.held, "dunmore_cafe_mopped"] };
+    expect(reachReason(train, secret, (id) => withEvidence.held.includes(id))).toBe("show dunmore_cafe_mopped");
+    expect(applyEvent(train, withEvidence, report).revealed).toContain("jack_admits");
+  });
+
   /** Thorne's measuring secret made physical, as no committed case has one. */
   function physicalThorne(): ClueGraphCase {
     const graph = greenhouse();

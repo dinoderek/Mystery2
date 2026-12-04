@@ -21,7 +21,7 @@ import { createLocalEngine, type LocalEngine } from "../../../packages/game-engi
 import type { EngineContext } from "../../../packages/game-engine/src/context.ts";
 import { handle as startGame } from "../../../packages/game-engine/src/endpoints/game-start.ts";
 import { playTurn } from "../../../packages/game-engine/src/turn/play-turn.ts";
-import { confessionClues } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
+import { confessionClues } from "../../../packages/shared/src/clue-graph-reach.ts";
 import { linesFor, plan } from "./fixtures/clue-graph-mock-route.ts";
 
 const ROOT = process.cwd();

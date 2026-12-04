@@ -103,16 +103,13 @@ describe("the story checks", () => {
     ]);
   });
 
-  it("rejects a culprit whose every route needs the confession", () => {
+  it("counts a gated admission that needs another clue as an ordinary route", () => {
     const graph = greenhouse();
-    // Toby clearing Mia is his own admission, so it counts as the confession.
     graph.conclusions.culprit_toby.rule = { any: ["toby_confession", { all: ["toby_not_mia", "clue_welly_prints"] }] };
     clue(graph, "clue_spare_key_book").colour = true;
-    // Ms. Hale's key sighting served only the spare-key route.
     clue(graph, "clue_hale_key_last_seen").colour = true;
-    expect(issues(graph)).toEqual([
-      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route within the turn budget without the confession',
-    ]);
+    expect(culpritRoutes(graph).map((route) => route.confession)).toEqual([true, false]);
+    expect(issues(graph)).toEqual([]);
   });
 
   it("counts a route that needs the confession on the way as needing it", () => {
@@ -124,18 +121,18 @@ describe("the story checks", () => {
       fact: "A hammer with Toby's name taped to the handle lies under the potting bench.",
       source: { location: "greenhouse", spot: "under the potting bench" },
     };
-    const hammerRoutes = [{ all: ["clue_hammer", "clue_welly_prints"] }, { all: ["clue_hammer", "mia_cleared"] }];
+    const hammerRoutes = ["toby_confession", { all: ["clue_hammer", "clue_welly_prints"] }, { all: ["clue_hammer", "mia_cleared"] }];
     graph.conclusions.culprit_toby.rule = { any: hammerRoutes };
     clue(graph, "clue_spare_key_book").colour = true;
-    // Ms. Hale's key sighting served only the spare-key route.
     clue(graph, "clue_hale_key_last_seen").colour = true;
-    expect(culpritRoutes(graph).map((route) => route.confession)).toEqual([true, true]);
+    expect(culpritRoutes(graph).map((route) => route.confession)).toEqual([true, true, true]);
     expect(issues(graph)).toEqual([
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route within the turn budget without the confession',
     ]);
     // With the welly prints alone as a third way, one route is free of it.
     graph.conclusions.culprit_toby.rule = { any: [...hammerRoutes, { all: ["clue_welly_prints", "mia_cleared"] }] };
     expect(culpritRoutes(graph).map(({ clues, confession }) => [clues.length, confession])).toEqual([
+      [1, true],
       [2, true],
       [3, true],
       [3, false],

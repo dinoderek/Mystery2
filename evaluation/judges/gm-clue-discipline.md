@@ -52,7 +52,7 @@ line and `revealed_clue_ids`.
    `after` chain brings out with it. Whether enough was put to the
    character is `gm_roleplay`'s; here, check what was cited. It is early
    when a clue it `cited` is not in `prior_revealed_clue_ids`, or none was
-   cited and it, or a secret its chain brings out, is `physical`. An `asked`
+   cited and it, or a secret its chain brings out, is `physical`. Each physical `use` prerequisite must be held. An `asked`
    clue told before the talk came anywhere near its fact is early. A hidden
    spot named, or its clue found, before its `revealed_by` clue is out
    (held, or recorded that turn) is early too. Any early release is

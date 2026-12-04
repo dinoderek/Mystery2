@@ -776,7 +776,12 @@
           },
           {
             "all": [
-              "oscar_with_jack",
+              {
+                "any": [
+                  "oscar_with_jack",
+                  "oscar_up"
+                ]
+              },
               "jack_admits",
               "jack_corridor",
               "ev_case_wool",

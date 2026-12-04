@@ -118,7 +118,7 @@ or a believable bluff. The gate is what plainly does it, not the only way.
 Holding a clue is not using it; insisting, naming them the culprit or their
 mood never opens one. A dodged clue opens on a follow-up.
 
-The reply cites the held clues that opened each secret; the engine accepts it
+The reply cites held clues that opened each secret; the engine accepts it
 only if the character still holds it and every cited clue is held, or none is
 cited and it is not `physical`. It brings out its `after` chain.
 

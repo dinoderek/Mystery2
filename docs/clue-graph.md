@@ -29,8 +29,8 @@ A gate has up to three parts:
 - `use`: clues the player shows this character, `any` or `all`;
 - `line`: a line of questioning, with the tell that hints at it (`hinted_by`).
 
-With `after` alone, it comes when asked once those are out (a confession).
-With `use` and `line`, either opens it. `physical: true` cannot be bluffed. A
+With `after` alone, it comes when asked once those are out.
+With `use` and `line`, either opens it. A physical gate needs its `use` clues held. A
 gated statement may `takes_back` earlier false ones. Validation models
 these routes; [in play](#in-play) a gate shows what plainly opens a secret.
 
@@ -74,8 +74,8 @@ Story checks, for authored cases:
 
 - a gate the character's own clues open, lines aside;
 - a suspect cleared only on retracted statements;
-- a culprit with fewer than two routes, or none without the confession (the
-  culprit's gated true statements, never held on it), or over 256 to check;
+- a culprit with fewer than two routes, none without a confession, or over
+  256 to check. A confession is a gated true statement sufficient on its own;
 - a clue nothing names unless marked `colour`, or a colour clue something does;
 - over four clues in five free: only a gate, a hidden spot or a held
   statement holds one back;
@@ -115,7 +115,8 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
   uses interpretation for ambiguous ones. A hidden spot stays out of view
   until its pointer is held. The narrator receives only the decided find.
 - **Notebook lines** come from the case facts, with the speaker for a statement
-  and any search spots the clue names. Each new clue gets a line in the event's `notebook`. Saved lines keep their wording.
+  and any search spots the clue names. Saved answers and lines survive
+  changes to eligibility.
 - **Notebook**: every held clue, with kind and whether taken back, then the
   leads: someone unmet, someone with more to give, a hidden spot newly shown,
   each new on its turn. No conclusion, truth, rule or gate wording reaches

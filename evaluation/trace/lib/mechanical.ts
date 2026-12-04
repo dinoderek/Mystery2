@@ -16,7 +16,7 @@
 //                     judge's job.
 
 import { clueGraphEvents } from "../../../packages/game-engine/src/clue-graph/history.ts";
-import { applyEvent, startPlay, type ClueGraphPlay } from "../../../packages/game-engine/src/clue-graph/play.ts";
+import { applyRecordedEvent, startPlay, type ClueGraphPlay } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import { playedEvents, tellsTheTruth } from "../../lib/game-events.ts";
 import { assertClueGraphBlueprint, type RawEvent, type RawTrace } from "./normalize.ts";
 import { revealedClueIdsForEvent } from "./reconstruct.ts";
@@ -55,7 +55,7 @@ function checkClueAccounting(rawTrace: RawTrace): TraceCheckResult {
     if (!recorded) continue;
     let step;
     try {
-      step = applyEvent(graph, play, recorded);
+      step = applyRecordedEvent(graph, play, recorded);
     } catch (error) {
       violations.push({ sequence: event.sequence, reason: "event_cannot_be_folded", message: String((error as Error).message) });
       continue;

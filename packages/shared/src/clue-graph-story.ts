@@ -1,4 +1,4 @@
-import { has, reachReason, ruleMet } from "./clue-graph-reach.ts";
+import { confessionClues, has, reachReason, ruleMet } from "./clue-graph-reach.ts";
 import { cheapestRoute, relevantClues } from "./clue-graph-route.ts";
 import {
   FIRST_WORDS_PER_LINE,
@@ -84,26 +84,6 @@ function culpritOf(graph: ClueGraphCase): [string, string] {
   return [conclusion, culprit!];
 }
 
-/**
- * The culprit's confession: the true statements the culprit gives through a
- * gate that a route to them can draw on, named or on the way.
- */
-function confessions(graph: ClueGraphCase, terms: Set<string>[]): Set<string> {
-  const [, culprit] = culpritOf(graph);
-  const near = new Set(terms.flatMap((term) => [...term, ...relevantClues(graph, { all: [...term] })]));
-  return new Set(
-    [...near].filter((id) => {
-      const clue = graph.clues[id];
-      return (
-        clue?.kind === "statement" &&
-        clue.truth &&
-        clue.reached.by === "gated" &&
-        clue.source.character === culprit
-      );
-    }),
-  );
-}
-
 function culpritTerms(graph: ClueGraphCase) {
   const [conclusion] = culpritOf(graph);
   return ruleTerms(graph, graph.conclusions[conclusion].rule);
@@ -116,7 +96,7 @@ function culpritTerms(graph: ClueGraphCase) {
  */
 export function culpritRoutes(graph: ClueGraphCase): CulpritRoute[] {
   const { terms } = culpritTerms(graph);
-  const confession = confessions(graph, terms);
+  const confession = new Set(confessionClues(graph));
   return terms.map((term) => {
     const clues = [...term];
     const plain = clues.some((id) => confession.has(id)) ? null : cheapestRoute(graph, { all: clues }, confession);

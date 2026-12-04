@@ -31,9 +31,9 @@ plainly does it, not the only way: its `use` clues shown or their point made
 at the character, its `line` of questioning, or with `after` alone a plain ask
 once those are out. Other held clues that corner them, or a believable bluff
 stating what a clue proves, can do it too. Holding a clue is not using it;
-insisting, or naming them the culprit, never opens one. The engine accepts a
-secret only if every clue cited for it was held, or none was and it is not
-`physical`. One opened ahead of its `after` clues brings them out.
+insisting, or naming them the culprit, never opens one. Any cited clues must
+be held. `physical` gates need a citation and their `use` clues held. Opening a
+secret brings out its `after` chain.
 
 A search gives at most one clue. A spot with `revealed_by` is hidden, and
 unknown to the narrator, until that clue is held.

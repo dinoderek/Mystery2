@@ -15,7 +15,6 @@ import {
 } from "../../../packages/game-engine/src/accusations.ts";
 import {
   caseFile,
-  confessionClues,
   culpritOf,
   endingContext,
   judgeContext,
@@ -27,6 +26,7 @@ import { buildRoleRequest } from "../../../packages/game-engine/src/role-request
 import { createAIProviderFromProfile, mockGraphJudge } from "../../../packages/game-engine/src/ai-provider.ts";
 import { parseGraphEndingOutput, type GraphJudgeOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import { assertRoleContextSafety } from "../../../packages/game-engine/src/ai-context.ts";
+import { confessionClues } from "../../../packages/shared/src/clue-graph-reach.ts";
 
 function load(file: string): ClueGraphCase {
   return validateClueGraph(JSON.parse(fs.readFileSync(`blueprints/clue-graph/${file}.json`, "utf8")));
@@ -89,6 +89,28 @@ const FOUND = history([
 const OPENED = [...FOUND, { sequence: 50, event_type: "accuse_start", actor: "player", narration: "Who did it?", payload: { role: "accusation_start" } }];
 
 describe("the judge's answer, as the engine settles it", () => {
+  it("recognizes the lark evidence before and after Oscar corrects his alibi", () => {
+    const train = load("midnight-train");
+    const investigation: ClueGraphEvent[] = [
+      { type: "search", spot: "the glass case" },
+      { type: "move", location: "cafe" },
+      { type: "talk", character: "jack" },
+      { type: "line", character: "jack", opened: ["jack_admits"] },
+      { type: "line", character: "jack", opened: ["jack_corridor"] },
+      { type: "move", location: "dinosaur_hall" },
+      { type: "talk", character: "oscar" },
+    ];
+    const before = judgeContext(train, history(investigation));
+    const after = judgeContext(train, history([...investigation, { type: "line", character: "oscar", opened: ["oscar_up"] }]));
+    expect(before.taken_back).not.toContain("oscar_with_jack");
+    expect(after.taken_back).toContain("oscar_with_jack");
+    const evidence = "jack_admits jack_corridor ev_case_wool tell_oscar_sock";
+    expect(mockGraphJudge({ ...before, must_rule: true }, `Oscar oscar_with_jack ${evidence}`).ruling).toBe("proven");
+    expect(mockGraphJudge({ ...after, must_rule: true }, `Oscar oscar_up ${evidence}`).ruling).toBe("proven");
+    expect(mockGraphJudge({ ...after, must_rule: true }, "Oscar oscar_up").ruling).toBe("not_proven");
+    expect(confessionClues(train)).toEqual(["oscar_confession"]);
+  });
+
   it("wins on a ruling of proven for the culprit with a held clue cited", () => {
     const line = settleJudgeLine(graph, OPENED, answer({ move: "rule", ruling: "proven", cited_clue_ids: ["clue_welly_prints"] }));
     expect(line).toMatchObject({ result: "win", spent: false, saved: { accused: "toby", cited: ["clue_welly_prints"], move: "rule", ruling: "proven", hole: null } });

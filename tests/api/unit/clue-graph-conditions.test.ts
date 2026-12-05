@@ -290,6 +290,18 @@ describe("a condition in play", () => {
     expect(named).toEqual(expect.arrayContaining([["toby_alibi", undefined], ["toby_blames_thorne", "the toppled bench"]]));
   });
 
+  it("names a hidden spot on a due tell, after that line's first words", () => {
+    const graph = greenhouse();
+    graph.clues.toby_no_key = { ...graph.clues.toby_no_key, reached: { by: "first_meeting" } } as ClueGraphCase["clues"][string];
+    graph.clues.react_toby_sweeping = { ...graph.clues.react_toby_sweeping, reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } } } as ClueGraphCase["clues"][string];
+    graph.locations.greenhouse.spots[2].revealed_by = { all: ["react_toby_sweeping", "toby_no_key"] };
+    const met = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }] as ClueGraphEvent[]);
+    const state = talkState(graph, met, "toby");
+    expect(state.says_first.map((entry) => entry.id)).toEqual(["toby_no_key"]);
+    expect(state.says_first[0].names_spot).toBeUndefined();
+    expect(state.shows_now.map((entry) => [entry.id, entry.names_spot?.spot])).toEqual([["react_toby_sweeping", "the toppled bench"]]);
+  });
+
   it("counts a tell its statements bring only together a line after a last-turn greeting", () => {
     const graph = greenhouse();
     graph.clues.react_toby_sweeping = { ...graph.clues.react_toby_sweeping, reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } } } as ClueGraphCase["clues"][string];

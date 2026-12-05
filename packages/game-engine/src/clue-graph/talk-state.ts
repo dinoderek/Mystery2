@@ -273,17 +273,19 @@ export function talkState(
     const clue = graph.clues[id];
     return clue.kind === "tell" && clue.reached.by === "seen";
   };
+  // The fold gives first words, then due tells, in this order.
+  const batch = inBatch(graph, play, first);
   return {
     character,
-    says_first: inBatch(graph, play, first.filter((id) => !due(id))).map(({ id, before }) => ({
+    says_first: batch.filter(({ id }) => !due(id)).map(({ id, before }) => ({
       id,
       says: text(graph, play, id),
       ...spotField(graph, play, id, before),
       with: riders(graph, play, id, before),
     })),
-    shows_now: first
-      .filter(due)
-      .map((id) => ({ id, does: graph.clues[id].fact, ...spotField(graph, play, id) })),
+    shows_now: batch
+      .filter(({ id }) => due(id))
+      .map(({ id, before }) => ({ id, does: graph.clues[id].fact, ...spotField(graph, play, id, before) })),
     answers_if_asked: askable(graph, play, character).map((id) => ({
       id,
       says: graph.clues[id].fact,

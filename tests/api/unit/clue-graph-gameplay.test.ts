@@ -79,7 +79,7 @@ function offeredWords(request: AIRoleOutputRequest<unknown>): string[] {
     const spoken = [...state.says_first, ...state.answers_if_asked, ...state.secrets, ...state.secrets.flatMap((secret) => secret.brings_out)];
     return [
       ...spoken.flatMap((entry) => [entry.says, ...entry.with.map((rider) => rider.does)]),
-      ...state.shows_when.map((entry) => entry.does),
+      ...[...state.shows_when, ...state.shows_now].map((entry) => entry.does),
     ];
   }
   const search = request.context.graph_search_context as
@@ -129,7 +129,7 @@ function owedNotebook(request: AIRoleOutputRequest<unknown>, reported: string[])
     .filter((entry) => reported.includes(entry.id) || secrets.includes(entry));
   const tells = state.shows_when.filter((entry) => reported.includes(entry.id)).map((entry) => entry.id);
   const ids = [...state.says_first, ...offered].flatMap((entry) => [entry.id, ...entry.with.map((rider) => rider.id)]);
-  return [...ids, ...tells].map((id) => ({ id, line: noted(id) }));
+  return [...ids, ...state.shows_now.map((entry) => entry.id), ...tells].map((id) => ({ id, line: noted(id) }));
 }
 
 /** A test narrator reporting `opened`: a bare id cites nothing. */
@@ -360,6 +360,29 @@ describe("clue-graph sessions and turns", () => {
       kind: "tell",
       text: mockNotebookLine(graph.clues.react_toby_pocket.fact),
     });
+  });
+
+  it.each([
+    ["the mock", undefined],
+    ["a narrator that also reports it", reporting([], ["react_toby_sweeping"])],
+  ])("shows a tell its statements brought only together on the next line, with its notebook line, for %s", async (_, narrator) => {
+    const graph = greenhouse();
+    graph.metadata.id = "greenhouse-due-tell";
+    graph.clues.react_toby_sweeping = {
+      ...graph.clues.react_toby_sweeping,
+      reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } },
+    } as ClueGraphCase["clues"][string];
+    installed(validateClueGraph(graph));
+    const opened = await start(clueGraphCaseId(graph.metadata.id));
+    await play(opened.game_id, "go to the potting shed");
+    const greeting = await play(opened.game_id, "talk to Toby");
+    expect(greeting.revealed_clues.map((clue) => clue.id)).toEqual(expect.arrayContaining(["toby_alibi", "toby_blames_thorne"]));
+    expect(greeting.revealed_clues.map((clue) => clue.id)).not.toContain("react_toby_sweeping");
+    const next = await play(opened.game_id, "Nice weather today.", narrator);
+    expect(next.revealed_clues.map((clue) => clue.id)).toContain("react_toby_sweeping");
+    const { events } = await derived(opened.game_id);
+    const line = events.at(-1);
+    expect(line?.type === "line" && Object.keys(line.notebook ?? {})).toContain("react_toby_sweeping");
   });
 
   it("keeps a turn whose narrator also reported the tell riding on its answer", async () => {

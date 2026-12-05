@@ -1,0 +1,84 @@
+{
+  "id": "mia-says-she-wrote-the-rota",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        22,
+        "narration"
+      ],
+      "was": "Mia stops swinging her feet. Her cheeks turn bright pink. She stares down at her leaf-pattern wellies.\n\n\"I just water Bertha on the days the rota gives me.\"\n\nShe takes a big breath.\n\n\"Okay. It's true. On Thursday at quarter to four, I said I wished Bertha would go splat. I was fed up missing dance practice.\" Her voice goes small. \"But I'd never, ever hurt Bertha. Not ever!\"\n\nShe tugs her ponytail.\n\n\"The club key was already gone from its hook on Thursday. That's why I borrowed Mr. Dobbs's spare key.\"",
+      "value": "Mia stops swinging her feet. Her cheeks turn bright pink. She stares down at her leaf-pattern wellies.\n\n\"Toby crossed out Thursday, Friday and Saturday on the rota. Somebody had to water Bertha! So I wrote my name instead.\"\n\nShe takes a big breath.\n\n\"Okay. It's true. On Thursday at quarter to four, I said I wished Bertha would go splat. I was fed up missing dance practice.\" Her voice goes small. \"But I'd never, ever hurt Bertha. Not ever!\"\n\nShe tugs her ponytail.\n\n\"The club key was already gone from its hook on Thursday. That's why I borrowed Mr. Dobbs's spare key.\""
+    },
+    {
+      "at": [
+        "events",
+        22,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mia stops swinging her feet. Her cheeks turn bright pink. She stares down at her leaf-pattern wellies.\n\n\"I just water Bertha on the days the rota gives me.\"\n\nShe takes a big breath.\n\n\"Okay. It's true. On Thursday at quarter to four, I said I wished Bertha would go splat. I was fed up missing dance practice.\" Her voice goes small. \"But I'd never, ever hurt Bertha. Not ever!\"\n\nShe tugs her ponytail.\n\n\"The club key was already gone from its hook on Thursday. That's why I borrowed Mr. Dobbs's spare key.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mia",
+            "label": "Mia"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mia stops swinging her feet. Her cheeks turn bright pink. She stares down at her leaf-pattern wellies.\n\n\"Toby crossed out Thursday, Friday and Saturday on the rota. Somebody had to water Bertha! So I wrote my name instead.\"\n\nShe takes a big breath.\n\n\"Okay. It's true. On Thursday at quarter to four, I said I wished Bertha would go splat. I was fed up missing dance practice.\" Her voice goes small. \"But I'd never, ever hurt Bertha. Not ever!\"\n\nShe tugs her ponytail.\n\n\"The club key was already gone from its hook on Thursday. That's why I borrowed Mr. Dobbs's spare key.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mia",
+            "label": "Mia"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "narration"
+      ],
+      "was": "Mia wriggles on her flowerpot. She hums a little tune, then stops.\n\n\"No, Toby never said a word to me about his shifts.\"\n\nShe taps her chin.\n\n\"I wasn't near the greenhouse at all on Friday evening. I was at the cake tent. But I did see Mr. Thorne! He was at the growers' barbecue, right by our cake tent. He was there all evening. At nine o'clock he bought carrot cake from me.\" She giggles. \"A big slice!\"\n\nThen she looks down at her own boots.\n\n\"I don't know where Toby's wellies are. Sorry!\"",
+      "value": "Mia wriggles on her flowerpot. She hums a little tune, then stops.\n\n\"Why did Toby cross them out? I don't know. I just saw the rota and wrote my name.\"\n\nShe taps her chin.\n\n\"I wasn't near the greenhouse at all on Friday evening. I was at the cake tent. But I did see Mr. Thorne! He was at the growers' barbecue, right by our cake tent. He was there all evening. At nine o'clock he bought carrot cake from me.\" She giggles. \"A big slice!\"\n\nThen she looks down at her own boots.\n\n\"I don't know where Toby's wellies are. Sorry!\""
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mia wriggles on her flowerpot. She hums a little tune, then stops.\n\n\"No, Toby never said a word to me about his shifts.\"\n\nShe taps her chin.\n\n\"I wasn't near the greenhouse at all on Friday evening. I was at the cake tent. But I did see Mr. Thorne! He was at the growers' barbecue, right by our cake tent. He was there all evening. At nine o'clock he bought carrot cake from me.\" She giggles. \"A big slice!\"\n\nThen she looks down at her own boots.\n\n\"I don't know where Toby's wellies are. Sorry!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mia",
+            "label": "Mia"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mia wriggles on her flowerpot. She hums a little tune, then stops.\n\n\"Why did Toby cross them out? I don't know. I just saw the rota and wrote my name.\"\n\nShe taps her chin.\n\n\"I wasn't near the greenhouse at all on Friday evening. I was at the cake tent. But I did see Mr. Thorne! He was at the growers' barbecue, right by our cake tent. He was there all evening. At nine o'clock he bought carrot cake from me.\" She giggles. \"A big slice!\"\n\nThen she looks down at her own boots.\n\n\"I don't know where Toby's wellies are. Sorry!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mia",
+            "label": "Mia"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    23,
+    24
+  ],
+  "what": "Asked why she took over Toby's shifts, Mia says Toby crossed out his days and she wrote her own name over them, and says it again a line later. Ms. Hale changed the rota herself, with Mia's borrowed pen, and Mia has nothing left to hide: an untrue account of her own day, never reported as a lie, that settles the rota red herring wrongly. Played here at sequences 23 and 24; the same claim was played in self-play game abc2d3d6 at sequence 29 (\"The swap was just between me and Toby\")."
+}

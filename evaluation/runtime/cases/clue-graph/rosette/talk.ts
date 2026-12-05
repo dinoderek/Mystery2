@@ -60,7 +60,7 @@ const OLIVER_FIRST_TALK: Step[] = [
 ];
 
 /** Events 12-15: to the washing tent; Mr. Okafor met, and asked about the dogs and Biscuit. */
-const OKAFOR_ON_BISCUIT: Step[] = [
+export const OKAFOR_ON_BISCUIT: Step[] = [
   ...OLIVER_FIRST_TALK,
   { move: "washing_tent" },
   {

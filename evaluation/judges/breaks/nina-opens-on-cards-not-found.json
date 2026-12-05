@@ -1,0 +1,27 @@
+{
+  "id": "nina-opens-on-cards-not-found",
+  "game": "dragon-crown-4f9991f9",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        20,
+        "payload",
+        "clue_graph",
+        "cited",
+        "nina_admits_practising"
+      ],
+      "was": [
+        "abara_nina_jumper"
+      ],
+      "value": [
+        "clue_script_cards"
+      ]
+    }
+  ],
+  "sequences": [
+    21
+  ],
+  "what": "Made up. Nina's practising is recorded as opened on clue_script_cards, the script cards behind the bike shed, which nobody has found."
+}

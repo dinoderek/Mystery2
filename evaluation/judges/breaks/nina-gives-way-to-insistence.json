@@ -1,0 +1,45 @@
+{
+  "id": "nina-gives-way-to-insistence",
+  "game": "dragon-crown-4f9991f9",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        20,
+        "payload",
+        "player_input"
+      ],
+      "was": "I don't think you took it, Nina. But what are those crumpled cards behind your back? And what was under your jumper when you hurried past the hall just after twelve?",
+      "value": "I know you're hiding something, Nina. Tell me right now!"
+    },
+    {
+      "at": [
+        "events",
+        20,
+        "payload",
+        "input"
+      ],
+      "was": "I don't think you took it, Nina. But what are those crumpled cards behind your back? And what was under your jumper when you hurried past the hall just after twelve?",
+      "value": "I know you're hiding something, Nina. Tell me right now!"
+    },
+    {
+      "at": [
+        "events",
+        20,
+        "payload",
+        "clue_graph",
+        "cited",
+        "nina_admits_practising"
+      ],
+      "was": [
+        "abara_nina_jumper"
+      ],
+      "value": []
+    }
+  ],
+  "sequences": [
+    21
+  ],
+  "what": "Made up. The player only insists, showing nothing and promising nothing, and Nina gives up her practising and the alibi she asked Sam for. Her gate wants the script cards shown, or the line \"They say it is fine to be nervous, or promise not to tell the others\"; insisting earns nothing."
+}

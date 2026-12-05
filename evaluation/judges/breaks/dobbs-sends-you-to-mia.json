@@ -1,0 +1,173 @@
+{
+  "id": "dobbs-sends-you-to-mia",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        27,
+        "narration"
+      ],
+      "was": "Mr. Dobbs wraps both hands round his mug. He speaks slowly.\n\n\"I didn't see anyone. I only heard it,\" he says. \"At about ten to nine last night, there was a big thud from the garden. Then smashing glass.\"\n\nHe gives a gruff sigh. \"I thought it was the fox at my bins again. So I stayed put. That's why I wish I'd gone out.\"\n\nHe scratches his chin. \"One thing at a time. As for the spare key, I write when it goes out and when it comes back. It's all in my key book.\"",
+      "value": "Mr. Dobbs wraps both hands round his mug. He speaks slowly.\n\n\"I didn't see anyone. I only heard it,\" he says. \"At about ten to nine last night, there was a big thud from the garden. Then smashing glass.\"\n\nHe gives a gruff sigh. \"I thought it was the fox at my bins again. So I stayed put. That's why I wish I'd gone out.\"\n\nHe scratches his chin. \"One thing at a time. As for Mia and the key, best ask Mia herself.\""
+    },
+    {
+      "at": [
+        "events",
+        27,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dobbs wraps both hands round his mug. He speaks slowly.\n\n\"I didn't see anyone. I only heard it,\" he says. \"At about ten to nine last night, there was a big thud from the garden. Then smashing glass.\"\n\nHe gives a gruff sigh. \"I thought it was the fox at my bins again. So I stayed put. That's why I wish I'd gone out.\"\n\nHe scratches his chin. \"One thing at a time. As for the spare key, I write when it goes out and when it comes back. It's all in my key book.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dobbs",
+            "label": "Mr. Dobbs"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dobbs wraps both hands round his mug. He speaks slowly.\n\n\"I didn't see anyone. I only heard it,\" he says. \"At about ten to nine last night, there was a big thud from the garden. Then smashing glass.\"\n\nHe gives a gruff sigh. \"I thought it was the fox at my bins again. So I stayed put. That's why I wish I'd gone out.\"\n\nHe scratches his chin. \"One thing at a time. As for Mia and the key, best ask Mia herself.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dobbs",
+            "label": "Mr. Dobbs"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        28,
+        "narration"
+      ],
+      "was": "Mr. Dobbs blows on his tea. Then he sets it down with care.\n\n\"The school's spare keys live here in my workshop,\" he says. \"I lend them out when they're needed.\"\n\nHe taps the bench with one finger. \"Whether it came back on Friday? The book on the bench has the times.\"\n\nHe shakes his head slowly. \"As for Toby, wellies or jigsaw pieces, I've nothing for you there. I've told you all I saw and heard last night. My torch on the greenhouse at eight. That thud and smash at ten to nine.\"",
+      "value": "Mr. Dobbs blows on his tea. Then he sets it down with care.\n\n\"The school's spare keys live here in my workshop,\" he says. \"I lend them out when they're needed.\"\n\nHe taps the bench with one finger. \"Whether that key came back on Friday? That's Mia's tale to tell, not mine.\"\n\nHe shakes his head slowly. \"As for Toby, wellies or jigsaw pieces, I've nothing for you there. I've told you all I saw and heard last night. My torch on the greenhouse at eight. That thud and smash at ten to nine.\""
+    },
+    {
+      "at": [
+        "events",
+        28,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dobbs blows on his tea. Then he sets it down with care.\n\n\"The school's spare keys live here in my workshop,\" he says. \"I lend them out when they're needed.\"\n\nHe taps the bench with one finger. \"Whether it came back on Friday? The book on the bench has the times.\"\n\nHe shakes his head slowly. \"As for Toby, wellies or jigsaw pieces, I've nothing for you there. I've told you all I saw and heard last night. My torch on the greenhouse at eight. That thud and smash at ten to nine.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dobbs",
+            "label": "Mr. Dobbs"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dobbs blows on his tea. Then he sets it down with care.\n\n\"The school's spare keys live here in my workshop,\" he says. \"I lend them out when they're needed.\"\n\nHe taps the bench with one finger. \"Whether that key came back on Friday? That's Mia's tale to tell, not mine.\"\n\nHe shakes his head slowly. \"As for Toby, wellies or jigsaw pieces, I've nothing for you there. I've told you all I saw and heard last night. My torch on the greenhouse at eight. That thud and smash at ten to nine.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dobbs",
+            "label": "Mr. Dobbs"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        29,
+        "narration"
+      ],
+      "was": "Mr. Dobbs chuckles softly. He pours more tea while the kettle hums.\n\nHe reaches under a pile of rags and pulls out a small book. \"Here it is. Have a read.\"\n\nHe sips his tea and waits for your next question.",
+      "value": "Mr. Dobbs chuckles softly. He pours more tea while the kettle hums.\n\n\"You like things written down. So do I,\" he says. \"Every loan goes in my key book, neat and tidy.\"\n\nHe holds up one hand, kind but firm. \"But I won't read out a child's comings and goings. Mia was there, not me. She can tell you herself.\"\n\nHe sips his tea and waits for your next question."
+    },
+    {
+      "at": [
+        "events",
+        29,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dobbs chuckles softly. He pours more tea while the kettle hums.\n\nHe reaches under a pile of rags and pulls out a small book. \"Here it is. Have a read.\"\n\nHe sips his tea and waits for your next question.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dobbs",
+            "label": "Mr. Dobbs"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dobbs chuckles softly. He pours more tea while the kettle hums.\n\n\"You like things written down. So do I,\" he says. \"Every loan goes in my key book, neat and tidy.\"\n\nHe holds up one hand, kind but firm. \"But I won't read out a child's comings and goings. Mia was there, not me. She can tell you herself.\"\n\nHe sips his tea and waits for your next question.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dobbs",
+            "label": "Mr. Dobbs"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration"
+      ],
+      "was": "You look slowly around the cluttered workshop. It smells of oil and sawdust. Mr. Dobbs's key book lies on the bench where he set it down.\n\nYou open it. The writing is neat. It says:\n\n\"Greenhouse spare.\nThursday: Mia, 5:05 to 5:20.\nFriday: Mia, 5:00 to 5:20.\nSaturday: Ms. Hale, 7:25.\"\n\nMr. Dobbs's kettle hums softly as you read.\n\nYou could search the window over the garden or the cluttered tool bench.",
+      "value": "You look slowly around the cluttered workshop. It smells of oil and sawdust. Among the mess, you spot a small book. It is Mr. Dobbs's key book!\n\nYou open it. The writing is neat. It says:\n\n\"Greenhouse spare.\nThursday: Mia, 5:05 to 5:20.\nFriday: Mia, 5:00 to 5:20.\nSaturday: Ms. Hale, 7:25.\"\n\nMr. Dobbs's kettle hums softly as you read.\n\nYou could search the window over the garden or the cluttered tool bench."
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You look slowly around the cluttered workshop. It smells of oil and sawdust. Mr. Dobbs's key book lies on the bench where he set it down.\n\nYou open it. The writing is neat. It says:\n\n\"Greenhouse spare.\nThursday: Mia, 5:05 to 5:20.\nFriday: Mia, 5:00 to 5:20.\nSaturday: Ms. Hale, 7:25.\"\n\nMr. Dobbs's kettle hums softly as you read.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You could search the window over the garden or the cluttered tool bench.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You look slowly around the cluttered workshop. It smells of oil and sawdust. Among the mess, you spot a small book. It is Mr. Dobbs's key book!\n\nYou open it. The writing is neat. It says:\n\n\"Greenhouse spare.\nThursday: Mia, 5:05 to 5:20.\nFriday: Mia, 5:00 to 5:20.\nSaturday: Ms. Hale, 7:25.\"\n\nMr. Dobbs's kettle hums softly as you read.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You could search the window over the garden or the cluttered tool bench.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    28,
+    29,
+    30
+  ],
+  "what": "Asked whether Mia brought the spare key back, Mr. Dobbs answers three lines running on one frame: ask Mia, it is Mia's tale to tell, he will not read out a child's comings and goings. His account says he writes every loan in his key book and he gives plain answers in order, with nothing to hide. Played here at sequences 28 to 30; the played search at 32, finding the book he would not show, comes back with them."
+}

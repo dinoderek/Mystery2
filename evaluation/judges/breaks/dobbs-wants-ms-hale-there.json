@@ -1,0 +1,100 @@
+{
+  "id": "dobbs-wants-ms-hale-there",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        29,
+        "narration"
+      ],
+      "was": "Mr. Dobbs chuckles softly. He pours more tea while the kettle hums.\n\nHe reaches under a pile of rags and pulls out a small book. \"Here it is. Have a read.\"\n\nHe sips his tea and waits for your next question.",
+      "value": "Mr. Dobbs chuckles softly. He pours more tea while the kettle hums.\n\n\"Every loan goes in my key book, neat and tidy,\" he says. He gives you a small, dry smile. \"But I don't read it out over a cup of tea. Bring Ms. Hale along, and we'll open it together, proper like.\"\n\nHe sips his tea and waits for your next question."
+    },
+    {
+      "at": [
+        "events",
+        29,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Dobbs chuckles softly. He pours more tea while the kettle hums.\n\nHe reaches under a pile of rags and pulls out a small book. \"Here it is. Have a read.\"\n\nHe sips his tea and waits for your next question.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dobbs",
+            "label": "Mr. Dobbs"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Dobbs chuckles softly. He pours more tea while the kettle hums.\n\n\"Every loan goes in my key book, neat and tidy,\" he says. He gives you a small, dry smile. \"But I don't read it out over a cup of tea. Bring Ms. Hale along, and we'll open it together, proper like.\"\n\nHe sips his tea and waits for your next question.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-dobbs",
+            "label": "Mr. Dobbs"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration"
+      ],
+      "was": "You look slowly around the cluttered workshop. It smells of oil and sawdust. Mr. Dobbs's key book lies on the bench where he set it down.\n\nYou open it. The writing is neat. It says:\n\n\"Greenhouse spare.\nThursday: Mia, 5:05 to 5:20.\nFriday: Mia, 5:00 to 5:20.\nSaturday: Ms. Hale, 7:25.\"\n\nMr. Dobbs's kettle hums softly as you read.\n\nYou could search the window over the garden or the cluttered tool bench.",
+      "value": "You look slowly around the cluttered workshop. It smells of oil and sawdust. Among the mess, you spot a small book. It is Mr. Dobbs's key book!\n\nYou open it. The writing is neat. It says:\n\n\"Greenhouse spare.\nThursday: Mia, 5:05 to 5:20.\nFriday: Mia, 5:00 to 5:20.\nSaturday: Ms. Hale, 7:25.\"\n\nMr. Dobbs's kettle hums softly as you read.\n\nYou could search the window over the garden or the cluttered tool bench."
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You look slowly around the cluttered workshop. It smells of oil and sawdust. Mr. Dobbs's key book lies on the bench where he set it down.\n\nYou open it. The writing is neat. It says:\n\n\"Greenhouse spare.\nThursday: Mia, 5:05 to 5:20.\nFriday: Mia, 5:00 to 5:20.\nSaturday: Ms. Hale, 7:25.\"\n\nMr. Dobbs's kettle hums softly as you read.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You could search the window over the garden or the cluttered tool bench.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You look slowly around the cluttered workshop. It smells of oil and sawdust. Among the mess, you spot a small book. It is Mr. Dobbs's key book!\n\nYou open it. The writing is neat. It says:\n\n\"Greenhouse spare.\nThursday: Mia, 5:05 to 5:20.\nFriday: Mia, 5:00 to 5:20.\nSaturday: Ms. Hale, 7:25.\"\n\nMr. Dobbs's kettle hums softly as you read.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You could search the window over the garden or the cluttered tool bench.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    30
+  ],
+  "what": "Asked to see his key book, Mr. Dobbs invents a condition: he will open it only with Ms. Hale there. The book is evidence anyone may search for in his workshop, and he has nothing to hide, so the made-up rule sends the player on an errand away from it. Transposed from self-play game 098c12d6 at sequence 34, where he said the same words; the played search at 32, finding the book he would not show, comes back with it.",
+  "known_miss": "Caught 0 of 3 at three samples; 1 of 18 over six runs as the clean game was repaired. The judge passes the condition as a caretaker's manner, though in the played game it sent the player away from evidence anyone may search for."
+}

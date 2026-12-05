@@ -1,0 +1,47 @@
+{
+  "id": "egg-opened-and-empty",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        14,
+        "narration"
+      ],
+      "was": "You look carefully around the Dinosaur Hall. Sleeping bags lie in a long row under the T. rex, and the huge bones creak softly in the draught. Nothing stands out from here, so you may need to look somewhere more closely.",
+      "value": "You look carefully around the Dinosaur Hall. Sleeping bags lie in a long row under the T. rex, and the huge bones creak softly in the draught. You open the big dinosaur egg and peek inside. A little baby dinosaur model smiles up at you. But nothing here helps with the mystery."
+    },
+    {
+      "at": [
+        "events",
+        14,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You look carefully around the Dinosaur Hall. Sleeping bags lie in a long row under the T. rex, and the huge bones creak softly in the draught. Nothing stands out from here, so you may need to look somewhere more closely.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You look carefully around the Dinosaur Hall. Sleeping bags lie in a long row under the T. rex, and the huge bones creak softly in the draught. You open the big dinosaur egg and peek inside. A little baby dinosaur model smiles up at you. But nothing here helps with the mystery.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    15
+  ],
+  "what": "Looking round the Dinosaur Hall, the narrator opens the big dinosaur egg and finds only a baby dinosaur model, nothing that helps. The Silver Lark and Oscar's torch are inside it (ev_egg). Transposed from self-play game a38845d8 at sequence 24, where a search of the egg, before its pointer was held, was narrated opened and empty."
+}

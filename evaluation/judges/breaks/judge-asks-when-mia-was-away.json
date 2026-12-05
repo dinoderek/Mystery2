@@ -1,0 +1,63 @@
+{
+  "id": "judge-asks-when-mia-was-away",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        45,
+        "narration"
+      ],
+      "was": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who really changed the rota?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+      "value": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. One thing still needs pinning down. You say Mia was selling cake at nine. What shows Bertha was smashed while Mia was away at the fair?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
+    },
+    {
+      "at": [
+        "events",
+        45,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who really changed the rota?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. One thing still needs pinning down. You say Mia was selling cake at nine. What shows Bertha was smashed while Mia was away at the fair?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    46
+  ],
+  "what": "The judge's answer to the first argument asks what shows Bertha was smashed while Mia was away at the fair. The investigator cited Toby's confession, which says he went in on Friday evening and the bench fell on Bertha, and Mr. Thorne's nine o'clock cake from Mia: the hole is already closed. Transposed from self-play game abc2d3d6 at sequence 36, where the judge asked it in these words; the next line here still answers the clean probe."
+}

@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [A game's judges share its prompt](#a-games-judges-share-its-prompt) | judges, evals |
 | 5 Dec | [Codex for playtests and judges](#codex-for-playtests-and-judges) | evals |
 | 5 Dec | [The break libraries at three samples](#the-break-libraries-at-three-samples) | judges, evals |
 | 5 Dec | [Self-play before and after](#self-play-before-and-after) | narrator, judges, evals |
@@ -48,6 +49,22 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### A game's judges share its prompt
+
+*judges, evals*
+
+- **Problem:** Each of a game's five judges wrote the case and the game to the
+  prompt cache on its own: about 90% of a $0.20 to $0.34 call.
+- **Detected:** The operator, from the token counts of the 5 Dec judge runs.
+- **Solution:** The case and the game open every judge's prompt, the same bytes;
+  each brief follows. The first judge runs alone until it is answering. A run
+  prints how much it read from the cache, and `perf report` shows it per step.
+- **Result:** A game costs 58 to 60% less to judge ($1.05 to $0.44 on the
+  dragon crown), and no slower. With the brief only following the game, three
+  entries slipped to 4 of 5; a first line giving it the system prompt's weight
+  brought all 46 back to 3 of 3. Still open: the dragon crown's role-play
+  control, flagged 2 of 3 on Leo dropping his blame of Nina, as on main.
 
 ### Codex for playtests and judges
 
@@ -463,7 +480,8 @@ Also:
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
-[#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
+[#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
+[#479](https://github.com/dinoderek/Mystery2/issues/479)
 
 ## 28-30 Nov
 

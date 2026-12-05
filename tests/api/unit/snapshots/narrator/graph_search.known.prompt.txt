@@ -33,7 +33,7 @@ You may add a harmless object to the scene: it is not a thing or spot the case n
 ## The notebook
 A clue found goes in the investigator's notebook: give it one notebook entry, its id exactly as given and a line of about 24 words that a child can read. The line is all the investigator keeps of the clue, so it carries every name, time, place and object of its fact, and the spot named in names_spot: make it longer rather than drop one. Before you answer, check the line against its fact, detail by detail. Finding nothing, the notebook is empty: [].
 
-Anything you make up and tell on this turn that is worth keeping goes in lore, so that it is told the same way later. At most 2 entries, each one fact of 25 words or fewer, about the place ("about": { "location": graph_search_context.location_id }). Lore goes in no notebook. Nothing made up: [].
+Anything you make up and tell on this turn that is worth keeping goes in lore, so that it is told the same way later. At most 4 entries, each one fact of 40 words or fewer, about the place ("about": { "location": graph_search_context.location_id }). Lore goes in no notebook. Nothing made up: [].
 
 Return JSON:
 {

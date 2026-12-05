@@ -118,15 +118,14 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
   came out, is dropped; gibberish records nothing.
 - **Search** (`graph_search`) gives one clue. The engine names the spot from
   the words, else the narrator picks a visible spot's clue, the room's, or
-  none. Until a hidden spot shows, words fitting it best find nothing; the
-  narrator never hears of it.
+  none ([hidden spots](ai-runtime.md#what-each-role-sees)).
 - **Notebook lines**, one per clue a turn brings out, are saved in the event's
   `notebook`; a missing, extra, blank or repeated line fails the turn, one for
   a held clue is dropped. Every reader uses it.
 - **Notebook**: every held clue, with kind and whether taken back, then the
   leads: someone unmet, someone with more to give, a hidden spot newly shown,
   each new on its turn. No conclusion, truth, rule or gate wording reaches
-  the browser; a farewell sees only found clues.
+  the browser.
 
 ## Accusation
 
@@ -138,8 +137,8 @@ It returns who is accused, the held clues cited, its move (`clarify`, `probe`,
 
 The engine checks it before saving: cited clues not held are dropped; at the
 sixth line it must rule; `proven` needs the culprit named and a standing clue
-cited. Anything else fails the turn as invalid output. Each line saves its
-`move`, `ruling` and `hole`, which replay and trace read.
+cited. Anything else fails the turn. Each line saves its `move`, `ruling` and
+`hole`.
 Won endings (`graph_ending`) explain, `graph_case_question` answers; losses,
 nothing.
 
@@ -148,7 +147,9 @@ nothing.
 Talk plays a character freely behind one line: nothing said may make the
 truth false, or give away an unearned secret. Nothing contradicts the case or
 earlier narration; nothing a detective would note is invented; a secret comes
-out only as its clue, told whole; a lie is the character's, never the
-narrator's. Other scenes add only scenery and manner; invented detail is
-lore. Cases:
+out only as its clue, told whole. A lie is the character's, never the
+narrator's: only one with something to hide (a secret not out, or a lie not
+taken back) tells a new one, reported with its reason
+([kept](ai-runtime.md#narration-style)), never a clue. Other scenes add only
+scenery and manner; invented detail is lore. Cases:
 `evaluation/runtime/cases/clue-graph/` ([grading](../evaluation/runtime/README.md)).

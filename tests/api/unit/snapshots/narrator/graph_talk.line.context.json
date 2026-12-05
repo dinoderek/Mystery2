@@ -173,7 +173,8 @@
           "id": "react_thorne_boot",
           "line": "Mr. Thorne's ears turn red and he scuffs one huge boot on the grass."
         }
-      ]
+      ],
+      "may_lie": true
     }
   }
 }

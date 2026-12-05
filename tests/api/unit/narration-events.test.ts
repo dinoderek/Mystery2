@@ -12,6 +12,19 @@ import {
 } from "../../testkit/src/fixtures.ts";
 
 describe("narration event helpers", () => {
+  it("never hands the browser a character's lies, whose reasons name what they hide", () => {
+    const lore = [{ about: { character: "tilly" }, fact: "Tilly hums." }];
+    const event = readNarrationEvent({
+      sequence: 4,
+      event_type: "ask",
+      narration: "\"Just Biscuit's things,\" Tilly whispers.",
+      narration_parts: [createNarrationPart("\"Just Biscuit's things,\" Tilly whispers.", NARRATOR_SPEAKER)],
+      payload: { lore, lies: [{ character: "tilly", says: "Tilly says the bag holds only Biscuit's things.", why: "The rosette is in it." }] },
+    });
+
+    expect(event.payload).toEqual({ lore });
+  });
+
   it("preserves ordered narration parts when reading persisted events", () => {
     const event = readNarrationEvent({
       sequence: 3,

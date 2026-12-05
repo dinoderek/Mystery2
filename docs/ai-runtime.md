@@ -17,9 +17,6 @@ replay: the system message sets the output format, the user message carries
 the prompt and context. Tests compare live and replay
 messages byte for byte (`tests/api/unit/narrator-messages.test.ts`).
 
-Recorded state replaces refereeing: the engine derives what a turn can bring
-out from the graph and the events.
-
 ## Roles
 
 The roles and their output contracts are `ai-contracts.ts`. `graph_talk` plays
@@ -44,9 +41,12 @@ Only the narrator speaks as the judge, at the ending and after it, which may
 quote a character. No role mentions a deadline; `graph_ending` states the action
 count. A scene may add harmless scenery and manner
 within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
-Talk and search return what they make up as `lore` (at most two 25-word facts
+Talk and search return what they make up as `lore` (at most four 40-word facts
 about a place or person), saved in `payload.lore` for later turns
-(`clue-graph/lore.ts`). The reading level always wins.
+(`clue-graph/lore.ts`). A character's new lie and reason go in `payload.lies`
+if narrated, handed back only to their later lines, never the browser, as
+untrue. The reading
+level always wins.
 
 **Content outranks length.** Each role's length guidance first names what its
 turn must say in full (`MUST_SAY` in `ai-prompts.ts`); the word budget
@@ -95,9 +95,9 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
 - The backend re-checks every reported clue against what the state offered
   (`turn/resolve-clue-graph.ts`): a report not offered, a secret on clues not
   held, notebook lines that
-  are not exactly the clues that came out, or narration using too few of a
-  clue's fact words to have said it (`clue-graph/spoken.ts`), fail the turn
-  before anything is saved.
+  are not exactly the clues that came out, narration using too few of a
+  clue's fact words to have said it (`clue-graph/spoken.ts`), or a lie from a
+  character with nothing to hide, fail the turn before anything is saved.
 - When the model reports `input_understood: false` (gibberish), the parser
   empties what the turn earned; nothing is counted.
 - Rules that span fields are the parser's, never asked of the model.
@@ -139,8 +139,7 @@ parsed from narration.
 confirms the opening: the same `ambience` call a move makes, as a first visit
 with no clues held. It is refused unless the session's only event is `start`,
 so a double confirmation cannot narrate twice. Its
-`move` event carries `role: "enter"` so a replayed transcript does not invent a
-`move to …` line the player never typed.
+`move` event carries `role: "enter"`, so replay invents no `move to …` line.
 
 ## The mock provider
 
@@ -157,8 +156,8 @@ Contract, prompt, context and provider changes update its tests.
   with its role and cause (`request.ai_retriable`); the player sees only the
   narrator thinking until an answer or the final failure.
 - A blueprint that cannot be read or parsed is logged (`blueprint.read_failed`,
-  `blueprint.parse_failed`) and treated as missing; a parse failure is
-  logged once per version of the file.
+  `blueprint.parse_failed`) and treated as missing; a parse failure, once
+  per file version.
 - Every AI call logs one JSON line to stdout; `AI_CALL_LOG` adds full prompts
   and outputs (`docs/ai-configuration.md`).
 - Each AI-narrated event stores its call's model in `game_events.model` and

@@ -212,9 +212,17 @@ function readTypedInput(row: EventRow): string | null {
 }
 
 /**
- * One event as a transcript shows it. The player's line comes first: the one
- * stored with the event, or for an event saved without one, the line rebuilt
- * from what it did.
+ * A saved payload as the browser gets it: without a character's lies, whose
+ * reasons name what they hide. The narration already says the lie itself.
+ */
+export function clientPayload(payload: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(payload).filter(([key]) => key !== "lies"));
+}
+
+/**
+ * One event as a transcript shows it, for the browser. The player's line
+ * comes first: the one stored with the event, or for an event saved without
+ * one, the line rebuilt from what it did.
  */
 export function readNarrationEvent(row: EventRow): NarrationEventRecord {
   const speaker = isRecord(row.payload)
@@ -237,7 +245,7 @@ export function readNarrationEvent(row: EventRow): NarrationEventRecord {
     sequence: typeof row.sequence === "number" ? row.sequence : 0,
     event_type: readString(row.event_type) ?? "event",
     narration_parts: narrationParts,
-    payload: isRecord(row.payload) ? row.payload : null,
+    payload: isRecord(row.payload) ? clientPayload(row.payload) : null,
     created_at: typeof row.created_at === "string" ? row.created_at : undefined,
   };
 }

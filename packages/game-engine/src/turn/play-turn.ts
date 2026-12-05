@@ -26,7 +26,7 @@ import { HELP_NOTE, interpretLine, type GrammarState, type Interpretation } from
 import type { EngineAIProfile, EngineContext, GameSessionRow, SaveEvent } from "../context.ts";
 import { RequestRejectedError, SaveConflictError } from "../errors.ts";
 import type { LogWriter } from "../logging.ts";
-import { logNarrationEventSaved } from "../narration.ts";
+import { clientPayload, logNarrationEventSaved } from "../narration.ts";
 import { countAction, turnEffect, type TurnEffect } from "./effect.ts";
 import { nextSequenceAfter, noTurnEvent, playedEvents } from "./no-turn.ts";
 import { planAction } from "./plan.ts";
@@ -203,7 +203,7 @@ function savedEventView(sequence: number, event: SaveEvent) {
   return {
     sequence,
     event_type: event.event_type,
-    payload: event.payload,
+    payload: event.payload ? clientPayload(event.payload) : event.payload,
     narration_parts: event.narration_parts,
   };
 }

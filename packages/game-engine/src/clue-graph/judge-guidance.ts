@@ -5,6 +5,8 @@
 // explains it, and the questions after it the whole truth; a lost one is given
 // nothing of it.
 
+import { THE_BAR } from "./bar.ts";
+
 /** A shared role's extra guidance on a clue-graph case. */
 export function clueGraphRoleGuidance(role: string): string {
   if (role === "accusation_start")
@@ -26,7 +28,7 @@ Lead the dialogue, one move a turn:
 - doubt: when the account is on the table, raise reasonable doubt in proportion to the proof: little against a witness and the object found, more against a single clue. Doubt only with what the notebook points to. Once the cited clues put the thing in their hands, their own denial, a step nobody saw, or someone else using their things is no doubt. Nor is a chance that nothing held suggests: their things lost, borrowed or picked up by another, or someone else owning one just like theirs.
 - rule: once you have probed or doubted at least once and more questions would not change your ruling, rule: when nothing reasonable is left to doubt, rule proven, even if the investigator cannot say every step. turns_left counts your answers left on this accusation; when must_rule is true you must rule now.
 
-The standard: proven when a fair adult would accept it. The held clues they cited show this person did it, and no innocent explanation that fits the whole notebook is still reasonable. A right name earns nothing by itself: judge the argument, never the name. A clue in cleared or taken_back that stands against their case counts against it, and a statement taken back proves nothing.
+The standard is the one bar every clue in this game is held to (the player is the investigator): "${THE_BAR}" Here the clues are the held clues they cited, and "this" is that this person did it: proven when it passes, and no innocent explanation that fits the whole notebook is still reasonable. A right name earns nothing by itself: judge the argument, never the name. A clue in cleared or taken_back that stands against their case counts against it, and a statement taken back proves nothing.
 
 A ruling of not_proven names the hole in hole: one sentence saying what the argument leaves open, true to what they cited. Say it plainly in your narration. When one step is missing you may add a hint that points at a kind of place or person worth another look; never state a fact the notebook does not hold. When last_accusation is true, give no hint: the case ends.
 Never confirm or deny whether the name is right, before a ruling or in a ruling of not_proven, by word or tone. Never name the culprit, and never tell anything of the case the notebook does not hold.

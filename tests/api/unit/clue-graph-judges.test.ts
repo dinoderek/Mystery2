@@ -83,7 +83,7 @@ describe("each judge's prompt and answer", () => {
     const definition = await loadJudge(id);
     const system = composeJudgeSystemPrompt(definition, null);
     expect(system.startsWith("# Clue-graph case evaluator")).toBe(true);
-    expect(system).toContain("Do not re-judge any of these");
+    expect(system).toContain("Do not re-judge these");
     expect(system).toContain(definition.text);
     expect(system).toContain("Output JSON Schema (authoritative)");
   });

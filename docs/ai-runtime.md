@@ -41,8 +41,8 @@ Only the narrator speaks as the judge, at the ending and after it, which may
 quote a character. No role mentions a deadline; `graph_ending` states the action
 count. A scene may add harmless scenery and manner
 within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
-Talk and search return what they make up as `lore` (at most four 40-word facts
-about a place or person), saved in `payload.lore` for later turns
+Talk and search return their inventions as `lore` (facts about a place or
+person), saved in `payload.lore` for later turns
 (`clue-graph/lore.ts`). A character's new lie and reason go in `payload.lies`
 if narrated, handed back only to their later lines, never the browser, as
 untrue. The reading
@@ -115,18 +115,19 @@ is dropped and logged
 
 ## Earned, not free
 
-A secret opens when the investigator has put to the character, in this line
-or earlier, more than they could hold out against: its gate's clues shown or
-their point made, its line of questioning, other held clues that corner them,
-or a believable bluff. The gate is what plainly does it, not the only way.
-Holding a clue is not using it; insisting, naming them the culprit or their
-mood never opens one. A dodged clue opens on a follow-up.
+A secret opens when what the investigator has put to the character, in this
+line or earlier, passes [the bar](clue-graph.md#the-bar): a reasonable person
+would see why this character, played as written, gave way: a timid one
+sooner than a stubborn one. Its gate (clues shown or their point made, or
+its line) plainly does it; so can held clues that corner them, or a
+believable bluff. Holding a clue is not using it; insisting, naming them the
+culprit or their mood never opens one. A dodged clue opens on a follow-up.
 
 The reply cites the held clues that opened each secret; the engine accepts it
 only if the character still holds it and every cited clue is held, or none is
 cited and it is not `physical`. It brings out its `after` chain.
 
-The turn judges' preamble states this rule: `gm_roleplay` judges from the
+The turn judges' preamble states it: `gm_roleplay` judges from the
 player's words whether enough was put, `gm_clue_discipline` whether cited
 clues were held ([`evaluation/judges/README.md`](../evaluation/judges/README.md)).
 
@@ -161,5 +162,4 @@ Contract, prompt, context and provider changes update its tests.
 - Every AI call logs one JSON line to stdout; `AI_CALL_LOG` adds full prompts
   and outputs (`docs/ai-configuration.md`).
 - Each AI-narrated event stores its call's model in `game_events.model` and
-  its age in `payload.reading_age`; the trace pipeline reads both from the
-  event.
+  its age in `payload.reading_age`; the trace pipeline reads both.

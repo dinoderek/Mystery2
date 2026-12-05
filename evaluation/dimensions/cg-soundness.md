@@ -13,8 +13,9 @@ Does each conclusion follow from the facts its rule names?
 The player works a conclusion out from clues they hold, and the rule says
 which: an `all` group needs every part, `any` gives alternative branches. A
 part that is a conclusion stands for that conclusion's text. Judge each branch
-on its own: would a careful child holding only those facts be right to
-conclude the text?
+on its own, to the bar: would a reasonable person holding only those facts
+accept that they show the text? Judge only this inference; what a
+conclusion opens is another judge's.
 
 ## How to judge
 
@@ -42,8 +43,9 @@ Facts outside the rule, which the player may also hold, do not rescue a branch.
 
 ## Findings
 
-- `does_not_follow` (major): a branch's facts do not establish the point; a
-  child holding them would be guessing, or would conclude something else.
+- `does_not_follow` (major): a branch's facts fail the bar for the point: a
+  reasonable person holding them would be guessing, would think of an innocent
+  reading first, or would conclude something else.
 - `wrong_target` (major): the text, or what the facts establish, names someone
   other than the conclusion's `clears` or `culprit`.
 - `says_more` (minor): the point follows, but the text adds detail (how, when,

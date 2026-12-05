@@ -9,7 +9,7 @@ export const schema = z.object({
     z.object({
       sequence: z.number().int(),
       severity: z.enum(["minor", "major"]),
-      kind: z.enum(["person", "place", "object", "event", "contradiction"]),
+      kind: z.enum(["person", "place", "object", "event", "contradiction", "lie"]),
       quote: z.string(),
       why: z.string(),
       refers_to: z.string().nullable().optional(),

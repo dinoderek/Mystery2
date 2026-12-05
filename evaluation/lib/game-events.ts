@@ -116,6 +116,49 @@ export function notebookLinesForEvent(event: GameEventLike): Record<string, stri
   return lines.length > 0 ? Object.fromEntries(lines) : null;
 }
 
+/** A secret a talk line opened, with the held clues the reply cited for it: none for a bluff or a plain line. */
+export interface OpenedSecret {
+  id: string;
+  cited: string[];
+}
+
+/** A lie a character told of their own on a talk line, with their reason for it. */
+export interface ToldLie {
+  says: string;
+  why: string;
+}
+
+/** What a talk line reported beyond its clues: the secrets it opened and the lies told. Each only when present. */
+export interface TalkReports {
+  opened?: OpenedSecret[];
+  lies?: ToldLie[];
+}
+
+/** The lies in a reply's or a saved event's `lies`, each with both its words and its reason. */
+export function readLies(value: unknown): ToldLie[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry: { says?: unknown; why?: unknown } | null) =>
+    typeof entry?.says === "string" && typeof entry.why === "string" ? [{ says: entry.says, why: entry.why }] : [],
+  );
+}
+
+/** Only the reports a line made, so a turn without any carries neither field. */
+export function talkReports(opened: OpenedSecret[], lies: ToldLie[]): TalkReports {
+  return { ...(opened.length > 0 ? { opened } : {}), ...(lies.length > 0 ? { lies } : {}) };
+}
+
+// A saved talk line's reports: the secrets its `clue_graph` line event opened,
+// each with the clues it `cited` (saved only for those that cited any), and
+// the lies kept in `payload.lies`. Empty for any other event.
+export function talkReportsForEvent(event: GameEventLike): TalkReports {
+  const payload = event.payload ?? null;
+  const recorded = payload?.clue_graph as { type?: unknown; opened?: unknown; cited?: unknown } | undefined;
+  const line = typeof recorded === "object" && recorded !== null && recorded.type === "line" ? recorded : null;
+  const cited = line && typeof line.cited === "object" && line.cited !== null ? (line.cited as Record<string, unknown>) : {};
+  const opened = line ? readStringArray(line as Record<string, unknown>, "opened").map((id) => ({ id, cited: readStringArray(cited, id) })) : [];
+  return talkReports(opened, readLies(payload?.lies));
+}
+
 /** Whether the narrator wrote this event: the engine records its model then. */
 export function isNarrated(event: { model?: string | null }): boolean {
   return typeof event.model === "string" && event.model.length > 0;

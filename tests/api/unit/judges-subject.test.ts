@@ -6,7 +6,7 @@ import {
   revealedClueIdsFromResponse,
 } from "../../../evaluation/judges/subject.ts";
 import { reconstructTrace } from "../../../evaluation/trace/lib/reconstruct.ts";
-import { makeMultiStepEvents, makeRawTrace } from "./trace-fixtures";
+import { makeClueGraphRawTrace, makeMultiStepEvents, makeRawTrace } from "./trace-fixtures";
 
 // Both harnesses project into ONE subject shape so the same judge brief grades
 // a whole played session and a single replayed interaction. These tests pin the
@@ -230,5 +230,79 @@ describe("projectTraceSubject", () => {
     for (const turn of accusation) {
       expect(String(turn.role_name)).toMatch(/^graph_ending$/);
     }
+  });
+});
+
+describe("a talk line's reports", () => {
+  // The judges weigh a secret by the clues its reply cited, and a lie by its
+  // teller's reason, so a subject carries both wherever the harness has them.
+  const LINE = {
+    type: "line",
+    character: "dobbs",
+    opened: ["dobbs_saw_toby", "dobbs_bluffed"],
+    asked: [],
+    seen: [],
+    cited: { dobbs_saw_toby: ["clue_welly_prints"] },
+  };
+  const LIES = [{ character: "dobbs", says: "I slept through it all.", why: "He does not want to be asked about his rounds." }];
+  const REPORTS = {
+    opened: [
+      { id: "dobbs_saw_toby", cited: ["clue_welly_prints"] },
+      { id: "dobbs_bluffed", cited: [] },
+    ],
+    lies: [{ says: "I slept through it all.", why: "He does not want to be asked about his rounds." }],
+  };
+
+  function traceWithReports() {
+    const trace = makeClueGraphRawTrace();
+    const line = trace.events.find((event) => event.sequence === 5)!;
+    line.payload = { ...line.payload, clue_graph: { ...(line.payload!.clue_graph as object), ...LINE }, lies: LIES };
+    return trace;
+  }
+
+  it("carries a saved line's opened secrets with their citations, and its lies with their reasons, in a trace", () => {
+    const subject = projectTraceSubject(reconstructTrace(traceWithReports()).turns);
+    expect(subject.turns.find((turn) => turn.sequence === 5)).toMatchObject(REPORTS);
+  });
+
+  it("leaves both out of a turn that reported neither", () => {
+    const subject = projectTraceSubject(reconstructTrace(makeClueGraphRawTrace()).turns);
+    for (const turn of subject.turns) {
+      expect(turn).not.toHaveProperty("opened");
+      expect(turn).not.toHaveProperty("lies");
+    }
+  });
+
+  it("carries them from a fixture history row", () => {
+    const interaction = makeInteraction();
+    const history = interaction.given.history as Array<{ payload: Record<string, unknown> }>;
+    history[1].payload = { ...history[1].payload, clue_graph: LINE, lies: LIES };
+    const subject = projectInteractionSubject(interaction, { roleName: "graph_talk" });
+    expect(subject.turns[1]).toMatchObject(REPORTS);
+    expect(subject.turns[2]).not.toHaveProperty("opened");
+  });
+
+  it("reads a cli reply's opened secrets, bare or cited, and its lies", () => {
+    const raw = {
+      opened: [{ id: "dobbs_saw_toby", by: ["clue_welly_prints"] }, "dobbs_bluffed"],
+      answered: [],
+      lies: [{ says: "I slept through it all.", why: "He does not want to be asked about his rounds." }, { says: "No reason." }],
+    };
+    const subject = projectInteractionSubject(makeInteraction({ response: { narration_text: "…", raw } }), { roleName: "graph_talk" });
+    expect(subject.turns[2]).toMatchObject(REPORTS);
+  });
+
+  it("reads nothing from a cli reply that was not understood, as the engine keeps nothing from it", () => {
+    const raw = { input_understood: false, opened: [{ id: "dobbs_saw_toby", by: [] }], answered: [], lies: REPORTS.lies };
+    const subject = projectInteractionSubject(makeInteraction({ response: { narration_text: "…", raw } }), { roleName: "graph_talk" });
+    expect(subject.turns[2]).not.toHaveProperty("opened");
+    expect(subject.turns[2]).not.toHaveProperty("lies");
+  });
+
+  it("reads a server reply's saved line, which carries no lies", () => {
+    const raw = { events: [{ event_type: "ask", payload: { clue_graph: LINE } }] };
+    const subject = projectInteractionSubject(makeInteraction({ response: { narration_text: "…", raw } }), { roleName: "graph_talk" });
+    expect(subject.turns[2].opened).toEqual(REPORTS.opened);
+    expect(subject.turns[2]).not.toHaveProperty("lies");
   });
 });

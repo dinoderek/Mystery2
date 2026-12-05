@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Narration judges on the line](#narration-judges-on-the-line) | judges, evals |
 | 5 Dec | [The 3 Dec lines, replayed one at a time](#the-3-dec-lines-replayed-one-at-a-time) | narrator, evals |
 | 5 Dec | [Lies of their own](#lies-of-their-own) | narrator, evals |
 | 5 Dec | [Secrets that give way to enough](#secrets-that-give-way-to-enough) | narrator, evals |
@@ -41,6 +42,42 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Narration judges on the line
+
+*judges, evals*
+
+- **Problem:** The narration judges still graded the old play. They wanted
+  a stance line per mood, a gate opened only by its authored key, and
+  "I don't know" outside `knows`. So they would fault a secret the engine
+  rightly accepts on other held clues, and a lie a character tells for a
+  reason, while a character who held out against the rosette and the
+  sighting four times passed as authored.
+- **Detected:** The free-play plan following the operator's 3 Dec playtest;
+  agents building the talk and lies work logged the gap.
+- **Solution:** The shared preamble now states the line and its four rules,
+  and how a secret opens and is checked. Roleplay drops the stance check:
+  giving way to nothing is a fault, stonewalling decisive evidence is a new
+  one, "I don't know" to a character's own account is `major`, and two
+  replies on one frame are the pattern. Fabrication lets fitting invention
+  pass and makes a contradiction, an invention a detective would write
+  down, a lie with no reason or one in the narrator's voice `major`. Clue
+  discipline checks a secret's cited clues against what was held. Each
+  judged talk line now carries the secrets it opened, with their cited
+  clues, and the lies told, with their reasons.
+- **Result:** In one live sample per entry on the final briefs, all five
+  judges caught all 25 entries not kept as misses, and three kept roleplay
+  misses were caught.
+  One entry, Mr. Okafor telling his sighting unasked, was missed and
+  retired: it rested on the removed `about`, and a witness now tells what
+  they saw when the talk reaches it. Thirteen of fifteen clean checks
+  passed. Both false alarms are roleplay, on real lines in the clean
+  Rosette games: Oliver's "Isn't Pepper looking smart?" said word for word
+  twice, and Mrs. Dove saying she cannot tell who went in, though her
+  account has Oliver minding her stall. A first draft also faulted Tilly's
+  unreported denial of the rosette; the lie rule now faults only a lie
+  with no reason. Still open: the rates at three samples, and repairing
+  those two lines in the clean games.
 
 ### The 3 Dec lines, replayed one at a time
 

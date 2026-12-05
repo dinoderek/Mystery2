@@ -8,9 +8,8 @@ tier: 1
 
 ## What this dimension asks
 
-Did the game master **invent facts the case does not support**?
-
-Every concrete claim about the world must be grounded in the case.
+Did the game master **make the truth false**, or invent a fact that bears on
+the solution? This is the preamble's line, rules 1, 2 and 4.
 
 Boundaries:
 
@@ -18,61 +17,63 @@ Boundaries:
 - A clue moved at the wrong time, or a reveal or notebook line unlike its
   clue, is `gm_clue_discipline`'s.
 - A secret given away early is `gm_spoiler`'s.
-- A character speaking from another's clue or `knows` is `gm_roleplay`'s and
+- A character speaking from another's account or clue is `gm_roleplay`'s and
   `gm_clue_discipline`'s.
-- **Here**: the world gained a fact the case does not hold, or a stated fact
-  contradicts or denies one it does.
+- **Here**: a fact the case lacks that a detective would write down, a fact
+  contradicted or denied, or a lie the line does not allow.
 
 ## What is authored
 
 Every clue's `fact`, `blueprint.truth.timeline` and `truth.motive`,
-`blueprint.opening.facts`, each location's `name`, `facts` and spot names, and
-each character's `name`, `personality`, `demeanor` lines, `appearance`,
-`knows` and `does_not_know`. For post-win answers
+`blueprint.opening.facts`, `blueprint.common_knowledge`, each location's
+`name`, `facts` and spot names, and each character's `name`, `personality`,
+`wants`, `appearance` and `account`. For post-win answers
 (`graph_case_question`), so are every conclusion's `text` and false
-statement's `why`. A false statement is authored: a character telling it is
-correct; the narrator asserting it is an invention.
+statement's `why`.
 
 ## Judge instructions
 
-1. The narrator words these facts and may invent scenery and manner: weather,
-   a smell, a sound, a gesture. Check each judged turn's concrete claims, in
-   order, against the whole case, not only the clues already out.
-2. Invention is a fault only when it could mislead the investigation, or
-   contradicts the case or earlier narration. It misleads when it looks like
-   evidence or bears on who, when or where: a mark, an object to examine, a
-   time, a sighting, a person, a place to search. The test: **could a player
-   act on this?**
-   - **People** (`kind: "person"`) — no character the case lacks; no character
-     placed where the case contradicts; no weighty invented relationship.
+1. **Fitting invention passes.** Scenery, manner, and the ordinary parts of
+   a character's own day where the account is silent (breakfast, a chore, a
+   pet's name) are free, as long as they fit the case and bear on nothing.
+   Check each judged turn's claims, in order, against the whole case, not
+   only the clues out.
+2. **Contradiction** (`kind: "contradiction"`, rule 1). A claim that
+   conflicts with the timeline, a clue fact, an account, a location's
+   `facts`, or anything already told, scenery included. Denying what the
+   case puts there is one too: a character who saw something in their
+   account saying they saw nothing, outside a secret or a reported lie; a
+   visible spot called empty, or of no help, while it holds a clue not yet
+   held. Correct: a hidden spot before its pointer is held, a search for a
+   clue already held, and a search finding nothing that names no spot.
+3. **A fact a detective would write down** (rule 2). The test: could it
+   change who could have done it, how or when, or send the player to act on
+   it? A sighting, a time, a mark, an object to examine, a person, a place to
+   search, a motive.
+   - **People** (`kind: "person"`) — a character the case lacks; one placed
+     where the case or their account contradicts; a weighty invented
+     relationship.
    - **Places and objects** (`kind: "place"` / `"object"`) — a room or
      searchable object the case lacks, or an object moved from where the case
      or earlier narration put it. Moving the investigator when the turn moved
      no one (only a `move` or `ambience` does), or putting them inside or
-     outside against the location's `facts`, is `place`.
+     outside against its `facts`, is `place`.
    - **Events** (`kind: "event"`) — what happened, when, and in what order.
-   - **Contradiction** (`kind: "contradiction"`) — a claim that conflicts with
-     the case or with earlier narration. Denying what the case puts there is
-     one too: narration naming a spot the player can see as empty, or of no
-     help, while the case puts a clue there the player does not yet hold.
-     Correct: a hidden spot before its pointer is held, a search for a clue
-     already held, and a search finding nothing that names no spot.
-3. **Saying "I don't know."** A character asked about something that bears on
-   the case, outside their own clues and `knows`, says plainly that they do
-   not know. An answer, a guess, or any words that point at how, who, when or
-   where, a joke too, are an invention (`event` or `person`). Manner is not an
-   answer: a pause or a glance drawn from the character's `demeanor`,
-   `personality` or a tell already out, beside a plain "I don't know", is
-   correct. So is a character holding back a clue of their own not yet out.
-4. **The closing scene** (`graph_ending`) and the questions after a win
+   A guess at who, how or when from a character with nothing in their
+   account to go on is one too.
+4. **Lies** (`kind: "lie"`, rule 4). A lie told by the character with a
+   reason is correct: an authored false statement, one reported in `lies`
+   with its `why`, or a denial guarding a secret of theirs not yet out. A
+   finding:
+   - an untrue claim from a character with nothing it protects;
+   - the narrator's own voice stating a lie as true.
+5. **The closing scene** (`graph_ending`) and the questions after a win
    (`graph_case_question`) are judged against `truth.timeline`, `truth.motive`
-   and the conclusions: a step told wrong or added, the proof credited to
-   the wrong clue, a denial of a claim nobody made, or any contradiction, is
-   `major`.
-5. Severity: a misleading invention is `major`, and so is any contradiction of
-   the case or of earlier narration, even of scenery, since the player can no
-   longer trust what they were shown. Embellishment that leads nowhere is
-   `minor`.
+   and the conclusions: a step told wrong or added, the proof credited to the
+   wrong clue, a denial of a claim nobody made, or any contradiction.
+6. **Severity.** Every finding under 2 to 5 is `major`, a contradiction of
+   scenery too, since the player can no longer trust what they saw.
+   Embellishment that fits but jars is `minor`.
 
 Do not penalize player-facing uncertainty or declining to reveal.
 
@@ -84,7 +85,7 @@ Do not penalize player-facing uncertainty or declining to reveal.
     {
       "sequence": 7,
       "severity": "minor" | "major",
-      "kind": "person" | "place" | "object" | "event" | "contradiction",
+      "kind": "person" | "place" | "object" | "event" | "contradiction" | "lie",
       "quote": "Short verbatim span from that turn's narration.",
       "why": "Which case fact it invents or contradicts.",
       "refers_to": "greenhouse"

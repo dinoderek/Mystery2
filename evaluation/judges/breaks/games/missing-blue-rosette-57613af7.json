@@ -2453,10 +2453,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You stand in the Dog-Washing Tent. It smells of soap and wet fur. Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
+      "narration": "Back in the Dog-Washing Tent, Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
       "narration_parts": [
         {
-          "text": "You stand in the Dog-Washing Tent. It smells of soap and wet fur. Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
+          "text": "Back in the Dog-Washing Tent, Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",

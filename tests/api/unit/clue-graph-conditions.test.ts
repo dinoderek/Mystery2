@@ -273,6 +273,33 @@ describe("a condition in play", () => {
     expect(chainOf(graph, play, "toby_confession")).toEqual(["toby_blames_mia", "toby_not_mia", "toby_confession"]);
   });
 
+  it("brings out the any-of part whose chain needs fewest", () => {
+    const graph = greenhouse();
+    const confession = graph.clues.toby_confession;
+    if (confession.kind !== "statement" || confession.reached.by !== "gated") throw new Error("toby_confession is gated");
+    confession.reached.gate.after = ["toby_not_mia", "toby_blames_mia"];
+    const play = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }] as ClueGraphEvent[]);
+    expect(chainOf(graph, play, "toby_confession")).toEqual(["toby_blames_mia", "toby_confession"]);
+  });
+
+  it("names a hidden spot on the entry that completes its condition, with what comes out before it", () => {
+    const graph = greenhouse();
+    graph.locations.greenhouse.spots[2].revealed_by = { all: ["toby_alibi", "toby_blames_thorne"] };
+    const shed = replay(graph, [{ type: "move", location: "potting_shed" }] as ClueGraphEvent[]);
+    const named = talkState(graph, shed, "toby").says_first.map((entry) => [entry.id, entry.names_spot?.spot]);
+    expect(named).toEqual(expect.arrayContaining([["toby_alibi", undefined], ["toby_blames_thorne", "the toppled bench"]]));
+  });
+
+  it("counts a tell its statements bring only together a line after a last-turn greeting", () => {
+    const graph = greenhouse();
+    graph.clues.react_toby_sweeping = { ...graph.clues.react_toby_sweeping, reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } } } as ClueGraphCase["clues"][string];
+    graph.metadata.time_budget = cheapestRoute(graph, "toby_blames_thorne")!;
+    expect(cheapestRoute(graph, "react_toby_trainers")).toBe(graph.metadata.time_budget);
+    expect(cheapestRoute(graph, "react_toby_sweeping")).toBeNull();
+    graph.metadata.time_budget += 1;
+    expect(cheapestRoute(graph, "react_toby_sweeping")).toBe(graph.metadata.time_budget - 1);
+  });
+
   it("shows a hidden spot once its condition holds", () => {
     const graph = greenhouse();
     graph.locations.greenhouse.spots[2].revealed_by = { all: ["hale_found_locked", "toby_alibi"] };
@@ -295,7 +322,9 @@ describe("a condition in play", () => {
     expect(greeting.flatMap((entry) => [entry.id, ...entry.with.map((rider) => rider.id)])).not.toContain("react_toby_sweeping");
     const met = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }] as ClueGraphEvent[]);
     expect(met.held).not.toContain("react_toby_sweeping");
-    expect(talkState(graph, met, "toby").says_first.map((entry) => entry.id)).toEqual(["react_toby_sweeping"]);
+    const due = talkState(graph, met, "toby");
+    expect(due.says_first).toEqual([]);
+    expect(due.shows_now).toEqual([{ id: "react_toby_sweeping", does: graph.clues.react_toby_sweeping.fact }]);
     const next = replay(graph, [
       { type: "move", location: "potting_shed" },
       { type: "talk", character: "toby" },

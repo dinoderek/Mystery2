@@ -251,7 +251,7 @@ function acceptLine(
   const secrets = new Set(secretsOf(graph, play, characterId));
   const answers = new Set(state.answers_if_asked.map((answer) => answer.id));
   const tells = new Set(state.shows_when.map((tell) => tell.id));
-  const dueNow = new Set(state.says_first.map((entry) => entry.id));
+  const dueNow = new Set([...state.says_first, ...state.shows_now].map((entry) => entry.id));
   const event = { type: "line" as const, character: characterId, opened: [] as string[], asked: [] as string[], seen: [] as string[] };
   const cited: Record<string, string[]> = {};
   const refused: Array<{ id: string; cited: string[]; reason: string }> = [];

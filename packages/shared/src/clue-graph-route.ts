@@ -227,7 +227,7 @@ class Router {
     while (grew) {
       grew = false;
       for (const id of mine) {
-        if (this.holds(out)(id) || !this.allowed(id, out, greetingOnly)) continue;
+        if (this.holds(out)(id) || !this.allowed(id, out, greetingOnly ? held : undefined)) continue;
         out |= this.bit.get(id)!;
         grew = true;
         if (this.done(out)) return [out, true];
@@ -236,13 +236,28 @@ class Router {
     return [out, false];
   }
 
-  private allowed(id: string, held: Held, greetingOnly: boolean): boolean {
+  /**
+   * Whether a clue can come out of a talk on `held`; with `greetingOnly`, what
+   * was held as the talk began, only in its greeting: first words, and a tell
+   * one of them brings, its `with` met on that one alone, and a tell due.
+   */
+  private allowed(id: string, held: Held, greetingOnly?: Held): boolean {
     const clue = this.graph.clues[id];
     if (clue.kind === "evidence") return false;
-    const { reached } = clue;
-    const greeting =
-      this.greeting.has(id) || (reached.by === "seen" && reached.with !== undefined);
-    return (greeting || !greetingOnly) && this.reachable(id, held);
+    if (greetingOnly !== undefined && !this.greeting.has(id)) {
+      const { reached } = clue;
+      if (reached.by !== "seen" || reached.with === undefined) return false;
+      const before = this.holds(greetingOnly);
+      const { with: pointer } = reached;
+      const due = conditionMet(this.graph, pointer, before);
+      const rides = due || [...conditionLeaves(this.graph, pointer)].some(
+        (statement) =>
+          this.greeting.has(statement) &&
+          conditionMet(this.graph, pointer, (other) => other === statement || before(other)),
+      );
+      if (!rides) return false;
+    }
+    return this.reachable(id, held);
   }
 
   /** Every state one turn on, and whether the rule holds in one of them. */

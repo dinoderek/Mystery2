@@ -105,8 +105,10 @@ export interface HeldClue {
 
 export interface ClueGraphTalkState {
   character: string;
-  /** First words not yet said: this line's share, with any tell now due, worded as it is seen. */
+  /** First words not yet said: this line's share. */
   says_first: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
+  /** Tells shown this line whatever is said: their statements came out, but not one alone (`dueTells`). */
+  shows_now: Array<{ id: string; does: string; names_spot?: NamedSpot }>;
   answers_if_asked: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
   secrets: TalkSecret[];
   /** Tells shown when a subject comes up. */
@@ -148,19 +150,33 @@ export function namedSpotOf(graph: ClueGraphCase, id: string, held: (id: string)
   return undefined;
 }
 
-/** A pointer's spot, as an entry's optional field. */
-function spotField(graph: ClueGraphCase, play: ClueGraphPlay, id: string): { names_spot?: NamedSpot } {
-  const named = namedSpotOf(graph, id, holds(play));
+/**
+ * A pointer's spot, as an entry's optional field, judged on what is held and
+ * what comes out before it in the same batch (`before`).
+ */
+function spotField(graph: ClueGraphCase, play: ClueGraphPlay, id: string, before: string[] = []): { names_spot?: NamedSpot } {
+  const held = holds(play);
+  const named = namedSpotOf(graph, id, (other) => held(other) || before.includes(other));
   return named ? { names_spot: named } : {};
 }
 
-/** The tells that come out with a statement. */
-function riders(graph: ClueGraphCase, play: ClueGraphPlay, id: string): Rider[] {
+/** The tells that come out with a statement, after what comes out before it (`before`). */
+function riders(graph: ClueGraphCase, play: ClueGraphPlay, id: string, before: string[] = []): Rider[] {
   return ridersOf(graph, id, holds(play)).map((rider) => ({
     id: rider,
     does: text(graph, play, rider),
-    ...spotField(graph, play, rider),
+    ...spotField(graph, play, rider, [...before, id]),
   }));
+}
+
+/** Each entry of a batch with what comes out before it: earlier entries and their riders. */
+function inBatch(graph: ClueGraphCase, play: ClueGraphPlay, ids: string[]): Array<{ id: string; before: string[] }> {
+  const out: string[] = [];
+  return ids.map((id) => {
+    const before = [...out];
+    out.push(id, ...ridersOf(graph, id, holds(play)));
+    return { id, before };
+  });
 }
 
 /** A condition as what would plainly do it: each clue with whether it is held, each named inference with its text. */
@@ -201,21 +217,23 @@ function hiddenBecause(graph: ClueGraphCase, id: string): { hidden_because?: str
 
 function secretOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): TalkSecret {
   const gate = gateOf(graph.clues[id])!;
-  const earlier = chainOf(graph, play, id).slice(0, -1);
+  const chain = inBatch(graph, play, chainOf(graph, play, id));
+  const earlier = chain.slice(0, -1).map((entry) => entry.id);
+  const own = chain[chain.length - 1].before;
   return {
     id,
     says: text(graph, play, id),
-    ...spotField(graph, play, id),
-    with: riders(graph, play, id),
+    ...spotField(graph, play, id, own),
+    with: riders(graph, play, id, own),
     takes_back: takesBack(graph, id).map((target) => text(graph, play, target)),
     ...hiddenBecause(graph, id),
     plainly_opens_on: openerOf(graph, play, gate, earlier.length === 0),
     physical: needsEvidence(graph, play, id),
-    brings_out: earlier.map((entry) => ({
+    brings_out: chain.slice(0, -1).map(({ id: entry, before }) => ({
       id: entry,
       says: text(graph, play, entry),
-      ...spotField(graph, play, entry),
-      with: riders(graph, play, entry),
+      ...spotField(graph, play, entry, before),
+      with: riders(graph, play, entry, before),
       takes_back: takesBack(graph, entry).map((target) => text(graph, play, target)),
     })),
   };
@@ -250,14 +268,22 @@ export function talkState(
 ): ClueGraphTalkState {
   const mine = new Set(cluesOf(graph, character));
   const said = play.held.filter((id) => mine.has(id));
+  const first = nextFirstWords(graph, play, character);
+  const due = (id: string) => {
+    const clue = graph.clues[id];
+    return clue.kind === "tell" && clue.reached.by === "seen";
+  };
   return {
     character,
-    says_first: nextFirstWords(graph, play, character).map((id) => ({
+    says_first: inBatch(graph, play, first.filter((id) => !due(id))).map(({ id, before }) => ({
       id,
       says: text(graph, play, id),
-      ...spotField(graph, play, id),
-      with: riders(graph, play, id),
+      ...spotField(graph, play, id, before),
+      with: riders(graph, play, id, before),
     })),
+    shows_now: first
+      .filter(due)
+      .map((id) => ({ id, does: graph.clues[id].fact, ...spotField(graph, play, id) })),
     answers_if_asked: askable(graph, play, character).map((id) => ({
       id,
       says: graph.clues[id].fact,

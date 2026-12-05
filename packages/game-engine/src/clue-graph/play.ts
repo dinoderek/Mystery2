@@ -199,40 +199,54 @@ export function secretsOf(graph: ClueGraphCase, play: ClueGraphPlay, character: 
 
 /**
  * The clues to bring out so a condition holds, on what is out: none when it
- * already does; for an any-of, its first part's.
+ * already does; for an any-of, the part whose clues cost least, the first on a
+ * tie.
  */
-function toMeet(graph: ClueGraphCase, condition: ClueGraphCondition, out: (id: string) => boolean): string[] {
+function toMeet(
+  graph: ClueGraphCase,
+  condition: ClueGraphCondition,
+  out: (id: string) => boolean,
+  cost: (ids: string[]) => number,
+): string[] {
   if (conditionMet(graph, condition, out)) return [];
   if (typeof condition === "string")
-    return has(graph.conclusions, condition) ? toMeet(graph, graph.conclusions[condition].rule, out) : [condition];
+    return has(graph.conclusions, condition) ? toMeet(graph, graph.conclusions[condition].rule, out, cost) : [condition];
   const { match, parts } = conditionParts(condition);
-  return match === "all" ? parts.flatMap((part) => toMeet(graph, part, out)) : toMeet(graph, parts[0], out);
+  const needs = parts.map((part) => toMeet(graph, part, out, cost));
+  if (match === "all") return [...new Set(needs.flat())];
+  return needs.reduce((best, need) => (cost(need) < cost(best) ? need : best));
+}
+
+/**
+ * A clue's chain on what `isOut` holds: what its `after` needs not yet out,
+ * earliest first, each step planned on the chain so far, then the clue. An
+ * any-of takes the part whose chains bring out fewest.
+ */
+function planChain(graph: ClueGraphCase, isOut: (id: string) => boolean, id: string, visiting: ReadonlySet<string>): string[] {
+  if (isOut(id) || visiting.has(id)) return [];
+  const inChain = new Set(visiting).add(id);
+  const out: string[] = [];
+  const now = (clue: string) => isOut(clue) || out.includes(clue);
+  const cost = (ids: string[]) => new Set(ids.flatMap((clue) => planChain(graph, now, clue, inChain))).size;
+  const after = gateOf(graph.clues[id])?.after;
+  if (after !== undefined)
+    for (;;) {
+      const next = toMeet(graph, after, now, cost).find((clue) => !now(clue) && !inChain.has(clue));
+      if (next === undefined) break;
+      const steps = planChain(graph, now, next, inChain);
+      if (steps.length === 0) break;
+      out.push(...steps.filter((clue) => !out.includes(clue)));
+    }
+  out.push(id);
+  return out;
 }
 
 /**
  * What a secret brings out when it opens: what its `after` chain needs not
- * yet out, earliest first, then the secret itself. Each step is planned on
- * what is out with the chain so far.
+ * yet out, earliest first, then the secret itself (`planChain`).
  */
 export function chainOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): string[] {
-  const out: string[] = [];
-  const visiting = new Set<string>();
-  const wasOut = outIn(play);
-  const isOut = (clue: string) => wasOut(clue) || out.includes(clue);
-  const visit = (clue: string) => {
-    if (isOut(clue) || visiting.has(clue)) return;
-    visiting.add(clue);
-    const after = gateOf(graph.clues[clue])?.after;
-    if (after !== undefined)
-      for (;;) {
-        const next = toMeet(graph, after, isOut)[0];
-        if (next === undefined || visiting.has(next)) break;
-        visit(next);
-      }
-    out.push(clue);
-  };
-  visit(id);
-  return out;
+  return planChain(graph, outIn(play), id, new Set());
 }
 
 /**

@@ -275,7 +275,10 @@ function mockOpens(secret: TalkSecret, line: string, names: (text: string) => bo
  */
 export function mockGraphTalk(context: GraphTalkContext, playerInput: string | null): Record<string, unknown> {
   const { character, state } = context;
-  const firstWords = state.says_first.flatMap((entry) => entryAndRiders(entry.id, entry.says, entry.names_spot, entry.with));
+  const firstWords = [
+    ...state.says_first.flatMap((entry) => entryAndRiders(entry.id, entry.says, entry.names_spot, entry.with)),
+    ...state.shows_now.map((entry): MockEntry => ({ id: entry.id, text: entry.does, seen: true, ...(entry.names_spot ? { names_spot: entry.names_spot } : {}) })),
+  ];
   if (playerInput === null) {
     const { said, notebook } = mockSaid(firstWords);
     const looks = character.appearance ? ` ${character.appearance.join(" ")}` : "";

@@ -84,6 +84,7 @@
     "state": {
       "character": "thorne",
       "says_first": [],
+      "shows_now": [],
       "answers_if_asked": [],
       "secrets": [
         {

@@ -1,7 +1,8 @@
 # Clue Graph
 
 The one case format. Checks:
-`packages/shared/src/clue-graph-schema.ts`; play:
+`packages/shared/src/clue-graph-schema.ts`; the world view:
+`packages/shared/src/clue-graph-case.ts`; play:
 `packages/game-engine/src/clue-graph/`; cases: `blueprints/clue-graph/`,
 briefs: `blueprints/clue-graph/briefs/`.
 
@@ -24,9 +25,9 @@ inference written once, used by name (`"use": ["print_after_wipe",
 point.
 
 A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
-only), `with` their statements (or the line after) or when a `subject` comes
-up; `asked`, with nothing held, when the talk reaches it; or `gated`, when its
-`gate` opens:
+only), `with` their statements (or a line later, if apart) or when a
+`subject` comes up; `asked`, with nothing held, when the talk reaches it; or
+`gated`, when its `gate` opens:
 
 - `after`: the character's earlier clues, out first;
 - `use`: clues shown to this character;
@@ -39,8 +40,8 @@ gate shows what plainly opens a secret.
 ## The case file
 
 One JSON file, `"format": "clue-graph/4"`, maps keyed by ID; unknown or
-removed fields and other formats are rejected by name. Facts, not narration, stating every name,
-time, place and object. Beyond the schema:
+removed fields and other formats are rejected by name. Facts, not narration,
+stating every name, time, place and object. Beyond the schema:
 
 - A spot with `revealed_by` is hidden until it holds.
 - `personality` (a range of manner) and `wants`
@@ -49,7 +50,7 @@ time, place and object. Beyond the schema:
   clues, worded only by its `fact`, or `text`. Every true statement once,
   tells optionally, lies never. Anything hidden is a clue; an entry is secret
   while it, or a tell's statement, is gated and not out.
-- `common_knowledge`, per case: who people are, how the day runs.
+- `common_knowledge`: who people are, how the day runs.
 - `colour: true`: a clue nothing depends on.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
@@ -58,7 +59,7 @@ time, place and object. Beyond the schema:
 
 `npm run validate:clue-graph -- <file>`: each fault names its field.
 
-`node scripts/print-clue-graph-trails.mjs <file>` prints the
+`node scripts/print-clue-graph-trails.mjs <file>` prints
 routes.
 
 References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, a conclusion there resting only on them;
@@ -73,7 +74,7 @@ the cover names what the case holds;
 - a spot or plain search with two clues; a cycle of `after` links, or a
   condition whose conclusion needs its own clue.
 
-Story checks, for authored cases:
+Story checks (authored cases):
 
 - a gate the character's own clues open, lines aside;
 - a suspect cleared only on retracted statements;
@@ -125,7 +126,7 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
   `notebook`; a missing, extra, blank or repeated line fails the turn, one for
   a held clue is dropped.
 - **Notebook**: every held clue, with kind and whether taken back, then the
-  leads: someone unmet, someone with more to give, a hidden spot newly shown,
+  leads: someone unmet, someone with more, a hidden spot newly shown,
   each new on its turn. No conclusion, truth, rule or gate wording reaches
   the browser.
 

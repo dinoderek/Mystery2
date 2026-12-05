@@ -537,6 +537,12 @@ describe("secrets", () => {
     const met = replay(graph, [SHED, { type: "talk", character: "toby" }]);
     const confession = talkState(graph, met, "toby").secrets.find((entry) => entry.id === "toby_confession");
     expect(confession?.brings_out.map((entry) => entry.id)).toEqual(["toby_drops_burglar", "toby_blames_mia", "toby_not_mia"]);
+    // Each says what it takes back, so the narration drops it with the chain.
+    expect(confession?.brings_out.map((entry) => entry.takes_back)).toEqual([
+      [graph.clues.toby_blames_thorne.fact],
+      [],
+      [graph.clues.toby_blames_mia.fact],
+    ]);
     // Asking plainly opens a confession only once its chain is out.
     expect(confession?.plainly_opens_on).toEqual({});
     expect(chainOf(graph, met, "toby_confession")).toEqual(["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"]);

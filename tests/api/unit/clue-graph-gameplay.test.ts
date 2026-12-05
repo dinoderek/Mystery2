@@ -120,7 +120,9 @@ const noted = (id: string) => `Noted: ${id}`;
  */
 function owedNotebook(request: AIRoleOutputRequest<unknown>, reported: string[]) {
   const { state } = request.context.graph_talk_context as GraphTalkContext;
-  const secrets = state.secrets.filter((secret) => reported.includes(secret.id)).flatMap((secret) => [...secret.brings_out, secret]);
+  const secrets: Array<{ id: string; with: Array<{ id: string }> }> = state.secrets
+    .filter((secret) => reported.includes(secret.id))
+    .flatMap((secret) => [...secret.brings_out, secret]);
   const offered = [...state.answers_if_asked, ...secrets]
     .filter((entry, index, all) => all.findIndex((other) => other.id === entry.id) === index)
     .filter((entry) => reported.includes(entry.id) || secrets.includes(entry));

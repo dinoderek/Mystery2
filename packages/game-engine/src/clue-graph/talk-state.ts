@@ -49,6 +49,8 @@ export interface ChainEntry {
   says: string;
   names_spot?: NamedSpot;
   with: Rider[];
+  /** Earlier statements it takes back. */
+  takes_back: string[];
 }
 
 /** A secret not yet out: what it says, why it is kept, and what would plainly break it. */
@@ -168,6 +170,7 @@ function secretOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): TalkSe
       says: text(graph, play, entry),
       ...spotField(graph, entry),
       with: riders(graph, play, entry),
+      takes_back: takesBack(graph, entry).map((target) => text(graph, play, target)),
     })),
   };
 }

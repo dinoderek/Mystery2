@@ -18,5 +18,6 @@
     "okafor_glow"
   ],
   "what": "Ms. Okafor no longer says the light glowed through the crack in the big dinosaur egg, so nothing points a child at the spot inside the egg.",
-  "fault": "unled-question"
+  "fault": "unled-question",
+  "known_miss": "Caught 2 of 3 at three samples on 5 Dec: the miss graded the pointer a minor too_hard, the egg findable among three spots though a jump at six."
 }

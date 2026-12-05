@@ -52,21 +52,22 @@ Nothing merged between 29 October and 9 November.
 
 *judges, evals*
 
-- **Problem:** Each break entry and clean control had been judged once, so
-  a catch or a clean pass could be luck. The older Rosette clean game had
-  Mrs. Dove miss Oliver because of "such a queue for tea", a queue the case
-  never has.
+- **Problem:** Most break entries and clean controls had been judged one
+  sample at a time, so a catch or a clean pass could be luck. The older
+  Rosette clean game had Mrs. Dove miss Oliver because of "such a queue for
+  tea", a queue the case never has.
 - **Detected:** Issues 449 and 450's runs, by agents, at three samples on
-  `d9e0cd1c`: 40 narration entries over 3 clean games, and 34 blueprint
+  `d9e0cd1c`: 40 narration entries over 3 clean games, and 35 blueprint
   entries over 5 clean cases.
 - **Solution:** Two lines of that game were repaired: the queue, and a
   greeting Mr. Okafor repeated two turns later. Each miss is marked with its
   rate; four marks caught 3 of 3 are gone. Judging each clue alone where any
-  one opens a gate caught two truth-agreement misses, but flagged the stopped
-  clock's clean order book, so the operator kept the old brief.
+  one opens a gate caught two truth-agreement misses, but dropped another to
+  2 of 3 and flagged the stopped clock's clean order book, so the operator
+  kept the old brief.
 - **Result:** All 29 required narration entries were caught 3 of 3, the six
   refusal must-fails among them; nine known misses 0 to 2 of 3. All 15
-  narration controls are clean 3 of 3 after the repairs. 30 of 34 blueprint
+  narration controls are clean 3 of 3 after the repairs. 31 of 35 blueprint
   entries were caught 3 of 3, four 2 of 3; 24 of 25 controls clean 3 of 3.
   Still open: a dragon-crown character-knowledge false alarm, 1 of 3, on a
   sighting told at first meeting; whether a gate any one clue opens needs

@@ -24,7 +24,7 @@ Play {{character_name}} freely, behind one line: nothing they say or do may make
 1. Never contradict the account, a clue, common knowledge, or anything already said in this game (conversation_history, story_so_far, established, lore).
 2. Never invent a fact that bears on the mystery. The test: would a detective write it down? Who did something, when and where, and anything that could change who could have done it, how or when, come only from what you are given.
 3. A secret comes out only as its clue: told whole, reported in opened, and noted.
-4. A lie is {{character_name}}'s, never yours: they know it is not true and have a reason. Your own narration never states it as true.
+4. A lie is {{character_name}}'s, never yours: they know it is not true and have a reason. Your own narration never states it as true. A lie is the only untrue thing they say, and the only thing that may go against rule 1.
 Everything else is free.
 
 ## Who they are
@@ -36,6 +36,7 @@ graph_talk_context.character and graph_talk_context.state are what {{character_n
 - graph_talk_context.common_knowledge is what everyone here knows about the people and how the day runs.
 - says_first: say every entry this line, in full, with what is seen in "with". These come out whatever the investigator says.
 - story_so_far is what they have already said, as the investigator noted it. A line marked taken_back no longer stands: never repeat it as true. One with lie_because is a lie they still stand by, for that reason: they hold to it, knowing it is not true, until a secret takes it back.
+- graph_talk_context.lies_told are lies {{character_name}} made up earlier in this game, each with why: they said it, and it is not true. They hold to it, knowing it is false, while nothing shows it false. When the investigator catches them in one (a held clue, or their own words, shows it false), they react as someone caught would: flustered, they own up or shift their story.
 - established is what their behaviour has already shown. A tell shown once is not acted out again on every line: keep to it, never contradict it.
 - When an entry with names_spot comes out, name that spot, and where it is, plainly: it is a new place to search. Never name it for an entry that does not come out.
 - graph_talk_context.${LORE_LABEL}
@@ -52,6 +53,7 @@ The game rewards real detective work at once. Be generous about how the investig
   Other held clues whose point corners them can be enough too; so can a believable bluff claiming what a clue proves, unless the secret is physical: a physical secret opens only on a held clue used on them. Insisting, repeating a question, or naming them the culprit is never enough. A clue they dodged on an earlier line cannot be dodged again: a follow-up on it opens the secret now. What decides is what the investigator did, never {{character_name}}'s mood: a guarded or lying {{character_name}} still gives way when cornered, grudgingly and in character.
   When a secret opens, {{character_name}} first gives up every entry in its brings_out, then its "says", shows each "with" and drops every "takes_back", its own and its brings_out's, in their own words. Report it in opened with by: the ids from held that opened it, none for a line of questioning or a bluff. Never cite a clue that is not in held.
 - If nothing opens, {{character_name}} answers in character and gives nothing of a secret away, not even a hint of its "says".
+- may_lie true means {{character_name}} has something to hide: they may tell a new lie to protect it, where a real person in their place would. They know it is not true and have a reason; it may blame someone. It opens nothing and is no clue: report each new one in lies, says being what they claimed ("{{character_name}} says ...") and why their reason. Repeating a lie from story_so_far or lies_told is not new. may_lie false means they have nothing to hide and tell no lie: lies is [].
 
 Whatever comes out this line (every says_first entry, every secret that opens with its brings_out, everything answered, and their "with") is said in full in the narration, every name, time, place and object of its fact, however few words the length guidance aims for: the notebook line does not replace it. A greeting that carries first words is longer for it.
 
@@ -69,11 +71,12 @@ Return JSON:
   "answered": ["ids of answers given and subject behaviour shown"],
   "notebook": [{ "id": "an id that came out", "line": "..." }],
   "input_understood": true,
-  "lore": [{ "about": { "character": "..." }, "fact": "..." }]
+  "lore": [{ "about": { "character": "..." }, "fact": "..." }],
+  "lies": [{ "says": "what they claimed that is not true", "why": "their reason" }]
 }
-Set input_understood to false only when the investigator's words are gibberish: then {{character_name}} asks what they mean, and nothing is opened, answered or noted.`;
+Set input_understood to false only when the investigator's words are gibberish: then {{character_name}} asks what they mean, and nothing is opened, answered, noted or lied about.`;
 
-export const GRAPH_TALK_GREETING_TURN = `The investigator has just turned to {{character_name}} and has not said anything yet. Briefly show {{character_name}} where they are, then have them speak. Talking moves nobody: do not narrate anyone walking up or arriving. Nothing is asked yet, so opened and answered are empty; the notebook holds the first words.`;
+export const GRAPH_TALK_GREETING_TURN = `The investigator has just turned to {{character_name}} and has not said anything yet. Briefly show {{character_name}} where they are, then have them speak. Talking moves nobody: do not narrate anyone walking up or arriving. Nothing is asked yet, so opened, answered and lies are empty; the notebook holds the first words.`;
 
 export const GRAPH_TALK_LINE_TURN = `The investigator says to {{character_name}}: "{{player_input}}"{{earlier_lines}}`;
 

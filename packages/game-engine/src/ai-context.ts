@@ -6,7 +6,7 @@ import type { ClueGraphWorld } from "../../shared/src/clue-graph-case.ts";
 import { ACCUSE_RESOLVED, CASE_QUESTION, openAccusation } from "./accusations.ts";
 import { playOf } from "./clue-graph/history.ts";
 import { lineOf, supportedConclusions } from "./clue-graph/play.ts";
-import { presentAt, selectLore, type ToldLore } from "./clue-graph/lore.ts";
+import { liesOf, presentAt, selectLore, type ToldLore } from "./clue-graph/lore.ts";
 import {
   caseFile,
   endingContext,
@@ -773,7 +773,10 @@ export function buildGraphTalkAIContext(input: {
       playOf(graph, history),
       input.character_id,
       input.player_input === null,
-      selectLore(graph, history, { location: input.location_id, character: input.character_id, line: input.player_input }),
+      {
+        lore: selectLore(graph, history, { location: input.location_id, character: input.character_id, line: input.player_input }),
+        lies: liesOf(history, input.character_id),
+      },
     ),
   });
 }

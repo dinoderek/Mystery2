@@ -11,7 +11,7 @@ import type { RevealedClue } from "../../../shared/src/mystery-api-contracts.ts"
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import { parseGraphSearchOutput, parseGraphTalkOutput, type NotebookLine, type OpenedSecret } from "../ai-contracts.ts";
 import { playOf } from "../clue-graph/history.ts";
-import { acceptLore, type LoreEntry } from "../clue-graph/lore.ts";
+import { acceptLore, type LoreEntry, type SavedLie, type TalkLie } from "../clue-graph/lore.ts";
 import { resolveGraphSearchWords, spotsToSearchLine } from "../clue-graph/narrator-context.ts";
 import {
   applyEvent,
@@ -26,7 +26,7 @@ import {
   type NotebookLines,
 } from "../clue-graph/play.ts";
 import { narrationSays } from "../clue-graph/spoken.ts";
-import { talkState } from "../clue-graph/talk-state.ts";
+import { hasSomethingToHide, talkState } from "../clue-graph/talk-state.ts";
 import { RequestRejectedError } from "../errors.ts";
 import { createNarrationPart } from "../narration.ts";
 import { buildRoleRequest } from "../role-request.ts";
@@ -126,6 +126,30 @@ function loreField(
   return kept.length > 0 ? { lore: kept } : {};
 }
 
+/**
+ * The new lies a talk line saves, as `payload.lies` (none when it told none),
+ * to be handed back to the character's later lines as untrue (`liesOf`). A lie
+ * is the character's only when they have something to hide (`may`): one told
+ * by a character with nothing to hide, or on a greeting, fails the turn,
+ * unsaved, so the player never reads it.
+ */
+function liesField(
+  runtime: TurnRuntime,
+  action: string,
+  characterId: string,
+  may: boolean,
+  lies: TalkLie[],
+): { lies?: SavedLie[] } {
+  if (lies.length === 0) return {};
+  if (!may) {
+    rejectOutput(runtime, action, "Clue-graph character told a lie with nothing to hide", {
+      character_id: characterId,
+      lies,
+    });
+  }
+  return { lies: lies.map((lie) => ({ character: characterId, says: lie.says, why: lie.why })) };
+}
+
 function discoveredAfter(game: TurnGame, kept: string[]): string[] {
   return [...new Set([...game.session.discovered_clues, ...kept])];
 }
@@ -169,6 +193,8 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
     });
   }
   const { event, step } = withNotebook(game, runtime, play, talk, { action: "talk", narration: output.narration, lines: output.notebook });
+  // A greeting answers nothing, so it has nothing to lie about.
+  const lies = liesField(runtime, "talk", character.id, false, output.lies);
   const kept = step.revealed;
   const portrait = character.portrait_image_id ?? null;
 
@@ -186,6 +212,7 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
         revealed_clue_ids: kept,
         clue_graph: event,
         ...loreField(game, runtime, { action: "talk", location_id: session.current_location_id, character_id: character.id }, output.lore),
+        ...lies,
       },
       narration_parts: [createNarrationPart(output.narration, NARRATOR_SPEAKER, portrait)],
       model: runtime.provider.resolvedModel,
@@ -301,6 +328,8 @@ export async function resolveGraphLine(
     : null;
   const event = accepted?.event ?? null;
   const kept = accepted?.step.revealed ?? [];
+  // Whether they may lie is read before the line: what it opens is what they were hiding.
+  const lies = liesField(runtime, "ask", character.id, hasSomethingToHide(graph, play, character.id), output.lies);
 
   return {
     event: {
@@ -318,6 +347,7 @@ export async function resolveGraphLine(
         input_understood: output.input_understood,
         ...(event ? { clue_graph: event } : {}),
         ...loreField(game, runtime, { action: "ask", location_id: session.current_location_id, character_id: character.id }, output.lore),
+        ...lies,
       },
       narration_parts: [createNarrationPart(output.narration, speaker, null)],
       model: runtime.provider.resolvedModel,

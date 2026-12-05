@@ -251,8 +251,9 @@ function mockOpens(secret: TalkSecret, line: string, names: (text: string) => bo
  * citing those held; its own id, for a worded line; or "the truth", when a
  * plain question opens it. It brings out the earlier secrets it comes after.
  * Insisting alone opens nothing. A line with "know" in it tells the plain
- * entries of their account, and the common knowledge; a line that earns and
- * tells nothing gets a plain "I don't know". Every clue that comes out gets
+ * entries of their account, and the common knowledge; asked whether they lie,
+ * one with something to hide tells a new lie (`mockLies`); a line that earns
+ * and tells nothing gets a plain "I don't know". Every clue that comes out gets
  * its notebook line; a first meeting shows how they look, and tells one
  * made-up detail about them, returned as lore.
  */
@@ -272,10 +273,11 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
       notebook,
       input_understood: true,
       lore,
+      lies: [],
     };
   }
   if (looksUnintelligible(playerInput)) {
-    return { narration: `[Mock] ${character.name} blinked. "Sorry — what?"`, opened: [], answered: [], notebook: [], input_understood: false, lore: [] };
+    return { narration: `[Mock] ${character.name} blinked. "Sorry — what?"`, opened: [], answered: [], notebook: [], input_understood: false, lore: [], lies: [] };
   }
   const line = playerInput.toLowerCase();
   const names = (text: string) => line.includes(text.toLowerCase());
@@ -303,7 +305,8 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   ]);
   const plain = character.account.flatMap((entry) => (entry.clue === undefined ? [entry.text] : []));
   const shared = /\bknow\b/.test(line) ? [...plain, ...context.common_knowledge] : [];
-  const spoken = [...spokenClues, ...shared];
+  const lies = mockLies(context, line, opened.length > 0);
+  const spoken = [...spokenClues, ...shared, ...lies.map((lie) => `"${lie.claim}"`)];
   return {
     narration: spoken.length > 0
       ? `[Mock] ${character.name} says: ${spoken.join(" ")}`
@@ -313,7 +316,26 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
     notebook,
     input_understood: true,
     lore: [],
+    lies: lies.filter((lie) => !lie.told).map(({ says, why }) => ({ says, why })),
   };
+}
+
+/**
+ * The mock's new lie: asked whether they lie, with nothing opened on the line,
+ * a character with something to hide claims they have told only the truth. It
+ * is reported the first time; told again, it is a lie they hold to, not new.
+ * One with nothing to hide tells no lie.
+ */
+function mockLies(context: GraphTalkContext, line: string, opened: boolean): Array<{ claim: string; says: string; why: string; told: boolean }> {
+  const { character, state } = context;
+  if (!state.may_lie || opened || !/\b(lie|lied|lying)\b/.test(line)) return [];
+  const says = `${character.name} says they have told the investigator nothing but the truth.`;
+  return [{
+    claim: "I have told you nothing but the truth.",
+    says,
+    why: `${character.name} wants to keep what they hide hidden.`,
+    told: (context.lies_told ?? []).some((lie) => lie.says === says),
+  }];
 }
 
 /**

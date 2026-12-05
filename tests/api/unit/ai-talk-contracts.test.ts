@@ -65,6 +65,7 @@ describe("talk AI output contracts", () => {
       notebook: [],
       input_understood: true,
       lore: [],
+      lies: [],
     });
   });
 
@@ -87,7 +88,20 @@ describe("talk AI output contracts", () => {
         notebook: [{ id: "answer", line: "A line." }],
         input_understood: false,
       }),
-    ).toEqual({ narration: "Sorry — what?", opened: [], answered: [], notebook: [], input_understood: false, lore: [] });
+    ).toEqual({ narration: "Sorry — what?", opened: [], answered: [], notebook: [], input_understood: false, lore: [], lies: [] });
+  });
+
+  it("reads each new lie with what was said and why, and none when the line was not understood", () => {
+    const lie = { says: " Sam says he was home. ", why: "He hides the shed." };
+    expect(parseGraphTalkOutput({ narration: "Hm.", lies: [lie] }).lies).toEqual([{ says: "Sam says he was home.", why: "He hides the shed." }]);
+    expect(parseGraphTalkOutput({ narration: "Hm.", lies: null }).lies).toEqual([]);
+    expect(parseGraphTalkOutput({ narration: "What?", input_understood: false, lies: [lie] }).lies).toEqual([]);
+  });
+
+  it("rejects a lie without what was said or a reason", () => {
+    expect(() => parseGraphTalkOutput({ narration: "Hm.", lies: [{ says: "Sam says he was home." }] })).toThrow("lie why");
+    expect(() => parseGraphTalkOutput({ narration: "Hm.", lies: [{ says: " ", why: "Hiding." }] })).toThrow("lie says");
+    expect(() => parseGraphTalkOutput({ narration: "Hm.", lies: "he lied" })).toThrow("lies");
   });
 
   it("rejects a notebook entry without an id or a line", () => {

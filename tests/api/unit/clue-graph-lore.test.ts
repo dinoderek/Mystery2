@@ -8,10 +8,14 @@ import { parseGraphSearchOutput, parseGraphTalkOutput } from "../../../packages/
 import { buildGraphSearchAIContext, buildGraphTalkAIContext, buildMoveContext, buildTalkEndContext } from "../../../packages/game-engine/src/ai-context.ts";
 import { mockGraphSearch, mockGraphTalk } from "../../../packages/game-engine/src/ai-provider.ts";
 import { replay } from "../../../packages/game-engine/src/clue-graph/play.ts";
+import { hasSomethingToHide } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
 import { buildGraphSearchContext, buildGraphTalkContext } from "../../../packages/game-engine/src/clue-graph/narrator-context.ts";
 import {
   acceptLore,
+  LORE_FACT_WORDS,
   LORE_IN_CONTEXT,
+  LORE_PER_TURN,
+  liesOf,
   loreOf,
   namedInLine,
   selectLore,
@@ -33,7 +37,7 @@ const ROBIN: LoreEntry = { about: { location: "greenhouse" }, fact: "A robin sit
 const LEEKS: LoreEntry = { about: { location: "thorne_garden" }, fact: "The leeks are tied with red string." };
 
 describe("the lore contract", () => {
-  it("reads no lore, or up to two entries, as given", () => {
+  it("reads no lore, or what entries it is given, as given", () => {
     expect(parseGraphTalkOutput({ narration: "Hi." }).lore).toEqual([]);
     expect(parseGraphTalkOutput({ narration: "Hi.", lore: [CAT, ROBIN] }).lore).toEqual([CAT, ROBIN]);
     expect(parseGraphSearchOutput({ narration: "Dust.", lore: [ROBIN] }).lore).toEqual([ROBIN]);
@@ -57,7 +61,7 @@ describe("the lore contract", () => {
 describe("the lore a turn keeps", () => {
   const graph = greenhouse();
 
-  it("keeps up to two entries the case can place, an exact name, with or without its \"the\", standing for its id", () => {
+  it("keeps entries the case can place, an exact name, with or without its \"the\", standing for its id", () => {
     expect(acceptLore(graph, [CAT, { about: { location: "The Greenhouse" }, fact: " A robin sings. " }])).toEqual({
       kept: [CAT, { about: { location: "greenhouse" }, fact: "A robin sings." }],
       dropped: [],
@@ -75,11 +79,12 @@ describe("the lore a turn keeps", () => {
   });
 
   it("drops an entry naming an unknown id, nothing, no fact, too many words, or past the count", () => {
-    const long = { about: { location: "greenhouse" }, fact: Array.from({ length: 26 }, () => "word").join(" ") };
-    const exactly25 = { about: { location: "greenhouse" }, fact: Array.from({ length: 25 }, () => "word").join(" ") };
+    expect([LORE_PER_TURN, LORE_FACT_WORDS]).toEqual([4, 40]);
+    const long = { about: { location: "greenhouse" }, fact: Array.from({ length: 41 }, () => "word").join(" ") };
+    const exactly40 = { about: { location: "greenhouse" }, fact: Array.from({ length: 40 }, () => "word").join(" ") };
     const unknown = { about: { location: "greenhouse", character: "nobody" }, fact: "Two people." };
-    const { kept, dropped } = acceptLore(graph, [unknown, { about: {}, fact: "Floating." }, { about: { location: "greenhouse" }, fact: " " }, long, exactly25, CAT, ROBIN]);
-    expect(kept).toEqual([exactly25, CAT]);
+    const { kept, dropped } = acceptLore(graph, [unknown, { about: {}, fact: "Floating." }, { about: { location: "greenhouse" }, fact: " " }, long, exactly40, CAT, LEEKS, ROBIN, ROBIN]);
+    expect(kept).toEqual([exactly40, CAT, LEEKS, ROBIN]);
     expect(dropped.map((drop) => [drop.entry, drop.reason])).toEqual([
       [unknown, "unknown_id"],
       [{ about: {}, fact: "Floating." }, "names_nothing"],
@@ -216,5 +221,47 @@ describe("the mock narrator's lore", () => {
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, null, namesake))).lore).toHaveLength(1);
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, "the ladder"))).lore).toEqual([]);
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, "xzqv"))).lore).toEqual([]);
+  });
+});
+
+describe("a character's own lies", () => {
+  const ALICE = { says: "Alice says the jar was full.", why: "She ate the cookies." };
+
+  it("may be told only by a character with something to hide: a secret not out, or a lie not taken back", () => {
+    const graph = validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/mock-case.json", "utf8")));
+    const talk = (character: string) => ({ type: "talk" as const, character });
+    const line = (character: string, opened: string[]) => ({ type: "line" as const, character, opened, asked: [], seen: [] });
+    expect(hasSomethingToHide(graph, replay(graph, []), "char-alice")).toBe(true);
+    // Bob hides nothing, and has no lie to keep up.
+    expect(hasSomethingToHide(graph, replay(graph, []), "char-bob")).toBe(false);
+    const confessed = replay(graph, [
+      talk("char-alice"),
+      { type: "search", spot: "the pantry shelf" },
+      { type: "move", location: "loc-living-room" },
+      { type: "search" },
+      { type: "move", location: "loc-kitchen" },
+      talk("char-alice"),
+      line("char-alice", ["alice_takes_back"]),
+      line("char-alice", ["alice_confession"]),
+    ]);
+    expect(confessed.retracted).toEqual(["alice_blames_bob"]);
+    expect(hasSomethingToHide(graph, confessed, "char-alice")).toBe(false);
+    // With every secret out, a false statement not taken back is still something to hide.
+    const lyingStill = { ...confessed, retracted: [] };
+    expect(hasSomethingToHide(graph, lyingStill, "char-alice")).toBe(true);
+  });
+
+  it("are read back for their teller only, oldest first, each once, skipping what is not a lie", () => {
+    const rows = [
+      { payload: { lies: [{ character: "char-alice", ...ALICE }] } },
+      { payload: { lies: [{ character: "char-bob", says: "Bob says it rained.", why: "No reason." }] } },
+      { payload: { lies: "junk" } },
+      { payload: null },
+      { payload: { lies: [{ character: "char-alice", says: "Alice says the jar was FULL.", why: "Again." }, { character: "char-alice", says: 3 }] } },
+      { payload: { lies: [{ character: "char-alice", says: "Alice says Bob took them.", why: "To blame Bob." }] } },
+    ];
+    expect(liesOf(rows, "char-alice")).toEqual([ALICE, { says: "Alice says Bob took them.", why: "To blame Bob." }]);
+    expect(liesOf(rows, "char-bob")).toEqual([{ says: "Bob says it rained.", why: "No reason." }]);
+    expect(liesOf(rows, "nobody")).toEqual([]);
   });
 });

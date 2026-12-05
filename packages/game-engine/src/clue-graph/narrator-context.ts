@@ -6,7 +6,7 @@ import { spotMatchScore } from "../search-target.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import { gateOf, holds, lineOf, visibleSpots, type ClueGraphPlay } from "./play.ts";
 import { namedSpotOf, talkState, type ClueGraphTalkState, type NamedSpot } from "./talk-state.ts";
-import type { ToldLore } from "./lore.ts";
+import type { TalkLie, ToldLore } from "./lore.ts";
 
 /**
  * One step of a character's own day, as the narrator is given it: plain text,
@@ -43,6 +43,8 @@ export interface GraphTalkContext {
   state: ClueGraphTalkState;
   /** Details already told in this game about this place, this person or what the line names; absent when there are none. */
   lore?: ToldLore[];
+  /** Lies this character made up earlier in this game: what they said, which is not true, and why; absent when there are none. */
+  lies_told?: TalkLie[];
 }
 
 /**
@@ -75,15 +77,18 @@ function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: strin
  * far. Nothing is asked or shown yet, so nothing can open, and it is given no
  * secrets and no held clues. Their
  * wants, account and the common knowledge come on every talk; how they look,
- * only when they are first met. `lore` is what the session already told that applies (`selectLore`).
+ * only when they are first met. `told.lore` is what the session already told
+ * that applies (`selectLore`); `told.lies` are the lies this character made up
+ * (`liesOf`). A greeting asks nothing, so it may tell no new lie.
  */
 export function buildGraphTalkContext(
   graph: ClueGraphCase,
   play: ClueGraphPlay,
   characterId: string,
   greeting: boolean,
-  lore: ToldLore[] = [],
+  told: { lore?: ToldLore[]; lies?: TalkLie[] } = {},
 ): GraphTalkContext {
+  const { lore = [], lies = [] } = told;
   const person = graph.characters[characterId];
   const state = talkState(graph, play, characterId);
   const firstMeeting = greeting && !play.met.includes(characterId);
@@ -101,8 +106,9 @@ export function buildGraphTalkContext(
     location_id: person.location,
     location_name: graph.locations[person.location].name,
     greeting,
-    state: greeting ? { ...state, answers_if_asked: [], secrets: [], shows_when: [], held: [] } : state,
+    state: greeting ? { ...state, answers_if_asked: [], secrets: [], shows_when: [], held: [], may_lie: false } : state,
     ...(lore.length > 0 ? { lore } : {}),
+    ...(lies.length > 0 ? { lies_told: lies } : {}),
   };
 }
 

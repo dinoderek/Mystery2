@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { RetriableAIError } from "./errors.ts";
-import type { LoreEntry } from "./clue-graph/lore.ts";
+import type { LoreEntry, TalkLie } from "./clue-graph/lore.ts";
 
 export type AIRoleName =
   | "talk_end"
@@ -52,6 +52,9 @@ export interface GraphTalkOutput {
   input_understood: boolean;
   // What the line made up and told, to keep (`clue-graph/lore.ts`).
   lore: LoreEntry[];
+  // New lies the character told on this line, each with their reason; only a
+  // character with something to hide may tell one (`turn/resolve-clue-graph.ts`).
+  lies: TalkLie[];
 }
 
 export interface TalkEndOutput {
@@ -256,6 +259,17 @@ const openedSecrets = z.preprocess(
   z.array(z.object({ id: z.string().min(1), by: z.array(z.string().min(1)) })),
 );
 
+// New lies a talk line told. A missing list is none, but a lie without what
+// was said or a reason breaks the turn: it could be neither handed back nor
+// told apart from the narrator's own invention.
+const talkLies = z.preprocess(
+  (value) => (value === undefined || value === null ? [] : value),
+  z.array(
+    z.object({ says: nonEmptyString("lie says"), why: nonEmptyString("lie why") }),
+    { invalid_type_error: `"lies" must be a list of { says, why }` },
+  ),
+);
+
 const GraphTalkOutputSchema = roleObject({
   narration: narrationText(),
   opened: openedSecrets,
@@ -263,12 +277,14 @@ const GraphTalkOutputSchema = roleObject({
   notebook: notebookLines,
   input_understood: flagDefaultingTo(true),
   lore: loreEntries,
+  lies: talkLies,
 }).transform((output): GraphTalkOutput => ({
   ...output,
   // An unintelligible line earns nothing, whatever the model listed.
   opened: output.input_understood ? output.opened : [],
   answered: output.input_understood ? [...new Set(output.answered)] : [],
   notebook: output.input_understood ? output.notebook : [],
+  lies: output.input_understood ? output.lies : [],
 }));
 
 const TalkEndOutputSchema = roleObject({

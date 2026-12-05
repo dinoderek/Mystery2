@@ -104,7 +104,8 @@
       "shows_when": [],
       "story_so_far": [],
       "established": [],
-      "held": []
+      "held": [],
+      "may_lie": false
     }
   }
 }

@@ -93,6 +93,8 @@ export interface ClueGraphTalkState {
   established: string[];
   /** What the investigator holds, everyone's clues, as their notebook lines. */
   held: HeldClue[];
+  /** Whether they have something to hide, and so may tell a new lie (`hasSomethingToHide`). */
+  may_lie: boolean;
 }
 
 /**
@@ -183,6 +185,19 @@ function saidEntry(graph: ClueGraphCase, play: ClueGraphPlay, id: string): ClueG
   return { says: text(graph, play, id), taken_back: takenBack, ...lie };
 }
 
+/**
+ * Whether a character has something to hide: a secret not yet out, or one of
+ * their false statements not taken back. Only such a character may tell a new
+ * lie; one with nothing to hide has no reason to.
+ */
+export function hasSomethingToHide(graph: ClueGraphCase, play: ClueGraphPlay, character: string): boolean {
+  if (secretsOf(graph, play, character).length > 0) return true;
+  return cluesOf(graph, character).some((id) => {
+    const clue = graph.clues[id];
+    return clue.kind === "statement" && !clue.truth && !play.retracted.includes(id);
+  });
+}
+
 /** The whole talk input for one character on this line, besides personality and reading level. */
 export function talkState(
   graph: ClueGraphCase,
@@ -222,5 +237,6 @@ export function talkState(
       line: text(graph, play, id),
       ...(play.retracted.includes(id) ? { taken_back: true as const } : {}),
     })),
+    may_lie: hasSomethingToHide(graph, play, character),
   };
 }

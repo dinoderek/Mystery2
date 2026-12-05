@@ -4,14 +4,16 @@
 // case; the turn saves those it keeps in its event's `payload.lore`, and every
 // later talk, search, farewell and arrival is handed the session's lore that
 // applies.
+// Beside it, `payload.lies` keeps the lies a character made up: never told as
+// lore, they are handed back only to that character's later lines, as untrue.
 // Pure: the turn, the prompt builders and the eval harness all read it.
 
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 
 /** At most this many entries a turn. */
-export const LORE_PER_TURN = 2;
+export const LORE_PER_TURN = 4;
 /** At most this many words in an entry's fact. */
-export const LORE_FACT_WORDS = 25;
+export const LORE_FACT_WORDS = 40;
 /** At most this many entries handed to one turn, the newest kept. */
 export const LORE_IN_CONTEXT = 20;
 
@@ -31,6 +33,17 @@ export interface LoreEntry {
 export interface ToldLore {
   about: string;
   fact: string;
+}
+
+/** A lie a character made up on a talk line: what they claimed, and why. */
+export interface TalkLie {
+  says: string;
+  why: string;
+}
+
+/** A lie as a turn saves it, in `payload.lies`: whose it is, by id. */
+export interface SavedLie extends TalkLie {
+  character: string;
 }
 
 export type LoreDropReason = "no_fact" | "names_nothing" | "unknown_id" | "too_long" | "over_count";
@@ -115,6 +128,29 @@ export function loreOf(history: readonly HistoryRow[]): LoreEntry[] {
     const saved = row.payload?.lore;
     return Array.isArray(saved) ? saved.flatMap((value) => readEntry(value) ?? []) : [];
   });
+}
+
+function readLie(value: unknown): SavedLie | null {
+  if (!isRecord(value)) return null;
+  const { character, says, why } = value;
+  return typeof character === "string" && typeof says === "string" && typeof why === "string" ? { character, says, why } : null;
+}
+
+/**
+ * The lies a character made up in a history, oldest first, as they are handed
+ * back to that character's later lines: a lie saved twice counts once.
+ */
+export function liesOf(history: readonly HistoryRow[], character: string): TalkLie[] {
+  const told: TalkLie[] = [];
+  for (const row of history) {
+    const saved = row.payload?.lies;
+    if (!Array.isArray(saved)) continue;
+    for (const lie of saved.flatMap((value) => readLie(value) ?? [])) {
+      const same = (entry: TalkLie) => entry.says.trim().toLowerCase() === lie.says.trim().toLowerCase();
+      if (lie.character === character && !told.some(same)) told.push({ says: lie.says, why: lie.why });
+    }
+  }
+  return told;
 }
 
 const TITLES = new Set(["mr", "mrs", "ms", "miss", "dr", "the"]);

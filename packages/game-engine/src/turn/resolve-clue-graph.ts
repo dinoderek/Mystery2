@@ -127,27 +127,30 @@ function loreField(
 }
 
 /**
- * The new lies a talk line saves, as `payload.lies` (none when it told none),
+ * The new lies a talk line saves, as `payload.lies` (none when it keeps none),
  * to be handed back to the character's later lines as untrue (`liesOf`). A lie
  * is the character's only when they have something to hide (`may`): one told
  * by a character with nothing to hide, or on a greeting, fails the turn,
- * unsaved, so the player never reads it.
+ * unsaved, so the player never reads it. A lie the narration never says is
+ * dropped, with one log line, so nobody holds to what the player never heard.
  */
 function liesField(
+  game: TurnGame,
   runtime: TurnRuntime,
-  action: string,
-  characterId: string,
-  may: boolean,
+  turn: { action: string; character_id: string; may: boolean; narration: string },
   lies: TalkLie[],
 ): { lies?: SavedLie[] } {
   if (lies.length === 0) return {};
+  const { action, character_id, may, narration } = turn;
   if (!may) {
-    rejectOutput(runtime, action, "Clue-graph character told a lie with nothing to hide", {
-      character_id: characterId,
-      lies,
-    });
+    rejectOutput(runtime, action, "Clue-graph character told a lie with nothing to hide", { character_id, lies });
   }
-  return { lies: lies.map((lie) => ({ character: characterId, says: lie.says, why: lie.why })) };
+  const unsaid = lies.filter((lie) => !narrationSays(narration, lie.says));
+  if (unsaid.length > 0) {
+    runtime.logger.log("lies.unsaid", { game_id: game.game_id, action, character_id, lies: unsaid });
+  }
+  const kept = lies.filter((lie) => !unsaid.includes(lie));
+  return kept.length > 0 ? { lies: kept.map((lie) => ({ character: character_id, says: lie.says, why: lie.why })) } : {};
 }
 
 function discoveredAfter(game: TurnGame, kept: string[]): string[] {
@@ -194,7 +197,7 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
   }
   const { event, step } = withNotebook(game, runtime, play, talk, { action: "talk", narration: output.narration, lines: output.notebook });
   // A greeting answers nothing, so it has nothing to lie about.
-  const lies = liesField(runtime, "talk", character.id, false, output.lies);
+  const lies = liesField(game, runtime, { action: "talk", character_id: character.id, may: false, narration: output.narration }, output.lies);
   const kept = step.revealed;
   const portrait = character.portrait_image_id ?? null;
 
@@ -329,7 +332,8 @@ export async function resolveGraphLine(
   const event = accepted?.event ?? null;
   const kept = accepted?.step.revealed ?? [];
   // Whether they may lie is read before the line: what it opens is what they were hiding.
-  const lies = liesField(runtime, "ask", character.id, hasSomethingToHide(graph, play, character.id), output.lies);
+  const may = hasSomethingToHide(graph, play, character.id);
+  const lies = liesField(game, runtime, { action: "ask", character_id: character.id, may, narration: output.narration }, output.lies);
 
   return {
     event: {

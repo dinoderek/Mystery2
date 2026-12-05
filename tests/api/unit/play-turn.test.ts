@@ -694,6 +694,44 @@ describe("playTurn, keeping a character's own lies", () => {
     expect(storedEvents()).toHaveLength(count);
   });
 
+  it("keeps a lie told on the line that gives up the last secret: whether they may lie is read before the line", async () => {
+    const contexts: Array<Record<string, unknown>> = [];
+    const createProvider = talking(contexts);
+    await playAction("search the pantry shelf", { createProvider });
+    await playAction("go to the Living Room", { createProvider });
+    await playAction("search", { createProvider });
+    await playAction("go to the Kitchen", { createProvider });
+    await playAction("talk to Alice", { createProvider });
+    const lie = { says: "Alice says she only meant to eat one cookie.", why: "She hopes to seem less greedy." };
+    const confessing = talking(contexts, (output) => ({
+      ...output,
+      narration: `${String(output.narration)} "I only meant to eat one cookie," she sniffs.`,
+      lies: [lie],
+    }));
+
+    await playAction("Explain clue_jar and clue_score_sheet to me.", { createProvider: confessing });
+
+    const saved = storedEvents().at(-1)!;
+    expect(saved.payload.revealed_clue_ids).toEqual(["alice_takes_back", "alice_confession"]);
+    expect(saved.payload.lies).toEqual([{ character: "char-alice", ...lie }]);
+    await playAction("Anything else?", { createProvider });
+    expect((contexts.at(-1)!.state as { may_lie: boolean }).may_lie).toBe(false);
+    expect(contexts.at(-1)!.lies_told).toEqual([lie]);
+  });
+
+  it("drops a lie the narration never says, with one log line, and keeps the turn", async () => {
+    const contexts: Array<Record<string, unknown>> = [];
+    await playAction("talk to Alice", { createProvider: talking(contexts) });
+    const log = vi.fn();
+    const unsaid = { says: "Alice says the moon is made of cheese.", why: "She wants to distract you." };
+    const reporting = talking(contexts, (output) => ({ ...output, lies: [unsaid] }));
+
+    await playAction("Where were you at noon?", { createProvider: reporting, logger: { log, logError: vi.fn() } });
+
+    expect(storedEvents().at(-1)!.payload.lies).toBeUndefined();
+    expect(log).toHaveBeenCalledWith("lies.unsaid", expect.objectContaining({ action: "ask", character_id: "char-alice", lies: [unsaid] }));
+  });
+
   it("refuses a lie on a greeting, which answers nothing", async () => {
     const contexts: Array<Record<string, unknown>> = [];
     const lying = talking(contexts, (output) => ({ ...output, lies: [{ says: "Alice says the jar was full.", why: "She hides the cookies." }] }));

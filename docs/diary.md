@@ -48,20 +48,21 @@ Nothing merged between 29 October and 9 November.
 - **Problem:** A character could tell only the lies the case wrote for them.
   A lie made up on the spot went unrecorded: no later line knew it was
   untrue, so the character could neither hold to it nor be caught in it.
-- **Detected:** The character-sheet plan following the operator's 3 Dec
-  playtest of The Missing Blue Rosette.
+- **Detected:** The operator's 3 Dec playtest of The Missing Blue Rosette.
 - **Solution:** A talk reply may report a new lie with its reason. The engine
   keeps it only from a character with something to hide, a secret not out or
   a lie not taken back; from anyone else, or on a greeting, the turn fails
-  unsaved. A kept lie is saved beside the lore, never in the notebook, and
-  handed back to that character's later lines as said and untrue. Lore may
-  now hold four facts a turn of up to 40 words, up from two of 25.
+  unsaved, and one the narration never says is dropped. A kept lie is saved
+  beside the lore, never in the notebook, and handed back to that
+  character's later lines as said and untrue. Lore may now hold four facts a
+  turn of up to 40 words, up from two of 25.
 - **Result:** In nine live talk lines on the Rosette, Oliver blamed his
   crumbs on a ginger biscuit and Tilly said her bag held only Biscuit's
   things, each reported with its reason; Mr. Okafor, accused, did not lie.
   Two small made-up details went unreported, neither touching the mystery,
   so no after-turn extraction was added. Still open: the rates over whole
-  games.
+  games, and `gm_fabrication`, which cannot yet tell a reported lie from the
+  narrator's own invention.
 
 ### Secrets that give way to enough
 

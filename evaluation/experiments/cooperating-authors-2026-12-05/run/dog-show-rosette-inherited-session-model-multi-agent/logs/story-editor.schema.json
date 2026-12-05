@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "properties": {
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "major",
+              "minor"
+            ]
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "truth",
+              "routes",
+              "characters",
+              "fairness",
+              "schema"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change": {
+            "$ref": "#/properties/issues/items/properties/problem"
+          }
+        },
+        "required": [
+          "severity",
+          "area",
+          "problem",
+          "change"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "$ref": "#/properties/issues/items/properties/problem"
+      }
+    }
+  },
+  "required": [
+    "issues",
+    "strengths"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

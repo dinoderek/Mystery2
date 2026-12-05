@@ -1,0 +1,46 @@
+// Temporary live-evaluation transport. A real in-session agent answers each request.
+// No model response, token usage, or price is synthesized by this bridge.
+import fs from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
+import { randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+
+const repository = '/workspace/scratch/91d5cedf9055/Mystery2';
+const queue = '/workspace/scratch/91d5cedf9055/session-authoring-queue';
+const [kind, systemFile, userFile] = process.argv.slice(2);
+const user = JSON.parse(fs.readFileSync(userFile, 'utf8'));
+const id = randomUUID();
+const requestDir = path.join(queue, id);
+fs.mkdirSync(requestDir, { recursive: true });
+let workspace;
+let output;
+if (kind === 'generate') {
+  const helper = path.join(repository, 'scripts/lib/generation-workspace.mjs');
+  workspace = execFileSync(process.execPath, [helper, 'allocate', userFile], { encoding: 'utf8' }).trim();
+  execFileSync(path.join(repository, 'evaluation/generator-harness/setup-workspace.sh'), [workspace], { stdio: ['ignore', 'ignore', 'inherit'] });
+  execFileSync(process.execPath, [helper, 'prepare', 'session', workspace, systemFile, userFile], { stdio: ['ignore', 'ignore', 'inherit'] });
+  output = path.join(workspace, user.generation_stage?.output_file ?? 'case.json');
+} else {
+  workspace = requestDir;
+  output = path.join(requestDir, 'answer.json');
+  fs.copyFileSync(systemFile, path.join(requestDir, 'system.txt'));
+  fs.copyFileSync(userFile, path.join(requestDir, 'user.json'));
+}
+const request = {
+  id, kind, role: user.generation_stage?.role ?? user.dimension_id ?? (user.repair ? 'repair-'+user.repair.round : 'single-agent'),
+  model: process.env.EVAL_MODEL, workspace, output,
+  system: kind === 'generate' ? path.join(workspace, 'prompts/generator-prompt.md') : path.join(requestDir, 'system.txt'),
+  user: kind === 'generate' ? path.join(workspace, 'brief.json') : path.join(requestDir, 'user.json'),
+  done: path.join(requestDir, 'done'), failed: path.join(requestDir, 'failed'),
+  created_at: new Date().toISOString(),
+};
+fs.writeFileSync(path.join(requestDir, 'request.json'), JSON.stringify(request, null, 2));
+if (process.env.EVAL_STREAM_FILE) fs.appendFileSync(process.env.EVAL_STREAM_FILE, JSON.stringify({type:'session_request',request:id,role:request.role})+'\n');
+while (!fs.existsSync(request.done)) {
+  if (fs.existsSync(request.failed)) throw new Error(fs.readFileSync(request.failed, 'utf8'));
+  await new Promise(resolve => setTimeout(resolve, 500));
+}
+const result = fs.readFileSync(output, 'utf8');
+JSON.parse(result);
+process.stdout.write(JSON.stringify({result,total_cost_usd:null}));

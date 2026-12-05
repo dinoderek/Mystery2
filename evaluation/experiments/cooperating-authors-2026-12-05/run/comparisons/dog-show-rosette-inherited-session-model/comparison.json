@@ -1,0 +1,796 @@
+{
+  "schema_version": "mystery-generation-comparison/1",
+  "truth_sha256": "8c54f529a1a60207f1ede50f3f6e03295ccf10995b992bf0e053f16200704358",
+  "truth_seed": {
+    "truth": {
+      "timeline": [
+        "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.",
+        "9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.",
+        "10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.",
+        "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
+        "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
+        "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
+        "10:25 to 10:40: Mr. Okafor towels and brushes dry a big sheepdog he has already washed, at the far tub with his back to the tent door.",
+        "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
+        "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
+        "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
+        "10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.",
+        "10:45: Mr. Okafor washes Biscuit.",
+        "10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.",
+        "The blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent."
+      ],
+      "motive": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back."
+    },
+    "characters": {
+      "oliver": {
+        "name": "Oliver",
+        "role": "suspect"
+      },
+      "dove": {
+        "name": "Mrs. Dove",
+        "role": "witness"
+      },
+      "okafor": {
+        "name": "Mr. Okafor",
+        "role": "witness"
+      },
+      "tilly": {
+        "name": "Tilly",
+        "role": "culprit"
+      }
+    },
+    "locations": {
+      "marquee": {
+        "name": "The Marquee"
+      },
+      "washing_tent": {
+        "name": "The Dog-Washing Tent"
+      },
+      "tea_stall": {
+        "name": "The Tea Stall"
+      }
+    }
+  },
+  "brief_sha256": "c29d42a174c1aacfd866a97c312451bafebdd1bfc5857a71f7577f8f99109916",
+  "settings": {
+    "repair": 2,
+    "judge": true,
+    "model": "inherited-session-model"
+  },
+  "comparable": true,
+  "comparability_issues": [],
+  "first_pass_comparable": true,
+  "first_pass_comparability_issues": [],
+  "arms": [
+    {
+      "strategy": "single-agent",
+      "directory": "../../dog-show-rosette-inherited-session-model-single-agent",
+      "result_path": "../../dog-show-rosette-inherited-session-model-single-agent/result.json",
+      "input_issues": [],
+      "settings": {
+        "generator_models": [
+          "inherited-session-model"
+        ],
+        "generator_bindings": {
+          "generator-agent": {
+            "cmd": "node",
+            "args": [
+              "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+              "generate",
+              "{{system_prompt_file}}",
+              "{{user_message_file}}"
+            ],
+            "extract_path": "result",
+            "model": "inherited-session-model",
+            "timeout_ms": 1800000,
+            "retries": 0
+          }
+        },
+        "judge_models": [
+          "inherited-session-model"
+        ],
+        "judge_bindings": {
+          "blueprint-judge": {
+            "cmd": "node",
+            "args": [
+              "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+              "judge",
+              "{{system_prompt_file}}",
+              "{{user_message_file}}"
+            ],
+            "extract_path": "result",
+            "model": "inherited-session-model",
+            "timeout_ms": 1800000,
+            "retries": 0
+          }
+        },
+        "judge_ids": [
+          "cg_character_grounding",
+          "cg_character_knowledge",
+          "cg_soundness",
+          "cg_step_sense",
+          "cg_truth_agreement"
+        ],
+        "judge_versions": {
+          "cg_character_grounding": 5,
+          "cg_character_knowledge": 4,
+          "cg_soundness": 5,
+          "cg_step_sense": 6,
+          "cg_truth_agreement": 5
+        },
+        "repair_limit": 2
+      },
+      "first_pass": {
+        "path": "blueprint.json",
+        "artifact_error": null,
+        "truth_sha256": "8c54f529a1a60207f1ede50f3f6e03295ccf10995b992bf0e053f16200704358",
+        "truth_issues": [],
+        "passed": false,
+        "validation_issues": [],
+        "structural_issues": [],
+        "metrics": {
+          "time_budget": 16,
+          "routes": [
+            {
+              "clues": [
+                "tilly_confession"
+              ],
+              "confession": true,
+              "turns": 4
+            },
+            {
+              "clues": [
+                "recovered_rosette",
+                "okafor_blue_item",
+                "okafor_muddy_biscuit"
+              ],
+              "confession": false,
+              "turns": 3
+            },
+            {
+              "clues": [
+                "table_paw_print",
+                "doorway_mud",
+                "okafor_muddy_biscuit",
+                "okafor_blue_item"
+              ],
+              "confession": false,
+              "turns": 4
+            }
+          ],
+          "enumeration_limit": 256,
+          "enumeration_at_limit": false,
+          "feasible_routes": 3,
+          "no_confession_routes": 2,
+          "cheapest_turns": 3,
+          "cheapest_no_confession_turns": 3,
+          "no_confession_turns_spare": 13,
+          "common_no_confession_leaves": [
+            "okafor_blue_item",
+            "okafor_muddy_biscuit"
+          ],
+          "size_measurements": {
+            "time_budget": 16,
+            "locations": 3,
+            "suspects": 1,
+            "witnesses": 2,
+            "clues": 19,
+            "gated_clues": 4,
+            "false_statements": 3,
+            "hidden_spots": 1,
+            "shortest_route": 3,
+            "culprit_routes": 3,
+            "false_alibis": 0,
+            "cleared_on_every_route": 0
+          }
+        },
+        "verdicts": [
+          {
+            "id": "clue_graph_valid",
+            "tier": "mechanical",
+            "status": "pass",
+            "finding_counts": null
+          },
+          {
+            "id": "cg_soundness",
+            "tier": "judge",
+            "status": "fail",
+            "finding_counts": {
+              "total": 3,
+              "major": 1,
+              "minor": 2,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_truth_agreement",
+            "tier": "judge",
+            "status": "fail",
+            "finding_counts": {
+              "total": 1,
+              "major": 1,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_character_grounding",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_character_knowledge",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 1,
+              "major": 0,
+              "minor": 1,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_step_sense",
+            "tier": "judge",
+            "status": "fail",
+            "finding_counts": {
+              "total": 1,
+              "major": 1,
+              "minor": 0,
+              "other": 0
+            }
+          }
+        ]
+      },
+      "final": {
+        "path": "rounds/2/blueprint.json",
+        "artifact_error": null,
+        "truth_sha256": "8c54f529a1a60207f1ede50f3f6e03295ccf10995b992bf0e053f16200704358",
+        "truth_issues": [],
+        "passed": false,
+        "validation_issues": [],
+        "structural_issues": [],
+        "metrics": {
+          "time_budget": 16,
+          "routes": [
+            {
+              "clues": [
+                "tilly_confession"
+              ],
+              "confession": true,
+              "turns": 6
+            },
+            {
+              "clues": [
+                "dove_last_saw_rosette",
+                "okafor_blue_item",
+                "tilly_admits_blue",
+                "oliver_stall_account",
+                "dove_cup_work"
+              ],
+              "confession": true,
+              "turns": 6
+            },
+            {
+              "clues": [
+                "recovered_rosette",
+                "okafor_blue_item",
+                "dove_last_saw_rosette",
+                "oliver_stall_account",
+                "dove_cup_work"
+              ],
+              "confession": false,
+              "turns": 6
+            }
+          ],
+          "enumeration_limit": 256,
+          "enumeration_at_limit": false,
+          "feasible_routes": 3,
+          "no_confession_routes": 1,
+          "cheapest_turns": 6,
+          "cheapest_no_confession_turns": 6,
+          "no_confession_turns_spare": 10,
+          "common_no_confession_leaves": [
+            "dove_cup_work",
+            "dove_last_saw_rosette",
+            "okafor_blue_item",
+            "oliver_stall_account",
+            "recovered_rosette"
+          ],
+          "size_measurements": {
+            "time_budget": 16,
+            "locations": 3,
+            "suspects": 1,
+            "witnesses": 2,
+            "clues": 19,
+            "gated_clues": 4,
+            "false_statements": 3,
+            "hidden_spots": 1,
+            "shortest_route": 5,
+            "culprit_routes": 3,
+            "false_alibis": 0,
+            "cleared_on_every_route": 1
+          }
+        },
+        "verdicts": [
+          {
+            "id": "clue_graph_valid",
+            "tier": "mechanical",
+            "status": "pass",
+            "finding_counts": null
+          },
+          {
+            "id": "cg_soundness",
+            "tier": "judge",
+            "status": "fail",
+            "finding_counts": {
+              "total": 1,
+              "major": 1,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_truth_agreement",
+            "tier": "judge",
+            "status": "fail",
+            "finding_counts": {
+              "total": 1,
+              "major": 1,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_character_grounding",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_character_knowledge",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_step_sense",
+            "tier": "judge",
+            "status": "fail",
+            "finding_counts": {
+              "total": 1,
+              "major": 1,
+              "minor": 0,
+              "other": 0
+            }
+          }
+        ]
+      },
+      "repairs_completed": 2,
+      "run_error": null,
+      "cost": {
+        "production": {
+          "calls": 3,
+          "attempts": 3,
+          "retries": 0,
+          "reported_cost_usd": null,
+          "cost_usd": null,
+          "unreported_cost_attempts": 3,
+          "tokens": null,
+          "unreported_token_attempts": 3,
+          "call_duration_ms": 1193391
+        },
+        "judging": {
+          "calls": 15,
+          "attempts": 15,
+          "retries": 0,
+          "reported_cost_usd": null,
+          "cost_usd": null,
+          "unreported_cost_attempts": 15,
+          "tokens": null,
+          "unreported_token_attempts": 15,
+          "call_duration_ms": 2184592
+        },
+        "total": {
+          "calls": 18,
+          "attempts": 18,
+          "retries": 0,
+          "reported_cost_usd": null,
+          "cost_usd": null,
+          "unreported_cost_attempts": 18,
+          "tokens": null,
+          "unreported_token_attempts": 18,
+          "call_duration_ms": 3377983
+        },
+        "elapsed_ms": 1769931
+      }
+    },
+    {
+      "strategy": "multi-agent",
+      "directory": "../../dog-show-rosette-inherited-session-model-multi-agent",
+      "result_path": "../../dog-show-rosette-inherited-session-model-multi-agent/result.json",
+      "input_issues": [],
+      "settings": {
+        "generator_models": [
+          "inherited-session-model"
+        ],
+        "generator_bindings": {
+          "generator-agent": {
+            "cmd": "node",
+            "args": [
+              "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+              "generate",
+              "{{system_prompt_file}}",
+              "{{user_message_file}}"
+            ],
+            "extract_path": "result",
+            "model": "inherited-session-model",
+            "timeout_ms": 1800000,
+            "retries": 0
+          }
+        },
+        "judge_models": [
+          "inherited-session-model"
+        ],
+        "judge_bindings": {
+          "blueprint-judge": {
+            "cmd": "node",
+            "args": [
+              "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+              "judge",
+              "{{system_prompt_file}}",
+              "{{user_message_file}}"
+            ],
+            "extract_path": "result",
+            "model": "inherited-session-model",
+            "timeout_ms": 1800000,
+            "retries": 0
+          }
+        },
+        "judge_ids": [
+          "cg_character_grounding",
+          "cg_character_knowledge",
+          "cg_soundness",
+          "cg_step_sense",
+          "cg_truth_agreement"
+        ],
+        "judge_versions": {
+          "cg_character_grounding": 5,
+          "cg_character_knowledge": 4,
+          "cg_soundness": 5,
+          "cg_step_sense": 6,
+          "cg_truth_agreement": 5
+        },
+        "repair_limit": 2
+      },
+      "first_pass": {
+        "path": "blueprint.json",
+        "artifact_error": null,
+        "truth_sha256": "8c54f529a1a60207f1ede50f3f6e03295ccf10995b992bf0e053f16200704358",
+        "truth_issues": [],
+        "passed": false,
+        "validation_issues": [],
+        "structural_issues": [],
+        "metrics": {
+          "time_budget": 16,
+          "routes": [
+            {
+              "clues": [
+                "tilly_taking",
+                "tilly_storage",
+                "recovered_rosette"
+              ],
+              "confession": true,
+              "turns": 3
+            },
+            {
+              "clues": [
+                "table_paw_print",
+                "tent_mud",
+                "okafor_washing_history",
+                "dove_last_rosette",
+                "oliver_stall_account",
+                "dove_busy_stall",
+                "oliver_bun_admission",
+                "okafor_blue_frill",
+                "recovered_rosette",
+                "tilly_denial"
+              ],
+              "confession": false,
+              "turns": 9
+            }
+          ],
+          "enumeration_limit": 256,
+          "enumeration_at_limit": false,
+          "feasible_routes": 2,
+          "no_confession_routes": 1,
+          "cheapest_turns": 3,
+          "cheapest_no_confession_turns": 9,
+          "no_confession_turns_spare": 7,
+          "common_no_confession_leaves": [
+            "dove_busy_stall",
+            "dove_last_rosette",
+            "okafor_blue_frill",
+            "okafor_washing_history",
+            "oliver_bun_admission",
+            "oliver_stall_account",
+            "recovered_rosette",
+            "table_paw_print",
+            "tent_mud",
+            "tilly_denial"
+          ],
+          "size_measurements": {
+            "time_budget": 16,
+            "locations": 3,
+            "suspects": 1,
+            "witnesses": 2,
+            "clues": 19,
+            "gated_clues": 5,
+            "false_statements": 2,
+            "hidden_spots": 0,
+            "shortest_route": 10,
+            "culprit_routes": 2,
+            "false_alibis": 1,
+            "cleared_on_every_route": 1
+          }
+        },
+        "verdicts": [
+          {
+            "id": "clue_graph_valid",
+            "tier": "mechanical",
+            "status": "pass",
+            "finding_counts": null
+          },
+          {
+            "id": "cg_soundness",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 1,
+              "major": 0,
+              "minor": 1,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_truth_agreement",
+            "tier": "judge",
+            "status": "fail",
+            "finding_counts": {
+              "total": 1,
+              "major": 1,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_character_grounding",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_character_knowledge",
+            "tier": "judge",
+            "status": "fail",
+            "finding_counts": {
+              "total": 1,
+              "major": 1,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_step_sense",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 1,
+              "major": 0,
+              "minor": 1,
+              "other": 0
+            }
+          }
+        ]
+      },
+      "final": {
+        "path": "rounds/1/blueprint.json",
+        "artifact_error": null,
+        "truth_sha256": "8c54f529a1a60207f1ede50f3f6e03295ccf10995b992bf0e053f16200704358",
+        "truth_issues": [],
+        "passed": true,
+        "validation_issues": [],
+        "structural_issues": [],
+        "metrics": {
+          "time_budget": 16,
+          "routes": [
+            {
+              "clues": [
+                "tilly_taking",
+                "tilly_storage",
+                "recovered_rosette"
+              ],
+              "confession": true,
+              "turns": 3
+            },
+            {
+              "clues": [
+                "table_paw_print",
+                "tent_mud",
+                "okafor_washing_history",
+                "dove_last_rosette",
+                "oliver_stall_account",
+                "dove_busy_stall",
+                "oliver_bun_admission",
+                "okafor_blue_frill",
+                "recovered_rosette",
+                "tilly_denial"
+              ],
+              "confession": false,
+              "turns": 9
+            }
+          ],
+          "enumeration_limit": 256,
+          "enumeration_at_limit": false,
+          "feasible_routes": 2,
+          "no_confession_routes": 1,
+          "cheapest_turns": 3,
+          "cheapest_no_confession_turns": 9,
+          "no_confession_turns_spare": 7,
+          "common_no_confession_leaves": [
+            "dove_busy_stall",
+            "dove_last_rosette",
+            "okafor_blue_frill",
+            "okafor_washing_history",
+            "oliver_bun_admission",
+            "oliver_stall_account",
+            "recovered_rosette",
+            "table_paw_print",
+            "tent_mud",
+            "tilly_denial"
+          ],
+          "size_measurements": {
+            "time_budget": 16,
+            "locations": 3,
+            "suspects": 1,
+            "witnesses": 2,
+            "clues": 19,
+            "gated_clues": 5,
+            "false_statements": 2,
+            "hidden_spots": 0,
+            "shortest_route": 10,
+            "culprit_routes": 2,
+            "false_alibis": 1,
+            "cleared_on_every_route": 1
+          }
+        },
+        "verdicts": [
+          {
+            "id": "clue_graph_valid",
+            "tier": "mechanical",
+            "status": "pass",
+            "finding_counts": null
+          },
+          {
+            "id": "cg_soundness",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_truth_agreement",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_character_grounding",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_character_knowledge",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          },
+          {
+            "id": "cg_step_sense",
+            "tier": "judge",
+            "status": "pass",
+            "finding_counts": {
+              "total": 0,
+              "major": 0,
+              "minor": 0,
+              "other": 0
+            }
+          }
+        ]
+      },
+      "repairs_completed": 1,
+      "run_error": null,
+      "cost": {
+        "production": {
+          "calls": 6,
+          "attempts": 6,
+          "retries": 0,
+          "reported_cost_usd": null,
+          "cost_usd": null,
+          "unreported_cost_attempts": 6,
+          "tokens": null,
+          "unreported_token_attempts": 6,
+          "call_duration_ms": 1649107
+        },
+        "judging": {
+          "calls": 10,
+          "attempts": 10,
+          "retries": 0,
+          "reported_cost_usd": null,
+          "cost_usd": null,
+          "unreported_cost_attempts": 10,
+          "tokens": null,
+          "unreported_token_attempts": 10,
+          "call_duration_ms": 2290497
+        },
+        "total": {
+          "calls": 16,
+          "attempts": 16,
+          "retries": 0,
+          "reported_cost_usd": null,
+          "cost_usd": null,
+          "unreported_cost_attempts": 16,
+          "tokens": null,
+          "unreported_token_attempts": 16,
+          "call_duration_ms": 3939604
+        },
+        "elapsed_ms": 2013303
+      }
+    }
+  ],
+  "artifacts": {
+    "json": "comparison.json",
+    "markdown": "comparison.md"
+  }
+}

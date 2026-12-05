@@ -61,8 +61,10 @@ Nothing merged between 29 October and 9 November.
   remaining human and several available ways to solve the case.
 - **Solution:** An optional team separates character and route design, assembly
   and independent editing; fixed truth is checked through every repair.
-- **Result:** Paired runs preserve both candidates, first-pass and final checks,
-  human-accessible evidence routes and every author/judge call.
+- **Result:** In one fixed-truth pair, the team passed all five judges after
+  one repair; the single author still failed three after two. The team's
+  evidence route used nine of sixteen turns. Still open: human play and
+  repeatability; [experiment](../evaluation/experiments/cooperating-authors-2026-12-05/README.md).
 
 ### A game's judges share its prompt
 
@@ -498,6 +500,7 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#482](https://github.com/dinoderek/Mystery2/pull/482),
+[#485](https://github.com/dinoderek/Mystery2/pull/485),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
 [#479](https://github.com/dinoderek/Mystery2/issues/479)
 

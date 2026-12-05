@@ -1,0 +1,58 @@
+[unit-web]  Test Files  29 passed (29)
+[unit-web]       Tests  257 passed (257)
+[unit-api]  Test Files  160 passed (160)
+[unit-api]       Tests  2607 passed (2607)
+[integration]  Test Files  30 passed (30)
+[integration]       Tests  173 passed (173)
+[e2e-api]  Test Files  4 passed (4)
+[e2e-api]       Tests  29 passed (29)
+[e2e-launcher]  Test Files  1 passed (1)
+[e2e-launcher]       Tests  1 passed (1)
+
+=== Test Gate Summary ===
+
+lint               22.1s  PASS
+typecheck          23.8s  PASS
+check-web          20.2s  PASS
+quality            10.9s  PASS
+imports             5.1s  PASS
+unit-api           50.5s  PASS
+unit-web            8.4s  PASS
+doc-refs            0.7s  PASS
+word-budgets        0.7s  PASS
+gate-coverage       0.6s  PASS
+tracked-files       0.6s  PASS
+coverage-floors     0.5s  PASS
+integration        50.5s  PASS
+e2e-api            14.3s  PASS
+e2e-launcher        7.2s  PASS
+e2e-browser        17.2s  FAIL
+                           ✘   16 [chromium] › e2e/input.test.ts:67:3 › Command Input › renders move/talk side imagery and falls back to placeholder when image link fails (2ms)
+────────────────────────────────────────
+Total              140.3s  FAIL
+
+Opt-in, not run by the gate (each calls the AI named in ai.json):
+live-integration npm run test:integration:live -- <ai>
+live-e2e         npm run test:e2e:live -- <ai>
+
+=== Coverage ===
+
+api   stmts 94.4%  branch 89.3%  funcs 98.1%
+      3 file(s) at or below 60% statements:
+   31.6%    52 uncovered  packages/game-engine/src/endpoints/game-enter.ts
+   56.0%    22 uncovered  packages/game-engine/src/endpoints/game-get.ts
+    0.0%    16 uncovered  packages/game-engine/src/endpoints/profile-settings.ts
+web   stmts 96.4%  branch 92.0%  funcs 95.6%
+      1 file(s) at or below 60% statements:
+    0.0%     9 uncovered  web/src/lib/server/engine.ts
+evaluation stmts 95.0%  branch 85.8%  funcs 98.1%
+      3 file(s) at or below 60% statements:
+    0.0%    21 uncovered  evaluation/generator-harness/scripts/validate-case.ts
+    0.0%    20 uncovered  evaluation/runtime/config/wrappers/openrouter-runtime.ts
+    0.0%     3 uncovered  evaluation/runtime/cases/clue-graph/rosette/records.ts
+
+Floors are enforced by the coverage-floors step, not by this report.
+Unit suites only — code reached only over HTTP (endpoints, Svelte
+components) reads as uncovered here even when e2e exercises it.
+
+GATE_EXIT=1

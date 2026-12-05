@@ -1,0 +1,682 @@
+[
+  {
+    "id": "c6180b48-dd63-4922-a5ea-1a0eac846185",
+    "kind": "generate",
+    "role": "repair-1",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/rounds/1/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/rounds/1/generator/case.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/rounds/1/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/rounds/1/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/c6180b48-dd63-4922-a5ea-1a0eac846185/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/c6180b48-dd63-4922-a5ea-1a0eac846185/failed",
+    "created_at": "2026-12-05T17:40:47.906Z",
+    "dispatch": {
+      "agent": "/root/trial_team_repair1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/rounds/1/logs/repair-1.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "42082300-d170-469c-9a88-0a545840a830",
+    "kind": "judge",
+    "role": "cg_step_sense",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/42082300-d170-469c-9a88-0a545840a830",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/42082300-d170-469c-9a88-0a545840a830/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/42082300-d170-469c-9a88-0a545840a830/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/42082300-d170-469c-9a88-0a545840a830/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/42082300-d170-469c-9a88-0a545840a830/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/42082300-d170-469c-9a88-0a545840a830/failed",
+    "created_at": "2026-12-05T17:35:33.144Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_steps_a1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/1/logs/judge-cg_step_sense.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "cf901db6-62c7-46df-b312-4dafb920308b",
+    "kind": "generate",
+    "role": "single-agent",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/generator/case.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cf901db6-62c7-46df-b312-4dafb920308b/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cf901db6-62c7-46df-b312-4dafb920308b/failed",
+    "created_at": "2026-12-05T17:15:49.181Z",
+    "dispatch": {
+      "agent": "/root/trial_single_author",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/logs/generate.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "46def0c3-c6cd-4020-8110-156b94674e53",
+    "kind": "judge",
+    "role": "cg_character_knowledge",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/46def0c3-c6cd-4020-8110-156b94674e53",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/46def0c3-c6cd-4020-8110-156b94674e53/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/46def0c3-c6cd-4020-8110-156b94674e53/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/46def0c3-c6cd-4020-8110-156b94674e53/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/46def0c3-c6cd-4020-8110-156b94674e53/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/46def0c3-c6cd-4020-8110-156b94674e53/failed",
+    "created_at": "2026-12-05T17:27:12.543Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_knowledge_a",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/logs/judge-cg_character_knowledge.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "1ad1c8e1-0924-4017-9892-249fadcf20af",
+    "kind": "generate",
+    "role": "route-designer",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/route-designer/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/route-designer/generator/artifact.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/route-designer/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/route-designer/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/1ad1c8e1-0924-4017-9892-249fadcf20af/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/1ad1c8e1-0924-4017-9892-249fadcf20af/failed",
+    "created_at": "2026-12-05T17:15:49.196Z",
+    "dispatch": {
+      "agent": "/root/trial_route_designer",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/route-designer.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "3acd08c5-8b9e-409b-995e-c8b568106ab4",
+    "kind": "judge",
+    "role": "cg_step_sense",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3acd08c5-8b9e-409b-995e-c8b568106ab4",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3acd08c5-8b9e-409b-995e-c8b568106ab4/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3acd08c5-8b9e-409b-995e-c8b568106ab4/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3acd08c5-8b9e-409b-995e-c8b568106ab4/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3acd08c5-8b9e-409b-995e-c8b568106ab4/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3acd08c5-8b9e-409b-995e-c8b568106ab4/failed",
+    "created_at": "2026-12-05T17:43:42.430Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_steps_b1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/rounds/1/logs/judge-cg_step_sense.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "0a24a60a-9dbe-4f20-96d3-4fc0fc783503",
+    "kind": "generate",
+    "role": "story-editor",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/story-editor/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/story-editor/generator/artifact.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/story-editor/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/story-editor/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/0a24a60a-9dbe-4f20-96d3-4fc0fc783503/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/0a24a60a-9dbe-4f20-96d3-4fc0fc783503/failed",
+    "created_at": "2026-12-05T17:29:38.702Z",
+    "dispatch": {
+      "agent": "/root/trial_story_editor",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/story-editor.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "fcd404c0-0c41-4112-887f-521fd0defa6d",
+    "kind": "judge",
+    "role": "cg_character_knowledge",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/fcd404c0-0c41-4112-887f-521fd0defa6d",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/fcd404c0-0c41-4112-887f-521fd0defa6d/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/fcd404c0-0c41-4112-887f-521fd0defa6d/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/fcd404c0-0c41-4112-887f-521fd0defa6d/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/fcd404c0-0c41-4112-887f-521fd0defa6d/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/fcd404c0-0c41-4112-887f-521fd0defa6d/failed",
+    "created_at": "2026-12-05T17:35:33.154Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_knowledge_a1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/1/logs/judge-cg_character_knowledge.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "f9faf83d-f030-4bea-b889-9c93f8ad2888",
+    "kind": "judge",
+    "role": "cg_character_knowledge",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f9faf83d-f030-4bea-b889-9c93f8ad2888",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f9faf83d-f030-4bea-b889-9c93f8ad2888/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f9faf83d-f030-4bea-b889-9c93f8ad2888/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f9faf83d-f030-4bea-b889-9c93f8ad2888/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f9faf83d-f030-4bea-b889-9c93f8ad2888/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f9faf83d-f030-4bea-b889-9c93f8ad2888/failed",
+    "created_at": "2026-12-05T17:43:42.439Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_knowledge_b1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/rounds/1/logs/judge-cg_character_knowledge.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "00481da0-50ba-4485-ac8c-eb5cb5a8e419",
+    "kind": "judge",
+    "role": "cg_soundness",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/00481da0-50ba-4485-ac8c-eb5cb5a8e419",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/00481da0-50ba-4485-ac8c-eb5cb5a8e419/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/00481da0-50ba-4485-ac8c-eb5cb5a8e419/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/00481da0-50ba-4485-ac8c-eb5cb5a8e419/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/00481da0-50ba-4485-ac8c-eb5cb5a8e419/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/00481da0-50ba-4485-ac8c-eb5cb5a8e419/failed",
+    "created_at": "2026-12-05T17:27:12.547Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_soundness_a",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/logs/judge-cg_soundness.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "f54f899e-27a1-4877-9dfa-f9fbf5939769",
+    "kind": "judge",
+    "role": "cg_truth_agreement",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f54f899e-27a1-4877-9dfa-f9fbf5939769",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f54f899e-27a1-4877-9dfa-f9fbf5939769/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f54f899e-27a1-4877-9dfa-f9fbf5939769/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f54f899e-27a1-4877-9dfa-f9fbf5939769/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f54f899e-27a1-4877-9dfa-f9fbf5939769/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f54f899e-27a1-4877-9dfa-f9fbf5939769/failed",
+    "created_at": "2026-12-05T17:36:00.094Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_truth_b",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/judge-cg_truth_agreement.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "e06d2c87-fe8a-4ca2-bba9-c8a81b636eab",
+    "kind": "judge",
+    "role": "cg_character_knowledge",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e06d2c87-fe8a-4ca2-bba9-c8a81b636eab",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e06d2c87-fe8a-4ca2-bba9-c8a81b636eab/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e06d2c87-fe8a-4ca2-bba9-c8a81b636eab/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e06d2c87-fe8a-4ca2-bba9-c8a81b636eab/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e06d2c87-fe8a-4ca2-bba9-c8a81b636eab/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e06d2c87-fe8a-4ca2-bba9-c8a81b636eab/failed",
+    "created_at": "2026-12-05T17:36:00.102Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_knowledge_b",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/judge-cg_character_knowledge.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "2e56b3e2-b891-4c62-b46e-a192213133b0",
+    "kind": "generate",
+    "role": "repair-2",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/rounds/2/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/rounds/2/generator/case.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/rounds/2/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/rounds/2/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/2e56b3e2-b891-4c62-b46e-a192213133b0/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/2e56b3e2-b891-4c62-b46e-a192213133b0/failed",
+    "created_at": "2026-12-05T17:38:00.185Z",
+    "dispatch": {
+      "agent": "/root/trial_single_repair2",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/2/logs/repair-2.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "edbe835a-d792-43e9-87ab-68691fb75aa8",
+    "kind": "judge",
+    "role": "cg_truth_agreement",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/edbe835a-d792-43e9-87ab-68691fb75aa8",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/edbe835a-d792-43e9-87ab-68691fb75aa8/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/edbe835a-d792-43e9-87ab-68691fb75aa8/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/edbe835a-d792-43e9-87ab-68691fb75aa8/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/edbe835a-d792-43e9-87ab-68691fb75aa8/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/edbe835a-d792-43e9-87ab-68691fb75aa8/failed",
+    "created_at": "2026-12-05T17:43:42.446Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_truth_b1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/rounds/1/logs/judge-cg_truth_agreement.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "cc0b29f1-bb86-4c5b-8630-5dfedb415d6f",
+    "kind": "judge",
+    "role": "cg_step_sense",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cc0b29f1-bb86-4c5b-8630-5dfedb415d6f",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cc0b29f1-bb86-4c5b-8630-5dfedb415d6f/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cc0b29f1-bb86-4c5b-8630-5dfedb415d6f/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cc0b29f1-bb86-4c5b-8630-5dfedb415d6f/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cc0b29f1-bb86-4c5b-8630-5dfedb415d6f/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cc0b29f1-bb86-4c5b-8630-5dfedb415d6f/failed",
+    "created_at": "2026-12-05T17:36:00.105Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_steps_b",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/judge-cg_step_sense.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "51a92572-cae1-49ec-9e17-b2d97c620e59",
+    "kind": "generate",
+    "role": "repair-1",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/rounds/1/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/rounds/1/generator/case.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/rounds/1/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-single-agent/rounds/1/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/51a92572-cae1-49ec-9e17-b2d97c620e59/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/51a92572-cae1-49ec-9e17-b2d97c620e59/failed",
+    "created_at": "2026-12-05T17:30:33.264Z",
+    "dispatch": {
+      "agent": "/root/trial_single_repair1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/1/logs/repair-1.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "51381361-fe3a-432a-9b66-b641b16eba6a",
+    "kind": "generate",
+    "role": "case-revision",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/case-revision/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/case-revision/generator/case.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/case-revision/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/case-revision/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/51381361-fe3a-432a-9b66-b641b16eba6a/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/51381361-fe3a-432a-9b66-b641b16eba6a/failed",
+    "created_at": "2026-12-05T17:33:55.535Z",
+    "dispatch": {
+      "agent": "/root/trial_team_revision",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/case-revision.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "cb0c91c1-0f4f-4e59-90a7-911c12021295",
+    "kind": "judge",
+    "role": "cg_step_sense",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cb0c91c1-0f4f-4e59-90a7-911c12021295",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cb0c91c1-0f4f-4e59-90a7-911c12021295/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cb0c91c1-0f4f-4e59-90a7-911c12021295/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cb0c91c1-0f4f-4e59-90a7-911c12021295/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cb0c91c1-0f4f-4e59-90a7-911c12021295/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/cb0c91c1-0f4f-4e59-90a7-911c12021295/failed",
+    "created_at": "2026-12-05T17:41:29.832Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_steps_a2",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/2/logs/judge-cg_step_sense.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "3e5d247f-66c5-4ace-b4bb-5c5198ab430d",
+    "kind": "judge",
+    "role": "cg_soundness",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3e5d247f-66c5-4ace-b4bb-5c5198ab430d",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3e5d247f-66c5-4ace-b4bb-5c5198ab430d/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3e5d247f-66c5-4ace-b4bb-5c5198ab430d/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3e5d247f-66c5-4ace-b4bb-5c5198ab430d/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3e5d247f-66c5-4ace-b4bb-5c5198ab430d/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3e5d247f-66c5-4ace-b4bb-5c5198ab430d/failed",
+    "created_at": "2026-12-05T17:36:00.062Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_soundness_b",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/judge-cg_soundness.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "dc231be8-5bae-4d0f-bb52-d279f84a9138",
+    "kind": "judge",
+    "role": "cg_soundness",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/dc231be8-5bae-4d0f-bb52-d279f84a9138",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/dc231be8-5bae-4d0f-bb52-d279f84a9138/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/dc231be8-5bae-4d0f-bb52-d279f84a9138/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/dc231be8-5bae-4d0f-bb52-d279f84a9138/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/dc231be8-5bae-4d0f-bb52-d279f84a9138/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/dc231be8-5bae-4d0f-bb52-d279f84a9138/failed",
+    "created_at": "2026-12-05T17:41:29.813Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_soundness_a2",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/2/logs/judge-cg_soundness.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "f0944ee7-0cbb-4909-a473-cc6f39b0bfca",
+    "kind": "judge",
+    "role": "cg_character_knowledge",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f0944ee7-0cbb-4909-a473-cc6f39b0bfca",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f0944ee7-0cbb-4909-a473-cc6f39b0bfca/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f0944ee7-0cbb-4909-a473-cc6f39b0bfca/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f0944ee7-0cbb-4909-a473-cc6f39b0bfca/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f0944ee7-0cbb-4909-a473-cc6f39b0bfca/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/f0944ee7-0cbb-4909-a473-cc6f39b0bfca/failed",
+    "created_at": "2026-12-05T17:41:29.833Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_knowledge_a2",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/2/logs/judge-cg_character_knowledge.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "3fceec02-3483-4da1-8046-81937bcd4257",
+    "kind": "judge",
+    "role": "cg_soundness",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3fceec02-3483-4da1-8046-81937bcd4257",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3fceec02-3483-4da1-8046-81937bcd4257/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3fceec02-3483-4da1-8046-81937bcd4257/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3fceec02-3483-4da1-8046-81937bcd4257/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3fceec02-3483-4da1-8046-81937bcd4257/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/3fceec02-3483-4da1-8046-81937bcd4257/failed",
+    "created_at": "2026-12-05T17:43:42.431Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_soundness_b1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/rounds/1/logs/judge-cg_soundness.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "573d4d89-2b2b-4976-997e-ee2eb5141dc7",
+    "kind": "judge",
+    "role": "cg_truth_agreement",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/573d4d89-2b2b-4976-997e-ee2eb5141dc7",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/573d4d89-2b2b-4976-997e-ee2eb5141dc7/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/573d4d89-2b2b-4976-997e-ee2eb5141dc7/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/573d4d89-2b2b-4976-997e-ee2eb5141dc7/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/573d4d89-2b2b-4976-997e-ee2eb5141dc7/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/573d4d89-2b2b-4976-997e-ee2eb5141dc7/failed",
+    "created_at": "2026-12-05T17:35:33.147Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_truth_a1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/1/logs/judge-cg_truth_agreement.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "b19d1bb5-9e0c-4704-b14c-178f16a3be43",
+    "kind": "judge",
+    "role": "cg_truth_agreement",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/b19d1bb5-9e0c-4704-b14c-178f16a3be43",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/b19d1bb5-9e0c-4704-b14c-178f16a3be43/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/b19d1bb5-9e0c-4704-b14c-178f16a3be43/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/b19d1bb5-9e0c-4704-b14c-178f16a3be43/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/b19d1bb5-9e0c-4704-b14c-178f16a3be43/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/b19d1bb5-9e0c-4704-b14c-178f16a3be43/failed",
+    "created_at": "2026-12-05T17:41:29.834Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_truth_a2",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/2/logs/judge-cg_truth_agreement.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "724bb0fd-5fdc-427b-a1d6-c16bc934c5c3",
+    "kind": "generate",
+    "role": "case-assembler",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/case-assembler/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/case-assembler/generator/case.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/case-assembler/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/case-assembler/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/724bb0fd-5fdc-427b-a1d6-c16bc934c5c3/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/724bb0fd-5fdc-427b-a1d6-c16bc934c5c3/failed",
+    "created_at": "2026-12-05T17:23:16.199Z",
+    "dispatch": {
+      "agent": "/root/trial_case_assembler",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/case-assembler.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "e6f7bf3b-a608-4a44-a6c2-b10dda81a241",
+    "kind": "judge",
+    "role": "cg_character_grounding",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e6f7bf3b-a608-4a44-a6c2-b10dda81a241",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e6f7bf3b-a608-4a44-a6c2-b10dda81a241/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e6f7bf3b-a608-4a44-a6c2-b10dda81a241/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e6f7bf3b-a608-4a44-a6c2-b10dda81a241/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e6f7bf3b-a608-4a44-a6c2-b10dda81a241/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/e6f7bf3b-a608-4a44-a6c2-b10dda81a241/failed",
+    "created_at": "2026-12-05T17:36:00.103Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_grounding_b",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/judge-cg_character_grounding.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "0cf11445-6452-4f2d-968d-0d3a38a8bf89",
+    "kind": "judge",
+    "role": "cg_character_grounding",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/0cf11445-6452-4f2d-968d-0d3a38a8bf89",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/0cf11445-6452-4f2d-968d-0d3a38a8bf89/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/0cf11445-6452-4f2d-968d-0d3a38a8bf89/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/0cf11445-6452-4f2d-968d-0d3a38a8bf89/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/0cf11445-6452-4f2d-968d-0d3a38a8bf89/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/0cf11445-6452-4f2d-968d-0d3a38a8bf89/failed",
+    "created_at": "2026-12-05T17:41:29.806Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_grounding_a2",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/2/logs/judge-cg_character_grounding.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "ff3666f0-1095-4ef1-82d7-f126f5fc7398",
+    "kind": "judge",
+    "role": "cg_step_sense",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/ff3666f0-1095-4ef1-82d7-f126f5fc7398",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/ff3666f0-1095-4ef1-82d7-f126f5fc7398/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/ff3666f0-1095-4ef1-82d7-f126f5fc7398/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/ff3666f0-1095-4ef1-82d7-f126f5fc7398/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/ff3666f0-1095-4ef1-82d7-f126f5fc7398/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/ff3666f0-1095-4ef1-82d7-f126f5fc7398/failed",
+    "created_at": "2026-12-05T17:27:12.567Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_steps_a",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/logs/judge-cg_step_sense.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "64ccdf54-62ee-4cf6-9763-353c1eb3b184",
+    "kind": "judge",
+    "role": "cg_truth_agreement",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/64ccdf54-62ee-4cf6-9763-353c1eb3b184",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/64ccdf54-62ee-4cf6-9763-353c1eb3b184/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/64ccdf54-62ee-4cf6-9763-353c1eb3b184/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/64ccdf54-62ee-4cf6-9763-353c1eb3b184/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/64ccdf54-62ee-4cf6-9763-353c1eb3b184/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/64ccdf54-62ee-4cf6-9763-353c1eb3b184/failed",
+    "created_at": "2026-12-05T17:27:12.547Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_truth_a",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/logs/judge-cg_truth_agreement.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "39f47a5d-8ba3-4392-9053-30e9cd8f7c0c",
+    "kind": "judge",
+    "role": "cg_character_grounding",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/39f47a5d-8ba3-4392-9053-30e9cd8f7c0c",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/39f47a5d-8ba3-4392-9053-30e9cd8f7c0c/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/39f47a5d-8ba3-4392-9053-30e9cd8f7c0c/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/39f47a5d-8ba3-4392-9053-30e9cd8f7c0c/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/39f47a5d-8ba3-4392-9053-30e9cd8f7c0c/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/39f47a5d-8ba3-4392-9053-30e9cd8f7c0c/failed",
+    "created_at": "2026-12-05T17:27:12.522Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_grounding_a",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/logs/judge-cg_character_grounding.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "93ded5b8-d712-4d44-b54d-24b025d5bc78",
+    "kind": "judge",
+    "role": "cg_character_grounding",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/93ded5b8-d712-4d44-b54d-24b025d5bc78",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/93ded5b8-d712-4d44-b54d-24b025d5bc78/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/93ded5b8-d712-4d44-b54d-24b025d5bc78/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/93ded5b8-d712-4d44-b54d-24b025d5bc78/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/93ded5b8-d712-4d44-b54d-24b025d5bc78/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/93ded5b8-d712-4d44-b54d-24b025d5bc78/failed",
+    "created_at": "2026-12-05T17:43:42.450Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_grounding_b1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/rounds/1/logs/judge-cg_character_grounding.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "04590b49-6c12-4b9e-a313-9ef484e6d5ec",
+    "kind": "judge",
+    "role": "cg_soundness",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/04590b49-6c12-4b9e-a313-9ef484e6d5ec",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/04590b49-6c12-4b9e-a313-9ef484e6d5ec/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/04590b49-6c12-4b9e-a313-9ef484e6d5ec/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/04590b49-6c12-4b9e-a313-9ef484e6d5ec/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/04590b49-6c12-4b9e-a313-9ef484e6d5ec/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/04590b49-6c12-4b9e-a313-9ef484e6d5ec/failed",
+    "created_at": "2026-12-05T17:35:33.158Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_soundness_a1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/1/logs/judge-cg_soundness.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "85e14875-9b74-44f1-99de-acbdd9405cbf",
+    "kind": "generate",
+    "role": "character-dramaturg",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/character-dramaturg/generator",
+    "output": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/character-dramaturg/generator/artifact.json",
+    "system": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/character-dramaturg/generator/prompts/generator-prompt.md",
+    "user": "/workspace/scratch/91d5cedf9055/mystery-session-comparison/2026-12-05/17-15-48-generate/dog-show-rosette-inherited-session-model-multi-agent/authors/character-dramaturg/generator/brief.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/85e14875-9b74-44f1-99de-acbdd9405cbf/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/85e14875-9b74-44f1-99de-acbdd9405cbf/failed",
+    "created_at": "2026-12-05T17:15:49.186Z",
+    "dispatch": {
+      "agent": "/root/trial_character_writer",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-multi-agent/logs/character-dramaturg.attempt-1.stream.jsonl"
+  },
+  {
+    "id": "89e591b0-173a-48ab-8fec-3ca2b6ad1ca6",
+    "kind": "judge",
+    "role": "cg_character_grounding",
+    "model": "inherited-session-model",
+    "workspace": "/workspace/scratch/91d5cedf9055/session-authoring-queue/89e591b0-173a-48ab-8fec-3ca2b6ad1ca6",
+    "output": "/workspace/scratch/91d5cedf9055/session-authoring-queue/89e591b0-173a-48ab-8fec-3ca2b6ad1ca6/answer.json",
+    "system": "/workspace/scratch/91d5cedf9055/session-authoring-queue/89e591b0-173a-48ab-8fec-3ca2b6ad1ca6/system.txt",
+    "user": "/workspace/scratch/91d5cedf9055/session-authoring-queue/89e591b0-173a-48ab-8fec-3ca2b6ad1ca6/user.json",
+    "done": "/workspace/scratch/91d5cedf9055/session-authoring-queue/89e591b0-173a-48ab-8fec-3ca2b6ad1ca6/done",
+    "failed": "/workspace/scratch/91d5cedf9055/session-authoring-queue/89e591b0-173a-48ab-8fec-3ca2b6ad1ca6/failed",
+    "created_at": "2026-12-05T17:35:33.148Z",
+    "dispatch": {
+      "agent": "/root/trial_judge_grounding_a1",
+      "fork_turns": "none",
+      "model_override": null
+    },
+    "completed": true,
+    "origin_stream": "dog-show-rosette-inherited-session-model-single-agent/rounds/1/logs/judge-cg_character_grounding.attempt-1.stream.jsonl"
+  }
+]

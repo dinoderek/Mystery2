@@ -1,0 +1,18 @@
+{
+  "source_tree_sha": "636504218a9e78891f61ba157f2c552d34f1348d",
+  "equivalent_published_commit": "d6c3a7d7b49b33adebc0a8e24d2b37b248391067",
+  "local_source_commit": "acd604e",
+  "backend": "Fresh ChatGPT in-session collaboration agents through the normal subprocess evaluation runner",
+  "model_label": "inherited-session-model",
+  "exact_model_id": null,
+  "same_parent_model_for_all_calls": true,
+  "fork_turns": "none",
+  "nested_delegation": false,
+  "dispatch": "Manual dispatch of requests; no model responses supplied by the bridge or root",
+  "token_usage": null,
+  "monetary_cost": null,
+  "wall_time_includes_queue_wait": true,
+  "comparison_exit_code": 2,
+  "exit_reason": "Single-agent story failed semantic acceptance after its repair ceiling; neither arm had a run error",
+  "scope": "One controlled functional comparison, not a model benchmark or human playtest"
+}

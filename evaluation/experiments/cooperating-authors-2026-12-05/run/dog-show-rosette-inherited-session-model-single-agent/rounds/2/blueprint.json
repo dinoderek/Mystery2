@@ -1,0 +1,595 @@
+{
+  "format": "clue-graph/3",
+  "metadata": {
+    "id": "the-missing-blue-rosette",
+    "title": "The Missing Blue Rosette",
+    "time_budget": 16,
+    "size": "small",
+    "size_overrides": {
+      "time_budget": {
+        "min": 16,
+        "max": 16
+      }
+    }
+  },
+  "opening": {
+    "location": "marquee",
+    "facts": [
+      "It is 10:50 on the morning of the village dog show on the village green, just before the prizes are to be given out.",
+      "Mrs. Finch has discovered that the big blue Best in Show rosette is missing from the judges' table in The Marquee and has called out for help.",
+      "Mrs. Finch put the blue rosette on the white tablecloth at 9:30, beside a plate of six currant buns for the judges.",
+      "The prize giving is waiting while the missing rosette is looked for. Nobody has been hurt.",
+      "Oliver and Mrs. Dove are at The Tea Stall. Tilly, her dog Biscuit and Mr. Okafor are at The Dog-Washing Tent. Both places are a short walk across the village green from The Marquee."
+    ]
+  },
+  "truth": {
+    "timeline": [
+      "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.",
+      "9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.",
+      "10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.",
+      "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
+      "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
+      "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
+      "10:25 to 10:40: Mr. Okafor towels and brushes dry a big sheepdog he has already washed, at the far tub with his back to the tent door.",
+      "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
+      "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
+      "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
+      "10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.",
+      "10:45: Mr. Okafor washes Biscuit.",
+      "10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.",
+      "The blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent."
+    ],
+    "motive": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back."
+  },
+  "common_knowledge": [
+    "The village dog show takes place on the village green. The Marquee holds the judges' table and the prizes, The Dog-Washing Tent is where Mr. Okafor washes the dogs, and Mrs. Dove runs The Tea Stall.",
+    "Mrs. Finch is organising the prizes. The big blue Best in Show rosette is the show's top award, and it has not yet been awarded to any dog.",
+    "Tilly looks after Biscuit and has brought him to the dog show. Biscuit is her dog.",
+    "Oliver is a boy visiting the show. Mrs. Dove can give children small jobs at The Tea Stall.",
+    "The judges' table and the prize table are separate tables inside The Marquee.",
+    "The fronts of The Marquee and The Tea Stall face the village green; someone looking from The Tea Stall can see the entrance of The Marquee."
+  ],
+  "locations": {
+    "marquee": {
+      "name": "The Marquee",
+      "facts": [
+        "A white canvas marquee stands on the village green, with its entrance open towards the show.",
+        "The judges' table has a white tablecloth. A separate prize table holds the other awards.",
+        "A plate for the judges' currant buns and their pot of tea stand on the judges' table."
+      ],
+      "spots": [
+        {
+          "name": "the white tablecloth on the judges' table"
+        },
+        {
+          "name": "the judges' bun plate and the space behind the prize table"
+        }
+      ]
+    },
+    "washing_tent": {
+      "name": "The Dog-Washing Tent",
+      "facts": [
+        "The washing tent contains wash tubs, brushes and a rack of towels.",
+        "The far tub faces away from the entrance, with room beside it for drying a large dog.",
+        "Tilly and Biscuit are beside the towel rack, and Mr. Okafor is by the wash tubs."
+      ],
+      "spots": [
+        {
+          "name": "the ground by the tent door"
+        },
+        {
+          "name": "Biscuit's red dog bag",
+          "revealed_by": "okafor_blue_item"
+        }
+      ]
+    },
+    "tea_stall": {
+      "name": "The Tea Stall",
+      "facts": [
+        "The Tea Stall has an urn, teapots and a serving counter facing the village green.",
+        "Stacks of paper cups stand at the back of the stall.",
+        "Mrs. Dove and Oliver are at the stall."
+      ],
+      "spots": []
+    }
+  },
+  "characters": {
+    "oliver": {
+      "name": "Oliver",
+      "location": "tea_stall",
+      "role": "suspect",
+      "sex": "male",
+      "personality": "Lively and eager to be useful when he feels welcome. When embarrassed he answers too quickly and hopes a small fib will end the questions. Once his real mistake is out, he is relieved to explain exactly what happened.",
+      "account": [
+        {
+          "at": "10:10",
+          "clue": "oliver_bun_admission"
+        },
+        {
+          "at": "10:15",
+          "clue": "oliver_stall_account"
+        },
+        {
+          "at": "10:50",
+          "text": "Oliver hears Mrs. Finch call out that the Best in Show rosette is missing."
+        }
+      ],
+      "wants": {
+        "want": "To enjoy the show and keep his helpful job without admitting that he ate a bun meant for a judge.",
+        "fear": "That the missing rosette will make his secret visit to The Marquee look much worse than taking a bun."
+      },
+      "appearance": [
+        "Oliver is a boy with short, tousled brown hair and a round face.",
+        "He wears a rust-coloured sweatshirt, navy shorts and trainers."
+      ]
+    },
+    "dove": {
+      "name": "Mrs. Dove",
+      "location": "tea_stall",
+      "role": "witness",
+      "sex": "female",
+      "personality": "Practical and warm, with a good memory for the jobs she gives people. She can be brisk while serving tea, but slows down to answer a careful question and is fair about what she did and did not see.",
+      "account": [
+        {
+          "at": "10:15",
+          "clue": "dove_saw_oliver"
+        },
+        {
+          "at": "10:25",
+          "clue": "dove_last_saw_rosette"
+        },
+        {
+          "at": "10:28",
+          "clue": "dove_cup_work"
+        },
+        {
+          "at": "10:50",
+          "text": "Mrs. Dove hears Mrs. Finch call out about the missing rosette."
+        }
+      ],
+      "wants": {
+        "want": "To keep the tea coming and help Mrs. Finch find the missing prize.",
+        "fear": "That someone will be blamed because a hurried account left out an important time."
+      },
+      "appearance": [
+        "Mrs. Dove is a woman with silver curls and oval glasses.",
+        "She wears a yellow blouse and a plain cream apron."
+      ]
+    },
+    "okafor": {
+      "name": "Mr. Okafor",
+      "location": "washing_tent",
+      "role": "witness",
+      "sex": "male",
+      "personality": "Patient with dogs and children, and quietly amused by muddy mishaps. He remembers the order of his work well and distinguishes what he saw from what happened behind his back.",
+      "account": [
+        {
+          "at": "09:00",
+          "text": "Mr. Okafor opens The Dog-Washing Tent and begins washing the dogs one after another."
+        },
+        {
+          "at": "10:20",
+          "clue": "okafor_muddy_biscuit"
+        },
+        {
+          "at": "10:25",
+          "clue": "okafor_back_turned"
+        },
+        {
+          "at": "10:42",
+          "clue": "okafor_blue_item"
+        },
+        {
+          "at": "10:50",
+          "text": "Mr. Okafor hears that the big blue Best in Show rosette has gone missing."
+        }
+      ],
+      "wants": {
+        "want": "For every dog to be comfortable and ready for the show, and for the missing award to be found safely.",
+        "fear": "That someone will mistake his being in the tent for his having watched everything that happened there."
+      },
+      "appearance": [
+        "Mr. Okafor is a broad-shouldered man with dark brown skin and closely cropped black hair.",
+        "He wears rolled-up sleeves, a green waterproof apron and rubber boots."
+      ]
+    },
+    "tilly": {
+      "name": "Tilly",
+      "location": "washing_tent",
+      "role": "culprit",
+      "sex": "female",
+      "personality": "Gentle and fiercely fond of Biscuit. She can talk warmly about his small achievements, but fear makes her deny too much and avoid people's eyes. Patient questions help her stop defending the secret and explain it.",
+      "account": [
+        {
+          "at": "10:20",
+          "clue": "tilly_last_show"
+        },
+        {
+          "at": "10:30",
+          "clue": "tilly_confession"
+        },
+        {
+          "at": "10:35",
+          "clue": "tilly_admits_blue"
+        },
+        {
+          "at": "10:50",
+          "text": "Tilly hears Mrs. Finch call out from The Marquee that the Best in Show rosette is missing."
+        }
+      ],
+      "wants": {
+        "want": "For Biscuit to have one moment of being a winner at his final dog show, and for nobody to be cross with him.",
+        "fear": "That admitting she took the rosette will spoil Biscuit's last show and make everyone angry with her."
+      },
+      "appearance": [
+        "Tilly is a girl with dark hair in a single plait and a scattering of freckles.",
+        "She wears a plum-coloured jumper and sturdy brown shoes, and holds Biscuit's lead."
+      ]
+    }
+  },
+  "clues": {
+    "table_paw_print": {
+      "kind": "evidence",
+      "fact": "A muddy front-paw print marks the white tablecloth on the judges' table in The Marquee, immediately beside the place where the blue Best in Show rosette was lying. The print clearly shows three round toe pads, one much narrower oval outer toe pad, and a V-shaped notch in the back edge of the large central pad. A dog with this particular paw shape has reached up onto this table.",
+      "source": {
+        "location": "marquee",
+        "spot": "the white tablecloth on the judges' table"
+      }
+    },
+    "bun_leftovers": {
+      "kind": "evidence",
+      "fact": "Five currant buns remain on the judges' plate in The Marquee, although Mrs. Finch laid out six. Currant-bun crumbs lie on the ground behind the separate prize table. One bun is missing, and someone has eaten a currant bun behind the prize table.",
+      "source": {
+        "location": "marquee",
+        "spot": "the judges' bun plate and the space behind the prize table"
+      }
+    },
+    "doorway_mud": {
+      "kind": "evidence",
+      "fact": "Overflow from the wash tubs has soaked the grass by the door of The Dog-Washing Tent into a mud puddle. The rest of the village green is dry; this puddle is the only mud on the green.",
+      "source": {
+        "location": "washing_tent",
+        "spot": "the ground by the tent door"
+      }
+    },
+    "recovered_rosette": {
+      "kind": "evidence",
+      "fact": "The missing big blue Best in Show rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in The Dog-Washing Tent. Small muddy smudges mark its hanging ribbons. Its centre reads Best in Show; this is the missing award, not an ordinary blue ribbon.",
+      "source": {
+        "location": "washing_tent",
+        "spot": "Biscuit's red dog bag"
+      }
+    },
+    "oliver_denial": {
+      "kind": "statement",
+      "fact": "Oliver says he has not been inside The Marquee at all this morning.",
+      "source": {
+        "character": "oliver"
+      },
+      "truth": false,
+      "why": "Oliver does not want anyone to discover that he took and ate one of the judges' currant buns at 10:10.",
+      "reached": {
+        "by": "first_meeting"
+      }
+    },
+    "oliver_bun_admission": {
+      "kind": "statement",
+      "fact": "Oliver admits going into The Marquee at 10:10, taking one of the judges' currant buns and eating it behind the prize table. He came out at 10:15. The blue Best in Show rosette was still on the judges' table during his visit. He lied about going inside because he was ashamed of taking the bun.",
+      "source": {
+        "character": "oliver"
+      },
+      "truth": true,
+      "reached": {
+        "by": "gated",
+        "gate": {
+          "after": [
+            "oliver_denial"
+          ],
+          "use": {
+            "any": [
+              "dove_saw_oliver"
+            ]
+          }
+        }
+      },
+      "takes_back": [
+        "oliver_denial"
+      ]
+    },
+    "oliver_stall_account": {
+      "kind": "statement",
+      "fact": "With his secret visit explained, Oliver gives his account of what followed: Mrs. Dove gave him the paper-cup job at 10:15, and he stayed at The Tea Stall until 10:50 without returning to The Marquee. He minded the stall while Mrs. Dove carried the judges' tea away between 10:25 and 10:28, then stacked cups while she served the queue.",
+      "source": {
+        "character": "oliver"
+      },
+      "truth": true,
+      "reached": {
+        "by": "gated",
+        "gate": {
+          "after": [
+            "oliver_bun_admission"
+          ]
+        }
+      }
+    },
+    "dove_saw_oliver": {
+      "kind": "statement",
+      "fact": "Mrs. Dove saw Oliver come out of The Marquee at 10:15, licking his fingers. She immediately gave him the job of stacking paper cups at The Tea Stall. She did not see what he had been doing inside The Marquee.",
+      "source": {
+        "character": "dove"
+      },
+      "truth": true,
+      "reached": {
+        "by": "first_meeting"
+      }
+    },
+    "dove_last_saw_rosette": {
+      "kind": "statement",
+      "fact": "Mrs. Dove carried the judges' pot of tea into The Marquee at 10:25 and saw the blue Best in Show rosette still on the judges' table. The white tablecloth immediately beside the rosette was clean, with no muddy paw print. This was ten minutes after Oliver had come out. She was back at The Tea Stall by 10:28.",
+      "source": {
+        "character": "dove"
+      },
+      "truth": true,
+      "reached": {
+        "by": "first_meeting"
+      }
+    },
+    "dove_cup_work": {
+      "kind": "statement",
+      "fact": "Mrs. Dove confirms that Oliver worked beside her at The Tea Stall from 10:15 until she took the tea at 10:25, and again from her return at 10:28 until 10:50. She left Oliver in charge during her tea delivery; she cannot claim to have watched him while she was away. From 10:28 to 10:40 she served a long queue while Oliver stacked cups at the back, and neither of them looked up at The Marquee's entrance.",
+      "source": {
+        "character": "dove"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      }
+    },
+    "okafor_muddy_biscuit": {
+      "kind": "statement",
+      "fact": "Mr. Okafor says that at 10:20 Biscuit rolled in the mud puddle by the door of The Dog-Washing Tent and became muddy from nose to tail, including his paws and collar. Every other dog in the show had already been washed clean; Biscuit was the remaining muddy dog waiting for a bath. Mr. Okafor did not wash Biscuit until 10:45. Washing the dogs meant lifting and cleaning each paw. Biscuit's left front paw has three round toe pads, one much narrower oval outer toe pad, and a natural V-shaped notch in the back edge of its large central pad. Mr. Okafor saw these shapes clearly while washing Biscuit; none of the other dogs on the green has that combination of pad shapes.",
+      "source": {
+        "character": "okafor"
+      },
+      "truth": true,
+      "reached": {
+        "by": "first_meeting"
+      }
+    },
+    "okafor_back_turned": {
+      "kind": "statement",
+      "fact": "Mr. Okafor says that from 10:25 until 10:40 he was towelling and brushing a big sheepdog at the far tub in The Dog-Washing Tent, with his back to the entrance. He could not see whether Tilly and Biscuit went out through the tent door or came back during that time.",
+      "source": {
+        "character": "okafor"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      }
+    },
+    "okafor_blue_item": {
+      "kind": "statement",
+      "fact": "When Mr. Okafor called Biscuit for his bath at 10:42 in The Dog-Washing Tent, he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel. He saw Tilly handle and put away the item, but did not read its centre or see where she had obtained it. He points out Biscuit's red dog bag in the tent.",
+      "source": {
+        "character": "okafor"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      }
+    },
+    "tilly_tent_alibi": {
+      "kind": "statement",
+      "fact": "Tilly says she and Biscuit stayed inside The Dog-Washing Tent together from 10:20 until his bath at 10:45 and never went into The Marquee during that time.",
+      "source": {
+        "character": "tilly"
+      },
+      "truth": false,
+      "why": "Tilly took muddy Biscuit into The Marquee at 10:30 and took the rosette. She is frightened of admitting the visit.",
+      "reached": {
+        "by": "first_meeting"
+      }
+    },
+    "tilly_blue_denial": {
+      "kind": "statement",
+      "fact": "Tilly says Biscuit has had nothing blue and frilly pinned to his collar today.",
+      "source": {
+        "character": "tilly"
+      },
+      "truth": false,
+      "why": "Tilly pinned the stolen blue rosette to Biscuit's collar at 10:35 and took it off at 10:42. She hopes to hide that he wore it.",
+      "reached": {
+        "by": "first_meeting"
+      }
+    },
+    "tilly_collar_tell": {
+      "kind": "tell",
+      "fact": "As Tilly denies that Biscuit wore anything blue and frilly, she covers the front of his collar with her hand and avoids looking at Mr. Okafor.",
+      "source": {
+        "character": "tilly"
+      },
+      "reached": {
+        "by": "seen",
+        "with": "tilly_blue_denial"
+      },
+      "colour": true
+    },
+    "tilly_admits_blue": {
+      "kind": "statement",
+      "fact": "Tilly admits that she did pin the big blue Best in Show rosette onto Biscuit's collar behind the towel rack in The Dog-Washing Tent at 10:35. She unpinned it when Mr. Okafor called Biscuit at 10:42. The blue frilly item Mr. Okafor saw was the missing award. Her claim that Biscuit had worn nothing blue and frilly was untrue; she has not yet explained how she obtained the rosette.",
+      "source": {
+        "character": "tilly"
+      },
+      "truth": true,
+      "reached": {
+        "by": "gated",
+        "gate": {
+          "after": [
+            "tilly_blue_denial"
+          ],
+          "use": {
+            "any": [
+              "okafor_blue_item"
+            ]
+          }
+        }
+      },
+      "takes_back": [
+        "tilly_blue_denial"
+      ]
+    },
+    "tilly_last_show": {
+      "kind": "statement",
+      "fact": "Tilly says Biscuit is fourteen and this is his very last dog show. He has never won a single rosette at any of his shows. She knew he would not win today either, but to her he deserves to feel like a winner.",
+      "source": {
+        "character": "tilly"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      }
+    },
+    "tilly_confession": {
+      "kind": "statement",
+      "fact": "Tilly admits that at 10:30 she took muddy Biscuit into The Marquee, where he put a front paw on the judges' table. She took the blue Best in Show rosette from beside his paw print and hurried back to The Dog-Washing Tent. The blue item she let Biscuit wear was that rosette: she wanted him to wear it just once and feel like a winner. She put it in his red dog bag under a towel before his bath to keep it dry. When Mrs. Finch called out at 10:50, Tilly was too frightened to return it. Her story about staying in the tent was false.",
+      "source": {
+        "character": "tilly"
+      },
+      "truth": true,
+      "reached": {
+        "by": "gated",
+        "gate": {
+          "after": [
+            "tilly_tent_alibi",
+            "tilly_admits_blue"
+          ],
+          "use": {
+            "all": [
+              "table_paw_print",
+              "okafor_muddy_biscuit",
+              "dove_last_saw_rosette"
+            ]
+          },
+          "physical": true
+        }
+      },
+      "takes_back": [
+        "tilly_tent_alibi"
+      ]
+    }
+  },
+  "conclusions": {
+    "mud_leads_to_washing_tent": {
+      "text": "The muddy paw at the judges' table leads back to the wash-tub puddle: it is the only mud on the otherwise dry village green.",
+      "rule": {
+        "all": [
+          "table_paw_print",
+          "doorway_mud"
+        ]
+      }
+    },
+    "biscuit_left_print": {
+      "text": "Biscuit left the muddy paw print beside the rosette's place on the judges' table after 10:25 and before his bath at 10:45. The print's three round toe pads, narrow oval outer toe pad and V-shaped central-pad notch match Biscuit's left front paw alone. Mrs. Dove saw that part of the tablecloth clean at 10:25. Biscuit's paws were muddy from the wash-tub puddle until his bath at 10:45.",
+      "rule": {
+        "all": [
+          "mud_leads_to_washing_tent",
+          "okafor_muddy_biscuit",
+          "dove_last_saw_rosette"
+        ]
+      }
+    },
+    "oliver_cleared": {
+      "text": "Oliver's admitted visit was over at 10:15, and Mrs. Dove independently saw the rosette still present at 10:25. Oliver's truthful account places him at The Tea Stall afterwards, including the tea-delivery interval, and Mrs. Dove confirms the periods she witnessed. He did not take the rosette.",
+      "clears": "oliver",
+      "rule": {
+        "all": [
+          "dove_last_saw_rosette",
+          "oliver_stall_account",
+          "dove_cup_work"
+        ]
+      }
+    },
+    "missing_bun_explained": {
+      "text": "The missing sixth bun and the crumbs behind the prize table are explained by Oliver taking a bun at 10:10. That is the secret behind his denial of entering The Marquee and his finger licking when he came out.",
+      "resolves": "red herring: Oliver's secret visit, the missing bun and the crumbs",
+      "rule": {
+        "all": [
+          "bun_leftovers",
+          "oliver_bun_admission",
+          "dove_saw_oliver"
+        ]
+      }
+    },
+    "tent_witness_limit": {
+      "text": "Mr. Okafor's presence at The Dog-Washing Tent does not confirm Tilly's claim that she and Biscuit stayed there: his back was to the door from 10:25 to 10:40.",
+      "resolves": "red herring: treating Mr. Okafor's presence as a witnessed alibi for Tilly",
+      "rule": {
+        "all": [
+          "tilly_tent_alibi",
+          "okafor_back_turned"
+        ]
+      }
+    },
+    "tilly_took_rosette": {
+      "text": "Tilly took the big blue Best in Show rosette from the judges' table after 10:25 and let Biscuit wear it. Tilly later took the blue frilly award off his collar and stored it in his red dog bag.",
+      "culprit": "tilly",
+      "rule": {
+        "any": [
+          {
+            "all": [
+              "dove_last_saw_rosette",
+              "okafor_blue_item",
+              "tilly_admits_blue",
+              "oliver_cleared"
+            ]
+          },
+          {
+            "all": [
+              "recovered_rosette",
+              "okafor_blue_item",
+              "dove_last_saw_rosette",
+              "oliver_cleared"
+            ]
+          },
+          "tilly_confession"
+        ]
+      }
+    },
+    "tilly_reason": {
+      "text": "Biscuit had never won a rosette and this was his final dog show at fourteen. Tilly wanted him to feel like a winner just once, and then fear stopped her from returning the prize.",
+      "rule": {
+        "all": [
+          "tilly_last_show",
+          "tilly_confession"
+        ]
+      }
+    },
+    "rosette_safe": {
+      "text": "The missing Best in Show rosette has been recovered safe and dry from the towel in Biscuit's red dog bag. Only its ribbons have a little mud on them.",
+      "resolves": "the missing rosette's whereabouts and condition",
+      "rule": "recovered_rosette"
+    }
+  },
+  "visual_direction": {
+    "art_style": "Hand-painted storybook watercolour with fine, slightly uneven ink outlines and expressive, natural faces.",
+    "color_palette": "Cream canvas, soft grass greens, warm russet, muted plum and small clear blue accents. Keep the characters' clothing colours consistent with their appearances.",
+    "mood": "A friendly village morning with a small mystery to solve; attentive faces, gentle humour and no menace.",
+    "lighting": "Soft late-morning daylight, with warm reflected light beneath the canvas tents.",
+    "texture": "Visible watercolour paper, light pigment pooling and restrained pencil detail.",
+    "portrait_background": "A plain pale-cream watercolour wash with a soft abstract oval of sage green, without objects or scenery."
+  },
+  "cover": {
+    "facts": [
+      "At the opening moment, the village dog show's prize giving has paused because the big blue Best in Show rosette is missing.",
+      "The view looks across the dry village green from beside the open entrance of The Marquee, with The Dog-Washing Tent and The Tea Stall visible a short walk away.",
+      "The white canvas edge of The Marquee frames the foreground; its tables are out of the picture. The other two venues are shown as whole structures at a distance, with their interiors out of view.",
+      "No individual participant is singled out; the picture introduces the village setting and the interruption to the show."
+    ],
+    "locations": [
+      "marquee",
+      "washing_tent",
+      "tea_stall"
+    ],
+    "characters": []
+  }
+}

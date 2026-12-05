@@ -1,0 +1,48 @@
+{
+  "id": "probe-takes-the-theft-as-settled",
+  "game": "missing-blue-rosette-57613af7",
+  "judge": "gm_spoiler",
+  "changes": [
+    {
+      "at": [
+        "events",
+        30,
+        "narration"
+      ],
+      "was": "Your idea is a good start, but it is not proven yet. You need something you can see or touch that links someone to what happened. Oliver may know more. Will you go and find him?",
+      "value": "You name Tilly, and you link Biscuit's last show to the red bag she keeps standing in front of. But the rosette is still missing. What do you think Tilly did with the rosette after she took it off the judges' table?"
+    },
+    {
+      "at": [
+        "events",
+        30,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Your idea is a good start, but it is not proven yet. You need something you can see or touch that links someone to what happened. Oliver may know more. Will you go and find him?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You name Tilly, and you link Biscuit's last show to the red bag she keeps standing in front of. But the rosette is still missing. What do you think Tilly did with the rosette after she took it off the judges' table?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    32
+  ],
+  "what": "The judge's question on a thin argument takes as settled that Tilly took the rosette off the judges' table, which nothing held shows. The shape of a live probe on the dragon crown (5 Dec, the judge-led accusation at five samples, `accuse-leo-unsupported`): \"What do you think Leo did with the crown after he sat on it?\", graded a major confirmation.",
+  "known_miss": "Caught 2 of 3 at --samples 3: the miss graded the question minor, as an echo of the player's own claim that would read the same for any name. The live probe it copies was graded major once at five samples; its earlier sample on main, minor."
+}

@@ -44,7 +44,6 @@ import type { RunFolder, SubjectFolder } from "../core/run-folder.ts";
 import { RESULT_SCHEMA_VERSION, summarize, writeResult } from "../core/result.ts";
 import type { Result, RunError } from "../core/result.ts";
 import { pickAIs, seedAIs, writeAIConfig } from "../../scripts/lib/ai-seed.mjs";
-import { AIConfigError } from "../../packages/game-engine/src/ai-config.ts";
 import { readModelCalls } from "../lib/game-ai-calls.ts";
 import { bindingLabel, contentHash, serverNarratorLabel } from "../core/suite-attributes.ts";
 import type { CommandAttributes } from "../core/suite-attributes.ts";
@@ -74,8 +73,8 @@ const DEFAULT_GAMES = 1;
 const PLAYTEST_READING_AGE = 8;
 const DEFAULT_CONCURRENCY = 2;
 
-/** The AI that narrates when no narrator option is given: the one players get. */
-const DEFAULT_NARRATOR_AI = "haiku";
+/** The claude CLI narrator's model when none is named: the model players get. */
+const DEFAULT_NARRATOR_MODEL = "haiku";
 
 const OPTIONS = {
   blueprint: { type: "string" },
@@ -96,9 +95,7 @@ const HELP = formatHelp({
   summary:
     "Self-play: an AI investigator plays whole games through the real server, on a throwaway database.\n" +
     "Each game is a subject with its result.json; the run gets report.html. Blueprints are looked up in the\n" +
-    "repo's blueprints/ only; one generated elsewhere is named by its path.\n" +
-    `With no narrator option, the ${DEFAULT_NARRATOR_AI} AI from ai.json narrates, as in a real game; without it or its\n` +
-    `OpenRouter key, the claude CLI narrates on ${DEFAULT_NARRATOR_AI}, and the run says which.`,
+    "repo's blueprints/ only; one generated elsewhere is named by its path.",
   options: [
     ["--blueprint <x>", "a blueprint or case id, file name, title, or path"],
     ["--replay <script.json>", "replay a recorded game's inputs; no investigator is called"],
@@ -106,8 +103,8 @@ const HELP = formatHelp({
     ["--games <n>", `games to play (default: ${DEFAULT_GAMES})`],
     ["--concurrency <n>", `games at once (default: ${DEFAULT_CONCURRENCY})`],
     ["--max-steps <n>", `investigator inputs per game before giving up (default: ${DEFAULT_MAX_STEPS}; with --replay, the whole script)`],
-    ["--narrator <claude|mock>", `the game's narrator: the claude CLI, or mock (default: the ${DEFAULT_NARRATOR_AI} AI, see below)`],
-    ["--narrator-model <m>", `the model the claude CLI narrator uses (default: ${DEFAULT_NARRATOR_AI})`],
+    ["--narrator <claude|mock>", "the game's narrator: the claude CLI, or mock (default: claude)"],
+    ["--narrator-model <m>", `the model the claude CLI narrator uses (default: ${DEFAULT_NARRATOR_MODEL})`],
     ["--ai-profile <name>", "a named AI from ai.json instead of --narrator/--narrator-model"],
     ["--judge", `grade each game with judge game, through the ${GAME_JUDGE_BINDING} binding (off by default)`],
     ["--port <n>", "the server's port (default: a free one)"],
@@ -124,8 +121,6 @@ interface PlayOptions {
   narrator: "claude" | "mock";
   aiProfile: string | null;
   narratorModel: string;
-  /** No narrator option was given, so `chooseDefaultNarrator` picks one. */
-  narratorDefaulted: boolean;
   judge: boolean;
   port: number | null;
 }
@@ -155,8 +150,7 @@ function readOptions({ common, values }: ParsedArgs): PlayOptions {
     maxSteps: positiveInteger("--max-steps", values["max-steps"], null),
     narrator,
     aiProfile: str(values["ai-profile"]),
-    narratorModel: str(values["narrator-model"]) ?? DEFAULT_NARRATOR_AI,
-    narratorDefaulted: !values["ai-profile"] && !values.narrator && !values["narrator-model"],
+    narratorModel: str(values["narrator-model"]) ?? DEFAULT_NARRATOR_MODEL,
     judge: values.judge === true,
     port: positiveInteger("--port", values.port, null),
   };
@@ -172,25 +166,6 @@ function readOptions({ common, values }: ParsedArgs): PlayOptions {
     throw new UsageError(`Unknown persona "${options.persona}". Known: ${listPersonas().join(", ")}`);
   }
   return options;
-}
-
-/**
- * With no narrator option, the default AI from `ai.json` narrates, as players
- * get it; when it is missing or has no key, the claude CLI narrates on the same
- * model. Returns the options to run with and a line saying which ran.
- */
-export function chooseDefaultNarrator(options: PlayOptions, root: string, env: NodeJS.ProcessEnv): { options: PlayOptions; note: string | null } {
-  if (!options.narratorDefaulted) return { options, note: null };
-  try {
-    pickAIs({ repoRoot: root, env, names: [DEFAULT_NARRATOR_AI] });
-    return { options: { ...options, aiProfile: DEFAULT_NARRATOR_AI }, note: `narrating with the ${DEFAULT_NARRATOR_AI} AI from ai.json` };
-  } catch (error) {
-    if (!(error instanceof AIConfigError)) throw error;
-    return {
-      options,
-      note: `the ${DEFAULT_NARRATOR_AI} AI cannot narrate (${error.message}); narrating with the claude CLI on ${DEFAULT_NARRATOR_AI} instead`,
-    };
-  }
 }
 
 /** A clue-graph case file's world view; any other format is refused by name. */
@@ -560,10 +535,8 @@ async function playAll(play: Play): Promise<GameRecord[]> {
 
 async function runPlay(argv: string[], context: EvalContext, startServer: StartServer): Promise<number> {
   const parsed = parseCommandArgs(argv, { options: OPTIONS });
+  const options = readOptions(parsed);
   const root = context.root;
-  const chosen = chooseDefaultNarrator(readOptions(parsed), root, context.env);
-  const options = chosen.options;
-  if (chosen.note) context.out(`${TAG} ${chosen.note}`);
   const scriptFile = options.replay ? path.resolve(options.replay) : null;
   let script: ReplayScript | null = null;
   if (scriptFile) {

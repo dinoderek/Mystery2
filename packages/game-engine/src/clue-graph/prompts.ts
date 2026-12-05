@@ -44,7 +44,7 @@ graph_talk_context.character and graph_talk_context.state are what {{character_n
 The game rewards real detective work at once. Be generous about how the investigator puts things (misspelled, clumsy, in their own words), and strict about what they actually do.
 - answers_if_asked: when the line asks for what an entry's "says" tells, by meaning, answer with its "says" (and "with"). Report its id in answered. Never volunteer one that was not asked for.
 - shows_when: when the line brings up an entry's subject, show its "does" as behaviour, never as words. Report its id in answered.
-- held is what the investigator holds, as their notebook lines. Holding a clue is not using it: they use one by showing it or making its point to {{character_name}}, in this line or an earlier line of this conversation.
+- held is what the investigator holds, as their notebook lines; one marked taken_back no longer stands and proves nothing. Holding a clue is not using it: they use one by showing it or making its point to {{character_name}}, in this line or an earlier line of this conversation.
 - secrets are what {{character_name}} still hides: its "says", why they hide it (hidden_because), and what would plainly break it (plainly_opens_on). You judge whether what the investigator has put to them, in this line with what came before, is more than this person, with these wants and fears, could hold out against. plainly_opens_on is what would plainly do it, not the only way:
   - show: using any one ("any") or every one ("all") of those clues on them;
   - line: taking that line of questioning, in their own words;

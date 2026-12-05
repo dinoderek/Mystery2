@@ -119,6 +119,9 @@ describe("the clue-graph talk contract and mock", () => {
     const state = { ...context, state: { ...context.state, secrets: [worded, plain] } };
     expect(parseGraphTalkOutput(mockGraphTalk(state, `About ${worded.id}`)).opened).toEqual([{ id: worded.id, by: [] }]);
     expect(parseGraphTalkOutput(mockGraphTalk(state, "Tell me the truth")).opened).toEqual([{ id: plain.id, by: [] }]);
+    // Words alone never open one that needs evidence.
+    const physical = { ...context, state: { ...context.state, secrets: [worded, plain].map((secret) => ({ ...secret, physical: true })) } };
+    expect(parseGraphTalkOutput(mockGraphTalk(physical, `About ${worded.id}: tell me the truth`)).opened).toEqual([]);
   });
 
   it("never opens a secret on insisting alone, and says a whole chain when one opens ahead of it", () => {

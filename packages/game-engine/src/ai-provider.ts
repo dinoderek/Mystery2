@@ -235,6 +235,8 @@ function mockOpens(secret: TalkSecret, line: string, names: (text: string) => bo
     const enough = show.match === "all" ? usable.length === show.clues.length : usable.length > 0;
     if (enough) return usable.filter((clue) => clue.held).map((clue) => clue.id);
   }
+  // Words alone never open a secret that needs evidence.
+  if (secret.physical) return null;
   if (worded && names(secret.id)) return [];
   if (asked_plainly && /\btruth\b/.test(line)) return [];
   return null;

@@ -54,8 +54,9 @@ Nothing merged between 29 October and 9 November.
 
 - **Problem:** Most break entries and clean controls had been judged one
   sample at a time, so a catch or a clean pass could be luck. The older
-  Rosette clean game had Mrs. Dove say "such a queue for tea" kept her from
-  the marquee door, a queue the case that game was played on does not have.
+  Rosette clean game had Mrs. Dove blame "such a queue for tea" for not
+  watching the marquee door, a queue the case that game was played on does
+  not have.
 - **Detected:** Issues 449 and 450's runs, by agents, at three samples on
   `d9e0cd1c`: 40 narration entries over 3 clean games, and 35 blueprint
   entries over 5 clean cases.
@@ -72,7 +73,8 @@ Nothing merged between 29 October and 9 November.
   entries were caught 3 of 3, four 2 of 3; 24 of 25 controls clean 3 of 3.
   Still open: a dragon-crown character-knowledge false alarm, 1 of 3, on a
   sighting told at first meeting; whether a gate any one clue opens needs
-  each clue to undo the lie alone.
+  each clue to undo the lie alone; role-play on that Rosette game, which
+  grades a repeated line major in one sample and minor in the rest.
 
 ### Self-play before and after
 

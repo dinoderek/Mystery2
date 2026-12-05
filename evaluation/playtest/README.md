@@ -15,13 +15,18 @@ Only a clue-graph case ([`docs/clue-graph.md`](../../docs/clue-graph.md)) plays,
 ./dev eval report <run>
 ```
 
-By default narrator and investigator use a logged-in `claude` CLI.
-`--ai-profile <name>` instead seeds a named `ai.json` AI, including OpenRouter; investigator and judge bindings remain independently configured.
+Narrator and investigator both default to Haiku, the model players get.
+With no narrator option the `haiku` AI from `ai.json` narrates through
+OpenRouter, billed per token; when `ai.json` lacks it or its key, the logged-in
+`claude` CLI narrates on `haiku`, and the run's first line says which.
+`--ai-profile <name>` seeds another named `ai.json` AI; `--narrator claude` with
+`--narrator-model <m>` narrates through the CLI. The investigator and judge
+bindings are configured separately.
 It builds on a free port against a throwaway database. `--narrator mock` checks plumbing. Open `<run>/report.html`, or read `transcript.md`.
 
 The investigator is the `investigator` binding. Its wrapper,
 `evaluation/playtest/wrappers/claude-investigator.sh`, runs the CLI isolated from
-the repo with the reply schema; `--model-override investigator=<model>` picks
+the repo with the reply schema, on `haiku`; `--model-override investigator=<model>` picks
 another model. Exit 0 when every game ran and passed, 1 when a game could not be
 played, 2 when a judge failed a game.
 

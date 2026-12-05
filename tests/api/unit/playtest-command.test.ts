@@ -217,6 +217,33 @@ describe('play refuses what it cannot run, before it starts a server', () => {
 		expect(startServer).not.toHaveBeenCalled();
 	});
 
+	it("narrates with the haiku AI from ai.json when no narrator option is given, and says so", async () => {
+		fs.writeFileSync(path.join(scratch, 'ai.json'), JSON.stringify({ ais: { haiku: { backend: 'openrouter', model: 'test-haiku', key: 'test-key' }, unused: { backend: 'claude-cli', model: 'opus' } } }));
+		startServer.mockRejectedValue(new Error('no server in this test'));
+		const args = ['play', '--blueprint', MOCK_CASE_SLUG, '--config', writeConfig({ investigator: STUB_BINDING }), '--output-root', path.join(scratch, 'out')];
+		const { output } = await run(createPlayCommand({ startServer }), args, { MYSTERY_CONFIG_ROOT: scratch });
+		const [options] = startServer.mock.calls[0];
+		expect(options.env.AI_PROFILE).toBe('haiku');
+		const seeded = fs.mkdtempSync(path.join(scratch, 'seeded-'));
+		options.seed(seeded);
+		expect(readAIConfig(path.join(seeded, 'ai.json'))).toEqual({ ais: { haiku: { backend: 'openrouter', model: 'test-haiku', key: 'test-key' } } });
+		expect(output).toContain('narrating with the haiku AI from ai.json');
+	});
+
+	it('falls back to the claude CLI on haiku when the haiku AI has no key, and says why', async () => {
+		fs.writeFileSync(path.join(scratch, 'ai.json'), JSON.stringify({ ais: { haiku: { backend: 'openrouter', model: 'test-haiku' } } }));
+		startServer.mockRejectedValue(new Error('no server in this test'));
+		const args = ['play', '--blueprint', MOCK_CASE_SLUG, '--config', writeConfig({ investigator: STUB_BINDING }), '--output-root', path.join(scratch, 'out')];
+		const { output } = await run(createPlayCommand({ startServer }), args, { MYSTERY_CONFIG_ROOT: scratch });
+		const [options] = startServer.mock.calls[0];
+		expect(options.env.AI_PROFILE).toBe('narrator');
+		const seeded = fs.mkdtempSync(path.join(scratch, 'seeded-'));
+		options.seed(seeded);
+		expect(readAIConfig(path.join(seeded, 'ai.json'))).toEqual({ ais: { narrator: { backend: 'claude-cli', model: 'haiku' } } });
+		expect(output).toContain('has no key');
+		expect(output).toContain('narrating with the claude CLI on haiku instead');
+	});
+
 	it('does not need an investigator to replay, only the script it names', async () => {
 		const script = path.join(scratch, 'script.json');
 		fs.writeFileSync(script, JSON.stringify({ blueprint_id: 'someone-else', inputs: ['search'] }));

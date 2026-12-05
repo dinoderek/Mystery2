@@ -50,7 +50,7 @@
     "cmd": "evaluation/playtest/wrappers/claude-investigator.sh",
     "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
     "extract_path": null,
-    "model": "sonnet",
+    "model": "haiku",
     "timeout_ms": 120000,
     "retries": 2
   },

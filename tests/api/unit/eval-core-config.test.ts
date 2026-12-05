@@ -60,7 +60,7 @@ describe("the committed example config", () => {
       "blueprint-judge": "opus",
       "game-judge": "opus",
       "turn-judge": "sonnet",
-      investigator: "sonnet",
+      investigator: "haiku",
       "narrator-claude": "sonnet",
       "narrator-openai": "gpt-4o-mini",
       "narrator-stub": null,

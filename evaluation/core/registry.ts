@@ -100,9 +100,8 @@ export interface JudgeEntry {
   turnCase?: "system_prompt";
   /**
    * Where `judge game` and `judge breaks` put the case and the game:
-   * `system_prompt`, last in it, after the preamble, with nothing
-   * judge-specific in it, so the judges of one game share a cached prefix; the
-   * judge's brief, schema
+   * `system_prompt`, last in it after the preamble and naming no judge, so
+   * the judges of one game share a cached prefix; the judge's brief, schema
    * and id follow in the user message (`evaluation/trace/judge-game.ts`). Its
    * version's hash covers it and `evaluation/core/judge-prompt-shared.ts`.
    */

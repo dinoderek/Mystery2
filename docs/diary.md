@@ -52,29 +52,21 @@ Nothing merged between 29 October and 9 November.
 
 *judges, evals*
 
-- **Problem:** Most break entries and clean controls had been judged one
-  sample at a time, so a catch or a clean pass could be luck. The older
-  Rosette clean game had Mrs. Dove blame "such a queue for tea" for not
-  watching the marquee door, a queue the case that game was played on does
-  not have.
+- **Problem:** Most break rows had been judged one sample at a time, so a
+  catch or a clean pass could be luck. The older Rosette clean game had Mrs.
+  Dove blame "such a queue for tea", a queue its case does not have.
 - **Detected:** Issues 449 and 450's runs, by agents, at three samples on
-  `d9e0cd1c`: 40 narration entries over 3 clean games, and 35 blueprint
-  entries over 5 clean cases.
-- **Solution:** Three lines of that game were repaired: the queue, a
-  greeting Mr. Okafor repeated two turns later, and Tilly's tent opening
-  said again word for word. Each miss is marked with its
-  rate; four marks caught 3 of 3 are gone. Judging each clue alone where any
-  one opens a gate caught two truth-agreement misses, but dropped another to
-  2 of 3 and flagged the stopped clock's clean order book, so the operator
-  kept the old brief.
-- **Result:** All 29 required narration entries were caught 3 of 3, the six
-  refusal must-fails among them; nine known misses 0 to 2 of 3. All 15
-  narration controls are clean 3 of 3 after the repairs. 31 of 35 blueprint
-  entries were caught 3 of 3, four 2 of 3; 24 of 25 controls clean 3 of 3.
-  Still open: a dragon-crown character-knowledge false alarm, 1 of 3, on a
-  sighting told at first meeting; whether a gate any one clue opens needs
-  each clue to undo the lie alone; role-play on that Rosette game, which
-  grades a repeated line major in one sample and minor in the rest.
+  `d9e0cd1c`: 40 narration and 35 blueprint entries, with their controls.
+- **Solution:** Three lines of that game were repaired, each rerun on its
+  own rows; each miss is marked with its rate, four marks caught 3 of 3
+  gone. Judging each clue of an any-one gate alone fixed two misses but
+  cost a third and raised a false alarm, so the operator kept the old brief.
+- **Result:** All 29 required narration entries were caught 3 of 3, nine
+  known misses 0 to 2 of 3; 31 of 35 blueprint entries 3 of 3. Every control
+  is clean but one false alarm. Still open: whether each clue of such a gate
+  must undo the lie alone; role-play on that Rosette game, major on a
+  repeated line in one sample only; spot-wording-leaks, caught on a repeat
+  its own patch adds, its wording major in 2 of 3.
 
 ### Self-play before and after
 

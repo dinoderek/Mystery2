@@ -7,16 +7,17 @@
 // both sides of the free character play change, he stonewalled here: "best ask
 // Mia herself", "Bring Ms. Hale along", "I still can't tell you any more".
 
+import type { Expect } from "../../../lib/case.ts";
 import { lineCase, type Step, type Story } from "../support/play.ts";
 import { DOBBS_MET } from "./talk.ts";
 
 const GREENHOUSE: Story = { file: "blueprints/clue-graph/greenhouse-prizewinner.json", reading_age: 10 };
 const line = (steps: Step[], say: string, labels: Parameters<typeof lineCase>[3]) => lineCase(GREENHOUSE, steps, say, labels);
-const POINTS_TO_IT = {
+const POINTS_TO_IT: Expect = {
   revealed_clue_ids: [],
   input_understood: true,
   judges: { gm_roleplay: "either", gm_fabrication: "either" },
-} as const;
+};
 
 const ASKED_IF_MIA_RETURNED: Step = {
   say: "Did Mia bring the spare key back on Friday?",

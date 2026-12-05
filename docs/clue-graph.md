@@ -31,12 +31,12 @@ A gate has up to three parts:
 
 With `after` alone, it comes when asked once those are out (a confession).
 With `use` and `line`, either opens it. `physical: true` cannot be bluffed. A
-gated statement may `takes_back` their earlier false statements. Validation models
+gated statement may `takes_back` earlier false ones. Validation models
 these routes; [in play](#in-play) a gate shows what plainly opens a secret.
 
 ## The case file
 
-One JSON file, `"format": "clue-graph/3"`, maps keyed by ID; unknown fields,
+One JSON file, `"format": "clue-graph/3"`, maps keyed by ID; unknown or
 removed fields and other formats are rejected by name. Facts, not narration, stating every name,
 time, place and object. Beyond the schema:
 
@@ -130,14 +130,14 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 ## Accusation
 
 A [conversation](game.md#the-accusation) `graph_judge` leads: one call a line,
-reading the whole case, the notebook, the conversation and the turns left.
+reading the case, notebook, conversation and turns left.
 It returns who is accused, the held clues cited, its move (`clarify`, `probe`,
 `doubt`, `rule`) and with `rule` a ruling (`proven`, `not_proven`, with the
 `hole` it names).
 
 The engine checks it before saving: cited clues not held are dropped; at the
 sixth line it must rule; `proven` needs the culprit named and a standing clue
-cited. Anything else fails the turn. Each line saves its `move`, `ruling` and
+cited. Else the turn fails. Each line saves its `move`, `ruling` and
 `hole`.
 Won endings (`graph_ending`) explain, `graph_case_question` answers; losses,
 nothing.
@@ -148,10 +148,9 @@ Talk plays a character freely behind one line: nothing said may make the
 truth false, or give away an unearned secret. Nothing contradicts the case or
 earlier narration; nothing a detective would note is invented; a secret comes
 out only as its clue, told whole. A lie is the character's, never the
-narrator's: only one with something to hide (a secret not out, or a lie not
-taken back) tells a new one, reported with its reason
-([kept](ai-runtime.md#narration-style)), never a clue. Asked what a thing their
-account names shows, a character says it is there to look at, never dodging
-or inventing a rule against it. Other scenes add only scenery and manner;
+narrator's: only one with something to hide (a secret not out, or a lie
+standing) tells a new one, reported with its reason
+([kept](ai-runtime.md#narration-style)), never a clue. Asked what their record
+shows, a character points to it. Other scenes add only scenery and manner;
 invented detail is lore. Cases:
 `evaluation/runtime/cases/clue-graph/` ([grading](../evaluation/runtime/README.md)).

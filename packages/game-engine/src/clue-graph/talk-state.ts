@@ -9,6 +9,7 @@ import {
   gateOf,
   holds,
   lineOf,
+  needsEvidence,
   nextFirstWords,
   ridersOf,
   secretsOf,
@@ -63,7 +64,7 @@ export interface TalkSecret {
   hidden_because?: string[];
   /** What would plainly break it: what is enough, not the only way. */
   plainly_opens_on: GateOpener;
-  /** Only real evidence, a held clue cited, opens it: never a bluff or words alone. */
+  /** Only real evidence, a held clue cited, opens it, as its gate or one in its chain is physical: never a bluff or words alone. */
   physical: boolean;
   /** Earlier secrets it comes after, not yet out: they come out with it, first. */
   brings_out: ChainEntry[];
@@ -161,7 +162,7 @@ function secretOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): TalkSe
     takes_back: takesBack(graph, id).map((target) => text(graph, play, target)),
     ...hiddenBecause(graph, id),
     plainly_opens_on: openerOf(graph, play, gate, earlier.length === 0),
-    physical: gate.physical === true,
+    physical: needsEvidence(graph, play, id),
     brings_out: earlier.map((entry) => ({
       id: entry,
       says: text(graph, play, entry),

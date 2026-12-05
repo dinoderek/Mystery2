@@ -498,6 +498,10 @@ describe("secrets", () => {
     const met = replay(graph, [SHED, { type: "talk", character: "toby" }]);
     expect(openRefusal(graph, met, "toby", "toby_confession", [])).toMatch(/physical/);
     expect(applyEvent(graph, met, line("toby", { opened: ["toby_confession"] })).revealed).toEqual([]);
+    // The narrator is told so: the confession is marked physical, and the mock never bluffs it open.
+    const confession = talkState(graph, met, "toby").secrets.find((secret) => secret.id === "toby_confession");
+    expect(confession?.physical).toBe(true);
+    expect(talkState(graph, met, "toby").secrets.find((secret) => secret.id === "toby_not_mia")?.physical).toBe(false);
   });
 
   it("accepts a non-physical secret with no clue cited, as a bluff", () => {

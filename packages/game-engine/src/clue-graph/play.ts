@@ -199,6 +199,14 @@ export function chainOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): 
 }
 
 /**
+ * Whether only real evidence opens a secret: its own gate is physical, or one
+ * in the chain it brings out is.
+ */
+export function needsEvidence(graph: ClueGraphCase, play: ClueGraphPlay, id: string): boolean {
+  return chainOf(graph, play, id).some((clue) => gateOf(graph.clues[clue])?.physical === true);
+}
+
+/**
  * Why the engine refuses a secret the narrator says a line opened, citing
  * `cited`, or null when it accepts it: the secret must be one this character
  * still holds, every cited clue held, and a physical secret, or one that
@@ -215,8 +223,7 @@ export function openRefusal(
   if (!secretsOf(graph, play, character).includes(id)) return "not a secret this character still holds";
   const unheld = cited.filter((clue) => !play.held.includes(clue));
   if (unheld.length > 0) return `cites clues not held: ${unheld.join(", ")}`;
-  const physical = chainOf(graph, play, id).some((clue) => gateOf(graph.clues[clue])?.physical);
-  if (physical && cited.length === 0) return "a physical secret opened with no held clue cited";
+  if (needsEvidence(graph, play, id) && cited.length === 0) return "a physical secret opened with no held clue cited";
   return null;
 }
 

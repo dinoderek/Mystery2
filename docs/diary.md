@@ -443,7 +443,7 @@ Also:
 - Agents wrote accounts, wants and common knowledge for The Squashed Dragon
   Crown and The Smashed Prize Pumpkin by hand, and widened each personality
   to a range of manner. Story, clues and routes are unchanged.
-- The three live runs above (after on `d9e0cd1c`, before on `782dfecc`) cost
+- The three live runs above (on `d9e0cd1c`, self-play before on `782dfecc`) cost
   about $290; issues 449 and 450 hold their tables and open questions.
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),

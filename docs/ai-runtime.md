@@ -43,9 +43,9 @@ count. A scene may add harmless scenery and manner
 within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
 Talk and search return what they make up as `lore` (at most four 40-word facts
 about a place or person), saved in `payload.lore` for later turns
-(`clue-graph/lore.ts`). A character's new lie and its reason go in
-`payload.lies` if the narration says it, handed back only to their later lines
-as untrue. The reading
+(`clue-graph/lore.ts`). A character's new lie and reason go in `payload.lies`
+if narrated, handed back only to their later lines, never the browser, as
+untrue. The reading
 level always wins.
 
 **Content outranks length.** Each role's length guidance first names what its

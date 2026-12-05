@@ -635,9 +635,11 @@ describe("playTurn, keeping a character's own lies", () => {
     await playAction("talk to Alice", { createProvider });
     const held = (await ctx.sessions.getById(gameId))?.discovered_clues;
 
-    await playAction("Did you lie to me?", { createProvider });
+    const answer = await playAction("Did you lie to me?", { createProvider });
 
     expect((contexts.at(-1)!.state as { may_lie: boolean }).may_lie).toBe(true);
+    // The browser never gets the lie's reason, which names what Alice hides.
+    expect(answer.events.every((event) => event.payload == null || !("lies" in event.payload))).toBe(true);
     const saved = storedEvents().at(-1)!;
     expect(saved.payload.lies).toEqual([ALICE_LIE]);
     expect(saved.payload.lore).toBeUndefined();

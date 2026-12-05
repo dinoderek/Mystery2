@@ -59,7 +59,7 @@ function table(header: readonly string[], rows: ReadonlyArray<readonly string[]>
 }
 
 function roleModelRows(stats: readonly RoleModelStats[]): string[][] {
-  return stats.map((each) => [each.role, each.model, String(each.calls), seconds(each.medianDurationMs), dollars(each.medianCostUsd), count(each.medianTokens)]);
+  return stats.map((each) => [each.role, each.model, String(each.calls), seconds(each.medianDurationMs), dollars(each.medianCostUsd), count(each.medianTokens), percent(each.cacheReadShare)]);
 }
 
 function stepLines(step: Step, number: number): string[] {
@@ -69,7 +69,7 @@ function stepLines(step: Step, number: number): string[] {
     `step ${number}: prompt ${promptLabel(step)}; judges ${judges}`,
     `  ${step.runs.length} run(s), ${dates(step.runs)}; pass rate ${percent(step.passRate)}; ${step.callsPerRun.toFixed(1)} calls per run`,
     ...(rates.length > 0 ? [`  judge pass rates: ${rates.join("; ")}`] : []),
-    ...table(["role", "model", "calls", "duration", "cost", "tokens"], roleModelRows(step.perRoleModel)),
+    ...table(["role", "model", "calls", "duration", "cost", "tokens", "cached"], roleModelRows(step.perRoleModel)),
   ];
 }
 

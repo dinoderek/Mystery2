@@ -11,6 +11,7 @@ import {
 import type { Result, Verdict } from "../core/result.ts";
 import type { RunFolder } from "../core/run-folder.ts";
 import { createRunTimer } from "../core/timing.ts";
+import type { WarmFirst } from "../core/warm-first.ts";
 import { runErrorOf } from "../blueprint/subject.ts";
 import { judgeOne, prepareGameJudging } from "../trace/judge-game.ts";
 
@@ -21,8 +22,10 @@ export async function runGameBreak(options: {
   run: RunFolder;
   binding: ResolvedBinding;
   expect: (verdict: Verdict) => Verdict;
+  /** The run's warm-first gate, so a game's later judges and samples read what its first cached (`core/warm-first.ts`). */
+  warm: WarmFirst;
 }): Promise<Result> {
-  const { id, trace, selection, run, binding } = options;
+  const { id, trace, selection, run, binding, warm } = options;
   const folder = run.subject({ kind: "game", id });
   const timer = createRunTimer();
   let verdicts: Verdict[] = [];
@@ -47,6 +50,7 @@ export async function runGameBreak(options: {
             ...prepared,
             binding,
             logDir: folder.logDir,
+            warm,
           });
           return options.expect(verdict);
         }),

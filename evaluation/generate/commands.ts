@@ -287,6 +287,7 @@ export const generateCommand: EvalCommand = {
 
     const run = createRunFolder({
       outputRoot: resolveOutputRoot(common.outputRoot, context.env),
+      out: context.out,
       command: "generate",
       argv,
       root: context.root,

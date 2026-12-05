@@ -29,6 +29,7 @@ import {
   SUBJECT_KINDS,
   VERDICT_RULES,
 } from "../../../evaluation/core/registry.ts";
+import { composeSharedSubjectSystemPrompt, composeSharedSubjectUserMessage } from "../../../evaluation/core/judge-prompt-shared.ts";
 import type { JudgeEntry } from "../../../evaluation/core/registry.ts";
 import { readBlueprint } from "../../../evaluation/runtime/lib/case.ts";
 import { buildJudgeSystemPrompt } from "../../../evaluation/runtime/lib/judges.ts";
@@ -205,6 +206,16 @@ describe("composer reproduces the prompt snapshots through the registry", () => 
 
   it.each(cases)("$snapshot: system prompt and user message", async ({ id, snapshot }) => {
     const definition = await loadJudge(id);
+    if (snapshot.startsWith("trace-")) {
+      // `judge game` sends every judge one system prompt ending with the case
+      // and the game, kept once for the family, and its own part as text.
+      const shared = stored("trace-clue-graph.shared.system.txt");
+      const parts = JSON.parse(shared.slice(shared.lastIndexOf("```json\n") + 8, shared.lastIndexOf("\n```"))) as Record<string, unknown>;
+      expect(stored(`${snapshot}.system.txt`)).toBe("<shared>");
+      expect(composeSharedSubjectSystemPrompt(definition, parts)).toBe(shared);
+      expect(composeSharedSubjectUserMessage(definition, definition.entry.context ?? null)).toBe(stored(`${snapshot}.user.txt`));
+      return;
+    }
     const message = JSON.parse(stored(`${snapshot}.user.json`)) as Record<string, unknown>;
     const { dimension_id: dimensionId, context, ...parts } = message;
 

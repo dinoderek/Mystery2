@@ -33,6 +33,7 @@ import type { OptionValue } from "../core/args.ts";
 import type { EvalCommand } from "../core/dispatch.ts";
 import { UsageError } from "../core/errors.ts";
 import { mapPool } from "../core/pool.ts";
+import { WarmFirst } from "../core/warm-first.ts";
 import { createRunFolder, resolveOutputRoot } from "../core/run-folder.ts";
 import type { RunFolder } from "../core/run-folder.ts";
 import { runIdentity } from "../core/run-identity.ts";
@@ -287,12 +288,18 @@ export function withExpectation(entry: Entry, verdict: Verdict): Verdict {
   return { ...verdict, expected: { status: "fail", met: caught, why } };
 }
 
+/** What every job of a run shares: its output, and its warm-first gate (`core/warm-first.ts`). */
+interface JobShared {
+  quiet: boolean;
+  write: (line: string) => void;
+  warm: WarmFirst;
+}
+
 async function runJob(
   { job, sample, samples }: Run,
   run: RunFolder,
   binding: ResolvedBinding,
-  quiet: boolean,
-  write: (line: string) => void,
+  { quiet, write, warm }: JobShared,
 ): Promise<Result> {
   const id = samples === 1 ? job.id : `${job.id}#${sample}`;
   const selection = job.kind === "break" ? [job.judge] : job.judges;
@@ -303,6 +310,7 @@ async function runJob(
       selection,
       run,
       binding,
+      warm,
       expect: (verdict) =>
         job.kind === "break" ? withExpectation(job.entry, verdict) : verdict,
     });
@@ -655,6 +663,7 @@ export const judgeBreaksCommand: EvalCommand = {
       : null;
     const run = createRunFolder({
       outputRoot: resolveOutputRoot(common.outputRoot, context.env),
+      out: context.out,
       command: "judge breaks",
       argv,
       root: context.root,
@@ -700,13 +709,13 @@ export const judgeBreaksCommand: EvalCommand = {
       `[eval] ${entries.length} break(s) and ${jobs.length - entries.length} clean case(s), ${samples} sample(s) each, ${parallelism} at once${judgeAs ? `, all judged by ${judgeAs}` : ""}`,
     );
     const quiet = values.quiet === true || parallelism > 1;
+    const warm = new WarmFirst(quiet ? undefined : (line) => context.out(`[eval] ${line}`));
     const results = await mapPool(runs, parallelism, (item) =>
       runJob(
         item,
         run,
         (item.job.library === "narration" ? gameBinding : binding)!,
-        quiet,
-        context.out,
+        { quiet, write: context.out, warm },
       ),
     );
     const index = await run.finish();

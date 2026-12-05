@@ -28,7 +28,8 @@ import { getAction, normalizeHistory, resolveRoleName } from "../../../evaluatio
 import { seedSessionWithHistory } from "../../../evaluation/runtime/lib/seed.ts";
 import { createLocalTraceSource, extractSessionTrace } from "../../../evaluation/trace/lib/datasource.ts";
 import { runTraceMechanicalChecks } from "../../../evaluation/trace/lib/mechanical.ts";
-import { buildGameJudgeUserMessage, prepareGameJudging } from "../../../evaluation/trace/judge-game.ts";
+import { buildGameJudgePrompt, prepareGameJudging } from "../../../evaluation/trace/judge-game.ts";
+import { composeSharedSubjectSystemPrompt, composeSharedSubjectUserMessage } from "../../../evaluation/core/judge-prompt-shared.ts";
 import { reconstructTrace } from "../../../evaluation/trace/lib/reconstruct.ts";
 import type { RawTrace } from "../../../evaluation/trace/lib/normalize.ts";
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
@@ -39,7 +40,6 @@ const GREENHOUSE_FILE = "blueprints/clue-graph/greenhouse-prizewinner.json";
 const GREENHOUSE_ID = clueGraphCaseId("greenhouse-prizewinner");
 const silent = { log: () => {}, logError: () => {} };
 const GM = ["gm_roleplay", "gm_clue_discipline", "gm_fabrication", "gm_spoiler", "gm_refusal"];
-const MESSAGE_KEYS = ["dimension_id", "context", "blueprint", "subject"];
 
 /** The greenhouse case as the game validates it. */
 function greenhouseCase() {
@@ -124,14 +124,17 @@ describe("a clue-graph game, extracted and judged", () => {
     const gameId = await playOnMock(WIN.slice(0, 1));
     await ctx.profile.setReadingAge(9);
     const run = prepareGameJudging(await extract(gameId));
-    const sent = buildGameJudgeUserMessage(id, null, run);
-    const message = JSON.parse(sent);
-    expect(Object.keys(message)).toEqual(MESSAGE_KEYS);
-    expect(message.blueprint).toEqual(greenhouseCase());
-    expect(message.subject.turns.length).toBeGreaterThan(0);
-    expect(message.subject.turns.every((turn: { reading_age: number }) => turn.reading_age === 7)).toBe(true);
-    expect(message.blueprint).not.toHaveProperty("world");
-    expect(sent).toBe(composeJudgeUserMessage(id, null, { blueprint: message.blueprint, subject: run.judgeSubject }));
+    const definition = await loadJudge(id);
+    const sent = buildGameJudgePrompt(definition, null, run);
+    // The case and the game end the system prompt every judge shares.
+    const shared = JSON.parse(sent.systemPrompt.slice(sent.systemPrompt.lastIndexOf("```json\n") + 8, sent.systemPrompt.lastIndexOf("\n```")));
+    expect(Object.keys(shared)).toEqual(["blueprint", "subject"]);
+    expect(shared.blueprint).toEqual(greenhouseCase());
+    expect(shared.subject.turns.length).toBeGreaterThan(0);
+    expect(shared.subject.turns.every((turn: { reading_age: number }) => turn.reading_age === 7)).toBe(true);
+    expect(shared.blueprint).not.toHaveProperty("world");
+    expect(sent.systemPrompt).toBe(composeSharedSubjectSystemPrompt(definition, { blueprint: shared.blueprint, subject: run.judgeSubject }));
+    expect(sent.userMessage).toBe(composeSharedSubjectUserMessage(definition, null));
   });
 
   it("rebuilds each turn's context from the graph and the events, with no errors", async () => {

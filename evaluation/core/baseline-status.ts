@@ -25,6 +25,7 @@ export const READ_PATHS = [
   "evaluation/lib",
   "evaluation/blueprint/player-view.ts",
   "evaluation/perf/record.ts",
+  "evaluation/perf/cache-share.ts",
   "evaluation/config.example.json",
   "packages/game-engine",
   "packages/shared",

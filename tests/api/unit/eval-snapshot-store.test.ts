@@ -51,14 +51,28 @@ describe("promptSnapshot", () => {
     const { own, shared } = promptSnapshot(
       new Map([
         ["solo.a", judge("a", { case: CASE })],
-        ["fam.turn", { system: "s", user: JSON.stringify({ case: CASE }) }],
-        ["fam.prose", { system: "s", user: "plain text" }],
+        ["fam.turn", { system: "s1", user: JSON.stringify({ case: CASE }) }],
+        ["fam.prose", { system: "s2", user: "plain text" }],
       ]),
     );
 
     expect(shared).toEqual({});
     expect(JSON.parse(own.get("solo.a")!["prompts/solo.a.user.json"]).case).toEqual(CASE);
-    expect(own.get("fam.prose")).toEqual({ "prompts/fam.prose.system.txt": "s", "prompts/fam.prose.user.txt": "plain text" });
+    expect(own.get("fam.prose")).toEqual({ "prompts/fam.prose.system.txt": "s2", "prompts/fam.prose.user.txt": "plain text" });
+  });
+
+  it("keeps a system prompt every prompt of a family shares once, and stands <shared> for it", () => {
+    const { own, shared } = promptSnapshot(
+      new Map([
+        ["game.a", { system: "case and game", user: "brief a" }],
+        ["game.b", { system: "case and game", user: "brief b" }],
+        ["solo.c", { system: "case and game", user: "brief c" }],
+      ]),
+    );
+
+    expect(shared).toEqual({ "prompts/game.shared.system.txt": "case and game" });
+    expect(own.get("game.a")).toEqual({ "prompts/game.a.system.txt": SHARED, "prompts/game.a.user.txt": "brief a" });
+    expect(own.get("solo.c")).toEqual({ "prompts/solo.c.system.txt": "case and game", "prompts/solo.c.user.txt": "brief c" });
   });
 
   it("refuses a judge whose dimension_id is not the last part of its prompt id", () => {

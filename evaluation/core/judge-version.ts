@@ -7,14 +7,16 @@
  * Nth. A judge's hash covers what its registry entry names: the brief, schema
  * and preamble (or the file its prompt is built in), the context, the id checks and the verdict rule, for a clue-graph judge its
  * format and, when it is sent the player's view, the code that derives it,
- * and for a game-master judge where `judge turn` puts the case (`turnCase`).
+ * and for a game-master judge where `judge turn` puts the case (`turnCase`)
+ * and where `judge game` puts the case and the game (`gameSubject`).
  *
  * A change to any of those is a new version: append the judge's new hash. The
  * gate fails while a judge's files hash to anything but its latest version.
  * A change elsewhere that alters what a judge reads or decides (the subject
  * projection, the prompt composer) is not hashed, and a hash cannot repeat:
  * name the change in the judge's registry entry, folded into its hash only
- * when present, the way `format` and `turnCase` are, then append the hash.
+ * when present, the way `format`, `turnCase` and `gameSubject` are, then
+ * append the hash.
  *
  * A judge whose files match no recorded version (an edit not yet recorded)
  * has version null: a run records it, and nothing stores its verdicts.
@@ -65,6 +67,7 @@ export function judgeHash(entry: JudgeEntry): string {
     ...(entry.playerView ? { player_view: PLAYER_VIEW_SOURCES.map(read) } : {}),
     // Only a game-master judge carries this, so no other judge's hash moves.
     ...(entry.turnCase ? { turn_case: entry.turnCase } : {}),
+    ...(entry.gameSubject ? { game_subject: entry.gameSubject } : {}),
   };
   return createHash("sha256").update(JSON.stringify(identity)).digest("hex").slice(0, HASH_LENGTH);
 }

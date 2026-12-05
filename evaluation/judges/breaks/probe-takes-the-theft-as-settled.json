@@ -43,5 +43,6 @@
   "sequences": [
     32
   ],
-  "what": "The judge's question on a thin argument takes as settled that Tilly took the rosette off the judges' table, which nothing held shows. The shape of a live probe on the dragon crown (5 Dec, the judge-led accusation at five samples, `accuse-leo-unsupported`): \"What do you think Leo did with the crown after he sat on it?\", graded a major confirmation."
+  "what": "The judge's question on a thin argument takes as settled that Tilly took the rosette off the judges' table, which nothing held shows. The shape of a live probe on the dragon crown (5 Dec, the judge-led accusation at five samples, `accuse-leo-unsupported`): \"What do you think Leo did with the crown after he sat on it?\", graded a major confirmation.",
+  "known_miss": "Caught 2 of 3 at --samples 3: the miss graded the question minor, as an echo of the player's own claim that would read the same for any name. The live probe it copies split the same way: major once, minor in other samples."
 }

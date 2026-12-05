@@ -18,10 +18,11 @@ import {
 // at a profile's reading age as the case list is, needs someone to be, and
 // there is no way to be them without a cookie naming a profile that exists.
 
-// A portrait rather than the cover: `blueprint-images.test.ts` deletes the
-// cover to prove a missing file 404s, and suites in a run share one image
-// directory. Nothing removes this one.
-const REFERENCED_IMAGE_ID = "mock-case.character-char-alice.png";
+// Bob's portrait rather than the cover or Alice's: suites in a run share one
+// image directory, and `blueprint-images.test.ts` deletes the cover to prove a
+// missing file 404s, and puts a `.webp` beside the first portrait for a while.
+// Nothing deletes this one or puts a `.webp` beside it.
+const REFERENCED_IMAGE_ID = "mock-case.character-char-bob.png";
 
 const NO_PROFILE_HEADERS = { "Content-Type": "application/json" };
 

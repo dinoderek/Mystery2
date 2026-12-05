@@ -54,13 +54,14 @@ Nothing merged between 29 October and 9 November.
 
 - **Problem:** Most break entries and clean controls had been judged one
   sample at a time, so a catch or a clean pass could be luck. The older
-  Rosette clean game had Mrs. Dove miss Oliver because of "such a queue for
-  tea", a queue the case never has.
+  Rosette clean game had Mrs. Dove say "such a queue for tea" kept her from
+  the marquee door, a queue the case that game was played on does not have.
 - **Detected:** Issues 449 and 450's runs, by agents, at three samples on
   `d9e0cd1c`: 40 narration entries over 3 clean games, and 35 blueprint
   entries over 5 clean cases.
-- **Solution:** Two lines of that game were repaired: the queue, and a
-  greeting Mr. Okafor repeated two turns later. Each miss is marked with its
+- **Solution:** Three lines of that game were repaired: the queue, a
+  greeting Mr. Okafor repeated two turns later, and Tilly's tent opening
+  said again word for word. Each miss is marked with its
   rate; four marks caught 3 of 3 are gone. Judging each clue alone where any
   one opens a gate caught two truth-agreement misses, but dropped another to
   2 of 3 and flagged the stopped clock's clean order book, so the operator

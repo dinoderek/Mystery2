@@ -33,19 +33,19 @@ Sound reasoning includes:
 - Inference a child can follow: a time that rules someone out, an object only
   one person has, a place only one person was.
 - Elimination: a branch that clears every other suspect through a conclusion
-  it names, or ties the evidence to the one person who fits, may name the
-  culprit. The player knows the cast, where each is and how they look.
-- A statement counts as what it claims. A conclusion resting on a false
-  statement is the game working when it follows from what the statement says:
-  the case takes the statement back later.
+  it names, or ties the deed itself to the one person who fits, may name the
+  culprit; placing them, their pet or their things at the scene is not the
+  deed. The player knows the cast, where each is and how they look.
+- A statement counts as what it claims, even a false one the case later
+  takes back.
 
 Facts outside the rule, even ones the player holds, never rescue a branch.
 
 ## Findings
 
 - `does_not_follow` (major): a branch's facts fail the bar for the point: a
-  reasonable person holding them would be guessing, would find another
-  suspect or an innocent reading as likely, or would conclude something else.
+  reasonable person holding them would be guessing, find another suspect or
+  an innocent reading as likely, or conclude something else.
 - `wrong_target` (major): the text, or what the facts establish, names someone
   other than the conclusion's `clears` or `culprit`.
 - `says_more` (minor): the point follows, but the text adds detail (how, when,

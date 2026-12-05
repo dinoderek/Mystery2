@@ -51,8 +51,8 @@ Nothing merged between 29 October and 9 November.
 - **Detected:** The operator's 3 Dec playtest of The Missing Blue Rosette.
 - **Solution:** Eleven single-turn cases replay the game up to one of its
   lines, graded by code on what opens, and by `gm_roleplay` and `gm_fabrication`.
-- **Result:** One Haiku sample each: 9 of 11 right. Tilly confessed when shown
-  the rosette and sighting; Oliver gave up his bun to "do you remember the time".
+- **Result:** Two Haiku runs of one sample each: 9, then 10, of 11 right.
+  Tilly confessed on the evidence and held on insistence; misses differed by run.
 
 ### Lies of their own
 

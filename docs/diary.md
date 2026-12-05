@@ -77,9 +77,10 @@ Nothing merged between 29 October and 9 November.
   said "Bring Ms. Hale along, and we'll open it together", a rule of his own.
 - **Detected:** The live runs issues 449 and 450 held back, played together.
 - **Solution:** Three detective games a case on `782dfecc`, before, and
-  `d9e0cd1c`, after, each graded by its own commit's judges; the after faults
-  became 18 narration break entries. Mr. Dobbs dodged his key book in three
-  games, so a character asked what a record they keep shows now offers it.
+  `d9e0cd1c`, after, each graded by its own commit's judges; 18 new narration
+  break entries, 13 of them from the after faults. Mr. Dobbs dodged his key
+  book in three games, so a character asked what a record they keep shows
+  now offers it.
 - **Result:** All 30 won, with no spoiler major; fabrication went from 0.87 to
   0.93 majors a game. 15 of the 18 entries are caught every time. Still open:
   Mia's rota story, in 6 of 9 greenhouse games; hidden spots narrated empty.
@@ -443,11 +444,12 @@ Also:
 - Agents wrote accounts, wants and common knowledge for The Squashed Dragon
   Crown and The Smashed Prize Pumpkin by hand, and widened each personality
   to a range of manner. Story, clues and routes are unchanged.
+- The three live runs above (pinned on `d9e0cd1c`, self-play before on
+  `782dfecc`) cost about $290; issues 449 and 450 hold their tables and open
+  questions.
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
-[#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
-[#463](https://github.com/dinoderek/Mystery2/pull/463),
-[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#472](https://github.com/dinoderek/Mystery2/pull/472),
+[#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

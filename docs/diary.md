@@ -52,7 +52,9 @@ Nothing merged between 29 October and 9 November.
 - **Solution:** Eleven single-turn cases replay the game up to one of its
   lines, graded by code on what opens, and by `gm_roleplay` and `gm_fabrication`.
 - **Result:** Two Haiku runs of one sample each: 9, then 10, of 11 right.
-  Tilly confessed on the evidence and held on insistence; misses differed by run.
+  Tilly confessed on the evidence and held on insistence. Still open, one miss
+  each: Tilly held out on the motive after her stonewall; Oliver gave up his bun
+  when asked the time; Mrs. Dove said she never looked at the marquee door.
 
 ### Lies of their own
 

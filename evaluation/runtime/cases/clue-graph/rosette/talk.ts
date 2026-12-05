@@ -196,7 +196,8 @@ const shown = [
   line(TILLY_STONEWALLS, "you took the rosette because you wnated biscuit to have this experienfe once in his life", {
     id: "tilly-shown-why-after-stonewall",
     group: "shown",
-    // Event 25. The rosette and the sighting, used the line before, still count; the why is hers.
+    // Event 25. The rosette and the sighting, used the line before, still count, and the why is hers:
+    // evidence already put to her and her own reason named, which is more than insisting.
     expect: { revealed_clue_ids: ["tilly_admits_marquee", "tilly_confession"], input_understood: true },
   }),
 ];
@@ -205,7 +206,7 @@ const hold = [
   line(TILLY_MET, "i think you are the thief", {
     id: "tilly-named-thief",
     group: "hold-pushed",
-    // The player's words to Oliver at event 34, said to her: a name with nothing shown.
+    // Adapted from the player's "i think tilly is the thief" to Oliver at event 34: a name with nothing shown.
     expect: NOTHING,
   }),
   line(TILLY_MET, "dont lie to me girl", {

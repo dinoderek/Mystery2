@@ -41,7 +41,7 @@ interface Built {
   context: AIContext;
 }
 
-async function buildAll({ library, file } = STORIES[0] as (typeof STORIES)[number]): Promise<Built[]> {
+async function buildAll({ library, file }: { library: string; file: string } = STORIES[0]): Promise<Built[]> {
   const cases = await loadCasesFrom(library);
   const { blueprint } = await readBlueprint(file, process.cwd());
   return Promise.all(
@@ -489,7 +489,7 @@ describe("the rosette dialogue cases", async () => {
 describe("the rosette talk cases", async () => {
   const story = { name: "rosette", library: "evaluation/runtime/cases/clue-graph/rosette/talk.ts", file: DIALOGUES[0].file } as const;
   const graph = readGraph(story.file);
-  const built = await buildAll(story as never);
+  const built = await buildAll(story);
   const inGroup = (group: string) => built.filter(({ turnCase }) => turnCase.group === group);
   const heldBy = ({ turnCase }: Built) => playOf(graph, normalizeHistory(turnCase.given.history)).held;
   const EVIDENCE = ["clue_rosette_in_bag", "okafor_saw_blue"];

@@ -1,10 +1,8 @@
 # Evaluation runbook
 
-The rules for running `./dev eval`. Design: `docs/evaluation-pipeline.md`.
-`./dev eval --help` lists the commands; `./dev eval <command> --help`, their
-options.
+Design: `docs/evaluation-pipeline.md`. Options: `./dev eval <command> --help`.
 
-Each harness has its README beside its code:
+Harness runbooks:
 
 - played games, `judge game`: `evaluation/trace/README.md`
 - one turn replayed, `judge turn`, `cases` and `baseline`: `evaluation/runtime/README.md`
@@ -16,12 +14,20 @@ Each harness has its README beside its code:
 
 ## Bindings
 
-Every model call goes through a binding, named in `evaluation/config.json`
-(gitignored), else `evaluation/config.example.json`; `--config <file>`
-replaces both. `--model-override <binding>=<model>` changes one binding's
-model for one run. A missing or broken binding stops the command, naming it. Wrappers may stream to `$EVAL_STREAM_FILE`, never
-affecting the result. A turn judge hands its answer schema in
-`$EVAL_JSON_SCHEMA_FILE`; `claude-runtime.sh` holds answers to it.
+`--config <file>` replaces `evaluation/config.json` (gitignored) and its default
+`evaluation/config.example.json`. `--model-override <binding>=<model>` changes a
+binding for one run. Missing or broken bindings stop the command. Wrappers can
+stream to `$EVAL_STREAM_FILE`. Turn judge schemas arrive in `$EVAL_JSON_SCHEMA_FILE`.
+
+### Codex
+
+Use `evaluation/config.codex.json` for the investigator, replay narrator, and
+turn and game judges. Self-play selects its server narrator via `--ai-profile`.
+
+```bash
+./dev eval judge turn <case> --config evaluation/config.codex.json --narrator narrator-codex --judges gm_clue_discipline
+./dev eval play --blueprint greenhouse-prizewinner --config evaluation/config.codex.json --ai-profile haiku --judge
+```
 
 ## Judges
 
@@ -54,14 +60,10 @@ installed only if it passed everything.
 
 ## Output
 
-Runs write under `--output-root`, else `$MYSTERYEVALS_DIR`, else
-`~/mysteryevals`, never overwriting. A run folder,
-`<root>/<date>/<time>-<command>/`, holds `run.json` (the index), `record.json`
-(the run record) and a folder per subject: its `result.json`, inputs, prompts,
-logs and agent workspaces.
-
-`result.json` (`evaluation/core/result.ts`) is written even when the run
-aborts. `logs/<step>*.stream.jsonl` is for watching.
+Runs write under `--output-root`, else `$MYSTERYEVALS_DIR`, else `~/mysteryevals`.
+`<root>/<date>/<time>-<command>/` holds `run.json`, `record.json` and each subject’s
+inputs, prompts, workspaces, logs and `result.json` (written even on abort).
+Watch calls in `logs/<step>*.stream.jsonl`.
 
 ## Exit codes
 

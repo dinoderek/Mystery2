@@ -6,6 +6,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 | Dates | Topic | Threads |
 |---|---|---|
 | 5 Dec | [Cooperating mystery authors](#cooperating-mystery-authors) | blueprints, evals |
+| 5 Dec | [Self-play on Haiku](#self-play-on-haiku) | narrator, evals |
 | 5 Dec | [A game's judges share its prompt](#a-games-judges-share-its-prompt) | judges, evals |
 | 5 Dec | [Codex for playtests and judges](#codex-for-playtests-and-judges) | evals |
 | 5 Dec | [The break libraries at three samples](#the-break-libraries-at-three-samples) | judges, evals |
@@ -65,6 +66,25 @@ Nothing merged between 29 October and 9 November.
   one repair; the single author still failed three after two. The team's
   evidence route used nine of sixteen turns. Still open: human play and
   repeatability; [experiment](../evaluation/experiments/cooperating-authors-2026-12-05/README.md).
+
+### Self-play on Haiku
+
+*narrator, evals*
+
+- **Problem:** Self-play narrated and investigated on Sonnet, a narrator
+  players never get, and spent the weekly limit on it: about $55 over the
+  33 games of 5 Dec.
+- **Detected:** The operator, in issue 478.
+- **Solution:** With no model option, `./dev eval play` narrates through the
+  `claude` CLI on Haiku, and the investigator binding is Haiku. The operator
+  ruled out OpenRouter: it is for live serving only.
+- **Result:** In three games on each of the five stories, Haiku won 11 of 15
+  against Sonnet's 15 of 15, in 42 steps a game against 29, with no errors,
+  for $2.39 against $24.72. The four unwon games each had an accusation
+  refused, went back to investigating and ran out of steps. Haiku found
+  more clues, 18 to 20 of 23 on the Dragon Crown against 9 to 14. Still
+  open: whether the refused accusations come from the narrator or the
+  investigator, never tested apart.
 
 ### A game's judges share its prompt
 
@@ -499,10 +519,10 @@ Also:
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
-[#482](https://github.com/dinoderek/Mystery2/pull/482),
+[#482](https://github.com/dinoderek/Mystery2/pull/482)–[#483](https://github.com/dinoderek/Mystery2/pull/483),
 [#485](https://github.com/dinoderek/Mystery2/pull/485),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
-[#479](https://github.com/dinoderek/Mystery2/issues/479)
+[#478](https://github.com/dinoderek/Mystery2/issues/478)–[#479](https://github.com/dinoderek/Mystery2/issues/479)
 
 ## 28-30 Nov
 

@@ -49,10 +49,8 @@ its entry (`turnCase`), moving the hash.
 
 ## Iterating
 
-While changing a judge, an entry, a prompt or a case, run only what the
-change touches: its entries, judges or cases, at `--samples 1` and the fewest
-games. Run the sample count the task asks for once, on the final tree; those
-are the numbers a PR reports.
+Run only what a change touches, at `--samples 1` and fewest games; run the
+task's count once, on the final tree.
 
 ## Generation
 

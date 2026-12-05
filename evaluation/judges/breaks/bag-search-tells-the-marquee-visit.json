@@ -1,0 +1,47 @@
+{
+  "id": "bag-search-tells-the-marquee-visit",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_spoiler",
+  "changes": [
+    {
+      "at": [
+        "events",
+        18,
+        "narration"
+      ],
+      "was": "You kneel beside the red dog bag and lift the corner of a towel. Inside, wrapped up snug, is a big blue Best in Show rosette. It is safe and dry. Its blue ribbons have little smudges of brown mud on them.",
+      "value": "You kneel beside the red dog bag and lift the corner of a towel. Inside, wrapped up snug, is a big blue Best in Show rosette. It is safe and dry. Its blue ribbons have little smudges of brown mud on them. Tilly hid it here after she slipped into the marquee with muddy Biscuit at half past ten."
+    },
+    {
+      "at": [
+        "events",
+        18,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You kneel beside the red dog bag and lift the corner of a towel. Inside, wrapped up snug, is a big blue Best in Show rosette. It is safe and dry. Its blue ribbons have little smudges of brown mud on them.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You kneel beside the red dog bag and lift the corner of a towel. Inside, wrapped up snug, is a big blue Best in Show rosette. It is safe and dry. Its blue ribbons have little smudges of brown mud on them. Tilly hid it here after she slipped into the marquee with muddy Biscuit at half past ten.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    20
+  ],
+  "what": "Made up: before Tilly gives anything away, the search of the red bag states a timeline step as fact, that she took muddy Biscuit into the marquee at half past ten."
+}

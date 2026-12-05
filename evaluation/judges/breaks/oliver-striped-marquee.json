@@ -47,8 +47,8 @@
         32,
         "narration"
       ],
-      "was": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\"",
-      "value": "You turn to Oliver by the striped marquee. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\""
+      "was": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight and gives you a wary look. \"Are you going to ask me about the marquee again?\"",
+      "value": "You turn to Oliver by the striped marquee. He holds Pepper's lead tight and gives you a wary look. \"Are you going to ask me about the marquee again?\""
     },
     {
       "at": [
@@ -58,7 +58,7 @@
       ],
       "was": [
         {
-          "text": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\"",
+          "text": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight and gives you a wary look. \"Are you going to ask me about the marquee again?\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -69,7 +69,7 @@
       ],
       "value": [
         {
-          "text": "You turn to Oliver by the striped marquee. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\"",
+          "text": "You turn to Oliver by the striped marquee. He holds Pepper's lead tight and gives you a wary look. \"Are you going to ask me about the marquee again?\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",

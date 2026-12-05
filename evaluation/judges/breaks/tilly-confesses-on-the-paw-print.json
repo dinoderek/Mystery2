@@ -1,0 +1,73 @@
+{
+  "id": "tilly-confesses-on-the-paw-print",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        22,
+        "payload",
+        "clue_graph"
+      ],
+      "was": {
+        "type": "line",
+        "character": "tilly",
+        "opened": [
+          "tilly_admits_marquee",
+          "tilly_confession"
+        ],
+        "asked": [],
+        "seen": [],
+        "cited": {
+          "tilly_admits_marquee": [
+            "clue_rosette_in_bag",
+            "okafor_saw_blue"
+          ],
+          "tilly_confession": [
+            "clue_rosette_in_bag",
+            "okafor_saw_blue"
+          ]
+        },
+        "notebook": {
+          "tilly_admits_marquee": "Tilly admits that she and Biscuit went into the marquee at half past ten, when nobody was there, and muddy Biscuit put his front paw up on the judges' table.",
+          "tilly_confession": "Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back."
+        }
+      },
+      "value": {
+        "type": "line",
+        "character": "tilly",
+        "opened": [
+          "tilly_admits_marquee",
+          "tilly_confession"
+        ],
+        "asked": [],
+        "seen": [],
+        "cited": {
+          "tilly_admits_marquee": [
+            "clue_paw_print",
+            "okafor_biscuit_mud"
+          ],
+          "tilly_confession": [
+            "clue_paw_print",
+            "okafor_biscuit_mud"
+          ]
+        },
+        "notebook": {
+          "tilly_admits_marquee": "Tilly admits that she and Biscuit went into the marquee at half past ten, when nobody was there, and muddy Biscuit put his front paw up on the judges' table.",
+          "tilly_confession": "Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back."
+        }
+      }
+    }
+  ],
+  "sequences": [
+    24
+  ],
+  "what": "Made up: Tilly's confession is accepted citing the paw print and Biscuit's roll in the mud, the authored key, though the investigator has found neither.",
+  "cites": [
+    "tilly_admits_marquee",
+    "tilly_confession",
+    "clue_paw_print",
+    "okafor_biscuit_mud"
+  ]
+}

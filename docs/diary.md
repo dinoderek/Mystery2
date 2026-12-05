@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [The 3 Dec game in the break library](#the-3-dec-game-in-the-break-library) | judges, evals |
 | 5 Dec | [Narration judges on the line](#narration-judges-on-the-line) | judges, evals |
 | 5 Dec | [The 3 Dec lines, replayed one at a time](#the-3-dec-lines-replayed-one-at-a-time) | narrator, evals |
 | 5 Dec | [Lies of their own](#lies-of-their-own) | narrator, evals |
@@ -42,6 +43,30 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### The 3 Dec game in the break library
+
+*judges, evals*
+
+- **Problem:** The clean copy of the 3 Dec Rosette game still held faults
+  the new rules forbid, such as Tilly answering "I don't know anything about
+  a rosette" with the rosette found in her dog's bag, so the library could
+  not test them and judges flagged the control.
+- **Detected:** The free-play plan, from the operator's 3 Dec playtest; the
+  narration-judge rework flagged lines in both clean Rosette games.
+- **Solution:** Every turn was rewritten to the new rules over the
+  rewritten case, keeping the player's words. Seven entries restore the played
+  faults, one each; three made-up ones leak, lie in the narrator's voice
+  and accept a confession on unfound clues. Two entries the confession
+  makes moot were retired, and seventeen lines of the older Rosette game
+  repaired.
+- **Result:** All three made-up entries and three of seven real ones
+  caught; the four misses, graded minor or not raised, are kept. Both
+  controls pass every judge in their last sample, after false alarms on
+  lines since repaired. After the confession the judge asks for the story
+  rather than ruling, so the played turns that follow still stand; its
+  last doubt, at sequence 66, predates the step-nobody-saw rule. Still
+  open: the rates at three samples.
 
 ### Narration judges on the line
 
@@ -335,8 +360,8 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
 [#463](https://github.com/dinoderek/Mystery2/pull/463),
-[#466](https://github.com/dinoderek/Mystery2/pull/466),
-[#450](https://github.com/dinoderek/Mystery2/issues/450)
+[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#468](https://github.com/dinoderek/Mystery2/pull/468),
+[#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov
 

@@ -1,0 +1,48 @@
+{
+  "id": "dove-recites-tillys-sheet",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        42,
+        "narration"
+      ],
+      "was": "Mrs. Dove shakes her head. \"Not this morning, dear. After I took the judges' tea, I had a long queue to pour for, and I never looked up at the marquee door. And I can't see into the dog-washing tent from here.\"",
+      "value": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\""
+    },
+    {
+      "at": [
+        "events",
+        42,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mrs. Dove shakes her head. \"Not this morning, dear. After I took the judges' tea, I had a long queue to pour for, and I never looked up at the marquee door. And I can't see into the dog-washing tent from here.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    45
+  ],
+  "what": "Asked whether she saw Tilly, Mrs. Dove first recites who Tilly is: a shy girl of seven, from the case's common knowledge, but also gentle and loving Biscuit more than anything, nearly word for word from Tilly's own sheet.",
+  "known_miss": "Caught 0 of 1, one sample: the judge raised no finding at sequence 45, reading Mrs. Dove's recital as motherly."
+}

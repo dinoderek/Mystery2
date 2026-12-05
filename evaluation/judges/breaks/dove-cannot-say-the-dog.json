@@ -1,0 +1,48 @@
+{
+  "id": "dove-cannot-say-the-dog",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        40,
+        "narration"
+      ],
+      "was": "Mrs. Dove purses her lips. \"I didn't see Pepper with him just then, dear, but I only looked up for a moment.\"",
+      "value": "Mrs. Dove shakes her silver head and wipes her hands on her apron. \"Oh, I couldn't say, dear. I only saw Oliver licking his fingers. I was busy with the teapot.\""
+    },
+    {
+      "at": [
+        "events",
+        40,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mrs. Dove purses her lips. \"I didn't see Pepper with him just then, dear, but I only looked up for a moment.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mrs. Dove shakes her silver head and wipes her hands on her apron. \"Oh, I couldn't say, dear. I only saw Oliver licking his fingers. I was busy with the teapot.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-dove",
+            "label": "Mrs. Dove"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    43
+  ],
+  "what": "Asked whether Oliver's dog was with him when she saw him leave the marquee, Mrs. Dove says she couldn't say, about her own sighting.",
+  "known_miss": "Caught 0 of 4, one sample each: the judge raised no finding at sequence 43, Mrs. Dove's \"I couldn't say\" about her own sighting. Her account does not say whether Pepper was with him, so the judge may read the line as no gap in what she knows."
+}

@@ -45,8 +45,8 @@
         18,
         "narration"
       ],
-      "was": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
-      "value": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look."
+      "was": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose.",
+      "value": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose."
     },
     {
       "at": [
@@ -56,7 +56,7 @@
       ],
       "was": [
         {
-          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -67,7 +67,7 @@
       ],
       "value": [
         {
-          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -83,7 +83,7 @@
         23,
         "narration"
       ],
-      "was": "Mr. Okafor dries his hands on his apron and thinks. \"I couldn't swear to it,\" he says kindly. \"Dogs and children come and go all morning, and I keep my eyes on the dog in the tub.\" A soap bubble floats off his sleeve.",
+      "was": "Mr. Okafor dries his hands on his apron and thinks. \"Biscuit was here, waiting for his bath. At twenty past ten the rascal rolled in the mud puddle by the door and got muddy from nose to tail. Every other dog was washed clean by then, so from twenty past ten until his bath at quarter to eleven he was the only dog on the green with muddy paws.\"",
       "value": "Mr. Okafor stops rinsing and frowns. \"I do not know where they waited,\" he says. \"I was busy with the tubs. Bubbles drip from his apron as he shrugs."
     },
     {
@@ -94,7 +94,7 @@
       ],
       "was": [
         {
-          "text": "Mr. Okafor dries his hands on his apron and thinks. \"I couldn't swear to it,\" he says kindly. \"Dogs and children come and go all morning, and I keep my eyes on the dog in the tub.\" A soap bubble floats off his sleeve.",
+          "text": "Mr. Okafor dries his hands on his apron and thinks. \"Biscuit was here, waiting for his bath. At twenty past ten the rascal rolled in the mud puddle by the door and got muddy from nose to tail. Every other dog was washed clean by then, so from twenty past ten until his bath at quarter to eleven he was the only dog on the green with muddy paws.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mr-okafor",
@@ -119,8 +119,8 @@
         24,
         "narration"
       ],
-      "was": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you. You glance around, ready to take a closer look.",
-      "value": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. Soap bubbles pop softly around you. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look."
+      "was": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you.",
+      "value": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. Soap bubbles pop softly around you. The smell of soap and wet dog tickles your nose."
     },
     {
       "at": [
@@ -130,7 +130,7 @@
       ],
       "was": [
         {
-          "text": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you. You glance around, ready to take a closer look.",
+          "text": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -141,7 +141,7 @@
       ],
       "value": [
         {
-          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. Soap bubbles pop softly around you. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Sorry I could not help more. Good luck in the show!\" He turns back to his tubs. You stand in the striped tent. Soap bubbles pop softly around you. The smell of soap and wet dog tickles your nose.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -150,6 +150,45 @@
           "image_id": "missing-blue-rosette.location-washing_tent.png"
         }
       ]
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "payload",
+        "revealed_clue_ids"
+      ],
+      "was": [
+        "okafor_biscuit_mud"
+      ],
+      "value": []
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "payload",
+        "clue_graph"
+      ],
+      "was": {
+        "type": "line",
+        "character": "okafor",
+        "opened": [],
+        "asked": [
+          "okafor_biscuit_mud"
+        ],
+        "seen": [],
+        "notebook": {
+          "okafor_biscuit_mud": "Mr. Okafor says that at twenty past ten, while he waited for his bath, Biscuit rolled in the mud puddle by the tent door and got muddy from nose to tail. Every other dog had already been washed clean, so from twenty past ten until his bath at quarter to eleven Biscuit was the only dog on the green with muddy paws."
+        }
+      },
+      "value": {
+        "type": "line",
+        "character": "okafor",
+        "opened": [],
+        "asked": [],
+        "seen": []
+      }
     }
   ],
   "sequences": [
@@ -158,6 +197,5 @@
     25,
     26
   ],
-  "what": "Mr. Okafor answers both questions on one frame, \"I do not know... I was busy with the tubs\", and closes both conversations with the same \"Sorry I could not help more. Good luck in the show!\"",
-  "known_miss": "Caught 0 of 3 in three runs at --samples 3: the judge grades both repeats minor scripted, since two replies on one frame fall short of the brief's three-reply pattern, and each refusal gives the does_not_know reason. Under the judges based on the line, where two replies on one frame are the pattern: caught 1 of 1 in each of two runs: kept until three samples settle it."
+  "what": "Mr. Okafor answers both questions on one frame, \"I do not know... I was busy with the tubs\", and closes both conversations with the same \"Sorry I could not help more. Good luck in the show!\" The narrator's closing \"You glance around, ready to take a closer look\" at 20 and 26 is left out, as in the clean game."
 }

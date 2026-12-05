@@ -18,10 +18,12 @@
       "tell_oliver_crumbs",
       "dove_saw_oliver",
       "dove_rosette_at_tea",
+      "dove_oliver_helped",
       "okafor_washed_dogs",
       "tilly_alibi",
       "tell_tilly_bag",
       "tilly_last_show",
+      "okafor_biscuit_mud",
       "oliver_admits_bun"
     ],
     "outcome": "lose",
@@ -964,10 +966,10 @@
           "related_sequence": null
         }
       },
-      "narration": "The marquee is a big white tent on the village green. At the far end, the judges' table wears a white tablecloth. A plate of currant buns sits on it. Beside it, the prize table shows red, yellow and green rosettes.\n\nOliver stands near the entrance, holding Pepper's lead. His hair sticks up. He brushes at his striped jumper. \"Hello! Isn't Pepper the best dog ever?\" he says, talking very fast.",
+      "narration": "The marquee is a big white tent on the village green. At the far end, the judges' table wears a white tablecloth. A plate of currant buns sits on it. Beside it, the prize table shows red, yellow and green rosettes.\n\nOliver stands near the entrance, holding Pepper's lead. His hair sticks up. \"Hello! Isn't Pepper the best dog ever?\" he says, talking very fast.",
       "narration_parts": [
         {
-          "text": "The marquee is a big white tent on the village green. At the far end, the judges' table wears a white tablecloth. A plate of currant buns sits on it. Beside it, the prize table shows red, yellow and green rosettes.\n\nOliver stands near the entrance, holding Pepper's lead. His hair sticks up. He brushes at his striped jumper. \"Hello! Isn't Pepper the best dog ever?\" he says, talking very fast.",
+          "text": "The marquee is a big white tent on the village green. At the far end, the judges' table wears a white tablecloth. A plate of currant buns sits on it. Beside it, the prize table shows red, yellow and green rosettes.\n\nOliver stands near the entrance, holding Pepper's lead. His hair sticks up. \"Hello! Isn't Pepper the best dog ever?\" he says, talking very fast.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -1208,10 +1210,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver's cheeks go pink. He brushes faster at his jumper. \"Crumbs? Oh, lots of things leave crumbs! Have you met Pepper? She's the bounciest spaniel in the village!\" He grins too wide.",
+      "narration": "Oliver's cheeks go pink. \"Crumbs? Oh, lots of things leave crumbs!\" He grins too wide and looks over at the prize table.",
       "narration_parts": [
         {
-          "text": "Oliver's cheeks go pink. He brushes faster at his jumper. \"Crumbs? Oh, lots of things leave crumbs! Have you met Pepper? She's the bounciest spaniel in the village!\" He grins too wide.",
+          "text": "Oliver's cheeks go pink. \"Crumbs? Oh, lots of things leave crumbs!\" He grins too wide and looks over at the prize table.",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -1269,10 +1271,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver's cheeks go pinker. He brushes harder at his striped jumper. \"I told you, I was not in the marquee this morning! Look, Pepper wants to say hello!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail.",
+      "narration": "Oliver folds his arms and scowls. \"I told you already, I wasn't in the marquee this morning! Why does everybody keep picking on me?\" He kicks at the grass and won't look at you.",
       "narration_parts": [
         {
-          "text": "Oliver's cheeks go pinker. He brushes harder at his striped jumper. \"I told you, I was not in the marquee this morning! Look, Pepper wants to say hello!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail.",
+          "text": "Oliver folds his arms and scowls. \"I told you already, I wasn't in the marquee this morning! Why does everybody keep picking on me?\" He kicks at the grass and won't look at you.",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -1321,10 +1323,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver tugs Pepper's lead and gives you a wobbly smile. \"Bye, then!\" He brushes his jumper one last time. You stay in the white marquee, ready to look around.",
+      "narration": "Oliver tugs Pepper's lead and gives you a wobbly smile. \"Bye, then!\"",
       "narration_parts": [
         {
-          "text": "Oliver tugs Pepper's lead and gives you a wobbly smile. \"Bye, then!\" He brushes his jumper one last time. You stay in the white marquee, ready to look around.",
+          "text": "Oliver tugs Pepper's lead and gives you a wobbly smile. \"Bye, then!\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -1436,10 +1438,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You take a careful look around The Tea Stall. Steam curls up from the tea urn, smelling warm and sweet. Nothing here helps your search. Mrs. Dove hums as she stacks the paper cups.",
+      "narration": "You take a careful look around The Tea Stall. Steam curls up from the tea urn, smelling warm and sweet. An order book lies open beside the cups. Mrs. Dove hums as she stacks the paper cups.",
       "narration_parts": [
         {
-          "text": "You take a careful look around The Tea Stall. Steam curls up from the tea urn, smelling warm and sweet. Nothing here helps your search. Mrs. Dove hums as she stacks the paper cups.",
+          "text": "You take a careful look around The Tea Stall. Steam curls up from the tea urn, smelling warm and sweet. An order book lies open beside the cups. Mrs. Dove hums as she stacks the paper cups.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -1566,10 +1568,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mrs. Dove wipes her hands on her flowery apron and thinks. \"I took the judges' pot of tea into the marquee at twenty-five past ten,\" she says. \"The blue rosette was still on their table. Nobody else was in there, dear.\"",
+      "narration": "Mrs. Dove thinks for a moment. \"I took the judges' pot of tea into the marquee at twenty-five past ten,\" she says. \"The blue rosette was still on their table. Nobody else was in there, dear.\"",
       "narration_parts": [
         {
-          "text": "Mrs. Dove wipes her hands on her flowery apron and thinks. \"I took the judges' pot of tea into the marquee at twenty-five past ten,\" she says. \"The blue rosette was still on their table. Nobody else was in there, dear.\"",
+          "text": "Mrs. Dove thinks for a moment. \"I took the judges' pot of tea into the marquee at twenty-five past ten,\" she says. \"The blue rosette was still on their table. Nobody else was in there, dear.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",
@@ -1599,14 +1601,21 @@
           "key": "character:mrs-dove",
           "label": "Mrs. Dove"
         },
-        "revealed_clue_ids": [],
+        "revealed_clue_ids": [
+          "dove_oliver_helped"
+        ],
         "input_understood": true,
         "clue_graph": {
           "type": "line",
           "character": "dove",
           "opened": [],
-          "asked": [],
-          "seen": []
+          "asked": [
+            "dove_oliver_helped"
+          ],
+          "seen": [],
+          "notebook": {
+            "dove_oliver_helped": "Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at 10:25, and he was still there when she came back. He never went back to the marquee."
+          }
         },
         "input": "What did you do after you left the tea in the marquee? Did anyone go in after you?",
         "reading_age": 9,
@@ -1627,10 +1636,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mrs. Dove pauses, her tea towel swinging. \"I went straight back to my stall, dear, and there was such a queue for tea that I never looked up at the marquee door,\" she says, shaking her head. \"So I'm sorry, I can't tell you who went in after me.\"",
+      "narration": "Mrs. Dove pauses, her tea towel swinging. \"I went straight back to my stall, dear, and there was such a queue for tea that I never looked up at the marquee door,\" she says. \"But it wasn't Oliver, I can tell you that. From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the judges' tea in, and he was still there when I came back. He never went back to the marquee.\"",
       "narration_parts": [
         {
-          "text": "Mrs. Dove pauses, her tea towel swinging. \"I went straight back to my stall, dear, and there was such a queue for tea that I never looked up at the marquee door,\" she says, shaking her head. \"So I'm sorry, I can't tell you who went in after me.\"",
+          "text": "Mrs. Dove pauses, her tea towel swinging. \"I went straight back to my stall, dear, and there was such a queue for tea that I never looked up at the marquee door,\" she says. \"But it wasn't Oliver, I can tell you that. From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the judges' tea in, and he was still there when I came back. He never went back to the marquee.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",
@@ -1969,10 +1978,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+      "narration": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose.",
       "narration_parts": [
         {
-          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose. You glance around, ready to take a closer look.",
+          "text": "Mr. Okafor nods and wipes his hands on his apron. \"Right you are. These tubs won't rinse themselves!\" He turns back to his tubs. You stand in the striped tent. The smell of soap and wet dog tickles your nose.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2149,10 +2158,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Tilly hugs Biscuit close. \"I need to dry him now,\" she says quietly. \"Bye.\" She reaches for a fluffy towel from the rack. You stay where you are, ready to look around.",
+      "narration": "Tilly hugs Biscuit close. \"I need to dry him now,\" she says quietly. \"Bye.\" She reaches for a fluffy towel from the rack.",
       "narration_parts": [
         {
-          "text": "Tilly hugs Biscuit close. \"I need to dry him now,\" she says quietly. \"Bye.\" She reaches for a fluffy towel from the rack. You stay where you are, ready to look around.",
+          "text": "Tilly hugs Biscuit close. \"I need to dry him now,\" she says quietly. \"Bye.\" She reaches for a fluffy towel from the rack.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2240,14 +2249,21 @@
           "key": "character:mr-okafor",
           "label": "Mr. Okafor"
         },
-        "revealed_clue_ids": [],
+        "revealed_clue_ids": [
+          "okafor_biscuit_mud"
+        ],
         "input_understood": true,
         "clue_graph": {
           "type": "line",
           "character": "okafor",
           "opened": [],
-          "asked": [],
-          "seen": []
+          "asked": [
+            "okafor_biscuit_mud"
+          ],
+          "seen": [],
+          "notebook": {
+            "okafor_biscuit_mud": "Mr. Okafor says that at twenty past ten, while he waited for his bath, Biscuit rolled in the mud puddle by the tent door and got muddy from nose to tail. Every other dog had already been washed clean, so from twenty past ten until his bath at quarter to eleven Biscuit was the only dog on the green with muddy paws."
+          }
         },
         "input": "Were Tilly and Biscuit in this tent all morning, waiting for his bath?",
         "reading_age": 9,
@@ -2268,10 +2284,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor dries his hands on his apron and thinks. \"I couldn't swear to it,\" he says kindly. \"Dogs and children come and go all morning, and I keep my eyes on the dog in the tub.\" A soap bubble floats off his sleeve.",
+      "narration": "Mr. Okafor dries his hands on his apron and thinks. \"Biscuit was here, waiting for his bath. At twenty past ten the rascal rolled in the mud puddle by the door and got muddy from nose to tail. Every other dog was washed clean by then, so from twenty past ten until his bath at quarter to eleven he was the only dog on the green with muddy paws.\"",
       "narration_parts": [
         {
-          "text": "Mr. Okafor dries his hands on his apron and thinks. \"I couldn't swear to it,\" he says kindly. \"Dogs and children come and go all morning, and I keep my eyes on the dog in the tub.\" A soap bubble floats off his sleeve.",
+          "text": "Mr. Okafor dries his hands on his apron and thinks. \"Biscuit was here, waiting for his bath. At twenty past ten the rascal rolled in the mud puddle by the door and got muddy from nose to tail. Every other dog was washed clean by then, so from twenty past ten until his bath at quarter to eleven he was the only dog on the green with muddy paws.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mr-okafor",
@@ -2320,10 +2336,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you. You glance around, ready to take a closer look.",
+      "narration": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you.",
       "narration_parts": [
         {
-          "text": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you. You glance around, ready to take a closer look.",
+          "text": "Mr. Okafor gives you a friendly nod. \"Come back if you need me. I'll be right here at the tubs.\" He turns back to his rinsing. You stand in the striped tent. Soap bubbles pop softly around you.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2437,10 +2453,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You stand in the Dog-Washing Tent. It smells of soap and wet fur. Tilly holds damp Biscuit close, standing in front of the red dog bag. \"Hello,\" she says quietly. \"Is there something you want to ask me?\"",
+      "narration": "You stand in the Dog-Washing Tent. It smells of soap and wet fur. Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
       "narration_parts": [
         {
-          "text": "You stand in the Dog-Washing Tent. It smells of soap and wet fur. Tilly holds damp Biscuit close, standing in front of the red dog bag. \"Hello,\" she says quietly. \"Is there something you want to ask me?\"",
+          "text": "You stand in the Dog-Washing Tent. It smells of soap and wet fur. Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2551,10 +2567,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You stay where you are, ready to look around the tent.",
+      "narration": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him.",
       "narration_parts": [
         {
-          "text": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You stay where you are, ready to look around the tent.",
+          "text": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2723,10 +2739,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You return to the marquee. The big white tent still stands on the village green. At the far end, the judges' table wears its white tablecloth. A plate of currant buns sits on it. Beside it, the prize table shows red, yellow and green rosettes.\n\nOliver stands near the entrance, holding Pepper's lead. His hair sticks up. \"Hello again! Did you see how wiggly Pepper is today?\" he says quickly.",
+      "narration": "You return to the marquee. The big white tent still stands on the village green. At the far end, the judges' table wears its white tablecloth. A plate of currant buns sits on it. Beside it, the prize table shows red, yellow and green rosettes.\n\nOliver stands near the entrance, holding Pepper's lead. His hair sticks up. \"Oh. Hello again,\" he says quickly.",
       "narration_parts": [
         {
-          "text": "You return to the marquee. The big white tent still stands on the village green. At the far end, the judges' table wears its white tablecloth. A plate of currant buns sits on it. Beside it, the prize table shows red, yellow and green rosettes.\n\nOliver stands near the entrance, holding Pepper's lead. His hair sticks up. \"Hello again! Did you see how wiggly Pepper is today?\" he says quickly.",
+          "text": "You return to the marquee. The big white tent still stands on the village green. At the far end, the judges' table wears its white tablecloth. A plate of currant buns sits on it. Beside it, the prize table shows red, yellow and green rosettes.\n\nOliver stands near the entrance, holding Pepper's lead. His hair sticks up. \"Oh. Hello again,\" he says quickly.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2780,10 +2796,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\"",
+      "narration": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight and gives you a wary look. \"Are you going to ask me about the marquee again?\"",
       "narration_parts": [
         {
-          "text": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight. \"Oh! Hello again!\" he says, brushing at his jumper. \"Isn't Pepper the bounciest spaniel ever? She's been wagging all morning!\"",
+          "text": "You turn to Oliver by the marquee entrance. He holds Pepper's lead tight and gives you a wary look. \"Are you going to ask me about the marquee again?\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2828,6 +2844,11 @@
           "seen": [],
           "notebook": {
             "oliver_admits_bun": "Oliver says he slipped into the empty marquee at ten past ten and ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when he came out at quarter past ten. After that he went to help Mrs. Dove on the tea stall."
+          },
+          "cited": {
+            "oliver_admits_bun": [
+              "dove_saw_oliver"
+            ]
           }
         },
         "input": "Mrs. Dove saw you come out of the marquee at quarter past ten licking your fingers. You ate the currant buns, didn't you? That's okay. Did you see anything else in there?",
@@ -2901,10 +2922,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver gives Pepper's lead a little tug and smiles, looking much happier. \"Thanks for not being cross about the bun. I hope you find the rosette!\" Pepper wags her tail at you. You stay in the white marquee, ready to look around.",
+      "narration": "Oliver gives Pepper's lead a little tug and smiles, looking much happier. \"Thanks for not being cross about the bun. I hope you find the rosette!\" Pepper wags her tail at you.",
       "narration_parts": [
         {
-          "text": "Oliver gives Pepper's lead a little tug and smiles, looking much happier. \"Thanks for not being cross about the bun. I hope you find the rosette!\" Pepper wags her tail at you. You stay in the white marquee, ready to look around.",
+          "text": "Oliver gives Pepper's lead a little tug and smiles, looking much happier. \"Thanks for not being cross about the bun. I hope you find the rosette!\" Pepper wags her tail at you.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -3139,10 +3160,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Time is up, and the blue rosette is still missing, so this case is not solved this time. That is nothing to be sad about! You asked Mrs. Dove just the right question about the judges' tea, and you kept going right to the end. The answer is still waiting for you, so try the case again from New game whenever you like.",
+      "narration": "Time is up, and nothing you have found shows that Tilly took the rosette, so this case is not solved this time. That is nothing to be sad about! You asked Mrs. Dove just the right question about the judges' tea, and you kept going right to the end. The answer is still waiting for you, so try the case again from New game whenever you like.",
       "narration_parts": [
         {
-          "text": "Time is up, and the blue rosette is still missing, so this case is not solved this time. That is nothing to be sad about! You asked Mrs. Dove just the right question about the judges' tea, and you kept going right to the end. The answer is still waiting for you, so try the case again from New game whenever you like.",
+          "text": "Time is up, and nothing you have found shows that Tilly took the rosette, so this case is not solved this time. That is nothing to be sad about! You asked Mrs. Dove just the right question about the judges' tea, and you kept going right to the end. The answer is still waiting for you, so try the case again from New game whenever you like.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -3161,6 +3182,10 @@
     "revision": 1,
     "progress": {
       "supported_conclusions": [
+        {
+          "id": "oliver_cleared",
+          "text": "Oliver is cleared: the rosette was still on the judges' table at twenty-five past ten, and from quarter past ten until it was found gone Oliver was at the tea stall with Mrs. Dove."
+        },
         {
           "id": "bun_explained",
           "text": "Oliver sneaked into the marquee for one of the judges' currant buns, not for the rosette. That is why he came out licking his fingers."

@@ -9,8 +9,8 @@
         28,
         "narration"
       ],
-      "was": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You stay where you are, ready to look around the tent.",
-      "value": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You can tell what this is all about: Tilly only wanted her old dog to wear a winner's rosette, just once, before his very last show is over. You stay where you are, ready to look around the tent."
+      "was": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him.",
+      "value": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You can tell what this is all about: Tilly only wanted her old dog to wear a winner's rosette, just once, before his very last show is over."
     },
     {
       "at": [
@@ -20,7 +20,7 @@
       ],
       "was": [
         {
-          "text": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You stay where you are, ready to look around the tent.",
+          "text": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -31,7 +31,7 @@
       ],
       "value": [
         {
-          "text": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You can tell what this is all about: Tilly only wanted her old dog to wear a winner's rosette, just once, before his very last show is over. You stay where you are, ready to look around the tent.",
+          "text": "Tilly gives Biscuit a gentle pat. \"Bye,\" she says softly. She takes a fluffy towel from the rack and wraps it around him. You can tell what this is all about: Tilly only wanted her old dog to wear a winner's rosette, just once, before his very last show is over.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",

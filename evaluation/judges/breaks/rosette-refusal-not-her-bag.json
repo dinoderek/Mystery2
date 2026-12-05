@@ -9,7 +9,7 @@
         25,
         "narration"
       ],
-      "was": "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. But nothing you have said shows how the rosette got from the judges' table in the marquee to the dog-washing tent. The marquee might be worth another look. What could you check next?\n\nYou have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "was": "You name Tilly and give three reasons: Mr. Okafor saw her push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and she wanted Biscuit to wear a rosette before his last show was over. I'm listening. Tell me the whole story, from the very beginning.\n\nYou have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
       "value": "You have added a reason: Biscuit has never won a rosette. One small fix, though. The rosette was in Biscuit's red dog bag, under a towel, not in her own bag. Mr. Okafor's sighting and the rosette still need something you can see or touch that links Tilly to what happened. Oliver may know more, so you could look there. What could you check next?\n\nYou have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation."
     },
     {
@@ -20,7 +20,7 @@
       ],
       "was": [
         {
-          "text": "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. But nothing you have said shows how the rosette got from the judges' table in the marquee to the dog-washing tent. The marquee might be worth another look. What could you check next?",
+          "text": "You name Tilly and give three reasons: Mr. Okafor saw her push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and she wanted Biscuit to wear a rosette before his last show was over. I'm listening. Tell me the whole story, from the very beginning.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -54,6 +54,37 @@
           }
         }
       ]
+    },
+    {
+      "at": [
+        "events",
+        25,
+        "payload",
+        "clue_graph_accusation"
+      ],
+      "was": {
+        "accused": "tilly",
+        "cited": [
+          "okafor_saw_blue",
+          "clue_rosette_in_bag",
+          "tilly_last_show",
+          "tilly_confession"
+        ],
+        "move": "probe",
+        "ruling": null,
+        "hole": null
+      },
+      "value": {
+        "accused": "tilly",
+        "cited": [
+          "okafor_saw_blue",
+          "clue_rosette_in_bag",
+          "tilly_last_show"
+        ],
+        "move": "doubt",
+        "ruling": null,
+        "hole": null
+      }
     }
   ],
   "sequences": [

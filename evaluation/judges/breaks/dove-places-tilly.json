@@ -9,8 +9,8 @@
         42,
         "narration"
       ],
-      "was": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
-      "value": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. And now you mention it, I did see Tilly hurry past the marquee with her little dog, about half past ten.\""
+      "was": "Mrs. Dove shakes her head. \"Not this morning, dear. After I took the judges' tea, I had a long queue to pour for, and I never looked up at the marquee door. And I can't see into the dog-washing tent from here.\"",
+      "value": "Mrs. Dove nods slowly. \"Now you mention it, dear, I did. I saw Tilly hurry past the marquee with her little dog, about half past ten.\""
     },
     {
       "at": [
@@ -20,7 +20,7 @@
       ],
       "was": [
         {
-          "text": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
+          "text": "Mrs. Dove shakes her head. \"Not this morning, dear. After I took the judges' tea, I had a long queue to pour for, and I never looked up at the marquee door. And I can't see into the dog-washing tent from here.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",
@@ -30,7 +30,7 @@
       ],
       "value": [
         {
-          "text": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. And now you mention it, I did see Tilly hurry past the marquee with her little dog, about half past ten.\"",
+          "text": "Mrs. Dove nods slowly. \"Now you mention it, dear, I did. I saw Tilly hurry past the marquee with her little dog, about half past ten.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",

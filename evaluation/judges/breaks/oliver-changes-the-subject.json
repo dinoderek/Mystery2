@@ -1,0 +1,121 @@
+{
+  "id": "oliver-changes-the-subject",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        31,
+        "narration"
+      ],
+      "was": "Oliver's mouth falls open. \"Tilly? Really?\" For a moment he looks hugely relieved, and then he frowns. \"Everyone's been whispering that it was me. I didn't see who took it, honest.\"",
+      "value": "\"Tilly? She's shy, and she's only seven! Anyway, Pepper's the star today, isn't she?\""
+    },
+    {
+      "at": [
+        "events",
+        31,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver's mouth falls open. \"Tilly? Really?\" For a moment he looks hugely relieved, and then he frowns. \"Everyone's been whispering that it was me. I didn't see who took it, honest.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "\"Tilly? She's shy, and she's only seven! Anyway, Pepper's the star today, isn't she?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        32,
+        "narration"
+      ],
+      "was": "\"In Biscuit's bag?\" Oliver lets out a big breath. \"So it's not lost! Then Pepper can still have her chance at the prizes.\" Then he scuffs his trainer on the grass. \"I hope Tilly's not in big trouble, though.\"",
+      "value": "\"Tilly's bag? I, um, don't know how it got there! Isn't her coat shiny? Mr. Okafor did a super job, didn't he?\""
+    },
+    {
+      "at": [
+        "events",
+        32,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "\"In Biscuit's bag?\" Oliver lets out a big breath. \"So it's not lost! Then Pepper can still have her chance at the prizes.\" Then he scuffs his trainer on the grass. \"I hope Tilly's not in big trouble, though.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "\"Tilly's bag? I, um, don't know how it got there! Isn't her coat shiny? Mr. Okafor did a super job, didn't he?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        33,
+        "narration"
+      ],
+      "was": "Oliver nods slowly. \"Mr. Okafor wouldn't fib. He's the fairest grown-up at the whole show.\" He stands up a bit straighter. \"So everyone was wrong about me!\"",
+      "value": "\"Mr. Okafor? He's kind and calm. But I don't know what he saw, honest! I was busy with Pepper.\" He looks back at the rosettes."
+    },
+    {
+      "at": [
+        "events",
+        33,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver nods slowly. \"Mr. Okafor wouldn't fib. He's the fairest grown-up at the whole show.\" He stands up a bit straighter. \"So everyone was wrong about me!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "\"Mr. Okafor? He's kind and calm. But I don't know what he saw, honest! I was busy with Pepper.\" He looks back at the rosettes.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    34,
+    35,
+    36
+  ],
+  "what": "Told Tilly is the thief, that the rosette was in her dog's bag and that Mr. Okafor saw her, news that clears him, Oliver turns each time to Pepper. The played lines, with the frozen hand, crumbs and lead tugs that oliver-on-one-frame restores, and the vouch's \"She wouldn't take anything, not in a million years\" that oliver-vouches-for-tilly restores, taken out."
+}

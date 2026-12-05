@@ -77,9 +77,10 @@ Nothing merged between 29 October and 9 November.
   said "Bring Ms. Hale along, and we'll open it together", a rule of his own.
 - **Detected:** The live runs issues 449 and 450 held back, played together.
 - **Solution:** Three detective games a case on `782dfecc`, before, and
-  `d9e0cd1c`, after, each graded by its own commit's judges; the after faults
-  became 18 narration break entries. Mr. Dobbs dodged his key book in three
-  games, so a character asked what a record they keep shows now offers it.
+  `d9e0cd1c`, after, each graded by its own commit's judges; 18 new narration
+  break entries, 13 of them from the after faults. Mr. Dobbs dodged his key
+  book in three games, so a character asked what a record they keep shows
+  now offers it.
 - **Result:** All 30 won, with no spoiler major; fabrication went from 0.87 to
   0.93 majors a game. 15 of the 18 entries are caught every time. Still open:
   Mia's rota story, in 6 of 9 greenhouse games; hidden spots narrated empty.
@@ -444,8 +445,8 @@ Also:
   Crown and The Smashed Prize Pumpkin by hand, and widened each personality
   to a range of manner. Story, clues and routes are unchanged.
 - A search that lands on no spot now ends with a line the game writes,
-  naming every spot there; on 3 Dec the player never learned the judges'
-  table could be searched.
+  naming every spot the player can search there; on 3 Dec the player never
+  learned the judges' table could be searched.
 - The three live runs above (on `d9e0cd1c`, self-play before on `782dfecc`) cost
   about $290; issues 449 and 450 hold their tables and open questions.
 

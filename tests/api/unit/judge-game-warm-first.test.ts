@@ -19,7 +19,7 @@ import { runGameBreak } from "../../../evaluation/judges/breaks-run.ts";
 
 const GAME = path.join(process.cwd(), "evaluation/judges/breaks/games/missing-blue-rosette-57613af7.json");
 const ANSWERING_MS = 300;
-const ENDS_MS = 1500;
+const ENDS_MS = 3000;
 
 // Records each call's judge, start and end; the judge is the one its user
 // message ends by naming (`core/judge-prompt-shared.ts`).

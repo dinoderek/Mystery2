@@ -55,7 +55,7 @@ Nothing merged between 29 October and 9 November.
 *judges, evals*
 
 - **Problem:** Each of a game's five judges wrote the case and the game to the
-  prompt cache on its own: about 90% of a $0.20 to $0.34 call.
+  prompt cache on its own: 75 to 90% of a $0.20 to $0.34 call.
 - **Detected:** The operator, from the token counts of the 5 Dec judge runs.
 - **Solution:** The case and the game open every judge's prompt, the same bytes;
   each brief follows. The first judge runs alone until it is answering. A run

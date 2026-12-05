@@ -263,7 +263,7 @@ function clueIssues(clue: z.infer<typeof StatementSchema> | z.infer<typeof TellS
   if (clue.kind === "tell") {
     const { reached } = clue;
     if (reached.by === "seen" && (reached.with === undefined) === (reached.subject === undefined))
-      return [{ path: ["reached"], message: "A seen tell names one statement (with) or one subject" }];
+      return [{ path: ["reached"], message: "A seen tell names its statements (with) or one subject" }];
     return [];
   }
   const issues: Issue[] = [];

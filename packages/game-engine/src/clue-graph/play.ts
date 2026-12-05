@@ -162,7 +162,7 @@ function outIn(play: ClueGraphPlay): (id: string) => boolean {
 
 /**
  * A character's gated clues whose turn has come: not yet out nor taken back,
- * every `after` clue out (held, or taken back). A physical gate with `use` also needs those clues held; any other
+ * its `after` met on what is out (held, or taken back). A physical gate with `use` also needs those clues held; any other
  * gate is available without them, so a bluff can open it.
  */
 export function availableGates(

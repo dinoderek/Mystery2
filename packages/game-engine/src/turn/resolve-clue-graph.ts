@@ -16,6 +16,7 @@ import { resolveGraphSearchWords, spotsToSearchLine } from "../clue-graph/narrat
 import {
   applyEvent,
   chainOf,
+  holds,
   lineOf,
   openRefusal,
   ridersOf,
@@ -284,7 +285,7 @@ function acceptLine(
     });
   }
   // A tell seen with a statement this line brings out comes out with it.
-  const riding = new Set([...chained, ...event.asked, ...dueNow].flatMap((id) => ridersOf(graph, id)));
+  const riding = new Set([...chained, ...event.asked, ...dueNow].flatMap((id) => ridersOf(graph, id, holds(play))));
   for (const id of others) {
     if (play.held.includes(id)) repeated.push(id);
     else if (!riding.has(id)) unoffered.push(id);

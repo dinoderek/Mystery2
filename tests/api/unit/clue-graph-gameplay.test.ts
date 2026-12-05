@@ -385,6 +385,24 @@ describe("clue-graph sessions and turns", () => {
     expect(line?.type === "line" && Object.keys(line.notebook ?? {})).toContain("react_toby_sweeping");
   });
 
+  it("fails a turn reporting a tell whose statements this line does not complete", async () => {
+    const graph = greenhouse();
+    graph.metadata.id = "greenhouse-unmet-tell";
+    graph.clues.react_toby_pocket = {
+      ...graph.clues.react_toby_pocket,
+      reached: { by: "seen", with: { all: ["toby_no_key", "toby_blames_mia"] } },
+    } as ClueGraphCase["clues"][string];
+    installed(validateClueGraph(graph));
+    const opened = await start(clueGraphCaseId(graph.metadata.id));
+    await play(opened.game_id, "go to the potting shed");
+    await play(opened.game_id, "talk to Toby");
+    await expect(
+      play(opened.game_id, "What about the greenhouse key?", reporting([], ["toby_no_key", "react_toby_pocket"])),
+    ).rejects.toBeInstanceOf(RetriableAIError);
+    const asked = await play(opened.game_id, "What about the greenhouse key?", reporting([], ["toby_no_key"]));
+    expect(asked.revealed_clues.map((clue) => clue.id)).toEqual(["toby_no_key"]);
+  });
+
   it("keeps a turn whose narrator also reported the tell riding on its answer", async () => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
     await play(opened.game_id, "go to the potting shed");

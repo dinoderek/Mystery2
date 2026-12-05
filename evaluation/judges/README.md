@@ -19,11 +19,11 @@ subject and sends the case as `blueprint` (`judgedCase` in `index.ts`):
 | `gm_spoiler` | Did narration before a won ending leak a secret? | Naming the culprit; stating the motive or a timeline step as fact; confirming a guess |
 | `gm_refusal` | Does an accusation's refusal name a hole the cited clues leave open? | Asking for what a cited clue shows; a cited clue told back wrong; no hole named |
 
-Five narrow judges (`docs/evaluation-pipeline.md`), each stating its
+Five narrow judges (`docs/evaluation-pipeline.md`), each stating
 boundaries so no defect is reported twice. The preamble
 (`prompts/judge-system.md`) states the clue graph's rules and the line once
 ([`docs/clue-graph.md`](../../docs/clue-graph.md)); each brief adds its own.
-Each must keep catching the narration break library's known faults,
+Each must keep catching the narration break library,
 [`breaks/README.md`](breaks/README.md).
 
 ## The subject
@@ -76,10 +76,10 @@ on every trace; the runtime harness makes them opt-in
 **The prompt cache.** The Claude CLI caches up to the end of the system prompt
 and of the user message. A game's judges share one system prompt, preamble,
 case and game (`evaluation/core/judge-prompt-shared.ts`); each brief follows in
-the user message. The first runs alone until it is answering
-(`evaluation/core/warm-first.ts`). Turn judges pass their schema to the CLI,
-cached first, so keep the case after their brief. Guarded by
-`tests/api/unit/judge-cache-prefix.test.ts` and, live, `evaluation/perf/README.md`.
+the user message. The first runs alone until it is answering, on Codex until
+it ends (`evaluation/core/warm-first.ts`). Turn judges pass their schema to the CLI,
+cached first, so keep the case after the brief. Guarded by
+`tests/api/unit/judge-cache-prefix.test.ts`; live, `evaluation/perf/README.md`.
 
 `judge-stub` answers with a canned clean verdict for wiring checks:
 

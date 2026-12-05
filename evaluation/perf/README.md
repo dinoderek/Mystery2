@@ -50,10 +50,10 @@ A private git repository, `perf.remote` in the eval config, else
 under the output root, or the named runs', to
 `records/<yyyy>/<mm>/<developer>/<run>.json`.
 
-- Files are added, never edited.
-- Never sent: runs without `record.json`, or calling only stubs.
+- Files are only added.
+- Never sent: stub-only runs, or runs without `record.json`.
 - Its clone, `<output-root>/.perf/data`, is rewound to `main` each use; a
-  rejected push is retried, five attempts at most.
+  rejected push is retried, five attempts in all.
 
 ## The index
 
@@ -76,7 +76,7 @@ the record's fields; `attributes` as JSON. No migrations.
 prints trends per loop and writes `<output-root>/perf/report.html`.
 
 - A line is a loop's runs whose `--match` attributes (`run.attributes` names,
-  comma-separated, default all) are equal; it states what it holds fixed.
+  comma-separated, default all) are equal, stating what it holds fixed.
   Inputs match as a whole set of ids and hashes.
 - A step is consecutive runs on one prompt and judge versions: pass rate, calls
   per run, median duration, cost and tokens (four counts added) per call by
@@ -88,7 +88,7 @@ prints trends per loop and writes `<output-root>/perf/report.html`.
 
 `./dev eval perf baseline <name>` (`evaluation/perf/baseline.ts`) runs
 `suites/<name>.json` with `--suite <name>`, its `models` as overrides, clean
-trees only, then pushes; a failed push leaves the exit code.
+trees only, then pushes; a failed push is reported once, leaving the exit code.
 
 - `blueprint-loop`: `generate --judge --repair 2` on the committed briefs.
 - `narration-loop`: Haiku `judge turn` per case folder, each the run

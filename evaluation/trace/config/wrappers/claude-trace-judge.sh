@@ -2,18 +2,19 @@
 # Wrapper invoked by the trace-evaluation pipeline for the game judges.
 #
 # Contract with the pipeline:
-#   $1 — path to the composed judge system prompt (judge-system.md + the
-#        dimension definition + the dimension's output JSON schema)
-#   $2 — path to the user message JSON
-#        ({ dimension_id, context, blueprint, turns })
+#   $1 — path to the system prompt every judge of the game shares: the
+#        preamble (judge-system.md), then the case and the game as JSON
+#        (evaluation/core/judge-prompt-shared.ts)
+#   $2 — path to the user message, text: the judge's brief, output JSON
+#        schema and context, then a last line naming the judge
 #
 #   stdout — { "result": "<verdict-json-string>" } so the pipeline's default
 #            extract_path "result" selects the verdict, then JSON-parses and
 #            validates it against the dimension's Zod schema.
 #
-# Unlike the blueprint judge wrapper, this is a single-shot call: the composed
-# system prompt already carries the dimension contract and the authoritative
-# output schema, so no agent workspace is needed. Swap this script (or point
+# Unlike the blueprint judge wrapper, this is a single-shot call: the two
+# prompts carry the dimension contract and the authoritative output schema,
+# so no agent workspace is needed. Swap this script (or point
 # the game-judge binding in evaluation/config.json at your own) to bind a different LLM CLI.
 #
 # We run with stream-json so the pipeline can tail the live event stream from

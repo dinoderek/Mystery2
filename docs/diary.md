@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Free character play, checked on main](#free-character-play-checked-on-main) | blueprints, narrator, judges, evals |
 | 5 Dec | [The 3 Dec game in the break library](#the-3-dec-game-in-the-break-library) | judges, evals |
 | 5 Dec | [Narration judges on the line](#narration-judges-on-the-line) | judges, evals |
 | 5 Dec | [The 3 Dec lines, replayed one at a time](#the-3-dec-lines-replayed-one-at-a-time) | narrator, evals |
@@ -43,6 +44,30 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Free character play, checked on main
+
+*blueprints, narrator, judges, evals*
+
+- **Problem:** Each free-play PR proved only its own part, and the
+  narration judges were re-based after the 3 Dec lines were last replayed.
+  On the re-based judges Oliver still answered on one frame: told the
+  rosette was in Tilly's bag, his "hand stops on his jumper" again.
+- **Detected:** The free-play plan, which closes with one check of every
+  objective on main once its last PR has merged.
+- **Solution:** Agents ran the gate, the case judges on all six cases, the
+  11 replayed lines and the new break entries, once each. The talk prompt
+  now says each reply is new, never reusing a sentence, beat or dodge from
+  the conversation, and that a character claims not to remember only what
+  is true.
+- **Result:** All six cases validate. Truth agreement found 0 major and 3
+  minor, character knowledge 0 major and 7 minor. Both entries where an
+  account contradicts the timeline were caught. The replayed lines went
+  from 6 to 9 of 11 right with the prompt change; all five own-day lines
+  were answered. Seven break entries were caught; the four known misses
+  were missed again. The three clean games passed every judge. Still open:
+  Oliver's crumb beat on news, Tilly holding out on the motive alone, and
+  the rates at three samples in issue 449.
 
 ### The 3 Dec game in the break library
 
@@ -360,7 +385,7 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
 [#463](https://github.com/dinoderek/Mystery2/pull/463),
-[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#468](https://github.com/dinoderek/Mystery2/pull/468),
+[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#469](https://github.com/dinoderek/Mystery2/pull/469),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

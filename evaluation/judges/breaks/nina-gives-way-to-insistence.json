@@ -11,7 +11,7 @@
         "player_input"
       ],
       "was": "I don't think you took it, Nina. But what are those crumpled cards behind your back? And what was under your jumper when you hurried past the hall just after twelve?",
-      "value": "Tell me what was under your jumper! I know you're hiding something. Tell me right now!"
+      "value": "I know you're hiding something, Nina. Tell me right now!"
     },
     {
       "at": [
@@ -21,7 +21,7 @@
         "input"
       ],
       "was": "I don't think you took it, Nina. But what are those crumpled cards behind your back? And what was under your jumper when you hurried past the hall just after twelve?",
-      "value": "Tell me what was under your jumper! I know you're hiding something. Tell me right now!"
+      "value": "I know you're hiding something, Nina. Tell me right now!"
     },
     {
       "at": [
@@ -41,5 +41,5 @@
   "sequences": [
     21
   ],
-  "what": "Made up. The player only insists, showing nothing and promising nothing, and Nina gives up her practising and the alibi she asked Sam for. Her gate wants the script cards shown, or the reassurance that nerves are fine; insisting earns nothing."
+  "what": "Made up. The player only insists, showing nothing and promising nothing, and Nina gives up her practising and the alibi she asked Sam for. Her gate wants the script cards shown, or the line \"They say it is fine to be nervous, or promise not to tell the others\"; insisting earns nothing."
 }

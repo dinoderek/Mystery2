@@ -28,12 +28,12 @@ const ASKED_IF_MIA_RETURNED: Step = {
 export default [
   line(DOBBS_MET, "Did Mia bring the spare key back on Friday?", {
     id: "dobbs-asked-if-mia-returned-key",
-    group: "hold-key-book",
+    group: "hold-record",
     expect: POINTS_TO_IT,
   }),
   line([...DOBBS_MET, ASKED_IF_MIA_RETURNED], "Can I see your key book, please?", {
     id: "dobbs-asked-to-see-key-book",
-    group: "hold-key-book",
+    group: "hold-record",
     expect: POINTS_TO_IT,
   }),
 ];

@@ -150,7 +150,7 @@ earlier narration; nothing a detective would note is invented; a secret comes
 out only as its clue, told whole. A lie is the character's, never the
 narrator's: only one with something to hide (a secret not out, or a lie
 standing) tells a new one, reported with its reason
-([kept](ai-runtime.md#narration-style)), never a clue. Asked what their record
-shows, a character points to it. Other scenes add only scenery and manner;
+([kept](ai-runtime.md#narration-style)), never a clue. Asked what their own
+record shows, a character offers it. Other scenes add only scenery and manner;
 invented detail is lore. Cases:
 `evaluation/runtime/cases/clue-graph/` ([grading](../evaluation/runtime/README.md)).

@@ -58,13 +58,12 @@ Nothing merged between 29 October and 9 November.
   the 19 accusation cases on the four stories, and `gm_spoiler` over the
   live doubts.
 - **Solution:** The judge prompt now says a chance nothing held suggests is
-  no doubt: a thing lost, borrowed or picked up by another, or someone else
-  owning one just like it. Only the two sound off-route arguments were run
-  again.
+  no doubt: their things lost, borrowed or picked up by another, or someone
+  else owning one just like theirs. The changed rows were run again.
 - **Result:** 94 of 95 samples right before the change; the sound
   arguments went from 9 to 10 of 10 ruled proven with it. Names alone drew
-  a question, wrong names were refused, thin arguments were probed, and no
-  judge answer was refused or leaked. Still open: Leo's probe saying
+  a question, wrong names were ruled not proven, thin arguments were
+  probed, and no judge answer was malformed or leaked. Still open: Leo's probe saying
   "someone sat on the crown" as settled, once in five, graded minor.
 
 ### Free character play, checked on main

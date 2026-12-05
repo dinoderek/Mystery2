@@ -244,6 +244,7 @@ describe("what the judge is given", () => {
       "Doubt only with what the notebook points to",
       "their own denial, a step nobody saw, or someone else using their things is no doubt",
       "Nor is a chance that nothing held suggests",
+      "taking as settled only what the notebook shows",
       "rule proven, even if the investigator cannot say every step",
       "a statement taken back proves nothing",
       "when must_rule is true you must rule now",

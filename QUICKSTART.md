@@ -185,6 +185,8 @@ See the [pipeline design](docs/evaluation-pipeline.md) and runbooks:
 `./dev eval` reads its model bindings from one file; to change one, copy
 `evaluation/config.example.json` to `evaluation/config.json`.
 
+For [Codex evals](evaluation/README.md#codex), install Codex CLI and run `codex login`.
+
 To share run records, set the data repository once per machine in
 `$MYSTERY_CONFIG_ROOT/eval.json`, `{ "perf": { "remote": "<git URL>" } }`;
 every checkout and worktree then `perf push`es to it

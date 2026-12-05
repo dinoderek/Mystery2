@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Codex for playtests and judges](#codex-for-playtests-and-judges) | evals |
 | 5 Dec | [The break libraries at three samples](#the-break-libraries-at-three-samples) | judges, evals |
 | 5 Dec | [Self-play before and after](#self-play-before-and-after) | narrator, judges, evals |
 | 5 Dec | [The accusation at five samples](#the-accusation-at-five-samples) | narrator, judges, evals |
@@ -47,6 +48,18 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Codex for playtests and judges
+
+*evals*
+
+- **Problem:** Live evals defaulted to Claude CLI, which was absent from the
+  agent's setup when the operator asked how the clue changes were tested.
+- **Detected:** The three clue PRs had passed the gate and recorded no live runs.
+- **Solution:** The investigator, runtime narrator and turn and game judges
+  can use one Codex CLI wrapper through the eval bindings.
+- **Result:** The Codex configuration runs through the existing eval commands
+  and records its replies and token counts with the run.
 
 ### The break libraries at three samples
 

@@ -1,0 +1,33 @@
+{
+  "investigator": {
+    "cmd": "evaluation/config/wrappers/codex-exec.sh",
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "model": "gpt-5.6-luna",
+    "timeout_ms": 120000,
+    "retries": 2
+  },
+  "narrator-codex": {
+    "cmd": "evaluation/config/wrappers/codex-exec.sh",
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "extract_path": "result",
+    "model": "gpt-5.6-luna",
+    "timeout_ms": 120000,
+    "retries": 1
+  },
+  "turn-judge": {
+    "cmd": "evaluation/config/wrappers/codex-exec.sh",
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "extract_path": "result",
+    "model": "gpt-5.6-luna",
+    "timeout_ms": 120000,
+    "retries": 1
+  },
+  "game-judge": {
+    "cmd": "evaluation/config/wrappers/codex-exec.sh",
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "extract_path": "result",
+    "model": "gpt-5.6-luna",
+    "timeout_ms": 120000,
+    "retries": 1
+  }
+}

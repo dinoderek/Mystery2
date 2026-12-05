@@ -447,9 +447,7 @@ Also:
   about $290; issues 449 and 450 hold their tables and open questions.
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
-[#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
-[#463](https://github.com/dinoderek/Mystery2/pull/463),
-[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
+[#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

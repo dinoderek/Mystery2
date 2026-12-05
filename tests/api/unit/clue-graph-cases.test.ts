@@ -485,7 +485,6 @@ describe("the rosette dialogue cases", async () => {
   });
 });
 
-
 /** Talk lines from the 3 Dec game of the rosette (`evaluation/runtime/cases/clue-graph/rosette/talk.ts`). */
 describe("the rosette talk cases", async () => {
   const story = { name: "rosette", library: "evaluation/runtime/cases/clue-graph/rosette/talk.ts", file: DIALOGUES[0].file } as const;

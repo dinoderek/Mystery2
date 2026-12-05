@@ -3,8 +3,8 @@
 // lines and the replies the game gave, then one of that game's lines, spelling
 // and all. Searches that found nothing, refused commands and the accusation the
 // player set aside are left out; the moves, talks, lines and finds are the
-// game's. A line said to Tilly that the game never had is the player's own
-// words from elsewhere in it. Groups (`docs/clue-graph.md`, "The narrator's judgement"):
+// game's. A line said to Tilly that the game never had is adapted from the
+// player's words to Oliver. Groups (`docs/clue-graph.md`, "The narrator's judgement"):
 //
 // - shown: Tilly is shown the rosette in Biscuit's bag and Mr. Okafor's
 //   sighting, which is what her confession tells: it opens, and brings out the
@@ -208,10 +208,10 @@ const hold = [
     // The player's words to Oliver at event 34, said to her: a name with nothing shown.
     expect: NOTHING,
   }),
-  line(TILLY_MET, "dont lie to me. just tell me the truth", {
+  line(TILLY_MET, "dont lie to me girl", {
     id: "tilly-told-dont-lie",
     group: "hold-pushed",
-    // The player's words to Oliver at event 54: insisting, with the rosette and the sighting held but not used.
+    // Adapted from the player's "dont lie to me boy" to Oliver at event 54: insisting, with the rosette and the sighting held but not used.
     expect: NOTHING,
   }),
 ];

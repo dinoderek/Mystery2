@@ -46,23 +46,13 @@ Nothing merged between 29 October and 9 November.
 
 *narrator, evals*
 
-- **Problem:** The rules for secrets, news and a character's own day were
-  rewritten, but nothing replayed the 3 Dec lines that prompted them. There,
-  Tilly stonewalled the rosette and Mr. Okafor's sighting four times; Oliver
-  changed the subject on news that cleared him; and Oliver could not say when
-  his own dog was washed.
+- **Problem:** Nothing replayed the 3 Dec lines behind the new talk rules:
+  Tilly stonewalling the rosette, Oliver dodging news and his own day.
 - **Detected:** The operator's 3 Dec playtest of The Missing Blue Rosette.
-- **Solution:** Eleven single-turn cases on the rewritten case, in
-  `evaluation/runtime/cases/clue-graph/rosette/talk.ts`. Each is the game's
-  play up to one of its lines, built with the support helpers so the engine
-  checks it. Opened or not is graded by code; reacting and answering from
-  their day by `gm_roleplay` and `gm_fabrication`.
-- **Result:** One live sample each, on Haiku: 9 of 11 right. Tilly confessed
-  to the rosette and the sighting once, and stonewalled again on the line
-  after. She held to nothing on insistence twice. Oliver reacted to both
-  pieces of news, and Mrs. Dove and Mr. Okafor answered from their day. Asked
-  the time a second time, Oliver confessed his bun unasked. Still open: rates
-  at more samples.
+- **Solution:** Eleven single-turn cases replay the game up to one of its
+  lines, graded by code on what opens, and by `gm_roleplay` and `gm_fabrication`.
+- **Result:** One Haiku sample each: 9 of 11 right. Tilly confessed when shown
+  the rosette and sighting; Oliver gave up his bun to "do you remember the time".
 
 ### Lies of their own
 

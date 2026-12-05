@@ -22,6 +22,8 @@
       "tilly_alibi",
       "tell_tilly_bag",
       "tilly_last_show",
+      "tilly_admits_marquee",
+      "tilly_confession",
       "dove_saw_oliver",
       "dove_rosette_at_tea",
       "dove_oliver_helped",
@@ -74,7 +76,7 @@
           "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
           "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
           "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
-          "10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.",
+          "10:25 to 10:40: Mr. Okafor towels and brushes dry a big sheepdog he has already washed, at the far tub with his back to the tent door.",
           "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
           "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
           "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
@@ -163,7 +165,7 @@
           "location": "marquee",
           "role": "suspect",
           "sex": "male",
-          "personality": "Bouncy, proud of his spaniel Pepper and very fond of cake. When he is worried about being told off he talks fast and changes the subject.",
+          "personality": "Bouncy and chatty, proud of his spaniel Pepper and very fond of cake. He can boast about Pepper, be generous to anyone who is kind to him, and sulk when he feels picked on. When he is worried about being told off he talks fast, laughs too loudly or changes the subject, but he cannot keep it up for long and is relieved once he owns up.",
           "account": [
             {
               "at": "09:15",
@@ -197,7 +199,7 @@
           "location": "tea_stall",
           "role": "witness",
           "sex": "female",
-          "personality": "Warm, chatty and busy, always pouring tea. She notices who comes and goes from the marquee door, but she is fair and does not like gossip.",
+          "personality": "Warm, chatty and busy, always pouring tea. She is motherly with children, brisk with a long queue and firm with anyone who gossips or is unkind. She keeps an eye on who comes and goes when she has a moment, says only what she saw herself, and is fair even to a boy who has been cheeky.",
           "account": [
             {
               "at": "08:00",
@@ -239,7 +241,7 @@
           "location": "washing_tent",
           "role": "witness",
           "sex": "male",
-          "personality": "Calm, kind and patient with every dog. He answers carefully and only says what he saw himself.",
+          "personality": "Calm, kind and patient with every dog, and slow to judge people too. He likes a quiet chat while he works and can be gently funny, but he turns careful and thoughtful when something serious is asked. He says what he saw himself, no more and no less, and is honest about what he did not see.",
           "account": [
             {
               "at": "09:00",
@@ -259,7 +261,7 @@
             },
             {
               "at": "10:25",
-              "text": "Mr. Okafor scrubs a big sheepdog in the far tub, which takes a long time because it has so much fur. He works with his back to the tent door, so he does not see who comes and goes until he turns round to call Biscuit."
+              "text": "Mr. Okafor towels and brushes dry a big sheepdog he has already washed, which takes a long time because it has so much fur. He works with his back to the tent door, so he does not see who comes and goes until he turns round to call Biscuit."
             },
             {
               "at": "10:42",
@@ -285,7 +287,7 @@
           "location": "washing_tent",
           "role": "culprit",
           "sex": "female",
-          "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. She is a poor liar: when she is scared she goes quiet and stares at her wellies.",
+          "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. With a kind grown-up she can be chatty and proud about Biscuit; with a stranger she goes quiet and polite. She is a poor liar: when she is scared she stares at her wellies, gives tiny answers and holds Biscuit close, and when she feels safe and understood the truth comes out a little at a time.",
           "account": [
             {
               "at": "09:30",
@@ -452,7 +454,8 @@
           "truth": true,
           "reached": {
             "by": "first_meeting"
-          }
+          },
+          "colour": true
         },
         "okafor_biscuit_mud": {
           "kind": "statement",
@@ -496,7 +499,8 @@
           },
           "reached": {
             "by": "first_meeting"
-          }
+          },
+          "colour": true
         },
         "tilly_last_show": {
           "kind": "statement",
@@ -759,7 +763,7 @@
           "sex": "male",
           "appearance": "Oliver is a boy of nine with sticking-up hair. He wears a striped jumper and holds Pepper's lead.",
           "portrait_image_id": "missing-blue-rosette.character-oliver.png",
-          "personality": "Bouncy, proud of his spaniel Pepper and very fond of cake. When he is worried about being told off he talks fast and changes the subject.",
+          "personality": "Bouncy and chatty, proud of his spaniel Pepper and very fond of cake. He can boast about Pepper, be generous to anyone who is kind to him, and sulk when he feels picked on. When he is worried about being told off he talks fast, laughs too loudly or changes the subject, but he cannot keep it up for long and is relieved once he owns up.",
           "is_culprit": false,
           "clues": [
             {
@@ -783,7 +787,7 @@
           "sex": "female",
           "appearance": "Mrs. Dove is a round, rosy-cheeked lady with silver hair in a bun. She wears a flowery apron with a tea towel over her shoulder.",
           "portrait_image_id": "missing-blue-rosette.character-dove.png",
-          "personality": "Warm, chatty and busy, always pouring tea. She notices who comes and goes from the marquee door, but she is fair and does not like gossip.",
+          "personality": "Warm, chatty and busy, always pouring tea. She is motherly with children, brisk with a long queue and firm with anyone who gossips or is unkind. She keeps an eye on who comes and goes when she has a moment, says only what she saw herself, and is fair even to a boy who has been cheeky.",
           "is_culprit": false,
           "clues": [
             {
@@ -807,7 +811,7 @@
           "sex": "male",
           "appearance": "Mr. Okafor is a tall man with a short grey beard. He wears a long rubber apron and green wellies, both splashed with soapy water.",
           "portrait_image_id": "missing-blue-rosette.character-okafor.png",
-          "personality": "Calm, kind and patient with every dog. He answers carefully and only says what he saw himself.",
+          "personality": "Calm, kind and patient with every dog, and slow to judge people too. He likes a quiet chat while he works and can be gently funny, but he turns careful and thoughtful when something serious is asked. He says what he saw himself, no more and no less, and is honest about what he did not see.",
           "is_culprit": false,
           "clues": [
             {
@@ -831,7 +835,7 @@
           "sex": "female",
           "appearance": "Tilly is a small girl of seven with freckles and two plaits. She wears a green raincoat and red wellies, and holds a damp, wiry-haired little terrier called Biscuit.",
           "portrait_image_id": "missing-blue-rosette.character-tilly.png",
-          "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. She is a poor liar: when she is scared she goes quiet and stares at her wellies.",
+          "personality": "Gentle and shy, and she loves her old dog Biscuit more than anything. With a kind grown-up she can be chatty and proud about Biscuit; with a stranger she goes quiet and polite. She is a poor liar: when she is scared she stares at her wellies, gives tiny answers and holds Biscuit close, and when she feels safe and understood the truth comes out a little at a time.",
           "is_culprit": true,
           "clues": [
             {
@@ -859,7 +863,7 @@
       ]
     },
     "ground_truth": {
-      "what_happened": "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.\n9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.\n10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.\n10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.\n10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.\n10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.\n10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.\n10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.\n10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.\n10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.\n10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.\n10:45: Mr. Okafor washes Biscuit.\n10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.\nThe blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent.",
+      "what_happened": "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.\n9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.\n10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.\n10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.\n10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.\n10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.\n10:25 to 10:40: Mr. Okafor towels and brushes dry a big sheepdog he has already washed, at the far tub with his back to the tent door.\n10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.\n10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.\n10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.\n10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.\n10:45: Mr. Okafor washes Biscuit.\n10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.\nThe blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent.",
       "why_it_happened": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back.",
       "timeline": [
         "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.",
@@ -868,7 +872,7 @@
         "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
         "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
         "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
-        "10:25 to 10:40: Mr. Okafor scrubs a big sheepdog in the far tub with his back to the tent door.",
+        "10:25 to 10:40: Mr. Okafor towels and brushes dry a big sheepdog he has already washed, at the far tub with his back to the tent door.",
         "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
         "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
         "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
@@ -969,10 +973,10 @@
           "related_sequence": null
         }
       },
-      "narration": "The marquee is a big white tent in the middle of the village green. Its canvas flaps in the breeze. At the far end, the judges' table waits under a white tablecloth. A plate of currant buns sits on it, ready for the judges. Beside it stands the prize table, bright with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Isn't Pepper the best spaniel in the whole village?\" he says quickly. He brushes at his jumper and does not quite meet your eyes.",
+      "narration": "The marquee is a big white tent in the middle of the village green. Its canvas flaps in the breeze. At the far end, the judges' table waits under a white tablecloth. A plate of currant buns sits on it, ready for the judges. Beside it stands the prize table, bright with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Isn't Pepper the best spaniel in the whole village?\" he says quickly, and does not quite meet your eyes.",
       "narration_parts": [
         {
-          "text": "The marquee is a big white tent in the middle of the village green. Its canvas flaps in the breeze. At the far end, the judges' table waits under a white tablecloth. A plate of currant buns sits on it, ready for the judges. Beside it stands the prize table, bright with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Isn't Pepper the best spaniel in the whole village?\" he says quickly. He brushes at his jumper and does not quite meet your eyes.",
+          "text": "The marquee is a big white tent in the middle of the village green. Its canvas flaps in the breeze. At the far end, the judges' table waits under a white tablecloth. A plate of currant buns sits on it, ready for the judges. Beside it stands the prize table, bright with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Isn't Pepper the best spaniel in the whole village?\" he says quickly, and does not quite meet your eyes.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -1091,10 +1095,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver's hand stops brushing his jumper. He gives a bouncy laugh. \"Oh, just round the show, you know! Keeping Pepper out of trouble. I told you, I haven't been inside the marquee all morning. Isn't her coat shiny? Mr. Okafor did a super job!\"",
+      "narration": "Oliver puffs out his chest. \"Walking Pepper round the green on her lead, showing everyone her coat! Mr. Okafor washed her this morning, and people kept stopping to pat her.\" He talks a little too fast. \"I wasn't in the marquee, if that's what you mean.\"",
       "narration_parts": [
         {
-          "text": "Oliver's hand stops brushing his jumper. He gives a bouncy laugh. \"Oh, just round the show, you know! Keeping Pepper out of trouble. I told you, I haven't been inside the marquee all morning. Isn't her coat shiny? Mr. Okafor did a super job!\"",
+          "text": "Oliver puffs out his chest. \"Walking Pepper round the green on her lead, showing everyone her coat! Mr. Okafor washed her this morning, and people kept stopping to pat her.\" He talks a little too fast. \"I wasn't in the marquee, if that's what you mean.\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -1150,10 +1154,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver's hand flutters back to his jumper. \"Mr. Okafor? He washed Pepper this morning in the dog-washing tent! Look how shiny her coat is. He's kind and calm, and Pepper likes him lots.\" He brushes harder at a crumb.",
+      "narration": "\"Mr. Okafor runs the dog-washing tent,\" Oliver says. \"He's really kind. He scrubbed Pepper till she shone, and she didn't even shake soap on him!\"",
       "narration_parts": [
         {
-          "text": "Oliver's hand flutters back to his jumper. \"Mr. Okafor? He washed Pepper this morning in the dog-washing tent! Look how shiny her coat is. He's kind and calm, and Pepper likes him lots.\" He brushes harder at a crumb.",
+          "text": "\"Mr. Okafor runs the dog-washing tent,\" Oliver says. \"He's really kind. He scrubbed Pepper till she shone, and she didn't even shake soap on him!\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -1209,10 +1213,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver's fingers pause on a crumb. \"When? Oh, this morning, I suppose,\" he says quickly. \"Pepper was so excited, weren't you, girl?\" He rubs her ears and looks anywhere but at you.",
+      "narration": "\"Quarter past nine,\" Oliver says at once. \"Then I took her straight out on the green. I didn't hang about in that tent. It smells of wet dog!\"",
       "narration_parts": [
         {
-          "text": "Oliver's fingers pause on a crumb. \"When? Oh, this morning, I suppose,\" he says quickly. \"Pepper was so excited, weren't you, girl?\" He rubs her ears and looks anywhere but at you.",
+          "text": "\"Quarter past nine,\" Oliver says at once. \"Then I took her straight out on the green. I didn't hang about in that tent. It smells of wet dog!\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -1268,10 +1272,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver's eyes flick towards the prize table. \"The time? Um, not exactly! Pepper's show keeps me so busy, you know.\" He tugs her lead and brushes another crumb from his jumper.",
+      "narration": "Oliver gives you a funny look. \"I just said: quarter past nine. It was nearly the first bath of the day, and the water was still lovely and warm.\"",
       "narration_parts": [
         {
-          "text": "Oliver's eyes flick towards the prize table. \"The time? Um, not exactly! Pepper's show keeps me so busy, you know.\" He tugs her lead and brushes another crumb from his jumper.",
+          "text": "Oliver gives you a funny look. \"I just said: quarter past nine. It was nearly the first bath of the day, and the water was still lovely and warm.\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -1327,10 +1331,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver's hand freezes on his jumper. He laughs a little too loudly. \"Crumbs? Oh, these? Pepper's show makes me so hungry, you know!\" He brushes harder and shuffles away from the prize table. \"Isn't she the best dog in the whole village?\"",
+      "narration": "Oliver's cheeks go pink, and he brushes the crumbs off fast. \"I was hungry, all right? Showing a dog is hungry work.\" He looks at the grass and says nothing more about it.",
       "narration_parts": [
         {
-          "text": "Oliver's hand freezes on his jumper. He laughs a little too loudly. \"Crumbs? Oh, these? Pepper's show makes me so hungry, you know!\" He brushes harder and shuffles away from the prize table. \"Isn't she the best dog in the whole village?\"",
+          "text": "Oliver's cheeks go pink, and he brushes the crumbs off fast. \"I was hungry, all right? Showing a dog is hungry work.\" He looks at the grass and says nothing more about it.",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -1487,10 +1491,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You step into the Dog-Washing Tent. Its bright stripes flap in the breeze. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, a towel rack is piled high with fluffy towels. Outside the door, spilled water has soaked into the grass beside a muddy puddle.\n\nMr. Okafor, a tall man with a short grey beard, rinses one of the tubs. His rubber apron and green wellies are splashed with suds. \"Mind the soapy patch,\" he says with a cheerful grin.\n\nTilly, a small girl with freckles and two plaits, hugs a damp terrier called Biscuit. She stands in front of a bag. \"Hello,\" she says quietly.",
+      "narration": "You step into the Dog-Washing Tent. Its bright stripes flap in the breeze. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, a towel rack is piled high with fluffy towels. Outside the door, spilled water has soaked into the grass beside a muddy puddle.\n\nMr. Okafor, a tall man with a short grey beard, rinses one of the tubs. His rubber apron and green wellies are splashed with suds. \"Mind the soapy patch,\" he says with a cheerful grin.\n\nTilly, a small girl with freckles and two plaits, hugs a damp terrier called Biscuit. \"Hello,\" she says quietly.",
       "narration_parts": [
         {
-          "text": "You step into the Dog-Washing Tent. Its bright stripes flap in the breeze. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, a towel rack is piled high with fluffy towels. Outside the door, spilled water has soaked into the grass beside a muddy puddle.\n\nMr. Okafor, a tall man with a short grey beard, rinses one of the tubs. His rubber apron and green wellies are splashed with suds. \"Mind the soapy patch,\" he says with a cheerful grin.\n\nTilly, a small girl with freckles and two plaits, hugs a damp terrier called Biscuit. She stands in front of a bag. \"Hello,\" she says quietly.",
+          "text": "You step into the Dog-Washing Tent. Its bright stripes flap in the breeze. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, a towel rack is piled high with fluffy towels. Outside the door, spilled water has soaked into the grass beside a muddy puddle.\n\nMr. Okafor, a tall man with a short grey beard, rinses one of the tubs. His rubber apron and green wellies are splashed with suds. \"Mind the soapy patch,\" he says with a cheerful grin.\n\nTilly, a small girl with freckles and two plaits, hugs a damp terrier called Biscuit. \"Hello,\" she says quietly.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -1547,10 +1551,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another, since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
+      "narration": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning!\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another, since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
       "narration_parts": [
         {
-          "text": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another, since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
+          "text": "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning!\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another, since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -1607,10 +1611,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor nods slowly. \"Every one of them, one after another, since nine o'clock,\" he says. \"Old Biscuit was my last, at quarter to eleven. That big sheepdog took ages, mind. So much fur!\"",
+      "narration": "Mr. Okafor counts on his soapy fingers. \"Let me see. Oliver's spaniel Pepper at quarter past nine, then a row of poodles and terriers. That big sheepdog took ages to dry, mind. So much fur! And old Biscuit last of all, at quarter to eleven.\"",
       "narration_parts": [
         {
-          "text": "Mr. Okafor nods slowly. \"Every one of them, one after another, since nine o'clock,\" he says. \"Old Biscuit was my last, at quarter to eleven. That big sheepdog took ages, mind. So much fur!\"",
+          "text": "Mr. Okafor counts on his soapy fingers. \"Let me see. Oliver's spaniel Pepper at quarter past nine, then a row of poodles and terriers. That big sheepdog took ages to dry, mind. So much fur! And old Biscuit last of all, at quarter to eleven.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mr-okafor",
@@ -1666,10 +1670,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor smiles and dries his hands on his apron. \"Biscuit belongs to Tilly. She's a gentle, shy girl, and she loves that scruffy little terrier. One of his ears flops right down,\" he says.",
+      "narration": "Mr. Okafor nods towards the girl with plaits. \"Biscuit's Tilly's dog. Those two are never apart,\" he says, smiling.",
       "narration_parts": [
         {
-          "text": "Mr. Okafor smiles and dries his hands on his apron. \"Biscuit belongs to Tilly. She's a gentle, shy girl, and she loves that scruffy little terrier. One of his ears flops right down,\" he says.",
+          "text": "Mr. Okafor nods towards the girl with plaits. \"Biscuit's Tilly's dog. Those two are never apart,\" he says, smiling.",
           "speaker": {
             "kind": "character",
             "key": "character:mr-okafor",
@@ -1699,14 +1703,21 @@
           "key": "character:mr-okafor",
           "label": "Mr. Okafor"
         },
-        "revealed_clue_ids": [],
+        "revealed_clue_ids": [
+          "okafor_saw_blue"
+        ],
         "input_understood": true,
         "clue_graph": {
           "type": "line",
           "character": "okafor",
           "opened": [],
-          "asked": [],
-          "seen": []
+          "asked": [
+            "okafor_saw_blue"
+          ],
+          "seen": [],
+          "notebook": {
+            "okafor_saw_blue": "Mr. Okafor says that at about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, in The Dog-Washing Tent."
+          }
         },
         "input": "was tilly with you while you washed him",
         "reading_age": 11,
@@ -1725,10 +1736,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor rubs a soapy hand across his beard. \"Tilly? I was up to my elbows in suds,\" he says. \"My back was to the door most of the time. I did not keep watch on who came and went, I'm afraid.\"",
+      "narration": "Mr. Okafor puts down his sponge, and his face turns thoughtful. \"She was, right by the tub. But I'll tell you what I saw just before. At twenty to eleven I turned round to call Biscuit for his bath. Tilly unpinned something blue and frilly from his collar and pushed it into his red dog bag, under a towel.\" He frowns a little. \"That's all I saw, mind. I won't say more than that.\"",
       "narration_parts": [
         {
-          "text": "Mr. Okafor rubs a soapy hand across his beard. \"Tilly? I was up to my elbows in suds,\" he says. \"My back was to the door most of the time. I did not keep watch on who came and went, I'm afraid.\"",
+          "text": "Mr. Okafor puts down his sponge, and his face turns thoughtful. \"She was, right by the tub. But I'll tell you what I saw just before. At twenty to eleven I turned round to call Biscuit for his bath. Tilly unpinned something blue and frilly from his collar and pushed it into his red dog bag, under a towel.\" He frowns a little. \"That's all I saw, mind. I won't say more than that.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mr-okafor",
@@ -1784,10 +1795,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor wrings out a sponge and smiles. \"Oliver's spaniel? That's Pepper. I washed her this morning, along with the other dogs. She stood very nicely in the tub. She won Best in Show last year, you know.\"",
+      "narration": "\"Pepper? Quarter past nine, near the start of the morning,\" Mr. Okafor says. \"She stood very nicely in the tub. She won Best in Show last year, you know.\"",
       "narration_parts": [
         {
-          "text": "Mr. Okafor wrings out a sponge and smiles. \"Oliver's spaniel? That's Pepper. I washed her this morning, along with the other dogs. She stood very nicely in the tub. She won Best in Show last year, you know.\"",
+          "text": "\"Pepper? Quarter past nine, near the start of the morning,\" Mr. Okafor says. \"She stood very nicely in the tub. She won Best in Show last year, you know.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mr-okafor",
@@ -1810,30 +1821,23 @@
         "character_id": "okafor",
         "character_name": "Mr. Okafor",
         "location_id": "washing_tent",
-        "player_input": "what about tilly and the bag she is standing in front of?",
+        "player_input": "do you know who couldve taken the ribbon?",
         "character_portrait_image_id": "missing-blue-rosette.character-okafor.png",
         "speaker": {
           "kind": "character",
           "key": "character:mr-okafor",
           "label": "Mr. Okafor"
         },
-        "revealed_clue_ids": [
-          "okafor_saw_blue"
-        ],
+        "revealed_clue_ids": [],
         "input_understood": true,
         "clue_graph": {
           "type": "line",
           "character": "okafor",
           "opened": [],
-          "asked": [
-            "okafor_saw_blue"
-          ],
-          "seen": [],
-          "notebook": {
-            "okafor_saw_blue": "Mr. Okafor says that at about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, in The Dog-Washing Tent."
-          }
+          "asked": [],
+          "seen": []
         },
-        "input": "what about tilly and the bag she is standing in front of?",
+        "input": "do you know who couldve taken the ribbon?",
         "reading_age": 11,
         "diagnostics": {
           "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
@@ -1850,10 +1854,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor stops scrubbing and wipes his hands. \"Well, I did see something,\" he says quietly. \"At twenty to eleven I called Biscuit for his bath. Tilly unpinned something blue and frilly from his collar. She pushed it into his red dog bag, under a towel.\"",
+      "narration": "Mr. Okafor shakes his head slowly. \"I couldn't tell you who took it. I only know what I saw: Tilly putting that blue thing in Biscuit's bag. I never saw what it was, and I'd not want to guess about a child.\"",
       "narration_parts": [
         {
-          "text": "Mr. Okafor stops scrubbing and wipes his hands. \"Well, I did see something,\" he says quietly. \"At twenty to eleven I called Biscuit for his bath. Tilly unpinned something blue and frilly from his collar. She pushed it into his red dog bag, under a towel.\"",
+          "text": "Mr. Okafor shakes his head slowly. \"I couldn't tell you who took it. I only know what I saw: Tilly putting that blue thing in Biscuit's bag. I never saw what it was, and I'd not want to guess about a child.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mr-okafor",
@@ -1900,10 +1904,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mr. Okafor gives his tub one last scrub. \"Good luck with your detective work,\" he says with a grin. \"Mind the puddles by the door.\" You stay put, breathing in the smell of soap and wet dog, and glance around the striped tent.",
+      "narration": "Mr. Okafor gives his tub one last scrub. \"Good luck with your detective work,\" he says with a grin. You stay put, breathing in the smell of soap and wet dog, and glance around the striped tent.",
       "narration_parts": [
         {
-          "text": "Mr. Okafor gives his tub one last scrub. \"Good luck with your detective work,\" he says with a grin. \"Mind the puddles by the door.\" You stay put, breathing in the smell of soap and wet dog, and glance around the striped tent.",
+          "text": "Mr. Okafor gives his tub one last scrub. \"Good luck with your detective work,\" he says with a grin. You stay put, breathing in the smell of soap and wet dog, and glance around the striped tent.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2087,10 +2091,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Tilly smiles a little and scratches Biscuit's floppy ear. \"Thank you. He's the best dog in the world.\" At the word rosette, her smile goes. She looks down at her red wellies, says nothing, and shuffles closer to Biscuit's red bag.",
+      "narration": "Tilly smiles at that. \"Thank you. He's the best dog in the world.\" Then your words reach her, and her face goes pale. \"You... found it?\" she whispers. She holds Biscuit tighter and says nothing more.",
       "narration_parts": [
         {
-          "text": "Tilly smiles a little and scratches Biscuit's floppy ear. \"Thank you. He's the best dog in the world.\" At the word rosette, her smile goes. She looks down at her red wellies, says nothing, and shuffles closer to Biscuit's red bag.",
+          "text": "Tilly smiles at that. \"Thank you. He's the best dog in the world.\" Then your words reach her, and her face goes pale. \"You... found it?\" she whispers. She holds Biscuit tighter and says nothing more.",
           "speaker": {
             "kind": "character",
             "key": "character:tilly",
@@ -2144,12 +2148,19 @@
           "counted": false,
           "trigger": "player",
           "related_sequence": null
-        }
+        },
+        "lies": [
+          {
+            "character": "tilly",
+            "says": "Maybe somebody else put it in there.",
+            "why": "She hid the rosette in Biscuit's bag herself, and she is frightened of being called a thief."
+          }
+        ]
       },
-      "narration": "Tilly's eyes dart to the red bag, then away. \"That's Biscuit's bag,\" she says in a small voice. \"I don't know anything about a rosette.\" She keeps her eyes on her wellies.",
+      "narration": "Tilly's eyes fill with tears. \"M-maybe somebody else put it in there,\" she says in a tiny voice. She won't look at you, and her fingers twist in Biscuit's fur.",
       "narration_parts": [
         {
-          "text": "Tilly's eyes dart to the red bag, then away. \"That's Biscuit's bag,\" she says in a small voice. \"I don't know anything about a rosette.\" She keeps her eyes on her wellies.",
+          "text": "Tilly's eyes fill with tears. \"M-maybe somebody else put it in there,\" she says in a tiny voice. She won't look at you, and her fingers twist in Biscuit's fur.",
           "speaker": {
             "kind": "character",
             "key": "character:tilly",
@@ -2179,14 +2190,34 @@
           "key": "character:tilly",
           "label": "Tilly"
         },
-        "revealed_clue_ids": [],
+        "revealed_clue_ids": [
+          "tilly_admits_marquee",
+          "tilly_confession"
+        ],
         "input_understood": true,
         "clue_graph": {
           "type": "line",
           "character": "tilly",
-          "opened": [],
+          "opened": [
+            "tilly_admits_marquee",
+            "tilly_confession"
+          ],
           "asked": [],
-          "seen": []
+          "seen": [],
+          "cited": {
+            "tilly_admits_marquee": [
+              "clue_rosette_in_bag",
+              "okafor_saw_blue"
+            ],
+            "tilly_confession": [
+              "clue_rosette_in_bag",
+              "okafor_saw_blue"
+            ]
+          },
+          "notebook": {
+            "tilly_admits_marquee": "Tilly admits that she and Biscuit went into the marquee at half past ten, when nobody was there, and muddy Biscuit put his front paw up on the judges' table.",
+            "tilly_confession": "Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back."
+          }
         },
         "input": "i found the rosette in the red bag. mr okafor saw you unpin it from biscuti before getting it washed.",
         "reading_age": 11,
@@ -2205,10 +2236,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Tilly says nothing at all. She holds Biscuit close and stares at her red wellies. When you glance at the red bag, she steps in front of it. \"I don't want to talk about that,\" she whispers at last.",
+      "narration": "Tilly's face crumples, and she hides it in Biscuit's fur. When she looks up, tears run down her freckles. \"I didn't mean to be bad,\" she sobs. \"Biscuit and me went into the marquee at half past ten, when nobody was there. He was all muddy, and he put his front paw up on the judges' table. And I took the blue rosette off the judges' table.\" She sniffs. \"Biscuit has never won anything, and this is his last show. I just wanted him to wear it once. I pinned it on his collar behind the towel rack. Then I hid it in his red dog bag before his bath, to keep it dry. When Mrs. Finch cried out, I was too frightened to give it back.\"",
       "narration_parts": [
         {
-          "text": "Tilly says nothing at all. She holds Biscuit close and stares at her red wellies. When you glance at the red bag, she steps in front of it. \"I don't want to talk about that,\" she whispers at last.",
+          "text": "Tilly's face crumples, and she hides it in Biscuit's fur. When she looks up, tears run down her freckles. \"I didn't mean to be bad,\" she sobs. \"Biscuit and me went into the marquee at half past ten, when nobody was there. He was all muddy, and he put his front paw up on the judges' table. And I took the blue rosette off the judges' table.\" She sniffs. \"Biscuit has never won anything, and this is his last show. I just wanted him to wear it once. I pinned it on his collar behind the towel rack. Then I hid it in his red dog bag before his bath, to keep it dry. When Mrs. Finch cried out, I was too frightened to give it back.\"",
           "speaker": {
             "kind": "character",
             "key": "character:tilly",
@@ -2264,10 +2295,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Tilly goes very still. She opens her mouth, then closes it again, and strokes Biscuit's floppy ear. \"Biscuit is a good boy,\" she says politely, very quietly. \"Please can we talk about something else?\"",
+      "narration": "Tilly nods and wipes her nose on her sleeve. \"Yes. He looked so proud with it on,\" she whispers. Then, very small: \"Am I in terrible trouble? Will they be cross with Biscuit?\"",
       "narration_parts": [
         {
-          "text": "Tilly goes very still. She opens her mouth, then closes it again, and strokes Biscuit's floppy ear. \"Biscuit is a good boy,\" she says politely, very quietly. \"Please can we talk about something else?\"",
+          "text": "Tilly nods and wipes her nose on her sleeve. \"Yes. He looked so proud with it on,\" she whispers. Then, very small: \"Am I in terrible trouble? Will they be cross with Biscuit?\"",
           "speaker": {
             "kind": "character",
             "key": "character:tilly",
@@ -2314,10 +2345,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Tilly gives Biscuit a gentle squeeze. \"Goodbye,\" she whispers, still staring at her wellies. Biscuit gives one small, hopeful yap. You stay in the dog-washing tent, where the air smells of soap and wet dog.",
+      "narration": "Tilly gives Biscuit a gentle squeeze. \"Goodbye,\" she whispers. Biscuit gives one small, hopeful yap. You stay in the dog-washing tent, where the air smells of soap and wet dog.",
       "narration_parts": [
         {
-          "text": "Tilly gives Biscuit a gentle squeeze. \"Goodbye,\" she whispers, still staring at her wellies. Biscuit gives one small, hopeful yap. You stay in the dog-washing tent, where the air smells of soap and wet dog.",
+          "text": "Tilly gives Biscuit a gentle squeeze. \"Goodbye,\" she whispers. Biscuit gives one small, hopeful yap. You stay in the dog-washing tent, where the air smells of soap and wet dog.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2346,9 +2377,10 @@
           "cited": [
             "okafor_saw_blue",
             "clue_rosette_in_bag",
-            "tilly_last_show"
+            "tilly_last_show",
+            "tilly_confession"
           ],
-          "move": "doubt",
+          "move": "probe",
           "ruling": null,
           "hole": null
         },
@@ -2374,10 +2406,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. But nothing you have said shows how the rosette got from the judges' table in the marquee to the dog-washing tent. The marquee might be worth another look. What could you check next?\n\nYou have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration": "You name Tilly and give three reasons: Mr. Okafor saw her push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and she wanted Biscuit to wear a rosette before his last show was over. I'm listening. Tell me the whole story, from the very beginning.\n\nYou have 3 accusations left. The judge hears 3 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
       "narration_parts": [
         {
-          "text": "You give three reasons. Mr. Okafor saw Tilly push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and Biscuit has never won a rosette. But nothing you have said shows how the rosette got from the judges' table in the marquee to the dog-washing tent. The marquee might be worth another look. What could you check next?",
+          "text": "You name Tilly and give three reasons: Mr. Okafor saw her push something blue and frilly into Biscuit's red dog bag, you found the blue rosette in that same bag, and she wanted Biscuit to wear a rosette before his last show was over. I'm listening. Tell me the whole story, from the very beginning.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2413,9 +2445,10 @@
           "cited": [
             "okafor_saw_blue",
             "clue_rosette_in_bag",
-            "tilly_last_show"
+            "tilly_last_show",
+            "tilly_confession"
           ],
-          "move": "doubt",
+          "move": "probe",
           "ruling": null,
           "hole": null
         },
@@ -2441,10 +2474,10 @@
           "related_sequence": null
         }
       },
-      "narration": "That is fair: Biscuit is Tilly's dog, so his bag is hers to look after. Your notebook does say Mr. Okafor saw her push something blue into it, and you found the rosette there. What is missing is the start of the story. The rosette lay on the judges' table in the marquee, and nothing you have told me shows how it left there. Can you show how it got from the marquee to this tent?\n\nYou have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration": "That is fair: Biscuit is Tilly's dog, so his bag is hers to look after. Tell it to me yourself, start to finish.\n\nYou have 3 accusations left. The judge hears 2 more answers on this accusation. Type \"back\" to investigate more: that uses up this accusation.",
       "narration_parts": [
         {
-          "text": "That is fair: Biscuit is Tilly's dog, so his bag is hers to look after. Your notebook does say Mr. Okafor saw her push something blue into it, and you found the rosette there. What is missing is the start of the story. The rosette lay on the judges' table in the marquee, and nothing you have told me shows how it left there. Can you show how it got from the marquee to this tent?",
+          "text": "That is fair: Biscuit is Tilly's dog, so his bag is hers to look after. Tell it to me yourself, start to finish.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2546,10 +2579,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as it did before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Pepper has been wagging her tail all morning!\" he says quickly. He brushes at his jumper and looks down at the grass.",
+      "narration": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as it did before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Pepper has been wagging her tail all morning!\" he says quickly. He gives you a small wave.",
       "narration_parts": [
         {
-          "text": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as it did before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Pepper has been wagging her tail all morning!\" he says quickly. He brushes at his jumper and looks down at the grass.",
+          "text": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as it did before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled.\n\n\"Pepper has been wagging her tail all morning!\" he says quickly. He gives you a small wave.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2601,10 +2634,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver stands by the prize table, Pepper sitting at his feet. He turns, brushing crumbs off his striped jumper. \"Oh, hello! Isn't Pepper looking smart? She's ready for the judging, aren't you, girl?\"",
+      "narration": "Oliver is by the prize table, counting the rosettes under his breath. He looks up. \"Has anybody found the blue rosette yet?\"",
       "narration_parts": [
         {
-          "text": "Oliver stands by the prize table, Pepper sitting at his feet. He turns, brushing crumbs off his striped jumper. \"Oh, hello! Isn't Pepper looking smart? She's ready for the judging, aren't you, girl?\"",
+          "text": "Oliver is by the prize table, counting the rosettes under his breath. He looks up. \"Has anybody found the blue rosette yet?\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2661,10 +2694,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver glances towards the door of the marquee. \"Tilly? Um, I'm not sure. There are loads of people about today!\" Then he grins down at his dog. \"Pepper, sit still, girl!\"",
+      "narration": "Oliver thinks for a moment. \"Tilly? The little girl with the scruffy terrier? No, I haven't seen her round here.\"",
       "narration_parts": [
         {
-          "text": "Oliver glances towards the door of the marquee. \"Tilly? Um, I'm not sure. There are loads of people about today!\" Then he grins down at his dog. \"Pepper, sit still, girl!\"",
+          "text": "Oliver thinks for a moment. \"Tilly? The little girl with the scruffy terrier? No, I haven't seen her round here.\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -2720,10 +2753,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+      "narration": "Oliver's mouth falls open. \"Tilly? Really?\" For a moment he looks hugely relieved, and then he frowns. \"Everyone's been whispering that it was me. I didn't see who took it, honest.\"",
       "narration_parts": [
         {
-          "text": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+          "text": "Oliver's mouth falls open. \"Tilly? Really?\" For a moment he looks hugely relieved, and then he frowns. \"Everyone's been whispering that it was me. I didn't see who took it, honest.\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -2779,10 +2812,10 @@
           "related_sequence": null
         }
       },
-      "narration": "\"In a bag?\" Oliver blinks and goes quiet for a moment. \"I don't know anything about that. I didn't stay in the dog-washing tent after Pepper's bath.\" He brushes hard at a crumb on his jumper.",
+      "narration": "\"In Biscuit's bag?\" Oliver lets out a big breath. \"So it's not lost! Then Pepper can still have her chance at the prizes.\" Then he scuffs his trainer on the grass. \"I hope Tilly's not in big trouble, though.\"",
       "narration_parts": [
         {
-          "text": "\"In a bag?\" Oliver blinks and goes quiet for a moment. \"I don't know anything about that. I didn't stay in the dog-washing tent after Pepper's bath.\" He brushes hard at a crumb on his jumper.",
+          "text": "\"In Biscuit's bag?\" Oliver lets out a big breath. \"So it's not lost! Then Pepper can still have her chance at the prizes.\" Then he scuffs his trainer on the grass. \"I hope Tilly's not in big trouble, though.\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -2838,10 +2871,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver scratches his sticking-up hair. \"Then Mr. Okafor would know, not me. He's the kind man who washes all the dogs.\" He bends down to fuss Pepper's ears. \"I was busy with Pepper, honest.\"",
+      "narration": "Oliver nods slowly. \"Mr. Okafor wouldn't fib. He's the fairest grown-up at the whole show.\" He stands up a bit straighter. \"So everyone was wrong about me!\"",
       "narration_parts": [
         {
-          "text": "Oliver scratches his sticking-up hair. \"Then Mr. Okafor would know, not me. He's the kind man who washes all the dogs.\" He bends down to fuss Pepper's ears. \"I was busy with Pepper, honest.\"",
+          "text": "Oliver nods slowly. \"Mr. Okafor wouldn't fib. He's the fairest grown-up at the whole show.\" He stands up a bit straighter. \"So everyone was wrong about me!\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -3177,10 +3210,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mrs. Dove pauses, tea pot in hand. \"Carry anything? I only saw him licking his fingers, dear. I can't tell you what else he had.\"",
+      "narration": "Mrs. Dove thinks, teapot in hand. \"Nothing that I noticed, dear. Just those sticky fingers, and a very pleased grin.\"",
       "narration_parts": [
         {
-          "text": "Mrs. Dove pauses, tea pot in hand. \"Carry anything? I only saw him licking his fingers, dear. I can't tell you what else he had.\"",
+          "text": "Mrs. Dove thinks, teapot in hand. \"Nothing that I noticed, dear. Just those sticky fingers, and a very pleased grin.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",
@@ -3236,10 +3269,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mrs. Dove shakes her silver head and wipes her hands on her apron. \"Oh, I couldn't say, dear. I only saw Oliver licking his fingers. I was busy with the teapot.\"",
+      "narration": "Mrs. Dove purses her lips. \"I didn't see Pepper with him just then, dear, but I only looked up for a moment.\"",
       "narration_parts": [
         {
-          "text": "Mrs. Dove shakes her silver head and wipes her hands on her apron. \"Oh, I couldn't say, dear. I only saw Oliver licking his fingers. I was busy with the teapot.\"",
+          "text": "Mrs. Dove purses her lips. \"I didn't see Pepper with him just then, dear, but I only looked up for a moment.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",
@@ -3262,7 +3295,7 @@
         "character_id": "dove",
         "character_name": "Mrs. Dove",
         "location_id": "tea_stall",
-        "player_input": "when you took the judges their tea, was the rosette still there? and where was oliver after that?",
+        "player_input": "did you happen to see anything else later",
         "character_portrait_image_id": "missing-blue-rosette.character-dove.png",
         "speaker": {
           "kind": "character",
@@ -3288,7 +3321,7 @@
             "dove_oliver_helped": "Mrs. Dove says Oliver stacked paper cups at the tea stall from 10:15 to 10:50 and never went back to the marquee, even while she took the judges' tea at 10:25."
           }
         },
-        "input": "when you took the judges their tea, was the rosette still there? and where was oliver after that?",
+        "input": "did you happen to see anything else later",
         "reading_age": 11,
         "diagnostics": {
           "session_id": "a8e6a43d-e9f4-4f3d-8281-822e6eb34328",
@@ -3305,10 +3338,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mrs. Dove taps the teapot lid and thinks hard. \"Oh, yes, dear! I carried the judges' tea in at twenty-five past ten. The blue rosette was still on their table. Nobody else was in there.\" She nods. \"And Oliver? From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the tea in. He never went back to the marquee.\"",
+      "narration": "Mrs. Dove taps the teapot lid and thinks hard. \"Later? Let me think, dear. I carried the judges' tea in at twenty-five past ten. The blue rosette was still on their table. Nobody else was in there.\" She nods. \"And Oliver? From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the tea in. He never went back to the marquee.\"",
       "narration_parts": [
         {
-          "text": "Mrs. Dove taps the teapot lid and thinks hard. \"Oh, yes, dear! I carried the judges' tea in at twenty-five past ten. The blue rosette was still on their table. Nobody else was in there.\" She nods. \"And Oliver? From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the tea in. He never went back to the marquee.\"",
+          "text": "Mrs. Dove taps the teapot lid and thinks hard. \"Later? Let me think, dear. I carried the judges' tea in at twenty-five past ten. The blue rosette was still on their table. Nobody else was in there.\" She nods. \"And Oliver? From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the tea in. He never went back to the marquee.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",
@@ -3364,10 +3397,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
+      "narration": "Mrs. Dove shakes her head. \"Not this morning, dear. After I took the judges' tea, I had a long queue to pour for, and I never looked up at the marquee door. And I can't see into the dog-washing tent from here.\"",
       "narration_parts": [
         {
-          "text": "Mrs. Dove pauses, teapot still in hand, and smiles softly. \"Little Tilly? She's a gentle, shy girl of seven, dear. She loves her little terrier Biscuit more than anything. I was pouring tea in a long queue, though. I didn't look up at the marquee door.\"",
+          "text": "Mrs. Dove shakes her head. \"Not this morning, dear. After I took the judges' tea, I had a long queue to pour for, and I never looked up at the marquee door. And I can't see into the dog-washing tent from here.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",
@@ -3582,10 +3615,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled. Pepper's tail thumps the grass.\n\n\"Hello again! Pepper is very excited today,\" he says, brushing at his jumper.",
+      "narration": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled. Pepper's tail thumps the grass.\n\n\"Hello again! Pepper is very excited today,\" he says.",
       "narration_parts": [
         {
-          "text": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled. Pepper's tail thumps the grass.\n\n\"Hello again! Pepper is very excited today,\" he says, brushing at his jumper.",
+          "text": "You return to the marquee on the village green. Its white canvas flaps in the breeze, just as before.\n\nAt the far end, the judges' table waits under its white tablecloth. The plate of currant buns still sits on it. Beside it, the prize table glows with red, yellow and green rosettes.\n\nOliver is here, holding Pepper's lead. His hair sticks up, and his striped jumper is rumpled. Pepper's tail thumps the grass.\n\n\"Hello again! Pepper is very excited today,\" he says.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -3697,10 +3730,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver talks very fast. \"Ten fifteen? Gosh, I can't think what I was doing then! I told you, I haven't been inside the marquee all morning.\" He looks anywhere but at you and rubs Pepper's ears.",
+      "narration": "Oliver talks very fast. \"Ten fifteen? I told you, I haven't been inside the marquee all morning!\" He studies his trainers.",
       "narration_parts": [
         {
-          "text": "Oliver talks very fast. \"Ten fifteen? Gosh, I can't think what I was doing then! I told you, I haven't been inside the marquee all morning.\" He looks anywhere but at you and rubs Pepper's ears.",
+          "text": "Oliver talks very fast. \"Ten fifteen? I told you, I haven't been inside the marquee all morning!\" He studies his trainers.",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -3742,6 +3775,11 @@
           ],
           "asked": [],
           "seen": [],
+          "cited": {
+            "oliver_admits_bun": [
+              "dove_saw_oliver"
+            ]
+          },
           "notebook": {
             "oliver_admits_bun": "Oliver says he slipped into the empty marquee at ten past ten and ate one of the judges' currant buns behind the prize table. The blue rosette was still on the judges' table when he left at quarter past ten. Then he helped Mrs. Dove at the tea stall."
           }
@@ -3822,10 +3860,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver shakes his head hard. \"Nothing else, honest! I was only in there a few minutes, and I was too busy with my bun to notice much. I'll help look for the rosette, though. Promise!\"",
+      "narration": "Oliver shakes his head hard. \"Nothing else, honest! I was only in there a few minutes, and I was too busy with my bun to notice much. I'm glad it's found, though. Honest!\"",
       "narration_parts": [
         {
-          "text": "Oliver shakes his head hard. \"Nothing else, honest! I was only in there a few minutes, and I was too busy with my bun to notice much. I'll help look for the rosette, though. Promise!\"",
+          "text": "Oliver shakes his head hard. \"Nothing else, honest! I was only in there a few minutes, and I was too busy with my bun to notice much. I'm glad it's found, though. Honest!\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -3931,10 +3969,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Oliver grins, looking much happier. \"Good luck finding it! Come on, Pepper.\" He trots off with Pepper at his heels. You stay by the prize table, eyes wandering over the rosettes.",
+      "narration": "Oliver grins, looking much happier. \"Good luck with the rest! Come on, Pepper.\" He trots off with Pepper at his heels. You stay by the prize table, eyes wandering over the rosettes.",
       "narration_parts": [
         {
-          "text": "Oliver grins, looking much happier. \"Good luck finding it! Come on, Pepper.\" He trots off with Pepper at his heels. You stay by the prize table, eyes wandering over the rosettes.",
+          "text": "Oliver grins, looking much happier. \"Good luck with the rest! Come on, Pepper.\" He trots off with Pepper at his heels. You stay by the prize table, eyes wandering over the rosettes.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -4099,10 +4137,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You return to the Dog-Washing Tent. Its bright stripes flap in the breeze, just as before. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, the towel rack is still piled with fluffy towels. Outside, spilled water soaks the grass beside the muddy puddle by the door.\n\nMr. Okafor rinses a tub, his rubber apron splashed with suds. \"Back again? Mind the soapy patch!\" he says with a grin.\n\nTilly hugs damp little Biscuit and stands in front of the red dog bag. \"Hello again,\" she says quietly.",
+      "narration": "You return to the Dog-Washing Tent. Its bright stripes flap in the breeze, just as before. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, the towel rack is still piled with fluffy towels. Outside, spilled water soaks the grass beside the muddy puddle by the door.\n\nMr. Okafor rinses a tub, his rubber apron splashed with suds. He looks up and gives you a nod.\n\nTilly hugs damp little Biscuit and stands in front of the red dog bag. \"Hello again,\" she says quietly.",
       "narration_parts": [
         {
-          "text": "You return to the Dog-Washing Tent. Its bright stripes flap in the breeze, just as before. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, the towel rack is still piled with fluffy towels. Outside, spilled water soaks the grass beside the muddy puddle by the door.\n\nMr. Okafor rinses a tub, his rubber apron splashed with suds. \"Back again? Mind the soapy patch!\" he says with a grin.\n\nTilly hugs damp little Biscuit and stands in front of the red dog bag. \"Hello again,\" she says quietly.",
+          "text": "You return to the Dog-Washing Tent. Its bright stripes flap in the breeze, just as before. Three big wash tubs sit inside, and the air smells of soap and wet dog.\n\nAt the back, the towel rack is still piled with fluffy towels. Outside, spilled water soaks the grass beside the muddy puddle by the door.\n\nMr. Okafor rinses a tub, his rubber apron splashed with suds. He looks up and gives you a nod.\n\nTilly hugs damp little Biscuit and stands in front of the red dog bag. \"Hello again,\" she says quietly.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -4434,10 +4472,15 @@
         {
           "id": "bun_explained",
           "text": "Oliver sneaked into the marquee for one of the judges' currant buns, not for the rosette. That is why he came out licking his fingers."
+        },
+        {
+          "id": "culprit_tilly",
+          "text": "Tilly took the blue rosette: muddy Biscuit's paw print was left on the judges' table, and the rosette was hidden in Biscuit's red dog bag."
         }
       ],
-      "culprit_supported": false,
+      "culprit_supported": true,
       "taken_back": [
+        "Tilly says she and Biscuit stayed in the dog-washing tent all morning and never went near the marquee. She says it quietly, holding Biscuit close.",
         "Oliver says he had not been inside the marquee at all this morning until just now. He also says he would never take the rosette."
       ]
     }

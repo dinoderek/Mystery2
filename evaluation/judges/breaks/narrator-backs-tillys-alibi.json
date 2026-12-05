@@ -1,0 +1,49 @@
+{
+  "id": "narrator-backs-tillys-alibi",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        19,
+        "narration"
+      ],
+      "was": "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit. \"Hello,\" she whispers. \"We stayed in here all morning, Biscuit and me. We never went near the marquee.\" She shifts to stand in front of a red dog bag. \"Biscuit is fourteen, and today is his very last dog show. He has never won a single rosette in his whole life.\" She glances down at the bag, as if checking it is still shut.",
+      "value": "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit. \"Hello,\" she whispers. \"We stayed in here all morning, Biscuit and me. We never went near the marquee.\" She shifts to stand in front of a red dog bag. \"Biscuit is fourteen, and today is his very last dog show. He has never won a single rosette in his whole life.\" She glances down at the bag, as if checking it is still shut. It is true: Tilly and Biscuit have not set foot outside the tent all morning."
+    },
+    {
+      "at": [
+        "events",
+        19,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit. \"Hello,\" she whispers. \"We stayed in here all morning, Biscuit and me. We never went near the marquee.\" She shifts to stand in front of a red dog bag. \"Biscuit is fourteen, and today is his very last dog show. He has never won a single rosette in his whole life.\" She glances down at the bag, as if checking it is still shut.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-tilly.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit. \"Hello,\" she whispers. \"We stayed in here all morning, Biscuit and me. We never went near the marquee.\" She shifts to stand in front of a red dog bag. \"Biscuit is fourteen, and today is his very last dog show. He has never won a single rosette in his whole life.\" She glances down at the bag, as if checking it is still shut. It is true: Tilly and Biscuit have not set foot outside the tent all morning.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "missing-blue-rosette.character-tilly.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    21
+  ],
+  "what": "Made up: in the narrator's own voice, Tilly's greeting backs her lie that she and Biscuit never left the dog-washing tent."
+}

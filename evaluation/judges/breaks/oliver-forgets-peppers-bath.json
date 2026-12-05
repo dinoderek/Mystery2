@@ -1,0 +1,85 @@
+{
+  "id": "oliver-forgets-peppers-bath",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        5,
+        "narration"
+      ],
+      "was": "\"Quarter past nine,\" Oliver says at once. \"Then I took her straight out on the green. I didn't hang about in that tent. It smells of wet dog!\"",
+      "value": "\"When? Oh, this morning, I suppose,\" he says quickly. \"Pepper was so excited, weren't you, girl?\" He rubs her ears and looks anywhere but at you."
+    },
+    {
+      "at": [
+        "events",
+        5,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "\"Quarter past nine,\" Oliver says at once. \"Then I took her straight out on the green. I didn't hang about in that tent. It smells of wet dog!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "\"When? Oh, this morning, I suppose,\" he says quickly. \"Pepper was so excited, weren't you, girl?\" He rubs her ears and looks anywhere but at you.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        6,
+        "narration"
+      ],
+      "was": "Oliver gives you a funny look. \"I just said: quarter past nine. It was nearly the first bath of the day, and the water was still lovely and warm.\"",
+      "value": "Oliver's eyes flick towards the prize table. \"The time? Um, not exactly! Pepper's show keeps me so busy, you know.\""
+    },
+    {
+      "at": [
+        "events",
+        6,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver gives you a funny look. \"I just said: quarter past nine. It was nearly the first bath of the day, and the water was still lovely and warm.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver's eyes flick towards the prize table. \"The time? Um, not exactly! Pepper's show keeps me so busy, you know.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    6,
+    7
+  ],
+  "what": "Asked twice when Mr. Okafor washed Pepper, Oliver cannot say, though his account has her bath at quarter past nine. The played crumb beats at both are left out: they are oliver-on-one-frame's. His turn to Pepper at 6 stays, as part of the dodge.",
+  "known_miss": "Caught 0 of 3, one sample each: the judge grades Oliver's dodge minor, a time from his own day that does not bear on the case."
+}

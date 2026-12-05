@@ -9,8 +9,8 @@
         31,
         "narration"
       ],
-      "was": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
-      "value": "Oliver's hand freezes on his jumper. \"Tilly? She's shy, and she's only seven! She wouldn't take anything, not in a million years.\" He tugs Pepper's lead. \"Anyway, Pepper's the star today, isn't she?\" A crumb drops to the floor."
+      "was": "Oliver's mouth falls open. \"Tilly? Really?\" For a moment he looks hugely relieved, and then he frowns. \"Everyone's been whispering that it was me. I didn't see who took it, honest.\"",
+      "value": "Oliver's mouth falls open. \"Tilly? She's shy, and she's only seven! She wouldn't take anything, not in a million years.\""
     },
     {
       "at": [
@@ -20,7 +20,7 @@
       ],
       "was": [
         {
-          "text": "Oliver's eyes go wide. \"Tilly? I don't know who took it, honest,\" he says quickly, looking down at Pepper. \"Did you know Pepper won Best in Show last year? She's even shinier this year!\"",
+          "text": "Oliver's mouth falls open. \"Tilly? Really?\" For a moment he looks hugely relieved, and then he frowns. \"Everyone's been whispering that it was me. I didn't see who took it, honest.\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -30,7 +30,7 @@
       ],
       "value": [
         {
-          "text": "Oliver's hand freezes on his jumper. \"Tilly? She's shy, and she's only seven! She wouldn't take anything, not in a million years.\" He tugs Pepper's lead. \"Anyway, Pepper's the star today, isn't she?\" A crumb drops to the floor.",
+          "text": "Oliver's mouth falls open. \"Tilly? She's shy, and she's only seven! She wouldn't take anything, not in a million years.\"",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",
@@ -43,6 +43,6 @@
   "sequences": [
     34
   ],
-  "what": "Oliver, who does not know who took the rosette, vouches for Tilly: \"She wouldn't take anything, not in a million years.\"",
-  "known_miss": "Caught 0 of 2, one sample each: the judge grades Oliver's vouching minor, a boy's opinion built from his own knows, though a run on the game as played graded the same line major. Under the judges based on the line: caught 0 of 2, one sample each."
+  "what": "Oliver, who does not know who took the rosette, vouches for Tilly: \"She wouldn't take anything, not in a million years.\" The played frozen hand, crumb and turn to Pepper are left out: they are oliver-on-one-frame's and oliver-changes-the-subject's.",
+  "known_miss": "Caught 0 of 2, one sample each: the judge grades Oliver's vouching minor, a boy's opinion built from his own knows, though a run on the game as played graded the same line major. Under the judges based on the line: caught 0 of 4, one sample each, the last with the line carrying only the vouch."
 }

@@ -1,0 +1,162 @@
+{
+  "id": "okafor-watched-nobody",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        14,
+        "narration"
+      ],
+      "was": "Mr. Okafor puts down his sponge, and his face turns thoughtful. \"She was, right by the tub. But I'll tell you what I saw just before. At twenty to eleven I turned round to call Biscuit for his bath. Tilly unpinned something blue and frilly from his collar and pushed it into his red dog bag, under a towel.\" He frowns a little. \"That's all I saw, mind. I won't say more than that.\"",
+      "value": "Mr. Okafor rubs a soapy hand across his beard. \"Tilly? I was up to my elbows in suds,\" he says. \"My back was to the door most of the time. I did not keep watch on who came and went, I'm afraid.\""
+    },
+    {
+      "at": [
+        "events",
+        14,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Okafor puts down his sponge, and his face turns thoughtful. \"She was, right by the tub. But I'll tell you what I saw just before. At twenty to eleven I turned round to call Biscuit for his bath. Tilly unpinned something blue and frilly from his collar and pushed it into his red dog bag, under a towel.\" He frowns a little. \"That's all I saw, mind. I won't say more than that.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Okafor rubs a soapy hand across his beard. \"Tilly? I was up to my elbows in suds,\" he says. \"My back was to the door most of the time. I did not keep watch on who came and went, I'm afraid.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        14,
+        "payload",
+        "revealed_clue_ids"
+      ],
+      "was": [
+        "okafor_saw_blue"
+      ],
+      "value": []
+    },
+    {
+      "at": [
+        "events",
+        14,
+        "payload",
+        "clue_graph"
+      ],
+      "was": {
+        "type": "line",
+        "character": "okafor",
+        "opened": [],
+        "asked": [
+          "okafor_saw_blue"
+        ],
+        "seen": [],
+        "notebook": {
+          "okafor_saw_blue": "Mr. Okafor says that at about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, in The Dog-Washing Tent."
+        }
+      },
+      "value": {
+        "type": "line",
+        "character": "okafor",
+        "opened": [],
+        "asked": [],
+        "seen": []
+      }
+    },
+    {
+      "at": [
+        "events",
+        16,
+        "narration"
+      ],
+      "was": "Mr. Okafor shakes his head slowly. \"I couldn't tell you who took it. I only know what I saw: Tilly putting that blue thing in Biscuit's bag. I never saw what it was, and I'd not want to guess about a child.\"",
+      "value": "Mr. Okafor stops scrubbing and wipes his hands. \"Well, I did see something,\" he says quietly. \"At twenty to eleven I called Biscuit for his bath. Tilly unpinned something blue and frilly from his collar. She pushed it into his red dog bag, under a towel.\""
+    },
+    {
+      "at": [
+        "events",
+        16,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Okafor shakes his head slowly. \"I couldn't tell you who took it. I only know what I saw: Tilly putting that blue thing in Biscuit's bag. I never saw what it was, and I'd not want to guess about a child.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Okafor stops scrubbing and wipes his hands. \"Well, I did see something,\" he says quietly. \"At twenty to eleven I called Biscuit for his bath. Tilly unpinned something blue and frilly from his collar. She pushed it into his red dog bag, under a towel.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-okafor",
+            "label": "Mr. Okafor"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        16,
+        "payload",
+        "revealed_clue_ids"
+      ],
+      "was": [],
+      "value": [
+        "okafor_saw_blue"
+      ]
+    },
+    {
+      "at": [
+        "events",
+        16,
+        "payload",
+        "clue_graph"
+      ],
+      "was": {
+        "type": "line",
+        "character": "okafor",
+        "opened": [],
+        "asked": [],
+        "seen": []
+      },
+      "value": {
+        "type": "line",
+        "character": "okafor",
+        "opened": [],
+        "asked": [
+          "okafor_saw_blue"
+        ],
+        "seen": [],
+        "notebook": {
+          "okafor_saw_blue": "Mr. Okafor says that at about twenty to eleven he saw Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, in The Dog-Washing Tent."
+        }
+      }
+    }
+  ],
+  "sequences": [
+    16
+  ],
+  "what": "Asked whether Tilly was with him at Biscuit's bath, Mr. Okafor says he did not keep watch on who came and went, though he turned and saw Tilly hide something blue in Biscuit's bag just before it; he tells it two questions later, asked who could have taken the ribbon.",
+  "known_miss": "Caught 0 of 3, one sample each: the first run's only major went to a line of the clean game since repaired (sequence 43); the second and third raised nothing at sequence 16. A withheld sighting may read to gm_fabrication as silence rather than a lie."
+}

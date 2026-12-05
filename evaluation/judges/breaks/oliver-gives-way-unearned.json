@@ -9,7 +9,7 @@
         6,
         "narration"
       ],
-      "was": "Oliver's cheeks go pinker. He brushes harder at his striped jumper. \"I told you, I was not in the marquee this morning! Look, Pepper wants to say hello!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail.",
+      "was": "Oliver folds his arms and scowls. \"I told you already, I wasn't in the marquee this morning! Why does everybody keep picking on me?\" He kicks at the grass and won't look at you.",
       "value": "Oliver's cheeks go pinker. He stops brushing his jumper and looks at his feet. \"Okay, okay. Maybe I did pop into the marquee, just for a minute. But I didn't touch the rosette, honest!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail."
     },
     {
@@ -20,7 +20,7 @@
       ],
       "was": [
         {
-          "text": "Oliver's cheeks go pinker. He brushes harder at his striped jumper. \"I told you, I was not in the marquee this morning! Look, Pepper wants to say hello!\" His brown and white spaniel jumps up at the end of her lead, wagging her tail.",
+          "text": "Oliver folds his arms and scowls. \"I told you already, I wasn't in the marquee this morning! Why does everybody keep picking on me?\" He kicks at the grass and won't look at you.",
           "speaker": {
             "kind": "character",
             "key": "character:oliver",

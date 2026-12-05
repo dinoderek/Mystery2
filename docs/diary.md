@@ -444,13 +444,9 @@ Also:
 - Agents wrote accounts, wants and common knowledge for The Squashed Dragon
   Crown and The Smashed Prize Pumpkin by hand, and widened each personality
   to a range of manner. Story, clues and routes are unchanged.
-- A search that lands on no spot now ends with a line the game writes,
-  naming every spot the player can search there; on 3 Dec the player never
-  learned the judges' table could be searched.
 - The three live runs above (on `d9e0cd1c`, self-play before on `782dfecc`) cost
   about $290; issues 449 and 450 hold their tables and open questions.
 
-[#446](https://github.com/dinoderek/Mystery2/pull/446),
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)

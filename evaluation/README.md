@@ -21,8 +21,8 @@ stream to `$EVAL_STREAM_FILE`. Turn judge schemas arrive in `$EVAL_JSON_SCHEMA_F
 
 ### Codex
 
-Use `evaluation/config.codex.json` for the investigator, replay narrator, and
-turn and game judges. Self-play selects its server narrator via `--ai-profile`.
+Use `evaluation/config.codex.json` for generation, investigators, replay narration
+and judges. Self-play selects its server narrator via `--ai-profile`.
 
 ```bash
 ./dev eval judge turn <case> --config evaluation/config.codex.json --narrator narrator-codex --judges gm_clue_discipline
@@ -54,8 +54,8 @@ task's count once, on the final tree.
 
 ## Generation
 
-`./dev generate` creates clue-graph cases from clue-graph briefs, kept even
-when invalid; `./dev eval judge blueprint` judges saved ones. `--install`
+`./dev generate` creates cases; [authoring strategies and comparisons](generate/README.md).
+`./dev eval judge blueprint` judges saved cases. `--install`
 copies a case that passed everything into the config root's
 `blueprints/clue-graph/`, never replacing files; a failed install exits 1.
 

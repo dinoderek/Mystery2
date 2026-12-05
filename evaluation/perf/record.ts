@@ -190,11 +190,14 @@ function subjectRows(result: Result, subject: number, versionOf: (id: string) =>
     judged(result.verdicts, null);
   } else {
     for (const round of rounds) {
-      calls.push(callRow(round.call, { subject, round: round.round }, "generator", null));
+      for (const call of round.calls ?? [round.call]) {
+        calls.push(callRow(call, { subject, round: round.round }, "generator", null));
+      }
       judged(round.verdicts, round.round);
     }
     // A round that broke before it was judged left only its generator call, after the judged rounds' in `production`.
-    production.slice(rounds.length).forEach((call, index) => calls.push(callRow(call, { subject, round: rounds.length + index }, "generator", null)));
+    const recorded = rounds.reduce((count, round) => count + (round.calls?.length ?? 1), 0);
+    production.slice(recorded).forEach((call, index) => calls.push(callRow(call, { subject, round: rounds.length + index }, "generator", null)));
   }
   return { calls, verdicts };
 }

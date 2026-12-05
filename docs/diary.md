@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Cooperating mystery authors](#cooperating-mystery-authors) | blueprints, evals |
 | 5 Dec | [A game's judges share its prompt](#a-games-judges-share-its-prompt) | judges, evals |
 | 5 Dec | [Codex for playtests and judges](#codex-for-playtests-and-judges) | evals |
 | 5 Dec | [The break libraries at three samples](#the-break-libraries-at-three-samples) | judges, evals |
@@ -49,6 +50,19 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Cooperating mystery authors
+
+*blueprints, evals*
+
+- **Problem:** Generation had one author and no controlled way to compare
+  another method while keeping the culprit, events and motive identical.
+- **Detected:** The operator requested cooperating authors, with the detective
+  remaining human and several available ways to solve the case.
+- **Solution:** An optional team separates character and route design, assembly
+  and independent editing; fixed truth is checked through every repair.
+- **Result:** Paired runs preserve both candidates, first-pass and final checks,
+  human-accessible evidence routes and every author/judge call.
 
 ### A game's judges share its prompt
 

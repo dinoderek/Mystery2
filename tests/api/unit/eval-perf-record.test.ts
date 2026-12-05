@@ -257,6 +257,21 @@ describe("a record built from a run folder", () => {
 });
 
 describe("call roles", () => {
+  it("keeps all cooperating authors in round zero without counting the assembler twice", () => {
+    const first = round(0, [check("clue_graph_valid", "fail")]);
+    const planner = modelCall("generator-agent", "opus", { duration_ms: 600 });
+    const editor = modelCall("generator-agent", "opus", { duration_ms: 700 });
+    first.calls = [planner, first.call, editor];
+    const fixed = round(1, [check("clue_graph_valid")]);
+    const value = result({ kind: "blueprint", id: "cooperative" }, fixed.verdicts, {
+      subject: { kind: "blueprint", id: "cooperative", path: fixed.path },
+      production: { calls: [...first.calls, fixed.call] },
+      rounds: [first, fixed],
+    });
+    const record = buildRecord({ result_version: RESULT_SCHEMA_VERSION, run: runInfo(), exit_code: 0, results: [value] }, "local");
+    expect(record.calls.map((call) => [call.round, call.duration_ms])).toEqual([[0, 600], [0, 1000], [0, 700], [1, 1001]]);
+  });
+
   it("names a turn's production call the narrator's, and a game's the narrator's on the server binding, else the investigator's", () => {
     const turn = result({ kind: "turn", id: "case-1" }, [judged("gm_fabrication", "pass", { call: modelCall("turn-judge", "sonnet") })], {
       production: { calls: [modelCall("narrator-claude", "haiku")] },

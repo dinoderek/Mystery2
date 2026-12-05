@@ -69,8 +69,8 @@ export function repairMessage(generationMessage: string, round: number, blueprin
 }
 
 /** The sum of the reported costs of a round's calls; null when none reported one. */
-export function roundCost(call: ModelCall, verdicts: readonly Verdict[]): number | null {
-  const costs = [call, ...verdicts.map((verdict) => verdict.call)]
+export function roundCost(call: ModelCall | readonly ModelCall[], verdicts: readonly Verdict[]): number | null {
+  const costs = [...(Array.isArray(call) ? call : [call as ModelCall]), ...verdicts.map((verdict) => verdict.call)]
     .map((each) => each?.cost_usd ?? null)
     .filter((cost): cost is number => cost !== null);
   return costs.length === 0 ? null : costs.reduce((sum, cost) => sum + cost, 0);
@@ -90,6 +90,7 @@ export function totalCost(costs: ReadonlyArray<number | null>): { total: number;
 
 function formatTotal(costs: ReadonlyArray<number | null>): string {
   const { total, unreported } = totalCost(costs);
+  if (costs.length === 0 || unreported === costs.length) return "not reported";
   return `$${total.toFixed(2)}${unreported > 0 ? ` (${unreported} round(s) not reported)` : ""}`;
 }
 
@@ -101,7 +102,8 @@ function formatTotal(costs: ReadonlyArray<number | null>): string {
 export function roundCosts(result: Result): Array<{ label: string; cost: number | null }> {
   const rounds = result.rounds ?? [];
   const costs = rounds.map((round) => ({ label: `round ${round.round}`, cost: round.cost_usd }));
-  const unjudged = (result.production?.calls ?? []).slice(rounds.length);
+  const recorded = rounds.reduce((count, round) => count + (round.calls?.length ?? 1), 0);
+  const unjudged = (result.production?.calls ?? []).slice(recorded);
   unjudged.forEach((call, index) => costs.push({ label: `round ${rounds.length + index} (broke)`, cost: call.cost_usd }));
   return costs;
 }
@@ -193,16 +195,18 @@ function writeRounds(subject: BlueprintSubject, rounds: Round[], runError: RunEr
  * and been judged without a run error.
  */
 export async function repairLoop(subject: BlueprintSubject, settings: RepairSettings, first: { blueprint: unknown; result: Result }): Promise<Result> {
-  const generation = subject.production?.[0];
+  const generation = subject.blueprintCall ?? subject.production?.[0];
   if (!generation) throw new Error("round 0 has no generation call to record");
+  const generationCalls = subject.production ?? [generation];
   const rounds: Round[] = [
     {
       round: 0,
       path: STORED_BLUEPRINT,
       call: generation,
+      ...(generationCalls.length > 1 ? { calls: [...generationCalls] } : {}),
       verdicts: first.result.verdicts,
       summary: summarize(first.result.verdicts),
-      cost_usd: roundCost(generation, first.result.verdicts),
+      cost_usd: roundCost(generationCalls, first.result.verdicts),
       timing: null,
     },
   ];

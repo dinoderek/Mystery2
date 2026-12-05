@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Three-layer blueprint generation](#three-layer-blueprint-generation) | blueprints, evals |
 | 5 Dec | [A game's judges share its prompt](#a-games-judges-share-its-prompt) | judges, evals |
 | 5 Dec | [Codex for playtests and judges](#codex-for-playtests-and-judges) | evals |
 | 5 Dec | [The break libraries at three samples](#the-break-libraries-at-three-samples) | judges, evals |
@@ -49,6 +50,20 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Three-layer blueprint generation
+
+*blueprints, evals*
+
+- **Problem:** The generator designed proof routes before evidence. One
+  rosette case put paw prints at the table while the dog stayed at the tent.
+- **Detected:** The operator proposed starting with the deed and its traces.
+  Truth agreement flagged the paw prints in the baseline comparison.
+- **Solution:** The prompt develops the mystery, the culprit's actions and
+  traces, and the people before writing the proof routes.
+- **Result:** The revised rosette passed soundness. Its prints fit the
+  timeline, but proved where the dog went and left its handler's alibi open.
+  Still open: how consistently the new order helps across fresh samples.
 
 ### A game's judges share its prompt
 

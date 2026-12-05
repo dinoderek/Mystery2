@@ -7,16 +7,16 @@ store ids.
 
 ## Generating a clue-graph case
 
-`./dev generate` writes `clue-graph/3` cases only, with the Claude agent in a
-workspace, from a brief (`packages/blueprint-generator/src/clue-graph-brief.ts`).
-Prompt: `packages/blueprint-generator/src/clue-graph-prompt.md`: a child's-game
-check, no age guidance or validator rule; workspace validator: the mechanical
-check (`evaluation/generator-harness/template/README.md`). `--repair <n>` runs
+`./dev generate` uses a Claude workspace to turn a brief into a
+`clue-graph/3` case (`packages/blueprint-generator/src/clue-graph-brief.ts`).
+The prompt develops the mystery, the culprit's actions and traces, then the
+cast before building proof routes (`packages/blueprint-generator/src/clue-graph-prompt.md`).
+The workspace runs the mechanical check (`evaluation/generator-harness/template/README.md`). `--repair <n>` runs
 up to `n` rounds while anything fails, two by default and five at most
 (`evaluation/generate/repair.ts`): the agent fixes the faults `repair.json`
 quotes as data, and the check and, with `--judge`, every judge reruns on the
-case alone. Round 0 is kept: it measures the prompt. `--install` copies a
-passing final case to `blueprints/clue-graph/`.
+case alone. Round 0 measures the prompt. `--install` copies passing cases to
+`blueprints/clue-graph/`.
 
 ## Generating images
 

@@ -162,7 +162,8 @@ function spotField(graph: ClueGraphCase, play: ClueGraphPlay, id: string, before
 
 /** The tells that come out with a statement, after what comes out before it (`before`). */
 function riders(graph: ClueGraphCase, play: ClueGraphPlay, id: string, before: string[] = []): Rider[] {
-  return ridersOf(graph, id, holds(play)).map((rider) => ({
+  const held = holds(play);
+  return ridersOf(graph, id, held).filter((rider) => !held(rider)).map((rider) => ({
     id: rider,
     does: text(graph, play, rider),
     ...spotField(graph, play, rider, [...before, id]),

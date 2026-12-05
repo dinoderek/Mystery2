@@ -111,6 +111,34 @@ describe("the clue-graph talk contract and mock", () => {
     ]);
   });
 
+  it("opens a secret on a named inference only when the line names all its clues, citing those held", () => {
+    const armed = buildGraphTalkContext(graph, replay(graph, [{ type: "search" }, ...atThorne, { type: "talk", character: "thorne" }]), "thorne", false);
+    const inference = {
+      match: "any" as const,
+      clues: [
+        {
+          inference: "The prints came after the wipe.",
+          from: {
+            match: "all" as const,
+            clues: [
+              { id: "clue_boot_prints", text: "Boot prints.", held: true },
+              { match: "any" as const, clues: [{ id: "clue_glass_outside", text: "Glass outside.", held: false }] },
+            ],
+          },
+        },
+      ],
+    };
+    const state = {
+      ...armed.state,
+      secrets: armed.state.secrets.map((secret) => ({ ...secret, physical: false, plainly_opens_on: { show: inference } })),
+    };
+    const context = { ...armed, state };
+    expect(parseGraphTalkOutput(mockGraphTalk(context, "Look: clue_boot_prints and clue_glass_outside!")).opened).toEqual(
+      state.secrets.map((secret) => ({ id: secret.id, by: ["clue_boot_prints"] })),
+    );
+    expect(parseGraphTalkOutput(mockGraphTalk(context, "Look: clue_boot_prints!")).opened).toEqual([]);
+  });
+
   it("opens a worded secret by its id, and a plain-question one on the truth, citing nothing", () => {
     const met = replay(graph, [...atThorne, { type: "talk", character: "thorne" }]);
     const context = buildGraphTalkContext(graph, met, "thorne", false);

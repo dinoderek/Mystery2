@@ -357,6 +357,15 @@ describe("a condition in play", () => {
     expect(next.held).toContain("react_toby_sweeping");
   });
 
+  it("never offers a tell already shown again as a rider", () => {
+    const graph = greenhouse();
+    graph.clues.react_toby_pocket = { ...graph.clues.react_toby_pocket, reached: { by: "seen", with: ["toby_alibi", "toby_no_key"] } } as ClueGraphCase["clues"][string];
+    const met = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }] as ClueGraphEvent[]);
+    expect(met.held).toContain("react_toby_pocket");
+    const noKey = talkState(graph, met, "toby").answers_if_asked.find((entry) => entry.id === "toby_no_key");
+    expect(noKey?.with.map((rider) => rider.id)).toEqual([]);
+  });
+
   it("brings a tell out with the statement that completes its seen condition", () => {
     const graph = greenhouse();
     graph.clues.react_toby_pocket = { ...graph.clues.react_toby_pocket, reached: { by: "seen", with: { all: ["toby_no_key", "toby_alibi"] } } } as ClueGraphCase["clues"][string];

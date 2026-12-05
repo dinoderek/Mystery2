@@ -211,15 +211,24 @@ function toMeet(graph: ClueGraphCase, condition: ClueGraphCondition, out: (id: s
 
 /**
  * What a secret brings out when it opens: what its `after` chain needs not
- * yet out, earliest first, then the secret itself.
+ * yet out, earliest first, then the secret itself. Each step is planned on
+ * what is out with the chain so far.
  */
 export function chainOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): string[] {
   const out: string[] = [];
-  const isOut = outIn(play);
+  const visiting = new Set<string>();
+  const wasOut = outIn(play);
+  const isOut = (clue: string) => wasOut(clue) || out.includes(clue);
   const visit = (clue: string) => {
-    if (out.includes(clue) || !notOut(play, clue)) return;
+    if (isOut(clue) || visiting.has(clue)) return;
+    visiting.add(clue);
     const after = gateOf(graph.clues[clue])?.after;
-    if (after !== undefined) for (const earlier of toMeet(graph, after, isOut)) visit(earlier);
+    if (after !== undefined)
+      for (;;) {
+        const next = toMeet(graph, after, isOut)[0];
+        if (next === undefined || visiting.has(next)) break;
+        visit(next);
+      }
     out.push(clue);
   };
   visit(id);
@@ -289,13 +298,13 @@ export function subjectTells(
   });
 }
 
-/** The first words a character has not yet said, a line's worth at most. */
+/** The first words a character has not yet said, a line's worth at most, then the tells now due (`dueTells`). */
 export function nextFirstWords(
   graph: ClueGraphCase,
   play: ClueGraphPlay,
   character: string,
 ): string[] {
-  return cluesOf(graph, character)
+  const first = cluesOf(graph, character)
     .filter((id) => {
       const clue = graph.clues[id];
       return (
@@ -306,6 +315,26 @@ export function nextFirstWords(
       );
     })
     .slice(0, FIRST_WORDS_PER_LINE);
+  return [...first, ...dueTells(graph, play, character)];
+}
+
+/**
+ * A character's tells seen with statements whose `with` holds on what is
+ * held, yet not shown: their statements came out on different lines, or
+ * together, so none brought them alone. They are shown on the next line.
+ */
+function dueTells(graph: ClueGraphCase, play: ClueGraphPlay, character: string): string[] {
+  const held = holds(play);
+  return cluesOf(graph, character).filter((id) => {
+    const clue = graph.clues[id];
+    return (
+      clue.kind === "tell" &&
+      clue.reached.by === "seen" &&
+      clue.reached.with !== undefined &&
+      !held(id) &&
+      conditionMet(graph, clue.reached.with, held)
+    );
+  });
 }
 
 /** Supported conclusions: those whose rule holds over live clues only. */
@@ -356,15 +385,19 @@ class Fold {
 
   private readonly notebook: NotebookLines;
 
+  /** What was held before the event: a statement's riders are judged on it, as the narrator was told them. */
+  private readonly before: (id: string) => boolean;
+
   constructor(graph: ClueGraphCase, play: ClueGraphPlay, notebook: NotebookLines = {}) {
     this.graph = graph;
     this.play = structuredClone(play);
     this.notebook = notebook;
+    this.before = holds(play);
   }
 
   give(ids: string[]) {
     for (const id of ids)
-      for (const clue of [id, ...ridersOf(this.graph, id, holds(this.play))]) {
+      for (const clue of [id, ...ridersOf(this.graph, id, this.before)]) {
         if (this.play.held.includes(clue)) continue;
         this.play.held.push(clue);
         this.revealed.push(clue);

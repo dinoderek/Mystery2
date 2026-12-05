@@ -36,16 +36,24 @@ export function conditionMet(
   return split.match === "all" ? split.parts.every(met) : split.parts.some(met);
 }
 
-/** Every clue a condition can rest on, through the conclusions it names. */
+/**
+ * Every clue a condition can rest on, through the conclusions it names. Each
+ * conclusion is followed once, so a ring of conclusions, which the validator
+ * reports, ends.
+ */
 export function conditionLeaves(
   graph: ClueGraphCase,
   condition: ClueGraphCondition,
   out = new Set<string>(),
+  followed = new Set<string>(),
 ): Set<string> {
   if (typeof condition !== "string")
-    conditionParts(condition).parts.forEach((part) => conditionLeaves(graph, part, out));
-  else if (has(graph.conclusions, condition)) conditionLeaves(graph, graph.conclusions[condition].rule, out);
-  else out.add(condition);
+    conditionParts(condition).parts.forEach((part) => conditionLeaves(graph, part, out, followed));
+  else if (!has(graph.conclusions, condition)) out.add(condition);
+  else if (!followed.has(condition)) {
+    followed.add(condition);
+    conditionLeaves(graph, graph.conclusions[condition].rule, out, followed);
+  }
   return out;
 }
 
@@ -97,8 +105,8 @@ export function gateOpens(graph: ClueGraphCase, gate: ClueGraphGate, holds: Hold
   const hint = gate.line?.hinted_by;
   if (hint !== undefined && holds(hint))
     return `line of questioning (hinted by ${hint})`;
-  if (!gate.use && !gate.line && gate.after !== undefined)
-    return `asked once ${conditionWords(graph, gate.after)} are out`;
+  if (!gate.use && !gate.line)
+    return gate.after === undefined ? "asked" : `asked once ${conditionWords(graph, gate.after)} are out`;
   return null;
 }
 

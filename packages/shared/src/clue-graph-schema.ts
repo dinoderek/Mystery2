@@ -84,12 +84,20 @@ function conditionList() {
 }
 
 export const ClueGraphConditionSchema: z.ZodType<ClueGraphCondition> = z.lazy(() =>
-  z.union([
-    id,
-    conditionList(),
-    z.object({ any: conditionList() }).strict(),
-    z.object({ all: conditionList() }).strict(),
-  ]),
+  z.union(
+    [
+      id,
+      conditionList(),
+      z.object({ any: conditionList() }).strict(),
+      z.object({ all: conditionList() }).strict(),
+    ],
+    {
+      errorMap: (issue, ctx) =>
+        issue.code === z.ZodIssueCode.invalid_union
+          ? { message: 'A condition is an ID, a list of conditions (any of them), {"any": [...]} or {"all": [...]}' }
+          : { message: ctx.defaultError },
+    },
+  ),
 );
 
 /**

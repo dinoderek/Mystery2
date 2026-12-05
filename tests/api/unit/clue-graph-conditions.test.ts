@@ -21,6 +21,7 @@ import {
 import { culpritRoutes } from "../../../packages/shared/src/clue-graph-story.ts";
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import { chainOf, replay, ridersOf, visibleSpots, type ClueGraphEvent } from "../../../packages/game-engine/src/clue-graph/play.ts";
+import { currentLeads } from "../../../packages/game-engine/src/clue-graph/leads.ts";
 import { talkState } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
 import { playerView } from "../../../evaluation/blueprint/player-view.ts";
 import { migrateBreakEntry, migrateCase, migrateGame } from "../../../scripts/migrate-clue-graph-4.mjs";
@@ -75,6 +76,14 @@ describe("a condition", () => {
 
   it.each([[[]], [{ all: [] }], [{ any: ["a"], all: ["b"] }], [{ some: ["a"] }], [""]])("rejects %j", (condition) => {
     expect(ClueGraphConditionSchema.safeParse(condition).success).toBe(false);
+  });
+
+  it("names the shapes it takes when one is malformed", () => {
+    const graph = greenhouse() as unknown as { clues: Record<string, { reached: { gate: Record<string, unknown> } }> };
+    graph.clues.toby_confession.reached.gate.after = { some: ["toby_not_mia"] };
+    expect(issues(graph)).toContain(
+      'clues.toby_confession.reached.gate.after: A condition is an ID, a list of conditions (any of them), {"any": [...]} or {"all": [...]}',
+    );
   });
 
   it("reads a list as any of its parts, and nests", () => {
@@ -228,9 +237,42 @@ describe("a named inference", () => {
       'clues.toby_drops_burglar.reached.gate.after: Clue "toby_drops_burglar" needs itself first: toby_drops_burglar → toby_drops_burglar',
     );
   });
+
+  it("reports a ring of conclusions an after names, rather than overflowing", () => {
+    const graph = greenhouse();
+    graph.conclusions.loop_a = { text: "One.", rule: "loop_b" };
+    graph.conclusions.loop_b = { text: "Two.", rule: "loop_a" };
+    const confession = graph.clues.toby_confession;
+    if (confession.kind !== "statement" || confession.reached.by !== "gated") throw new Error("toby_confession is gated");
+    confession.reached.gate.after = "loop_a";
+    expect(issues(graph)).toEqual(
+      expect.arrayContaining(['conclusions.loop_a.rule: Conclusion "loop_a" rests on itself: loop_a → loop_b → loop_a']),
+    );
+  });
 });
 
 describe("a condition in play", () => {
+  it("leads back to a character whose confession is only waiting to be asked", () => {
+    const graph = greenhouse();
+    expect(gateOpens(graph, { line: undefined, after: undefined, use: undefined } as never, () => false)).toBe("asked");
+    const play = replay(graph, [
+      { type: "move", location: "potting_shed" },
+      { type: "talk", character: "toby" },
+      { type: "line", character: "toby", asked: ["toby_no_key"], opened: ["toby_drops_burglar", "toby_not_mia"] },
+    ] as ClueGraphEvent[]);
+    expect(play.held).toEqual(expect.arrayContaining(["toby_no_key", "toby_drops_burglar", "toby_not_mia"]));
+    expect(currentLeads(graph, play).map((lead) => lead.key)).toContain("talk:toby");
+  });
+
+  it("brings out what a chain needs, planned on what the chain already brings", () => {
+    const graph = greenhouse();
+    const confession = graph.clues.toby_confession;
+    if (confession.kind !== "statement" || confession.reached.by !== "gated") throw new Error("toby_confession is gated");
+    confession.reached.gate.after = { all: ["toby_not_mia", ["toby_drops_burglar", "toby_blames_mia"]] };
+    const play = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }] as ClueGraphEvent[]);
+    expect(chainOf(graph, play, "toby_confession")).toEqual(["toby_blames_mia", "toby_not_mia", "toby_confession"]);
+  });
+
   it("shows a hidden spot once its condition holds", () => {
     const graph = greenhouse();
     graph.locations.greenhouse.spots[2].revealed_by = { all: ["hale_found_locked", "toby_alibi"] };
@@ -242,6 +284,24 @@ describe("a condition in play", () => {
       { type: "talk", character: "toby" },
     ] as ClueGraphEvent[]);
     expect(visibleSpots(graph, both, "greenhouse")).toContain("the toppled bench");
+  });
+
+  it("shows a tell whose statements came out together on the next line, as the narrator is told", () => {
+    const graph = greenhouse();
+    graph.clues.react_toby_sweeping = { ...graph.clues.react_toby_sweeping, reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } } } as ClueGraphCase["clues"][string];
+    expect(issues(graph)).toEqual([]);
+    const before = replay(graph, [{ type: "move", location: "potting_shed" }] as ClueGraphEvent[]);
+    const greeting = talkState(graph, before, "toby").says_first;
+    expect(greeting.flatMap((entry) => [entry.id, ...entry.with.map((rider) => rider.id)])).not.toContain("react_toby_sweeping");
+    const met = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }] as ClueGraphEvent[]);
+    expect(met.held).not.toContain("react_toby_sweeping");
+    expect(talkState(graph, met, "toby").says_first.map((entry) => entry.id)).toEqual(["react_toby_sweeping"]);
+    const next = replay(graph, [
+      { type: "move", location: "potting_shed" },
+      { type: "talk", character: "toby" },
+      { type: "line", character: "toby" },
+    ] as ClueGraphEvent[]);
+    expect(next.held).toContain("react_toby_sweeping");
   });
 
   it("brings a tell out with the statement that completes its seen condition", () => {

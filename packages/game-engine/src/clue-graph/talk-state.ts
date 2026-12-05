@@ -105,7 +105,7 @@ export interface HeldClue {
 
 export interface ClueGraphTalkState {
   character: string;
-  /** First words not yet said: this line's share. */
+  /** First words not yet said: this line's share, with any tell now due, worded as it is seen. */
   says_first: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
   answers_if_asked: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
   secrets: TalkSecret[];

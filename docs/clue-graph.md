@@ -24,16 +24,16 @@ inference written once, used by name (`"use": ["print_after_wipe",
 point.
 
 A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
-only), `with` their statements or when a `subject` comes up; `asked`, with
-nothing held, when the talk reaches it; or `gated`, when its `gate` opens:
+only), `with` their statements (or the line after) or when a `subject` comes
+up; `asked`, with nothing held, when the talk reaches it; or `gated`, when its
+`gate` opens:
 
-- `after`: the character's earlier clues that must be out first;
+- `after`: the character's earlier clues, out first;
 - `use`: clues shown to this character;
-- `line`: a line of questioning, with the tell that hints at it (`hinted_by`).
+- `line`: a line of questioning, hinted at by a tell (`hinted_by`).
 
 With `after` alone, it comes when asked once those are out (a confession).
-With `use` and `line`, either opens it. `physical: true` cannot be bluffed. A
-gated statement may `takes_back` earlier false ones. [In play](#in-play) a
+`use` or `line` opens it. `physical: true` cannot be bluffed. A gated statement may `takes_back` earlier false ones. [In play](#in-play) a
 gate shows what plainly opens a secret.
 
 ## The case file
@@ -43,7 +43,7 @@ removed fields and other formats are rejected by name. Facts, not narration, sta
 time, place and object. Beyond the schema:
 
 - A spot with `revealed_by` is hidden until it holds.
-- `personality` (a range of manner) and `wants` (`want`, `fear`)
+- `personality` (a range of manner) and `wants`
   direct the narrator.
 - `account`, required: their day in time order, each entry one of their
   clues, worded only by its `fact`, or `text`. Every true statement once,
@@ -87,7 +87,7 @@ Story checks, for authored cases:
 - a case outside its size.
 
 A statement taken back counts as held. Routes use the game's costs
-(`docs/game.md`).
+(`docs/game.md`); a last-turn talk gives only the greeting.
 
 ## Sizes
 
@@ -111,9 +111,10 @@ is false; such a route draws on it or its retraction.
 Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns without story checks. Each turn that counts saves its event in
 `payload.clue_graph`; all else derives from it.
 
-- **Talk** (`graph_talk`): the narrator gets `talkState` (secrets not out,
-  held clues) and [more](ai-runtime.md#what-each-role-sees). It reports what
-  it `answered`, and each secret `opened` with the held clues `cited` ([checked](ai-runtime.md#earned-not-free)); one
+- **Talk** (`graph_talk`): the narrator gets `talkState` and
+  [more](ai-runtime.md#what-each-role-sees). It reports what it `answered`,
+  and each secret `opened` with the held clues `cited`
+  ([checked](ai-runtime.md#earned-not-free)); one
   ahead of its `after` chain brings the chain out. A report refused or not
   offered fails the turn, unsaved; one already held, or a tell seen with what
   came out, is dropped; gibberish records nothing.
@@ -132,7 +133,7 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 
 A [conversation](game.md#the-accusation) `graph_judge` leads: one call a line,
 reading the case, notebook, conversation and turns left.
-It returns who is accused, the held clues cited, its move (`clarify`, `probe`,
+Each line returns and saves who is accused, the held clues cited, its move (`clarify`, `probe`,
 `doubt`, `rule`) and with `rule` a ruling (`proven`, `not_proven`, with the
 `hole` it names).
 

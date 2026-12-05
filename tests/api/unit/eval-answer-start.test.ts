@@ -57,15 +57,21 @@ function call(step: string, env: Record<string, string>, onAnswering?: () => voi
 }
 
 describe("showsAnswering", () => {
-  it("is false for the CLI's start event, and for a line that is not a JSON object", () => {
+  it("is false for the CLI's start event, another CLI's events, and a line that is not a JSON object", () => {
     expect(showsAnswering(INIT)).toBe(false);
+    expect(showsAnswering(JSON.stringify({ type: "system", subtype: "status" }))).toBe(false);
+    // Codex streams these before its model has read the prompt.
+    expect(showsAnswering(JSON.stringify({ type: "thread.started", thread_id: "t" }))).toBe(false);
+    expect(showsAnswering(JSON.stringify({ type: "turn.started" }))).toBe(false);
     expect(showsAnswering("not json")).toBe(false);
     expect(showsAnswering("3")).toBe(false);
   });
 
-  it("is true for any other event", () => {
+  it("is true for the Claude CLI's events that come once the model is answering", () => {
     expect(showsAnswering(THINKING)).toBe(true);
     expect(showsAnswering(JSON.stringify({ type: "assistant", message: {} }))).toBe(true);
+    expect(showsAnswering(JSON.stringify({ type: "stream_event", event: {} }))).toBe(true);
+    expect(showsAnswering(JSON.stringify({ type: "result", subtype: "success" }))).toBe(true);
   });
 
   it("reads only complete lines of a stream", () => {

@@ -47,7 +47,8 @@ A server replay carries no `lies`: the game keeps them from the browser.
 ## The verdict rule
 
 Every judge returns `findings[]`, each `minor` or `major`, and a `verdict`.
-**`resolveVerdict()` fails a dimension iff it has a `major` finding.** When the stated `verdict` disagrees, the findings win, recorded as
+**`resolveVerdict()` fails a dimension iff it has a `major` finding.** When
+the stated `verdict` disagrees, the findings win, recorded as
 `verdict_disagreement`. Both harnesses apply it.
 
 ## Adding a judge

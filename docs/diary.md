@@ -443,11 +443,17 @@ Also:
 - Agents wrote accounts, wants and common knowledge for The Squashed Dragon
   Crown and The Smashed Prize Pumpkin by hand, and widened each personality
   to a range of manner. Story, clues and routes are unchanged.
+- The three live runs above shared one commit, `d9e0cd1c`, cost about $290
+  of model calls and moved the weekly quota from 31% to 46%. Issues 449 and
+  450 hold their tables and the questions left for the operator: the
+  fabrication split, Mia's rota story, hidden spots narrated empty, the
+  chain rule in role-play grading, the train's gates, the closed-hole probes
+  after the judge's new guidance, and made-up lies left unreported.
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
 [#463](https://github.com/dinoderek/Mystery2/pull/463),
-[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#472](https://github.com/dinoderek/Mystery2/pull/472),
+[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

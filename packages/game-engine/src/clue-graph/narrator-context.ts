@@ -71,8 +71,9 @@ function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: strin
 
 /**
  * The talk context for one line, or for the greeting when `greeting` is set. A
- * greeting carries only what a greeting can hold: first words, the story so
- * far and what to keep back. Nothing is asked yet, so nothing can open. Their
+ * greeting carries only what a greeting can hold: first words and the story so
+ * far. Nothing is asked or shown yet, so nothing can open, and it is given no
+ * secrets and no held clues. Their
  * wants, account and the common knowledge come on every talk; how they look,
  * only when they are first met. `lore` is what the session already told that applies (`selectLore`).
  */
@@ -100,7 +101,7 @@ export function buildGraphTalkContext(
     location_id: person.location,
     location_name: graph.locations[person.location].name,
     greeting,
-    state: greeting ? { ...state, answers_if_asked: [], gates: [], shows_when: [] } : state,
+    state: greeting ? { ...state, answers_if_asked: [], secrets: [], shows_when: [], held: [] } : state,
     ...(lore.length > 0 ? { lore } : {}),
   };
 }

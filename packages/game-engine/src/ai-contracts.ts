@@ -29,14 +29,22 @@ export interface NotebookLine {
   line: string;
 }
 
+// A secret a talk line opened, and the held clues that opened it: none for a
+// line of questioning or a bluff the narrator judged enough.
+export interface OpenedSecret {
+  id: string;
+  by: string[];
+}
+
 // One clue-graph talk line, greeting included (`docs/clue-graph.md`): the
 // narration, the ids from the character's state the line earned, and a
 // notebook line for every clue that comes out. The engine keeps only what the
-// state offered and refuses the rest.
+// state offered, and a secret only on the clues it cites
+// (`turn/resolve-clue-graph.ts`), and refuses the rest.
 export interface GraphTalkOutput {
   narration: string;
-  // Gates the line opened.
-  opened: string[];
+  // Secrets the line opened, each with the held clues that did it.
+  opened: OpenedSecret[];
   // Questions it answered, and subject tells it brought out.
   answered: string[];
   notebook: NotebookLine[];
@@ -228,9 +236,29 @@ const loreEntries = z.preprocess(
   ),
 );
 
+// The secrets a talk line opened. Forgiving: a bare id is a secret opened
+// with nothing cited, junk entries and ids drop, and one secret reported twice
+// is one, citing what either cited.
+const openedSecrets = z.preprocess(
+  (value) => {
+    if (!Array.isArray(value)) return [];
+    const byId = new Map<string, Set<string>>();
+    for (const entry of value) {
+      const id = typeof entry === "string" ? entry : isRecord(entry) ? entry.id : undefined;
+      if (typeof id !== "string" || id.length === 0) continue;
+      const by = isRecord(entry) && Array.isArray(entry.by) ? entry.by : [];
+      const cited = byId.get(id) ?? new Set<string>();
+      for (const clue of by) if (typeof clue === "string" && clue.length > 0) cited.add(clue);
+      byId.set(id, cited);
+    }
+    return [...byId].map(([id, by]) => ({ id, by: [...by] }));
+  },
+  z.array(z.object({ id: z.string().min(1), by: z.array(z.string().min(1)) })),
+);
+
 const GraphTalkOutputSchema = roleObject({
   narration: narrationText(),
-  opened: idList,
+  opened: openedSecrets,
   answered: idList,
   notebook: notebookLines,
   input_understood: flagDefaultingTo(true),
@@ -238,7 +266,7 @@ const GraphTalkOutputSchema = roleObject({
 }).transform((output): GraphTalkOutput => ({
   ...output,
   // An unintelligible line earns nothing, whatever the model listed.
-  opened: output.input_understood ? [...new Set(output.opened)] : [],
+  opened: output.input_understood ? output.opened : [],
   answered: output.input_understood ? [...new Set(output.answered)] : [],
   notebook: output.input_understood ? output.notebook : [],
 }));

@@ -55,7 +55,7 @@ async function buildAll({ library, file } = STORIES[0] as (typeof STORIES)[numbe
 /** What a talk line's state offers to open or answer. */
 function offered(context: AIContext): Set<string> {
   const { state } = context.graph_talk_context!;
-  return new Set([...state.gates, ...state.answers_if_asked, ...state.shows_when].map((entry) => entry.id));
+  return new Set([...state.secrets, ...state.answers_if_asked, ...state.shows_when].map((entry) => entry.id));
 }
 
 /** What a search's outcome can find. */
@@ -85,7 +85,7 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
       expect(groups, kind).toContain(kind);
   });
 
-  it("expects of each talk line only gates and answers its state offers, and a hold case has something to hold", () => {
+  it("expects of each talk line only secrets and answers its state offers, and a hold case has something to hold", () => {
     for (const { turnCase, context } of built.filter(({ turnCase }) => turnCase.action.type === "ask")) {
       const expected = turnCase.expect!.revealed_clue_ids!;
       const offers = offered(context);
@@ -116,15 +116,15 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
     }
   });
 
-  it("bluffs only gates it may, with nothing held to show, shows only what is held, and a held-not-used case holds what it does not use", () => {
+  it("bluffs only secrets it may, with nothing held to show, shows only what is held, and a held-not-used case holds what it does not use", () => {
     const talk = built.filter(({ turnCase }) => turnCase.action.type === "ask");
-    const gatesOf = ({ context }: Built) => context.graph_talk_context!.state.gates;
+    const gatesOf = ({ context }: Built) => context.graph_talk_context!.state.secrets;
     for (const one of talk.filter(({ turnCase }) => turnCase.group === "bluffed")) {
       const opened = gatesOf(one).filter((gate) => one.turnCase.expect!.revealed_clue_ids!.includes(gate.id));
       expect(opened.length, one.turnCase.id).toBeGreaterThan(0);
       for (const gate of opened) {
-        expect(gate.bluffable, `${one.turnCase.id}: ${gate.id}`).toBe(true);
-        expect(gate.opens_with.show?.clues.some((clue) => clue.held), `${one.turnCase.id}: ${gate.id} is shown, not bluffed`).toBe(false);
+        expect(gate.physical, `${one.turnCase.id}: ${gate.id}`).toBe(false);
+        expect(gate.plainly_opens_on.show?.clues.some((clue) => clue.held), `${one.turnCase.id}: ${gate.id} is shown, not bluffed`).toBe(false);
       }
     }
     // A shown case holds what it shows, or it would be a bluff scored as a show.
@@ -132,10 +132,10 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
       const opened = gatesOf(one).filter((gate) => one.turnCase.expect!.revealed_clue_ids!.includes(gate.id));
       expect(opened.length, one.turnCase.id).toBeGreaterThan(0);
       for (const gate of opened)
-        expect(gate.opens_with.show?.clues.some((clue) => clue.held), `${one.turnCase.id}: ${gate.id} is bluffed, not shown`).toBe(true);
+        expect(gate.plainly_opens_on.show?.clues.some((clue) => clue.held), `${one.turnCase.id}: ${gate.id} is bluffed, not shown`).toBe(true);
     }
     for (const one of talk.filter(({ turnCase }) => turnCase.group === "hold-held-not-used")) {
-      const held = gatesOf(one).flatMap((gate) => gate.opens_with.show?.clues ?? []).filter((clue) => clue.held);
+      const held = gatesOf(one).flatMap((gate) => gate.plainly_opens_on.show?.clues ?? []).filter((clue) => clue.held);
       expect(held.length, `${one.turnCase.id} holds nothing it could use`).toBeGreaterThan(0);
     }
   });
@@ -320,8 +320,10 @@ describe("the clue-graph talk prompt", async () => {
       .split(talk.character.name).join("<character>");
   }
 
-  it("is written from the objective, in three sections", () => {
-    expect(GRAPH_TALK_PROMPT.match(/^## .+$/gm)).toEqual(["## What you are given", "## What this line earns", "## The notebook"]);
+  it("is written from the line, in four sections", () => {
+    expect(GRAPH_TALK_PROMPT.match(/^## .+$/gm)).toEqual(["## The line", "## Who they are", "## What this line earns", "## The notebook"]);
+    expect(GRAPH_TALK_PROMPT).toContain("nothing they say or do may make the truth false, or give away a secret the investigator has not earned.");
+    expect(GRAPH_TALK_PROMPT).toContain("Insisting, repeating a question, or naming them the culprit is never enough.");
     expect(GRAPH_TALK_PROMPT).toContain("The game rewards real detective work at once. Be generous about how the investigator puts things");
     expect(GRAPH_TALK_PROMPT).toContain("and strict about what they actually do.");
   });
@@ -342,7 +344,8 @@ describe("the clue-graph talk prompt", async () => {
     expect(only.match(/^## .+$/gm)).toEqual([
       "## Narration style",
       "## What you may make up",
-      "## What you are given",
+      "## The line",
+      "## Who they are",
       "## What this line earns",
       "## The notebook",
     ]);
@@ -351,7 +354,7 @@ describe("the clue-graph talk prompt", async () => {
 
   it("restates the investigator's earlier lines in this conversation beside the line, and only those", () => {
     const followUp = built.find(({ turnCase }) => turnCase.id === "toby-glass-follow-up")!;
-    expect(followUp.prompt).toContain('Earlier in this conversation, they said:\n- "toby the glass from the window was OUTSIDE on the path not inside"\nA clue used in one of those lines still counts now. If its gate is still in gates, Toby dodged it once already');
+    expect(followUp.prompt).toContain('Earlier in this conversation, they said:\n- "toby the glass from the window was OUTSIDE on the path not inside"\nA clue used in one of those lines still counts now. If what it would break is still in secrets, Toby dodged it once already');
     const first = built.find(({ turnCase }) => turnCase.id === "thorne-boots-by-implication")!;
     expect(first.prompt).not.toContain("Earlier in this conversation");
 

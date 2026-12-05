@@ -85,10 +85,18 @@
       "character": "thorne",
       "says_first": [],
       "answers_if_asked": [],
-      "gates": [
+      "secrets": [
         {
           "id": "clue_thorne_measured",
-          "opens_with": {
+          "says": "Mr. Thorne admits he climbed over on Friday at four to measure Bertha through the window, and that the boot prints are his. He says Bertha was perfectly whole.",
+          "with": [],
+          "takes_back": [
+            "Mr. Thorne says he has never set foot in the school garden."
+          ],
+          "hidden_because": [
+            "He is embarrassed to have spied on a children's pumpkin."
+          ],
+          "plainly_opens_on": {
             "show": {
               "match": "any",
               "clues": [
@@ -100,16 +108,15 @@
               ]
             }
           },
-          "bluffable": true,
-          "says": "Mr. Thorne admits he climbed over on Friday at four to measure Bertha through the window, and that the boot prints are his. He says Bertha was perfectly whole.",
-          "with": [],
-          "takes_back": [
-            "Mr. Thorne says he has never set foot in the school garden."
-          ]
+          "physical": false,
+          "brings_out": []
         },
         {
           "id": "thorne_ladder_thursday",
-          "opens_with": {
+          "says": "Mr. Thorne says he measured Bertha from his ladder on Thursday, and that 'Enjoy her while she lasts' meant his Goliath would beat her at the weigh-in.",
+          "with": [],
+          "takes_back": [],
+          "plainly_opens_on": {
             "show": {
               "match": "any",
               "clues": [
@@ -126,10 +133,8 @@
               ]
             }
           },
-          "bluffable": true,
-          "says": "Mr. Thorne says he measured Bertha from his ladder on Thursday, and that 'Enjoy her while she lasts' meant his Goliath would beat her at the weigh-in.",
-          "with": [],
-          "takes_back": []
+          "physical": false,
+          "brings_out": []
         }
       ],
       "shows_when": [],
@@ -144,13 +149,31 @@
         },
         {
           "says": "Mr. Thorne says he has never set foot in the school garden.",
-          "taken_back": false
+          "taken_back": false,
+          "lie_because": "He is embarrassed to have spied on a children's pumpkin."
         }
       ],
       "established": [
         "Mr. Thorne's ears turn red and he scuffs one huge boot on the grass."
       ],
-      "keeps_back": []
+      "held": [
+        {
+          "id": "thorne_alibi",
+          "line": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven."
+        },
+        {
+          "id": "clue_thorne_mia_cake",
+          "line": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten."
+        },
+        {
+          "id": "thorne_never_set_foot",
+          "line": "Mr. Thorne says he has never set foot in the school garden."
+        },
+        {
+          "id": "react_thorne_boot",
+          "line": "Mr. Thorne's ears turn red and he scuffs one huge boot on the grass."
+        }
+      ]
     }
   }
 }

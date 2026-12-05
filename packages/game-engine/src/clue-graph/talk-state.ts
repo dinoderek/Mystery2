@@ -4,13 +4,14 @@
 import type { ClueGraphCase, ClueGraphGate } from "../../../shared/src/clue-graph-schema.ts";
 import {
   askable,
-  availableGates,
+  chainOf,
   cluesOf,
   gateOf,
   holds,
   lineOf,
   nextFirstWords,
   ridersOf,
+  secretsOf,
   subjectTells,
   type ClueGraphPlay,
 } from "./play.ts";
@@ -28,30 +29,51 @@ export interface NamedSpot {
   location: string;
 }
 
-/** What opens an available gate. */
+/** What would plainly open a secret: its authored `use` clues and `line`. */
 export interface GateOpener {
-  /** Clues the player can show: `any` one of them, or `all`. */
+  /** Clues that would plainly do it, shown or their point made: `any` one of them, or `all`. */
   show?: {
     match: "any" | "all";
     clues: Array<{ id: string; text: string; held: boolean }>;
   };
-  /** The line of questioning, in words. */
+  /** A line of questioning, in words. */
   line?: string;
-  /** A gate with only `after`: it opens when asked plainly what happened. */
+  /** A gate with only `after`, whose chain is out: a plain question for the truth. */
   asked_plainly?: true;
 }
 
-export interface TalkGate {
+/** A clue a secret brings out ahead of it: an earlier one of its chain, not yet out. */
+export interface ChainEntry {
   id: string;
-  opens_with: GateOpener;
-  /** A believable bluff opens it, even without the clues held. */
-  bluffable: boolean;
+  says: string;
+  names_spot?: NamedSpot;
+  with: Rider[];
+}
+
+/** A secret not yet out: what it says, why it is kept, and what would plainly break it. */
+export interface TalkSecret {
+  id: string;
   says: string;
   names_spot?: NamedSpot;
   /** Tells shown with it. */
   with: Rider[];
   /** Earlier statements it takes back. */
   takes_back: string[];
+  /** Why they hide it: the reasons for the statements it takes back. */
+  hidden_because?: string[];
+  /** What would plainly break it: what is enough, not the only way. */
+  plainly_opens_on: GateOpener;
+  /** Only real evidence, a held clue cited, opens it: never a bluff or words alone. */
+  physical: boolean;
+  /** Earlier secrets it comes after, not yet out: they come out with it, first. */
+  brings_out: ChainEntry[];
+}
+
+/** A clue the investigator holds, as their notebook line. */
+export interface HeldClue {
+  id: string;
+  line: string;
+  taken_back?: true;
 }
 
 export interface ClueGraphTalkState {
@@ -59,15 +81,15 @@ export interface ClueGraphTalkState {
   /** First words not yet said: this line's share. */
   says_first: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
   answers_if_asked: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
-  gates: TalkGate[];
+  secrets: TalkSecret[];
   /** Tells shown when a subject comes up. */
   shows_when: Array<{ id: string; subject: string; does: string; names_spot?: NamedSpot }>;
-  /** The character's statements so far, in the order said, as their notebook lines read. */
-  story_so_far: Array<{ says: string; taken_back: boolean }>;
+  /** The character's statements so far, in the order said, as their notebook lines read. A lie still standing says why they tell it. */
+  story_so_far: Array<{ says: string; taken_back: boolean; lie_because?: string }>;
   /** What the character's tells have already shown. */
   established: string[];
-  /** Standing statements a gate not yet open would take back: hold to them. */
-  keeps_back: string[];
+  /** What the investigator holds, everyone's clues, as their notebook lines. */
+  held: HeldClue[];
 }
 
 /**
@@ -98,7 +120,7 @@ function riders(graph: ClueGraphCase, play: ClueGraphPlay, id: string): Rider[] 
   return ridersOf(graph, id).map((rider) => ({ id: rider, does: text(graph, play, rider), ...spotField(graph, rider) }));
 }
 
-function openerOf(graph: ClueGraphCase, play: ClueGraphPlay, gate: ClueGraphGate): GateOpener {
+function openerOf(graph: ClueGraphCase, play: ClueGraphPlay, gate: ClueGraphGate, chainOut: boolean): GateOpener {
   const held = holds(play);
   const opener: GateOpener = {};
   if (gate.use) {
@@ -110,7 +132,7 @@ function openerOf(graph: ClueGraphCase, play: ClueGraphPlay, gate: ClueGraphGate
     };
   }
   if (gate.line) opener.line = gate.line.text;
-  if (!gate.use && !gate.line) opener.asked_plainly = true;
+  if (!gate.use && !gate.line && chainOut) opener.asked_plainly = true;
   return opener;
 }
 
@@ -119,29 +141,42 @@ function takesBack(graph: ClueGraphCase, id: string): string[] {
   return clue.kind === "statement" ? (clue.takes_back ?? []) : [];
 }
 
-/**
- * The statements a withheld gate would take back that the character has said,
- * or says this line, and still stands by. Only first words and answers count:
- * never the text of a gated clue.
- */
-function keepsBack(
-  graph: ClueGraphCase,
-  play: ClueGraphPlay,
-  character: string,
-  available: Set<string>,
-): string[] {
-  const saying = new Set([...play.held, ...nextFirstWords(graph, play, character)]);
-  const out = new Set<string>();
-  for (const id of cluesOf(graph, character)) {
-    if (!gateOf(graph.clues[id]) || available.has(id)) continue;
-    if (play.held.includes(id) || play.retracted.includes(id)) continue;
-    for (const target of takesBack(graph, id)) {
-      const clue = graph.clues[target];
-      const plain = clue.kind === "statement" && clue.reached.by !== "gated";
-      if (plain && saying.has(target) && !play.retracted.includes(target)) out.add(target);
-    }
-  }
-  return [...out].map((id) => text(graph, play, id));
+/** The reasons for the lies a secret takes back: why it is kept. */
+function hiddenBecause(graph: ClueGraphCase, id: string): { hidden_because?: string[] } {
+  const reasons = takesBack(graph, id).flatMap((target) => {
+    const clue = graph.clues[target];
+    return clue.kind === "statement" && clue.why ? [clue.why] : [];
+  });
+  return reasons.length > 0 ? { hidden_because: reasons } : {};
+}
+
+function secretOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): TalkSecret {
+  const gate = gateOf(graph.clues[id])!;
+  const earlier = chainOf(graph, play, id).slice(0, -1);
+  return {
+    id,
+    says: text(graph, play, id),
+    ...spotField(graph, id),
+    with: riders(graph, play, id),
+    takes_back: takesBack(graph, id).map((target) => text(graph, play, target)),
+    ...hiddenBecause(graph, id),
+    plainly_opens_on: openerOf(graph, play, gate, earlier.length === 0),
+    physical: gate.physical === true,
+    brings_out: earlier.map((entry) => ({
+      id: entry,
+      says: text(graph, play, entry),
+      ...spotField(graph, entry),
+      with: riders(graph, play, entry),
+    })),
+  };
+}
+
+/** A statement said so far, and why they tell it while it is a lie that stands. */
+function saidEntry(graph: ClueGraphCase, play: ClueGraphPlay, id: string): ClueGraphTalkState["story_so_far"][number] {
+  const clue = graph.clues[id];
+  const takenBack = play.retracted.includes(id);
+  const lie = clue.kind === "statement" && !clue.truth && !takenBack && clue.why ? { lie_because: clue.why } : {};
+  return { says: text(graph, play, id), taken_back: takenBack, ...lie };
 }
 
 /** The whole talk input for one character on this line, besides personality and reading level. */
@@ -151,7 +186,6 @@ export function talkState(
   character: string,
 ): ClueGraphTalkState {
   const mine = new Set(cluesOf(graph, character));
-  const gates = availableGates(graph, play, character);
   const said = play.held.filter((id) => mine.has(id));
   return {
     character,
@@ -167,15 +201,7 @@ export function talkState(
       ...spotField(graph, id),
       with: riders(graph, play, id),
     })),
-    gates: gates.map(({ id, bluffable }) => ({
-      id,
-      opens_with: openerOf(graph, play, gateOf(graph.clues[id])!),
-      bluffable,
-      says: text(graph, play, id),
-      ...spotField(graph, id),
-      with: riders(graph, play, id),
-      takes_back: takesBack(graph, id).map((target) => text(graph, play, target)),
-    })),
+    secrets: secretsOf(graph, play, character).map((id) => secretOf(graph, play, id)),
     shows_when: subjectTells(graph, play, character).map((id) => {
       const clue = graph.clues[id];
       const subject = clue.kind === "tell" && clue.reached.by === "seen" ? clue.reached.subject : "";
@@ -183,10 +209,14 @@ export function talkState(
     }),
     story_so_far: said
       .filter((id) => graph.clues[id].kind === "statement")
-      .map((id) => ({ says: text(graph, play, id), taken_back: play.retracted.includes(id) })),
+      .map((id) => saidEntry(graph, play, id)),
     established: said
       .filter((id) => graph.clues[id].kind === "tell")
       .map((id) => text(graph, play, id)),
-    keeps_back: keepsBack(graph, play, character, new Set(gates.map((gate) => gate.id))),
+    held: play.held.map((id) => ({
+      id,
+      line: text(graph, play, id),
+      ...(play.retracted.includes(id) ? { taken_back: true as const } : {}),
+    })),
   };
 }

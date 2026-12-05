@@ -74,7 +74,7 @@ describe("talk AI output contracts", () => {
       opened: ["valid-id", "", 42, null, "valid-id"],
       answered: ["another-valid"],
     });
-    expect(result.opened).toEqual(["valid-id"]);
+    expect(result.opened).toEqual([{ id: "valid-id", by: [] }]);
     expect(result.answered).toEqual(["another-valid"]);
   });
 

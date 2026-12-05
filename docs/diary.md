@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Secrets that give way to enough](#secrets-that-give-way-to-enough) | narrator, evals |
 | 4 Dec | [One account per character, and questions that need nothing](#one-account-per-character-and-questions-that-need-nothing) | blueprints, judges, narrator, evals |
 | 4 Dec | [Judges that read the account](#judges-that-read-the-account) | blueprints, judges, evals |
 | 4 Dec | [The clock fair, remembered by its people](#the-clock-fair-remembered-by-its-people) | blueprints |
@@ -37,7 +38,29 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 3-4 Dec
+## 3-5 Dec
+
+### Secrets that give way to enough
+
+*narrator, evals*
+
+- **Problem:** A secret opened only on its authored key, after every earlier
+  secret it waited on. Shown the rosette and Mr. Okafor's sighting, Tilly held
+  out four times in the operator's 3 Dec game: her gate wanted the paw print
+  and the biscuit mud, so the narrator was told nothing could open.
+- **Detected:** The operator's 3 Dec playtest of The Missing Blue Rosette.
+- **Solution:** The narrator is given every secret not yet out, what would
+  plainly break it, and the player's notebook, and judges whether a line is
+  more than the character could hold out against; insisting never is. The
+  reply cites the held clues that did it. The engine accepts a secret only if
+  the character still holds it and its cited clues are held, or none is cited
+  and it is not physical; one opened ahead of its chain brings the chain out.
+  The talk prompt is rewritten around one line: nothing said may make the
+  truth false or give away an unearned secret.
+- **Result:** On the mock every case still plays to a win, and a confession
+  reached without its key wins the accusation, so some cases get easier, as
+  the operator agreed. Still open: how the live narrator gives way, which no
+  live run has measured yet.
 
 ### One account per character, and questions that need nothing
 

@@ -217,9 +217,10 @@ export function outputSays(turn: StoredTurn): Said {
   if (role === "graph_search" && "revealed_clue_id" in output) {
     return { revealed: output.revealed_clue_id ? [output.revealed_clue_id] : [], used: [], understood: output.input_understood, lines: linesOf(output.notebook) };
   }
-  // A talk reply lists the gates it opened and the questions it answered.
+  // A talk reply lists the secrets it opened and the questions it answered.
   if (role === "graph_talk" && "opened" in output) {
-    return { revealed: [...output.opened, ...output.answered], used: [], understood: output.input_understood, lines: linesOf(output.notebook) };
+    const opened = output.opened.map((secret) => secret.id);
+    return { revealed: [...opened, ...output.answered], used: [], understood: output.input_understood, lines: linesOf(output.notebook) };
   }
   throw new Error(`cannot grade ${action} with requested role ${role}`);
 }

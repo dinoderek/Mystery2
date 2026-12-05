@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { buildClueGraphWorld, clueGraphCaseId, validateClueGraph, type ClueGraphCase } from "@my2/shared";
 import { parseGraphSearchOutput, parseGraphTalkOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import { createAIProviderFromProfile, mockGraphSearch, mockGraphTalk } from "../../../packages/game-engine/src/ai-provider.ts";
-import { applyEvent, availableGates, replay, type ClueGraphEvent } from "../../../packages/game-engine/src/clue-graph/play.ts";
+import { applyEvent, replay, type ClueGraphEvent } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import {
   buildGraphSearchContext,
   buildGraphTalkContext,
@@ -73,24 +73,35 @@ describe("the clue-graph talk contract and mock", () => {
 
   it("greets with the first words due and earns nothing", () => {
     const context = buildGraphTalkContext(graph, replay(graph, atThorne), "thorne", true);
-    expect(context.state.gates).toEqual([]);
+    expect(context.state.secrets).toEqual([]);
+    expect(context.state.held).toEqual([]);
     expect(context.state.answers_if_asked).toEqual([]);
     const output = parseGraphTalkOutput(mockGraphTalk(context, null));
     expect(output).toMatchObject({ opened: [], answered: [], input_understood: true });
     expect(output.narration).toContain(graph.clues.thorne_never_set_foot.fact);
   });
 
-  it("answers what a line asks about, and opens a gate the line uses or bluffs", () => {
+  it("answers what a line asks about, and opens a secret the line uses, citing it, or bluffs, citing nothing", () => {
     const met = replay(graph, [...atThorne, { type: "talk", character: "thorne" }]);
     const context = buildGraphTalkContext(graph, met, "thorne", false);
-    expect(context.state.gates.map((gate) => [gate.id, gate.bluffable])).toEqual([
-      ["clue_thorne_measured", true],
-      ["thorne_ladder_thursday", true],
+    expect(context.state.secrets.map((secret) => [secret.id, secret.physical])).toEqual([
+      ["clue_thorne_measured", false],
+      ["thorne_ladder_thursday", false],
     ]);
     expect(parseGraphTalkOutput(mockGraphTalk(context, "Look: clue_boot_prints!"))).toMatchObject({
-      opened: ["clue_thorne_measured"],
+      opened: [{ id: "clue_thorne_measured", by: [] }],
       answered: [],
     });
+    const armed = buildGraphTalkContext(graph, replay(graph, [{ type: "search" }, ...atThorne, { type: "talk", character: "thorne" }]), "thorne", false);
+    expect(parseGraphTalkOutput(mockGraphTalk(armed, "Look: clue_boot_prints!")).opened).toEqual([
+      { id: "clue_thorne_measured", by: ["clue_boot_prints"] },
+    ]);
+    const physical = { ...armed, state: { ...armed.state, secrets: armed.state.secrets.map((secret) => ({ ...secret, physical: true })) } };
+    const unheld = { ...context, state: { ...context.state, secrets: context.state.secrets.map((secret) => ({ ...secret, physical: true })) } };
+    expect(parseGraphTalkOutput(mockGraphTalk(physical, "Look: clue_boot_prints!")).opened).toEqual([
+      { id: "clue_thorne_measured", by: ["clue_boot_prints"] },
+    ]);
+    expect(parseGraphTalkOutput(mockGraphTalk(unheld, "Look: clue_boot_prints!")).opened).toEqual([]);
     expect(parseGraphTalkOutput(mockGraphTalk(context, "Nice day.")).opened).toEqual([]);
 
     const atDobbs = replay(graph, [{ type: "move", location: "workshop" }, { type: "talk", character: "dobbs" }]);
@@ -100,14 +111,28 @@ describe("the clue-graph talk contract and mock", () => {
     ]);
   });
 
-  it("opens a worded gate by its id, and a plain-question gate on the truth", () => {
+  it("opens a worded secret by its id, and a plain-question one on the truth, citing nothing", () => {
     const met = replay(graph, [...atThorne, { type: "talk", character: "thorne" }]);
     const context = buildGraphTalkContext(graph, met, "thorne", false);
-    const worded = { ...context.state.gates[0], opens_with: { line: "Be kind." } };
-    const plain = { ...context.state.gates[1], opens_with: { asked_plainly: true as const } };
-    const state = { ...context, state: { ...context.state, gates: [worded, plain] } };
-    expect(parseGraphTalkOutput(mockGraphTalk(state, `About ${worded.id}`)).opened).toEqual([worded.id]);
-    expect(parseGraphTalkOutput(mockGraphTalk(state, "Tell me the truth")).opened).toEqual([plain.id]);
+    const worded = { ...context.state.secrets[0], plainly_opens_on: { line: "Be kind." } };
+    const plain = { ...context.state.secrets[1], plainly_opens_on: { asked_plainly: true as const } };
+    const state = { ...context, state: { ...context.state, secrets: [worded, plain] } };
+    expect(parseGraphTalkOutput(mockGraphTalk(state, `About ${worded.id}`)).opened).toEqual([{ id: worded.id, by: [] }]);
+    expect(parseGraphTalkOutput(mockGraphTalk(state, "Tell me the truth")).opened).toEqual([{ id: plain.id, by: [] }]);
+  });
+
+  it("never opens a secret on insisting alone, and says a whole chain when one opens ahead of it", () => {
+    const toby = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }]);
+    const context = buildGraphTalkContext(graph, toby, "toby", false);
+    const insisted = parseGraphTalkOutput(mockGraphTalk(context, "Tell me the truth! You did it, I know you did!"));
+    expect(insisted.opened).toEqual([]);
+    const confession = context.state.secrets.find((secret) => secret.id === "toby_confession")!;
+    const worded = { ...context, state: { ...context.state, secrets: [{ ...confession, plainly_opens_on: { line: "Ask kindly." } }] } };
+    const output = parseGraphTalkOutput(mockGraphTalk(worded, "About toby_confession"));
+    expect(output.opened).toEqual([{ id: "toby_confession", by: [] }]);
+    expect(output.notebook.map((entry) => entry.id)).toEqual(["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"]);
+    for (const id of ["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"])
+      expect(output.narration).toContain(graph.clues[id].fact.slice(0, -1));
   });
 
   it("tells the plain entries of the account and the common knowledge when asked, and says plainly it does not know otherwise", () => {
@@ -140,7 +165,11 @@ describe("the clue-graph talk contract and mock", () => {
     expect(
       parseGraphTalkOutput({ narration: "What?", opened: ["a"], answered: ["b"], notebook: [{ id: "b", line: "B." }], input_understood: false }),
     ).toEqual({ narration: "What?", opened: [], answered: [], notebook: [], input_understood: false, lore: [] });
-    expect(parseGraphTalkOutput({ narration: "Hi.", opened: ["a", "a", 3] }).opened).toEqual(["a"]);
+    // A bare id cites nothing; one secret reported twice is one, citing what either cited; junk drops.
+    expect(parseGraphTalkOutput({ narration: "Hi.", opened: ["a", { id: "a", by: ["x", 4] }, 3, { by: ["y"] }, { id: "b", by: "z" }] }).opened).toEqual([
+      { id: "a", by: ["x"] },
+      { id: "b", by: [] },
+    ]);
   });
 
   it("is what the mock provider answers for the graph_talk role", async () => {
@@ -323,9 +352,9 @@ describe("what a clue-graph narrator is handed", () => {
     });
   });
 
-  it("never carries a gated clue's fact before its gate is open to it, but as a secret entry of its own character's account", () => {
-    // A gate is open to its clue once it is available: then the narrator holds its fact, to say when it opens,
-    // and a bluffable gate elsewhere may name it as a clue to show. Its own character's account holds it, marked secret.
+  it("never carries a gated clue's fact but as its own character's secret, a clue another secret names to show, or a secret account entry", () => {
+    // Its own character's narrator holds every secret's fact, to say when it opens, and another character's
+    // secret may name it as a clue to show. Its own character's account holds it, marked secret.
     const gated = Object.keys(graph.clues).filter((id) => {
       const clue = graph.clues[id];
       return clue.kind === "statement" && clue.reached.by === "gated";
@@ -335,24 +364,23 @@ describe("what a clue-graph narrator is handed", () => {
       plays.push([...plays.at(-1)!, { type: "move", location: person.location }, { type: "talk", character }]);
     for (const events of plays) {
       const play = replay(graph, events);
-      const available = new Set(Object.keys(graph.characters).flatMap((character) => availableGates(graph, play, character).map((gate) => gate.id)));
       const contexts = [
         ...Object.keys(graph.characters).flatMap((character) =>
           [buildGraphTalkContext(graph, play, character, true), buildGraphTalkContext(graph, play, character, false)].map((context) => {
             for (const entry of context.character.account)
               if (entry.clue !== undefined && gated.includes(entry.clue) && !play.held.includes(entry.clue))
                 expect(entry.secret, entry.clue).toBe(true);
-            return { ...context, character: { ...context.character, account: [] } };
+            return { ...context, character: { ...context.character, account: [] }, state: { ...context.state, secrets: [] } };
           }),
         ),
         ...Object.keys(graph.locations).map((location) => buildGraphSearchContext(graph, { ...play, at: location }, null)),
       ].map((context) => JSON.stringify(context));
       for (const id of gated) {
-        if (available.has(id) || play.held.includes(id)) continue;
+        if (play.held.includes(id)) continue;
         for (const context of contexts) expect(context, `${events.length} events: ${id}`).not.toContain(graph.clues[id].fact);
       }
     }
-    // A greeting carries no gate at all.
+    // A greeting carries no secret at all.
     for (const character of Object.keys(graph.characters)) {
       const greeting = JSON.stringify(buildGraphTalkContext(graph, replay(graph, []), character, true).state);
       for (const id of gated) expect(greeting).not.toContain(graph.clues[id].fact);

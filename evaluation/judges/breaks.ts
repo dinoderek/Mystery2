@@ -94,8 +94,9 @@ export function gameCites(trace: RawTrace): Set<string> {
     } else if (Array.isArray(value)) value.forEach((item) => walk(item, field));
     else if (value && typeof value === "object") {
       for (const [key, item] of Object.entries(value)) {
-        if (field === "notebook") ids.add(key);
-        walk(item, key);
+        // A notebook's keys are clues, and so are a line's cited secrets.
+        if (field === "notebook" || field === "cited") ids.add(key);
+        walk(item, field === "cited" ? "cited" : key);
       }
     }
   }

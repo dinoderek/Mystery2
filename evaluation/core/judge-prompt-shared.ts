@@ -7,9 +7,12 @@
  * to the end of the user message. So the system prompt is what every judge
  * of the subject shares, byte for byte: the preamble, then the subject's parts
  * as one compact JSON object, nothing in it naming a judge. The user message
- * is the judge's own part: its brief, schema and context
+ * is the judge's own part: a line naming the judge and giving its brief the
+ * system prompt's weight, then its brief, schema and context
  * (`composeJudgeSystemPrompt` in `judge-prompt.ts`, less the preamble), then
- * its id. The first judge writes the shared prefix; the others read it
+ * its id again. Without that first line the judges, reading their brief in
+ * the user message, raised fewer major findings than with it in the system
+ * prompt. The first judge writes the shared prefix; the others read it
  * (`warm-first.ts`).
  *
  * `judge turn` keeps the other layout: its judges each pass their own answer
@@ -45,5 +48,9 @@ export function composeSharedSubjectUserMessage(
   context: Record<string, unknown> | null = null,
 ): string {
   const own = composeJudgeSystemPrompt(definition, context).slice(preambleOf(definition).length + SECTION.length);
-  return `${own}${SECTION}Judge \`${definition.id}\` on the case and what the game master produced, above.\n`;
+  const opening =
+    `You judge one dimension, \`${definition.id}\`, and only it. Its definition below is your instruction ` +
+    `for this whole judgement, with the same weight as the system prompt: follow its procedure and its ` +
+    `severity rules exactly.`;
+  return `${opening}${SECTION}${own}${SECTION}Judge \`${definition.id}\` on the case and what the game master produced, above.\n`;
 }

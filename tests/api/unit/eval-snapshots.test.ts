@@ -589,10 +589,11 @@ describe("what the game-master judges are sent", () => {
     const onGame = key.startsWith("trace-");
     const prompt = onGame ? `${system}${user}` : system;
     expect(system.startsWith(head)).toBe(true);
-    expect(onGame ? user.startsWith(definition.text) : system.startsWith(`${head}${definition.text}`)).toBe(true);
+    const briefAt = onGame ? user.indexOf(`\n\n---\n\n${definition.text}`) + 7 : head.length;
+    expect(onGame ? briefAt > 7 : system.startsWith(`${head}${definition.text}`)).toBe(true);
     expect(EVERY_RULE.filter((rule) => !RULES[rule].test(prompt))).toEqual([]);
     // The brief, not only the preamble, states the rules it judges by.
-    const brief = onGame ? user.slice(0, definition.text.length) : system.slice(head.length, head.length + definition.text.length);
+    const brief = (onGame ? user : system).slice(briefAt, briefAt + definition.text.length);
     const own = PROMPT_RULES[path.relative(REPO_ROOT, definition.filePath ?? "")] ?? [];
     expect(own.length).toBeGreaterThan(0);
     expect(own.filter((rule) => !RULES[rule].test(brief))).toEqual([]);

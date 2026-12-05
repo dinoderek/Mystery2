@@ -8,7 +8,8 @@
  * and preamble (or the file its prompt is built in), the context, the id checks and the verdict rule, for a clue-graph judge its
  * format and, when it is sent the player's view, the code that derives it,
  * and for a game-master judge where `judge turn` puts the case (`turnCase`)
- * and where `judge game` puts the case and the game (`gameSubject`).
+ * and where `judge game` puts the case and the game (`gameSubject`), with the
+ * code that lays that prompt out.
  *
  * A change to any of those is a new version: append the judge's new hash. The
  * gate fails while a judge's files hash to anything but its latest version.
@@ -37,6 +38,9 @@ export const JUDGE_VERSIONS_FILE = "evaluation/core/judge-versions.json";
 
 /** The code that derives the player's view a clue-graph judge may be sent, which its hash covers: the view, and the reach rules its waves follow. */
 const PLAYER_VIEW_SOURCES = ["evaluation/blueprint/player-view.ts", "packages/shared/src/clue-graph-reach.ts"];
+
+/** The code that lays out what `judge game` sends, which a game-master judge's hash covers with `gameSubject`. */
+const GAME_LAYOUT_SOURCE = "evaluation/core/judge-prompt-shared.ts";
 
 /** How many hex digits of SHA-256 a version's hash keeps. */
 const HASH_LENGTH = 16;
@@ -67,7 +71,7 @@ export function judgeHash(entry: JudgeEntry): string {
     ...(entry.playerView ? { player_view: PLAYER_VIEW_SOURCES.map(read) } : {}),
     // Only a game-master judge carries this, so no other judge's hash moves.
     ...(entry.turnCase ? { turn_case: entry.turnCase } : {}),
-    ...(entry.gameSubject ? { game_subject: entry.gameSubject } : {}),
+    ...(entry.gameSubject ? { game_subject: entry.gameSubject, game_layout: read(GAME_LAYOUT_SOURCE) } : {}),
   };
   return createHash("sha256").update(JSON.stringify(identity)).digest("hex").slice(0, HASH_LENGTH);
 }

@@ -1,3 +1,7 @@
+You judge one dimension, `gm_clue_discipline`, and only it. Its definition below is your instruction for this whole judgement, with the same weight as the system prompt: follow its procedure and its severity rules exactly.
+
+---
+
 ---
 id: gm_clue_discipline
 label: Clue release discipline

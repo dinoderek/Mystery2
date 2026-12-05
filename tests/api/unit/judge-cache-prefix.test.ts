@@ -51,8 +51,9 @@ describe("the prompt cache the game judges share", () => {
       expect(system).not.toContain(id);
       const definition = await loadJudge(id);
       const { userMessage } = built.get(id)!;
-      expect(userMessage.startsWith(definition.text)).toBe(true);
-      expect(userMessage).toContain(id);
+      // It opens by naming the judge, then gives its brief.
+      expect(userMessage.startsWith(`You judge one dimension, \`${id}\``)).toBe(true);
+      expect(userMessage).toContain(`\n\n---\n\n${definition.text}`);
     }
   });
 

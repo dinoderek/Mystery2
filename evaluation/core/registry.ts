@@ -103,7 +103,7 @@ export interface JudgeEntry {
    * `system_prompt`, after the preamble and before nothing judge-specific, so
    * the judges of one game share a cached prefix; the judge's brief, schema
    * and id follow in the user message (`evaluation/trace/judge-game.ts`). Its
-   * version's hash covers it.
+   * version's hash covers it and `evaluation/core/judge-prompt-shared.ts`.
    */
   gameSubject?: "system_prompt";
 }

@@ -25,7 +25,7 @@ inference written once, used by name (`"use": ["print_after_wipe",
 point.
 
 A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
-only), `with` their statements (or a line later, if apart) or when a
+only), `with` their statements (or a line later, if together) or when a
 `subject` comes up; `asked`, with nothing held, when the talk reaches it; or
 `gated`, when its `gate` opens:
 

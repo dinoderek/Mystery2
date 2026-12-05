@@ -107,7 +107,7 @@ export interface ClueGraphTalkState {
   character: string;
   /** First words not yet said: this line's share. */
   says_first: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
-  /** Tells shown this line whatever is said: their statements came out, but not one alone (`dueTells`). */
+  /** Tells shown this line whatever is said: their statements came out together on one line (`dueTells`). */
   shows_now: Array<{ id: string; does: string; names_spot?: NamedSpot }>;
   answers_if_asked: Array<{ id: string; says: string; names_spot?: NamedSpot; with: Rider[] }>;
   secrets: TalkSecret[];

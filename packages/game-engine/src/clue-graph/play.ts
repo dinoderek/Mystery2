@@ -334,8 +334,8 @@ export function nextFirstWords(
 
 /**
  * A character's tells seen with statements whose `with` holds on what is
- * held, yet not shown: their statements came out on different lines, or
- * together, so none brought them alone. They are shown on the next line.
+ * held, yet not shown: their statements came out together on one line, so
+ * none completed the `with` alone. They are shown on the next line.
  */
 function dueTells(graph: ClueGraphCase, play: ClueGraphPlay, character: string): string[] {
   const held = holds(play);

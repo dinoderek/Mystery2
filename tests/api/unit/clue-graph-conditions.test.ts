@@ -6,7 +6,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
+  conditionLeaves,
   conditionMet,
+  conditionNeeds,
   conditionWords,
   gateOpens,
   reachClues,
@@ -236,6 +238,16 @@ describe("a named inference", () => {
     expect(issues(own)).toContain(
       'clues.toby_drops_burglar.reached.gate.after: Clue "toby_drops_burglar" needs itself first: toby_drops_burglar → toby_drops_burglar',
     );
+  });
+
+  it("reads a ring of conclusions in a schema-checked draft as never holding, rather than overflowing", () => {
+    const graph = greenhouse();
+    graph.conclusions.ring_a = { text: "One.", rule: "ring_b" };
+    graph.conclusions.ring_b = { text: "Two.", rule: ["ring_a", "toby_alibi"] };
+    expect(conditionMet(graph, "ring_a", () => false)).toBe(false);
+    expect(conditionMet(graph, "ring_a", (id) => id === "toby_alibi")).toBe(true);
+    expect([...conditionNeeds(graph, "ring_a")]).toEqual([]);
+    expect([...conditionLeaves(graph, "ring_a")]).toEqual(["toby_alibi"]);
   });
 
   it("reports a ring of conclusions an after names, rather than overflowing", () => {

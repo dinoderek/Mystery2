@@ -26,13 +26,16 @@ export function conditionMet(
   graph: ClueGraphCase,
   condition: ClueGraphCondition,
   holds: Holds,
+  followed: ReadonlySet<string> = new Set(),
 ): boolean {
-  if (typeof condition === "string")
-    return has(graph.conclusions, condition)
-      ? conditionMet(graph, graph.conclusions[condition].rule, holds)
-      : holds(condition);
+  if (typeof condition === "string") {
+    if (!has(graph.conclusions, condition)) return holds(condition);
+    // A ring of conclusions, which the validator reports, never holds.
+    if (followed.has(condition)) return false;
+    return conditionMet(graph, graph.conclusions[condition].rule, holds, new Set(followed).add(condition));
+  }
   const split = conditionParts(condition);
-  const met = (part: ClueGraphCondition) => conditionMet(graph, part, holds);
+  const met = (part: ClueGraphCondition) => conditionMet(graph, part, holds, followed);
   return split.match === "all" ? split.parts.every(met) : split.parts.some(met);
 }
 
@@ -58,13 +61,18 @@ export function conditionLeaves(
 }
 
 /** The clues every way of meeting a condition holds, through the conclusions it names. */
-export function conditionNeeds(graph: ClueGraphCase, condition: ClueGraphCondition): Set<string> {
-  if (typeof condition === "string")
-    return has(graph.conclusions, condition)
-      ? conditionNeeds(graph, graph.conclusions[condition].rule)
-      : new Set([condition]);
+export function conditionNeeds(
+  graph: ClueGraphCase,
+  condition: ClueGraphCondition,
+  followed: ReadonlySet<string> = new Set(),
+): Set<string> {
+  if (typeof condition === "string") {
+    if (!has(graph.conclusions, condition)) return new Set([condition]);
+    if (followed.has(condition)) return new Set();
+    return conditionNeeds(graph, graph.conclusions[condition].rule, new Set(followed).add(condition));
+  }
   const split = conditionParts(condition);
-  const each = split.parts.map((part) => conditionNeeds(graph, part));
+  const each = split.parts.map((part) => conditionNeeds(graph, part, followed));
   if (split.match === "all") return new Set(each.flatMap((set) => [...set]));
   return each.reduce((left, right) => new Set([...left].filter((id) => right.has(id))));
 }

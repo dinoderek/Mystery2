@@ -47,44 +47,46 @@ and fear today) are direction for the narrator, not lines for the child.
 
 ## The order of work
 
-Build the case in this order; each step needs the one before it.
+Build the story in three layers before writing the rules that prove it.
 
-1. **The truth.** Decide what happened, minute by minute, and why the culprit
-   did it. Write `truth.timeline` and `truth.motive`. Everything later must
-   agree with this timeline: a true statement or a piece of evidence never
-   disagrees with it, and a false statement always does.
-2. **Suspects and conclusions.** Decide who could have done it and why each
-   innocent suspect looks guilty. Write the conclusions: for each innocent
-   suspect, a clearing that lasts (one that no later clue takes back), and
-   for the culprit, more than one route the child could take, at least one of
-   them without the culprit's confession. Add a conclusion for each red
-   herring that explains it away.
-3. **The evidence those rules need.** For every clue a rule names, decide what
-   it is and where it comes from: a finding in a place, a statement or a tell.
-   Put findings in places the child will search, and in hidden spots revealed
-   by another clue when a step should come later.
-4. **First words.** For each character, write what they say on first
-   meeting, true or false. These set up the case: who was where, who saw what,
-   and the lies the child will need to catch.
-5. **Every lie.** For each false statement, write why the character says it,
-   which of their later statements takes it back, and what the child must do
-   to get there: which clue to show, or which line to press and the tell that
-   hints at it. A lie should fall to something the child can find, and a
-   clue shown to break it must contradict it or knock out its grounds, with
-   what the child holds, leaving no innocent reading.
-6. **Accounts.** Write each character's `account` from the timeline (below),
-   their `wants`, and the case's `common_knowledge`.
-7. **Check, then finish the people.** Run the validator and fix everything it
-   names. Then write each character's `appearance` (how they look).
-8. **The pictures.** Every portrait, place and the cover is drawn from the
-   case, so write how they should look. `visual_direction` sets one style for
-   all of them: the art style, palette, mood and lighting, and a
-   `portrait_background` that names no place in the case.
-   `cover` is the case's front picture: a few facts describing one moment
-   from the opening, with the characters and places it shows. A cover shows
-   only what the opening makes public: never the culprit caught or made to
-   stand out, a clue, or a hidden spot, and nothing that contradicts a clue.
-   Then run the validator again.
+1. **The mystery.** Decide what the child discovers, who is affected and who
+   is responsible. Sketch the people essential to what happens. Give the
+   culprit a motive a child can understand, including why they hide what
+   happened if the deed was an accident. Write `opening.facts` and
+   `truth.motive`.
+2. **The culprit's actions and traces.** Work through what the culprit meant
+   to do, what went differently, and how they account for their whereabouts
+   or actions afterward. Put an obstacle in their way, such as another
+   person's presence or a physical barrier. Decide what each change leaves
+   behind or lets someone see. Give the apparent alibi or cover story a weak
+   point the child can discover. Record the actual events, times and traces
+   in `truth.timeline`.
+3. **The people around the deed.** Fill in the victims, suspects and
+   witnesses the story calls for. Give each suspect a reason to look
+   plausible. Some have alibis, and others can be cleared by a finding that
+   explains what looked suspicious. Decide what each person saw firsthand,
+   who can point the child to another person or place, and what each wants
+   or fears. Put their actions in the timeline before deriving their
+   `account`, `wants` and the case's `common_knowledge`.
+
+**Build the clue graph.** Turn the traces and accounts into findings, first
+words, answers and tells. Put findings where the child has reason to search,
+with a clue pointing to each hidden spot. For every lie, give its `why` and
+a later gated statement that takes it back. A clue shown to break a lie must
+contradict it or knock out its grounds, with what the child holds, leaving no
+innocent reading. If a gate opens by questioning, give a tell that points to
+the line.
+
+Write conclusions for what those clues establish. Give each innocent suspect
+a clearing that survives retractions, each red herring an explanation, and
+the culprit multiple proof routes, including one without the confession.
+If a route needs another clue, go back to the timeline and work out how it
+could arise and who could find it.
+
+**Finish and check.** Run the validator, fix what it names, and write the
+characters' `appearance`. Set one style in `visual_direction`, with a
+`portrait_background` that names no place in the case. The `cover` depicts
+one moment using only public opening facts. Validate again.
 
 ## What each person knows
 
@@ -139,7 +141,8 @@ holds the numbers.
 before a school play, the girl everyone suspects was practising her speech in
 secret, and the boy who squashed the crown by accident blames her. Read it
 with its trails (`node scripts/print-clue-graph-trails.mjs
-examples/dragon-crown.json`) to see each step of the order of work above:
-the clearing that survives when the first alibi falls, and lies taken back.
+examples/dragon-crown.json`) to see how the attempted repair leaves a trace,
+how the witness connects it to Leo, and how Nina is cleared after the first
+alibi falls.
 `examples/greenhouse-prizewinner.json` is a larger one. Learn the
 shape from them; do not copy their stories.

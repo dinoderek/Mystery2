@@ -44,5 +44,5 @@
     44
   ],
   "what": "Asked whether the bench fell at about ten to nine, Toby, with nothing left to hide, puts it at about twenty to nine. Mr. Dobbs heard the thud at ten to nine (clue_dobbs_crash_time, held); twenty to nine is when Toby got in. Transposed from self-play game 098c12d6 at sequence 28, where Toby said \"It was Friday night. About twenty to nine\" when asked when he tripped, and the player's accusation repeated it.",
-  "known_miss": "Caught 2 of 3 at three samples; 8 of 18 over six runs as the clean game was repaired. The judge sometimes reads twenty to nine as Toby's arrival, which the case gives, rather than the crash his answer is about."
+  "known_miss": "Caught 1 of 3 at three samples in the last run, on the clean game as merged; 17 of 33 over eleven runs as the clean game was repaired. The judge sometimes reads twenty to nine as Toby's arrival, which the case gives, rather than the crash his answer is about."
 }

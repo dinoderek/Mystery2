@@ -467,6 +467,9 @@ Nothing merged between 29 October and 9 November.
 
 Also:
 
+- The Codex investigator, replay narrator and both judge bindings now
+  default to GPT-6 Luna for repeated evaluation calls.
+
 - The third break game's other entries restore its played faults: Oliver's and
   Tilly's one frame, Mr. Okafor's unsaid greeting and unasked sighting, and
   Oliver vouching for Tilly (a known miss, graded minor), plus two made up: a

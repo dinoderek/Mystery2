@@ -377,7 +377,7 @@ describe("what a clue-graph narrator is handed", () => {
             // A gated clue another secret names to show is the one other place its fact may be.
             const secrets = context.state.secrets.map((secret) => {
               const { show } = secret.plainly_opens_on;
-              const shown = show ? { show: { ...show, clues: show.clues.map((clue) => (gated.includes(clue.id) ? { ...clue, text: "" } : clue)) } } : {};
+              const shown = show ? { show: { ...show, clues: show.clues.map((clue) => ("id" in clue && gated.includes(clue.id) ? { ...clue, text: "" } : clue)) } } : {};
               return { ...secret, says: "", brings_out: [], takes_back: [], plainly_opens_on: { ...secret.plainly_opens_on, ...shown } };
             });
             return { ...context, character: { ...context.character, account: [] }, state: { ...context.state, secrets } };

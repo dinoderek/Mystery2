@@ -27,7 +27,7 @@ afterEach(async () => {
   await Promise.all(tmpDirs.splice(0).map((dir) => fs.rm(dir, { recursive: true, force: true })));
 });
 
-const MESSAGE = { dimension_id: "cg_soundness", context: {}, case: { format: "clue-graph/3" } };
+const MESSAGE = { dimension_id: "cg_soundness", context: {}, case: { format: "clue-graph/4" } };
 
 async function runWrapper(
   message: Record<string, unknown> = MESSAGE,
@@ -75,7 +75,7 @@ describe("the blueprint judge wrapper", () => {
   });
 
   it("gives a clue-graph judge the case, the player's view, and the clue-graph instructions and preamble", async () => {
-    const message = { dimension_id: "cg_step_sense", context: {}, case: { format: "clue-graph/3" }, player_view: { waves: [] } };
+    const message = { dimension_id: "cg_step_sense", context: {}, case: { format: "clue-graph/4" }, player_view: { waves: [] } };
     const run = await runWrapper(message);
     expect(run.status, run.stderr).toBe(0);
     const files = await fs.readdir(run.workspace);

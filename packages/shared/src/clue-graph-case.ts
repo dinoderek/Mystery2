@@ -1,3 +1,4 @@
+import { conditionLeaves } from "./clue-graph-reach.ts";
 import { CLUE_GRAPH_FORMAT, type ClueGraphCase } from "./clue-graph-schema.ts";
 
 function fnv1a(text: string): number {
@@ -29,7 +30,7 @@ export function spotIdOf(name: string): string {
 export interface ClueGraphWorldClue {
   id: string;
   text: string;
-  /** On a hidden spot's clue: the spot shows once its `revealed_by` clue is held. */
+  /** On a hidden spot's clue: the clues its `revealed_by` rests on; the spot shows once that holds. */
   requires?: { kind: "pointer"; clue_ids: string[]; rationale: string };
 }
 
@@ -117,7 +118,7 @@ export function buildClueGraphWorld(graph: ClueGraphCase): ClueGraphWorld {
             ? {
                 requires: {
                   kind: "pointer" as const,
-                  clue_ids: [spot.revealed_by],
+                  clue_ids: [...conditionLeaves(graph, spot.revealed_by)],
                   rationale: "A hidden spot shows once its pointer is held.",
                 },
               }

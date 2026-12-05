@@ -67,7 +67,7 @@ function mayKnowMore(graph: ClueGraphCase, play: ClueGraphPlay, character: strin
   if (askable(graph, play, character).length > 0) return true;
   return availableGates(graph, play, character).some(
     // Availability has settled `after`; what is left is whether what is held opens it.
-    ({ id }) => gateOpens({ ...gateOf(graph.clues[id])!, after: undefined }, held) !== null,
+    ({ id }) => gateOpens(graph, { ...gateOf(graph.clues[id])!, after: undefined }, held) !== null,
   );
 }
 

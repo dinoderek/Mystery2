@@ -66,5 +66,5 @@ bug: a second adapter must fit beside the first.
 ## Content
 
 Blueprints, scene recipes and images are files. `content.ts` logs and skips anything
-unparseable rather than failing the catalog; only `clue-graph/3` is read, any
+unparseable rather than failing the catalog; only `clue-graph/4` is read, any
 other format rejected by name. `paths.ts` alone decides where they live.

@@ -1,8 +1,15 @@
-import { reachReason, ruleMet, type Holds } from "./clue-graph-reach.ts";
+import {
+  conditionLeaves,
+  conditionMet,
+  conditionNeeds,
+  conditionParts,
+  reachReason,
+  type Holds,
+} from "./clue-graph-reach.ts";
 import {
   FIRST_WORDS_PER_LINE,
   type ClueGraphCase,
-  type ClueGraphRule,
+  type ClueGraphCondition,
 } from "./clue-graph-schema.ts";
 
 /**
@@ -21,20 +28,28 @@ interface State {
   at: string;
 }
 
-/** The clues that can open the way to `id`: what its way of being reached names. */
+/** The condition a hidden spot's clue waits on, or undefined when nothing hides it. */
+function pointerOf(graph: ClueGraphCase, id: string): ClueGraphCondition | undefined {
+  const clue = graph.clues[id];
+  if (clue.kind !== "evidence") return undefined;
+  const { location, spot } = clue.source;
+  return graph.locations[location].spots.find((entry) => entry.name === spot)?.revealed_by;
+}
+
+/**
+ * The clues that can open the way to `id`: what its way of being reached
+ * names, through the conclusions it names.
+ */
 export function prerequisites(graph: ClueGraphCase, id: string): string[] {
   const clue = graph.clues[id];
-  if (clue.kind === "evidence") {
-    const { location, spot } = clue.source;
-    const pointer = graph.locations[location].spots.find((entry) => entry.name === spot)?.revealed_by;
-    return pointer === undefined ? [] : [pointer];
-  }
+  const leaves = (condition: ClueGraphCondition | undefined) =>
+    condition === undefined ? [] : [...conditionLeaves(graph, condition)];
+  if (clue.kind === "evidence") return leaves(pointerOf(graph, id));
   const { reached } = clue;
-  if (reached.by === "seen") return reached.with === undefined ? [] : [reached.with];
+  if (reached.by === "seen") return leaves(reached.with);
   if (reached.by !== "gated") return [];
-  const { after = [], use, line } = reached.gate;
-  const shown = use ? ("any" in use ? use.any : use.all) : [];
-  return [...after, ...shown, ...(line?.hinted_by === undefined ? [] : [line.hinted_by])];
+  const { after, use, line } = reached.gate;
+  return [...leaves(after), ...leaves(use), ...(line?.hinted_by === undefined ? [] : [line.hinted_by])];
 }
 
 /**
@@ -44,12 +59,12 @@ export function prerequisites(graph: ClueGraphCase, id: string): string[] {
  */
 export function relevantClues(
   graph: ClueGraphCase,
-  rule: ClueGraphRule,
+  rule: ClueGraphCondition,
   without: ReadonlySet<string> = new Set(),
 ): Set<string> {
   const out = new Set<string>();
-  const visit = (part: ClueGraphRule) => {
-    if (typeof part !== "string") return ("all" in part ? part.all : part.any).forEach(visit);
+  const visit = (part: ClueGraphCondition) => {
+    if (typeof part !== "string") return conditionParts(part).parts.forEach(visit);
     if (Object.hasOwn(graph.conclusions, part)) return visit(graph.conclusions[part].rule);
     if (out.has(part) || !Object.hasOwn(graph.clues, part) || without.has(part)) return;
     out.add(part);
@@ -62,12 +77,14 @@ export function relevantClues(
 /** The clues a way of being reached cannot do without, beyond the clue itself. */
 function needed(graph: ClueGraphCase, id: string): string[] {
   const clue = graph.clues[id];
-  if (clue.kind === "evidence") return prerequisites(graph, id);
+  const needs = (condition: ClueGraphCondition | undefined) =>
+    condition === undefined ? [] : [...conditionNeeds(graph, condition)];
+  if (clue.kind === "evidence") return needs(pointerOf(graph, id));
   const { reached } = clue;
-  if (reached.by === "seen") return prerequisites(graph, id);
+  if (reached.by === "seen") return needs(reached.with);
   if (reached.by !== "gated") return [];
-  const { after = [], use, line } = reached.gate;
-  return [...after, ...(use && "all" in use && !line ? use.all : [])];
+  const { after, use, line } = reached.gate;
+  return [...needs(after), ...(line ? [] : needs(use))];
 }
 
 /** How many alternative mandatory sets the bound keeps before merging them. */
@@ -87,10 +104,11 @@ function shared(sets: Set<string>[]): Set<string> {
  * MAX_ALTERNATIVES the sets are merged into what they share, which stays a
  * lower bound.
  */
-function mandatorySets(graph: ClueGraphCase, rule: ClueGraphRule): Set<string>[] {
+function mandatorySets(graph: ClueGraphCase, rule: ClueGraphCondition): Set<string>[] {
   if (typeof rule !== "string") {
-    const parts = ("all" in rule ? rule.all : rule.any).map((part) => mandatorySets(graph, part));
-    if ("any" in rule) {
+    const split = conditionParts(rule);
+    const parts = split.parts.map((part) => mandatorySets(graph, part));
+    if (split.match === "any") {
       const options = parts.flat();
       return options.length > MAX_ALTERNATIVES ? [shared(options)] : options;
     }
@@ -113,7 +131,7 @@ function mandatorySets(graph: ClueGraphCase, rule: ClueGraphRule): Set<string>[]
 
 class Router {
   private readonly graph: ClueGraphCase;
-  private readonly rule: ClueGraphRule;
+  private readonly rule: ClueGraphCondition;
   private readonly bit = new Map<string, bigint>();
   private readonly byLocation = new Map<string, string[]>();
   private readonly byCharacter = new Map<string, string[]>();
@@ -121,7 +139,7 @@ class Router {
   private readonly greeting = new Set<string>();
   private readonly mandatory: string[][];
 
-  constructor(graph: ClueGraphCase, rule: ClueGraphRule, without: ReadonlySet<string>) {
+  constructor(graph: ClueGraphCase, rule: ClueGraphCondition, without: ReadonlySet<string>) {
     this.graph = graph;
     this.rule = rule;
     // A clue left out is never held, so nothing that needs it is reached.
@@ -183,7 +201,7 @@ class Router {
    * counting it keeps "holding more never closes a way in" true.
    */
   done(held: Held): boolean {
-    return ruleMet(this.graph, this.rule, this.holds(held));
+    return conditionMet(this.graph, this.rule, this.holds(held));
   }
 
   private reachable(id: string, held: Held): boolean {
@@ -290,7 +308,7 @@ function routeWithin(router: Router, start: State, limit: number, budget: number
  */
 export function cheapestRoute(
   graph: ClueGraphCase,
-  rule: ClueGraphRule,
+  rule: ClueGraphCondition,
   without: ReadonlySet<string> = new Set(),
 ): number | null {
   const router = new Router(graph, rule, without);

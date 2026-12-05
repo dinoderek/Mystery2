@@ -1,8 +1,8 @@
 import {
   type ClueGraphCase,
   type ClueGraphClue,
+  type ClueGraphCondition,
   type ClueGraphGate,
-  type ClueGraphRule,
 } from "./clue-graph-schema.ts";
 
 /** Whether a map of the case has its own entry at `key`, never an inherited name. */
@@ -13,31 +13,92 @@ export function has(map: object, key: string): boolean {
 /** What a reach test asks of the clues held so far. */
 export type Holds = (id: string) => boolean;
 
+/** A condition's parts, beyond a lone id, and how many must hold: a list or `any`, one; `all`, every one. */
+export function conditionParts(
+  condition: Exclude<ClueGraphCondition, string>,
+): { match: "any" | "all"; parts: ClueGraphCondition[] } {
+  if (Array.isArray(condition)) return { match: "any", parts: condition };
+  return "all" in condition ? { match: "all", parts: condition.all } : { match: "any", parts: condition.any };
+}
+
+/** Whether a condition holds over the clues `holds` admits, through the conclusions it names. */
+export function conditionMet(
+  graph: ClueGraphCase,
+  condition: ClueGraphCondition,
+  holds: Holds,
+): boolean {
+  if (typeof condition === "string")
+    return has(graph.conclusions, condition)
+      ? conditionMet(graph, graph.conclusions[condition].rule, holds)
+      : holds(condition);
+  const split = conditionParts(condition);
+  const met = (part: ClueGraphCondition) => conditionMet(graph, part, holds);
+  return split.match === "all" ? split.parts.every(met) : split.parts.some(met);
+}
+
+/** Every clue a condition can rest on, through the conclusions it names. */
+export function conditionLeaves(
+  graph: ClueGraphCase,
+  condition: ClueGraphCondition,
+  out = new Set<string>(),
+): Set<string> {
+  if (typeof condition !== "string")
+    conditionParts(condition).parts.forEach((part) => conditionLeaves(graph, part, out));
+  else if (has(graph.conclusions, condition)) conditionLeaves(graph, graph.conclusions[condition].rule, out);
+  else out.add(condition);
+  return out;
+}
+
+/** The clues every way of meeting a condition holds, through the conclusions it names. */
+export function conditionNeeds(graph: ClueGraphCase, condition: ClueGraphCondition): Set<string> {
+  if (typeof condition === "string")
+    return has(graph.conclusions, condition)
+      ? conditionNeeds(graph, graph.conclusions[condition].rule)
+      : new Set([condition]);
+  const split = conditionParts(condition);
+  const each = split.parts.map((part) => conditionNeeds(graph, part));
+  if (split.match === "all") return new Set(each.flatMap((set) => [...set]));
+  return each.reduce((left, right) => new Set([...left].filter((id) => right.has(id))));
+}
+
+/**
+ * A condition in words, ids as written: a list or `any` joins with "or", `all`
+ * with "and", a nested group in brackets. With `holds`, an any-of names only
+ * the parts that hold.
+ */
+export function conditionWords(graph: ClueGraphCase, condition: ClueGraphCondition, holds?: Holds): string {
+  if (typeof condition === "string") return condition;
+  const split = conditionParts(condition);
+  const parts =
+    holds && split.match === "any" ? split.parts.filter((part) => conditionMet(graph, part, holds)) : split.parts;
+  const words = parts.map((part) => {
+    const inner = conditionWords(graph, part, holds);
+    return typeof part !== "string" && conditionParts(part).parts.length > 1 ? `(${inner})` : inner;
+  });
+  return words.join(split.match === "all" ? " and " : " or ");
+}
+
 /** The spot an evidence clue sits in, or undefined for a location's plain search. */
 function hiddenBy(
   graph: ClueGraphCase,
   location: string,
   spot: string | undefined,
-): string | undefined {
+): ClueGraphCondition | undefined {
   if (spot === undefined) return undefined;
   if (!has(graph.locations, location)) return undefined;
   return graph.locations[location].spots.find((entry) => entry.name === spot)?.revealed_by;
 }
 
 /** Why a gate opens on what is held, without a bluff, or null while it stays shut. */
-export function gateOpens(gate: ClueGraphGate, holds: Holds): string | null {
-  if (!(gate.after ?? []).every(holds)) return null;
-  if (gate.use && "any" in gate.use) {
-    const shown = gate.use.any.filter(holds);
-    if (shown.length > 0) return `show ${shown.join(" or ")}`;
-  }
-  if (gate.use && "all" in gate.use && gate.use.all.every(holds))
-    return `show ${gate.use.all.join(" and ")}`;
+export function gateOpens(graph: ClueGraphCase, gate: ClueGraphGate, holds: Holds): string | null {
+  if (gate.after !== undefined && !conditionMet(graph, gate.after, holds)) return null;
+  if (gate.use !== undefined && conditionMet(graph, gate.use, holds))
+    return `show ${conditionWords(graph, gate.use, holds)}`;
   const hint = gate.line?.hinted_by;
   if (hint !== undefined && holds(hint))
     return `line of questioning (hinted by ${hint})`;
-  if (!gate.use && !gate.line)
-    return `asked once ${(gate.after ?? []).join(" and ")} are out`;
+  if (!gate.use && !gate.line && gate.after !== undefined)
+    return `asked once ${conditionWords(graph, gate.after)} are out`;
   return null;
 }
 
@@ -54,7 +115,7 @@ export function reachReason(
   if (clue.kind === "evidence") {
     const { location, spot } = clue.source;
     const pointer = hiddenBy(graph, location, spot);
-    if (pointer !== undefined && !holds(pointer)) return null;
+    if (pointer !== undefined && !conditionMet(graph, pointer, holds)) return null;
     return spot ? `search ${spot}` : "plain search";
   }
   const { reached } = clue;
@@ -63,13 +124,13 @@ export function reachReason(
       return "said on first meeting";
     case "seen":
       if (reached.subject !== undefined) return `seen when ${reached.subject} comes up`;
-      return reached.with !== undefined && holds(reached.with)
-        ? `seen with ${reached.with}`
+      return reached.with !== undefined && conditionMet(graph, reached.with, holds)
+        ? `seen with ${conditionWords(graph, reached.with)}`
         : null;
     case "asked":
       return "asked";
     case "gated":
-      return gateOpens(reached.gate, holds);
+      return gateOpens(graph, reached.gate, holds);
   }
 }
 
@@ -101,19 +162,4 @@ export function reachClues(graph: ClueGraphCase, without?: string): ReachedClue[
     }
   }
   return order;
-}
-
-/** Whether a conclusion's rule holds over the clues `holds` admits. */
-export function ruleMet(
-  graph: ClueGraphCase,
-  rule: ClueGraphRule,
-  holds: Holds,
-): boolean {
-  if (typeof rule === "string") {
-    return has(graph.conclusions, rule)
-      ? ruleMet(graph, graph.conclusions[rule].rule, holds)
-      : holds(rule);
-  }
-  if ("all" in rule) return rule.all.every((part) => ruleMet(graph, part, holds));
-  return rule.any.some((part) => ruleMet(graph, part, holds));
 }

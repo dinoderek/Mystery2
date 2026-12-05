@@ -91,7 +91,7 @@ function lineFor(graph: ClueGraphCase, id: string, held: Holds): string | null {
   if (reached.by === "seen") return reached.subject === undefined ? null : `Tell me about ${reached.subject}.`;
   if (reached.by === "asked") return `Did you see this? ${clue.fact}`;
   const { gate } = reached;
-  const why = gateOpens(gate, held);
+  const why = gateOpens(graph, gate, held);
   if (why === null) throw new Error(`${id}'s gate is shut`);
   if (why.startsWith("show ")) return `Look at this: ${why.slice("show ".length)}.`;
   if (why.startsWith("line of questioning")) return `I want to ask about ${id}.`;

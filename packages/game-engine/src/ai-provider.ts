@@ -10,7 +10,7 @@ import { RetriableAIError } from "./errors.ts";
 import { isProbing } from "./accusations.ts";
 import type { GraphSearchContext, GraphTalkContext } from "./clue-graph/narrator-context.ts";
 import type { GraphCaseFile, GraphEndingContext, GraphJudgeContext } from "./clue-graph/accusation.ts";
-import type { NamedSpot, Rider, TalkSecret } from "./clue-graph/talk-state.ts";
+import type { NamedSpot, OpenerShow, Rider, TalkSecret } from "./clue-graph/talk-state.ts";
 import type { OneLinerContext } from "./role-request.ts";
 
 export type AIProviderName = "mock" | "openrouter" | "claude-cli";
@@ -225,15 +225,31 @@ function mockSaid(entries: MockEntry[]): { said: string[]; notebook: Array<{ id:
 }
 
 /**
+ * The held clues a mock line cites when it uses enough of `show`, or null when
+ * it does not: it names a clue (held, or any unless the secret is physical);
+ * an inference is used through its clues, and `any` needs one part, `all` every one.
+ */
+function mockShown(show: OpenerShow, physical: boolean, names: (text: string) => boolean): string[] | null {
+  const each = show.clues.map((entry): string[] | null => {
+    if ("inference" in entry) return mockShown(entry.from, physical, names);
+    if ("match" in entry) return mockShown(entry, physical, names);
+    if (!names(entry.id) || (!entry.held && physical)) return null;
+    return entry.held ? [entry.id] : [];
+  });
+  const used = each.filter((cited): cited is string[] => cited !== null);
+  if (show.match === "all" ? used.length < each.length : used.length === 0) return null;
+  return [...new Set(used.flat())];
+}
+
+/**
  * The held clues a mock line cites to open a secret, or null when the line
  * does not open it: it names what would plainly open it.
  */
 function mockOpens(secret: TalkSecret, line: string, names: (text: string) => boolean): string[] | null {
   const { show, line: worded, asked_plainly } = secret.plainly_opens_on;
   if (show) {
-    const usable = show.clues.filter((clue) => names(clue.id) && (clue.held || !secret.physical));
-    const enough = show.match === "all" ? usable.length === show.clues.length : usable.length > 0;
-    if (enough) return usable.filter((clue) => clue.held).map((clue) => clue.id);
+    const cited = mockShown(show, secret.physical, names);
+    if (cited !== null) return cited;
   }
   // Words alone never open a secret that needs evidence.
   if (secret.physical) return null;

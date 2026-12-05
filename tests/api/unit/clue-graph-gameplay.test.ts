@@ -31,6 +31,7 @@ import { playTurn } from "../../../packages/game-engine/src/turn/play-turn.ts";
 import { RetriableAIError } from "../../../packages/game-engine/src/errors.ts";
 import { clueGraphEvents } from "../../../packages/game-engine/src/clue-graph/history.ts";
 import { replay } from "../../../packages/game-engine/src/clue-graph/play.ts";
+import { showClues } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
 import { notebookMarks } from "../../../packages/game-engine/src/clue-graph/notebook-view.ts";
 import { deriveClueGraph } from "../../../packages/game-engine/src/clue-graph/leads.ts";
 
@@ -203,7 +204,7 @@ describe("clue-graph sessions and turns", () => {
     expect(entries[index].blueprint.metadata.title).toBe("The Smashed Prize Pumpkin");
 
     const started = await start(clueGraphCaseId("greenhouse-prizewinner"));
-    expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/3" });
+    expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/4" });
     expect((await ctx.sessions.getById(started.game_id))?.clue_graph_snapshot).toEqual(greenhouse());
   });
 
@@ -235,11 +236,11 @@ describe("clue-graph sessions and turns", () => {
     await expect(ctx.sessions.getById(opened.game_id)).rejects.toThrow("does not match");
   });
 
-  it("refuses a save of the format before accounts, naming it", async () => {
+  it.each(["clue-graph/2", "clue-graph/3"])("refuses a save on %s, naming its format", async (format) => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
-    const old = { ...greenhouse(), format: "clue-graph/2" };
+    const old = { ...greenhouse(), format };
     local.db.prepare("update game_sessions set clue_graph_snapshot = ? where id = ?").run(JSON.stringify(old), opened.game_id);
-    await expect(ctx.sessions.getById(opened.game_id)).rejects.toThrow(/"received": "clue-graph\/2"[^]*"expected": "clue-graph\/3"/);
+    await expect(ctx.sessions.getById(opened.game_id)).rejects.toThrow(new RegExp(`"received": "${format}"[^]*"expected": "clue-graph/4"`));
   });
 
   it("gives first words with the greeting, records an opened gate's clue that turn and applies its retraction", async () => {
@@ -790,7 +791,7 @@ describe("clue-graph sessions and turns", () => {
       const { state } = (seen.get("graph_talk") as { graph_talk_context: GraphTalkContext }).graph_talk_context;
       expect(state.story_so_far.map((entry) => entry.says)).toEqual(["thorne_alibi", "clue_thorne_mia_cake", "thorne_never_set_foot"].map(noted));
       expect(state.established).toEqual([noted("react_thorne_boot")]);
-      const shown = state.secrets.flatMap((secret) => secret.plainly_opens_on.show?.clues ?? []).find((clue) => clue.id === "clue_boot_prints");
+      const shown = state.secrets.flatMap((secret) => showClues(secret.plainly_opens_on.show)).find((clue) => clue.id === "clue_boot_prints");
       expect(shown).toMatchObject({ held: true, text: noted("clue_boot_prints") });
       expect(state.held).toContainEqual({ id: "clue_boot_prints", line: noted("clue_boot_prints") });
 

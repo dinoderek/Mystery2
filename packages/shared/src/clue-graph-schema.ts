@@ -10,7 +10,10 @@ import { CLUE_GRAPH_SIZES, SizeOverridesSchema } from "./clue-graph-sizes.ts";
  */
 
 /** The format a case file declares. Earlier formats are rejected, never read. */
-export const CLUE_GRAPH_FORMAT = "clue-graph/3";
+export const CLUE_GRAPH_FORMAT = "clue-graph/4";
+
+/** The format before this one, where a list of clues meant all of them: rejected by name. */
+const PREVIOUS_FORMAT = "clue-graph/3";
 
 /**
  * Whether a parsed file claims to be a clue-graph case, of any format: the
@@ -55,6 +58,41 @@ function idMap<T extends z.ZodTypeAny>(value: T) {
 }
 
 /**
+ * A condition on clues (`docs/clue-graph.md`): an id, of a clue or a
+ * conclusion; a list, meaning any of them; `{any: [...]}`; or `{all: [...]}`,
+ * nested. Every gate, rule, hidden spot and seen tell is one.
+ */
+export type ClueGraphCondition =
+  | string
+  | ClueGraphCondition[]
+  | { any: ClueGraphCondition[] }
+  | { all: ClueGraphCondition[] };
+
+function conditionList() {
+  return z
+    .array(z.lazy(() => ClueGraphConditionSchema))
+    .min(1)
+    .superRefine((parts, ctx) => {
+      const seen = new Set<string>();
+      parts.forEach((part, index) => {
+        if (typeof part !== "string") return;
+        if (seen.has(part))
+          ctx.addIssue({ code: z.ZodIssueCode.custom, path: [index], message: `Duplicate reference "${part}"` });
+        seen.add(part);
+      });
+    });
+}
+
+export const ClueGraphConditionSchema: z.ZodType<ClueGraphCondition> = z.lazy(() =>
+  z.union([
+    id,
+    conditionList(),
+    z.object({ any: conditionList() }).strict(),
+    z.object({ all: conditionList() }).strict(),
+  ]),
+);
+
+/**
  * How many first words a greeting, and each later line, hands out: a play
  * rule the route check and the engine share.
  */
@@ -63,8 +101,8 @@ export const FIRST_WORDS_PER_LINE = 3;
 const SpotSchema = z
   .object({
     name: text,
-    /** A hidden spot: unmentioned and unsearchable until this clue is held. */
-    revealed_by: id.optional(),
+    /** A hidden spot: unmentioned and unsearchable until this condition holds. */
+    revealed_by: ClueGraphConditionSchema.optional(),
   })
   .strict();
 
@@ -112,7 +150,7 @@ const WantsSchema = z.object({ want: text, fear: text }).strict();
  * its place: a file that still carries one is rejected by name.
  */
 function removed(replacement: string) {
-  return z.never({ errorMap: () => ({ message: `Removed in ${CLUE_GRAPH_FORMAT}: ${replacement}` }) }).optional();
+  return z.never({ errorMap: () => ({ message: `Removed in ${PREVIOUS_FORMAT}: ${replacement}` }) }).optional();
 }
 
 const CharacterSchema = z
@@ -136,17 +174,12 @@ const CharacterSchema = z
   })
   .strict();
 
-const UseSchema = z.union([
-  z.object({ any: ids(1) }).strict(),
-  z.object({ all: ids(1) }).strict(),
-]);
-
 const GateSchema = z
   .object({
-    /** Earlier clues from the same character that must be out first. */
-    after: ids(1).optional(),
-    /** Clues the player shows this character. */
-    use: UseSchema.optional(),
+    /** The same character's earlier clues that must be out first. */
+    after: ClueGraphConditionSchema.optional(),
+    /** Clues the player shows this character, or the points they make. */
+    use: ClueGraphConditionSchema.optional(),
     /** A line of questioning in words, with the tell that hints at it. */
     line: z
       .object({ text, hinted_by: id.optional() })
@@ -171,9 +204,9 @@ const Asked = z
   })
   .strict();
 const Gated = z.object({ by: z.literal("gated"), gate: GateSchema }).strict();
-/** A tell seen with one of the character's own statements, or on a subject. */
+/** A tell seen with the character's own statements, or on a subject. */
 const Seen = z
-  .object({ by: z.literal("seen"), with: id.optional(), subject: text.optional() })
+  .object({ by: z.literal("seen"), with: ClueGraphConditionSchema.optional(), subject: text.optional() })
   .strict();
 
 /** Marks a clue nothing depends on by design: atmosphere, not a step. */
@@ -221,7 +254,7 @@ type Issue = { path: (string | number)[]; message: string };
 function clueIssues(clue: z.infer<typeof StatementSchema> | z.infer<typeof TellSchema>): Issue[] {
   if (clue.kind === "tell") {
     const { reached } = clue;
-    if (reached.by === "seen" && Boolean(reached.with) === Boolean(reached.subject))
+    if (reached.by === "seen" && (reached.with === undefined) === (reached.subject === undefined))
       return [{ path: ["reached"], message: "A seen tell names one statement (with) or one subject" }];
     return [];
   }
@@ -243,19 +276,10 @@ export const ClueGraphClueSchema = z
       ctx.addIssue({ code: z.ZodIssueCode.custom, ...issue });
   });
 
-export type ClueGraphRule = string | { all: ClueGraphRule[] } | { any: ClueGraphRule[] };
-export const ClueGraphRuleSchema: z.ZodType<ClueGraphRule> = z.lazy(() =>
-  z.union([
-    id,
-    z.object({ all: z.array(ClueGraphRuleSchema).min(1) }).strict(),
-    z.object({ any: z.array(ClueGraphRuleSchema).min(1) }).strict(),
-  ]),
-);
-
 const ConclusionSchema = z
   .object({
     text,
-    rule: ClueGraphRuleSchema,
+    rule: ClueGraphConditionSchema,
     clears: id.optional(),
     culprit: id.optional(),
     resolves: text.optional(),
@@ -293,7 +317,10 @@ const CoverSchema = z
 
 const FormatSchema = z.literal(CLUE_GRAPH_FORMAT, {
   errorMap: (_issue, ctx) => ({
-    message: `Format ${JSON.stringify(ctx.data)} is not read: a case file is "${CLUE_GRAPH_FORMAT}"`,
+    message:
+      ctx.data === PREVIOUS_FORMAT
+        ? `Format "${PREVIOUS_FORMAT}" is not read: a case file is "${CLUE_GRAPH_FORMAT}", where a list of clues means any of them; \`node scripts/migrate-clue-graph-4.mjs <file>\` rewrites one`
+        : `Format ${JSON.stringify(ctx.data)} is not read: a case file is "${CLUE_GRAPH_FORMAT}"`,
   }),
 });
 

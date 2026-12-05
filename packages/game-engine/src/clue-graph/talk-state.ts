@@ -1,7 +1,8 @@
 // What the narrator is given to play a clue-graph character for one line:
 // derived from the graph and the play, never authored.
 
-import type { ClueGraphCase, ClueGraphGate } from "../../../shared/src/clue-graph-schema.ts";
+import { conditionLeaves, conditionMet, conditionParts, has } from "../../../shared/src/clue-graph-reach.ts";
+import type { ClueGraphCase, ClueGraphCondition, ClueGraphGate } from "../../../shared/src/clue-graph-schema.ts";
 import {
   askable,
   chainOf,
@@ -30,13 +31,36 @@ export interface NamedSpot {
   location: string;
 }
 
-/** What would plainly open a secret: its authored `use` clues and `line`. */
+/** A clue that would plainly open a secret, shown or its point made. */
+export interface OpenerClue {
+  id: string;
+  text: string;
+  held: boolean;
+}
+
+/** A named inference: the point the clues in `from` make together, used by making it or showing them. */
+export interface OpenerInference {
+  inference: string;
+  from: OpenerShow;
+}
+
+/** Clues that would plainly do it: `any` one of them, or `all`; an entry may be an inference or a nested group. */
+export interface OpenerShow {
+  match: "any" | "all";
+  clues: Array<OpenerClue | OpenerInference | OpenerShow>;
+}
+
+/** Every clue a show names, through its inferences and groups, in order. */
+export function showClues(show: OpenerShow | undefined): OpenerClue[] {
+  return (show?.clues ?? []).flatMap((entry) =>
+    "inference" in entry ? showClues(entry.from) : "match" in entry ? showClues(entry) : [entry],
+  );
+}
+
+/** What would plainly open a secret: its authored `use` and `line`. */
 export interface GateOpener {
-  /** Clues that would plainly do it, shown or their point made: `any` one of them, or `all`. */
-  show?: {
-    match: "any" | "all";
-    clues: Array<{ id: string; text: string; held: boolean }>;
-  };
+  /** Its `use`, shown or its points made. */
+  show?: OpenerShow;
   /** A line of questioning, in words. */
   line?: string;
   /** A gate with only `after`, whose chain is out: a plain question for the truth. */
@@ -105,37 +129,57 @@ function text(graph: ClueGraphCase, play: ClueGraphPlay, id: string): string {
   return lineOf(graph, play, id);
 }
 
-/** The hidden spot a clue points at, when it is a spot's `revealed_by`. */
-export function namedSpotOf(graph: ClueGraphCase, id: string): NamedSpot | undefined {
+/**
+ * The hidden spot a clue shows when it comes out: one whose `revealed_by`
+ * names it and holds once it is out, on what `held` admits, and not before.
+ */
+export function namedSpotOf(graph: ClueGraphCase, id: string, held: (id: string) => boolean): NamedSpot | undefined {
+  const withIt = (other: string) => other === id || held(other);
   for (const place of Object.values(graph.locations)) {
-    const spot = place.spots.find((entry) => entry.revealed_by === id);
+    const spot = place.spots.find(
+      ({ revealed_by: pointer }) =>
+        pointer !== undefined &&
+        conditionLeaves(graph, pointer).has(id) &&
+        conditionMet(graph, pointer, withIt) &&
+        !conditionMet(graph, pointer, held),
+    );
     if (spot) return { spot: spot.name, location: place.name };
   }
   return undefined;
 }
 
 /** A pointer's spot, as an entry's optional field. */
-function spotField(graph: ClueGraphCase, id: string): { names_spot?: NamedSpot } {
-  const named = namedSpotOf(graph, id);
+function spotField(graph: ClueGraphCase, play: ClueGraphPlay, id: string): { names_spot?: NamedSpot } {
+  const named = namedSpotOf(graph, id, holds(play));
   return named ? { names_spot: named } : {};
 }
 
 /** The tells that come out with a statement. */
 function riders(graph: ClueGraphCase, play: ClueGraphPlay, id: string): Rider[] {
-  return ridersOf(graph, id).map((rider) => ({ id: rider, does: text(graph, play, rider), ...spotField(graph, rider) }));
+  return ridersOf(graph, id, holds(play)).map((rider) => ({
+    id: rider,
+    does: text(graph, play, rider),
+    ...spotField(graph, play, rider),
+  }));
+}
+
+/** A condition as what would plainly do it: each clue with whether it is held, each named inference with its text. */
+function showOf(graph: ClueGraphCase, play: ClueGraphPlay, condition: ClueGraphCondition): OpenerShow {
+  const held = holds(play);
+  const entry = (part: ClueGraphCondition): OpenerShow["clues"][number] => {
+    if (typeof part !== "string") return showOf(graph, play, part);
+    if (has(graph.conclusions, part))
+      return { inference: graph.conclusions[part].text, from: showOf(graph, play, graph.conclusions[part].rule) };
+    return { id: part, text: text(graph, play, part), held: held(part) };
+  };
+  if (typeof condition === "string") return { match: "any", clues: [entry(condition)] };
+  const { match, parts } = conditionParts(condition);
+  return { match, clues: parts.map(entry) };
 }
 
 function openerOf(graph: ClueGraphCase, play: ClueGraphPlay, gate: ClueGraphGate, chainOut: boolean): GateOpener {
-  const held = holds(play);
   const opener: GateOpener = {};
-  if (gate.use) {
-    const match = "any" in gate.use ? "any" : "all";
-    const ids = "any" in gate.use ? gate.use.any : gate.use.all;
-    opener.show = {
-      match,
-      clues: ids.map((id) => ({ id, text: text(graph, play, id), held: held(id) })),
-    };
-  }
+  if (gate.use) opener.show = showOf(graph, play, gate.use);
   if (gate.line) opener.line = gate.line.text;
   if (!gate.use && !gate.line && chainOut) opener.asked_plainly = true;
   return opener;
@@ -161,7 +205,7 @@ function secretOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): TalkSe
   return {
     id,
     says: text(graph, play, id),
-    ...spotField(graph, id),
+    ...spotField(graph, play, id),
     with: riders(graph, play, id),
     takes_back: takesBack(graph, id).map((target) => text(graph, play, target)),
     ...hiddenBecause(graph, id),
@@ -170,7 +214,7 @@ function secretOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): TalkSe
     brings_out: earlier.map((entry) => ({
       id: entry,
       says: text(graph, play, entry),
-      ...spotField(graph, entry),
+      ...spotField(graph, play, entry),
       with: riders(graph, play, entry),
       takes_back: takesBack(graph, entry).map((target) => text(graph, play, target)),
     })),
@@ -211,20 +255,20 @@ export function talkState(
     says_first: nextFirstWords(graph, play, character).map((id) => ({
       id,
       says: text(graph, play, id),
-      ...spotField(graph, id),
+      ...spotField(graph, play, id),
       with: riders(graph, play, id),
     })),
     answers_if_asked: askable(graph, play, character).map((id) => ({
       id,
       says: graph.clues[id].fact,
-      ...spotField(graph, id),
+      ...spotField(graph, play, id),
       with: riders(graph, play, id),
     })),
     secrets: secretsOf(graph, play, character).map((id) => secretOf(graph, play, id)),
     shows_when: subjectTells(graph, play, character).map((id) => {
       const clue = graph.clues[id];
       const subject = clue.kind === "tell" && clue.reached.by === "seen" ? clue.reached.subject : "";
-      return { id, subject: subject ?? "", does: clue.fact, ...spotField(graph, id) };
+      return { id, subject: subject ?? "", does: clue.fact, ...spotField(graph, play, id) };
     }),
     story_so_far: said
       .filter((id) => graph.clues[id].kind === "statement")

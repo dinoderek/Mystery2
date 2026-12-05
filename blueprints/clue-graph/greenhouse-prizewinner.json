@@ -1,5 +1,5 @@
 {
-  "format": "clue-graph/3",
+  "format": "clue-graph/4",
   "metadata": {
     "id": "greenhouse-prizewinner",
     "title": "The Smashed Prize Pumpkin",
@@ -668,10 +668,12 @@
       "reached": {
         "by": "gated",
         "gate": {
-          "after": [
-            "toby_drops_burglar",
-            "toby_not_mia"
-          ]
+          "after": {
+            "all": [
+              "toby_drops_burglar",
+              "toby_not_mia"
+            ]
+          }
         }
       },
       "takes_back": [

@@ -38,10 +38,10 @@
     "model": "claude-sonnet-5-5"
   },
   "blueprint": {
-    "schema_version": "clue-graph/3",
+    "schema_version": "clue-graph/4",
     "id": "899c67fa-d2f1-8253-bf6d-e2bc1c2eacbd",
     "clue_graph": {
-      "format": "clue-graph/3",
+      "format": "clue-graph/4",
       "metadata": {
         "id": "dragon-crown",
         "title": "The Squashed Dragon Crown",
@@ -508,10 +508,12 @@
           "reached": {
             "by": "gated",
             "gate": {
-              "after": [
-                "leo_drops_nina",
-                "leo_admits_hall"
-              ]
+              "after": {
+                "all": [
+                  "leo_drops_nina",
+                  "leo_admits_hall"
+                ]
+              }
             }
           }
         },
@@ -996,7 +998,7 @@
       "event_type": "start",
       "actor": "system",
       "payload": {
-        "case_format": "clue-graph/3",
+        "case_format": "clue-graph/4",
         "speaker": {
           "kind": "narrator",
           "key": "narrator",
@@ -2492,7 +2494,7 @@
     }
   ],
   "clue_graph": {
-    "format": "clue-graph/3",
+    "format": "clue-graph/4",
     "revision": 1,
     "progress": {
       "supported_conclusions": [

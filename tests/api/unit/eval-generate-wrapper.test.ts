@@ -107,11 +107,11 @@ describe("claude-generate.sh wrapper", () => {
   });
 
   it("seeds a repair round's case and reports, and starts the repair protocol", async () => {
-    const repair = { round: 2, blueprint: { format: "clue-graph/3" }, notice: "quoted data", reports: [{ id: "clue_graph_valid", tier: "mechanical" }] };
+    const repair = { round: 2, blueprint: { format: "clue-graph/4" }, notice: "quoted data", reports: [{ id: "clue_graph_valid", tier: "mechanical" }] };
     const { result, workspace } = await runWrapper({ renderedPrompt: "p", userMessage: { story_brief: { brief: "b" }, instructions: "i", repair } });
     expect(result.status, result.stderr).toBe(0);
     expect(JSON.parse(await fs.readFile(path.join(workspace, "brief.json"), "utf8"))).toEqual({ story_brief: { brief: "b" }, instructions: "i" });
-    expect(JSON.parse(await fs.readFile(path.join(workspace, "seen-by-agent-case.json"), "utf8"))).toEqual({ format: "clue-graph/3" });
+    expect(JSON.parse(await fs.readFile(path.join(workspace, "seen-by-agent-case.json"), "utf8"))).toEqual({ format: "clue-graph/4" });
     expect(JSON.parse(await fs.readFile(path.join(workspace, "repair.json"), "utf8"))).toEqual({ round: 2, notice: "quoted data", reports: repair.reports });
     const args = await agentArgs(workspace);
     expect(args.at(-1)).toContain("./case.json is your earlier case");

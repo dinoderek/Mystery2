@@ -1,8 +1,7 @@
 # Clue Graph
 
 The one case format. Checks:
-`packages/shared/src/clue-graph-schema.ts`; world view (`ClueGraphWorld`):
-`packages/shared/src/clue-graph-case.ts`; play:
+`packages/shared/src/clue-graph-schema.ts`; play:
 `packages/game-engine/src/clue-graph/`; cases: `blueprints/clue-graph/`,
 briefs: `blueprints/clue-graph/briefs/`.
 
@@ -16,32 +15,35 @@ Everything a player can learn is a clue; what holds one back is a gate.
 | Evidence | A true finding in a place, proving only what it shows | Yes |
 | Statement | What a character says: true, or false with why | Yes, unmarked |
 | Tell | What a character does, hinting at more | Yes |
-| Conclusion | An all-of or any-of rule over clues and conclusions | No |
+| Conclusion | A named inference: its `rule` over clues and conclusions | No |
+
+Every condition on clues is an ID, a list (any of them), `{"any": [...]}` or
+`{"all": [...]}`, nested. An ID may name a conclusion: an
+inference written once, used by name (`"use": ["print_after_wipe",
+"okafor_saw_blue"]`); the player uses it by showing its clues or making its
+point.
 
 A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
-only), `with` one of their statements or when a `subject` comes up; `asked`,
-with nothing held, when the talk reaches it; or `gated`, when its `gate`
-opens.
-
-A gate has up to three parts:
+only), `with` their statements or when a `subject` comes up; `asked`, with
+nothing held, when the talk reaches it; or `gated`, when its `gate` opens:
 
 - `after`: the character's earlier clues that must be out first;
-- `use`: clues the player shows this character, `any` or `all`;
+- `use`: clues shown to this character;
 - `line`: a line of questioning, with the tell that hints at it (`hinted_by`).
 
 With `after` alone, it comes when asked once those are out (a confession).
 With `use` and `line`, either opens it. `physical: true` cannot be bluffed. A
-gated statement may `takes_back` earlier false ones. Validation models
-these routes; [in play](#in-play) a gate shows what plainly opens a secret.
+gated statement may `takes_back` earlier false ones. [In play](#in-play) a
+gate shows what plainly opens a secret.
 
 ## The case file
 
-One JSON file, `"format": "clue-graph/3"`, maps keyed by ID; unknown or
+One JSON file, `"format": "clue-graph/4"`, maps keyed by ID; unknown or
 removed fields and other formats are rejected by name. Facts, not narration, stating every name,
 time, place and object. Beyond the schema:
 
-- A spot with `revealed_by` is hidden until the clue naming it is held.
-- `personality` (a range of manner) and `wants` (`want` and `fear` today)
+- A spot with `revealed_by` is hidden until it holds.
+- `personality` (a range of manner) and `wants` (`want`, `fear`)
   direct the narrator.
 - `account`, required: their day in time order, each entry one of their
   clues, worded only by its `fact`, or `text`. Every true statement once,
@@ -59,7 +61,7 @@ time, place and object. Beyond the schema:
 `node scripts/print-clue-graph-trails.mjs <file>` prints the
 routes.
 
-References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues;
+References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, a conclusion there resting only on them;
 the cover names what the case holds;
 `clears` names a suspect; one culprit, named by one conclusion. From the opening, adding reachable clues without bluffs, it rejects:
 
@@ -68,7 +70,8 @@ the cover names what the case holds;
 - a false statement never taken back, or only by a clue reached first;
 - a conclusion never reached, or a suspect no conclusion clears;
 - a culprit with no route in the turn budget;
-- a spot or plain search with two clues; a cycle of `after` links.
+- a spot or plain search with two clues; a cycle of `after` links, or a
+  condition whose conclusion needs its own clue.
 
 Story checks, for authored cases:
 
@@ -84,8 +87,7 @@ Story checks, for authored cases:
 - a case outside its size.
 
 A statement taken back counts as held. Routes use the game's costs
-(`docs/game.md`): a conversation yields all it can reach, but one started on
-the last turn only the greeting.
+(`docs/game.md`).
 
 ## Sizes
 
@@ -110,9 +112,8 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 `payload.clue_graph`; all else derives from it.
 
 - **Talk** (`graph_talk`): the narrator gets `talkState` (secrets not out,
-  held clues), the account, wants, common knowledge and first-meeting
-  appearance. It reports what it `answered`, and each secret `opened` with
-  the held clues `cited` ([checked](ai-runtime.md#earned-not-free)); one
+  held clues) and [more](ai-runtime.md#what-each-role-sees). It reports what
+  it `answered`, and each secret `opened` with the held clues `cited` ([checked](ai-runtime.md#earned-not-free)); one
   ahead of its `after` chain brings the chain out. A report refused or not
   offered fails the turn, unsaved; one already held, or a tell seen with what
   came out, is dropped; gibberish records nothing.
@@ -121,7 +122,7 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
   none ([hidden spots](ai-runtime.md#what-each-role-sees)).
 - **Notebook lines**, one per clue a turn brings out, are saved in the event's
   `notebook`; a missing, extra, blank or repeated line fails the turn, one for
-  a held clue is dropped. Every reader uses it.
+  a held clue is dropped.
 - **Notebook**: every held clue, with kind and whether taken back, then the
   leads: someone unmet, someone with more to give, a hidden spot newly shown,
   each new on its turn. No conclusion, truth, rule or gate wording reaches
@@ -137,8 +138,7 @@ It returns who is accused, the held clues cited, its move (`clarify`, `probe`,
 
 The engine checks it before saving: cited clues not held are dropped; at the
 sixth line it must rule; `proven` needs the culprit named and a standing clue
-cited. Else the turn fails. Each line saves its `move`, `ruling` and
-`hole`.
+cited. Else the turn fails.
 Won endings (`graph_ending`) explain, `graph_case_question` answers; losses,
 nothing.
 

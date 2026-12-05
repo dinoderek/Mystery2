@@ -43,10 +43,10 @@
     "model": "anthropic/claude-haiku-5.5"
   },
   "blueprint": {
-    "schema_version": "clue-graph/3",
+    "schema_version": "clue-graph/4",
     "id": "728ff2e8-170a-8655-a5bd-a6b67754965b",
     "clue_graph": {
-      "format": "clue-graph/3",
+      "format": "clue-graph/4",
       "metadata": {
         "id": "midnight-train",
         "title": "The Midnight Train",
@@ -1179,7 +1179,7 @@
       "event_type": "start",
       "actor": "system",
       "payload": {
-        "case_format": "clue-graph/3",
+        "case_format": "clue-graph/4",
         "speaker": {
           "kind": "narrator",
           "key": "narrator",
@@ -4745,7 +4745,7 @@
     }
   ],
   "clue_graph": {
-    "format": "clue-graph/3",
+    "format": "clue-graph/4",
     "revision": 1,
     "progress": {
       "supported_conclusions": [

@@ -3,6 +3,7 @@
 // builder compute it from the same history, so they cannot disagree.
 
 import { spotMatchScore } from "../search-target.ts";
+import { conditionMet } from "../../../shared/src/clue-graph-reach.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import { gateOf, holds, lineOf, visibleSpots, type ClueGraphPlay } from "./play.ts";
 import { namedSpotOf, talkState, type ClueGraphTalkState, type NamedSpot } from "./talk-state.ts";
@@ -57,7 +58,13 @@ function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: strin
     if (held(id)) return false;
     const clue = graph.clues[id];
     if (gateOf(clue) !== null) return true;
-    return clue.kind === "tell" && clue.reached.by === "seen" && clue.reached.with !== undefined && hidden(clue.reached.with);
+    // A tell seen with statements is secret while they cannot all be out.
+    return (
+      clue.kind === "tell" &&
+      clue.reached.by === "seen" &&
+      clue.reached.with !== undefined &&
+      !conditionMet(graph, clue.reached.with, (other) => !hidden(other))
+    );
   };
   return graph.characters[characterId].account.map((entry) => {
     if (entry.clue === undefined) return { at: entry.at, text: entry.text! };
@@ -154,7 +161,7 @@ function unheldAt(graph: ClueGraphCase, play: ClueGraphPlay, location: string, s
     return clue.kind === "evidence" && clue.source.location === location && (clue.source.spot ?? null) === spot;
   });
   if (id === undefined || held(id)) return null;
-  const named = namedSpotOf(graph, id);
+  const named = namedSpotOf(graph, id, held);
   return { id, text: graph.clues[id].fact, ...(named ? { names_spot: named } : {}) };
 }
 

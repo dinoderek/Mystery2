@@ -35,10 +35,10 @@
     "model": "anthropic/claude-haiku-5.5"
   },
   "blueprint": {
-    "schema_version": "clue-graph/3",
+    "schema_version": "clue-graph/4",
     "id": "88ad4767-7766-8c1a-b48b-b28d618d3a48",
     "clue_graph": {
-      "format": "clue-graph/3",
+      "format": "clue-graph/4",
       "metadata": {
         "id": "missing-blue-rosette",
         "title": "The Missing Blue Rosette",
@@ -879,7 +879,7 @@
       "event_type": "start",
       "actor": "system",
       "payload": {
-        "case_format": "clue-graph/3",
+        "case_format": "clue-graph/4",
         "speaker": {
           "kind": "narrator",
           "key": "narrator",
@@ -3178,7 +3178,7 @@
     }
   ],
   "clue_graph": {
-    "format": "clue-graph/3",
+    "format": "clue-graph/4",
     "revision": 1,
     "progress": {
       "supported_conclusions": [

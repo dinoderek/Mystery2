@@ -163,7 +163,7 @@ describe("the graph checks", () => {
 
   it("rejects a cycle in the needs-first links", () => {
     const graph = greenhouse();
-    set(graph, "clues.toby_drops_burglar.reached.gate.after", ["toby_blames_thorne", "toby_confession"]);
+    set(graph, "clues.toby_drops_burglar.reached.gate.after", { all: ["toby_blames_thorne", "toby_confession"] });
     expect(issues(graph)).toEqual(
       expect.arrayContaining([
         'clues.toby_drops_burglar.reached.gate.after: Clue "toby_drops_burglar" needs itself first: toby_drops_burglar → toby_confession → toby_drops_burglar',
@@ -408,7 +408,7 @@ describe("the clue graph schema", () => {
   });
 });
 
-describe("the clue graph/3 case file", () => {
+describe("the clue graph/4 case file", () => {
   const artwork = {
     visual_direction: {
       art_style: "soft watercolour",
@@ -421,7 +421,7 @@ describe("the clue graph/3 case file", () => {
 
   it.each(["clue-graph/1", "clue-graph/2"])("rejects a %s file, naming the format", (format) => {
     const old = { ...greenhouse(), format };
-    expect(issues(old)).toContain(`format: Format "${format}" is not read: a case file is "clue-graph/3"`);
+    expect(issues(old)).toContain(`format: Format "${format}" is not read: a case file is "clue-graph/4"`);
   });
 
   it("rejects the clue-graph/1 fields", () => {
@@ -471,7 +471,7 @@ describe("the clue graph/3 case file", () => {
 
   it("gives the world view its facts, appearance and motive, and leaves artwork to the artwork view", () => {
     const view = buildClueGraphWorld(validateClueGraph({ ...greenhouse(), ...artwork }));
-    expect(view.schema_version).toBe("clue-graph/3");
+    expect(view.schema_version).toBe("clue-graph/4");
     expect(view.world.locations.find((place) => place.id === "workshop")?.description).toBe(
       committed.locations.workshop.facts.join(" "),
     );
@@ -550,7 +550,7 @@ describe("the clue graph command", () => {
     try {
       expect(run([GREENHOUSE])).toMatchObject({
         status: 0,
-        stdout: `OK: ${GREENHOUSE} (clue-graph/3, 39 clues, 8 conclusions)\n`,
+        stdout: `OK: ${GREENHOUSE} (clue-graph/4, 39 clues, 8 conclusions)\n`,
       });
       const broken = greenhouse();
       broken.metadata.time_budget = 4;
@@ -562,11 +562,11 @@ describe("the clue graph command", () => {
       fs.writeFileSync(file, JSON.stringify({ ...greenhouse(), format: "clue-graph/1" }));
       expect(run([file])).toMatchObject({
         status: 1,
-        stderr: expect.stringContaining('["format"]: Format "clue-graph/1" is not read: a case file is "clue-graph/3"'),
+        stderr: expect.stringContaining('["format"]: Format "clue-graph/1" is not read: a case file is "clue-graph/4"'),
       });
       fs.writeFileSync(file, "{");
       expect(run([file])).toMatchObject({ status: 2, stderr: expect.stringContaining(file) });
-      fs.writeFileSync(file, '{"format": "clue-graph/3", "format": "clue-graph/3"}');
+      fs.writeFileSync(file, '{"format": "clue-graph/4", "format": "clue-graph/4"}');
       expect(run([file])).toMatchObject({ status: 2, stderr: expect.stringContaining("Duplicate JSON key") });
       expect(run([path.join(dir, "missing.json")])).toMatchObject({
         status: 2,

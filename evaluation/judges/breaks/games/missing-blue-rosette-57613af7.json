@@ -1743,10 +1743,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You step into the striped Dog-Washing Tent. Three big wash tubs fill the space. It smells of soap and wet dog. At the back, a towel rack holds fluffy towels. Water has spilled onto the grass by the door, next to a mud puddle.\n\nTall Mr. Okafor rinses a tub. \"Hello there!\" he says, smiling.\n\nTilly holds a damp terrier called Biscuit. \"Hi,\" she whispers.",
+      "narration": "You step into the striped Dog-Washing Tent. Three big wash tubs fill the space. It smells of soap and wet dog. At the back, a towel rack holds fluffy towels. Water has spilled onto the grass by the door, next to a mud puddle.\n\nTall Mr. Okafor rinses a tub. He looks up and gives you a friendly nod.\n\nTilly holds a damp terrier called Biscuit. \"Hi,\" she whispers.",
       "narration_parts": [
         {
-          "text": "You step into the striped Dog-Washing Tent. Three big wash tubs fill the space. It smells of soap and wet dog. At the back, a towel rack holds fluffy towels. Water has spilled onto the grass by the door, next to a mud puddle.\n\nTall Mr. Okafor rinses a tub. \"Hello there!\" he says, smiling.\n\nTilly holds a damp terrier called Biscuit. \"Hi,\" she whispers.",
+          "text": "You step into the striped Dog-Washing Tent. Three big wash tubs fill the space. It smells of soap and wet dog. At the back, a towel rack holds fluffy towels. Water has spilled onto the grass by the door, next to a mud puddle.\n\nTall Mr. Okafor rinses a tub. He looks up and gives you a friendly nod.\n\nTilly holds a damp terrier called Biscuit. \"Hi,\" she whispers.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",

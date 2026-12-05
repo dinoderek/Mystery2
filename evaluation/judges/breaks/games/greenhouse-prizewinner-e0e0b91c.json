@@ -2188,7 +2188,7 @@
         "location_name": "The Potting Shed",
         "search_query": "the watering rota on the door",
         "revealed_clue_id": "clue_rota_purple_ink",
-        "revealed_clue_text": "Watering rota on the shed door: Toby crossed out Thursday, Friday, Saturday. 'MIA' written over in sparkly purple pen.",
+        "revealed_clue_text": "Watering rota on the shed door: Toby's name crossed out for Thursday, Friday, Saturday. 'MIA' written over in sparkly purple pen.",
         "revealed_clue_ids": [
           "clue_rota_purple_ink"
         ],
@@ -2204,7 +2204,7 @@
           "type": "search",
           "spot": "the watering rota on the door",
           "notebook": {
-            "clue_rota_purple_ink": "Watering rota on the shed door: Toby crossed out Thursday, Friday, Saturday. 'MIA' written over in sparkly purple pen."
+            "clue_rota_purple_ink": "Watering rota on the shed door: Toby's name crossed out for Thursday, Friday, Saturday. 'MIA' written over in sparkly purple pen."
           }
         },
         "lore": [
@@ -4260,10 +4260,10 @@
           "related_sequence": null
         }
       },
-      "narration": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who changed the rota, and what does that tell you about why he went in?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who really changed the rota?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
       "narration_parts": [
         {
-          "text": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who changed the rota, and what does that tell you about why he went in?",
+          "text": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who really changed the rota?",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",

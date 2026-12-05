@@ -51,22 +51,25 @@ Nothing merged between 29 October and 9 November.
 *narrator, judges, evals*
 
 - **Problem:** Free character play and the judge-led accusation had passed
-  single-turn checks, never whole games. In one played game Mia told the rota
-  as her own: "So I wrote my name instead", though Ms. Hale wrote it.
+  single-turn checks, never whole games. Asked for his key book, Mr. Dobbs
+  said "Bring Ms. Hale along, and we'll open it together", a rule of his own.
 - **Detected:** The live runs issues 449 and 450 held back, played together.
 - **Solution:** Agents played three detective games on each story case on
-  `782dfecc`, before both, and on `d9e0cd1c`, after both: 30 games, each
-  graded by its own commit's judges, since today's cannot read the older
-  cases. Faults from the after games became 18 narration break entries, on
-  the train game and two new clean games, The Squashed Dragon Crown and The
-  Smashed Prize Pumpkin.
+  `782dfecc`, before both, and on `d9e0cd1c`, after: 30 games, each graded by
+  its own commit's judges, since today's cannot read the older cases. Faults
+  from the after games became 18 narration break entries, on the train game
+  and two new clean games, The Squashed Dragon Crown and The Smashed Prize
+  Pumpkin. Mr. Dobbs dodged his key book in two after games and one before,
+  so the talk prompt now has a character asked what a thing of theirs shows
+  say it is there to look at.
 - **Result:** All 30 won; no spoiler major on either side. Fabrication went
   from 0.87 to 0.93 majors a game; 13 of the 14 after bear on the solution.
   The judge now probes once and rules, and 6 of 15 probes named a hole the
-  cited clues closed. Lore came on 35 of 199 talk turns, against 18 of 230;
-  18 new lies were reported, each with a reason. LIBRARY_RESULT Still open:
-  the operator's ruling on the fabrication split; Mia's rota story, in two of
-  three greenhouse games on both commits; hidden spots narrated empty.
+  cited clues closed. Lore came on 35 of 199 talk turns, against 18 of 230.
+  16 of 18 entries are caught in 3 of 3 samples; two are known misses. Two
+  new Dobbs cases went from 4 to 6 of 6; in three new games he never refused,
+  but pointed at the book on one frame once. Still open: Mia's rota story,
+  in 6 of 9 greenhouse games; hidden spots narrated empty.
 
 ### Free character play, checked on main
 

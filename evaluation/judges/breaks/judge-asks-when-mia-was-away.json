@@ -9,7 +9,7 @@
         45,
         "narration"
       ],
-      "was": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who changed the rota, and what does that tell you about why he went in?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+      "was": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who really changed the rota?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
       "value": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. One thing still needs pinning down. You say Mia was selling cake at nine. What shows Bertha was smashed while Mia was away at the fair?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
     },
     {
@@ -20,7 +20,7 @@
       ],
       "was": [
         {
-          "text": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who changed the rota, and what does that tell you about why he went in?",
+          "text": "The potting shed smells of soil and old string. You've laid it all out, step by step, like seeds in a neat row. You have laid out how and when. One thing does not fit. You say Toby crossed out his own watering shifts, but the rota's purple ink says otherwise. Who really changed the rota?",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",

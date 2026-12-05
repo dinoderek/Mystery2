@@ -73,7 +73,7 @@ Nothing merged between 29 October and 9 November.
   clean. Two sharper fixes caught the undated café and the paw-print
   culprit too, but raised false alarms on clean cases; the operator kept the
   earlier briefs. Still open: the café (1 of 3) and paw-print (2 of 3) marks,
-  and Mia's alibi without the crash time.
+  Pike's thin account down to 1 of 3, and Mia's alibi without the crash time.
 
 ### Cooperating mystery authors
 
@@ -544,6 +544,7 @@ Also:
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#482](https://github.com/dinoderek/Mystery2/pull/482)–[#483](https://github.com/dinoderek/Mystery2/pull/483),
 [#485](https://github.com/dinoderek/Mystery2/pull/485),
+[#487](https://github.com/dinoderek/Mystery2/pull/487),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
 [#478](https://github.com/dinoderek/Mystery2/issues/478)–[#479](https://github.com/dinoderek/Mystery2/issues/479)
 

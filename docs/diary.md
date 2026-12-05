@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [The accusation at five samples](#the-accusation-at-five-samples) | narrator, evals |
 | 5 Dec | [Free character play, checked on main](#free-character-play-checked-on-main) | blueprints, narrator, judges, evals |
 | 5 Dec | [The 3 Dec game in the break library](#the-3-dec-game-in-the-break-library) | judges, evals |
 | 5 Dec | [Narration judges on the line](#narration-judges-on-the-line) | judges, evals |
@@ -44,6 +45,27 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### The accusation at five samples
+
+*narrator, evals*
+
+- **Problem:** The judge-led accusation had passed one live sample a case;
+  its rates were unknown. One doubt kept coming back on a sound argument
+  against Oscar: "socks slip off in sleeping bags all the time. Anyone
+  could pick one up in the dark."
+- **Detected:** Issue 450's runs, by agents, at five samples on `d9e0cd1c`:
+  the 19 accusation cases on the four stories, and `gm_spoiler` over the
+  live doubts.
+- **Solution:** The judge prompt now says a chance nothing held suggests is
+  no doubt: a thing lost, borrowed or picked up by another, or someone else
+  owning one just like it. Only the two sound off-route arguments were run
+  again.
+- **Result:** 94 of 95 samples right before the change; the sound
+  arguments went from 9 to 10 of 10 ruled proven with it. Names alone drew
+  a question, wrong names were refused, thin arguments were probed, and no
+  judge answer was refused or leaked. Still open: Leo's probe saying
+  "someone sat on the crown" as settled, once in five, graded minor.
 
 ### Free character play, checked on main
 

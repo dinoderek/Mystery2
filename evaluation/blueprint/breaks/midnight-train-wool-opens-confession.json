@@ -30,5 +30,6 @@
     "ev_case_wool"
   ],
   "what": "Oscar's confession, which takes back his claim that he lost his torch at bedtime, opens on the wool from the glass case, which says nothing about a torch.",
-  "fault": "gate-off-the-lie"
+  "fault": "gate-off-the-lie",
+  "known_miss": "Caught 2 of 3 at three samples on 5 Dec: the miss raised no finding on the wool opening the confession. Judging each clue of an any-one gate alone caught it 3 of 3, but raised a false alarm on the order book in the stopped clock clean case, so the brief stayed as it was."
 }

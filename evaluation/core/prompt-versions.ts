@@ -28,6 +28,10 @@ export const NARRATOR_PROMPT_FILES: readonly string[] = [
 export const GENERATOR_PROMPT_FILES: readonly string[] = [
   "packages/blueprint-generator/src/clue-graph-prompt.md",
   "packages/blueprint-generator/src/index.ts",
+  "packages/blueprint-generator/src/hidden-truth.ts",
+  "packages/blueprint-generator/src/multi-agent-prompts.ts",
+  "packages/blueprint-generator/src/story-agent-contracts.ts",
+  "scripts/lib/generation-workspace.mjs",
   "evaluation/generator-harness/template/clue-graph/CLAUDE.md",
 ];
 

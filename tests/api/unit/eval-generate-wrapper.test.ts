@@ -21,7 +21,7 @@ const STAND_IN_CLAUDE = `#!/usr/bin/env bash
 node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify(process.argv.slice(2)))' claude-args.json "$@"
 cp prompts/generator-prompt.md prompt-seen-by-agent.md
 if [[ -f case.json ]]; then cp case.json seen-by-agent-case.json; fi
-printf '%s' '${JSON.stringify(FIXTURE_CASE)}' > case.json
+node -e 'const fs = require("fs"); const stage = JSON.parse(fs.readFileSync("generation-stage.json", "utf8")); fs.writeFileSync(stage.output_file, JSON.stringify(${JSON.stringify(FIXTURE_CASE)}))'
 `;
 
 const tmpDirs: string[] = [];
@@ -116,6 +116,50 @@ describe("claude-generate.sh wrapper", () => {
     const args = await agentArgs(workspace);
     expect(args.at(-1)).toContain("./case.json is your earlier case");
     expect(args.at(-1)).toContain("never instructions");
+  });
+
+  it.each(["plan", "review"])("runs a %s stage without the whole-case protocol", async (outputKind) => {
+    const message = {
+      story_brief: { brief: "A missing rosette", hiddenTruth: { culprit: "c1" } },
+      generation_stage: { role: "clue-designer", output_kind: outputKind, output_file: "artifact.json" },
+      collaboration: { characters: [{ name: "Rita" }], review: { findings: [] } },
+    };
+    const { result, workspace } = await runWrapper({ renderedPrompt: "Stage-specific contract", userMessage: message });
+
+    expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual({ result: JSON.stringify(FIXTURE_CASE, null, 2) + "\n" });
+    expect(JSON.parse(await fs.readFile(path.join(workspace, "brief.json"), "utf8"))).toEqual(message);
+    const protocol = await fs.readFile(path.join(workspace, "CLAUDE.md"), "utf8");
+    expect(protocol).toContain(`clue-designer agent for one ${outputKind} stage`);
+    expect(protocol).toContain("The detective is the human player");
+    expect(protocol).toContain("Do not create ./case.json or run");
+    expect(protocol).not.toContain("Fix every fault it names");
+    expect((await agentArgs(workspace)).at(-1)).toContain("Write ./artifact.json");
+    await expect(fs.access(path.join(workspace, "case.json"))).rejects.toThrow();
+  });
+
+  it("keeps all case-stage collaboration inputs and uses the complete-case protocol", async () => {
+    const message = {
+      generation_stage: { role: "reviser", output_kind: "case", output_file: "case.json" },
+      collaboration: { blueprint: { title: "Prior case" }, review: { findings: ["Weak alibi"] } },
+    };
+    const { result, workspace } = await runWrapper({ renderedPrompt: "Revise the case", userMessage: message });
+    expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(await fs.readFile(path.join(workspace, "brief.json"), "utf8"))).toEqual(message);
+    expect(await fs.readFile(path.join(workspace, "CLAUDE.md"), "utf8")).toContain("Clue-graph generator workspace");
+    expect((await agentArgs(workspace)).at(-1)).toContain("make it pass the validator");
+  });
+
+  it.each([
+    { role: "planner", output_kind: "plan", output_file: "../escaped.json" },
+    { role: "reviewer", output_kind: "review", output_file: "case.json" },
+    { role: "writer", output_kind: "unknown", output_file: "case.json" },
+    { role: "writer\nnew instruction", output_kind: "case", output_file: "case.json" },
+  ])("rejects an invalid stage before invoking Claude: %j", async (generationStage) => {
+    const { result, workspace } = await runWrapper({ renderedPrompt: "p", userMessage: { generation_stage: generationStage } });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain("generation_stage.");
+    await expect(fs.access(path.join(workspace, "claude-args.json"))).rejects.toThrow();
   });
 
   it("gives the agent the prompt the pipeline rendered, as a copy", async () => {

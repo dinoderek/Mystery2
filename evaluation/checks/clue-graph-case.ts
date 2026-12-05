@@ -11,6 +11,7 @@ import { isDeepStrictEqual } from "node:util";
 import { ZodError } from "zod";
 
 import { ClueGraphBriefSchema } from "../../packages/blueprint-generator/src/clue-graph-brief.ts";
+import { hiddenTruthIssues } from "../../packages/blueprint-generator/src/hidden-truth.ts";
 import { validateClueGraph } from "../../packages/shared/src/clue-graph-validator.ts";
 
 /** One mechanical check's result; `details` holds what failed, or is null. */
@@ -37,9 +38,13 @@ export function briefIssues(brief: unknown, candidate: unknown): string[] {
     ["size", parsed.data.size, "size"],
     ["size_overrides", parsed.data.sizeOverrides, "sizeOverrides"],
   ];
-  return asked
+  const issues = asked
     .filter(([field, wanted]) => !isDeepStrictEqual(metadata[field], wanted))
     .map(([field, wanted, from]) => `metadata.${field}: the brief's ${from} is ${JSON.stringify(wanted) ?? "not given"}, the case has ${JSON.stringify(metadata[field]) ?? "none"}`);
+  if (parsed.data.hiddenTruth) {
+    issues.push(...hiddenTruthIssues(candidate, parsed.data.hiddenTruth).map((issue) => `${issue.path.join(".")}: ${issue.message}`));
+  }
+  return issues;
 }
 
 export function runClueGraphChecks({ brief, blueprintCandidate }: { brief?: unknown; blueprintCandidate: unknown }): MechanicalCheck[] {

@@ -236,6 +236,8 @@ export const RoundSchema = z
     path: z.string().min(1),
     /** The model call that made this round's blueprint. */
     call: ModelCallSchema,
+    /** All authoring calls in a cooperating round; absent for the original single-call format. */
+    calls: z.array(ModelCallSchema).min(1).optional(),
     verdicts: z.array(VerdictSchema),
     summary: SummarySchema,
     /** The round's generator and judge calls' reported costs, summed; null when none reported one. */

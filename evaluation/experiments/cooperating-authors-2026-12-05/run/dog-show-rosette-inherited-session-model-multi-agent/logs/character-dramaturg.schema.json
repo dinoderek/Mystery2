@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "personality": {
+            "$ref": "#/properties/characters/items/properties/id"
+          },
+          "want": {
+            "$ref": "#/properties/characters/items/properties/id"
+          },
+          "fear": {
+            "$ref": "#/properties/characters/items/properties/id"
+          },
+          "truthful_account": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/characters/items/properties/id"
+            },
+            "minItems": 1
+          },
+          "secret_or_misunderstanding": {
+            "$ref": "#/properties/characters/items/properties/id"
+          },
+          "lie_and_retraction": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/characters/items/properties/id"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "personality",
+          "want",
+          "fear",
+          "truthful_account",
+          "secret_or_misunderstanding",
+          "lie_and_retraction"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "$ref": "#/properties/characters/items/properties/lie_and_retraction"
+    }
+  },
+  "required": [
+    "characters",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

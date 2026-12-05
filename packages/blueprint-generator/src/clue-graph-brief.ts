@@ -1,6 +1,10 @@
 import { z } from "zod";
 
-import { CLUE_GRAPH_SIZES, SizeOverridesSchema } from "../../shared/src/clue-graph-sizes.ts";
+import {
+  CLUE_GRAPH_SIZES,
+  SizeOverridesSchema,
+} from "../../shared/src/clue-graph-sizes.ts";
+import { HiddenTruthSeedSchema } from "./hidden-truth.ts";
 
 /**
  * A brief for a clue-graph case (`docs/clue-graph.md`): the story asked for
@@ -15,6 +19,8 @@ export const ClueGraphBriefSchema = z
     sizeOverrides: SizeOverridesSchema.optional(),
     titleHint: z.string().trim().min(1).optional(),
     mustInclude: z.array(z.string().trim().min(1)).optional(),
+    /** Optional immutable story facts, shared when comparing generation methods. */
+    hiddenTruth: HiddenTruthSeedSchema.optional(),
   })
   .strict();
 

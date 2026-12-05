@@ -1,0 +1,17 @@
+{
+  "binding": "generator-agent",
+  "model": "inherited-session-model",
+  "prompt_sha256": "c1748212076944f04ea1a2436871956c7fa502e9e31193e2a1dcdc60ea43813e",
+  "duration_ms": 263289,
+  "cost_usd": null,
+  "tokens": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "ok",
+      "duration_ms": 263288,
+      "cost_usd": null,
+      "tokens": null
+    }
+  ]
+}

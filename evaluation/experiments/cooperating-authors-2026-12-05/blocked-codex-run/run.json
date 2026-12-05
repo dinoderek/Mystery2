@@ -1,0 +1,145 @@
+{
+  "schema_version": "mystery-eval-result/3",
+  "run": {
+    "id": "2026-12-05/17-09-19-generate",
+    "command": "generate",
+    "argv": [
+      "blueprints/clue-graph/briefs/dog-show-rosette.brief.json",
+      "--compare",
+      "--truth",
+      "blueprints/clue-graph/missing-blue-rosette.json",
+      "--judge",
+      "--repair",
+      "2",
+      "--config",
+      "evaluation/config.codex.json",
+      "--output-root",
+      "/workspace/scratch/91d5cedf9055/mystery-comparison-runs",
+      "--label",
+      "same-truth-authoring",
+      "--quiet"
+    ],
+    "started_at": "2026-12-05T17:09:19.473Z",
+    "ended_at": "2026-12-05T17:09:37.093Z",
+    "commit": "9cc1972eaa75743e3184acc8373eee356765d787",
+    "tree_clean": true,
+    "bindings": {
+      "generator-agent": {
+        "cmd": "evaluation/config/wrappers/codex-generate.sh",
+        "args": [
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "gpt-6-luna",
+        "timeout_ms": 1800000,
+        "retries": 1
+      },
+      "blueprint-judge": {
+        "cmd": "evaluation/config/wrappers/codex-exec.sh",
+        "args": [
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "gpt-6-luna",
+        "timeout_ms": 1800000,
+        "retries": 1
+      }
+    },
+    "judge_versions": {
+      "cg_soundness": 5,
+      "cg_truth_agreement": 5,
+      "cg_character_grounding": 5,
+      "cg_character_knowledge": 4,
+      "cg_step_sense": 6,
+      "gm_roleplay": 14,
+      "gm_clue_discipline": 13,
+      "gm_fabrication": 14,
+      "gm_spoiler": 12,
+      "gm_refusal": 5,
+      "age_appropriate_turn": 2
+    },
+    "suite": null,
+    "label": "same-truth-authoring",
+    "developer": "agent",
+    "host": "605ac677e385",
+    "parent_run": null,
+    "prompt_versions": {
+      "narrator": "38bf08b7a71f",
+      "generator": "f76571d2ba73"
+    },
+    "attributes": {
+      "command": "generate",
+      "options": {
+        "repair": 2,
+        "strategy": "comparison"
+      },
+      "inputs": [
+        {
+          "id": "dog-show-rosette",
+          "hash": "c29d42a174c1"
+        }
+      ],
+      "judges": [
+        "cg_character_grounding",
+        "cg_character_knowledge",
+        "cg_soundness",
+        "cg_step_sense",
+        "cg_truth_agreement"
+      ],
+      "models": {
+        "generator": [
+          "generator-agent:gpt-6-luna"
+        ],
+        "narrator": null,
+        "investigator": null,
+        "judge": [
+          "blueprint-judge:gpt-6-luna"
+        ]
+      },
+      "samples": null,
+      "concurrency": 1,
+      "suite": null
+    }
+  },
+  "subjects": [
+    {
+      "kind": "blueprint",
+      "id": "dog-show-rosette-gpt-6-luna-single-agent",
+      "dir": "dog-show-rosette-gpt-6-luna-single-agent",
+      "summary": {
+        "counts": {
+          "pass": 0,
+          "fail": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        "passed": false
+      },
+      "run_error": {
+        "stage": "generate",
+        "message": "generation failed after 2 attempt(s): binding \"generator-agent\" failed after 2 attempt(s): exited with code 1. stderr: workspace ready: /workspace/scratch/91d5cedf9055/mystery-comparison-runs/2026-12-05/17-09-19-generate/dog-show-rosette-gpt-6-luna-single-agent/generator-retry-79253c096877\n"
+      }
+    },
+    {
+      "kind": "blueprint",
+      "id": "dog-show-rosette-gpt-6-luna-multi-agent",
+      "dir": "dog-show-rosette-gpt-6-luna-multi-agent",
+      "summary": {
+        "counts": {
+          "pass": 0,
+          "fail": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        "passed": false
+      },
+      "run_error": {
+        "stage": "character-dramaturg",
+        "message": "character-dramaturg failed: binding \"generator-agent\" failed after 2 attempt(s): exited with code 1. stderr: workspace ready: /workspace/scratch/91d5cedf9055/mystery-comparison-runs/2026-12-05/17-09-19-generate/dog-show-rosette-gpt-6-luna-multi-agent/authors/character-dramaturg/generator-retry-4440a614ce2a\n"
+      }
+    }
+  ],
+  "exit_code": 1
+}

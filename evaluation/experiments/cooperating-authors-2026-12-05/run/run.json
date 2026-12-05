@@ -1,0 +1,145 @@
+{
+  "schema_version": "mystery-eval-result/3",
+  "run": {
+    "id": "2026-12-05/17-15-48-generate",
+    "command": "generate",
+    "argv": [
+      "blueprints/clue-graph/briefs/dog-show-rosette.brief.json",
+      "--compare",
+      "--truth",
+      "blueprints/clue-graph/missing-blue-rosette.json",
+      "--judge",
+      "--repair",
+      "2",
+      "--parallelism",
+      "2",
+      "--config",
+      "/workspace/scratch/91d5cedf9055/session-evaluation-config.json",
+      "--output-root",
+      "/workspace/scratch/91d5cedf9055/mystery-session-comparison",
+      "--label",
+      "same-truth-session-backend",
+      "--quiet"
+    ],
+    "started_at": "2026-12-05T17:15:48.783Z",
+    "ended_at": "2026-12-05T17:49:22.116Z",
+    "commit": "acd604eb802ed3e140f68550ef496a4ef888dd55",
+    "tree_clean": true,
+    "bindings": {
+      "generator-agent": {
+        "cmd": "node",
+        "args": [
+          "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+          "generate",
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "inherited-session-model",
+        "timeout_ms": 1800000,
+        "retries": 0
+      },
+      "blueprint-judge": {
+        "cmd": "node",
+        "args": [
+          "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+          "judge",
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "inherited-session-model",
+        "timeout_ms": 1800000,
+        "retries": 0
+      }
+    },
+    "judge_versions": {
+      "cg_soundness": 5,
+      "cg_truth_agreement": 5,
+      "cg_character_grounding": 5,
+      "cg_character_knowledge": 4,
+      "cg_step_sense": 6,
+      "gm_roleplay": 14,
+      "gm_clue_discipline": 13,
+      "gm_fabrication": 14,
+      "gm_spoiler": 12,
+      "gm_refusal": 5,
+      "age_appropriate_turn": 2
+    },
+    "suite": null,
+    "label": "same-truth-session-backend",
+    "developer": "agent",
+    "host": "605ac677e385",
+    "parent_run": null,
+    "prompt_versions": {
+      "narrator": "38bf08b7a71f",
+      "generator": "36f5273f86f0"
+    },
+    "attributes": {
+      "command": "generate",
+      "options": {
+        "repair": 2,
+        "strategy": "comparison"
+      },
+      "inputs": [
+        {
+          "id": "dog-show-rosette",
+          "hash": "c29d42a174c1"
+        }
+      ],
+      "judges": [
+        "cg_character_grounding",
+        "cg_character_knowledge",
+        "cg_soundness",
+        "cg_step_sense",
+        "cg_truth_agreement"
+      ],
+      "models": {
+        "generator": [
+          "generator-agent:inherited-session-model"
+        ],
+        "narrator": null,
+        "investigator": null,
+        "judge": [
+          "blueprint-judge:inherited-session-model"
+        ]
+      },
+      "samples": null,
+      "concurrency": 2,
+      "suite": null
+    }
+  },
+  "subjects": [
+    {
+      "kind": "blueprint",
+      "id": "dog-show-rosette-inherited-session-model-single-agent",
+      "dir": "dog-show-rosette-inherited-session-model-single-agent",
+      "summary": {
+        "counts": {
+          "pass": 3,
+          "fail": 3,
+          "error": 0,
+          "skipped": 0
+        },
+        "passed": false
+      },
+      "run_error": null
+    },
+    {
+      "kind": "blueprint",
+      "id": "dog-show-rosette-inherited-session-model-multi-agent",
+      "dir": "dog-show-rosette-inherited-session-model-multi-agent",
+      "summary": {
+        "counts": {
+          "pass": 6,
+          "fail": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      "run_error": null
+    }
+  ],
+  "exit_code": 2
+}

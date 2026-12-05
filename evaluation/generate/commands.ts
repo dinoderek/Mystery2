@@ -40,7 +40,12 @@ import { runModel } from "../core/runner.ts";
 import { bindingLabel, contentHash } from "../core/suite-attributes.ts";
 import { createRunTimer } from "../core/timing.ts";
 import { caseParser } from "./blueprint-answer.ts";
+import { writeGenerationComparison } from "./comparison.ts";
+import { runMultiAgentGeneration } from "./multi-agent.ts";
 import { repairLoop, roundLines, runCostLine } from "./repair.ts";
+import { generationStrategies, lockBrief, readHiddenTruth } from "./strategy.ts";
+import type { GenerationStrategy } from "./strategy.ts";
+import type { HiddenTruthSeed } from "../../packages/blueprint-generator/src/hidden-truth.ts";
 
 /** A case's repair rounds when `--repair` is not given, and the most it may ask for. */
 export const CLUE_GRAPH_REPAIR = { default: 2, max: 5 } as const;
@@ -54,6 +59,9 @@ const HELP = formatHelp({
     "Turns each clue-graph brief (a brief file or a spec directory holding input.brief.json) into a clue-graph case, checks it, and writes one result.json per brief and model. Exits 0 when all pass, 2 when a case fails a check or a judge, 1 when the run breaks.",
   options: [
     ["--model <id>", "the generator agent's model for these runs. Repeatable; every brief runs with every model (default: the binding's own)"],
+    ["--strategy <name>", "single-agent (default) or multi-agent: cooperating case authors; the detective is always human"],
+    ["--truth <file>", "lock the truth and cast/place identities from a seed or case JSON; authored clues are excluded"],
+    ["--compare", "run both strategies with the same locked truth, model and repair ceiling; save comparison.json and comparison.md"],
     ["--judge", "judge each case straight after, as judge blueprint does"],
     ["--repair <n>", `up to n rounds in which the generator fixes the faults its failing checks and judges report, and every check and judge runs again (default: ${CLUE_GRAPH_REPAIR.default}, at most ${CLUE_GRAPH_REPAIR.max})`],
     ["--install", "copy each case into the game's library at blueprints/clue-graph/<metadata.id>.json once its final round passed every check and judge it ran"],
@@ -93,7 +101,7 @@ interface BriefInput {
 }
 
 /** Reads each brief as a clue-graph brief. */
-async function readBriefs(inputs: readonly string[]): Promise<BriefInput[]> {
+async function readBriefs(inputs: readonly string[], seed: HiddenTruthSeed | undefined, compare: boolean): Promise<BriefInput[]> {
   const briefs: BriefInput[] = [];
   for (const input of inputs) {
     const source = await resolveBrief(input);
@@ -102,24 +110,30 @@ async function readBriefs(inputs: readonly string[]): Promise<BriefInput[]> {
       const issues = parsed.error.issues.map((issue) => `${issue.path.join(".") || "(root)"}: ${issue.message}`).join("; ");
       throw new InputError(`brief ${source.file} is not a clue-graph brief: ${issues}`);
     }
-    briefs.push({ slug: source.slug, brief: parsed.data });
+    briefs.push({ slug: source.slug, brief: lockBrief(parsed.data, seed, compare) });
   }
   return briefs;
 }
 
 interface Job {
   id: string;
+  comparisonId: string;
+  strategy: GenerationStrategy;
   brief: ClueGraphBrief;
   /** The generator binding with this job's model. */
   binding: ResolvedBinding;
 }
 
 /** One job for every brief and model; a job with no model uses the binding's. */
-function planJobs(briefs: readonly BriefInput[], binding: ResolvedBinding, models: readonly string[]): Job[] {
+function planJobs(briefs: readonly BriefInput[], binding: ResolvedBinding, models: readonly string[], strategies: readonly GenerationStrategy[]): Job[] {
   return briefs.flatMap(({ slug, brief }) =>
-    (models.length > 0 ? models : [null]).map((model) => {
+    (models.length > 0 ? models : [null]).flatMap((model) => {
       const jobBinding = model === null ? binding : { ...binding, model };
-      return { id: slugify([slug, jobBinding.model].filter(Boolean).join(" ")), brief, binding: jobBinding };
+      const comparisonId = slugify([slug, jobBinding.model].filter(Boolean).join(" "));
+      return strategies.map((strategy) => ({
+        id: strategies.length > 1 || strategy === "multi-agent" ? `${comparisonId}-${strategy}` : comparisonId,
+        comparisonId, strategy, brief, binding: jobBinding,
+      }));
     }),
   );
 }
@@ -143,6 +157,18 @@ interface RunSettings {
  */
 async function produce(job: Job, subject: BlueprintSubject, settings: RunSettings): Promise<unknown> {
   const { timer, folder } = subject;
+  if (job.strategy === "multi-agent") {
+    subject.production = [];
+    const made = await timer.stage("generate_multi_agent", () => runMultiAgentGeneration({
+      brief: job.brief, binding: job.binding, logDir: folder.logDir,
+      artifactDir: path.join(folder.dir, "authors"),
+      onCall: (call) => { subject.production!.push(call); },
+      write: settings.quiet ? undefined : settings.write,
+    }));
+    subject.blueprintCall = made.blueprintCall;
+    job.brief = { ...job.brief, hiddenTruth: made.hiddenTruth };
+    return made.blueprint;
+  }
   const chatInput = await timer.stage("build_generation_input", () => buildClueGraphGenerationChatInput(job.brief));
   settings.write(`[eval] ${job.id}: generating via ${job.binding.name}${job.binding.model ? ` (${job.binding.model})` : ""}`);
   const digest = startDigest(`generate ${job.id}`, ["generate"], { logDir: folder.logDir, quiet: settings.quiet, write: settings.write });
@@ -258,6 +284,23 @@ async function installAll(done: ReadonlyArray<{ job: Job; result: Result; subjec
   return ok;
 }
 
+async function compareAll(done: ReadonlyArray<{ job: Job; result: Result; subject: BlueprintSubject }>, settings: RunSettings & JudgeSettings): Promise<boolean> {
+  let comparable = true;
+  for (const id of unique(done.map(({ job }) => job.comparisonId))) {
+    const pair = done.filter(({ job }) => job.comparisonId === id);
+    const first = pair[0].job;
+    const directory = path.join(settings.run.dir, "comparisons", id);
+    const report = await writeGenerationComparison({
+      directory, brief: first.brief, truthSeed: first.brief.hiddenTruth!,
+      arms: pair.map(({ job, result, subject }) => ({ strategy: job.strategy, directory: subject.folder.dir, result })),
+      settings: { repair: settings.repair, judge: settings.binding !== null, model: first.binding.model },
+    });
+    comparable &&= report.comparable;
+    settings.write(`[eval] comparison: ${path.join(directory, report.artifacts.markdown)}${report.comparable ? "" : " (not comparable; see issues)"}`);
+  }
+  return comparable;
+}
+
 export const generateCommand: EvalCommand = {
   name: "generate",
   summary: "Turn clue-graph briefs into cases with the generator agent, then check them",
@@ -266,6 +309,9 @@ export const generateCommand: EvalCommand = {
     const { common, values, positionals } = parseCommandArgs(argv, {
       options: {
         model: { type: "string", multiple: true },
+        strategy: { type: "string" },
+        truth: { type: "string" },
+        compare: { type: "boolean" },
         judge: { type: "boolean" },
         repair: { type: "string" },
         install: { type: "boolean" },
@@ -278,11 +324,13 @@ export const generateCommand: EvalCommand = {
     const parallelism = parseParallelism(values.parallelism);
     const quiet = values.quiet === true;
     const repair = parseRepair(values.repair);
-    const briefs = await readBriefs(positionals);
+    const strategies = generationStrategies(values);
+    const compare = values.compare === true;
+    const briefs = await readBriefs(positionals, await readHiddenTruth(values.truth), compare);
 
     const config = loadConfig({ root: context.root, configPath: common.configPath, modelOverrides: common.modelOverrides });
     const binding = resolveBinding(config, GENERATOR_BINDING, { root: context.root });
-    const jobs = planJobs(briefs, binding, models);
+    const jobs = planJobs(briefs, binding, models, strategies);
     const judge = values.judge === true ? judgeBindingFor("all", context, common) : null;
 
     const run = createRunFolder({
@@ -295,7 +343,7 @@ export const generateCommand: EvalCommand = {
       bindings: bindingsUsed(jobs, judge),
       attributes: {
         // `--install` acts after the run, on what it made; `--judge` shows in the judges.
-        options: { repair },
+        options: { repair, ...(compare ? { strategy: "comparison" } : strategies[0] === "multi-agent" ? { strategy: "multi-agent" } : {}) },
         inputs: briefs.map(({ slug, brief }) => ({ id: slug, hash: contentHash(brief) })),
         judges: selectedJudgeIds(judge ? "all" : "none"),
         models: { generator: jobs.map((job) => bindingLabel(job.binding)), judge: judge ? [bindingLabel(judge)] : [] },
@@ -307,6 +355,7 @@ export const generateCommand: EvalCommand = {
     const settings = { run, quiet, write: context.out, binding: judge, repair };
     const done = await mapPool(jobs, parallelism, (job) => runJob(job, settings));
     const index = await run.finish();
+    const comparable = compare ? await compareAll(done, settings) : true;
 
     for (const { job, result, subject } of done) {
       context.out(`[eval] ${job.id}:`);
@@ -315,6 +364,6 @@ export const generateCommand: EvalCommand = {
     }
     if (repair > 0) context.out(runCostLine(done.map(({ result }) => result)));
     const installed = values.install === true ? await installAll(done, getBlueprintsDir(context.root, context.env), context.out) : true;
-    return installed ? index.exit_code : 1;
+    return !installed ? 1 : index.exit_code || (comparable ? 0 : 2);
   },
 };

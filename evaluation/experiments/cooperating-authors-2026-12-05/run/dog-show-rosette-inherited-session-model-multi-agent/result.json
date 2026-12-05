@@ -1,0 +1,1659 @@
+{
+  "schema_version": "mystery-eval-result/3",
+  "run": {
+    "id": "2026-12-05/17-15-48-generate",
+    "command": "generate",
+    "argv": [
+      "blueprints/clue-graph/briefs/dog-show-rosette.brief.json",
+      "--compare",
+      "--truth",
+      "blueprints/clue-graph/missing-blue-rosette.json",
+      "--judge",
+      "--repair",
+      "2",
+      "--parallelism",
+      "2",
+      "--config",
+      "/workspace/scratch/91d5cedf9055/session-evaluation-config.json",
+      "--output-root",
+      "/workspace/scratch/91d5cedf9055/mystery-session-comparison",
+      "--label",
+      "same-truth-session-backend",
+      "--quiet"
+    ],
+    "started_at": "2026-12-05T17:15:48.783Z",
+    "ended_at": "2026-12-05T17:49:22.105Z",
+    "commit": "acd604eb802ed3e140f68550ef496a4ef888dd55",
+    "tree_clean": true,
+    "bindings": {
+      "generator-agent": {
+        "cmd": "node",
+        "args": [
+          "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+          "generate",
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "inherited-session-model",
+        "timeout_ms": 1800000,
+        "retries": 0
+      },
+      "blueprint-judge": {
+        "cmd": "node",
+        "args": [
+          "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+          "judge",
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "inherited-session-model",
+        "timeout_ms": 1800000,
+        "retries": 0
+      }
+    },
+    "judge_versions": {
+      "cg_soundness": 5,
+      "cg_truth_agreement": 5,
+      "cg_character_grounding": 5,
+      "cg_character_knowledge": 4,
+      "cg_step_sense": 6,
+      "gm_roleplay": 14,
+      "gm_clue_discipline": 13,
+      "gm_fabrication": 14,
+      "gm_spoiler": 12,
+      "gm_refusal": 5,
+      "age_appropriate_turn": 2
+    },
+    "suite": null,
+    "label": "same-truth-session-backend",
+    "developer": "agent",
+    "host": "605ac677e385",
+    "parent_run": null,
+    "prompt_versions": {
+      "narrator": "38bf08b7a71f",
+      "generator": "36f5273f86f0"
+    },
+    "attributes": {
+      "command": "generate",
+      "options": {
+        "repair": 2,
+        "strategy": "comparison"
+      },
+      "inputs": [
+        {
+          "id": "dog-show-rosette",
+          "hash": "c29d42a174c1"
+        }
+      ],
+      "judges": [
+        "cg_character_grounding",
+        "cg_character_knowledge",
+        "cg_soundness",
+        "cg_step_sense",
+        "cg_truth_agreement"
+      ],
+      "models": {
+        "generator": [
+          "generator-agent:inherited-session-model"
+        ],
+        "narrator": null,
+        "investigator": null,
+        "judge": [
+          "blueprint-judge:inherited-session-model"
+        ]
+      },
+      "samples": null,
+      "concurrency": 2,
+      "suite": null
+    }
+  },
+  "subject": {
+    "kind": "blueprint",
+    "id": "dog-show-rosette-inherited-session-model-multi-agent",
+    "path": "rounds/1/blueprint.json"
+  },
+  "production": {
+    "calls": [
+      {
+        "binding": "generator-agent",
+        "model": "inherited-session-model",
+        "prompt_sha256": "c1748212076944f04ea1a2436871956c7fa502e9e31193e2a1dcdc60ea43813e",
+        "duration_ms": 263289,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 263288,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      {
+        "binding": "generator-agent",
+        "model": "inherited-session-model",
+        "prompt_sha256": "0675c959a2aa3a3acf0774184f5698fc7593c25e258c9eef3dca45db5dd8e2c4",
+        "duration_ms": 447107,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 447105,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      {
+        "binding": "generator-agent",
+        "model": "inherited-session-model",
+        "prompt_sha256": "2da86d44281c08f6af3188ab272c847f6f6a1d3f14a4582f33034c80772f42e9",
+        "duration_ms": 382545,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 382543,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      {
+        "binding": "generator-agent",
+        "model": "inherited-session-model",
+        "prompt_sha256": "725674ce7eab045ff6d5bfc690fd7c15821b55154fc18bbc4c3ce4d0f5c90e7d",
+        "duration_ms": 256776,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 256775,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      {
+        "binding": "generator-agent",
+        "model": "inherited-session-model",
+        "prompt_sha256": "d6d9b1c662f9f418e1d9e643f8e88da0c9580fcf02c9c637d89f1624a256e8b6",
+        "duration_ms": 124698,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 124697,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      {
+        "binding": "generator-agent",
+        "model": "inherited-session-model",
+        "prompt_sha256": "40ba364b55a61bb6fa6a1d5e78c4b9fe05b775980c9d3d2bff7d069726defdea",
+        "duration_ms": 174692,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 174691,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      }
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "clue_graph_valid",
+      "tier": "mechanical",
+      "status": "pass"
+    },
+    {
+      "id": "cg_soundness",
+      "tier": "judge",
+      "status": "pass",
+      "findings": [],
+      "details": {
+        "reasoning": "Each conclusion's point follows. The circumstantial culprit branch relies on the combined evidence, including Oliver's stated continuous presence at the stall, rather than treating the paw print or possession as individually decisive. Its acknowledged gap in independent observation does not invalidate Oliver's account under the stated treatment of statements. The admission branch directly establishes the taking, and the remaining conclusions respect what their named witnesses and evidence establish.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "blueprint-judge",
+        "model": "inherited-session-model",
+        "prompt_sha256": "3c8969dffad95f2aa6c450ad28ed797d45dc829b15da19975de452174d217dcf",
+        "duration_ms": 198996,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 198995,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      "answer": {
+        "conclusions": [
+          {
+            "conclusion_id": "culprit_tilly",
+            "follows": "yes",
+            "note": "Both branches support Tilly's taking: the first combines Oliver's account excluding him with witnessed handling, matching recovery and a contradicted denial; the second supplies her admission and recovery."
+          },
+          {
+            "conclusion_id": "taking_time_checked",
+            "follows": "yes",
+            "note": "The admitted 10:30 taking is consistent with the independent 10:25 sighting; their different evidential roles are preserved."
+          },
+          {
+            "conclusion_id": "oliver_cleared",
+            "follows": "yes",
+            "note": "The named culprit conclusion attributes the taking to Tilly, and the later sighting excludes Oliver's earlier visit as the occasion of disappearance."
+          },
+          {
+            "conclusion_id": "oliver_bun_explained",
+            "follows": "yes",
+            "note": "Oliver's admission explains both licking his fingers and denying the visit; the later sighting confirms the prize remained afterwards."
+          },
+          {
+            "conclusion_id": "clean_biscuit_explained",
+            "follows": "yes",
+            "note": "The washing history explicitly places Biscuit's muddy condition before his 10:45 wash."
+          },
+          {
+            "conclusion_id": "unseen_movements",
+            "follows": "yes",
+            "note": "The witnesses describe the relevant gaps in observation, so their lack of a sighting cannot establish that Tilly stayed put."
+          },
+          {
+            "conclusion_id": "stall_account_limits",
+            "follows": "yes",
+            "note": "Oliver's account covers the delivery interval, while Mrs. Dove confirms only his presence before and after her absence."
+          },
+          {
+            "conclusion_id": "towel_rack_explained",
+            "follows": "yes",
+            "note": "The taking and storage statements distinguish the earlier pinning location from the current bag location, which recovery confirms."
+          },
+          {
+            "conclusion_id": "tilly_reason",
+            "follows": "yes",
+            "note": "The named statements supply the wish to reward Biscuit and the later fear; recovery supplies the rosette's condition."
+          }
+        ],
+        "findings": [],
+        "verdict": "pass",
+        "reasoning": "Each conclusion's point follows. The circumstantial culprit branch relies on the combined evidence, including Oliver's stated continuous presence at the stall, rather than treating the paw print or possession as individually decisive. Its acknowledged gap in independent observation does not invalidate Oliver's account under the stated treatment of statements. The admission branch directly establishes the taking, and the remaining conclusions respect what their named witnesses and evidence establish."
+      }
+    },
+    {
+      "id": "cg_truth_agreement",
+      "tier": "judge",
+      "status": "pass",
+      "findings": [],
+      "details": {
+        "reasoning": "The evidence, true statements and account entries agree with the timeline and motive. Both denials are false for their stated reasons. Mrs. Dove's sighting directly contradicts Oliver's denial of entering the marquee. Mr. Okafor's observation of Tilly handling a blue frilly object, combined with recovery of the matching missing rosette beneath the towel in that bag, contradicts her denial of having had it without relying on her subsequent admission.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "blueprint-judge",
+        "model": "inherited-session-model",
+        "prompt_sha256": "7a13bb7c8c15f8550cd363aa84c378a50df986abf76dc6f6b2ae2912d39c6954",
+        "duration_ms": 142876,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 142875,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      "answer": {
+        "findings": [],
+        "verdict": "pass",
+        "reasoning": "The evidence, true statements and account entries agree with the timeline and motive. Both denials are false for their stated reasons. Mrs. Dove's sighting directly contradicts Oliver's denial of entering the marquee. Mr. Okafor's observation of Tilly handling a blue frilly object, combined with recovery of the matching missing rosette beneath the towel in that bag, contradicts her denial of having had it without relying on her subsequent admission."
+      }
+    },
+    {
+      "id": "cg_character_grounding",
+      "tier": "judge",
+      "status": "pass",
+      "findings": [],
+      "details": {
+        "reasoning": "All four characters have grounded knowledge, distinct playable personalities and wants consistent with their actions. The lies have clear personal reasons, the tells reflect what their sources hide, and the roles match the timeline. Appearances neither contradict the evidence nor disclose gated facts.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "blueprint-judge",
+        "model": "inherited-session-model",
+        "prompt_sha256": "056400f1263cc0c6dda357bb7977d1d7f2eef39f32579c1c4e57c1b971b341a4",
+        "duration_ms": 323706,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 323705,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      "answer": {
+        "characters": [
+          {
+            "character_id": "oliver",
+            "fits": true,
+            "note": "His bun theft, denial and later admission fit his embarrassment and fear of being blamed; his knowledge comes from his own visit and stall work."
+          },
+          {
+            "character_id": "dove",
+            "fits": true,
+            "note": "Her sightings fit her tea delivery and stall work, with explicit limits on what she observed. Her practical warmth and concern about unfair blame support her witness role."
+          },
+          {
+            "character_id": "okafor",
+            "fits": true,
+            "note": "He knows the washing order and witnessed the collar removal. His careful words and glance at the bag fit his reluctance to accuse Tilly on an uncertain identification."
+          },
+          {
+            "character_id": "tilly",
+            "fits": true,
+            "note": "She committed the taking. Her affection for Biscuit, shame, denial and collar-smoothing tell fit her motive and subsequent fear."
+          }
+        ],
+        "findings": [],
+        "verdict": "pass",
+        "reasoning": "All four characters have grounded knowledge, distinct playable personalities and wants consistent with their actions. The lies have clear personal reasons, the tells reflect what their sources hide, and the roles match the timeline. Appearances neither contradict the evidence nor disclose gated facts."
+      }
+    },
+    {
+      "id": "cg_character_knowledge",
+      "tier": "judge",
+      "status": "pass",
+      "findings": [],
+      "details": {
+        "reasoning": "Common knowledge provides the setting, roles and introductions for all four. Their chronological accounts supply the relevant activities and observational limits through the appropriate clues. The free entries about opening the washing tent and staying beside Biscuit at 10:45 are knowable, reveal no protected deduction and contradict no account.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "blueprint-judge",
+        "model": "inherited-session-model",
+        "prompt_sha256": "f1ebcf7a83f550a29a4dcbd9bcdc977be37e1bcddff1f13aa103a92311441f3f",
+        "duration_ms": 339749,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 339746,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      "answer": {
+        "characters": [
+          {
+            "character_id": "oliver",
+            "enough": true,
+            "note": "Shared knowledge supplies his job and introductions; his account covers the concealed visit, later work and limits of observation."
+          },
+          {
+            "character_id": "dove",
+            "enough": true,
+            "note": "Her role and surroundings are public; account clues cover her movements, sightings and observation gaps."
+          },
+          {
+            "character_id": "okafor",
+            "enough": true,
+            "note": "His ordinary work is freely available; washing history, the turned back and the blue frill remain in their respective clues."
+          },
+          {
+            "character_id": "tilly",
+            "enough": true,
+            "note": "Her ownership and present location are public; her earlier actions and motive remain gated, while the later free whereabouts reveal neither."
+          }
+        ],
+        "findings": [],
+        "verdict": "pass",
+        "reasoning": "Common knowledge provides the setting, roles and introductions for all four. Their chronological accounts supply the relevant activities and observational limits through the appropriate clues. The free entries about opening the washing tent and staying beside Biscuit at 10:45 are knowable, reveal no protected deduction and contradict no account."
+      }
+    },
+    {
+      "id": "cg_step_sense",
+      "tier": "judge",
+      "status": "pass",
+      "findings": [],
+      "details": {
+        "reasoning": "Every step has an understandable lead for a six-year-old. The evidence challenges the actual denials, the tells point to the subjects of the gentle questions, and Tilly’s admission naturally invites questions about the prize’s whereabouts and her failure to return it. No step needs the hidden timeline, motive or a later clue.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "call": {
+        "binding": "blueprint-judge",
+        "model": "inherited-session-model",
+        "prompt_sha256": "570e97ee7160efaec7e6ffec16b522f904340aec68a380b4bdcef3a07a5670ed",
+        "duration_ms": 154903,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 154902,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      "answer": {
+        "steps": [
+          {
+            "clue_id": "okafor_blue_frill",
+            "leads": "yes",
+            "note": "The muddy paw print invites questions for the dog washer; the recovered prize and his glance at the bag directly invite asking what he noticed before the bath."
+          },
+          {
+            "clue_id": "oliver_bun_admission",
+            "leads": "yes",
+            "note": "Mrs. Dove saw Oliver leave the marquee, directly contradicting his denial of entering it."
+          },
+          {
+            "clue_id": "tilly_taking",
+            "leads": "yes",
+            "note": "The recovered rosette matches the object Tilly was seen handling and hiding, contradicting her denial. Her attention to Biscuit and his collar also suggests asking whether she wanted him to wear the prize."
+          },
+          {
+            "clue_id": "tilly_storage",
+            "leads": "yes",
+            "note": "After Tilly admits taking the prize and putting it on Biscuit, asking where she put it next is natural."
+          },
+          {
+            "clue_id": "tilly_fear",
+            "leads": "yes",
+            "note": "After Tilly admits taking the prize, the opening announcement of its loss naturally prompts asking why she did not return it."
+          }
+        ],
+        "findings": [],
+        "verdict": "pass",
+        "reasoning": "Every step has an understandable lead for a six-year-old. The evidence challenges the actual denials, the tells point to the subjects of the gentle questions, and Tilly’s admission naturally invites questions about the prize’s whereabouts and her failure to return it. No step needs the hidden timeline, motive or a later clue."
+      }
+    }
+  ],
+  "summary": {
+    "counts": {
+      "pass": 6,
+      "fail": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "passed": true
+  },
+  "run_error": null,
+  "timing": {
+    "total_ms": 2013303,
+    "stages": [
+      {
+        "name": "generate_multi_agent",
+        "duration_ms": 1211154
+      },
+      {
+        "name": "write_blueprint",
+        "duration_ms": 1
+      },
+      {
+        "name": "mechanical",
+        "duration_ms": 4,
+        "detail": {
+          "checks": 1
+        }
+      },
+      {
+        "name": "blueprint_schema_validate",
+        "duration_ms": 1
+      },
+      {
+        "name": "dimensions",
+        "duration_ms": 287675,
+        "detail": {
+          "count": 5,
+          "parallel": true
+        }
+      },
+      {
+        "name": "repair_round_1",
+        "duration_ms": 514463
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "cg_character_grounding",
+        "duration_ms": 287675,
+        "steps": [
+          {
+            "name": "load_definition",
+            "duration_ms": 1
+          },
+          {
+            "name": "compose_prompt",
+            "duration_ms": 0
+          },
+          {
+            "name": "judge",
+            "duration_ms": 287674,
+            "detail": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cg_character_knowledge",
+        "duration_ms": 284167,
+        "steps": [
+          {
+            "name": "load_definition",
+            "duration_ms": 1
+          },
+          {
+            "name": "compose_prompt",
+            "duration_ms": 0
+          },
+          {
+            "name": "judge",
+            "duration_ms": 284166,
+            "detail": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cg_soundness",
+        "duration_ms": 191996,
+        "steps": [
+          {
+            "name": "load_definition",
+            "duration_ms": 1
+          },
+          {
+            "name": "compose_prompt",
+            "duration_ms": 0
+          },
+          {
+            "name": "judge",
+            "duration_ms": 191995,
+            "detail": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cg_step_sense",
+        "duration_ms": 225566,
+        "steps": [
+          {
+            "name": "load_definition",
+            "duration_ms": 1
+          },
+          {
+            "name": "compose_prompt",
+            "duration_ms": 0
+          },
+          {
+            "name": "judge",
+            "duration_ms": 225564,
+            "detail": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cg_truth_agreement",
+        "duration_ms": 140903,
+        "steps": [
+          {
+            "name": "load_definition",
+            "duration_ms": 1
+          },
+          {
+            "name": "compose_prompt",
+            "duration_ms": 0
+          },
+          {
+            "name": "judge",
+            "duration_ms": 140901,
+            "detail": {
+              "attempts": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "path": "blueprint.json",
+      "call": {
+        "binding": "generator-agent",
+        "model": "inherited-session-model",
+        "prompt_sha256": "d6d9b1c662f9f418e1d9e643f8e88da0c9580fcf02c9c637d89f1624a256e8b6",
+        "duration_ms": 124698,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 124697,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      "calls": [
+        {
+          "binding": "generator-agent",
+          "model": "inherited-session-model",
+          "prompt_sha256": "c1748212076944f04ea1a2436871956c7fa502e9e31193e2a1dcdc60ea43813e",
+          "duration_ms": 263289,
+          "cost_usd": null,
+          "tokens": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "outcome": "ok",
+              "duration_ms": 263288,
+              "cost_usd": null,
+              "tokens": null
+            }
+          ]
+        },
+        {
+          "binding": "generator-agent",
+          "model": "inherited-session-model",
+          "prompt_sha256": "0675c959a2aa3a3acf0774184f5698fc7593c25e258c9eef3dca45db5dd8e2c4",
+          "duration_ms": 447107,
+          "cost_usd": null,
+          "tokens": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "outcome": "ok",
+              "duration_ms": 447105,
+              "cost_usd": null,
+              "tokens": null
+            }
+          ]
+        },
+        {
+          "binding": "generator-agent",
+          "model": "inherited-session-model",
+          "prompt_sha256": "2da86d44281c08f6af3188ab272c847f6f6a1d3f14a4582f33034c80772f42e9",
+          "duration_ms": 382545,
+          "cost_usd": null,
+          "tokens": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "outcome": "ok",
+              "duration_ms": 382543,
+              "cost_usd": null,
+              "tokens": null
+            }
+          ]
+        },
+        {
+          "binding": "generator-agent",
+          "model": "inherited-session-model",
+          "prompt_sha256": "725674ce7eab045ff6d5bfc690fd7c15821b55154fc18bbc4c3ce4d0f5c90e7d",
+          "duration_ms": 256776,
+          "cost_usd": null,
+          "tokens": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "outcome": "ok",
+              "duration_ms": 256775,
+              "cost_usd": null,
+              "tokens": null
+            }
+          ]
+        },
+        {
+          "binding": "generator-agent",
+          "model": "inherited-session-model",
+          "prompt_sha256": "d6d9b1c662f9f418e1d9e643f8e88da0c9580fcf02c9c637d89f1624a256e8b6",
+          "duration_ms": 124698,
+          "cost_usd": null,
+          "tokens": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "outcome": "ok",
+              "duration_ms": 124697,
+              "cost_usd": null,
+              "tokens": null
+            }
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "clue_graph_valid",
+          "tier": "mechanical",
+          "status": "pass"
+        },
+        {
+          "id": "cg_soundness",
+          "tier": "judge",
+          "status": "pass",
+          "findings": [
+            {
+              "severity": "minor",
+              "kind": "says_more",
+              "ids": [
+                "culprit_tilly",
+                "tilly_taking",
+                "tilly_storage",
+                "recovered_rosette"
+              ],
+              "explanation": "The admission branch establishes the culprit, but its three clues do not establish the text’s additional claims that “Mrs. Dove saw the prize still on the judges’ table at 10:25” or that Oliver accounts for staying at the stall “from 10:15 to 10:50.” Those details belong to the other branch."
+            }
+          ],
+          "details": {
+            "reasoning": "Every main conclusion follows from its named facts. The circumstantial culprit branch combines an account excluding the other suspect with Tilly’s observed possession, the matching recovery and her contradicted denial; the alternative corroborates her explicit admission. Only the culprit text overreaches by carrying details from one branch into the other.",
+            "major_count": 0,
+            "minor_count": 1,
+            "model_verdict": "pass",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "97c0b91a5f1e3f4103cd76731bbec145fe0c33a15ddfce5dc934d5c4082b5b5c",
+            "duration_ms": 191993,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 191992,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "conclusions": [
+              {
+                "conclusion_id": "culprit_tilly",
+                "follows": "partly",
+                "note": "Both branches support Tilly as culprit: the first combines Oliver’s exclusion with Tilly’s witnessed handling and the recovered prize; the second corroborates her admission. Some explanatory details are supported only by the first branch."
+              },
+              {
+                "conclusion_id": "taking_time_checked",
+                "follows": "yes",
+                "note": "The admitted 10:30 taking is consistent with the independent 10:25 sighting."
+              },
+              {
+                "conclusion_id": "oliver_cleared",
+                "follows": "yes",
+                "note": "The named culprit conclusion establishes Tilly’s taking and explains Oliver’s earlier visit; the later sighting confirms that visit did not remove the prize."
+              },
+              {
+                "conclusion_id": "oliver_bun_explained",
+                "follows": "yes",
+                "note": "Oliver’s admission explains the fingers and denial, and the later sighting rules out that visit as the disappearance."
+              },
+              {
+                "conclusion_id": "clean_biscuit_explained",
+                "follows": "yes",
+                "note": "The washing history directly establishes Biscuit’s earlier muddy condition and subsequent bath."
+              },
+              {
+                "conclusion_id": "unseen_movements",
+                "follows": "yes",
+                "note": "The named accounts establish the witnesses’ observation gaps and cannot establish Tilly’s continuous presence."
+              },
+              {
+                "conclusion_id": "stall_account_limits",
+                "follows": "yes",
+                "note": "Oliver reports staying; Mrs. Dove confirms only his presence before and after her delivery."
+              },
+              {
+                "conclusion_id": "towel_rack_explained",
+                "follows": "yes",
+                "note": "The admission, storage account and recovery establish the successive locations."
+              },
+              {
+                "conclusion_id": "tilly_reason",
+                "follows": "yes",
+                "note": "The named statements establish motive and fear; recovery establishes the prize’s condition."
+              }
+            ],
+            "findings": [
+              {
+                "severity": "minor",
+                "kind": "says_more",
+                "ids": [
+                  "culprit_tilly",
+                  "tilly_taking",
+                  "tilly_storage",
+                  "recovered_rosette"
+                ],
+                "explanation": "The admission branch establishes the culprit, but its three clues do not establish the text’s additional claims that “Mrs. Dove saw the prize still on the judges’ table at 10:25” or that Oliver accounts for staying at the stall “from 10:15 to 10:50.” Those details belong to the other branch."
+              }
+            ],
+            "verdict": "pass",
+            "reasoning": "Every main conclusion follows from its named facts. The circumstantial culprit branch combines an account excluding the other suspect with Tilly’s observed possession, the matching recovery and her contradicted denial; the alternative corroborates her explicit admission. Only the culprit text overreaches by carrying details from one branch into the other."
+          }
+        },
+        {
+          "id": "cg_truth_agreement",
+          "tier": "judge",
+          "status": "fail",
+          "findings": [
+            {
+              "severity": "major",
+              "kind": "retraction_does_not_contradict",
+              "ids": [
+                "tilly_denial",
+                "tilly_taking",
+                "recovered_rosette"
+              ],
+              "explanation": "Tilly denies that she 'has not had the blue Best in Show rosette', but tilly_taking can retract this using recovered_rosette alone. Finding the prize 'wrapped in a towel in Biscuit's red dog bag' establishes its location, not Tilly's handling: someone else could have placed it there without her knowledge. The required prior clues establish only Biscuit's age and her denial; Mr. Okafor's witnessed handling is not required. This evidence therefore permits an innocent reading."
+            }
+          ],
+          "details": {
+            "reasoning": "The evidence, true statements and plain account entries agree with the timeline, and both false statements are genuinely false. Mrs. Dove's sighting supports Oliver's retraction, but recovery alone does not contradict Tilly's denial of having had the prize, so her evidence-triggered retraction fails.",
+            "major_count": 1,
+            "minor_count": 0,
+            "model_verdict": "fail",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "2df30c51ea746505309f0b531eb57731691f4be5b55efed738556b613f926ed2",
+            "duration_ms": 140897,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 140896,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "findings": [
+              {
+                "severity": "major",
+                "kind": "retraction_does_not_contradict",
+                "ids": [
+                  "tilly_denial",
+                  "tilly_taking",
+                  "recovered_rosette"
+                ],
+                "explanation": "Tilly denies that she 'has not had the blue Best in Show rosette', but tilly_taking can retract this using recovered_rosette alone. Finding the prize 'wrapped in a towel in Biscuit's red dog bag' establishes its location, not Tilly's handling: someone else could have placed it there without her knowledge. The required prior clues establish only Biscuit's age and her denial; Mr. Okafor's witnessed handling is not required. This evidence therefore permits an innocent reading."
+              }
+            ],
+            "verdict": "fail",
+            "reasoning": "The evidence, true statements and plain account entries agree with the timeline, and both false statements are genuinely false. Mrs. Dove's sighting supports Oliver's retraction, but recovery alone does not contradict Tilly's denial of having had the prize, so her evidence-triggered retraction fails."
+          }
+        },
+        {
+          "id": "cg_character_grounding",
+          "tier": "judge",
+          "status": "pass",
+          "findings": [],
+          "details": {
+            "reasoning": "All four characters have plausible access to their stated knowledge, distinct playable personalities and wants grounded in the events. Both lies have explicit personal motives; the tells fit what their sources conceal or hesitate to disclose. Appearances neither contradict the timeline nor expose gated facts, and the roles match each character’s involvement.",
+            "major_count": 0,
+            "minor_count": 0,
+            "model_verdict": "pass",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "4d2576fd9dd65c6839013f21f922974efd106b26c9adbbc6c79e659f04ec3081",
+            "duration_ms": 287665,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 287664,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "characters": [
+              {
+                "character_id": "oliver",
+                "fits": true,
+                "note": "His bun theft explains his embarrassed denial and fear of blame; his statements concern his own actions and observations. He is an innocent suspect."
+              },
+              {
+                "character_id": "dove",
+                "fits": true,
+                "note": "Her sightings and tea-stall account fit her movements. Her practical manner and caution about unfair blame support her witness role."
+              },
+              {
+                "character_id": "okafor",
+                "fits": true,
+                "note": "He knows the washing order through his work and observes the collar removal directly. His hesitant tell fits his fear of turning an uncertain sighting into an accusation."
+              },
+              {
+                "character_id": "tilly",
+                "fits": true,
+                "note": "Her loyalty to Biscuit motivates the taking, and shame explains her denial and collar-focused tell. Her admissions describe her own actions, matching her culprit role."
+              }
+            ],
+            "findings": [],
+            "verdict": "pass",
+            "reasoning": "All four characters have plausible access to their stated knowledge, distinct playable personalities and wants grounded in the events. Both lies have explicit personal motives; the tells fit what their sources conceal or hesitate to disclose. Appearances neither contradict the timeline nor expose gated facts, and the roles match each character’s involvement."
+          }
+        },
+        {
+          "id": "cg_character_knowledge",
+          "tier": "judge",
+          "status": "fail",
+          "findings": [
+            {
+              "severity": "major",
+              "kind": "gives_away",
+              "ids": [
+                "tilly",
+                "okafor_washing_history",
+                "clean_biscuit_explained"
+              ],
+              "explanation": "Tilly's free 10:45 entry says, 'Tilly stays with Biscuit while Mr. Okafor washes him in The Dog-Washing Tent.' This supplies the recent bath that explains why Biscuit looking clean now does not rule out earlier muddy paws, giving away the clean_biscuit_explained red-herring resolution outside its washing-history clue."
+            }
+          ],
+          "details": {
+            "reasoning": "The shared background and linked accounts provide enough ordinary knowledge, and the observation limits are covered without contradictions. However, Tilly's freely available, timed bath account acts as evidence explaining away Biscuit's clean appearance, so this dimension fails.",
+            "major_count": 1,
+            "minor_count": 0,
+            "model_verdict": "fail",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "af53a282790eb1d9aaead32ff819c1b80d4873d81dc69753e5b154e9eae69908",
+            "duration_ms": 284159,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 284158,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "characters": [
+              {
+                "character_id": "oliver",
+                "enough": true,
+                "note": "Shared background and his linked account cover his role, companions, work and sight limits; the bun visit stays gated."
+              },
+              {
+                "character_id": "dove",
+                "enough": true,
+                "note": "Shared background and her linked account cover her stall, companions, movements and limits of observation."
+              },
+              {
+                "character_id": "okafor",
+                "enough": true,
+                "note": "His washing routine and linked account supply his whereabouts and sight limits without freely revealing the blue frill."
+              },
+              {
+                "character_id": "tilly",
+                "enough": false,
+                "note": "Her freely told bath entry explains away the clean-dog red herring."
+              }
+            ],
+            "findings": [
+              {
+                "severity": "major",
+                "kind": "gives_away",
+                "ids": [
+                  "tilly",
+                  "okafor_washing_history",
+                  "clean_biscuit_explained"
+                ],
+                "explanation": "Tilly's free 10:45 entry says, 'Tilly stays with Biscuit while Mr. Okafor washes him in The Dog-Washing Tent.' This supplies the recent bath that explains why Biscuit looking clean now does not rule out earlier muddy paws, giving away the clean_biscuit_explained red-herring resolution outside its washing-history clue."
+              }
+            ],
+            "verdict": "fail",
+            "reasoning": "The shared background and linked accounts provide enough ordinary knowledge, and the observation limits are covered without contradictions. However, Tilly's freely available, timed bath account acts as evidence explaining away Biscuit's clean appearance, so this dimension fails."
+          }
+        },
+        {
+          "id": "cg_step_sense",
+          "tier": "judge",
+          "status": "pass",
+          "findings": [
+            {
+              "severity": "minor",
+              "kind": "weak_way",
+              "ids": [
+                "tilly_taking",
+                "recovered_rosette",
+                "tilly_denial",
+                "tilly_prize_tell"
+              ],
+              "explanation": "Finding the prize 'wrapped in a towel in Biscuit's red dog bag' does not exclude someone else placing it there, so it does not alone contradict Tilly's claim that 'she has not had' it. The alternative hint, her smoothing Biscuit's collar when denying possession, does lead to asking whether she wanted him to wear the prize."
+            }
+          ],
+          "details": {
+            "reasoning": "Every step has a usable lead for a six-year-old: a relevant object or observed hesitation, a direct contradiction, or a natural follow-up to an admission. Tilly's bag supplies a reason for inquiry but insufficient grounds to disprove her denial by itself; her collar tell provides a workable alternative route.",
+            "major_count": 0,
+            "minor_count": 1,
+            "model_verdict": "pass",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "87e16b9faf9e15fd09b0c201fdbcb8b8dd6eef1583bfc6d76b95643a80292195",
+            "duration_ms": 225553,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 225552,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "steps": [
+              {
+                "clue_id": "okafor_blue_frill",
+                "leads": "yes",
+                "note": "The muddy paw print invites questions for the dog washer; the recovered prize and his glance at the bag directly invite questions about the bag and Biscuit's collar."
+              },
+              {
+                "clue_id": "tilly_taking",
+                "leads": "weak",
+                "note": "Her attention to Biscuit's collar during the prize denial suggests asking whether she wanted him to wear it. Recovery in his bag alone does not conclusively contradict her denial."
+              },
+              {
+                "clue_id": "oliver_bun_admission",
+                "leads": "yes",
+                "note": "Mrs. Dove saw Oliver leave the marquee, directly challenging his claim that he never entered it that morning."
+              },
+              {
+                "clue_id": "tilly_storage",
+                "leads": "yes",
+                "note": "After Tilly admits taking the prize and putting it on Biscuit, asking where it went next is natural."
+              },
+              {
+                "clue_id": "tilly_fear",
+                "leads": "yes",
+                "note": "After her admission, asking why she kept the prize or did not return it naturally continues the account."
+              }
+            ],
+            "findings": [
+              {
+                "severity": "minor",
+                "kind": "weak_way",
+                "ids": [
+                  "tilly_taking",
+                  "recovered_rosette",
+                  "tilly_denial",
+                  "tilly_prize_tell"
+                ],
+                "explanation": "Finding the prize 'wrapped in a towel in Biscuit's red dog bag' does not exclude someone else placing it there, so it does not alone contradict Tilly's claim that 'she has not had' it. The alternative hint, her smoothing Biscuit's collar when denying possession, does lead to asking whether she wanted him to wear the prize."
+              }
+            ],
+            "verdict": "pass",
+            "reasoning": "Every step has a usable lead for a six-year-old: a relevant object or observed hesitation, a direct contradiction, or a natural follow-up to an admission. Tilly's bag supplies a reason for inquiry but insufficient grounds to disprove her denial by itself; her collar tell provides a workable alternative route."
+          }
+        }
+      ],
+      "summary": {
+        "counts": {
+          "pass": 4,
+          "fail": 2,
+          "error": 0,
+          "skipped": 0
+        },
+        "passed": false
+      },
+      "cost_usd": null,
+      "timing": null
+    },
+    {
+      "round": 1,
+      "path": "rounds/1/blueprint.json",
+      "call": {
+        "binding": "generator-agent",
+        "model": "inherited-session-model",
+        "prompt_sha256": "40ba364b55a61bb6fa6a1d5e78c4b9fe05b775980c9d3d2bff7d069726defdea",
+        "duration_ms": 174692,
+        "cost_usd": null,
+        "tokens": null,
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "duration_ms": 174691,
+            "cost_usd": null,
+            "tokens": null
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "clue_graph_valid",
+          "tier": "mechanical",
+          "status": "pass"
+        },
+        {
+          "id": "cg_soundness",
+          "tier": "judge",
+          "status": "pass",
+          "findings": [],
+          "details": {
+            "reasoning": "Each conclusion's point follows. The circumstantial culprit branch relies on the combined evidence, including Oliver's stated continuous presence at the stall, rather than treating the paw print or possession as individually decisive. Its acknowledged gap in independent observation does not invalidate Oliver's account under the stated treatment of statements. The admission branch directly establishes the taking, and the remaining conclusions respect what their named witnesses and evidence establish.",
+            "major_count": 0,
+            "minor_count": 0,
+            "model_verdict": "pass",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "3c8969dffad95f2aa6c450ad28ed797d45dc829b15da19975de452174d217dcf",
+            "duration_ms": 198996,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 198995,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "conclusions": [
+              {
+                "conclusion_id": "culprit_tilly",
+                "follows": "yes",
+                "note": "Both branches support Tilly's taking: the first combines Oliver's account excluding him with witnessed handling, matching recovery and a contradicted denial; the second supplies her admission and recovery."
+              },
+              {
+                "conclusion_id": "taking_time_checked",
+                "follows": "yes",
+                "note": "The admitted 10:30 taking is consistent with the independent 10:25 sighting; their different evidential roles are preserved."
+              },
+              {
+                "conclusion_id": "oliver_cleared",
+                "follows": "yes",
+                "note": "The named culprit conclusion attributes the taking to Tilly, and the later sighting excludes Oliver's earlier visit as the occasion of disappearance."
+              },
+              {
+                "conclusion_id": "oliver_bun_explained",
+                "follows": "yes",
+                "note": "Oliver's admission explains both licking his fingers and denying the visit; the later sighting confirms the prize remained afterwards."
+              },
+              {
+                "conclusion_id": "clean_biscuit_explained",
+                "follows": "yes",
+                "note": "The washing history explicitly places Biscuit's muddy condition before his 10:45 wash."
+              },
+              {
+                "conclusion_id": "unseen_movements",
+                "follows": "yes",
+                "note": "The witnesses describe the relevant gaps in observation, so their lack of a sighting cannot establish that Tilly stayed put."
+              },
+              {
+                "conclusion_id": "stall_account_limits",
+                "follows": "yes",
+                "note": "Oliver's account covers the delivery interval, while Mrs. Dove confirms only his presence before and after her absence."
+              },
+              {
+                "conclusion_id": "towel_rack_explained",
+                "follows": "yes",
+                "note": "The taking and storage statements distinguish the earlier pinning location from the current bag location, which recovery confirms."
+              },
+              {
+                "conclusion_id": "tilly_reason",
+                "follows": "yes",
+                "note": "The named statements supply the wish to reward Biscuit and the later fear; recovery supplies the rosette's condition."
+              }
+            ],
+            "findings": [],
+            "verdict": "pass",
+            "reasoning": "Each conclusion's point follows. The circumstantial culprit branch relies on the combined evidence, including Oliver's stated continuous presence at the stall, rather than treating the paw print or possession as individually decisive. Its acknowledged gap in independent observation does not invalidate Oliver's account under the stated treatment of statements. The admission branch directly establishes the taking, and the remaining conclusions respect what their named witnesses and evidence establish."
+          }
+        },
+        {
+          "id": "cg_truth_agreement",
+          "tier": "judge",
+          "status": "pass",
+          "findings": [],
+          "details": {
+            "reasoning": "The evidence, true statements and account entries agree with the timeline and motive. Both denials are false for their stated reasons. Mrs. Dove's sighting directly contradicts Oliver's denial of entering the marquee. Mr. Okafor's observation of Tilly handling a blue frilly object, combined with recovery of the matching missing rosette beneath the towel in that bag, contradicts her denial of having had it without relying on her subsequent admission.",
+            "major_count": 0,
+            "minor_count": 0,
+            "model_verdict": "pass",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "7a13bb7c8c15f8550cd363aa84c378a50df986abf76dc6f6b2ae2912d39c6954",
+            "duration_ms": 142876,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 142875,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "findings": [],
+            "verdict": "pass",
+            "reasoning": "The evidence, true statements and account entries agree with the timeline and motive. Both denials are false for their stated reasons. Mrs. Dove's sighting directly contradicts Oliver's denial of entering the marquee. Mr. Okafor's observation of Tilly handling a blue frilly object, combined with recovery of the matching missing rosette beneath the towel in that bag, contradicts her denial of having had it without relying on her subsequent admission."
+          }
+        },
+        {
+          "id": "cg_character_grounding",
+          "tier": "judge",
+          "status": "pass",
+          "findings": [],
+          "details": {
+            "reasoning": "All four characters have grounded knowledge, distinct playable personalities and wants consistent with their actions. The lies have clear personal reasons, the tells reflect what their sources hide, and the roles match the timeline. Appearances neither contradict the evidence nor disclose gated facts.",
+            "major_count": 0,
+            "minor_count": 0,
+            "model_verdict": "pass",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "056400f1263cc0c6dda357bb7977d1d7f2eef39f32579c1c4e57c1b971b341a4",
+            "duration_ms": 323706,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 323705,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "characters": [
+              {
+                "character_id": "oliver",
+                "fits": true,
+                "note": "His bun theft, denial and later admission fit his embarrassment and fear of being blamed; his knowledge comes from his own visit and stall work."
+              },
+              {
+                "character_id": "dove",
+                "fits": true,
+                "note": "Her sightings fit her tea delivery and stall work, with explicit limits on what she observed. Her practical warmth and concern about unfair blame support her witness role."
+              },
+              {
+                "character_id": "okafor",
+                "fits": true,
+                "note": "He knows the washing order and witnessed the collar removal. His careful words and glance at the bag fit his reluctance to accuse Tilly on an uncertain identification."
+              },
+              {
+                "character_id": "tilly",
+                "fits": true,
+                "note": "She committed the taking. Her affection for Biscuit, shame, denial and collar-smoothing tell fit her motive and subsequent fear."
+              }
+            ],
+            "findings": [],
+            "verdict": "pass",
+            "reasoning": "All four characters have grounded knowledge, distinct playable personalities and wants consistent with their actions. The lies have clear personal reasons, the tells reflect what their sources hide, and the roles match the timeline. Appearances neither contradict the evidence nor disclose gated facts."
+          }
+        },
+        {
+          "id": "cg_character_knowledge",
+          "tier": "judge",
+          "status": "pass",
+          "findings": [],
+          "details": {
+            "reasoning": "Common knowledge provides the setting, roles and introductions for all four. Their chronological accounts supply the relevant activities and observational limits through the appropriate clues. The free entries about opening the washing tent and staying beside Biscuit at 10:45 are knowable, reveal no protected deduction and contradict no account.",
+            "major_count": 0,
+            "minor_count": 0,
+            "model_verdict": "pass",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "f1ebcf7a83f550a29a4dcbd9bcdc977be37e1bcddff1f13aa103a92311441f3f",
+            "duration_ms": 339749,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 339746,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "characters": [
+              {
+                "character_id": "oliver",
+                "enough": true,
+                "note": "Shared knowledge supplies his job and introductions; his account covers the concealed visit, later work and limits of observation."
+              },
+              {
+                "character_id": "dove",
+                "enough": true,
+                "note": "Her role and surroundings are public; account clues cover her movements, sightings and observation gaps."
+              },
+              {
+                "character_id": "okafor",
+                "enough": true,
+                "note": "His ordinary work is freely available; washing history, the turned back and the blue frill remain in their respective clues."
+              },
+              {
+                "character_id": "tilly",
+                "enough": true,
+                "note": "Her ownership and present location are public; her earlier actions and motive remain gated, while the later free whereabouts reveal neither."
+              }
+            ],
+            "findings": [],
+            "verdict": "pass",
+            "reasoning": "Common knowledge provides the setting, roles and introductions for all four. Their chronological accounts supply the relevant activities and observational limits through the appropriate clues. The free entries about opening the washing tent and staying beside Biscuit at 10:45 are knowable, reveal no protected deduction and contradict no account."
+          }
+        },
+        {
+          "id": "cg_step_sense",
+          "tier": "judge",
+          "status": "pass",
+          "findings": [],
+          "details": {
+            "reasoning": "Every step has an understandable lead for a six-year-old. The evidence challenges the actual denials, the tells point to the subjects of the gentle questions, and Tilly’s admission naturally invites questions about the prize’s whereabouts and her failure to return it. No step needs the hidden timeline, motive or a later clue.",
+            "major_count": 0,
+            "minor_count": 0,
+            "model_verdict": "pass",
+            "verdict_disagreement": false
+          },
+          "call": {
+            "binding": "blueprint-judge",
+            "model": "inherited-session-model",
+            "prompt_sha256": "570e97ee7160efaec7e6ffec16b522f904340aec68a380b4bdcef3a07a5670ed",
+            "duration_ms": 154903,
+            "cost_usd": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "attempt": 1,
+                "outcome": "ok",
+                "duration_ms": 154902,
+                "cost_usd": null,
+                "tokens": null
+              }
+            ]
+          },
+          "answer": {
+            "steps": [
+              {
+                "clue_id": "okafor_blue_frill",
+                "leads": "yes",
+                "note": "The muddy paw print invites questions for the dog washer; the recovered prize and his glance at the bag directly invite asking what he noticed before the bath."
+              },
+              {
+                "clue_id": "oliver_bun_admission",
+                "leads": "yes",
+                "note": "Mrs. Dove saw Oliver leave the marquee, directly contradicting his denial of entering it."
+              },
+              {
+                "clue_id": "tilly_taking",
+                "leads": "yes",
+                "note": "The recovered rosette matches the object Tilly was seen handling and hiding, contradicting her denial. Her attention to Biscuit and his collar also suggests asking whether she wanted him to wear the prize."
+              },
+              {
+                "clue_id": "tilly_storage",
+                "leads": "yes",
+                "note": "After Tilly admits taking the prize and putting it on Biscuit, asking where she put it next is natural."
+              },
+              {
+                "clue_id": "tilly_fear",
+                "leads": "yes",
+                "note": "After Tilly admits taking the prize, the opening announcement of its loss naturally prompts asking why she did not return it."
+              }
+            ],
+            "findings": [],
+            "verdict": "pass",
+            "reasoning": "Every step has an understandable lead for a six-year-old. The evidence challenges the actual denials, the tells point to the subjects of the gentle questions, and Tilly’s admission naturally invites questions about the prize’s whereabouts and her failure to return it. No step needs the hidden timeline, motive or a later clue."
+          }
+        }
+      ],
+      "summary": {
+        "counts": {
+          "pass": 6,
+          "fail": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      "cost_usd": null,
+      "timing": {
+        "total_ms": 514463,
+        "stages": [
+          {
+            "name": "repair",
+            "duration_ms": 174693
+          },
+          {
+            "name": "write_blueprint",
+            "duration_ms": 1
+          },
+          {
+            "name": "mechanical",
+            "duration_ms": 4,
+            "detail": {
+              "checks": 1
+            }
+          },
+          {
+            "name": "blueprint_schema_validate",
+            "duration_ms": 2
+          },
+          {
+            "name": "dimensions",
+            "duration_ms": 339763,
+            "detail": {
+              "count": 5,
+              "parallel": true
+            }
+          }
+        ],
+        "dimensions": [
+          {
+            "id": "cg_character_grounding",
+            "duration_ms": 323714,
+            "steps": [
+              {
+                "name": "load_definition",
+                "duration_ms": 3
+              },
+              {
+                "name": "compose_prompt",
+                "duration_ms": 0
+              },
+              {
+                "name": "judge",
+                "duration_ms": 323711,
+                "detail": {
+                  "attempts": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "cg_character_knowledge",
+            "duration_ms": 339763,
+            "steps": [
+              {
+                "name": "load_definition",
+                "duration_ms": 3
+              },
+              {
+                "name": "compose_prompt",
+                "duration_ms": 0
+              },
+              {
+                "name": "judge",
+                "duration_ms": 339759,
+                "detail": {
+                  "attempts": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "cg_soundness",
+            "duration_ms": 199002,
+            "steps": [
+              {
+                "name": "load_definition",
+                "duration_ms": 3
+              },
+              {
+                "name": "compose_prompt",
+                "duration_ms": 0
+              },
+              {
+                "name": "judge",
+                "duration_ms": 198999,
+                "detail": {
+                  "attempts": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "cg_step_sense",
+            "duration_ms": 154921,
+            "steps": [
+              {
+                "name": "load_definition",
+                "duration_ms": 4
+              },
+              {
+                "name": "compose_prompt",
+                "duration_ms": 0
+              },
+              {
+                "name": "judge",
+                "duration_ms": 154918,
+                "detail": {
+                  "attempts": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "cg_truth_agreement",
+            "duration_ms": 142892,
+            "steps": [
+              {
+                "name": "load_definition",
+                "duration_ms": 4
+              },
+              {
+                "name": "compose_prompt",
+                "duration_ms": 0
+              },
+              {
+                "name": "judge",
+                "duration_ms": 142888,
+                "detail": {
+                  "attempts": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

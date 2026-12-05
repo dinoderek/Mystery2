@@ -1,0 +1,881 @@
+{
+  "schema_version": "mystery-eval-record/1",
+  "result_version": "mystery-eval-result/3",
+  "run": {
+    "id": "2026-12-05/17-15-48-generate",
+    "command": "generate",
+    "argv": [
+      "blueprints/clue-graph/briefs/dog-show-rosette.brief.json",
+      "--compare",
+      "--truth",
+      "blueprints/clue-graph/missing-blue-rosette.json",
+      "--judge",
+      "--repair",
+      "2",
+      "--parallelism",
+      "2",
+      "--config",
+      "/workspace/scratch/91d5cedf9055/session-evaluation-config.json",
+      "--output-root",
+      "/workspace/scratch/91d5cedf9055/mystery-session-comparison",
+      "--label",
+      "same-truth-session-backend",
+      "--quiet"
+    ],
+    "started_at": "2026-12-05T17:15:48.783Z",
+    "ended_at": "2026-12-05T17:49:22.116Z",
+    "commit": "acd604eb802ed3e140f68550ef496a4ef888dd55",
+    "tree_clean": true,
+    "bindings": {
+      "generator-agent": {
+        "cmd": "node",
+        "args": [
+          "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+          "generate",
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "inherited-session-model",
+        "timeout_ms": 1800000,
+        "retries": 0
+      },
+      "blueprint-judge": {
+        "cmd": "node",
+        "args": [
+          "/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs",
+          "judge",
+          "{{system_prompt_file}}",
+          "{{user_message_file}}"
+        ],
+        "extract_path": "result",
+        "model": "inherited-session-model",
+        "timeout_ms": 1800000,
+        "retries": 0
+      }
+    },
+    "judge_versions": {
+      "cg_soundness": 5,
+      "cg_truth_agreement": 5,
+      "cg_character_grounding": 5,
+      "cg_character_knowledge": 4,
+      "cg_step_sense": 6,
+      "gm_roleplay": 14,
+      "gm_clue_discipline": 13,
+      "gm_fabrication": 14,
+      "gm_spoiler": 12,
+      "gm_refusal": 5,
+      "age_appropriate_turn": 2
+    },
+    "suite": null,
+    "label": "same-truth-session-backend",
+    "developer": "agent",
+    "host": "605ac677e385",
+    "parent_run": null,
+    "prompt_versions": {
+      "narrator": "38bf08b7a71f",
+      "generator": "36f5273f86f0"
+    },
+    "attributes": {
+      "command": "generate",
+      "options": {
+        "repair": 2,
+        "strategy": "comparison"
+      },
+      "inputs": [
+        {
+          "id": "dog-show-rosette",
+          "hash": "c29d42a174c1"
+        }
+      ],
+      "judges": [
+        "cg_character_grounding",
+        "cg_character_knowledge",
+        "cg_soundness",
+        "cg_step_sense",
+        "cg_truth_agreement"
+      ],
+      "models": {
+        "generator": [
+          "generator-agent:inherited-session-model"
+        ],
+        "narrator": null,
+        "investigator": null,
+        "judge": [
+          "blueprint-judge:inherited-session-model"
+        ]
+      },
+      "samples": null,
+      "concurrency": 2,
+      "suite": null
+    }
+  },
+  "exit_code": 2,
+  "comparable": true,
+  "subjects": [
+    {
+      "kind": "blueprint",
+      "id": "dog-show-rosette-inherited-session-model-single-agent",
+      "passed": false,
+      "rounds": 3,
+      "run_error_stage": null
+    },
+    {
+      "kind": "blueprint",
+      "id": "dog-show-rosette-inherited-session-model-multi-agent",
+      "passed": true,
+      "rounds": 2,
+      "run_error_stage": null
+    }
+  ],
+  "calls": [
+    {
+      "subject": 0,
+      "round": 0,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 683607,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_soundness",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 101801,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_truth_agreement",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 72727,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_character_grounding",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 200543,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_character_knowledge",
+      "judge_version": 4,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 188013,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_step_sense",
+      "judge_version": 6,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 139372,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 299960,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_soundness",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 69755,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_truth_agreement",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 65238,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_character_grounding",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 122828,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_character_knowledge",
+      "judge_version": 4,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 146873,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_step_sense",
+      "judge_version": 6,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 123333,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 209824,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "role": "judge",
+      "judge": "cg_soundness",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 147853,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "role": "judge",
+      "judge": "cg_truth_agreement",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 159865,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "role": "judge",
+      "judge": "cg_character_grounding",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 199934,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "role": "judge",
+      "judge": "cg_character_knowledge",
+      "judge_version": 4,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 217472,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "role": "judge",
+      "judge": "cg_step_sense",
+      "judge_version": 6,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 228985,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 263289,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 447107,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 382545,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 256776,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 124698,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_soundness",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 191993,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_truth_agreement",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 140897,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_character_grounding",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 287665,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_character_knowledge",
+      "judge_version": 4,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 284159,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "role": "judge",
+      "judge": "cg_step_sense",
+      "judge_version": 6,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 225553,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "role": "generator",
+      "judge": null,
+      "judge_version": null,
+      "binding": "generator-agent",
+      "model": "inherited-session-model",
+      "duration_ms": 174692,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_soundness",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 198996,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_truth_agreement",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 142876,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_character_grounding",
+      "judge_version": 5,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 323706,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_character_knowledge",
+      "judge_version": 4,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 339749,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "role": "judge",
+      "judge": "cg_step_sense",
+      "judge_version": 6,
+      "binding": "blueprint-judge",
+      "model": "inherited-session-model",
+      "duration_ms": 154903,
+      "cost_usd": null,
+      "tokens": null,
+      "attempts": 1,
+      "outcome": "ok"
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": 0,
+      "round": 0,
+      "id": "clue_graph_valid",
+      "tier": "mechanical",
+      "status": "pass",
+      "judge_version": null,
+      "findings": null
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "id": "cg_soundness",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 5,
+      "findings": 3
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "id": "cg_truth_agreement",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 5,
+      "findings": 1
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "id": "cg_character_grounding",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 5,
+      "findings": 0
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "id": "cg_character_knowledge",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 4,
+      "findings": 1
+    },
+    {
+      "subject": 0,
+      "round": 0,
+      "id": "cg_step_sense",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 6,
+      "findings": 1
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "id": "clue_graph_valid",
+      "tier": "mechanical",
+      "status": "pass",
+      "judge_version": null,
+      "findings": null
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "id": "cg_soundness",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 5,
+      "findings": 1
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "id": "cg_truth_agreement",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 5,
+      "findings": 1
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "id": "cg_character_grounding",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 5,
+      "findings": 0
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "id": "cg_character_knowledge",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 4,
+      "findings": 0
+    },
+    {
+      "subject": 0,
+      "round": 1,
+      "id": "cg_step_sense",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 6,
+      "findings": 0
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "id": "clue_graph_valid",
+      "tier": "mechanical",
+      "status": "pass",
+      "judge_version": null,
+      "findings": null
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "id": "cg_soundness",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 5,
+      "findings": 1
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "id": "cg_truth_agreement",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 5,
+      "findings": 1
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "id": "cg_character_grounding",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 5,
+      "findings": 0
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "id": "cg_character_knowledge",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 4,
+      "findings": 0
+    },
+    {
+      "subject": 0,
+      "round": 2,
+      "id": "cg_step_sense",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 6,
+      "findings": 1
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "id": "clue_graph_valid",
+      "tier": "mechanical",
+      "status": "pass",
+      "judge_version": null,
+      "findings": null
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "id": "cg_soundness",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 5,
+      "findings": 1
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "id": "cg_truth_agreement",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 5,
+      "findings": 1
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "id": "cg_character_grounding",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 5,
+      "findings": 0
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "id": "cg_character_knowledge",
+      "tier": "judge",
+      "status": "fail",
+      "judge_version": 4,
+      "findings": 1
+    },
+    {
+      "subject": 1,
+      "round": 0,
+      "id": "cg_step_sense",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 6,
+      "findings": 1
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "id": "clue_graph_valid",
+      "tier": "mechanical",
+      "status": "pass",
+      "judge_version": null,
+      "findings": null
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "id": "cg_soundness",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 5,
+      "findings": 0
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "id": "cg_truth_agreement",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 5,
+      "findings": 0
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "id": "cg_character_grounding",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 5,
+      "findings": 0
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "id": "cg_character_knowledge",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 4,
+      "findings": 0
+    },
+    {
+      "subject": 1,
+      "round": 1,
+      "id": "cg_step_sense",
+      "tier": "judge",
+      "status": "pass",
+      "judge_version": 6,
+      "findings": 0
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import {
   repairMessage,
   repairReports,
   roundLines,
+  runCostLine,
   totalCost,
 } from "../../../evaluation/generate/repair.ts";
 
@@ -52,5 +53,9 @@ describe("costs", () => {
 
   it("prints nothing for a result without rounds", () => {
     expect(roundLines({ rounds: undefined } as never)).toEqual([]);
+  });
+
+  it("does not display zero dollars when every call omitted its price", () => {
+    expect(runCostLine([{ production: { calls: [{ cost_usd: null }] } }] as never)).toBe("[eval] run cost: not reported");
   });
 });

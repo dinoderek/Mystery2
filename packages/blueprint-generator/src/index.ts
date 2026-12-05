@@ -1,9 +1,22 @@
 import { BlueprintGenerationError } from "./errors.ts";
-import { ClueGraphBriefSchema, type ClueGraphBrief } from "./clue-graph-brief.ts";
+import {
+  ClueGraphBriefSchema,
+  type ClueGraphBrief,
+} from "./clue-graph-brief.ts";
 import { loadClueGraphGeneratorPrompt } from "./prompt.ts";
+import { HIDDEN_TRUTH_INSTRUCTIONS } from "./hidden-truth.ts";
 
 export { BlueprintGenerationError } from "./errors.ts";
-export { ClueGraphBriefSchema, type ClueGraphBrief } from "./clue-graph-brief.ts";
+export {
+  ClueGraphBriefSchema,
+  type ClueGraphBrief,
+} from "./clue-graph-brief.ts";
+export {
+  HiddenTruthSeedSchema,
+  projectHiddenTruth,
+  hiddenTruthIssues,
+  type HiddenTruthSeed,
+} from "./hidden-truth.ts";
 
 /** What a clue-graph case's agent is told to do with its brief; the craft is in the prompt. */
 export const CLUE_GRAPH_GENERATION_INSTRUCTIONS =
@@ -19,12 +32,20 @@ export async function buildClueGraphGenerationChatInput(
 ): Promise<{ systemPrompt: string; userMessageContent: string }> {
   const parsedBrief = ClueGraphBriefSchema.safeParse(storyBrief);
   if (!parsedBrief.success) {
-    throw new BlueprintGenerationError("INVALID_STORY_BRIEF", "Story brief failed validation", {
-      issues: parsedBrief.error.issues,
-    });
+    throw new BlueprintGenerationError(
+      "INVALID_STORY_BRIEF",
+      "Story brief failed validation",
+      {
+        issues: parsedBrief.error.issues,
+      },
+    );
   }
   return {
-    systemPrompt: await loadClueGraphGeneratorPrompt(),
+    systemPrompt:
+      (await loadClueGraphGeneratorPrompt()) +
+      (parsedBrief.data.hiddenTruth
+        ? `\n\n## Fixed hidden truth\n\n${HIDDEN_TRUTH_INSTRUCTIONS}\n`
+        : ""),
     userMessageContent: JSON.stringify({
       story_brief: parsedBrief.data,
       instructions: CLUE_GRAPH_GENERATION_INSTRUCTIONS,

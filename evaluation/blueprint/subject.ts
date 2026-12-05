@@ -26,6 +26,8 @@ export interface BlueprintSubject {
   timer: RunTimer;
   /** The model calls that made the blueprint, when this run made it. */
   production?: ModelCall[] | null;
+  /** The assembler/revision call that produced round zero, when several authors cooperated. */
+  blueprintCall?: ModelCall;
 }
 
 /**

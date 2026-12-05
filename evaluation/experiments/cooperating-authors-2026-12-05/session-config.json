@@ -1,0 +1,14 @@
+{
+  "generator-agent": {
+    "description": "Live in-session agents, same inherited model and tools for both strategies; manual queue dispatch, no usage prices available",
+    "cmd": "node",
+    "args": ["/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs", "generate", "{{system_prompt_file}}", "{{user_message_file}}"],
+    "extract_path": "result", "model": "inherited-session-model", "timeout_ms": 1800000, "retries": 0
+  },
+  "blueprint-judge": {
+    "description": "Independent fresh in-session judge contexts, same inherited model; exact existing prompts and output schemas",
+    "cmd": "node",
+    "args": ["/workspace/scratch/91d5cedf9055/session-model-wrapper.mjs", "judge", "{{system_prompt_file}}", "{{user_message_file}}"],
+    "extract_path": "result", "model": "inherited-session-model", "timeout_ms": 1800000, "retries": 0
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approach": {
+            "$ref": "#/properties/routes/items/properties/id"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "$ref": "#/properties/routes/items/properties/id"
+                },
+                "discovery": {
+                  "$ref": "#/properties/routes/items/properties/id"
+                },
+                "inference": {
+                  "$ref": "#/properties/routes/items/properties/id"
+                }
+              },
+              "required": [
+                "action",
+                "discovery",
+                "inference"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "independent_of_confession": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "approach",
+          "steps",
+          "independent_of_confession"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "innocent_clearings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/properties/routes/items/properties/id"
+      }
+    },
+    "red_herrings": {
+      "$ref": "#/properties/innocent_clearings"
+    },
+    "risks": {
+      "$ref": "#/properties/innocent_clearings"
+    }
+  },
+  "required": [
+    "routes",
+    "innocent_clearings",
+    "red_herrings",
+    "risks"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

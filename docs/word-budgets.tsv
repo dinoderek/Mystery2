@@ -16,6 +16,7 @@ docs/local-infrastructure.md	500
 docs/testing.md	1000
 docs/ui.md	500
 evaluation/README.md	450
+evaluation/generate/README.md	750
 evaluation/blueprint/breaks/README.md	450
 evaluation/dimensions/cg-character-grounding.md	350
 evaluation/dimensions/cg-character-knowledge.md	450
@@ -44,3 +45,5 @@ evaluation/trace/README.md	600
 packages/blueprint-generator/src/clue-graph-prompt.md	1500
 packages/game-engine/AGENTS.md	150
 evaluation/judges/breaks/README.md	300
+evaluation/experiments/cooperating-authors-2026-12-05/README.md	1150
+evaluation/experiments/cooperating-authors-2026-12-05/run/comparisons/dog-show-rosette-inherited-session-model/comparison.md	550

@@ -1,4 +1,20 @@
 {
+  "generator-agent": {
+    "cmd": "evaluation/config/wrappers/codex-generate.sh",
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "extract_path": "result",
+    "model": "gpt-6-luna",
+    "timeout_ms": 1800000,
+    "retries": 1
+  },
+  "blueprint-judge": {
+    "cmd": "evaluation/config/wrappers/codex-exec.sh",
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "extract_path": "result",
+    "model": "gpt-6-luna",
+    "timeout_ms": 1800000,
+    "retries": 1
+  },
   "investigator": {
     "cmd": "evaluation/config/wrappers/codex-exec.sh",
     "args": ["{{system_prompt_file}}", "{{user_message_file}}"],

@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Cooperating mystery authors](#cooperating-mystery-authors) | blueprints, evals |
 | 5 Dec | [A game's judges share its prompt](#a-games-judges-share-its-prompt) | judges, evals |
 | 5 Dec | [Codex for playtests and judges](#codex-for-playtests-and-judges) | evals |
 | 5 Dec | [The break libraries at three samples](#the-break-libraries-at-three-samples) | judges, evals |
@@ -49,6 +50,21 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Cooperating mystery authors
+
+*blueprints, evals*
+
+- **Problem:** Generation had one author and no controlled way to compare
+  another method while keeping the culprit, events and motive identical.
+- **Detected:** The operator requested cooperating authors, with the detective
+  remaining human and several available ways to solve the case.
+- **Solution:** An optional team separates character and route design, assembly
+  and independent editing; fixed truth is checked through every repair.
+- **Result:** In one fixed-truth pair, the team passed all five judges after
+  one repair; the single author still failed three after two. The team's
+  evidence route used nine of sixteen turns. Still open: human play and
+  repeatability; [experiment](../evaluation/experiments/cooperating-authors-2026-12-05/README.md).
 
 ### A game's judges share its prompt
 
@@ -484,6 +500,7 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#482](https://github.com/dinoderek/Mystery2/pull/482),
+[#485](https://github.com/dinoderek/Mystery2/pull/485),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
 [#479](https://github.com/dinoderek/Mystery2/issues/479)
 

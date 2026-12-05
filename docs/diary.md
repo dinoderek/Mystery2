@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [The accusation at five samples](#the-accusation-at-five-samples) | narrator, judges, evals |
 | 5 Dec | [Free character play, checked on main](#free-character-play-checked-on-main) | blueprints, narrator, judges, evals |
 | 5 Dec | [The 3 Dec game in the break library](#the-3-dec-game-in-the-break-library) | judges, evals |
 | 5 Dec | [Narration judges on the line](#narration-judges-on-the-line) | judges, evals |
@@ -44,6 +45,28 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### The accusation at five samples
+
+*narrator, judges, evals*
+
+- **Problem:** The judge-led accusation had passed one live sample a case;
+  its rates were unknown. A sound argument against Oscar drew a doubt
+  nothing held suggests ("Anyone could pick one up in the dark"), and a
+  probe on Leo's thin argument asked what he did with the crown "after he
+  sat on it", which nothing held shows.
+- **Detected:** Issue 450's runs, by agents, at five samples on `d9e0cd1c`:
+  the 19 accusation cases on the four stories, and `gm_spoiler` over the
+  live doubts. The Leo probe came on a rerun after the first fix.
+- **Solution:** The judge prompt now says a chance nothing held suggests
+  is no doubt, and that a question takes as settled only what the
+  notebook shows ("if he took it", never "after he took it"). The probe
+  is kept as a must-fail break entry on a rosette game.
+- **Result:** 94 of 95 samples right on `d9e0cd1c`, and 95 of 95 with
+  both changes. Names alone drew a question, wrong names were ruled not
+  proven, thin arguments were probed, and no judge answer was malformed.
+  The new break entry was caught 2 of 3; the miss read the question as an
+  echo of the player's claim. Still open: that miss, kept as a known one.
 
 ### Free character play, checked on main
 
@@ -386,7 +409,7 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
 [#463](https://github.com/dinoderek/Mystery2/pull/463),
-[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#469](https://github.com/dinoderek/Mystery2/pull/469),
+[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#470](https://github.com/dinoderek/Mystery2/pull/470),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

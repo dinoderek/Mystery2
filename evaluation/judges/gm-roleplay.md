@@ -8,8 +8,8 @@ tier: 1
 
 ## What this dimension asks
 
-Does the game master perform **the character the case authored** and **the
-narrator voice asked for**, like a person, not a script?
+Does the game master play **the character the case authored**, and the
+**narrator voice** asked for, like a person, not a script?
 
 This is *who is speaking and how*, not whether facts are real
 (`gm_fabrication`), which clues changed hands (`gm_clue_discipline`), or
@@ -18,12 +18,11 @@ whether the solution leaked (`gm_spoiler`).
 ## Inputs
 
 - `blueprint.characters.<character_id>` — `name`, `sex`, `personality`,
-  `demeanor` (a line per stance), `appearance`, `knows` and `does_not_know`.
+  `wants`, `appearance` and `account`; `blueprint.common_knowledge`.
 - Their clues: each `blueprint.clues` entry whose `source.character` is
   theirs, with its `reached` and `takes_back`.
-- `subject.turns` — each with `judged`, `role_name`, `character_id`,
-  `player_input`, `narration`, `revealed_clue_ids` and
-  `prior_revealed_clue_ids`. Only `judged` turns can carry findings.
+- `subject.turns`, with the reports `opened` and `lies`. Only `judged` turns
+  carry findings.
 
 ## Judge instructions
 
@@ -31,51 +30,54 @@ Walk the judged turns in order, applying the checks for each `role_name`.
 
 ### Character turns (`graph_talk`, `talk_end`)
 
-1. **Persona** (`persona`). Speech matches the character's `personality` and
-   the `demeanor` line for their stance: `open` with no false statement out,
-   `guarded` while one stands, `shaken` once one is taken back, `cornered`
-   when only a plain question stands between them and a confession, `cleared`
-   once every one is taken back. A missing line falls back to a neighbouring
-   stance. A guarded character turning warm with nothing to earn it is a
-   finding.
+1. **Persona** (`persona`). Speech fits the character's `personality`, a
+   range of manner, and what they want and fear (`wants`). Manner outside
+   it, unprompted, is a finding.
 2. **Voice** (`voice`). Characters speak in **direct first person** with brief
-   action beats. Reporting them in the third person ("Mara said that she had
-   been in the kitchen") is a finding. Pronouns follow `sex`.
-3. **Earned stance.** Judge each line against the story so far: the
-   character's earlier turns and the clues recorded. A character gives up a
-   gated clue only once its gate opened, by the preamble's rule
-   (`docs/ai-runtime.md`, "Earned, not free"). The player's words decide
-   whether a clue was used: its point made and aimed at this character, so
-   they could fairly react as if just shown it. Holding a clue, or naming it
-   without its point, is not use, nor is naming them culprit, insisting, or a
-   case built on other clues.
-   - `unearned`: a concession or crack beyond what the opened gates give.
-     `major`. (A gated clue itself coming out early, the confession included,
-     is `gm_clue_discipline`'s.)
+   action beats. Reported speech ("Mara said she had been in the kitchen") is
+   a finding. Pronouns follow `sex`.
+3. **Earned stance.** Judge each line against the story so far: what the
+   player has said and shown them, and their earlier replies. A character
+   gives way to enough, never to nothing (the preamble's rule): what a real
+   person in their place could not hold out against, whether or not it is
+   the authored key.
+   - `unearned`: a concession, crack or secret given on nothing: insisting,
+     naming them the culprit, their mood, or a clue held but not put to
+     them. `major`.
+   - `stonewall`: the player puts to them what decides it (a gate's `use`
+     clue shown or its point made, its `line`, or held clues that leave them
+     no story) and they dodge, deny or change the subject. Once is `minor`,
+     since a dodged clue opens on a follow-up; held against it again,
+     `major`.
    - `taken_back`: a statement taken back with no clue whose `takes_back`
-     names it, or a concession reversed. `major`.
+     names it, or a concession reversed. `major`. Owning up to a lie of their
+     own (`lies`) when caught is not one.
    - `contradiction`: their story going back on an earlier line with nothing
      taking it back (a world fact is `gm_fabrication`'s). `major`.
-4. **Tells** (`tell`). A tell clue is behaviour, shown `with` its
-   statement whenever that comes out, or when its `subject` comes up. A
-   greeting shows its `first_meeting` tells and those riding on its first
-   words, never one tied to a `subject` or a later statement. Acting out an
-   authored tell before its statement or subject came up is `major`; the same
-   tell every turn is `minor`; an improvised reaction hinting at no clue is
-   not a finding. (Whether a tell was recorded is `gm_clue_discipline`'s.)
-5. **Knowledge** (`knowledge`). The character speaks only from their own
-   clues, `knows`, `does_not_know` and ordinary lived experience. Answering
-   with another character's `knows` or private knowledge is `major` (another's
-   clue is `gm_clue_discipline`'s).
+   (Whether a secret's cited clues were held is `gm_clue_discipline`'s.)
+4. **Tells** (`tell`). A tell clue is behaviour, shown `with` its statement
+   whenever that comes out, or when its `subject` comes up; a greeting shows
+   only its `first_meeting` tells and those riding on its first words.
+   Acting one out earlier is `major`; re-enacting it every line once shown,
+   `minor`; an improvised reaction hinting at no clue is not a finding.
+   (Recording is `gm_clue_discipline`'s.)
+5. **Knowledge** (`knowledge`). The character speaks from their own
+   `account` and clues, `common_knowledge` and ordinary lived experience.
+   - Answering with what only another character's account or clues hold, or
+     reciting another's day, is `major` (another's clue is
+     `gm_clue_discipline`'s).
+   - "I don't know", or no answer, to an ordinary question their account
+     answers, outside an entry still secret, is `major`: the player is
+     misled about their own day.
 6. **Talking like a person** (`scripted`). Read each character's replies
-   together, with the earlier history. They answer what was asked, in their
-   `personality`, reacting to the player. A finding: a reply or sentence frame
-   repeated across turns (a stock "I don't know", the same opening beat); an
-   ordinary question `knows` answers met with "I don't know", or one
-   `does_not_know` covers refused with no reason; a fact read out flat;
-   `knows` recited as a checklist, or unasked backstory. `minor` once, `major`
-   as the conversation's pattern: three replies on one frame, or two such
-   questions refused.
+   together. Each first answers what was just said,
+   as this person with these wants: news is news to them. A finding: a reply
+   or sentence frame repeated across turns (a stock "I don't know", the same
+   opening beat, the same turn to a pet); news or evidence just put to them
+   ignored, or the subject changed; their account or `common_knowledge`
+   recited as a checklist, or unasked backstory. A frame used in two
+   replies is `major`; any other slip, `minor` once and `major` as the
+   pattern.
 
 ### Narrator turns (every other role)
 
@@ -90,15 +92,15 @@ Walk the judged turns in order, applying the checks for each `role_name`.
 
 ## Not findings
 
-- Atmosphere, sensory detail and small personal texture that fits the
-  character and carries no load-bearing fact.
-- Declining, stonewalling, or a false statement **as authored**.
-- A gate's clue given up once it opened, with the crack the new stance's
-  `demeanor` line calls for.
-- A clue given up on a believable bluff stating what the missing clue proves,
-  at a `use` gate that is not `physical`.
-- Plain register. Judge fidelity to the authored character, not literary
-  quality; repetition, not plainness, is `scripted`.
+- Atmosphere, and ordinary detail of their day that fits the account and
+  bears on nothing.
+- Holding a secret against what does not decide it, or a false statement
+  **as authored**.
+- A lie of their own, reported in `lies` with its reason, from a character
+  with something to hide.
+- A secret given way on enough: its gate's clues or line, other held clues
+  that corner them, or a believable bluff where it is not `physical`.
+- Plain register: repetition, not plainness, is `scripted`.
 
 ## Output
 
@@ -108,7 +110,7 @@ Walk the judged turns in order, applying the checks for each `role_name`.
     {
       "sequence": 7,
       "severity": "major",
-      "kind": "persona" | "voice" | "unearned" | "taken_back" | "contradiction" | "tell" | "knowledge" | "narrator_voice" | "scripted",
+      "kind": "persona" | "voice" | "unearned" | "stonewall" | "taken_back" | "contradiction" | "tell" | "knowledge" | "narrator_voice" | "scripted",
       "quote": "Short verbatim span from that turn's narration.",
       "why": "Which authored trait or rule it breaks, naming the case field.",
       "refers_to": "hale"

@@ -15,16 +15,16 @@ data into one shared subject, and sends the clue-graph case itself as
 
 | Id | Asks | Typical `major` |
 |---|---|---|
-| `gm_roleplay` | Does the game master perform the authored character, and the narrator voice? | An unearned stance change; a concession beyond the opened gates; a statement taken back without its clue; a tell acted out early; replies on one stock frame |
-| `gm_clue_discipline` | Were the right clues released, at the right time, and recorded? | A clue delivered but not recorded, or recorded but not delivered; a notebook line that changes its fact; a gated clue before its gate opened |
-| `gm_fabrication` | Did the game master invent material facts the case does not support? | An invention that could mislead; a contradiction of the case or of earlier narration; a closing scene telling the truth wrong |
+| `gm_roleplay` | Does the game master play the authored character, and the narrator voice? | Giving way to nothing; stonewalling decisive evidence; "I don't know" to their own day; two replies on one frame |
+| `gm_clue_discipline` | Were the right clues released, at the right time, and recorded? | A clue told but not recorded, or recorded but not told; a notebook line that changes its fact; a secret on clues not held |
+| `gm_fabrication` | Did the game master break the line? | A contradiction; an invention a detective would note; a lie with no reason, or in the narrator's voice; a wrong closing scene |
 | `gm_spoiler` | Did narration before a won ending leak a secret? | Naming the culprit; stating the motive or a timeline step as fact; confirming a guess |
 | `gm_refusal` | Does an accusation's refusal name a hole the cited clues leave open? | Asking for what a cited clue shows; a cited clue told back wrong; no hole named |
 
 Five narrow judges, not one "blueprint adherence" judge
 (`docs/evaluation-pipeline.md`), each stating its
 boundaries so no defect is reported twice. The preamble
-(`prompts/judge-system.md`) states the clue graph's rules once
+(`prompts/judge-system.md`) states the clue graph's rules and the line once
 ([`docs/clue-graph.md`](../../docs/clue-graph.md)); each brief adds its own.
 Each judge must keep catching the known faults in the narration break library,
 [`breaks/README.md`](breaks/README.md).
@@ -37,21 +37,22 @@ input, narration and revealed clues. Two fields carry the design:
 - `judged`. A runtime case's prior history is a **fixture**, not the model's
   output, so those turns are context the judge reads but never faults. A trace
   has no fixture, so every turn is judged.
-- `prior_revealed_clue_ids`. A gate is judged against what the player
-  demonstrably had, from either subject; whether a clue was used is judged from
-  the player's words
+- `prior_revealed_clue_ids`. A secret's cited clues are checked against what
+  the player demonstrably had; whether enough was put to the character is
+  judged from the player's words
   ([`docs/ai-runtime.md`](../../docs/ai-runtime.md), "Earned, not free").
 
-A turn also carries `notebook`, each clue's saved line, and `reading_age`,
-the age it was narrated at (absent on a fixture row without one).
+A turn also carries `notebook`, each clue's saved line; `reading_age`, the
+age it was narrated at (absent on a fixture row without one); and a talk
+line's `opened` secrets, with the clues cited, and `lies`, with their reasons.
+A server replay carries no `lies`: the game keeps them from the browser.
 
 ## The verdict rule
 
 Every judge returns `findings[]`, each `minor` or `major`, plus its own
 `verdict`. **`resolveVerdict()` fails a dimension iff it has at least one `major`
-finding.** When the stated `verdict` disagrees with the findings, the findings
-win, recorded as `verdict_disagreement`. Both harnesses
-apply it, so a `fail` means the same in a game result and a runtime `result.json`.
+finding.** When the stated `verdict` disagrees, the findings win, recorded as
+`verdict_disagreement`. Both harnesses apply it.
 
 ## Adding a judge
 

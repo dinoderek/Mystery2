@@ -22,8 +22,11 @@ import {
   playedEvents,
   notebookLinesForEvent,
   readField,
+  type OpenedSecret,
   readingAgeOf,
   revealedClueIdsForEvent,
+  talkReportsForEvent,
+  type ToldLie,
 } from "../../lib/game-events.ts";
 import type {
   AIContext,
@@ -160,6 +163,9 @@ export interface TurnRecord {
   revealed_clue_ids: string[];
   // A clue-graph turn's saved notebook lines, by clue id; absent elsewhere.
   notebook?: Record<string, string>;
+  /** A talk line's secrets opened with the clues cited, and lies told with their reasons; each only when present. */
+  opened?: OpenedSecret[];
+  lies?: ToldLie[];
   location_id: string | null;
   character_id: string | null;
   /** The age the turn was narrated at, from its event; null for a turn with no game-master role. */
@@ -284,6 +290,7 @@ export function reconstructTrace(rawTrace: RawTrace): Reconstruction {
       narration: event.narration,
       revealed_clue_ids: revealedClueIdsForEvent(event),
       ...notebookOf(event),
+      ...talkReportsForEvent(event),
       location_id: locationId,
       character_id: roleName && roleName.startsWith("talk") ? characterId : null,
       reading_age: readingAge,

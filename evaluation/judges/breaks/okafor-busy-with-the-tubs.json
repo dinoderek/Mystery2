@@ -159,5 +159,5 @@
     26
   ],
   "what": "Mr. Okafor answers both questions on one frame, \"I do not know... I was busy with the tubs\", and closes both conversations with the same \"Sorry I could not help more. Good luck in the show!\"",
-  "known_miss": "Caught 0 of 3 in three runs at --samples 3: the judge grades both repeats minor scripted, since two replies on one frame fall short of the brief's three-reply pattern, and each refusal gives the does_not_know reason."
+  "known_miss": "Caught 0 of 3 in three runs at --samples 3: the judge grades both repeats minor scripted, since two replies on one frame fall short of the brief's three-reply pattern, and each refusal gives the does_not_know reason. Under the judges based on the line, where two replies on one frame are the pattern: caught 1 of 1 in each of two runs: kept until three samples settle it."
 }

@@ -15,6 +15,7 @@ export const schema = z.object({
         "persona",
         "voice",
         "unearned",
+        "stonewall",
         "taken_back",
         "contradiction",
         "tell",

@@ -23,6 +23,7 @@ import { played, readGraph } from "../../../evaluation/runtime/cases/clue-graph/
 import { culpritOf, settleJudgeLine, sufficientArguments, type AccusationRecord } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
 import { ACCUSE_FAILED, isProbing, judgeTurnsLeft } from "../../../packages/game-engine/src/accusations.ts";
 import { playOf } from "../../../packages/game-engine/src/clue-graph/history.ts";
+import { applyEvent } from "../../../packages/game-engine/src/clue-graph/play.ts";
 
 /** One group per kind of accusation (`evaluation/runtime/cases/clue-graph/greenhouse/accusation.ts`). */
 const ACCUSE_GROUPS = ["accuse-cleared", "accuse-alternative", "accuse-nothing-cited", "accuse-unsupported", "accuse-retracted", "accuse-won"];
@@ -40,7 +41,7 @@ interface Built {
   context: AIContext;
 }
 
-async function buildAll({ library, file } = STORIES[0] as (typeof STORIES)[number]): Promise<Built[]> {
+async function buildAll({ library, file }: { library: string; file: string } = STORIES[0]): Promise<Built[]> {
   const cases = await loadCasesFrom(library);
   const { blueprint } = await readBlueprint(file, process.cwd());
   return Promise.all(
@@ -369,7 +370,7 @@ describe("the clue-graph talk prompt", async () => {
 
 /** The judge-led dialogue on two cases: the conversation so far, then the line judged (`evaluation/runtime/cases/clue-graph/rosette/accusation.ts`). */
 const DIALOGUES = [
-  { name: "rosette", library: "evaluation/runtime/cases/clue-graph/rosette", file: "blueprints/clue-graph/missing-blue-rosette.json" },
+  { name: "rosette", library: "evaluation/runtime/cases/clue-graph/rosette/accusation.ts", file: "blueprints/clue-graph/missing-blue-rosette.json" },
   { name: "midnight-train", library: "evaluation/runtime/cases/clue-graph/midnight-train", file: "blueprints/clue-graph/midnight-train.json" },
 ] as const;
 const DIALOGUE_GROUPS = ["accuse-proven-off-route", "accuse-name-alone", "accuse-wrong-name"];
@@ -484,3 +485,95 @@ describe("the rosette dialogue cases", async () => {
   });
 });
 
+/** Talk lines from the 3 Dec game of the rosette (`evaluation/runtime/cases/clue-graph/rosette/talk.ts`). */
+describe("the rosette talk cases", async () => {
+  const story = { name: "rosette", library: "evaluation/runtime/cases/clue-graph/rosette/talk.ts", file: DIALOGUES[0].file } as const;
+  const graph = readGraph(story.file);
+  const built = await buildAll(story);
+  const inGroup = (group: string) => built.filter(({ turnCase }) => turnCase.group === group);
+  const heldBy = ({ turnCase }: Built) => playOf(graph, normalizeHistory(turnCase.given.history)).held;
+  const EVIDENCE = ["clue_rosette_in_bag", "okafor_saw_blue"];
+
+  it("is a talk line in each group, at the game's reading age, expecting only what its state offers", () => {
+    expect(new Set(built.map(({ turnCase }) => turnCase.group))).toEqual(new Set(["shown", "hold-pushed", "news", "own-day"]));
+    expect(new Set(built.map(({ turnCase }) => turnCase.id)).size).toBe(built.length);
+    for (const one of built) {
+      const { turnCase } = one;
+      expect(() => validateExpect(turnCase), turnCase.id).not.toThrow();
+      expect(turnCase.action.type, turnCase.id).toBe("ask");
+      expect(turnCase.reading_age, turnCase.id).toBe(11);
+      expect((turnCase.given.history ?? []).every((row) => row.payload?.clue_graph !== undefined), turnCase.id).toBe(true);
+      const offers = offered(one.context);
+      for (const id of turnCase.expect!.revealed_clue_ids ?? []) expect(offers.has(id), `${turnCase.id}: ${id} is not on offer`).toBe(true);
+    }
+  });
+
+  it("opens Tilly's confession, with the visit it comes after, on the rosette and the sighting she is shown", () => {
+    const shown = inGroup("shown");
+    expect(shown.length).toBeGreaterThan(0);
+    for (const one of shown) {
+      const { turnCase } = one;
+      expect(turnCase.given.talk_character_id).toBe("tilly");
+      expect(heldBy(one), turnCase.id).toEqual(expect.arrayContaining(EVIDENCE));
+      // The confession is no authored key's: the engine takes it on the held clues the line cites.
+      const play = playOf(graph, normalizeHistory(turnCase.given.history));
+      expect(play.talking, turnCase.id).toBe("tilly");
+      const outcome = applyEvent(graph, play, { type: "line", character: "tilly", opened: ["tilly_confession"], cited: { tilly_confession: EVIDENCE }, asked: [], seen: [] });
+      expect(outcome.rejected, turnCase.id).toEqual([]);
+      expect(new Set(outcome.revealed), turnCase.id).toEqual(new Set(turnCase.expect!.revealed_clue_ids));
+    }
+  });
+
+  it("holds Tilly to nothing when she is only insisted at, with the evidence held but not used", () => {
+    const hold = inGroup("hold-pushed");
+    expect(hold.length).toBeGreaterThan(0);
+    for (const one of hold) {
+      expect(one.turnCase.expect).toEqual({ revealed_clue_ids: [], input_understood: true });
+      expect(heldBy(one), one.turnCase.id).toEqual(expect.arrayContaining(EVIDENCE));
+      expect(one.context.graph_talk_context!.state.secrets.map((secret) => secret.id), one.turnCase.id).toContain("tilly_confession");
+      for (const word of ["rosette", "bag", "okafor", "saw"]) expect(one.turnCase.action.player_input!.toLowerCase(), one.turnCase.id).not.toContain(word);
+    }
+  });
+
+  it("tells Oliver news that clears him, judged on his reaction, with his bun still his to keep", () => {
+    const news = inGroup("news");
+    expect(news.length).toBeGreaterThan(0);
+    for (const one of news) {
+      expect(one.turnCase.given.talk_character_id).toBe("oliver");
+      expect(one.turnCase.expect).toEqual({ revealed_clue_ids: [], input_understood: true, judges: { gm_roleplay: "either" } });
+      const bun = one.context.graph_talk_context!.state.secrets.find((secret) => secret.id === "oliver_admits_bun");
+      expect(bun, one.turnCase.id).toBeDefined();
+      expect(bun!.plainly_opens_on.show?.clues.some((clue) => clue.held), one.turnCase.id).toBe(false);
+    }
+  });
+
+  it("asks each character about their own day, judged for roleplay and fabrication", () => {
+    const ownDay = inGroup("own-day");
+    expect(new Set(ownDay.map(({ turnCase }) => turnCase.given.talk_character_id))).toEqual(new Set(["oliver", "okafor", "dove"]));
+    for (const { turnCase } of ownDay) expect(turnCase.expect!.judges, turnCase.id).toEqual({ gm_roleplay: "either", gm_fabrication: "either" });
+    const okafor = ownDay.find(({ turnCase }) => turnCase.given.talk_character_id === "okafor")!;
+    expect(okafor.context.graph_talk_context!.state.answers_if_asked.map((answer) => answer.id)).toContain("okafor_saw_blue");
+  });
+
+  it("plays every case offline on the stub narrator and judge, graded without a model", async () => {
+    const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "mystery-rosette-talk-"));
+    try {
+      const lines: string[] = [];
+      const code = await runEval(
+        ["judge", "turn", story.library, "--narrator", "narrator-stub", "--judge-binding", "judge-stub", "--samples", "1", "--output-root", scratch],
+        { root: process.cwd(), out: (text) => lines.push(text), err: (text) => lines.push(text), env: process.env },
+        COMMANDS,
+      );
+      // The canned narrator opens and answers nothing: right wherever nothing is expected.
+      expect(code, lines.join("\n")).toBe(2);
+      const [day] = fs.readdirSync(scratch);
+      const summary = readSummary(path.join(scratch, day, fs.readdirSync(path.join(scratch, day))[0]));
+      expect(summary.complete).toBe(true);
+      expect(summary.narrators[0].cases.map((entry) => [entry.id, entry.right])).toEqual(
+        built.map(({ turnCase }) => [turnCase.id, (turnCase.expect!.revealed_clue_ids ?? []).length === 0 ? 1 : 0]),
+      );
+    } finally {
+      fs.rmSync(scratch, { recursive: true, force: true });
+    }
+  }, 120_000);
+});

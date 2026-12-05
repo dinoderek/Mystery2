@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [The 3 Dec lines, replayed one at a time](#the-3-dec-lines-replayed-one-at-a-time) | narrator, evals |
 | 5 Dec | [Lies of their own](#lies-of-their-own) | narrator, evals |
 | 5 Dec | [Secrets that give way to enough](#secrets-that-give-way-to-enough) | narrator, evals |
 | 4 Dec | [One account per character, and questions that need nothing](#one-account-per-character-and-questions-that-need-nothing) | blueprints, judges, narrator, evals |
@@ -40,6 +41,20 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### The 3 Dec lines, replayed one at a time
+
+*narrator, evals*
+
+- **Problem:** Nothing replayed the 3 Dec lines behind the new talk rules:
+  Tilly stonewalling the rosette, Oliver dodging news and his own day.
+- **Detected:** The operator's 3 Dec playtest of The Missing Blue Rosette.
+- **Solution:** Eleven single-turn cases replay the game up to one of its
+  lines, graded by code on what opens, and by `gm_roleplay` and `gm_fabrication`.
+- **Result:** Two Haiku runs of one sample each: 9, then 10, of 11 right.
+  Tilly confessed on the evidence and held on insistence. Still open, one miss
+  each: Tilly held out on the motive after her stonewall; Oliver gave up his bun
+  when asked the time; Mrs. Dove said she never looked at the marquee door.
 
 ### Lies of their own
 
@@ -283,6 +298,7 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
 [#463](https://github.com/dinoderek/Mystery2/pull/463),
+[#466](https://github.com/dinoderek/Mystery2/pull/466),
 [#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

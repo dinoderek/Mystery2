@@ -234,7 +234,7 @@ describe("judge turn through a throwaway server", () => {
     const outputRoot = path.join(scratch, "out-dialogue");
     const code = await runEval(
       [
-        "judge", "turn", "evaluation/runtime/cases/clue-graph/rosette", "evaluation/runtime/cases/clue-graph/midnight-train",
+        "judge", "turn", "evaluation/runtime/cases/clue-graph/rosette/accusation.ts", "evaluation/runtime/cases/clue-graph/midnight-train",
         "--narrator", "server", "--ai-profile", "mock", "--samples", "1", "--judge-binding", "judge-stub", "--config", config, "--output-root", outputRoot,
       ],
       { root: REPO_ROOT, out: (text) => lines.push(text), err: (text) => lines.push(text), env: process.env },

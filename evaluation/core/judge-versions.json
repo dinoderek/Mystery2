@@ -9,5 +9,5 @@
   "cg_truth_agreement": ["244ffaec9ce2265e", "e53e7d4ab6664120", "c22544c7dc21d210", "2edf00b2d9c1ab14", "f9cd794116622d90", "56e74e66c0477f3f"],
   "cg_character_knowledge": ["70e6a2a9f8539780", "61c8bb8e50a3c813", "791926d4bbfa3992", "fe57982b1159ad5b", "8daa784bc9a0d806"],
   "cg_character_grounding": ["63cefe300f5a9511", "6a49e6878f1d8fdd", "5dbbfcfe9734adcf", "1666098e56a0ae71", "bd4fee1317edbd8e", "b6d615cb550ff12d"],
-  "cg_step_sense": ["064abd234b64ebd4", "2aa9892cbfb095ab", "c2babfe5112bc643", "edfb4a6e714df7c9", "f12bc3502702bed9", "c175e5380591a553", "46268f313aa8eb04"]
+  "cg_step_sense": ["064abd234b64ebd4", "2aa9892cbfb095ab", "c2babfe5112bc643", "edfb4a6e714df7c9", "f12bc3502702bed9", "c175e5380591a553", "46268f313aa8eb04", "9054c74d8a16f5bf"]
 }

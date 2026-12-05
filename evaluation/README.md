@@ -47,6 +47,11 @@ version N the Nth; runs record them. Changing a judge's registry files fails
 the gate until its new hash is appended; a change outside them is named in
 its entry (`turnCase`), moving the hash.
 
+## Iterating
+
+Run only what a change touches, at `--samples 1` and fewest games; run the
+task's count once, on the final tree.
+
 ## Generation
 
 `./dev generate` creates clue-graph cases from clue-graph briefs, kept even

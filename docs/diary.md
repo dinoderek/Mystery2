@@ -63,11 +63,12 @@ Nothing merged between 29 October and 9 November.
 - **Result:** All six cases validate. Truth agreement found 0 major and 3
   minor, character knowledge 0 major and 7 minor. Both entries where an
   account contradicts the timeline were caught. The replayed lines went
-  from 6 to 9 of 11 right with the prompt change; all five own-day lines
-  were answered. Seven break entries were caught; the four known misses
-  were missed again. No judge raised a major on the three clean games.
-  Still open: Oliver's crumb beat on news, Tilly holding out on the motive
-  alone, and the rates at three samples in issue 449.
+  from 6 to 9 of 11 right with the prompt change, in each of two runs.
+  Seven break entries were caught; the four known misses were missed
+  again. No judge raised a major on the three clean games. Still open:
+  Oliver turning back to Pepper or his crumbs, once a run; Tilly stopping
+  short of her whole confession, on a different line each run; and the
+  rates at three samples in issue 449.
 
 ### The 3 Dec game in the break library
 

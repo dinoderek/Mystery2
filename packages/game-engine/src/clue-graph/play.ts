@@ -201,8 +201,9 @@ export function chainOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): 
 /**
  * Why the engine refuses a secret the narrator says a line opened, citing
  * `cited`, or null when it accepts it: the secret must be one this character
- * still holds, every cited clue held, and a physical secret needs at least one
- * cited. Nothing cited, on any other secret, is a judged line or a bluff.
+ * still holds, every cited clue held, and a physical secret, or one that
+ * brings a physical secret out with its chain, needs at least one cited.
+ * Nothing cited, on any other secret, is a judged line or a bluff.
  */
 export function openRefusal(
   graph: ClueGraphCase,
@@ -214,7 +215,8 @@ export function openRefusal(
   if (!secretsOf(graph, play, character).includes(id)) return "not a secret this character still holds";
   const unheld = cited.filter((clue) => !play.held.includes(clue));
   if (unheld.length > 0) return `cites clues not held: ${unheld.join(", ")}`;
-  if (gateOf(graph.clues[id])?.physical && cited.length === 0) return "a physical secret opened with no held clue cited";
+  const physical = chainOf(graph, play, id).some((clue) => gateOf(graph.clues[clue])?.physical);
+  if (physical && cited.length === 0) return "a physical secret opened with no held clue cited";
   return null;
 }
 

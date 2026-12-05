@@ -370,7 +370,14 @@ describe("what a clue-graph narrator is handed", () => {
             for (const entry of context.character.account)
               if (entry.clue !== undefined && gated.includes(entry.clue) && !play.held.includes(entry.clue))
                 expect(entry.secret, entry.clue).toBe(true);
-            return { ...context, character: { ...context.character, account: [] }, state: { ...context.state, secrets: [] } };
+            // A secret's own words, its chain's and what it takes back are its character's.
+            // A gated clue another secret names to show is the one other place its fact may be.
+            const secrets = context.state.secrets.map((secret) => {
+              const { show } = secret.plainly_opens_on;
+              const shown = show ? { show: { ...show, clues: show.clues.map((clue) => (gated.includes(clue.id) ? { ...clue, text: "" } : clue)) } } : {};
+              return { ...secret, says: "", brings_out: [], takes_back: [], plainly_opens_on: { ...secret.plainly_opens_on, ...shown } };
+            });
+            return { ...context, character: { ...context.character, account: [] }, state: { ...context.state, secrets } };
           }),
         ),
         ...Object.keys(graph.locations).map((location) => buildGraphSearchContext(graph, { ...play, at: location }, null)),

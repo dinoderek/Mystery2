@@ -489,6 +489,17 @@ describe("secrets", () => {
     expect(secret?.physical).toBe(true);
   });
 
+  it("refuses a secret that brings a physical one out with its chain, with no clue cited", () => {
+    const graph = greenhouse();
+    const drops = graph.clues.toby_drops_burglar;
+    if (drops.kind !== "statement" || drops.reached.by !== "gated") throw new Error("Toby drops the burglar on a gate");
+    drops.reached.gate.physical = true;
+    validateClueGraph(graph);
+    const met = replay(graph, [SHED, { type: "talk", character: "toby" }]);
+    expect(openRefusal(graph, met, "toby", "toby_confession", [])).toMatch(/physical/);
+    expect(applyEvent(graph, met, line("toby", { opened: ["toby_confession"] })).revealed).toEqual([]);
+  });
+
   it("accepts a non-physical secret with no clue cited, as a bluff", () => {
     const graph = greenhouse();
     const met = replay(graph, [GARDEN, { type: "talk", character: "thorne" }]);

@@ -126,8 +126,8 @@ The reply cites the held clues that opened each secret; the engine accepts it
 only if the character still holds it and every cited clue is held, or none is
 cited and it is not `physical`. It brings out its `after` chain.
 
-The turn judges' preamble states this rule from the case's gates, and
-`gm_roleplay` and `gm_clue_discipline` judge by it from the
+The turn judges' preamble states the authored gates, not this rule, and
+`gm_roleplay` and `gm_clue_discipline` judge by them from the
 player's words ([`evaluation/judges/README.md`](../evaluation/judges/README.md)).
 
 Case facts and revealed clues reach the browser as structured fields, never

@@ -52,8 +52,7 @@ no clue graph or names a character it lacks. `history` rows have the shape the r
 - The five `gm_*` judges (`gm_roleplay` to `gm_refusal`): the
   adherence judges shared with the game harness (`evaluation/judges/README.md`).
   Only the action is judged; the history is context. The case ends their system
-  prompt, so a run's calls of one judge share a cached prefix; `judge game`
-  still sends it in the user message.
+  prompt, so a run's calls of one judge share a cached prefix.
 
 **Which judges run:** `--judges a,b`, else the case's `judges`, else none.
 

@@ -10,7 +10,8 @@ import {
 } from "../../../evaluation/blueprint/breaks.ts";
 import { COMMANDS } from "../../../evaluation/commands.ts";
 import { runEval } from "../../../evaluation/core/dispatch.ts";
-import { judgesFor } from "../../../evaluation/core/registry.ts";
+import { loadJudge } from "../../../evaluation/core/judge-loader.ts";
+import { getJudgeEntry, judgesFor } from "../../../evaluation/core/registry.ts";
 import { readResult } from "../../../evaluation/core/result.ts";
 import { readRunIndex } from "../../../evaluation/core/run-folder.ts";
 import {
@@ -23,7 +24,7 @@ import {
   NarrationBreakEntrySchema,
 } from "../../../evaluation/judges/breaks.ts";
 import {
-  buildGameJudgeUserMessage,
+  buildGameJudgePrompt,
   prepareGameJudging,
 } from "../../../evaluation/trace/judge-game.ts";
 import { makeRawTrace } from "./trace-fixtures.ts";
@@ -247,10 +248,10 @@ describe("judge breaks libraries on stub bindings", () => {
       script,
       [
         'import fs from "node:fs";',
-        "const [counter, answers, user] = process.argv.slice(2);",
+        "const [counter, answers, system, user] = process.argv.slice(2);",
         'const n = fs.existsSync(counter) ? Number(fs.readFileSync(counter, "utf8")) : 0;',
         "fs.writeFileSync(counter, String(n + 1));",
-        'fs.writeFileSync(counter + "." + n, fs.readFileSync(user));',
+        'fs.writeFileSync(counter + "." + n, JSON.stringify({ system: fs.readFileSync(system, "utf8"), user: fs.readFileSync(user, "utf8") }));',
         'process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(answers, "utf8"))[n]));',
       ].join("\n"),
     );
@@ -260,6 +261,7 @@ describe("judge breaks libraries on stub bindings", () => {
         script,
         path.join(dir, `${name}-calls`),
         path.join(dir, `${name}-answers.json`),
+        "{{system_prompt_file}}",
         "{{user_message_file}}",
       ],
       timeout_ms: 10_000,
@@ -307,16 +309,18 @@ describe("judge breaks libraries on stub bindings", () => {
     expect(await run(["--library", "narration"]), err.join("\n")).toBe(0);
     expect(calls("game")).toBe(2);
     expect(calls("blueprint")).toBe(0);
-    const expected = JSON.parse(
-      buildGameJudgeUserMessage(
-        "gm_spoiler",
-        null,
-        prepareGameJudging(brokenGame(makeEntry(), makeRawTrace())),
-      ),
+    const expected = buildGameJudgePrompt(
+      await loadJudge(getJudgeEntry("gm_spoiler")),
+      null,
+      prepareGameJudging(brokenGame(makeEntry(), makeRawTrace())),
     );
-    expect(
-      JSON.parse(fs.readFileSync(path.join(dir, "game-calls.0"), "utf8")),
-    ).toEqual(expected);
+    const sent = JSON.parse(
+      fs.readFileSync(path.join(dir, "game-calls.0"), "utf8"),
+    );
+    expect(sent).toEqual({
+      system: expected.systemPrompt,
+      user: expected.userMessage,
+    });
     const all = await Promise.all(results());
     expect(all.every((r) => r.subject.kind === "game")).toBe(true);
     expect(

@@ -1,6 +1,6 @@
 # Evaluation performance
 
-What an evaluation run records, so runs compare across machines.
+What a run records, so runs compare across machines.
 Design: `docs/evaluation-pipeline.md`; commands: `evaluation/README.md`. Run
 folders stay the source of truth.
 
@@ -15,11 +15,13 @@ differs by login; tokens are comparable.
 
 - Without them, `tokens` is null, as in versions 1 and 2; a call's sums its
   attempts'.
+- A finished run prints, per role, cache reads, writes and the share of input
+  read from cache (`evaluation/perf/cache-share.ts`).
 
 **Who ran what.** The `run` block also holds `suite` and `label` (`--suite`,
-`--label`; null when absent), `developer` (the config's `developer`,
-else the OS user name, never an email address), `host`, `parent_run` (the play
-run's id, for `judge game` started by `play --judge`), `prompt_versions`
+`--label`; null when absent), `developer` (the config's, else the OS user
+name, never an email address), `host`, `parent_run` (the run
+that started it), `prompt_versions`
 (`narrator`, `generator`: 12 hex digits of a SHA-256 over prompt files,
 `evaluation/core/prompt-versions.ts`) and `attributes`, what the run held fixed
 (`evaluation/core/suite-attributes.ts`).
@@ -45,49 +47,48 @@ A private git repository, `perf.remote` in the eval config, else
 `$MYSTERY_CONFIG_ROOT/eval.json`.
 
 `./dev eval perf push [<run>...]` (`evaluation/perf/push.ts`) sends every record
-under the output root, or the named runs' (a folder or id), to
+under the output root, or the named runs', to
 `records/<yyyy>/<mm>/<developer>/<run>.json`.
 
-- Files are added, never edited.
-- Never sent: runs without `record.json`, or calling only stubs.
+- Files are only added.
+- Never sent: stub-only runs, or runs without `record.json`.
 - Its clone, `<output-root>/.perf/data`, is rewound to `main` each use; a
-  rejected push is redone, five attempts at most.
+  rejected push is retried, five attempts in all.
 
 ## The index
 
 `./dev eval perf sync` fetches that clone and rebuilds `<output-root>/perf.db`
-(`evaluation/perf/sync.ts`; schema `index-db.ts`): delete it and sync
-again for the same rows. Tables `runs`, `subjects`, `calls` and `verdicts` hold
+(`evaluation/perf/sync.ts`; schema `index-db.ts`). Tables `runs`, `subjects`, `calls` and `verdicts` hold
 the record's fields; `attributes` as JSON. No migrations.
 
 - Indexed: every run folder (its `record.json`, else one built from its
-  results, old fields null) and fetched record, once by developer and run id.
+  results) and fetched record, once by developer and run id.
 - `loop`: `blueprint` (`generate`, `judge blueprint`), `narration` (`judge
   turn`, `play`, `judge game`), `breaks` (`judge breaks`).
 - `*_prompt_seq` numbers prompt versions by their first run's start.
-- Without `perf.remote`, or on a failed fetch, it says so and uses the last
+- Without `perf.remote`, or on a failed fetch, it warns and uses the last
   fetch. An unreadable folder or record is named, skipped, and exits 1.
 
 ## The report
 
 `./dev eval perf report [--loop <name>] [--suite <name>] [--match <attributes>]
 [--since <date>]` (`evaluation/perf/report.ts`) reads `perf.db` (sync first),
-prints trends per loop and writes `<output-root>/perf/report.html`: one file,
-inline SVG.
+prints trends per loop and writes `<output-root>/perf/report.html`.
 
 - A line is a loop's runs whose `--match` attributes (`run.attributes` names,
-  comma-separated, default all) are equal; it states what it holds fixed.
+  comma-separated, default all) are equal, stating what it holds fixed.
   Inputs match as a whole set of ids and hashes.
 - A step is consecutive runs on one prompt and judge versions: pass rate, calls
-  per run, and median duration, cost and tokens (four counts added) per call by
-  role and model.
+  per run, median duration, cost and tokens (four counts added) per call by
+  role and model, and `cached`, that share: a drop between steps means a
+  prompt change broke sharing (`evaluation/judges/README.md`).
 - Runs not comparable, or without attributes, are shown apart.
 
 ## Baseline suites
 
 `./dev eval perf baseline <name>` (`evaluation/perf/baseline.ts`) runs
 `suites/<name>.json` with `--suite <name>`, its `models` as overrides, clean
-trees only, then pushes; a failed push is said once, leaving the exit code.
+trees only, then pushes; a failed push is reported once, leaving the exit code.
 
 - `blueprint-loop`: `generate --judge --repair 2` on the committed briefs.
 - `narration-loop`: Haiku `judge turn` per case folder, each the run

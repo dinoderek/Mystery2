@@ -52,6 +52,10 @@ export interface PromptSnapshot {
  * kept once, in `<family>.shared.json`, and stands as `"<shared>"` in each
  * judge's own file. Putting the shared fields back and reading the result as
  * compact JSON gives the bytes that were sent.
+ *
+ * Prompts of one family (`<family>.<id>`, two or more) sent the same system
+ * prompt byte for byte, as `judge game`'s judges are, keep it once, in
+ * `<family>.shared.system.txt`; each own system file holds `<shared>`.
  */
 export function promptSnapshot(prompts: ReadonlyMap<string, PromptParts>): PromptSnapshot {
   const families = new Map<string, string[]>();
@@ -96,6 +100,19 @@ export function promptSnapshot(prompts: ReadonlyMap<string, PromptParts>): Promp
     }
     if (parts.args) files[`prompts/${id}.args.json`] = indented(parts.args);
     own.set(id, files);
+  }
+
+  // A family whose judges share one system prompt byte for byte keeps it once.
+  const byFamily = new Map<string, string[]>();
+  for (const id of prompts.keys()) {
+    const family = id.slice(0, id.lastIndexOf("."));
+    byFamily.set(family, [...(byFamily.get(family) ?? []), id]);
+  }
+  for (const [family, ids] of byFamily) {
+    const systems = new Set(ids.map((id) => prompts.get(id)!.system));
+    if (ids.length < 2 || systems.size !== 1) continue;
+    shared[`prompts/${family}.shared.system.txt`] = [...systems][0];
+    for (const id of ids) own.get(id)![`prompts/${id}.system.txt`] = SHARED;
   }
   return { own, shared };
 }

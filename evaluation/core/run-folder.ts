@@ -29,6 +29,7 @@ import path from "node:path";
 
 import { z } from "zod";
 
+import { cacheLines } from "../perf/cache-share.ts";
 import { buildRecord, writeRecord } from "../perf/record.ts";
 import type { RecordSource, RunRecord } from "../perf/record.ts";
 
@@ -128,6 +129,8 @@ export interface RunFolderOptions {
   attributes?: CommandAttributes;
   now?: () => Date;
   commit?: { commit: string | null; tree_clean: boolean | null };
+  /** Where `finish()` prints the run's cache use per role (`perf/cache-share.ts`); absent, it prints nothing. */
+  out?: (line: string) => void;
 }
 
 export interface SubjectFolder {
@@ -142,7 +145,7 @@ export interface RunFolder {
   info(): RunInfo;
   /** Makes the folder for one subject, named after its id. */
   subject(subject: Pick<Subject, "kind" | "id">): SubjectFolder;
-  /** Reads back every subject's result, writes `run.json` and then `record.json`, and returns the index. */
+  /** Reads back every subject's result, writes `run.json` and then `record.json`, prints the cache use, and returns the index. */
   finish(): Promise<RunIndex>;
 }
 
@@ -215,7 +218,9 @@ export function createRunFolder(options: RunFolderOptions): RunFolder {
       });
       fs.writeFileSync(path.join(dir, RUN_INDEX), `${JSON.stringify(index, null, 2)}\n`, "utf8");
       const source = { result_version: index.schema_version, run: index.run, exit_code: index.exit_code, results };
-      writeRecord(dir, buildRecord(source, options.identity?.developer ?? osUserName()));
+      const record = buildRecord(source, options.identity?.developer ?? osUserName());
+      writeRecord(dir, record);
+      if (options.out) for (const line of cacheLines(record.calls)) options.out(line);
       return index;
     },
   };

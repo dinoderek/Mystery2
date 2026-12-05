@@ -7,7 +7,8 @@
 //   node eval-snapshot-stub.mjs <capture-dir|-> <answers.json> <key> <system-file> <user-file>
 //
 // <key> names the call. A `{id}` in it is replaced by the `dimension_id` of the
-// user message, so one binding serves every judge of a harness
+// user message, or the judge a text message ends by naming, so one binding
+// serves every judge of a harness
 // ("trace.{id}" -> "trace.gm_roleplay"). The turn-level age judge's message
 // names no dimension; it is the one carrying a `reading_age`, and is `age_appropriate`. The system prompt and user message go
 // to <capture-dir>/<key>.system.txt and <key>.user.txt, unless <capture-dir>
@@ -23,13 +24,16 @@ const [captureDir, answersFile, keyTemplate, systemFile, userFile] = process.arg
 const system = fs.readFileSync(systemFile, "utf8");
 const user = fs.readFileSync(userFile, "utf8");
 
-let dimensionId = null;
-try {
-  const message = JSON.parse(user);
-  dimensionId = message.dimension_id ?? (message.reading_age === undefined ? null : "age_appropriate");
-} catch {
-  // A user message that is not JSON names no dimension.
+/** The judge a message names: a JSON message's `dimension_id` (the age judge's carries a `reading_age` instead), or the judge a shared-subject message ends by naming (`evaluation/core/judge-prompt-shared.ts`). */
+function dimensionOf(text) {
+  try {
+    const message = JSON.parse(text);
+    return message.dimension_id ?? (message.reading_age === undefined ? null : "age_appropriate");
+  } catch {
+    return /\nJudge `([a-z_]+)` on [^\n]*\n?$/.exec(text)?.[1] ?? null;
+  }
 }
+const dimensionId = dimensionOf(user);
 const key = keyTemplate.replace("{id}", dimensionId ?? "unknown");
 
 if (captureDir !== "-") {

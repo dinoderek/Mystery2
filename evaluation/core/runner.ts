@@ -19,7 +19,8 @@
  * - `EVAL_MODEL`: the binding's model, when it has one. A wrapper passes it to
  *   its CLI instead of naming a model itself.
  * - `EVAL_STREAM_FILE`: where the wrapper may stream its CLI's events, one JSON
- *   object per line, for the live progress digest (`progress.ts`).
+ *   object per line, for the live progress digest (`progress.ts`) and for a
+ *   caller's `onAnswering` (`answer-start.ts`).
  * - `EVAL_JSON_SCHEMA_FILE`: for a call with an `answerSchema`, the JSON Schema
  *   its answer must match, written as `<step>.schema.json`. A wrapper whose CLI
  *   can hold its answer to a schema passes it on, so the answer is always
@@ -52,6 +53,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 
+import { watchAnswerStart } from "./answer-start.ts";
 import type { ResolvedBinding } from "./config.ts";
 import { UsageLimitError } from "./errors.ts";
 import { sumTokens, type Attempt, type ModelCall, type Tokens } from "./result.ts";
@@ -77,6 +79,8 @@ export interface ModelCallRequest<T> {
   memo?: CallMemo;
   /** The JSON Schema the answer must match, handed to the wrapper (see the file's header). Not part of the prompt hash. */
   answerSchema?: Record<string, unknown>;
+  /** Called when an attempt's stream first shows the model answering, so its prompt is cached (`answer-start.ts`). */
+  onAnswering?: () => void;
 }
 
 /** A call that ran to its end: its answer, or why every attempt failed. */
@@ -337,7 +341,8 @@ async function runAttempt<T>(
   else delete env.EVAL_JSON_SCHEMA_FILE;
 
   const startedAt = performance.now();
-  const run = await startWrapper(binding, args, env, logStem);
+  const stopWatching = request.onAnswering ? watchAnswerStart(streamFile, request.onAnswering) : () => {};
+  const run = await startWrapper(binding, args, env, logStem).finally(stopWatching);
   const durationMs = Math.round(performance.now() - startedAt);
   await writeInvocation(`${logStem}.invocation.json`, {
     binding: binding.name,

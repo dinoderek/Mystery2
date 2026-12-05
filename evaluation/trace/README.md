@@ -62,9 +62,9 @@ tools, MCP servers or settings, so neither Claude Code's prompt nor the repo's
 | `clue_accounting` | The events folded by the engine's rules: every revealed clue is real, comes once and was on offer, and nothing the narrator reported was refused. |
 | `spoiler_leak` | No narration short of a won ending copies a long *verbatim* run of ground truth. Verbatim only, to stay precise; paraphrase is `gm_spoiler`'s. |
 
-The judges are the registry's `game` judges: today the five shared `gm_*` judges,
-one model call each, in parallel. To re-judge a turn against another model or
-prompt, turn the trace into runtime cases with `./dev eval cases`
+The judges are the five `gm_*` `game` judges: one call each, the first alone
+until it has cached the game, then the rest in parallel. To re-judge a turn on
+another model or prompt, use `./dev eval cases`
 (`evaluation/runtime/README.md`).
 
 ## Tests

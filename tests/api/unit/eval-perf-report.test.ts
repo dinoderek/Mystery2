@@ -27,7 +27,8 @@ let outputRoot = "";
 let configFile = "";
 
 function call(binding: string, model: string, duration_ms: number, cost_usd: number, input: number): ModelCall {
-  const tokens = { input, output: 10, cache_read: 0, cache_write: 0 };
+  // Half the input read from cache, a tenth of it written: the four counts add to what they did before.
+  const tokens = { input: (input * 2) / 5, output: 10, cache_read: input / 2, cache_write: input / 10 };
   return {
     binding,
     model,
@@ -191,8 +192,10 @@ describe("perf report lines", () => {
     expect(first).toContain("2 run(s), 2026-11-01 to 2026-11-02; pass rate 50%; 2.0 calls per run");
     expect(first).toContain("cg_soundness v1 50% (1/2)");
     // generator: calls of 10s and 20s costing $0.1000 and $0.2000 with 1,010 and 2,010 tokens; judge: 4s, $0.05, 210 tokens
-    expect(first).toMatch(/generator\s+opus\s+2\s+15\.0s\s+\$0\.1500\s+1,510/);
-    expect(first).toMatch(/judge\s+opus\s+2\s+4\.0s\s+\$0\.0500\s+210/);
+    // `cached`: half of each call's input was read from cache.
+    expect(first).toMatch(/role\s+model\s+calls\s+duration\s+cost\s+tokens\s+cached/);
+    expect(first).toMatch(/generator\s+opus\s+2\s+15\.0s\s+\$0\.1500\s+1,510\s+50%/);
+    expect(first).toMatch(/judge\s+opus\s+2\s+4\.0s\s+\$0\.0500\s+210\s+50%/);
 
     expect(second).toContain("prompt #2 aaaaaaaaaaa2; judges cg_soundness v2");
     expect(second).toContain("2 run(s), 2026-11-03 to 2026-11-04; pass rate 100%");
@@ -297,6 +300,8 @@ describe("perf report page", () => {
     expect(html).toContain("Pass rate per run");
     expect(html).toContain("Median tokens per call, by role and model");
     expect(html).toContain("generator · opus");
+    expect(html).toMatch(/<th[^>]*>cached<\/th>/);
+    expect(html).toMatch(/<td[^>]*>210<\/td><td[^>]*>50%<\/td>/);
 
     expect(html).not.toMatch(/https?:\/\/|\/\/[a-z]/i);
     expect(html).not.toMatch(/<script|<link|<img|<iframe|\bsrc=|\bhref=|@import|url\(/i);

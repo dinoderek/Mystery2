@@ -28,8 +28,8 @@
  * always has.
  *
  * Turns are replayed and judged `--concurrency` at a time, but a judge call
- * waits for the run's first call with its system prompt to finish, so that one
- * fills the model CLI's cache for the rest (`lib/warm-first.ts`).
+ * waits for the run's first call with its system prompt to fill the model
+ * CLI's cache for the rest (`core/warm-first.ts`).
  */
 
 import fs from "node:fs";
@@ -58,7 +58,7 @@ import { EXPECT_FILE, formatSummary, summarizeSamples, writeSummary } from "./li
 import type { Sample } from "./lib/expect-summary.ts";
 import { SERVER_BINDING } from "../lib/game-ai-calls.ts";
 import { judgeTurn } from "./lib/judges.ts";
-import { WarmFirst } from "./lib/warm-first.ts";
+import { WarmFirst } from "../core/warm-first.ts";
 import { modelLabel, NarratorReplayError, replayThroughNarrator } from "./lib/replay-cli.ts";
 import type { Collected } from "./lib/replay-cli.ts";
 import { ServerNarrator, startThrowawayServer } from "./lib/replay-server.ts";
@@ -277,7 +277,7 @@ interface Runtime {
   server: ServerNarrator;
   /** The `--ai-profile` flag. */
   aiProfile: string | null;
-  /** Holds each judge call behind the run's first with its system prompt (`lib/warm-first.ts`). */
+  /** Holds each judge call behind the run's first with its system prompt (`core/warm-first.ts`). */
   warm: WarmFirst;
 }
 
@@ -530,6 +530,7 @@ export function createJudgeTurnCommand({ startServer = startThrowawayServer }: J
 
       const folder = createRunFolder({
         outputRoot: resolveOutputRoot(common.outputRoot, context.env),
+        out: context.out,
         command: "judge turn",
         argv,
         root: context.root,

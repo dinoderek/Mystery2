@@ -64,9 +64,9 @@ function stepsTable(line: TrendLine): string {
 
 function medianTable(line: TrendLine): string {
   const rows = line.steps.flatMap((step, index) =>
-    step.perRoleModel.map((each) => [String(index + 1), each.role, each.model, String(each.calls), seconds(each.medianDurationMs), dollars(each.medianCostUsd), count(each.medianTokens)]),
+    step.perRoleModel.map((each) => [String(index + 1), each.role, each.model, String(each.calls), seconds(each.medianDurationMs), dollars(each.medianCostUsd), count(each.medianTokens), percent(each.cacheReadShare)]),
   );
-  const header = [{ text: "step", numeric: true }, { text: "role" }, { text: "model" }, { text: "calls", numeric: true }, { text: "duration", numeric: true }, { text: "cost", numeric: true }, { text: "tokens", numeric: true }];
+  const header = [{ text: "step", numeric: true }, { text: "role" }, { text: "model" }, { text: "calls", numeric: true }, { text: "duration", numeric: true }, { text: "cost", numeric: true }, { text: "tokens", numeric: true }, { text: "cached", numeric: true }];
   return table(header, rows);
 }
 

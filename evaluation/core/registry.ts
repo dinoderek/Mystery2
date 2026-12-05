@@ -98,6 +98,14 @@ export interface JudgeEntry {
    * message, as every other harness sends it. Its version's hash covers it.
    */
   turnCase?: "system_prompt";
+  /**
+   * Where `judge game` and `judge breaks` put the case and the game:
+   * `system_prompt`, last in it after the preamble and naming no judge, so
+   * the judges of one game share a cached prefix; the judge's brief, schema
+   * and id follow in the user message (`evaluation/trace/judge-game.ts`). Its
+   * version's hash covers it and `evaluation/core/judge-prompt-shared.ts`.
+   */
+  gameSubject?: "system_prompt";
 }
 
 export type RegistryEntry = CheckEntry | JudgeEntry;
@@ -123,6 +131,7 @@ function gameMasterJudge(id: string): JudgeEntry {
     },
     verdict: "major_findings",
     turnCase: "system_prompt",
+    gameSubject: "system_prompt",
   };
 }
 

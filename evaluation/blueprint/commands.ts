@@ -136,6 +136,7 @@ export const judgeBlueprintCommand: EvalCommand = {
 
     const run = createRunFolder({
       outputRoot: resolveOutputRoot(common.outputRoot, context.env),
+      out: context.out,
       command: "judge blueprint",
       argv,
       root: context.root,
@@ -175,6 +176,7 @@ export const validateCommand: EvalCommand = {
     const inputs = await readInput(positionals[0]);
     const run = createRunFolder({
       outputRoot: resolveOutputRoot(common.outputRoot, context.env),
+      out: context.out,
       command: "validate",
       argv,
       root: context.root,

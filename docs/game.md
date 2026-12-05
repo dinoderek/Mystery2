@@ -63,11 +63,12 @@ While talking, every line is said to the character except the end-talk words,
 `age <n>`, `help`, `quit`/`exit` and `notebook`/`n`. That includes `accuse …`:
 "I think you took it!" is answered in character. To accuse, say `bye` first.
 
-A character talks freely about their own day, but some of what they know is
-gated, held back until the player uses its clues in the conversation, not
-merely holds them, or takes its line of questioning. A convincing bluff can stand in, unless the gate is physical.
-Accusing them earns nothing. A statement given up may take back an earlier one,
-and the notebook marks it ([clue graph](clue-graph.md)).
+A character talks freely about their own day, but keeps secrets until the
+player puts to them more than they could hold out against: clues used in the
+conversation, not merely held, a line of questioning, or a convincing bluff,
+unless the secret is physical. Insisting or accusing earns nothing. A secret
+may bring earlier ones out, and take back what was said; the notebook marks
+it ([clue graph](clue-graph.md)).
 
 ## Searching
 

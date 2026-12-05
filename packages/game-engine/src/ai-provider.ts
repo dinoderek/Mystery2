@@ -10,7 +10,7 @@ import { RetriableAIError } from "./errors.ts";
 import { isProbing } from "./accusations.ts";
 import type { GraphSearchContext, GraphTalkContext } from "./clue-graph/narrator-context.ts";
 import type { GraphCaseFile, GraphEndingContext, GraphJudgeContext } from "./clue-graph/accusation.ts";
-import type { NamedSpot, Rider } from "./clue-graph/talk-state.ts";
+import type { NamedSpot, Rider, TalkSecret } from "./clue-graph/talk-state.ts";
 import type { OneLinerContext } from "./role-request.ts";
 
 export type AIProviderName = "mock" | "openrouter" | "claude-cli";
@@ -225,17 +225,36 @@ function mockSaid(entries: MockEntry[]): { said: string[]; notebook: Array<{ id:
 }
 
 /**
+ * The held clues a mock line cites to open a secret, or null when the line
+ * does not open it: it names what would plainly open it.
+ */
+function mockOpens(secret: TalkSecret, line: string, names: (text: string) => boolean): string[] | null {
+  const { show, line: worded, asked_plainly } = secret.plainly_opens_on;
+  if (show) {
+    const usable = show.clues.filter((clue) => names(clue.id) && (clue.held || !secret.physical));
+    const enough = show.match === "all" ? usable.length === show.clues.length : usable.length > 0;
+    if (enough) return usable.filter((clue) => clue.held).map((clue) => clue.id);
+  }
+  // Words alone never open a secret that needs evidence.
+  if (secret.physical) return null;
+  if (worded && names(secret.id)) return [];
+  if (asked_plainly && /\btruth\b/.test(line)) return [];
+  return null;
+}
+
+/**
  * The mock's clue-graph talk line, as the live narrator is asked to judge it
  * (`clue-graph/prompts.ts`), from the words alone: a line sharing a telling
  * word with an answer's fact, the speaker's own name aside, answers it; naming
- * a subject shows its tell; a gate opens when the
- * line names its show clues (held, or any clue for a bluffable gate), names the
- * gate's own id for a worded line, or asks for "the truth" when it is asked
- * plainly. A line with "know" in it tells the plain entries of their account,
- * and the common knowledge; a line that earns and tells nothing gets a plain
- * "I don't know". Every clue that
- * comes out gets its notebook line; a first meeting shows how they look, and
- * tells one made-up detail about them, returned as lore.
+ * a subject shows its tell. A secret opens when the line names what would
+ * plainly open it: its show clues (held, or any clue unless it is physical),
+ * citing those held; its own id, for a worded line; or "the truth", when a
+ * plain question opens it. It brings out the earlier secrets it comes after.
+ * Insisting alone opens nothing. A line with "know" in it tells the plain
+ * entries of their account, and the common knowledge; a line that earns and
+ * tells nothing gets a plain "I don't know". Every clue that comes out gets
+ * its notebook line; a first meeting shows how they look, and tells one
+ * made-up detail about them, returned as lore.
  */
 export function mockGraphTalk(context: GraphTalkContext, playerInput: string | null): Record<string, unknown> {
   const { character, state } = context;
@@ -266,19 +285,21 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
     [...mockWords(entry.says)].some((word) => said.has(word) && !own.has(word) && !MOCK_PLAIN_WORDS.has(word)),
   );
   const tells = state.shows_when.filter((entry) => names(entry.subject));
-  const gates = state.gates.filter((gate) => {
-    const { show, line: worded, asked_plainly } = gate.opens_with;
-    if (asked_plainly) return /\btruth\b/.test(line);
-    if (worded && names(gate.id)) return true;
-    if (!show) return false;
-    const usable = show.clues.filter((clue) => names(clue.id) && (clue.held || gate.bluffable));
-    return show.match === "all" ? usable.length === show.clues.length : usable.length > 0;
+  const opened = state.secrets.flatMap((secret) => {
+    const by = mockOpens(secret, line, names);
+    return by === null ? [] : [{ secret, by }];
   });
+  // A secret another opened one brings out is told once, in its chain.
+  const chained = new Set(opened.flatMap(({ secret }) => secret.brings_out.map((entry) => entry.id)));
+  const told = new Set<string>();
+  const secretWords = opened.flatMap(({ secret }) =>
+    [...secret.brings_out, secret].filter((entry) => !told.has(entry.id) && told.add(entry.id)),
+  );
   const { said: spokenClues, notebook } = mockSaid([
     ...firstWords,
     ...answers.flatMap((entry) => entryAndRiders(entry.id, entry.says, entry.names_spot, entry.with)),
     ...tells.map((entry): MockEntry => ({ id: entry.id, text: entry.does, seen: true, ...(entry.names_spot ? { names_spot: entry.names_spot } : {}) })),
-    ...gates.flatMap((gate) => entryAndRiders(gate.id, gate.says, gate.names_spot, gate.with)),
+    ...secretWords.flatMap((entry) => entryAndRiders(entry.id, entry.says, entry.names_spot, entry.with)),
   ]);
   const plain = character.account.flatMap((entry) => (entry.clue === undefined ? [entry.text] : []));
   const shared = /\bknow\b/.test(line) ? [...plain, ...context.common_knowledge] : [];
@@ -287,7 +308,7 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
     narration: spoken.length > 0
       ? `[Mock] ${character.name} says: ${spoken.join(" ")}`
       : `[Mock] ${character.name} says: "I don't know."`,
-    opened: gates.map((gate) => gate.id),
+    opened: opened.filter(({ secret }) => !chained.has(secret.id)).map(({ secret, by }) => ({ id: secret.id, by })),
     answered: [...answers, ...tells].map((entry) => entry.id),
     notebook,
     input_understood: true,

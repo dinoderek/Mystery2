@@ -30,7 +30,7 @@ const MINIMAL_OUTPUTS: Record<
   },
   graph_talk: {
     fields: ["narration", "opened", "answered", "notebook", "input_understood", "lore"],
-    sample: { narration: "Hello.", opened: [], answered: [], notebook: [], input_understood: true, lore: [] },
+    sample: { narration: "Hello.", opened: [{ id: "a_secret", by: ["a_held_clue"] }], answered: [], notebook: [], input_understood: true, lore: [] },
     parse: parseGraphTalkOutput,
   },
   graph_search: {

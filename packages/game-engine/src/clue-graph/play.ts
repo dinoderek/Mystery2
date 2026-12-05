@@ -20,9 +20,10 @@ export type NotebookLines = Record<string, string>;
 
 /**
  * What the engine records of a turn. `line` is one line said in the
- * conversation `talk` started: the gated clues the narrator says it opened, the
- * asked clues it answered, and the subject tells it showed. A turn that brings
- * clues out carries their `notebook` lines.
+ * conversation `talk` started: the secrets the narrator says it opened, with
+ * the held clues `cited` for each that cited any, the asked clues it answered,
+ * and the subject tells it showed. A turn that brings clues out carries their
+ * `notebook` lines.
  */
 export type ClueGraphEvent =
   | { type: "move"; location: string }
@@ -32,6 +33,7 @@ export type ClueGraphEvent =
       type: "line";
       character: string;
       opened?: string[];
+      cited?: Record<string, string[]>;
       asked?: string[];
       seen?: string[];
       notebook?: NotebookLines;
@@ -165,6 +167,64 @@ export function availableGates(
     out.push({ id, bluffable: !gate.physical && gate.use !== undefined });
   }
   return out;
+}
+
+/** Not yet out: neither held nor taken back. */
+function notOut(play: ClueGraphPlay, id: string): boolean {
+  return !play.held.includes(id) && !play.retracted.includes(id);
+}
+
+/**
+ * A character's secrets: their gated clues not yet out. Unlike
+ * `availableGates`, which models the authored route, any of them can open on a
+ * line the narrator judges enough (`openRefusal`).
+ */
+export function secretsOf(graph: ClueGraphCase, play: ClueGraphPlay, character: string): string[] {
+  return cluesOf(graph, character).filter((id) => gateOf(graph.clues[id]) !== null && notOut(play, id));
+}
+
+/**
+ * What a secret brings out when it opens: every clue of its `after` chain not
+ * yet out, earliest first, then the secret itself.
+ */
+export function chainOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): string[] {
+  const out: string[] = [];
+  const visit = (clue: string) => {
+    if (out.includes(clue) || !notOut(play, clue)) return;
+    for (const earlier of gateOf(graph.clues[clue])?.after ?? []) visit(earlier);
+    out.push(clue);
+  };
+  visit(id);
+  return out;
+}
+
+/**
+ * Whether only real evidence opens a secret: its own gate is physical, or one
+ * in the chain it brings out is.
+ */
+export function needsEvidence(graph: ClueGraphCase, play: ClueGraphPlay, id: string): boolean {
+  return chainOf(graph, play, id).some((clue) => gateOf(graph.clues[clue])?.physical === true);
+}
+
+/**
+ * Why the engine refuses a secret the narrator says a line opened, citing
+ * `cited`, or null when it accepts it: the secret must be one this character
+ * still holds, every cited clue held, and a physical secret, or one that
+ * brings a physical secret out with its chain, needs at least one cited.
+ * Nothing cited, on any other secret, is a judged line or a bluff.
+ */
+export function openRefusal(
+  graph: ClueGraphCase,
+  play: ClueGraphPlay,
+  character: string,
+  id: string,
+  cited: string[],
+): string | null {
+  if (!secretsOf(graph, play, character).includes(id)) return "not a secret this character still holds";
+  const unheld = cited.filter((clue) => !play.held.includes(clue));
+  if (unheld.length > 0) return `cites clues not held: ${unheld.join(", ")}`;
+  if (needsEvidence(graph, play, id) && cited.length === 0) return "a physical secret opened with no held clue cited";
+  return null;
 }
 
 /** A character's asked clues not yet out and not already taken back. */
@@ -312,13 +372,20 @@ function applyLine(
   const { play } = fold;
   if (play.talking !== event.character)
     throw new Error(`A line to "${event.character}" outside a conversation with them`);
-  // What the line may open is what the state offered before it was said.
-  const gates = availableGates(graph, play, event.character).map((gate) => gate.id);
-  const opened = fold.accept(event.opened, gates);
-  const asked = fold.accept(event.asked, askable(graph, play, event.character));
-  const seen = fold.accept(event.seen, subjectTells(graph, play, event.character));
-  fold.give(nextFirstWords(graph, play, event.character));
-  fold.give([...asked, ...opened, ...seen]);
+  // What the line may open is judged on the play before it was said.
+  const before = structuredClone(play);
+  const opened = new Set(event.opened ?? []);
+  const accepted = [...opened].filter((id) => openRefusal(graph, before, event.character, id, event.cited?.[id] ?? []) === null);
+  // A secret another opened one brings out with its chain is not refused.
+  const chains = accepted.map((id) => chainOf(graph, before, id));
+  for (const id of opened)
+    if (!chains.some((chain) => chain.includes(id))) fold.rejected.push(id);
+  const asked = fold.accept(event.asked, askable(graph, before, event.character));
+  const seen = fold.accept(event.seen, subjectTells(graph, before, event.character));
+  fold.give(nextFirstWords(graph, before, event.character));
+  fold.give(asked);
+  for (const chain of chains) fold.give(chain);
+  fold.give(seen);
 }
 
 /**

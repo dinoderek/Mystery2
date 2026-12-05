@@ -75,7 +75,7 @@ function offeredWords(request: AIRoleOutputRequest<unknown>): string[] {
   const talk = request.context.graph_talk_context as GraphTalkContext | undefined;
   if (talk) {
     const { state } = talk;
-    const spoken = [...state.says_first, ...state.answers_if_asked, ...state.gates];
+    const spoken = [...state.says_first, ...state.answers_if_asked, ...state.secrets, ...state.secrets.flatMap((secret) => secret.brings_out)];
     return [
       ...spoken.flatMap((entry) => [entry.says, ...entry.with.map((rider) => rider.does)]),
       ...state.shows_when.map((entry) => entry.does),
@@ -115,22 +115,30 @@ const noted = (id: string) => `Noted: ${id}`;
 
 /**
  * The notebook a narrator owes for a talk line: every first word due, and each
- * reported id the state offers, with the tells that ride on them.
+ * reported id the state offers, a secret's chain before it, with the tells
+ * that ride on them.
  */
 function owedNotebook(request: AIRoleOutputRequest<unknown>, reported: string[]) {
   const { state } = request.context.graph_talk_context as GraphTalkContext;
-  const offered = [...state.answers_if_asked, ...state.gates].filter((entry) => reported.includes(entry.id));
+  const secrets: Array<{ id: string; with: Array<{ id: string }> }> = state.secrets
+    .filter((secret) => reported.includes(secret.id))
+    .flatMap((secret) => [...secret.brings_out, secret]);
+  const offered = [...state.answers_if_asked, ...secrets]
+    .filter((entry, index, all) => all.findIndex((other) => other.id === entry.id) === index)
+    .filter((entry) => reported.includes(entry.id) || secrets.includes(entry));
   const tells = state.shows_when.filter((entry) => reported.includes(entry.id)).map((entry) => entry.id);
   const ids = [...state.says_first, ...offered].flatMap((entry) => [entry.id, ...entry.with.map((rider) => rider.id)]);
   return [...ids, ...tells].map((id) => ({ id, line: noted(id) }));
 }
 
-function reporting(opened: string[], answered: string[] = []) {
+/** A test narrator reporting `opened`: a bare id cites nothing. */
+function reporting(opened: ReadonlyArray<string | { id: string; by: readonly string[] }>, answered: string[] = []) {
+  const ids = opened.map((entry) => (typeof entry === "string" ? entry : entry.id));
   return answering((request) => ({
     narration: "A line.",
     opened,
     answered,
-    notebook: owedNotebook(request, [...opened, ...answered]),
+    notebook: owedNotebook(request, [...ids, ...answered]),
     input_understood: true,
   }));
 }
@@ -392,9 +400,10 @@ describe("clue-graph sessions and turns", () => {
   });
 
   it.each([
-    ["a physical gate without its clue", "thorne_ladder_thursday", "go to the garden", "talk to Mr. Thorne"],
-    ["a gate whose after is not out", "toby_confession", "go to the potting shed", "talk to Toby"],
-  ])("fails a talk reveal of %s before narration or events are saved", async (_name, gate, move, talk) => {
+    ["a physical secret with no clue cited", "thorne_ladder_thursday", "go to the garden", "talk to Mr. Thorne"],
+    ["a secret citing a clue not held", { id: "toby_drops_burglar", by: ["clue_glass_outside"] }, "go to the potting shed", "talk to Toby"],
+    ["another character's secret", "mia_admits_splat", "go to the potting shed", "talk to Toby"],
+  ] as const)("fails a talk reveal of %s before narration or events are saved", async (_name, gate, move, talk) => {
     installed(fixture());
     const opened = await start(clueGraphCaseId("greenhouse-fixture"));
     await play(opened.game_id, move);
@@ -409,12 +418,67 @@ describe("clue-graph sessions and turns", () => {
     expect(await ctx.events.listBySession(opened.game_id)).toEqual(events);
   });
 
-  it("opens a bluffable gate on a bluff, but never a physical one", async () => {
+  it("accepts a secret on held, cited clues, and saves what it cited", async () => {
+    const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
+    await play(opened.game_id, "search the broken side window");
+    await play(opened.game_id, "go to the potting shed");
+    await play(opened.game_id, "talk to Toby");
+    const line = await play(opened.game_id, "The glass fell outside", reporting([{ id: "toby_drops_burglar", by: ["clue_glass_outside"] }]));
+    expect(line.revealed_clues.map((clue) => clue.id)).toEqual(["toby_drops_burglar"]);
+    const { events } = await derived(opened.game_id);
+    expect(events.at(-1)).toEqual({
+      type: "line",
+      character: "toby",
+      opened: ["toby_drops_burglar"],
+      cited: { toby_drops_burglar: ["clue_glass_outside"] },
+      asked: [],
+      seen: [],
+      notebook: { toby_drops_burglar: noted("toby_drops_burglar") },
+    });
+  });
+
+  it("brings a secret opened ahead of its chain out whole in one turn, with every notebook line and takes_back saved", async () => {
+    const graph = greenhouse();
+    const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
+    await play(opened.game_id, "go to the potting shed");
+    await play(opened.game_id, "talk to Toby");
+    const chain = ["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"];
+    const line = await play(opened.game_id, "Toby, please, what really happened?", reporting(["toby_confession"]));
+    expect(line.revealed_clues.map((clue) => [clue.id, clue.text])).toEqual(chain.map((id) => [id, noted(id)]));
+    const after = await derived(opened.game_id);
+    expect(after.events.at(-1)).toMatchObject({ type: "line", opened: ["toby_confession"], notebook: Object.fromEntries(chain.map((id) => [id, noted(id)])) });
+    const state = deriveClueGraph(after.graph, after.events);
+    expect(state.play.retracted).toEqual(["toby_blames_thorne", "toby_blames_mia", "toby_alibi", "toby_no_key"]);
+    expect(state.notebook.filter((entry) => entry.taken_back).map((entry) => entry.id)).toEqual(["toby_alibi", "toby_blames_thorne", "toby_blames_mia"]);
+    expect(graph.clues.toby_confession.kind).toBe("statement");
+  });
+
+  it("wins an accusation naming the culprit on a confession opened without its authored key", async () => {
+    const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
+    await play(opened.game_id, "go to the potting shed");
+    await play(opened.game_id, "talk to Toby");
+    // Nothing held, nothing shown: the narrator judged the line enough.
+    await play(opened.game_id, "Toby, please, what really happened?", reporting(["toby_confession"]));
+    await play(opened.game_id, "bye");
+    await play(opened.game_id, "accuse");
+    const ruled = answering(() => ({
+      accused_character_id: "toby",
+      cited_clue_ids: ["toby_confession"],
+      move: "rule",
+      ruling: "proven",
+      hole: null,
+      narration: "Proven.",
+    }));
+    const won = await play(opened.game_id, "It was Toby: he told me so", ruled);
+    expect(won.result).toBe("win");
+  });
+
+  it("opens a non-physical secret on a bluff, but never a physical one", async () => {
     installed(fixture());
     const opened = await start(clueGraphCaseId("greenhouse-fixture"));
     await play(opened.game_id, "go to the garden");
     await play(opened.game_id, "talk to Mr. Thorne");
-    // clue_thorne_measured is bluffable: the boot prints are not held.
+    // clue_thorne_measured is not physical: a bluff opens it with the boot prints not held.
     const bluff = await play(opened.game_id, "I saw clue_boot_prints, you know");
     expect(bluff.revealed_clues.map((clue) => clue.id)).toEqual(["clue_thorne_measured"]);
     // thorne_ladder_thursday is physical: naming the tape mark without it opens nothing.
@@ -726,8 +790,9 @@ describe("clue-graph sessions and turns", () => {
       const { state } = (seen.get("graph_talk") as { graph_talk_context: GraphTalkContext }).graph_talk_context;
       expect(state.story_so_far.map((entry) => entry.says)).toEqual(["thorne_alibi", "clue_thorne_mia_cake", "thorne_never_set_foot"].map(noted));
       expect(state.established).toEqual([noted("react_thorne_boot")]);
-      const shown = state.gates.flatMap((gate) => gate.opens_with.show?.clues ?? []).find((clue) => clue.id === "clue_boot_prints");
+      const shown = state.secrets.flatMap((secret) => secret.plainly_opens_on.show?.clues ?? []).find((clue) => clue.id === "clue_boot_prints");
       expect(shown).toMatchObject({ held: true, text: noted("clue_boot_prints") });
+      expect(state.held).toContainEqual({ id: "clue_boot_prints", line: noted("clue_boot_prints") });
 
       const resumed = GameGetResponseSchema.parse(await (await getGame(new Request(`http://test/api/game-get?game_id=${opened.game_id}`), ctx)).json());
       expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual(resumed.state.discovered_clues?.map((clue) => noted(clue.id)));

@@ -5,7 +5,10 @@ import { validateClueGraph } from "../../../packages/shared/src/clue-graph-valid
 import {
   applyEvent,
   availableGates,
+  chainOf,
+  openRefusal,
   replay,
+  secretsOf,
   visibleSpots,
   type ClueGraphEvent,
 } from "../../../packages/game-engine/src/clue-graph/play.ts";
@@ -60,14 +63,13 @@ interface Step {
 interface TalkSummary {
   says_first: string[];
   asks: string[];
-  gates: string[];
+  secrets: string[];
   story: string[];
   established: number;
-  keeps_back: number;
+  held: number;
 }
 
 const ALL_MEET = ["meet:hale", "meet:toby", "meet:mia", "meet:dobbs", "meet:thorne"];
-const THORNE = ["thorne_alibi", "clue_thorne_mia_cake", "thorne_never_set_foot"];
 const SOLVED = ["nobody_broke_in", "prints_explained", "mia_cleared", "culprit_toby"];
 
 const SCRIPT: Step[] = [
@@ -113,10 +115,16 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: ["toby_no_key"],
-      gates: ["clue_toby_mia_splat~", "toby_drops_burglar~", "toby_blames_mia~"],
-      story: ["toby_alibi", "toby_blames_thorne", "clue_toby_thorne_ladder"],
+      secrets: [
+        "clue_toby_mia_splat",
+        "toby_drops_burglar",
+        "toby_blames_mia",
+        "toby_not_mia+",
+        "toby_confession+",
+      ],
+      story: ["toby_alibi?", "toby_blames_thorne?", "clue_toby_thorne_ladder"],
       established: 2,
-      keeps_back: 1,
+      held: 8,
     },
   },
   {
@@ -129,10 +137,10 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: ["toby_no_key"],
-      gates: ["clue_toby_mia_splat~", "toby_blames_mia~"],
-      story: ["toby_alibi", "toby_blames_thorne-", "clue_toby_thorne_ladder", "toby_drops_burglar"],
+      secrets: ["clue_toby_mia_splat", "toby_blames_mia", "toby_not_mia+", "toby_confession+"],
+      story: ["toby_alibi?", "toby_blames_thorne-", "clue_toby_thorne_ladder", "toby_drops_burglar"],
       established: 2,
-      keeps_back: 1,
+      held: 9,
     },
   },
   {
@@ -145,10 +153,16 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: ["toby_no_key"],
-      gates: ["clue_toby_mia_splat~", "toby_not_mia~"],
-      story: ["toby_alibi", "toby_blames_thorne-", "clue_toby_thorne_ladder", "toby_drops_burglar", "toby_blames_mia"],
+      secrets: ["clue_toby_mia_splat", "toby_not_mia", "toby_confession+"],
+      story: [
+        "toby_alibi?",
+        "toby_blames_thorne-",
+        "clue_toby_thorne_ladder",
+        "toby_drops_burglar",
+        "toby_blames_mia?",
+      ],
       established: 2,
-      keeps_back: 1,
+      held: 10,
     },
   },
   {
@@ -161,10 +175,10 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: ["clue_mia_thorne_barbecue"],
-      gates: ["mia_admits_splat~"],
+      secrets: ["mia_admits_splat"],
       story: ["mia_alibi"],
       established: 1,
-      keeps_back: 0,
+      held: 12,
     },
   },
   {
@@ -185,10 +199,10 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: [],
-      gates: ["clue_thorne_measured~", "thorne_ladder_thursday~"],
-      story: THORNE,
+      secrets: ["clue_thorne_measured", "thorne_ladder_thursday"],
+      story: ["thorne_alibi", "clue_thorne_mia_cake", "thorne_never_set_foot?"],
       established: 1,
-      keeps_back: 0,
+      held: 16,
     },
   },
   {
@@ -201,10 +215,10 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: [],
-      gates: ["thorne_ladder_thursday~"],
+      secrets: ["thorne_ladder_thursday"],
       story: ["thorne_alibi", "clue_thorne_mia_cake", "thorne_never_set_foot-", "clue_thorne_measured"],
       established: 1,
-      keeps_back: 0,
+      held: 17,
     },
   },
   {
@@ -225,10 +239,10 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: ["clue_dobbs_crash_time"],
-      gates: [],
+      secrets: [],
       story: ["dobbs_rounds"],
       established: 1,
-      keeps_back: 0,
+      held: 19,
     },
   },
   {
@@ -241,10 +255,10 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: [],
-      gates: [],
+      secrets: [],
       story: ["dobbs_rounds", "clue_dobbs_crash_time"],
       established: 1,
-      keeps_back: 0,
+      held: 20,
     },
   },
   {
@@ -265,10 +279,16 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: ["toby_no_key"],
-      gates: ["clue_toby_mia_splat~", "toby_not_mia~"],
-      story: ["toby_alibi", "toby_blames_thorne-", "clue_toby_thorne_ladder", "toby_drops_burglar", "toby_blames_mia"],
+      secrets: ["clue_toby_mia_splat", "toby_not_mia", "toby_confession+"],
+      story: [
+        "toby_alibi?",
+        "toby_blames_thorne-",
+        "clue_toby_thorne_ladder",
+        "toby_drops_burglar",
+        "toby_blames_mia?",
+      ],
       established: 2,
-      keeps_back: 1,
+      held: 20,
     },
   },
   {
@@ -281,9 +301,9 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: ["toby_no_key"],
-      gates: ["clue_toby_mia_splat~", "toby_confession"],
+      secrets: ["clue_toby_mia_splat", "toby_confession"],
       story: [
-        "toby_alibi",
+        "toby_alibi?",
         "toby_blames_thorne-",
         "clue_toby_thorne_ladder",
         "toby_drops_burglar",
@@ -291,7 +311,7 @@ const SCRIPT: Step[] = [
         "toby_not_mia",
       ],
       established: 2,
-      keeps_back: 0,
+      held: 21,
     },
   },
   {
@@ -310,7 +330,7 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: [],
-      gates: ["clue_toby_mia_splat~"],
+      secrets: ["clue_toby_mia_splat"],
       story: [
         "toby_alibi-",
         "toby_blames_thorne-",
@@ -321,12 +341,15 @@ const SCRIPT: Step[] = [
         "toby_confession",
       ],
       established: 2,
-      keeps_back: 0,
+      held: 22,
     },
   },
 ];
 
-/** Gates as `id` with `~` when a bluff opens them; statements as `id` with `-` once taken back. */
+/**
+ * Secrets as `id`, with `+` when they bring an earlier secret out with them;
+ * statements as `id` with `-` once taken back, `?` while a lie stands.
+ */
 function summarise(graph: ClueGraphCase, events: ClueGraphEvent[], character: string): TalkSummary {
   const play = replay(graph, events);
   const state = talkState(graph, play, character);
@@ -334,10 +357,10 @@ function summarise(graph: ClueGraphCase, events: ClueGraphEvent[], character: st
   return {
     says_first: state.says_first.map((entry) => entry.id),
     asks: state.answers_if_asked.map((entry) => entry.id),
-    gates: state.gates.map((gate) => gate.id + (gate.bluffable ? "~" : "")),
-    story: state.story_so_far.map((entry) => idOf(entry.says) + (entry.taken_back ? "-" : "")),
+    secrets: state.secrets.map((secret) => secret.id + (secret.brings_out.length > 0 ? "+" : "")),
+    story: state.story_so_far.map((entry) => idOf(entry.says) + (entry.taken_back ? "-" : "") + (entry.lie_because ? "?" : "")),
     established: state.established.length,
-    keeps_back: state.keeps_back.length,
+    held: state.held.length,
   };
 }
 
@@ -383,14 +406,17 @@ describe("the greenhouse scripted play", () => {
     expect(entries.find((entry) => entry.id === "toby_alibi")?.from).toBe("Toby");
   });
 
-  it("keeps Toby, before his first word, to the stories a withheld gate would take back", () => {
+  it("tells the narrator which of Toby's standing statements are lies, and why, with no stance", () => {
     const shed: ClueGraphEvent[] = [{ type: "move", location: "potting_shed" }];
     const state = talkState(graph, replay(graph, shed), "toby");
-    expect(state).not.toHaveProperty("stance");
-    expect(state).not.toHaveProperty("demeanor");
-    expect(state.keeps_back).toEqual([graph.clues.toby_blames_thorne.fact, graph.clues.toby_alibi.fact]);
+    for (const gone of ["stance", "demeanor", "keeps_back", "gates"]) expect(state).not.toHaveProperty(gone);
     const greeted = talkState(graph, replay(graph, [SHED, { type: "talk", character: "toby" }]), "toby");
-    expect(greeted.keeps_back).toEqual([graph.clues.toby_alibi.fact]);
+    const lie = (id: string) => { const clue = graph.clues[id]; return clue.kind === "statement" ? clue.why : undefined; };
+    expect(greeted.story_so_far).toEqual([
+      { says: graph.clues.toby_alibi.fact, taken_back: false, lie_because: lie("toby_alibi") },
+      { says: graph.clues.toby_blames_thorne.fact, taken_back: false, lie_because: lie("toby_blames_thorne") },
+      { says: graph.clues.clue_toby_thorne_ladder.fact, taken_back: false },
+    ]);
     expect(greeted.established).toEqual([graph.clues.react_toby_sweeping.fact, graph.clues.react_toby_trainers.fact]);
     expect(state.says_first[0]).toEqual({
       id: "toby_alibi",
@@ -424,40 +450,107 @@ describe("first words past a greeting's worth", () => {
   });
 });
 
-describe("gates", () => {
-  it("keeps a physical gate shut without its use clue, and rejects a report that opens it", () => {
+describe("secrets", () => {
+  /** Thorne's measuring secret made physical, as no committed case has one. */
+  function physicalThorne(): ClueGraphCase {
     const graph = greenhouse();
     graph.clues.clue_thorne_measured = {
       ...graph.clues.clue_thorne_measured,
       reached: { by: "gated", gate: { after: ["thorne_never_set_foot"], use: { any: ["clue_boot_prints"] }, physical: true } },
     } as ClueGraphCase["clues"][string];
-    validateClueGraph(graph);
-    const met = replay(graph, [GARDEN, { type: "talk", character: "thorne" }]);
-    expect(availableGates(graph, met, "thorne").map((gate) => gate.id)).toEqual(["thorne_ladder_thursday"]);
-    const step = applyEvent(graph, met, line("thorne", { opened: ["clue_thorne_measured"] }));
-    expect(step.revealed).toEqual([]);
-    expect(step.rejected).toEqual(["clue_thorne_measured"]);
+    return validateClueGraph(graph);
+  }
 
+  it("accepts a secret on held, cited clues", () => {
+    const graph = greenhouse();
     const armed = replay(graph, [{ type: "search" }, GARDEN, { type: "talk", character: "thorne" }]);
-    expect(availableGates(graph, armed, "thorne")).toContainEqual({ id: "clue_thorne_measured", bluffable: false });
+    expect(openRefusal(graph, armed, "thorne", "clue_thorne_measured", ["clue_boot_prints"])).toBeNull();
+    const step = applyEvent(graph, armed, line("thorne", { opened: ["clue_thorne_measured"], cited: { clue_thorne_measured: ["clue_boot_prints"] } }));
+    expect(step.revealed).toEqual(["clue_thorne_measured"]);
+    expect(step.rejected).toEqual([]);
   });
 
-  it("offers a non-physical gate without its use clue, marked bluffable, and a bluff opens it", () => {
+  it("refuses a secret when a cited clue is not held", () => {
     const graph = greenhouse();
     const met = replay(graph, [GARDEN, { type: "talk", character: "thorne" }]);
-    expect(availableGates(graph, met, "thorne")).toEqual([
-      { id: "clue_thorne_measured", bluffable: true },
-      { id: "thorne_ladder_thursday", bluffable: true },
-    ]);
-    const [gate] = talkState(graph, met, "thorne").gates;
-    expect(gate.opens_with.show).toEqual({
+    expect(openRefusal(graph, met, "thorne", "clue_thorne_measured", ["clue_boot_prints"])).toMatch(/not held: clue_boot_prints/);
+    const step = applyEvent(graph, met, line("thorne", { opened: ["clue_thorne_measured"], cited: { clue_thorne_measured: ["clue_boot_prints"] } }));
+    expect(step.revealed).toEqual([]);
+    expect(step.rejected).toEqual(["clue_thorne_measured"]);
+  });
+
+  it("refuses a physical secret with no clue cited, even with its clue held", () => {
+    const graph = physicalThorne();
+    const armed = replay(graph, [{ type: "search" }, GARDEN, { type: "talk", character: "thorne" }]);
+    expect(openRefusal(graph, armed, "thorne", "clue_thorne_measured", [])).toMatch(/physical/);
+    expect(applyEvent(graph, armed, line("thorne", { opened: ["clue_thorne_measured"] })).rejected).toEqual(["clue_thorne_measured"]);
+    expect(openRefusal(graph, armed, "thorne", "clue_thorne_measured", ["clue_boot_prints"])).toBeNull();
+    const secret = talkState(graph, armed, "thorne").secrets.find((entry) => entry.id === "clue_thorne_measured");
+    expect(secret?.physical).toBe(true);
+  });
+
+  it("refuses a secret that brings a physical one out with its chain, with no clue cited", () => {
+    const graph = greenhouse();
+    const drops = graph.clues.toby_drops_burglar;
+    if (drops.kind !== "statement" || drops.reached.by !== "gated") throw new Error("Toby drops the burglar on a gate");
+    drops.reached.gate.physical = true;
+    validateClueGraph(graph);
+    const met = replay(graph, [SHED, { type: "talk", character: "toby" }]);
+    expect(openRefusal(graph, met, "toby", "toby_confession", [])).toMatch(/physical/);
+    expect(applyEvent(graph, met, line("toby", { opened: ["toby_confession"] })).revealed).toEqual([]);
+    // The narrator is told so: the confession is marked physical, and the mock never bluffs it open.
+    const confession = talkState(graph, met, "toby").secrets.find((secret) => secret.id === "toby_confession");
+    expect(confession?.physical).toBe(true);
+    expect(talkState(graph, met, "toby").secrets.find((secret) => secret.id === "toby_not_mia")?.physical).toBe(false);
+  });
+
+  it("accepts a non-physical secret with no clue cited, as a bluff", () => {
+    const graph = greenhouse();
+    const met = replay(graph, [GARDEN, { type: "talk", character: "thorne" }]);
+    const [secret] = talkState(graph, met, "thorne").secrets;
+    expect(secret).toMatchObject({ id: "clue_thorne_measured", physical: false, brings_out: [] });
+    expect(secret.plainly_opens_on.show).toEqual({
       match: "any",
       clues: [{ id: "clue_boot_prints", text: graph.clues.clue_boot_prints.fact, held: false }],
     });
-    expect(gate.takes_back).toEqual([graph.clues.thorne_never_set_foot.fact]);
+    expect(secret.takes_back).toEqual([graph.clues.thorne_never_set_foot.fact]);
+    const lie = graph.clues.thorne_never_set_foot;
+    expect(secret.hidden_because).toEqual([lie.kind === "statement" ? lie.why : ""]);
     const step = applyEvent(graph, met, line("thorne", { opened: ["clue_thorne_measured"] }));
     expect(step.revealed).toEqual(["clue_thorne_measured"]);
     expect(step.play.retracted).toEqual(["thorne_never_set_foot"]);
+  });
+
+  it("refuses a secret the character no longer holds, or another character's", () => {
+    const graph = greenhouse();
+    const met = replay(graph, [GARDEN, { type: "talk", character: "thorne" }]);
+    const opened = applyEvent(graph, met, line("thorne", { opened: ["clue_thorne_measured"] })).play;
+    expect(openRefusal(graph, opened, "thorne", "clue_thorne_measured", [])).toMatch(/still holds/);
+    expect(openRefusal(graph, met, "thorne", "toby_confession", [])).toMatch(/still holds/);
+    const step = applyEvent(graph, opened, line("thorne", { opened: ["clue_thorne_measured", "toby_confession"] }));
+    expect(step.revealed).toEqual([]);
+    expect(step.rejected).toEqual(["clue_thorne_measured", "toby_confession"]);
+  });
+
+  it("brings a secret opened ahead of its chain out whole, applying every takes_back", () => {
+    const graph = greenhouse();
+    const met = replay(graph, [SHED, { type: "talk", character: "toby" }]);
+    const confession = talkState(graph, met, "toby").secrets.find((entry) => entry.id === "toby_confession");
+    expect(confession?.brings_out.map((entry) => entry.id)).toEqual(["toby_drops_burglar", "toby_blames_mia", "toby_not_mia"]);
+    // Each says what it takes back, so the narration drops it with the chain.
+    expect(confession?.brings_out.map((entry) => entry.takes_back)).toEqual([
+      [graph.clues.toby_blames_thorne.fact],
+      [],
+      [graph.clues.toby_blames_mia.fact],
+    ]);
+    // Asking plainly opens a confession only once its chain is out.
+    expect(confession?.plainly_opens_on).toEqual({});
+    expect(chainOf(graph, met, "toby_confession")).toEqual(["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"]);
+    const step = applyEvent(graph, met, line("toby", { opened: ["toby_confession", "toby_not_mia"] }));
+    expect(step.rejected).toEqual([]);
+    expect(step.revealed).toEqual(["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"]);
+    expect(step.play.retracted).toEqual(["toby_blames_thorne", "toby_blames_mia", "toby_alibi", "toby_no_key"]);
+    expect(secretsOf(graph, step.play, "toby")).toEqual(["clue_toby_mia_splat"]);
   });
 
   it("stops offering a gated statement taken back before it was said", () => {
@@ -471,9 +564,10 @@ describe("gates", () => {
     const cleared = applyEvent(graph, met, line("toby", { opened: ["toby_not_mia"] })).play;
     expect(cleared.retracted).toContain("toby_blames_mia");
     expect(availableGates(graph, cleared, "toby").map((gate) => gate.id)).not.toContain("toby_blames_mia");
+    expect(secretsOf(graph, cleared, "toby")).not.toContain("toby_blames_mia");
   });
 
-  it("counts a statement taken back before it was said as out", () => {
+  it("counts a statement taken back before it was said as out, for the authored route the leads follow", () => {
     const graph = greenhouse();
     graph.clues.clue_toby_mia_splat = {
       ...graph.clues.clue_toby_mia_splat,
@@ -486,9 +580,10 @@ describe("gates", () => {
     const solved = replay(graph, events);
     expect(solved.held).not.toContain("toby_no_key");
     expect(ids(solved)).toContain("clue_toby_mia_splat");
+    expect(chainOf(graph, solved, "clue_toby_mia_splat")).toEqual(["clue_toby_mia_splat"]);
   });
 
-  it("opens an all-of physical gate only once every clue is held", () => {
+  it("marks an all-of physical secret, and models its authored gate as shut until every clue is held", () => {
     const graph = greenhouse();
     graph.clues.toby_blames_mia = {
       ...graph.clues.toby_blames_mia,
@@ -501,18 +596,18 @@ describe("gates", () => {
     const key: ClueGraphEvent = { type: "search", spot: "the water butt by the door" };
     expect(ids([welly])).not.toContain("toby_blames_mia");
     expect(ids([welly, key])).toContain("toby_blames_mia");
-    const gate = talkState(graph, replay(graph, [welly, key]), "toby").gates.find((entry) => entry.id === "toby_blames_mia");
-    expect(gate?.opens_with.show?.match).toBe("all");
-    expect(gate?.bluffable).toBe(false);
+    const secret = talkState(graph, replay(graph, [welly]), "toby").secrets.find((entry) => entry.id === "toby_blames_mia");
+    expect(secret?.plainly_opens_on.show?.match).toBe("all");
+    expect(secret?.physical).toBe(true);
   });
 
-  it("gives a gate with only after when asked plainly, and a worded gate its line", () => {
+  it("gives a confession whose chain is out a plain question, and a worded secret its line", () => {
     const graph = greenhouse();
     const state = talkState(graph, replay(graph, SCRIPT.slice(0, 17).map((step) => step.event)), "toby");
-    expect(state.gates.find((gate) => gate.id === "toby_confession")?.opens_with).toEqual({ asked_plainly: true });
+    expect(state.secrets.find((secret) => secret.id === "toby_confession")?.plainly_opens_on).toEqual({ asked_plainly: true });
     const hale = replay(graph, [SHED, { type: "search", spot: "the watering rota on the door" }, { type: "move", location: "greenhouse" }, { type: "talk", character: "hale" }, line("hale", { opened: ["hale_toby_fine"] })]);
-    const upset = talkState(graph, hale, "hale").gates.find((gate) => gate.id === "clue_hale_toby_upset");
-    expect(upset?.opens_with).toMatchObject({ line: expect.stringContaining("They promise to be fair to Toby") });
+    const upset = talkState(graph, hale, "hale").secrets.find((secret) => secret.id === "clue_hale_toby_upset");
+    expect(upset?.plainly_opens_on).toMatchObject({ line: expect.stringContaining("They promise to be fair to Toby") });
     expect(upset?.with).toEqual([]);
   });
 });
@@ -522,8 +617,8 @@ describe("narrator reports", () => {
   const met = replay(graph, [SHED, { type: "talk", character: "toby" }]);
 
   it("drops what the state did not offer, and says so", () => {
-    const step = applyEvent(graph, met, line("toby", { opened: ["toby_confession", "toby_alibi", "nothing"], asked: ["toby_alibi", "toby_no_key"], seen: ["react_toby_pocket"] }));
-    expect(step.rejected).toEqual(["toby_confession", "toby_alibi", "nothing", "toby_alibi", "react_toby_pocket"]);
+    const step = applyEvent(graph, met, line("toby", { opened: ["mia_admits_splat", "toby_alibi", "nothing"], asked: ["toby_alibi", "toby_no_key"], seen: ["react_toby_pocket"] }));
+    expect(step.rejected).toEqual(["mia_admits_splat", "toby_alibi", "nothing", "toby_alibi", "react_toby_pocket"]);
     expect(step.revealed).toEqual(["toby_no_key", "react_toby_pocket"]);
   });
 
@@ -630,21 +725,22 @@ describe("what never leaks", () => {
       for (const text of forbidden) expect(lead.text).not.toContain(text.slice(0, 24));
   });
 
-  it("keeps back only what the narrator is already told, never a gated clue's text", () => {
+  it("hands the narrator only secrets not yet out, and never a secret's text as said", () => {
     const texts = new Set(gated.map((clue) => clue.fact));
-    let kept = 0;
+    let secrets = 0;
     for (const events of [[], [SHED], ...prefixes]) {
       const play = replay(graph, events);
       for (const character of Object.keys(graph.characters)) {
         const state = talkState(graph, play, character);
-        const told = [...state.story_so_far.map((entry) => entry.says), ...state.says_first.map((entry) => entry.says)];
-        for (const entry of state.keeps_back) {
-          kept += 1;
-          expect(texts.has(entry)).toBe(false);
-          expect(told).toContain(entry);
+        for (const secret of state.secrets) {
+          secrets += 1;
+          expect(play.held).not.toContain(secret.id);
         }
+        expect(state.held.map((entry) => entry.id)).toEqual(play.held);
+        const said = [...state.story_so_far.map((entry) => entry.says), ...state.says_first.map((entry) => entry.says), ...state.established];
+        for (const entry of said) if (texts.has(entry)) expect(play.held.some((id) => graph.clues[id].fact === entry)).toBe(true);
       }
     }
-    expect(kept).toBeGreaterThan(0);
+    expect(secrets).toBeGreaterThan(0);
   });
 });

@@ -9,14 +9,17 @@
 
 import type { RevealedClue } from "../../../shared/src/mystery-api-contracts.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
-import { parseGraphSearchOutput, parseGraphTalkOutput, type NotebookLine } from "../ai-contracts.ts";
+import { parseGraphSearchOutput, parseGraphTalkOutput, type NotebookLine, type OpenedSecret } from "../ai-contracts.ts";
 import { playOf } from "../clue-graph/history.ts";
 import { acceptLore, type LoreEntry } from "../clue-graph/lore.ts";
 import { resolveGraphSearchWords, spotsToSearchLine } from "../clue-graph/narrator-context.ts";
 import {
   applyEvent,
+  chainOf,
   lineOf,
+  openRefusal,
   ridersOf,
+  secretsOf,
   type ClueGraphEvent,
   type ClueGraphPlay,
   type ClueGraphStep,
@@ -158,7 +161,7 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
   // A greeting offers only its first words, which come out regardless; a
   // revisit may restate what the player already holds.
   const harmless = new Set([...greeted.revealed, ...play.held]);
-  const unoffered = [...output.opened, ...output.answered].filter((id) => !harmless.has(id));
+  const unoffered = [...output.opened.map((secret) => secret.id), ...output.answered].filter((id) => !harmless.has(id));
   if (unoffered.length > 0) {
     rejectOutput(runtime, "talk", "Clue-graph greeting reported clues it did not offer", {
       character_id: character.id,
@@ -198,37 +201,60 @@ export async function resolveGraphTalk(game: TurnGame, runtime: TurnRuntime, cha
 }
 
 /**
- * Files the narrator's reports by what the state offered: gates opened,
- * questions answered and subject tells shown. What the player already holds,
- * a tell that rides on a statement this line brings out,
- * or this line's first words, is dropped; anything else fails the turn.
+ * Files the narrator's reports by what the state offered: secrets opened,
+ * questions answered and subject tells shown. A secret is accepted only when
+ * the character still holds it and every clue it cites is held, or it cites
+ * none and is not physical (`openRefusal`); it brings out its `after` chain
+ * with it. What the player already holds, a tell that rides on a statement
+ * this line brings out, a secret another one brings out, or this line's first
+ * words, is dropped; anything else fails the turn.
  */
 function acceptLine(
   game: TurnGame,
   runtime: TurnRuntime,
   play: ClueGraphPlay,
   characterId: string,
-  output: { opened: string[]; answered: string[] },
+  output: { opened: OpenedSecret[]; answered: string[] },
 ): Extract<ClueGraphEvent, { type: "line" }> {
-  const state = talkState(graphOf(game), play, characterId);
-  const gates = new Set(state.gates.map((gate) => gate.id));
+  const graph = graphOf(game);
+  const state = talkState(graph, play, characterId);
+  const secrets = new Set(secretsOf(graph, play, characterId));
   const answers = new Set(state.answers_if_asked.map((answer) => answer.id));
   const tells = new Set(state.shows_when.map((tell) => tell.id));
   const dueNow = new Set(state.says_first.map((entry) => entry.id));
   const event = { type: "line" as const, character: characterId, opened: [] as string[], asked: [] as string[], seen: [] as string[] };
+  const cited: Record<string, string[]> = {};
+  const refused: Array<{ id: string; cited: string[]; reason: string }> = [];
   const unoffered: string[] = [];
   const repeated: string[] = [];
   const others: string[] = [];
-  // Generous on form: an offered id counts whichever list it came in.
-  for (const id of new Set([...output.opened, ...output.answered])) {
-    if (gates.has(id)) event.opened.push(id);
-    else if (answers.has(id)) event.asked.push(id);
+  // Generous on form: an offered id counts whichever list it came in; a secret
+  // in answered cites nothing.
+  const reported = new Map(output.answered.map((id) => [id, [] as string[]]));
+  for (const secret of output.opened) reported.set(secret.id, secret.by);
+  for (const [id, by] of reported) {
+    if (secrets.has(id)) {
+      const reason = openRefusal(graph, play, characterId, id, by);
+      if (reason === null) {
+        event.opened.push(id);
+        if (by.length > 0) cited[id] = by;
+      } else refused.push({ id, cited: by, reason });
+    } else if (answers.has(id)) event.asked.push(id);
     else if (tells.has(id)) event.seen.push(id);
     // First words due come out this line regardless.
     else if (!dueNow.has(id)) others.push(id);
   }
+  // A secret an accepted one brings out with its chain comes out regardless.
+  const chained = new Set(event.opened.flatMap((id) => chainOf(graph, play, id)));
+  const standing = refused.filter((entry) => !chained.has(entry.id));
+  if (standing.length > 0) {
+    rejectOutput(runtime, "ask", "Clue-graph conversation opened a secret the engine refuses", {
+      character_id: characterId,
+      refused: standing,
+    });
+  }
   // A tell seen with a statement this line brings out comes out with it.
-  const riding = new Set([...event.opened, ...event.asked, ...dueNow].flatMap((id) => ridersOf(graphOf(game), id)));
+  const riding = new Set([...chained, ...event.asked, ...dueNow].flatMap((id) => ridersOf(graph, id)));
   for (const id of others) {
     if (play.held.includes(id)) repeated.push(id);
     else if (!riding.has(id)) unoffered.push(id);
@@ -237,12 +263,12 @@ function acceptLine(
     runtime.logger.log("ask.clue_already_discovered", { game_id: game.game_id, character_id: characterId, clue_ids: repeated });
   }
   if (unoffered.length > 0) {
-    rejectOutput(runtime, "ask", "Clue-graph conversation reported a gate or answer its state did not offer", {
+    rejectOutput(runtime, "ask", "Clue-graph conversation reported a secret or answer its state did not offer", {
       character_id: characterId,
       clue_ids: unoffered,
     });
   }
-  return event;
+  return Object.keys(cited).length > 0 ? { ...event, cited } : event;
 }
 
 export async function resolveGraphLine(

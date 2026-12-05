@@ -100,13 +100,11 @@
         }
       ],
       "answers_if_asked": [],
-      "gates": [],
+      "secrets": [],
       "shows_when": [],
       "story_so_far": [],
       "established": [],
-      "keeps_back": [
-        "Mr. Thorne says he has never set foot in the school garden."
-      ]
+      "held": []
     }
   }
 }

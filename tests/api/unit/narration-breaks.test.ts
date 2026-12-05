@@ -184,7 +184,7 @@ describe("narration break contracts and offline gate", () => {
     const trace = makeRawTrace();
     trace.events[1].payload = {
       revealed_clue_ids: ["saved-clue"],
-      clue_graph: { notebook: { "saved-note": "Words" } },
+      clue_graph: { notebook: { "saved-note": "Words" }, opened: ["opened-secret"], cited: { "cited-secret": ["cited-clue"] } },
     };
     const ids = gameCites(trace);
     for (const id of [
@@ -195,6 +195,9 @@ describe("narration break contracts and offline gate", () => {
       "e2",
       "saved-clue",
       "saved-note",
+      "opened-secret",
+      "cited-secret",
+      "cited-clue",
     ])
       expect(ids.has(id), id).toBe(true);
     expect(ids.has(trace.events[1].narration)).toBe(false);

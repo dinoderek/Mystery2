@@ -93,7 +93,8 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
   the model says where speech ends, and a quote closed at the end would give
   the character the narrator's beat.
 - The backend re-checks every reported clue against what the state offered
-  (`turn/resolve-clue-graph.ts`): a report not offered, notebook lines that
+  (`turn/resolve-clue-graph.ts`): a report not offered, a secret on clues not
+  held, notebook lines that
   are not exactly the clues that came out, or narration using too few of a
   clue's fact words to have said it (`clue-graph/spoken.ts`), fail the turn
   before anything is saved.
@@ -108,23 +109,25 @@ only `packages/game-engine/src/clue-discovery.ts` knows how.
 `game_sessions.discovered_clues` is a cache; `game-get` rebuilds the notebook
 from history.
 
-A clue is discovered once. A character may restate a clue the player already
-holds, but it is not recorded again: the restated report is dropped and logged
+A character may restate a held clue, but it is not recorded again: the report
+is dropped and logged
 (`ask.clue_already_discovered`, `notebook.line_for_held_clue`).
 
 ## Earned, not free
 
-A gate opens only on what the investigator does (`docs/clue-graph.md`):
-showing the character its clues, or making their point at them, in this line
-or an earlier one of the conversation; taking the line of questioning it
-names; or asking plainly, where it allows that. Holding a clue is not using it.
-A bluffable gate also opens on a believable bluff claiming what a clue proves;
-a physical one never does. A clue shown and dodged opens on a follow-up. The
-character's mood never decides what opens, and the engine accepts a gate
-opened only when the state offered it.
+A secret opens when the investigator has put to the character, in this line
+or earlier, more than they could hold out against: its gate's clues shown or
+their point made, its line of questioning, other held clues that corner them,
+or a believable bluff. The gate is what plainly does it, not the only way.
+Holding a clue is not using it; insisting, naming them the culprit or their
+mood never opens one. A dodged clue opens on a follow-up.
 
-The turn judges' preamble states this rule from the case's gates, and
-`gm_roleplay` and `gm_clue_discipline` judge by it from the
+The reply cites the held clues that opened each secret; the engine accepts it
+only if the character still holds it and every cited clue is held, or none is
+cited and it is not `physical`. It brings out its `after` chain.
+
+The turn judges' preamble states the authored gates, not this rule, and
+`gm_roleplay` and `gm_clue_discipline` judge by them from the
 player's words ([`evaluation/judges/README.md`](../evaluation/judges/README.md)).
 
 Case facts and revealed clues reach the browser as structured fields, never

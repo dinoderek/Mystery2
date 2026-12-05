@@ -30,15 +30,14 @@ A gate has up to three parts:
 - `line`: a line of questioning, with the tell that hints at it (`hinted_by`).
 
 With `after` alone, it comes when asked once those are out (a confession).
-With `use` and `line`, either opens it. `physical: true` cannot be bluffed:
-its `use` clues must be held. A
-gated statement may `takes_back` their earlier false statements.
-Holding a clue is not [using it](ai-runtime.md).
+With `use` and `line`, either opens it. `physical: true` cannot be bluffed. A
+gated statement may `takes_back` their earlier false statements. Validation models
+these routes; [in play](#in-play) a gate shows what plainly opens a secret.
 
 ## The case file
 
 One JSON file, `"format": "clue-graph/3"`, maps keyed by ID; unknown fields,
-removed fields and other formats (`clue-graph/2` too) are rejected by name. Facts, not narration, stating every name,
+removed fields and other formats are rejected by name. Facts, not narration, stating every name,
 time, place and object. Beyond the schema:
 
 - A spot with `revealed_by` is hidden until the clue naming it is held.
@@ -110,11 +109,13 @@ is false; such a route draws on it or its retraction.
 Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns without story checks. Each turn that counts saves its event in
 `payload.clue_graph`; all else derives from it.
 
-- **Talk** (`graph_talk`): the narrator gets `talkState`, the account
-  (secret entries marked), wants, common knowledge and first-meeting
-  appearance, and reports what the line `opened` and
-  `answered`. A report not offered fails the turn, unsaved; one already held,
-  or a tell seen with what came out, is dropped; gibberish records nothing.
+- **Talk** (`graph_talk`): the narrator gets `talkState` (secrets not out,
+  held clues), the account, wants, common knowledge and first-meeting
+  appearance. It reports what it `answered`, and each secret `opened` with
+  the held clues `cited` ([checked](ai-runtime.md#earned-not-free)); one
+  ahead of its `after` chain brings the chain out. A report refused or not
+  offered fails the turn, unsaved; one already held, or a tell seen with what
+  came out, is dropped; gibberish records nothing.
 - **Search** (`graph_search`) gives one clue. The engine names the spot from
   the words, else the narrator picks a visible spot's clue, the room's, or
   none. Until a hidden spot shows, words fitting it best find nothing; the
@@ -130,8 +131,7 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 ## Accusation
 
 A [conversation](game.md#the-accusation) `graph_judge` leads: one call a line,
-reading the whole case, its sufficient arguments, the notebook, held clues that
-clear someone, held statements taken back, the conversation and the turns left.
+reading the whole case, the notebook, the conversation and the turns left.
 It returns who is accused, the held clues cited, its move (`clarify`, `probe`,
 `doubt`, `rule`) and with `rule` a ruling (`proven`, `not_proven`, with the
 `hole` it names).
@@ -139,17 +139,16 @@ It returns who is accused, the held clues cited, its move (`clarify`, `probe`,
 The engine checks it before saving: cited clues not held are dropped; at the
 sixth line it must rule; `proven` needs the culprit named and a standing clue
 cited. Anything else fails the turn as invalid output. Each line saves its
-`move`, `ruling` and `hole`, which replay and trace read and never ask again.
+`move`, `ruling` and `hole`, which replay and trace read.
 Won endings (`graph_ending`) explain, `graph_case_question` answers; losses,
 nothing.
 
 ## The narrator's judgement
 
-A character answers from their own life. Talk and search may invent harmless
-lore, contradicting nothing and adding only manner to people or things the case
-names; other scenes, only scenery and manner. Earlier narration stays. Who, when
-and where are never invented, nor "I didn't see" unless true. A clue that
-comes out is told whole in narration and notebook.
-
-Talk is generous on wording, strict on deeds. Cases:
+Talk plays a character freely behind one line: nothing said may make the
+truth false, or give away an unearned secret. Nothing contradicts the case or
+earlier narration; nothing a detective would note is invented; a secret comes
+out only as its clue, told whole; a lie is the character's, never the
+narrator's. Other scenes add only scenery and manner; invented detail is
+lore. Cases:
 `evaluation/runtime/cases/clue-graph/` ([grading](../evaluation/runtime/README.md)).

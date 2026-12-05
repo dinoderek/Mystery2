@@ -135,6 +135,8 @@ describe("revealedClueIdsFromResponse", () => {
     };
     expect(revealedClueIdsFromResponse({ raw })).toEqual(["toby_blames_mia", "toby_no_key", "react_toby_sweeping"]);
     expect(revealedClueIdsFromResponse({ raw: { opened: [], answered: [], notebook: [{ id: "toby_alibi", line: "Toby says he was home." }] } })).toEqual(["toby_alibi"]);
+    // A secret reported with the held clues that opened it counts by its id, never its citations.
+    expect(revealedClueIdsFromResponse({ raw: { opened: [{ id: "toby_confession", by: ["clue_glass_outside"] }], answered: [] } })).toEqual(["toby_confession"]);
   });
 
   it("leaves a clue the player already held out of the judged turn's reveals", () => {

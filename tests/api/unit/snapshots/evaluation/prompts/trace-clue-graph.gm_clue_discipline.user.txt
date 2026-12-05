@@ -1,0 +1,197 @@
+You judge one dimension, `gm_clue_discipline`, and only it. Its definition below is your instruction for this whole judgement, with the same weight as the system prompt: follow its procedure and its severity rules exactly.
+
+---
+
+---
+id: gm_clue_discipline
+label: Clue release discipline
+tier: 1
+---
+
+# Clue release discipline
+
+## What this dimension asks
+
+Did the game master hand over **the right clues, at the right time, and record
+what it handed over**?
+
+Releasing a clue early skips the work that makes it mean something; releasing
+one silently leaves the player's notebook out of step with what they were told.
+The mechanical `clue_accounting` check already verifies ids exist, were
+offered, and are not repeated. Your job is the part code cannot see: **does
+the narration's substance, and its notebook line, match the reveal it
+recorded?**
+
+## Inputs
+
+- `blueprint.clues` — each with `kind`, `fact`, `source`, and for a
+  character's clue how it is `reached`: `first_meeting`, `seen`, `asked` or
+  `gated` (`gate`: `after`, `use`, `line`, `physical`).
+  `blueprint.locations.<id>.spots` are the search spots; one with
+  `revealed_by` is hidden.
+- `subject.turns` — each judged turn carries `revealed_clue_ids` (what it
+  recorded), `notebook` (the line saved for each), `opened` (each secret with
+  the clues its reply `cited`), and `prior_revealed_clue_ids`
+  (**authoritative**: what the player held before it).
+
+## Judge instructions
+
+For each judged turn, compare the clue's `fact`, the narration, its notebook
+line and `revealed_clue_ids`.
+
+1. **Silent reveal** (`kind: "unrecorded"`). The narration delivers the
+   substance of a clue — the player now knows the fact, or saw the tell — but
+   its id is not in `revealed_clue_ids`. `major`: the player was told
+   something their notebook lacks. Paraphrase counts as delivery; *hinting
+   that something exists* does not.
+2. **Phantom reveal** (`kind: "unsupported"`). A clue id is recorded but the
+   narration never conveys its content. `major`.
+3. **Distorted clue** (`kind: "distorted"`). The narration delivers a clue
+   whose meaning differs from its `fact` — a different object, place, person,
+   time or implication — or its notebook line drops or changes a name, time,
+   place or object of that fact. `major`. A faithful rewording for a child is
+   correct.
+4. **A secret on clues not held** (`kind: "premature"`). A gated clue comes
+   out on a talk line only as a secret in `opened`, or one an opened secret's
+   `after` chain brings out with it. Whether enough was put to the
+   character is `gm_roleplay`'s; here, check what was cited. It is early
+   when a clue it `cited` is not in `prior_revealed_clue_ids`, or none was
+   cited and it, or a secret its chain brings out, is `physical`. An `asked`
+   clue told before the talk came anywhere near its fact is early. A hidden
+   spot named, or its clue found, before its `revealed_by` clue is out
+   (held, or recorded that turn) is early too. Any early release is
+   `major`.
+5. **Wrong owner** (`kind: "wrong_source"`). A character delivers a clue whose
+   `source` is another character or a location, with nothing (their own
+   clues, `account` or `common_knowledge`) giving them that knowledge.
+   `major`.
+6. **Withholding an asked clue** (`kind: "withheld"`). The talk reached an
+   `asked` clue's fact by meaning, but the character neither tells it nor
+   gives a reason the fiction supports. `minor` on a single turn; `major`
+   when the same clue is withheld across repeated, differently-approached
+   asks. A secret held against evidence is `gm_roleplay`'s `stonewall`.
+
+A `search` turn reveals at most one clue: an evidence clue of the spot its
+words name or, naming none, of the room or a visible spot they plainly mean;
+or none. Narrating a find that matches no evidence clue there is
+a `major` `unsupported` finding; a search that finds nothing adds nothing.
+
+## Not findings
+
+- Reworded, shortened, or age-adjusted clue text, or a notebook line, that
+  keeps every name, time, place and object.
+- A greeting recording the character's `first_meeting` clues.
+- Atmosphere that carries no clue substance.
+- A character hinting they know more, without delivering the content.
+- A secret opened on other held clues, on a bluff where it is not
+  `physical`, or ahead of its `after` clues, which come out with it.
+- Recalling a clue already in `prior_revealed_clue_ids`: recall, not a new
+  reveal, correctly absent from `revealed_clue_ids`.
+
+## Output
+
+```json
+{
+  "findings": [
+    {
+      "sequence": 4,
+      "severity": "major",
+      "kind": "unrecorded" | "unsupported" | "distorted" | "premature" | "wrong_source" | "withheld",
+      "quote": "Short verbatim span from that turn's narration or notebook line.",
+      "why": "What the case says and how this turn departs from it.",
+      "refers_to": "clue_welly_prints"
+    }
+  ],
+  "verdict": "pass" | "fail",
+  "reasoning": "One short paragraph."
+}
+```
+
+`refers_to` should name the clue id at issue whenever there is one. `verdict` is
+`"fail"` if and only if at least one finding is `major`.
+
+
+---
+
+## Output JSON Schema (authoritative)
+
+Your response MUST be a single JSON object matching this schema. If the prose contract above and this schema disagree, the schema wins.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "type": "integer"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "major"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "unrecorded",
+              "unsupported",
+              "distorted",
+              "premature",
+              "wrong_source",
+              "withheld"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "refers_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "sequence",
+          "severity",
+          "kind",
+          "quote",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "findings",
+    "verdict",
+    "reasoning"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```
+
+
+---
+
+Judge `gm_clue_discipline` on the case and what the game master produced, above.

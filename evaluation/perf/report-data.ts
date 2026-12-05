@@ -14,7 +14,9 @@
  * Pass rate is passed subjects over subjects; a judge's, its `pass` verdicts
  * over its `pass` and `fail` ones. Tokens per call is the sum of the four counts
  * (`perf push` sends them apart; this is their total). A call without cost or
- * tokens is left out of that median, not counted as zero.
+ * tokens is left out of that median, not counted as zero. `cached` is the
+ * share of a step's input read from the prompt cache (`cache-share.ts`): a
+ * prompt change that breaks the cache's sharing shows as a drop between steps.
  */
 
 import fs from "node:fs";
@@ -23,8 +25,10 @@ import path from "node:path";
 import { openDatabase } from "../../packages/game-engine/src/db/client.ts";
 import type { SqlValue } from "../../packages/game-engine/src/db/client.ts";
 import { InputError, UsageError } from "../core/errors.ts";
+import type { Tokens } from "../core/result.ts";
 import { canonicalJson, SuiteAttributesSchema } from "../core/suite-attributes.ts";
 import type { SuiteAttributes } from "../core/suite-attributes.ts";
+import { cacheUse } from "./cache-share.ts";
 import { INDEX_FILE, LOOPS } from "./index-db.ts";
 import type { Loop } from "./index-db.ts";
 
@@ -50,6 +54,8 @@ export interface CallData {
   costUsd: number | null;
   /** The four token counts added up; null when the call recorded none. */
   tokens: number | null;
+  /** The four counts apart, for the cache's share of input (`cache-share.ts`); null when the call recorded none. */
+  counts: Tokens | null;
 }
 
 export interface VerdictData {
@@ -94,6 +100,8 @@ export interface RoleModelStats {
   /** Null when no call of the group recorded a cost. */
   medianCostUsd: number | null;
   medianTokens: number | null;
+  /** The share of the calls' input read from the prompt cache; null when none reported cache counts. */
+  cacheReadShare: number | null;
 }
 
 export interface JudgeStats {
@@ -172,6 +180,15 @@ function readAttributes(text: unknown): SuiteAttributes | null {
   }
 }
 
+/** A call row's four token counts, as recorded; null when it recorded none. */
+function countsOf(row: Record<string, unknown>): Tokens | null {
+  const count = (value: unknown) => (typeof value === "number" ? value : null);
+  const input = count(row.tokens_input);
+  const output = count(row.tokens_output);
+  if (input === null || output === null) return null;
+  return { input, output, cache_read: count(row.tokens_cache_read), cache_write: count(row.tokens_cache_write) };
+}
+
 function sum(...counts: unknown[]): number | null {
   if (counts.every((count) => count === null)) return null;
   return counts.reduce<number>((total, count) => total + (typeof count === "number" ? count : 0), 0);
@@ -220,6 +237,7 @@ export function readRuns(indexFile: string, filter: ReportFilter): RunData[] {
       durationMs: row.duration_ms as number,
       costUsd: row.cost_usd as number | null,
       tokens: sum(row.tokens_input, row.tokens_output, row.tokens_cache_read, row.tokens_cache_write),
+      counts: countsOf(row),
     }));
     const verdicts = byRun<VerdictData>("verdicts", "n", (row) => ({ id: row.verdict as string, tier: row.tier as string, status: row.status as string, version: row.judge_version as number | null }));
     const subjects = byRun<boolean>("subjects", "position", (row) => row.passed === 1);
@@ -320,6 +338,7 @@ function roleModelStats(runs: readonly RunData[]): RoleModelStats[] {
     medianDurationMs: median(calls.map((call) => call.durationMs)) as number,
     medianCostUsd: median(present(calls.map((call) => call.costUsd))),
     medianTokens: median(present(calls.map((call) => call.tokens))),
+    cacheReadShare: cacheUse(calls.map((call) => call.counts)).share,
   }));
 }
 

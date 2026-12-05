@@ -557,6 +557,7 @@ async function runPlay(argv: string[], context: EvalContext, startServer: StartS
   const narratorConfig = narratorSeed(options, root, context.env);
   const run = createRunFolder({
     outputRoot: resolveOutputRoot(parsed.common.outputRoot, context.env),
+    out: context.out,
     command: "play",
     argv,
     root,

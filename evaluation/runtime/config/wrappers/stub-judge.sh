@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Deterministic stub "judge model" for offline wiring tests of LLM judges.
 #
-#   $1 — user message file (JSON.stringify({ reading_age, action, narration, ... }))
+#   $1 — user message file: JSON for a turn judge, text for a game judge
+#        (`evaluation/core/judge-prompt-shared.ts`); it must not be empty
 #
 # stdout — a clean "nothing wrong" verdict: one canned answer whose fields are
 # the union of the LLM judges' contracts that a stub can satisfy:
@@ -17,8 +18,8 @@ USER_FILE="${1:?missing user message file}"
 
 node -e '
   const fs = require("fs");
-  // Validate the payload parses (proves the harness wrote real JSON), then reply.
-  JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  // Check the harness wrote a message, then reply.
+  if (fs.readFileSync(process.argv[1], "utf8").trim() === "") throw new Error("empty user message");
   const override = process.env.RUNTIME_JUDGE_STUB_VERDICT;
   process.stdout.write(override !== undefined ? override : JSON.stringify({
     estimated_reading_age: 8,

@@ -20,14 +20,16 @@
  * the case at the end of its system prompt, under `## Case`, and only its id,
  * context and subject in the user message. A case folder plays one case, so
  * every call of one judge in a run shares one system prompt, which the model
- * CLI caches. `judge game` and `judge breaks` still send the same judges the
- * case in the user message (`evaluation/core/judge-prompt.ts`): one judge is
- * laid out two ways until they are aligned.
+ * CLI caches. `judge game` lays the same judges out the other way round, the
+ * case and the game shared by all five (`core/judge-prompt-shared.ts`): here
+ * each judge passes its own answer schema to the CLI, which is cached before
+ * the system prompt, so no two judges of a turn could share a prefix.
  *
  * To fill that cache once instead of four times at once, a run's first call
- * with a system prompt finishes, passed or failed, before any other call with
- * it starts (`WarmFirst`). Calls with other system prompts are not held, and
- * nor is one the memo answers.
+ * with a system prompt goes alone until it has filled the cache: until the
+ * model starts answering, or the call ends, passed or failed (`WarmFirst`).
+ * Calls with other system prompts are not held, and nor is one the memo
+ * answers.
  */
 
 import fs from "node:fs/promises";
@@ -57,7 +59,7 @@ import { parseFencedJson } from "./model-json.ts";
 import { tellsTheTruth } from "../../lib/game-events.ts";
 import { resolveRoleName } from "./roles.ts";
 import type { StoredTurn } from "./turn.ts";
-import type { WarmFirst } from "./warm-first.ts";
+import type { WarmFirst } from "../../core/warm-first.ts";
 
 export interface TurnJudging {
   /** The repo root, which a relative blueprint path is against. */
@@ -170,9 +172,8 @@ function narrationOf(turn: StoredTurn): string {
  * longer parses is made again, unheld).
  */
 function callJudge<T>(id: string, request: ModelCallRequest<T>, judging: TurnJudging): Promise<ModelCallResult<T>> {
-  const call = () => runModel(request);
-  if (!judging.warm || judging.memo?.recall(promptSha256(request.systemPrompt, request.userMessage))) return call();
-  return judging.warm.run(id, request.systemPrompt, call);
+  if (!judging.warm || judging.memo?.recall(promptSha256(request.systemPrompt, request.userMessage))) return runModel(request);
+  return judging.warm.run(id, request.systemPrompt, (warmed) => runModel({ ...request, onAnswering: warmed }));
 }
 
 async function runAdherenceJudge(entry: JudgeEntry, turn: StoredTurn, judging: TurnJudging): Promise<Verdict> {

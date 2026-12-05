@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import type { CallMemo, FinishedCall } from "../../../evaluation/core/runner.ts";
 import { judgeTurn } from "../../../evaluation/runtime/lib/judges.ts";
-import { WarmFirst } from "../../../evaluation/runtime/lib/warm-first.ts";
+import { WarmFirst } from "../../../evaluation/core/warm-first.ts";
 import { judgeStubBinding, makeTurn } from "./runtime-turn-helpers.ts";
 
 interface Span {

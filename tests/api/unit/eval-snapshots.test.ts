@@ -26,6 +26,7 @@ import type { GameState } from "../../../packages/shared/src/mystery-api-contrac
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import { resolveBinding } from "../../../evaluation/core/config.ts";
 import { loadJudge } from "../../../evaluation/core/judge-loader.ts";
+import { SHARED_SUBJECT_HEADING } from "../../../evaluation/core/judge-prompt-shared.ts";
 import type { Result } from "../../../evaluation/core/result.ts";
 import { judgeTurnCommand } from "../../../evaluation/runtime/judge-turn.ts";
 import { gradeGame } from "../../../evaluation/playtest/lib/judge.ts";
@@ -538,9 +539,10 @@ describe("evaluation prompt snapshots", () => {
   });
 
   it("sends each judge family one shared case, stored once", () => {
-    expect(Object.keys(snapshot.shared).sort()).toEqual(
-      ["blueprint", "runtime-clue-graph-dialogue", "runtime-clue-graph", "trace-clue-graph"].map((family) => `prompts/${family}.shared.json`),
-    );
+    expect(Object.keys(snapshot.shared).sort()).toEqual([
+      ...["blueprint", "runtime-clue-graph-dialogue", "runtime-clue-graph"].map((family) => `prompts/${family}.shared.json`),
+      "prompts/trace-clue-graph.shared.system.txt",
+    ]);
     for (const [file, content] of Object.entries(snapshot.shared)) expectStored(file, content);
   });
 
@@ -580,27 +582,44 @@ describe("what the game-master judges are sent", () => {
   }
 
   it.each(SENT_TO_GM)("%s states the clue-graph rules and none of the retired format's", async (key, id) => {
-    const { system } = sent(key);
+    const { system, user } = sent(key);
     const definition = await loadJudge(id);
     const head = `${definition.preamble}\n\n---\n\n`;
-    expect(system.startsWith(`${head}${definition.text}`)).toBe(true);
-    expect(EVERY_RULE.filter((rule) => !RULES[rule].test(system))).toEqual([]);
+    // `judge turn` sends the brief after the preamble; `judge game` sends it first in the user message.
+    const onGame = key.startsWith("trace-");
+    const prompt = onGame ? `${system}${user}` : system;
+    expect(system.startsWith(head)).toBe(true);
+    const briefAt = onGame ? user.indexOf(`\n\n---\n\n${definition.text}`) + 7 : head.length;
+    expect(onGame ? briefAt > 7 : system.startsWith(`${head}${definition.text}`)).toBe(true);
+    expect(EVERY_RULE.filter((rule) => !RULES[rule].test(prompt))).toEqual([]);
     // The brief, not only the preamble, states the rules it judges by.
-    const brief = system.slice(head.length, head.length + definition.text.length);
+    const brief = (onGame ? user : system).slice(briefAt, briefAt + definition.text.length);
     const own = PROMPT_RULES[path.relative(REPO_ROOT, definition.filePath ?? "")] ?? [];
     expect(own.length).toBeGreaterThan(0);
     expect(own.filter((rule) => !RULES[rule].test(brief))).toEqual([]);
-    expect(RETIRED.filter((term) => term.test(system)).map(String)).toEqual([]);
+    expect(RETIRED.filter((term) => term.test(prompt)).map(String)).toEqual([]);
   });
 
   it.each(SENT_TO_GM)("%s is sent the clue-graph case and a subject without the retired fields", (key, id) => {
     const { system, user } = sent(key);
-    const message = JSON.parse(user);
-    // `judge turn` sends the case last in the system prompt, compact; `judge game` beside the subject.
+    const lastJson = (text: string) => JSON.parse(text.slice(text.lastIndexOf("```json\n") + 8, text.lastIndexOf("\n```")));
+    // `judge game` sends the case and the game last in the system prompt and
+    // names the judge last in the user message; every other run sends the
+    // case last in the system prompt, or beside the subject, and the judge's id in JSON.
+    const onGame = key.startsWith("trace-");
     const onTurn = key.startsWith("runtime-");
-    expect(Object.keys(message)).toEqual(["dimension_id", "context", ...(onTurn ? [] : ["blueprint"]), "subject"]);
-    expect(message.dimension_id).toBe(id);
-    const sentCase = onTurn ? JSON.parse(system.slice(system.lastIndexOf("```json\n") + 8, system.lastIndexOf("\n```"))) : message.blueprint;
+    let message: Json;
+    if (onGame) {
+      message = lastJson(system);
+      expect(Object.keys(message)).toEqual(["blueprint", "subject"]);
+      expect(system).toContain(`\n\n---\n\n${SHARED_SUBJECT_HEADING}\n\n`);
+      expect(user.endsWith(`Judge \`${id}\` on the case and what the game master produced, above.\n`)).toBe(true);
+    } else {
+      message = JSON.parse(user);
+      expect(Object.keys(message)).toEqual(["dimension_id", "context", ...(onTurn ? [] : ["blueprint"]), "subject"]);
+      expect(message.dimension_id).toBe(id);
+    }
+    const sentCase = onTurn ? lastJson(system) : message.blueprint;
     if (onTurn) expect(system).toContain(`\n\n---\n\n## Case\n\n`);
     // The case itself, as the game validates it, not the world view built from
     // it: each turn carries the age it was narrated at.
@@ -610,7 +629,7 @@ describe("what the game-master judges are sent", () => {
     for (const turn of message.subject.turns) {
       expect(RETIRED_SUBJECT_FIELDS.filter((field) => field in turn), `turn ${turn.sequence}`).toEqual([]);
     }
-    expect(user).not.toMatch(/format_guidance|recorded_use|revealed_off_script/);
+    expect(onGame ? system : user).not.toMatch(/format_guidance|recorded_use|revealed_off_script/);
   });
 });
 

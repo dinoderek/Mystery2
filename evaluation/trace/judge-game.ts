@@ -32,16 +32,18 @@ import { runEval } from "../core/dispatch.ts";
 import type { EvalCommand, EvalContext } from "../core/dispatch.ts";
 import { UsageError, UsageLimitError } from "../core/errors.ts";
 import { loadCheck, loadJudge } from "../core/judge-loader.ts";
+import type { JudgeDefinition } from "../core/judge-loader.ts";
 import { validateJudgeOutput } from "../core/judge-output.ts";
-import { composeJudgeSystemPrompt, composeJudgeUserMessage } from "../core/judge-prompt.ts";
+import { composeSharedSubjectSystemPrompt, composeSharedSubjectUserMessage } from "../core/judge-prompt-shared.ts";
 import { mapPool } from "../core/pool.ts";
 import { formatDuration, startDigest } from "../core/progress.ts";
 import { checksFor, judgesFor } from "../core/registry.ts";
 import type { JudgeEntry } from "../core/registry.ts";
 import { createRunFolder, resolveOutputRoot } from "../core/run-folder.ts";
 import { runIdentity } from "../core/run-identity.ts";
+import { WarmFirst } from "../core/warm-first.ts";
 import type { SubjectFolder } from "../core/run-folder.ts";
-import { runModel } from "../core/runner.ts";
+import { promptSha256, runModel } from "../core/runner.ts";
 import type { CallMemo } from "../core/runner.ts";
 import { RESULT_SCHEMA_VERSION, exitCodeFor, readResult, summarize, writeResult } from "../core/result.ts";
 import { bindingLabel, contentHash } from "../core/suite-attributes.ts";
@@ -239,6 +241,8 @@ export interface JudgeRun {
   logDir: string;
   /** Finished judge calls to answer from (`CallMemo` in `core/runner.ts`). */
   memo?: CallMemo;
+  /** Holds each judge behind the first with the game's system prompt until it has filled the cache; without one, all start at once. */
+  warm?: WarmFirst;
 }
 
 /**
@@ -252,16 +256,26 @@ export function prepareGameJudging(trace: unknown): Pick<JudgeRun, "trace" | "ju
 }
 
 /**
- * A game judge's user message: the case itself, and the subject, whose
- * every turn carries the age it was narrated at. Exported for tests and for
+ * What one game judge is sent. Every judge of a game shares its system prompt
+ * byte for byte: the preamble, then the case and the subject, whose every turn
+ * carries the age it was narrated at. The user message is the judge's own
+ * brief, schema and id. So the model CLI writes the case and the game to its
+ * cache once per game, and each judge after the first reads them
+ * (`core/judge-prompt-shared.ts`, `core/warm-first.ts`). Exported for tests and for
  * anyone wanting to see exactly what a judge is handed.
  */
-export function buildGameJudgeUserMessage(
-  id: string,
+export function buildGameJudgePrompt(
+  definition: JudgeDefinition,
   context: Record<string, unknown> | null,
   run: Pick<JudgeRun, "trace" | "judgeSubject">,
-): string {
-  return composeJudgeUserMessage(id, context, { blueprint: judgedCase(run.trace.blueprint), subject: run.judgeSubject });
+): { systemPrompt: string; userMessage: string } {
+  return {
+    systemPrompt: composeSharedSubjectSystemPrompt(definition, {
+      blueprint: judgedCase(run.trace.blueprint),
+      subject: run.judgeSubject,
+    }),
+    userMessage: composeSharedSubjectUserMessage(definition, context),
+  };
 }
 
 /** One game judge: its prompt, one model call, and the verdict its rule reaches. */
@@ -270,26 +284,30 @@ export async function judgeOne(entry: JudgeEntry, run: JudgeRun): Promise<{ verd
   const elapsed = () => Math.round(performance.now() - startedAt);
   try {
     const definition = await loadJudge(entry);
-    const context = entry.context ? structuredClone(entry.context) : null;
-    const outcome = await runModel({
-      binding: run.binding,
-      step: `judge-${entry.id}`,
-      systemPrompt: composeJudgeSystemPrompt(definition, context as Record<string, unknown> | null),
-      userMessage: buildGameJudgeUserMessage(entry.id, context as Record<string, unknown> | null, run),
-      logDir: run.logDir,
-      memo: run.memo,
-      parse: (answer) => {
-        let parsed: unknown = null;
-        try {
-          parsed = JSON.parse(answer);
-        } catch {
-          // Not JSON: the shape check below says so.
-        }
-        const shape = validateJudgeOutput(parsed, definition.schema);
-        if (!shape.ok) throw new Error(shape.message);
-        return shape.data as Record<string, unknown>;
-      },
-    });
+    const context = entry.context ? (structuredClone(entry.context) as Record<string, unknown>) : null;
+    const prompt = buildGameJudgePrompt(definition, context, run);
+    const call = (onAnswering?: () => void) =>
+      runModel({
+        binding: run.binding,
+        step: `judge-${entry.id}`,
+        ...prompt,
+        logDir: run.logDir,
+        memo: run.memo,
+        onAnswering,
+        parse: (answer) => {
+          let parsed: unknown = null;
+          try {
+            parsed = JSON.parse(answer);
+          } catch {
+            // Not JSON: the shape check below says so.
+          }
+          const shape = validateJudgeOutput(parsed, definition.schema);
+          if (!shape.ok) throw new Error(shape.message);
+          return shape.data as Record<string, unknown>;
+        },
+      });
+    const remembered = run.memo?.recall(promptSha256(prompt.systemPrompt, prompt.userMessage));
+    const outcome = run.warm && !remembered ? await run.warm.run(entry.id, prompt.systemPrompt, call) : await call();
     if (!outcome.ok) {
       return { verdict: { id: entry.id, tier: "judge", status: "error", reason: outcome.error, call: outcome.call }, ms: elapsed() };
     }
@@ -328,7 +346,7 @@ async function runJudges(
   { quiet, context }: { quiet: boolean; context: EvalContext },
   clock: StageClock,
 ): Promise<Array<{ verdict: Verdict; ms: number }>> {
-  context.out(`${TAG} judges: ${entries.length} started in parallel`);
+  context.out(`${TAG} judges: ${entries.length}, in parallel once the first has cached the game`);
   const steps = entries.map((entry) => `judge-${entry.id}`);
   const digest = startDigest("judging", steps, { logDir: run.logDir, tag: TAG, quiet, write: context.out });
   try {
@@ -396,6 +414,7 @@ async function judgeTrace(
     trace,
     judgeSubject: projectTraceSubject(reconstructed.turns),
     logDir: folder.logDir,
+    warm: new WarmFirst((line) => context.out(`${TAG} ${line}`)),
   };
   const judged = await runJudges(plan.selection.run, run, { quiet: plan.quiet, context }, clock);
   return {
@@ -524,6 +543,7 @@ async function runJudgeBatch(
   const clock = new StageClock();
   const run = createRunFolder({
     outputRoot: resolveOutputRoot(common.outputRoot, context.env),
+    out: context.out,
     command: "judge game",
     argv,
     root: context.root,
@@ -598,6 +618,7 @@ async function runJudgeGame(argv: string[], context: EvalContext): Promise<numbe
   const acquired = await acquire(subject, { database, context }, clock);
   const run = createRunFolder({
     outputRoot: resolveOutputRoot(common.outputRoot, context.env),
+    out: context.out,
     command: "judge game",
     argv,
     root: context.root,

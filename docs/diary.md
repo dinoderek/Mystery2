@@ -480,6 +480,7 @@ Also:
 
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
+[#482](https://github.com/dinoderek/Mystery2/pull/482),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
 [#479](https://github.com/dinoderek/Mystery2/issues/479)
 

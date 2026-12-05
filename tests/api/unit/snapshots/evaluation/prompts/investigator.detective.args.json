@@ -1,7 +1,7 @@
 [
   "--print",
   "--model",
-  "sonnet",
+  "haiku",
   "--output-format",
   "json",
   "--system-prompt",

@@ -73,6 +73,9 @@ const DEFAULT_GAMES = 1;
 const PLAYTEST_READING_AGE = 8;
 const DEFAULT_CONCURRENCY = 2;
 
+/** The claude CLI narrator's model when none is named: the model players get. */
+const DEFAULT_NARRATOR_MODEL = "haiku";
+
 const OPTIONS = {
   blueprint: { type: "string" },
   replay: { type: "string" },
@@ -100,8 +103,8 @@ const HELP = formatHelp({
     ["--games <n>", `games to play (default: ${DEFAULT_GAMES})`],
     ["--concurrency <n>", `games at once (default: ${DEFAULT_CONCURRENCY})`],
     ["--max-steps <n>", `investigator inputs per game before giving up (default: ${DEFAULT_MAX_STEPS}; with --replay, the whole script)`],
-    ["--narrator <claude|mock>", "the game's narrator (default: claude)"],
-    ["--narrator-model <m>", "the model the claude narrator uses (default: sonnet)"],
+    ["--narrator <claude|mock>", "the game's narrator: the claude CLI, or mock (default: claude)"],
+    ["--narrator-model <m>", `the model the claude CLI narrator uses (default: ${DEFAULT_NARRATOR_MODEL})`],
     ["--ai-profile <name>", "a named AI from ai.json instead of --narrator/--narrator-model"],
     ["--judge", `grade each game with judge game, through the ${GAME_JUDGE_BINDING} binding (off by default)`],
     ["--port <n>", "the server's port (default: a free one)"],
@@ -147,7 +150,7 @@ function readOptions({ common, values }: ParsedArgs): PlayOptions {
     maxSteps: positiveInteger("--max-steps", values["max-steps"], null),
     narrator,
     aiProfile: str(values["ai-profile"]),
-    narratorModel: str(values["narrator-model"]) ?? "sonnet",
+    narratorModel: str(values["narrator-model"]) ?? DEFAULT_NARRATOR_MODEL,
     judge: values.judge === true,
     port: positiveInteger("--port", values.port, null),
   };

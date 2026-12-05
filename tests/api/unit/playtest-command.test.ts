@@ -217,6 +217,16 @@ describe('play refuses what it cannot run, before it starts a server', () => {
 		expect(startServer).not.toHaveBeenCalled();
 	});
 
+	it('narrates through the claude CLI on haiku when no narrator option is given', async () => {
+		startServer.mockRejectedValue(new Error('no server in this test'));
+		await play('--blueprint', 'mock-case', '--output-root', path.join(scratch, 'out'), '--config', writeConfig({ investigator: STUB_BINDING }));
+		const [options] = startServer.mock.calls[0];
+		expect(options.env.AI_PROFILE).toBe('narrator');
+		const root = fs.mkdtempSync(path.join(scratch, 'server-root-'));
+		options.seed(root);
+		expect(readAIConfig(path.join(root, 'ai.json'))).toEqual({ ais: { narrator: { backend: 'claude-cli', model: 'haiku' } } });
+	});
+
 	it('does not need an investigator to replay, only the script it names', async () => {
 		const script = path.join(scratch, 'script.json');
 		fs.writeFileSync(script, JSON.stringify({ blueprint_id: 'someone-else', inputs: ['search'] }));

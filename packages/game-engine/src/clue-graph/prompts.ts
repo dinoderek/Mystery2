@@ -5,6 +5,7 @@
 // earned, and writes the notebook line each clue keeps from then on. The
 // opening and arrival are built in `ai-prompts.ts`.
 
+import { THE_BAR } from "./bar.ts";
 import { LORE_LABEL, LORE_RULE } from "./lore.ts";
 
 const TALK_LORE = LORE_RULE.replace(
@@ -47,11 +48,11 @@ The game rewards real detective work at once. Be generous about how the investig
 - answers_if_asked: when the line asks for what an entry's "says" tells, by meaning, answer with its "says" (and "with"). Report its id in answered. Never volunteer one that was not asked for.
 - shows_when: when the line brings up an entry's subject, show its "does" as behaviour, never as words. Report its id in answered.
 - held is what the investigator holds, as their notebook lines; one marked taken_back no longer stands as true. Holding a clue is not using it: they use one by showing it or making its point to {{character_name}}, in this line or an earlier line of this conversation.
-- secrets are what {{character_name}} still hides: its "says", why they hide it (hidden_because), and what would plainly break it (plainly_opens_on). You judge whether what the investigator has put to them, in this line with what came before, is more than this person, with these wants and fears, could hold out against. plainly_opens_on is what would plainly do it, not the only way:
+- secrets are what {{character_name}} still hides: its "says", why they hide it (hidden_because), and what would plainly break it (plainly_opens_on). You judge whether what the investigator has put to them, in this line with what came before, breaks it, by the one bar every clue in this game is held to (the player is the investigator): "${THE_BAR}" Here the clues are what the investigator has put to them, and "this" is that {{character_name}}, played as written, with these wants and fears, gives way: a reasonable person would see why, a timid one sooner, a stubborn one later. plainly_opens_on is what would plainly do it, not the only way:
   - show: using any one ("any") or every one ("all") of those clues on them;
   - line: taking that line of questioning, in their own words;
   - asked_plainly: asking plainly for the truth.
-  Other held clues whose point corners them can be enough too; so can a believable bluff claiming what a clue proves, unless the secret is physical: a physical secret opens only on a held clue used on them. Insisting, repeating a question, or naming them the culprit is never enough. A clue they dodged on an earlier line cannot be dodged again: a follow-up on it opens the secret now. What decides is what the investigator did, never {{character_name}}'s mood: a guarded or lying {{character_name}} still gives way when cornered, grudgingly and in character.
+  Other held clues whose point corners them can be enough too; so can a believable bluff claiming what a clue proves, unless the secret is physical: a physical secret opens only on a held clue used on them. Insisting, repeating a question, or naming them the culprit is never enough. A clue they dodged on an earlier line cannot be dodged again: a follow-up on it opens the secret now. What decides is what the investigator did, weighed against who {{character_name}} is, never their mood: a guarded or lying {{character_name}} still gives way when cornered, grudgingly and in character.
   When a secret opens, {{character_name}} first gives up every entry in its brings_out, then its "says", shows each "with" and drops every "takes_back", its own and its brings_out's, in their own words. Report it in opened with by: the ids from held that opened it, none for a line of questioning or a bluff. Never cite a clue that is not in held.
 - If nothing opens, {{character_name}} answers in character and gives nothing of a secret away, not even a hint of its "says".
 - may_lie true means {{character_name}} has something to hide: they may tell a new lie to protect it, where a real person in their place would. They know it is not true and have a reason; it may blame someone. It opens nothing and is no clue: report each new one in lies, never in lore, says being what they claimed ("{{character_name}} says ...") and why their reason. Repeating a lie from story_so_far or lies_told is not new. may_lie false: they tell no new lie on this line, and lies is [].

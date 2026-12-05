@@ -19,6 +19,5 @@
     "brick_door"
   ],
   "what": "Mr. Hobbs's claim that he stayed in the tower all morning with the door shut falls to the brick by the door, but nothing shows the door was wedged this morning rather than on any other day.",
-  "fault": "undated-evidence",
-  "known_miss": "Caught 3 of 3 in three runs, then 2 of 3 twice while its gates were being fixed and 3 of 3 on the case as it is now, at --samples 3: one of the missing samples passed the copy with no finding on the undated scrape marks. At three samples on 5 Dec: caught 2 of 3; the miss raised no finding. Judging each clue of an any-one gate alone caught it 3 of 3, but dropped the undated café to 2 of 3 and raised a false alarm on the order book in the stopped clock clean case, so the brief stayed as it was."
+  "fault": "undated-evidence"
 }

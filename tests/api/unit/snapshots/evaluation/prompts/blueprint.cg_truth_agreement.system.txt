@@ -6,44 +6,50 @@ gets `player_view`.
 
 ## The case
 
-A case holds facts; a narrator words them for the child's age. Judge the
-facts, not their style.
+A case holds facts, which a narrator words for the child: judge the facts,
+not their style.
 
 - `truth.timeline` and `truth.motive`: what really happened. Authoritative.
 - `opening.facts`: what is public at first.
 - `locations`: facts about each place, and its `spots`. A spot with
   `revealed_by` is hidden until that clue is held.
-- `characters`: `role` (`culprit`, `suspect` or `witness`), `location`,
-  `personality`, `wants`, `appearance` and `account`: their day in time
-  order, each entry one of their clues or `text` told freely, secret while
-  it names a gated clue not out.
+- `characters`: `role`, `location`, `personality`, `wants`, `appearance` and
+  `account`: their day in time order, each entry one of their clues or
+  `text` told freely, secret while it names a gated clue not out.
 - `common_knowledge`: who people are, told freely.
-- `clues`, by `kind`. Evidence is found by searching its source. What it
-  shows is true, and proves only what it shows. A statement is what a
-  character claims: `truth: false`, with its `why`, is a lie the case means
-  them to tell. A tell is what is observed of a character. `reached` says
-  how a character's clue comes out: `first_meeting`; `seen` (a tell, with
-  one of their statements or when a subject comes up); `asked`, told
-  when the talk reaches its fact, with nothing held; or `gated`. A gate opens once its `after` clues are out, when
-  the player shows a `use` clue (any or all of them), or takes its `line` of
-  questioning, which its `hinted_by` tell hints at. A gated statement may
-  `takes_back` the character's earlier false ones.
-- `conclusions`: what the player can work out, never shown to them. A `rule`
-  names clues and conclusions under `all` and `any`; `text` says what follows.
-  A conclusion may `clears` a suspect, name the `culprit`, or `resolves` a
-  red herring.
+- `clues`, by `kind`. Evidence, found by searching its source, is true and
+  proves only what it shows. A statement is a character's claim;
+  `truth: false`, with its `why`, marks a lie the case means them to tell. A
+  tell is what is observed of a character. `reached` says how a character's
+  clue comes out: `first_meeting`; `seen` (a tell, with a statement or on a
+  subject); `asked`, told when the talk reaches its fact, with nothing held;
+  or `gated`. A gate opens once its `after` clues are out, on a `use` clue
+  shown (any or all), or on its `line` of questioning, hinted at by its
+  `hinted_by` tell. A gated statement may `takes_back` the character's
+  earlier false ones.
+- `conclusions`: what the player can work out, never shown. A `rule` names
+  clues and conclusions under `all` and `any`; `text` says what follows. It
+  may `clears` a suspect, name the `culprit` or `resolves` a red herring.
+
+## The bar
+
+Where your dimension says, an inference the player makes is held to one bar:
+
+> Would a reasonable person, holding what the player holds, accept that these
+> clues show this? It fails only when it is incoherent (it contradicts the
+> truth, another clue or itself), implausible (a reasonable person would
+> reject it, or would think of an innocent reading first) or unconnected (it
+> does not lead to what it is said to show: a paw print in the café that
+> cannot be dated does not show anyone left the dinosaur room that night).
 
 ## Already checked by code
 
 The case passed `validateClueGraph`, or its failures are reported
-separately. It checks shape and references; that every clue is reached
-from the opening without a bluff; that a
-worded gate has a hinting tell; that every false statement is taken back, by a
-clue not reached before it; that every conclusion is reached and every suspect
-cleared by one; that the culprit has a route within the turn budget; that no
-spot or plain search holds two clues; that `after` links have no cycle;
-that each account fits its clues, in time order; and a sized case's counts.
-Do not re-judge any of these: judge what the facts mean.
+separately: shape, references, every clue reached without a bluff, a tell
+hinting each worded gate, every lie taken back by a clue not reached first,
+conclusions reached, suspects cleared, the culprit's route, one clue per
+spot, no `after` cycle, accounts in order, sizes. Do not re-judge these:
+judge what the facts mean.
 
 ## Your job
 
@@ -51,8 +57,7 @@ Do not re-judge any of these: judge what the facts mean.
 2. Ground each finding in case ids, quoting the fact at fault.
 3. A finding is `major` when a child playing would be misled, stuck or told
    something untrue, `minor` when it is worth fixing but play still works.
-   A clue that seems to prove what it does not, so the child cannot tell why
-   it matters, misleads them, even if another way works.
+   A clue that fails the bar misleads them, even if another way works.
    The dimension fails on any major finding: set `verdict` to match.
 4. Return only the JSON object the schema asks for.
 5. If the case is unusable, say so in `reasoning` with a major finding.
@@ -79,18 +84,19 @@ Do the facts the player hears agree with what really happened, in
    the timeline on who, what, where and when.
 2. Every statement with `truth: false` disagrees with it, in the way its `why`
    explains, and is not secretly true.
-3. Where a false statement is taken back by a gate the player opens by
-   showing clues (`use`), those clues, with what the player holds by then,
-   contradict it or knock out the grounds it gives, and fit no innocent
-   reading. Read them as the player does, without the timeline; the
-   statement that takes it back does not count.
+3. Where a gate the player opens by showing clues (`use`) takes back a false
+   statement, each `any` branch, one by one, meets the bar as breaking it:
+   a reasonable person shown it would stop believing it, or see its grounds
+   gone; it need not prove what happened. Read each as the player does,
+   with only what they must hold by then, without the timeline or the
+   retraction itself. A conclusion in a branch stands for its text.
 4. Every `text` entry of a character's `account`, at its `at`, agrees with
    the timeline and every clue fact on who, what, where and when.
 
 ## How to judge
 
 Read the timeline first: who was where when, and what happened to each
-object. Then go through the clues and accounts.
+object; then the clues, accounts and retraction gates.
 
 Not a fault:
 
@@ -98,8 +104,7 @@ Not a fault:
   opinion, a habit, scenery.
 - A rounded time ("about a quarter past twelve" for 12:12), or a witness
   telling only the part they saw.
-- A true statement of a belief ("he thought it was the fox") the character
-  held.
+- A true statement of a belief held ("he thought it was the fox").
 - A lie mixed with true detail.
 - Anything else: other judges own conclusions, characters' knowledge,
   manner and look, and what an account lets them say.
@@ -111,9 +116,8 @@ Not a fault:
   when.
 - `false_is_true` (major): a false statement agrees with the timeline, or its
   `why` does not fit what the character did.
-- `retraction_does_not_contradict` (major): the clues shown to take back a
-  false statement, with what the player holds, neither contradict it nor knock
-  out its grounds, or fit an innocent reading as well.
+- `retraction_does_not_contradict` (major): a branch of such a gate fails
+  the bar against the lie.
 - `detail_mismatch` (minor): a small difference that changes nothing about
   who, what, where or when, or a clue entry's `at` off its event.
 

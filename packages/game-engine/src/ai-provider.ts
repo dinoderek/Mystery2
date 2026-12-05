@@ -365,10 +365,17 @@ export function mockGraphSearch(
   };
 }
 
+// The mock recognizes a short topic such as "And the key?" by meaningful words.
+const MOCK_TOPIC_FILLER = new Set(["the", "and", "you", "did", "who", "how", "was", "for", "are", "can", "any", "had", "has", "she", "her", "him", "his", "our", "out", "see", "saw", "but", "not"]);
+
+function mockTopicWords(text: string): string[] {
+  return (text.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((word) => !MOCK_TOPIC_FILLER.has(word) && !MOCK_PLAIN_WORDS.has(word));
+}
+
 function mockClueIntent({ question, options, secrets, character }: ClueIntentContext) {
   const input_understood = !looksUnintelligible(question);
   const line = question.toLowerCase();
-  const words = mockWords(question);
+  const words = new Set(mockTopicWords(question));
   const own = new Set(nameWords(character?.name ?? ""));
   const observation = /\b(see|saw|spot|notice)\b/.test(line);
   const matched = options.filter((option) => {
@@ -378,7 +385,7 @@ function mockClueIntent({ question, options, secrets, character }: ClueIntentCon
       case "plain": return /\btruth\b/.test(line);
       case "spot": return false;
       case "subject": return line.includes(option.text.toLowerCase());
-      case "question": return [...mockWords(option.text)].some((word) => words.has(word) && !own.has(word) && !MOCK_PLAIN_WORDS.has(word)) || (
+      case "question": return mockTopicWords(option.text).some((word) => words.has(word) && !own.has(word)) || (
         observation && [...option.text.matchAll(/\bsaw ([A-Z][a-z]+)\b/g)]
           .some(([, name]) => line.split(/[^a-z]+/).includes(name.toLowerCase()))
       );
@@ -409,6 +416,10 @@ function mockClueScene(scene: ClueSceneContext) {
   const shared = /\bknow\b/.test(line) ? [...plain, ...talk.common_knowledge] : [];
   const lies = mockLies(talk, line, talk.takes_back.length > 0);
   const spoken = [...said, ...shared, ...lies.map((lie) => `"${lie.claim}"`)];
+  // shortcut: the mock clarifies bare references, extend when a fixture needs richer ambiguity.
+  if (spoken.length === 0 && /^(?:(?:and|what about)\s+)?(?:it|that|this)(?: one)?[?!.\s]*$/.test(line)) {
+    spoken.push('"Which one do you mean?"');
+  }
   return {
     narration: spoken.length > 0
       ? `[Mock] ${character.name} says: ${spoken.join(" ")}`

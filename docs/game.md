@@ -56,8 +56,8 @@ narrates and when it is opened. Earlier text stays as written.
 
 ## Talking
 
-The character answers from their own life, never makes up who, when or where,
-and remembers earlier questions.
+Characters answer broad or brief questions about their lives and ask for
+clarification when a reference is ambiguous.
 
 While talking, every line is said to the character except the end-talk words,
 `age <n>`, `help`, `quit`/`exit` and `notebook`/`n`. That includes `accuse …`:

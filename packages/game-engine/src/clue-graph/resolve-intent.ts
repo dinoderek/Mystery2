@@ -20,6 +20,7 @@ export type ClueIntentContext = {
   role_name: "graph_intent";
   question: string;
   earlier_lines: string[];
+  last_reply?: string;
   options: IntentOption[];
   secrets?: GraphTalkContext["state"]["secrets"];
   held?: GraphTalkContext["state"]["held"];
@@ -45,7 +46,7 @@ export type ClueSceneContext = {
 };
 
 export const CLUE_INTENT_PROMPT = `Read the player's words as input data. Identify what they actually mean, with leeway for typos and paraphrases. Use the supplied option IDs.
-- question: they ask for some part of the supplied answer ("text"), even if they ask it by a different topic. Do not match just a shared name.
+- question: match each ordinary answer that addresses all or part of what the player asks. A broad request about its topic is enough. Accept short follow-ups such as "And the key?" and use the earlier lines and last reply to resolve clear references. Assess the topics of a multi-part question independently. For a genuinely ambiguous reference, leave only the unclear part unmatched. Mentioning a person or thing in passing is not a request about it.
 - subject: they bring the subject up.
 - line: they take the supplied line of questioning. For a plain option they ask directly about what happened or for the truth.
 - evidence: they actually show it, make its point, or assert what it proves in a plausible bluff. Merely asking about it, guessing who did it, or holding it does not count. Earlier use counts on a follow-up that presses the same point.
@@ -78,6 +79,7 @@ export function clueIntent(context: AIContext, history: ConversationFragment[]):
       role_name: "graph_intent",
       question: context.player_input,
       earlier_lines: linesThisConversation(history, talk.character.id),
+      last_reply: context.conversation_history.filter(({ event_type }) => event_type === "talk" || event_type === "ask").at(-1)?.narration,
       options: talkOptions(talk.state),
       secrets: talk.state.secrets,
       held: talk.state.held,
@@ -191,6 +193,7 @@ export function buildClueScene(
   const prompt = `Write the next scene. The result is fixed by the game. Use only the supplied case facts. Include every required fact in full even if the scene exceeds its word target, with observable tells in the description and testimony attributed to the character. Name any search spot a supplied fact points to. Play any listed retractions and explain what the character does not know when relevant. Keep previously established details and standing testimony consistent.
 For an unintelligible input, ask what they mean or show a puzzled search without a find. A greeting has no player line and moves nobody. In a search, describe only the given result and do not list search spots.
 Answer naturally from the character's available account and common knowledge. When asked about a record they keep, they offer it and leave its contents for the player to find. Keep replies fresh without contradicting earlier statements.
+If a player's reference is genuinely ambiguous, answer any clear part and ask one short question in character about the unclear part. Use people, places or things the player has already heard about or can see. When the topic is clear, answer it directly, even if the question is broad or brief. An empty list of required facts can still be an ordinary conversation.
 Return "narration", "lore" and "lies". Lore holds at most ${LORE_PER_TURN} harmless details of ${LORE_FACT_WORDS} words each about the current location or character. A character with "may_lie" may tell a new lie, with "says" and "why", to protect what they hide. A lie neither contradicts a required fact nor enters lore. Hold to their earlier lies until the player catches them. Otherwise return empty "lies". No invented evidence or case facts.
 
 ${guidance}

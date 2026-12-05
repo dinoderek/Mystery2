@@ -524,6 +524,19 @@ describe("clue-graph sessions and turns", () => {
     expect(saved.state.discovered_clues?.some((clue) => clue.id === id) ?? false).toBe(due);
   });
 
+  it("clarifies a bare reference in dialogue and answers a short follow-up about the key", async () => {
+    const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
+    await play(opened.game_id, "talk to Ms. Hale");
+    const seen = new Map<string, Record<string, unknown>>();
+    const unclear = await play(opened.game_id, "And that?", captureContexts(seen));
+
+    expect((seen.get("graph_intent") as ClueIntentContext).last_reply).toContain(greenhouse().clues.hale_found_locked.fact);
+    expect(unclear.revealed_clues).toEqual([]);
+    expect(unclear.events[0].narration_parts.map(({ text }) => text).join(" ")).toContain("Which one do you mean?");
+    const answer = await play(opened.game_id, "And the key?");
+    expect(answer.revealed_clues.map(({ id }) => id)).toEqual(["clue_hale_key_last_seen"]);
+  });
+
   it("does not record a line it did not understand", async () => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
     await play(opened.game_id, "go to the potting shed");

@@ -58,8 +58,8 @@ Nothing merged between 29 October and 9 November.
 - **Solution:** Agents ran the gate, the case judges on all six cases, the
   11 replayed lines and the new break entries, once each. The talk prompt
   now says each reply is new, never reusing a sentence, beat or dodge from
-  the conversation, and that a character claims not to remember only what
-  is true.
+  the conversation, though a lie they stand by is said again in new words,
+  and that a character claims not to remember only what is true.
 - **Result:** All six cases validate. Truth agreement found 0 major and 3
   minor, character knowledge 0 major and 7 minor. Both entries where an
   account contradicts the timeline were caught. The replayed lines went

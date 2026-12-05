@@ -21,7 +21,7 @@ import {
 // Bob's portrait rather than the cover or Alice's: suites in a run share one
 // image directory, and `blueprint-images.test.ts` deletes the cover to prove a
 // missing file 404s, and puts a `.webp` beside the first portrait for a while.
-// Nothing touches this one.
+// Nothing deletes this one or puts a `.webp` beside it.
 const REFERENCED_IMAGE_ID = "mock-case.character-char-bob.png";
 
 const NO_PROFILE_HEADERS = { "Content-Type": "application/json" };

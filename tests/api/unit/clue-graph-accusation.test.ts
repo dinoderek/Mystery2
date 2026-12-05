@@ -237,7 +237,7 @@ describe("what the judge is given", () => {
   it("holds the standard, and never lets the judge confirm or deny a name", async () => {
     const { prompt } = await request(OPENED);
     for (const rule of [
-      "proven when a fair adult would accept it",
+      "\"this\" is that this person did it: proven when it passes",
       "A right name earns nothing by itself",
       "Never confirm or deny whether the name is right, before a ruling or in a ruling of not_proven",
       "once you have probed or doubted at least once and more questions would not change your ruling, rule",

@@ -21,6 +21,7 @@ export const NARRATOR_PROMPT_FILES: readonly string[] = [
   "packages/game-engine/src/role-request.ts",
   "packages/game-engine/src/clue-graph/prompts.ts",
   "packages/game-engine/src/clue-graph/judge-guidance.ts",
+  "packages/game-engine/src/clue-graph/bar.ts",
   "packages/shared/src/age-profile.ts",
 ];
 

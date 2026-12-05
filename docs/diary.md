@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [One bar for clue logic](#one-bar-for-clue-logic) | judges, narrator, evals |
 | 5 Dec | [Cooperating mystery authors](#cooperating-mystery-authors) | blueprints, evals |
 | 5 Dec | [Self-play on Haiku](#self-play-on-haiku) | narrator, evals |
 | 5 Dec | [A game's judges share its prompt](#a-games-judges-share-its-prompt) | judges, evals |
@@ -51,6 +52,28 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### One bar for clue logic
+
+*judges, narrator, evals*
+
+- **Problem:** Each prompt judged clue logic its own way: the case judges asked
+  that a gate's clues "fit no innocent reading", the narrator that a character
+  could not "hold out", the accusation that "a fair adult" would accept it.
+  The case judges let the wool open Oscar's torch confession.
+- **Detected:** The operator, preparing one bar and one condition language;
+  the wool and undated-brick misses came from the 5 Dec three-sample run.
+- **Solution:** One wording ("would a reasonable person, holding what the
+  player holds, accept that these clues show this?"), owned by
+  [clue-graph.md](clue-graph.md#the-bar) and held by a test, in the case
+  judges' system prompt, the talk prompt and the accusation; the truth and
+  soundness briefs judge each gate branch and conclusion to it.
+- **Result:** At three samples the wool, brick and glow entries went from
+  known misses to caught 3 of 3, and the Stopped Clock's order book stayed
+  clean. Two sharper fixes caught the undated café and the paw-print
+  culprit too, but raised false alarms on clean cases; the operator kept the
+  earlier briefs. Still open: the café (1 of 3) and paw-print (2 of 3) marks,
+  Pike's thin account down to 1 of 3, and Mia's alibi without the crash time.
 
 ### Cooperating mystery authors
 
@@ -521,6 +544,7 @@ Also:
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#482](https://github.com/dinoderek/Mystery2/pull/482)–[#483](https://github.com/dinoderek/Mystery2/pull/483),
 [#485](https://github.com/dinoderek/Mystery2/pull/485),
+[#487](https://github.com/dinoderek/Mystery2/pull/487),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
 [#478](https://github.com/dinoderek/Mystery2/issues/478)–[#479](https://github.com/dinoderek/Mystery2/issues/479)
 

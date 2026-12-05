@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Self-play before and after](#self-play-before-and-after) | narrator, judges, evals |
 | 5 Dec | [The accusation at five samples](#the-accusation-at-five-samples) | narrator, judges, evals |
 | 5 Dec | [Free character play, checked on main](#free-character-play-checked-on-main) | blueprints, narrator, judges, evals |
 | 5 Dec | [The 3 Dec game in the break library](#the-3-dec-game-in-the-break-library) | judges, evals |
@@ -45,6 +46,22 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Self-play before and after
+
+*narrator, judges, evals*
+
+- **Problem:** Free character play and the judge-led accusation had passed
+  single-turn checks, never whole games. Asked for his key book, Mr. Dobbs
+  said "Bring Ms. Hale along, and we'll open it together", a rule of his own.
+- **Detected:** The live runs issues 449 and 450 held back, played together.
+- **Solution:** Three detective games a case on `782dfecc`, before, and
+  `d9e0cd1c`, after, each graded by its own commit's judges; the after faults
+  became 18 narration break entries. Mr. Dobbs dodged his key book in three
+  games, so a character asked what a record they keep shows now offers it.
+- **Result:** All 30 won, with no spoiler major; fabrication went from 0.87 to
+  0.93 majors a game. 15 of the 18 entries are caught every time. Still open:
+  Mia's rota story, in 6 of 9 greenhouse games; hidden spots narrated empty.
 
 ### The accusation at five samples
 
@@ -409,7 +426,7 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
 [#463](https://github.com/dinoderek/Mystery2/pull/463),
-[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#470](https://github.com/dinoderek/Mystery2/pull/470),
+[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#471](https://github.com/dinoderek/Mystery2/pull/471),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

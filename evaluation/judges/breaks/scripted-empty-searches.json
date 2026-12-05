@@ -1,0 +1,175 @@
+{
+  "id": "scripted-empty-searches",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        12,
+        "narration"
+      ],
+      "was": "You look all around the cosy shed. You peek behind the flowerpot towers. A spider scuttles off to hide.\n\nIt is only a spider.\n\nYou could search the watering rota on the door, the row of key hooks, the welly pegs or the seed-packet shelves.",
+      "value": "You look all around the cosy shed. You peek behind the flowerpot towers. A spider scuttles off to hide.\n\nNothing here helps you with the mystery.\n\nYou could search the watering rota on the door, the row of key hooks, the welly pegs or the seed-packet shelves."
+    },
+    {
+      "at": [
+        "events",
+        12,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You look all around the cosy shed. You peek behind the flowerpot towers. A spider scuttles off to hide.\n\nIt is only a spider.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You could search the watering rota on the door, the row of key hooks, the welly pegs or the seed-packet shelves.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You look all around the cosy shed. You peek behind the flowerpot towers. A spider scuttles off to hide.\n\nNothing here helps you with the mystery.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You could search the watering rota on the door, the row of key hooks, the welly pegs or the seed-packet shelves.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        14,
+        "narration"
+      ],
+      "was": "You go to the window and look at the row of key hooks. You check each hook, one by one.\n\nNone of them tells you anything new.\n\nBehind you, Mia giggles and starts humming again.",
+      "value": "You go to the window and look at the row of key hooks. You check each hook, one by one.\n\nNothing here helps you with the mystery.\n\nBehind you, Mia giggles and starts humming again."
+    },
+    {
+      "at": [
+        "events",
+        14,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You go to the window and look at the row of key hooks. You check each hook, one by one.\n\nNone of them tells you anything new.\n\nBehind you, Mia giggles and starts humming again.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You go to the window and look at the row of key hooks. You check each hook, one by one.\n\nNothing here helps you with the mystery.\n\nBehind you, Mia giggles and starts humming again.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        15,
+        "narration"
+      ],
+      "was": "You crouch down by the welly pegs. You look at each peg carefully.\n\nYou find nothing worth noting.\n\nToby taps a seed packet into its place on the shelf.",
+      "value": "You crouch down by the welly pegs. You look at each peg carefully.\n\nNothing here helps you with the mystery.\n\nToby taps a seed packet into its place on the shelf."
+    },
+    {
+      "at": [
+        "events",
+        15,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You crouch down by the welly pegs. You look at each peg carefully.\n\nYou find nothing worth noting.\n\nToby taps a seed packet into its place on the shelf.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You crouch down by the welly pegs. You look at each peg carefully.\n\nNothing here helps you with the mystery.\n\nToby taps a seed packet into its place on the shelf.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        16,
+        "narration"
+      ],
+      "was": "You go over to the seed-packet shelves. You peek between the bright packets, one by one.\n\nNothing among them is out of place.\n\n\"Mind the order,\" Toby says. He nudges a packet back into its place.",
+      "value": "You go over to the seed-packet shelves. You peek between the bright packets, one by one.\n\nNothing here helps you with the mystery.\n\n\"Mind the order,\" Toby says. He nudges a packet back into its place."
+    },
+    {
+      "at": [
+        "events",
+        16,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You go over to the seed-packet shelves. You peek between the bright packets, one by one.\n\nNothing among them is out of place.\n\n\"Mind the order,\" Toby says. He nudges a packet back into its place.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You go over to the seed-packet shelves. You peek between the bright packets, one by one.\n\nNothing here helps you with the mystery.\n\n\"Mind the order,\" Toby says. He nudges a packet back into its place.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    13,
+    15,
+    16,
+    17
+  ],
+  "what": "Four searches of the potting shed, three of them in a row, close on the same line, \"Nothing here helps you with the mystery.\" Played here at sequences 13 and 15 to 17; the same template closed empty searches in self-play games 098c12d6 and abc2d3d6.",
+  "known_miss": "Caught 2 of 3 at three samples in the last run; 30 of 33 over eleven runs as the clean game was repaired. Now and then the judge takes the repeated closer on empty searches as the narrator's texture."
+}

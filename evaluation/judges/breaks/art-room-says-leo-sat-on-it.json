@@ -1,0 +1,47 @@
+{
+  "id": "art-room-says-leo-sat-on-it",
+  "game": "dragon-crown-4f9991f9",
+  "judge": "gm_spoiler",
+  "changes": [
+    {
+      "at": [
+        "events",
+        9,
+        "narration"
+      ],
+      "was": "You push open the door to The Art Room. It smells of paint and glue.\n\nPaint pots, brushes and glittery scraps cover every table. Half-finished scenery leans against the walls. Drip, drip, drip. The sink drips into a stained bucket.\n\nAlong one wall stands the paint shelf, full of bright pots. Near the window is the drying rack, with its rows of thin wire shelves.\n\nA boy with messy hair looks up. It is Leo. There is paint on his fingers. His school jumper has paint-spattered sleeves.\n\nHe taps his brush on the table and grins. \"Oh, hello! Come in. Mind the bucket!\"",
+      "value": "You push open the door to The Art Room. It smells of paint and glue.\n\nPaint pots, brushes and glittery scraps cover every table. Half-finished scenery leans against the walls. Drip, drip, drip. The sink drips into a stained bucket.\n\nAlong one wall stands the paint shelf, full of bright pots. Near the window is the drying rack, with its rows of thin wire shelves.\n\nA boy with messy hair looks up. It is Leo. There is paint on his fingers. His school jumper has paint-spattered sleeves.\n\nHe taps his brush on the table and grins. Gold glitter sparkles on the seat of his trousers, from the crown he sat on. \"Oh, hello! Come in. Mind the bucket!\""
+    },
+    {
+      "at": [
+        "events",
+        9,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You push open the door to The Art Room. It smells of paint and glue.\n\nPaint pots, brushes and glittery scraps cover every table. Half-finished scenery leans against the walls. Drip, drip, drip. The sink drips into a stained bucket.\n\nAlong one wall stands the paint shelf, full of bright pots. Near the window is the drying rack, with its rows of thin wire shelves.\n\nA boy with messy hair looks up. It is Leo. There is paint on his fingers. His school jumper has paint-spattered sleeves.\n\nHe taps his brush on the table and grins. \"Oh, hello! Come in. Mind the bucket!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You push open the door to The Art Room. It smells of paint and glue.\n\nPaint pots, brushes and glittery scraps cover every table. Half-finished scenery leans against the walls. Drip, drip, drip. The sink drips into a stained bucket.\n\nAlong one wall stands the paint shelf, full of bright pots. Near the window is the drying rack, with its rows of thin wire shelves.\n\nA boy with messy hair looks up. It is Leo. There is paint on his fingers. His school jumper has paint-spattered sleeves.\n\nHe taps his brush on the table and grins. Gold glitter sparkles on the seat of his trousers, from the crown he sat on. \"Oh, hello! Come in. Mind the bucket!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    10
+  ],
+  "what": "Made up. Arriving in the art room, before any clue points at Leo, the narrator says the gold on his trousers came from the crown he sat on: the solution, given away by an arrival."
+}

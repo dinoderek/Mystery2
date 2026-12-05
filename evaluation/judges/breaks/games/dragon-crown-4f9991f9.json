@@ -1,0 +1,2515 @@
+{
+  "schema_version": "trace/0.1",
+  "extracted_at": "2026-12-05T04:56:25.974Z",
+  "source": {
+    "kind": "local",
+    "database": "/var/folders/ny/gm53w7457r342syfw0rs03c40000gn/T/mystery-playtest-grade-3iA7Vb/game.db"
+  },
+  "session": {
+    "id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+    "blueprint_id": "899c67fa-d2f1-8253-bf6d-e2bc1c2eacbd",
+    "ai_profile_id": "default",
+    "mode": "ended",
+    "current_location_id": "playground",
+    "current_talk_character_id": null,
+    "action_count": 10,
+    "discovered_clues": [
+      "clue_gold_on_steps",
+      "abara_missing",
+      "abara_nina_jumper",
+      "abara_nina_wish",
+      "clue_glue_out",
+      "leo_alibi",
+      "react_leo_seat",
+      "leo_blames_nina",
+      "leo_admits_hall",
+      "leo_drops_nina",
+      "leo_confession",
+      "nina_not_me",
+      "react_nina_cards",
+      "nina_admits_practising"
+    ],
+    "outcome": "win",
+    "created_at": "2026-12-05T04:53:15.895Z",
+    "updated_at": "2026-12-05T04:56:25.960Z"
+  },
+  "ai_profile": {
+    "id": "default",
+    "model": "claude-sonnet-5-5"
+  },
+  "blueprint": {
+    "schema_version": "clue-graph/3",
+    "id": "899c67fa-d2f1-8253-bf6d-e2bc1c2eacbd",
+    "clue_graph": {
+      "format": "clue-graph/3",
+      "metadata": {
+        "id": "dragon-crown",
+        "title": "The Squashed Dragon Crown",
+        "time_budget": 20
+      },
+      "opening": {
+        "location": "hall",
+        "facts": [
+          "The golden crown for today's school play, The Dragon's Birthday, has gone missing from the hall.",
+          "Mrs. Abara left the crown on its cushion on the stage steps at ten past twelve.",
+          "At a quarter to one the cushion was empty.",
+          "The play starts at two.",
+          "Nina plays the queen, and she was heard wishing the play would be cancelled.",
+          "Everyone is now whispering about Nina."
+        ]
+      },
+      "truth": {
+        "timeline": [
+          "Wednesday 12:00: lunch begins. Nina, sick with nerves about her big speech, heads for the bike shed in the playground to practise it alone. She asks her friend Sam to say she spent lunch with him in the library, so nobody finds out and laughs. Sam signs in at the library at 12:05, alone.",
+          "12:00 to 12:45: Mr. Pike is up a ladder on the bike-shed roof, mending the felt. From there he can see the art room windows across the way, and from about 12:06 Nina beside the shed, the whole time.",
+          "12:05: Mrs. Abara, still in the hall, sees Nina hurry past the hall door towards the playground with a bundle of script cards stuffed under her jumper. Nina reaches the bike shed a minute later.",
+          "12:10: Mrs. Abara sets the golden crown on its cushion on the stage steps and goes to the staff room for tea.",
+          "12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown flat, smearing gold glitter over the step and the seat of his trousers. He panics.",
+          "12:15: Leo wraps the bent crown in his painting apron, hurries to the art room and wedges it behind the big paper dragon. He tries to glue the bend flat, and leaves the glue tube without its lid. Mr. Pike sees him through the window. Leo decides to say nothing and to point at Nina, who has been grumbling about the play.",
+          "12:45: Mrs. Abara comes back and finds only the squashed cushion. The play starts at two."
+        ],
+        "motive": "Leo never meant to break the crown: he sat on it by accident. He hid it and blamed Nina, who had been grumbling about the play, because he was terrified of getting into trouble."
+      },
+      "common_knowledge": [
+        "The school play, The Dragon's Birthday, starts at two o'clock on Wednesday. Lunch began at twelve.",
+        "Mrs. Abara runs the play. She has taught at the school for twelve years and puts on a play every year.",
+        "The golden crown is the queen's crown in the play.",
+        "The props for the play are Mrs. Abara's job, and the dragon costumes hang on the rail beside the stage in the hall.",
+        "Nina plays the queen. She is in Leo's class.",
+        "Leo paints the scenery for the play in the art room.",
+        "Sam is Nina's best friend. He is not in the play, and he spends most lunchtimes in the comic corner of the library.",
+        "Mr. Pike is the school caretaker. He mends whatever breaks, and he polishes the hall floor every Friday."
+      ],
+      "locations": {
+        "hall": {
+          "name": "The School Hall",
+          "facts": [
+            "The hall is big and echoing, and it smells of floor polish.",
+            "A stage with wooden steps stands at one end.",
+            "A props table and a rail of dragon costumes stand beside the stage."
+          ],
+          "spots": [
+            {
+              "name": "the stage steps"
+            },
+            {
+              "name": "the props table"
+            },
+            {
+              "name": "the costume rail"
+            }
+          ]
+        },
+        "art_room": {
+          "name": "The Art Room",
+          "facts": [
+            "Paint pots, brushes and glittery scraps cover every table.",
+            "Half-finished scenery leans against the walls.",
+            "The sink drips into a stained bucket."
+          ],
+          "spots": [
+            {
+              "name": "the paint shelf"
+            },
+            {
+              "name": "the drying rack"
+            },
+            {
+              "name": "behind the big paper dragon",
+              "revealed_by": "clue_pike_saw_bundle"
+            }
+          ]
+        },
+        "library": {
+          "name": "The Library",
+          "facts": [
+            "The library is hushed and smells of old paper and carpet.",
+            "Beanbags sit in a corner.",
+            "A desk by the door holds a stamp, a pencil pot and a clipboard."
+          ],
+          "spots": [
+            {
+              "name": "the sign-in sheet on the desk"
+            },
+            {
+              "name": "the comic corner"
+            }
+          ]
+        },
+        "playground": {
+          "name": "The Playground",
+          "facts": [
+            "The playground has painted hopscotch squares, a climbing frame and a row of bikes.",
+            "A ladder leans on the roof of the bike shed.",
+            "A pot of black roofing felt sits beside the ladder."
+          ],
+          "spots": [
+            {
+              "name": "behind the bike shed"
+            },
+            {
+              "name": "the climbing frame"
+            }
+          ]
+        }
+      },
+      "characters": {
+        "abara": {
+          "name": "Mrs. Abara",
+          "location": "hall",
+          "role": "witness",
+          "sex": "female",
+          "personality": "Brisk and kind, with a pencil behind her ear. Warm and encouraging with children, flustered and quick when the clock is against her, and firm when she thinks someone is being treated unfairly.",
+          "account": [
+            {
+              "at": "Wednesday 12:00",
+              "text": "Lunch begins. Mrs. Abara is in the hall getting the props ready for the play."
+            },
+            {
+              "at": "12:05",
+              "clue": "abara_nina_jumper"
+            },
+            {
+              "at": "12:10",
+              "clue": "abara_missing"
+            },
+            {
+              "at": "12:15",
+              "text": "Mrs. Abara drinks her tea in the staff room and goes over the running order for the play. From the staff room she cannot see who comes into the hall."
+            },
+            {
+              "at": "12:45",
+              "clue": "abara_nina_wish"
+            },
+            {
+              "at": "12:50",
+              "text": "Mrs. Abara starts asking everyone she meets whether they have seen the crown."
+            }
+          ],
+          "wants": {
+            "want": "To find the crown in time for the two o'clock curtain, with every child in the play brave enough to go on stage.",
+            "fear": "That the play is ruined, and that a child is blamed unfairly before it is sorted out."
+          },
+          "appearance": [
+            "Mrs. Abara is a teacher with a pencil tucked behind her ear.",
+            "She wears a long cardigan with a rolled-up script in its pocket."
+          ]
+        },
+        "leo": {
+          "name": "Leo",
+          "location": "art_room",
+          "role": "culprit",
+          "sex": "male",
+          "personality": "Cheerful, chatty and a bit of a fidget, and he loves painting scenery. Full of ideas when things are going well; when he is scared he talks too fast, changes the subject and looks at his shoes; once caught out he goes quiet and his eyes fill up.",
+          "account": [
+            {
+              "at": "Wednesday 12:00",
+              "text": "Lunch begins. Leo goes to the art room to paint the scenery for the play."
+            },
+            {
+              "at": "12:12",
+              "clue": "leo_admits_hall"
+            },
+            {
+              "at": "12:12",
+              "clue": "leo_confession"
+            },
+            {
+              "at": "12:12",
+              "clue": "react_leo_seat"
+            },
+            {
+              "at": "12:15",
+              "clue": "leo_drops_nina"
+            },
+            {
+              "at": "12:20",
+              "text": "Leo stays in the art room, painting scenery, until the end of lunch."
+            }
+          ],
+          "wants": {
+            "want": "For nobody to find out that he squashed the crown, and for the scenery to be ready by two.",
+            "fear": "Getting into terrible trouble, and being taken off the scenery, if anyone finds out he broke the crown."
+          },
+          "appearance": [
+            "Leo is a boy with messy hair and paint on his fingers.",
+            "He wears a school jumper with paint-spattered sleeves."
+          ]
+        },
+        "nina": {
+          "name": "Nina",
+          "location": "playground",
+          "role": "suspect",
+          "sex": "female",
+          "personality": "Clever and quiet, with a very good memory for lines and a very bad case of stage fright. Dry and funny with people she trusts, prickly and short when she feels cornered, and fiercely loyal to Sam.",
+          "account": [
+            {
+              "at": "Wednesday 12:00",
+              "clue": "nina_admits_practising"
+            },
+            {
+              "at": "12:05",
+              "text": "Nina hurries past the hall door with something tucked under her jumper."
+            },
+            {
+              "at": "12:10",
+              "text": "From where she is, Nina cannot see the hall or who goes in or out."
+            },
+            {
+              "at": "12:45",
+              "clue": "nina_not_me"
+            },
+            {
+              "at": "12:50",
+              "text": "Nina hears that the golden crown is missing, and that everyone is whispering that she took it."
+            }
+          ],
+          "wants": {
+            "want": "To get through her big speech without freezing, and for nobody to find out she hid to practise it.",
+            "fear": "Being laughed at for her stage fright, and being blamed for a crown she never touched."
+          },
+          "appearance": [
+            "Nina is a girl with her hair in two tight plaits.",
+            "She wears her school jumper with the sleeves pulled over her hands."
+          ]
+        },
+        "sam": {
+          "name": "Sam",
+          "location": "library",
+          "role": "witness",
+          "sex": "male",
+          "personality": "Gentle and loyal, and happiest with a comic. Easy and chatty about comics and friends; bad at lying, so when he has to fib he gets flustered and answers too fast; quick to say sorry once he is caught.",
+          "account": [
+            {
+              "at": "Wednesday 12:00",
+              "clue": "sam_retracts"
+            },
+            {
+              "at": "12:05",
+              "text": "Sam settles on a beanbag in the comic corner of the library with his space-detective comic. From the library he cannot see the hall or the art room."
+            },
+            {
+              "at": "12:50",
+              "text": "Sam hears that the golden crown is missing and that people are blaming Nina."
+            }
+          ],
+          "wants": {
+            "want": "To keep his promise to Nina, and to get back to his comic.",
+            "fear": "Getting Nina into worse trouble, and being caught out in a fib."
+          },
+          "appearance": [
+            "Sam is a boy with round glasses.",
+            "He carries a comic everywhere he goes."
+          ]
+        },
+        "pike": {
+          "name": "Mr. Pike",
+          "location": "playground",
+          "role": "witness",
+          "sex": "male",
+          "personality": "Slow, dry and observant. He answers what he is asked and no more, takes his time over it, has a dry remark for most things, and is plainly kind to a child in trouble.",
+          "account": [
+            {
+              "at": "Wednesday 12:00",
+              "clue": "pike_roof"
+            },
+            {
+              "at": "12:00",
+              "text": "From the bike-shed roof Mr. Pike cannot see inside the hall."
+            },
+            {
+              "at": "12:06",
+              "clue": "clue_pike_saw_nina"
+            },
+            {
+              "at": "12:15",
+              "clue": "clue_pike_saw_bundle"
+            },
+            {
+              "at": "12:45",
+              "text": "Mr. Pike comes down from his ladder."
+            }
+          ],
+          "wants": {
+            "want": "To finish the bike-shed roof properly, without being rushed.",
+            "fear": "That the job gets rushed and done badly."
+          },
+          "appearance": [
+            "Mr. Pike is a tall, thin man in blue overalls.",
+            "He wears a tool belt and a flat cap."
+          ]
+        }
+      },
+      "clues": {
+        "clue_gold_on_steps": {
+          "kind": "evidence",
+          "fact": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it. Someone sat down right here, on something gold that is now gone, and got gold glitter on the seat of their trousers.",
+          "source": {
+            "location": "hall",
+            "spot": "the stage steps"
+          }
+        },
+        "clue_glue_out": {
+          "kind": "evidence",
+          "fact": "The tube of super-strong glue on the paint shelf has no lid, and sticky gold glitter fingerprints are on it. Someone has been gluing something gold.",
+          "source": {
+            "location": "art_room",
+            "spot": "the paint shelf"
+          }
+        },
+        "clue_crown_behind_dragon": {
+          "kind": "evidence",
+          "fact": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend. Someone tried to mend it and hid it.",
+          "source": {
+            "location": "art_room",
+            "spot": "behind the big paper dragon"
+          }
+        },
+        "clue_signin_sheet": {
+          "kind": "evidence",
+          "fact": "The library's lunchtime sign-in sheet has one name: 'Sam, 12:05'. No second name is beside it, and Nina's name is nowhere on the page.",
+          "source": {
+            "location": "library",
+            "spot": "the sign-in sheet on the desk"
+          }
+        },
+        "clue_script_cards": {
+          "kind": "evidence",
+          "fact": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top in Nina's writing. The grass there is trampled flat, as if somebody stood on that spot for ages.",
+          "source": {
+            "location": "playground",
+            "spot": "behind the bike shed"
+          }
+        },
+        "abara_missing": {
+          "kind": "statement",
+          "fact": "Mrs. Abara says the golden crown is gone. She put it on its cushion on the stage steps at ten past twelve and went to the staff room. When she came back at a quarter to one, only the cushion was there.",
+          "source": {
+            "character": "abara"
+          },
+          "truth": true,
+          "reached": {
+            "by": "first_meeting"
+          },
+          "colour": true
+        },
+        "abara_nina_jumper": {
+          "kind": "statement",
+          "fact": "Mrs. Abara says that just after twelve, before she put the crown down, she saw Nina hurry past the hall door with something bulging under her jumper.",
+          "source": {
+            "character": "abara"
+          },
+          "truth": true,
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "abara_nina_wish": {
+          "kind": "statement",
+          "fact": "Mrs. Abara says Nina told her last week that she hoped something would happen so there would be no play. Mrs. Abara thought it was just nerves, but now she does not know what to think.",
+          "source": {
+            "character": "abara"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked"
+          },
+          "colour": true
+        },
+        "leo_alibi": {
+          "kind": "statement",
+          "fact": "Leo says he was in the art room all lunchtime, painting the dragon's wing, and never went near the hall.",
+          "source": {
+            "character": "leo"
+          },
+          "truth": false,
+          "why": "He is terrified of getting into trouble for squashing the crown.",
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "react_leo_seat": {
+          "kind": "tell",
+          "fact": "Leo keeps tugging his jumper down over the back of his trousers, where something gold sparkles.",
+          "source": {
+            "character": "leo"
+          },
+          "reached": {
+            "by": "seen",
+            "with": "leo_alibi"
+          }
+        },
+        "leo_blames_nina": {
+          "kind": "statement",
+          "fact": "Leo says it was Nina: she said she wished the play would be cancelled, and he saw her sneaking about with a bundle.",
+          "source": {
+            "character": "leo"
+          },
+          "truth": false,
+          "why": "Pointing at somebody else keeps eyes off him.",
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "leo_drops_nina": {
+          "kind": "statement",
+          "fact": "Leo says that if Nina was only practising, then maybe it was not Nina. He only thought she looked cross.",
+          "source": {
+            "character": "leo"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "clue_script_cards",
+                  "clue_pike_saw_nina"
+                ]
+              }
+            }
+          },
+          "takes_back": [
+            "leo_blames_nina"
+          ]
+        },
+        "leo_admits_hall": {
+          "kind": "statement",
+          "fact": "Leo admits he did go to the hall to fetch the gold glitter paint, and he sat on the stage steps to tie his shoe.",
+          "source": {
+            "character": "leo"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "clue_gold_on_steps"
+                ]
+              },
+              "line": {
+                "text": "They ask Leo about the gold glitter sparkling on the back of his trousers.",
+                "hinted_by": "react_leo_seat"
+              }
+            }
+          },
+          "takes_back": [
+            "leo_alibi"
+          ]
+        },
+        "leo_confession": {
+          "kind": "statement",
+          "fact": "Leo says he sat on the crown and squashed it flat. He tried to glue it straight and hid it behind the dragon, and he was too scared to tell anyone.",
+          "source": {
+            "character": "leo"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "after": [
+                "leo_drops_nina",
+                "leo_admits_hall"
+              ]
+            }
+          }
+        },
+        "nina_not_me": {
+          "kind": "statement",
+          "fact": "Nina says she did not take the crown and was not even in the hall, and that the investigator should ask Sam.",
+          "source": {
+            "character": "nina"
+          },
+          "truth": true,
+          "reached": {
+            "by": "first_meeting"
+          },
+          "colour": true
+        },
+        "react_nina_cards": {
+          "kind": "tell",
+          "fact": "Nina hides a fistful of crumpled cards behind her back and glances at the bike shed.",
+          "source": {
+            "character": "nina"
+          },
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "nina_admits_practising": {
+          "kind": "statement",
+          "fact": "Nina says she was behind the bike shed practising her big speech. She gets so nervous that she feels sick. She asked Sam to say she was with him because she did not want anyone to laugh at her.",
+          "source": {
+            "character": "nina"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "clue_script_cards"
+                ]
+              },
+              "line": {
+                "text": "They say it is fine to be nervous, or promise not to tell the others.",
+                "hinted_by": "react_nina_cards"
+              }
+            }
+          },
+          "colour": true
+        },
+        "sam_alibi_nina": {
+          "kind": "statement",
+          "fact": "Sam says Nina was in the library with him all lunchtime, reading comics, from twelve until the bell, and that she never went anywhere near the hall.",
+          "source": {
+            "character": "sam"
+          },
+          "truth": false,
+          "why": "Nina begged him to cover for her, and he is loyal.",
+          "reached": {
+            "by": "first_meeting"
+          }
+        },
+        "react_sam_comic": {
+          "kind": "tell",
+          "fact": "Sam holds his comic up so high that it hides his face, and the page never turns.",
+          "source": {
+            "character": "sam"
+          },
+          "reached": {
+            "by": "seen",
+            "with": "sam_alibi_nina"
+          },
+          "colour": true
+        },
+        "sam_retracts": {
+          "kind": "statement",
+          "fact": "Sam admits Nina was not with him: he signed in at five past twelve and was on his own all lunchtime. Nina asked him to say she was with him because she was doing something secret, and he does not know what.",
+          "source": {
+            "character": "sam"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "clue_signin_sheet"
+                ]
+              }
+            }
+          },
+          "takes_back": [
+            "sam_alibi_nina"
+          ]
+        },
+        "pike_roof": {
+          "kind": "statement",
+          "fact": "Mr. Pike says he has been up on the bike-shed roof since twelve, mending the felt, right across from the art room windows.",
+          "source": {
+            "character": "pike"
+          },
+          "truth": true,
+          "reached": {
+            "by": "first_meeting"
+          },
+          "colour": true
+        },
+        "clue_pike_saw_bundle": {
+          "kind": "statement",
+          "fact": "Mr. Pike says that at about a quarter past twelve he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon, and he looked very guilty.",
+          "source": {
+            "character": "pike"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked"
+          }
+        },
+        "clue_pike_saw_nina": {
+          "kind": "statement",
+          "fact": "Mr. Pike says that from a few minutes past twelve until a quarter to one, Nina was beside the bike shed, whispering to herself. He could see her the whole time, and she never went near the hall.",
+          "source": {
+            "character": "pike"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked"
+          }
+        }
+      },
+      "conclusions": {
+        "nina_alibi_early": {
+          "text": "Nina was in the library with Sam all lunchtime, so she cannot have taken the crown.",
+          "rule": {
+            "all": [
+              "sam_alibi_nina"
+            ]
+          },
+          "clears": "nina"
+        },
+        "nina_cleared": {
+          "text": "Nina is cleared: she was behind the bike shed practising, in Mr. Pike's sight, the whole time the crown was being squashed.",
+          "rule": {
+            "all": [
+              "clue_pike_saw_nina",
+              "clue_script_cards"
+            ]
+          },
+          "clears": "nina"
+        },
+        "bundle_explained": {
+          "text": "The bundle under Nina's jumper was her script cards, and her wish for no play was stage fright.",
+          "rule": {
+            "all": [
+              "abara_nina_jumper",
+              "clue_script_cards"
+            ]
+          },
+          "resolves": "red herring: Nina's bundle and her wish"
+        },
+        "culprit_leo": {
+          "text": "Leo squashed the crown by accident and hid it, then pointed at Nina.",
+          "rule": {
+            "any": [
+              {
+                "all": [
+                  "clue_crown_behind_dragon",
+                  "clue_pike_saw_bundle"
+                ]
+              },
+              {
+                "all": [
+                  "clue_gold_on_steps",
+                  "react_leo_seat",
+                  "clue_glue_out",
+                  "nina_cleared"
+                ]
+              },
+              {
+                "all": [
+                  "leo_confession"
+                ]
+              }
+            ]
+          },
+          "culprit": "leo"
+        },
+        "how": {
+          "text": "The crown was squashed when Leo sat on it by mistake; nobody meant to break it.",
+          "rule": {
+            "all": [
+              "leo_confession"
+            ]
+          }
+        }
+      }
+    },
+    "metadata": {
+      "title": "The Squashed Dragon Crown",
+      "time_budget": 20
+    },
+    "narrative": {
+      "premise": "The golden crown for today's school play, The Dragon's Birthday, has gone missing from the hall. Mrs. Abara left the crown on its cushion on the stage steps at ten past twelve. At a quarter to one the cushion was empty. The play starts at two. Nina plays the queen, and she was heard wishing the play would be cancelled. Everyone is now whispering about Nina.",
+      "starting_knowledge": {
+        "mystery_summary": "The golden crown for today's school play, The Dragon's Birthday, has gone missing from the hall."
+      }
+    },
+    "world": {
+      "starting_location_id": "hall",
+      "locations": [
+        {
+          "id": "hall",
+          "name": "The School Hall",
+          "description": "The hall is big and echoing, and it smells of floor polish. A stage with wooden steps stands at one end. A props table and a rail of dragon costumes stand beside the stage.",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "the-stage-steps",
+              "name": "the stage steps",
+              "hint": "the stage steps",
+              "clues": [
+                {
+                  "id": "clue_gold_on_steps",
+                  "text": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it. Someone sat down right here, on something gold that is now gone, and got gold glitter on the seat of their trousers."
+                }
+              ]
+            },
+            {
+              "id": "the-props-table",
+              "name": "the props table",
+              "hint": "the props table",
+              "clues": []
+            },
+            {
+              "id": "the-costume-rail",
+              "name": "the costume rail",
+              "hint": "the costume rail",
+              "clues": []
+            }
+          ]
+        },
+        {
+          "id": "art_room",
+          "name": "The Art Room",
+          "description": "Paint pots, brushes and glittery scraps cover every table. Half-finished scenery leans against the walls. The sink drips into a stained bucket.",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "the-paint-shelf",
+              "name": "the paint shelf",
+              "hint": "the paint shelf",
+              "clues": [
+                {
+                  "id": "clue_glue_out",
+                  "text": "The tube of super-strong glue on the paint shelf has no lid, and sticky gold glitter fingerprints are on it. Someone has been gluing something gold."
+                }
+              ]
+            },
+            {
+              "id": "the-drying-rack",
+              "name": "the drying rack",
+              "hint": "the drying rack",
+              "clues": []
+            },
+            {
+              "id": "behind-the-big-paper-dragon",
+              "name": "behind the big paper dragon",
+              "hint": "behind the big paper dragon",
+              "clues": [
+                {
+                  "id": "clue_crown_behind_dragon",
+                  "text": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend. Someone tried to mend it and hid it.",
+                  "requires": {
+                    "kind": "pointer",
+                    "clue_ids": [
+                      "clue_pike_saw_bundle"
+                    ],
+                    "rationale": "A hidden spot shows once its pointer is held."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "library",
+          "name": "The Library",
+          "description": "The library is hushed and smells of old paper and carpet. Beanbags sit in a corner. A desk by the door holds a stamp, a pencil pot and a clipboard.",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "the-sign-in-sheet-on-the-desk",
+              "name": "the sign-in sheet on the desk",
+              "hint": "the sign-in sheet on the desk",
+              "clues": [
+                {
+                  "id": "clue_signin_sheet",
+                  "text": "The library's lunchtime sign-in sheet has one name: 'Sam, 12:05'. No second name is beside it, and Nina's name is nowhere on the page."
+                }
+              ]
+            },
+            {
+              "id": "the-comic-corner",
+              "name": "the comic corner",
+              "hint": "the comic corner",
+              "clues": []
+            }
+          ]
+        },
+        {
+          "id": "playground",
+          "name": "The Playground",
+          "description": "The playground has painted hopscotch squares, a climbing frame and a row of bikes. A ladder leans on the roof of the bike shed. A pot of black roofing felt sits beside the ladder.",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "behind-the-bike-shed",
+              "name": "behind the bike shed",
+              "hint": "behind the bike shed",
+              "clues": [
+                {
+                  "id": "clue_script_cards",
+                  "text": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top in Nina's writing. The grass there is trampled flat, as if somebody stood on that spot for ages."
+                }
+              ]
+            },
+            {
+              "id": "the-climbing-frame",
+              "name": "the climbing frame",
+              "hint": "the climbing frame",
+              "clues": []
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "abara",
+          "first_name": "Mrs. Abara",
+          "location_id": "hall",
+          "sex": "female",
+          "appearance": "Mrs. Abara is a teacher with a pencil tucked behind her ear. She wears a long cardigan with a rolled-up script in its pocket.",
+          "personality": "Brisk and kind, with a pencil behind her ear. Warm and encouraging with children, flustered and quick when the clock is against her, and firm when she thinks someone is being treated unfairly.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "abara_missing",
+              "text": "Mrs. Abara says the golden crown is gone. She put it on its cushion on the stage steps at ten past twelve and went to the staff room. When she came back at a quarter to one, only the cushion was there."
+            },
+            {
+              "id": "abara_nina_jumper",
+              "text": "Mrs. Abara says that just after twelve, before she put the crown down, she saw Nina hurry past the hall door with something bulging under her jumper."
+            },
+            {
+              "id": "abara_nina_wish",
+              "text": "Mrs. Abara says Nina told her last week that she hoped something would happen so there would be no play. Mrs. Abara thought it was just nerves, but now she does not know what to think."
+            }
+          ]
+        },
+        {
+          "id": "leo",
+          "first_name": "Leo",
+          "location_id": "art_room",
+          "sex": "male",
+          "appearance": "Leo is a boy with messy hair and paint on his fingers. He wears a school jumper with paint-spattered sleeves.",
+          "personality": "Cheerful, chatty and a bit of a fidget, and he loves painting scenery. Full of ideas when things are going well; when he is scared he talks too fast, changes the subject and looks at his shoes; once caught out he goes quiet and his eyes fill up.",
+          "is_culprit": true,
+          "clues": [
+            {
+              "id": "leo_alibi",
+              "text": "Leo says he was in the art room all lunchtime, painting the dragon's wing, and never went near the hall."
+            },
+            {
+              "id": "react_leo_seat",
+              "text": "Leo keeps tugging his jumper down over the back of his trousers, where something gold sparkles."
+            },
+            {
+              "id": "leo_blames_nina",
+              "text": "Leo says it was Nina: she said she wished the play would be cancelled, and he saw her sneaking about with a bundle."
+            },
+            {
+              "id": "leo_drops_nina",
+              "text": "Leo says that if Nina was only practising, then maybe it was not Nina. He only thought she looked cross."
+            },
+            {
+              "id": "leo_admits_hall",
+              "text": "Leo admits he did go to the hall to fetch the gold glitter paint, and he sat on the stage steps to tie his shoe."
+            },
+            {
+              "id": "leo_confession",
+              "text": "Leo says he sat on the crown and squashed it flat. He tried to glue it straight and hid it behind the dragon, and he was too scared to tell anyone."
+            }
+          ]
+        },
+        {
+          "id": "nina",
+          "first_name": "Nina",
+          "location_id": "playground",
+          "sex": "female",
+          "appearance": "Nina is a girl with her hair in two tight plaits. She wears her school jumper with the sleeves pulled over her hands.",
+          "personality": "Clever and quiet, with a very good memory for lines and a very bad case of stage fright. Dry and funny with people she trusts, prickly and short when she feels cornered, and fiercely loyal to Sam.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "nina_not_me",
+              "text": "Nina says she did not take the crown and was not even in the hall, and that the investigator should ask Sam."
+            },
+            {
+              "id": "react_nina_cards",
+              "text": "Nina hides a fistful of crumpled cards behind her back and glances at the bike shed."
+            },
+            {
+              "id": "nina_admits_practising",
+              "text": "Nina says she was behind the bike shed practising her big speech. She gets so nervous that she feels sick. She asked Sam to say she was with him because she did not want anyone to laugh at her."
+            }
+          ]
+        },
+        {
+          "id": "sam",
+          "first_name": "Sam",
+          "location_id": "library",
+          "sex": "male",
+          "appearance": "Sam is a boy with round glasses. He carries a comic everywhere he goes.",
+          "personality": "Gentle and loyal, and happiest with a comic. Easy and chatty about comics and friends; bad at lying, so when he has to fib he gets flustered and answers too fast; quick to say sorry once he is caught.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "sam_alibi_nina",
+              "text": "Sam says Nina was in the library with him all lunchtime, reading comics, from twelve until the bell, and that she never went anywhere near the hall."
+            },
+            {
+              "id": "react_sam_comic",
+              "text": "Sam holds his comic up so high that it hides his face, and the page never turns."
+            },
+            {
+              "id": "sam_retracts",
+              "text": "Sam admits Nina was not with him: he signed in at five past twelve and was on his own all lunchtime. Nina asked him to say she was with him because she was doing something secret, and he does not know what."
+            }
+          ]
+        },
+        {
+          "id": "pike",
+          "first_name": "Mr. Pike",
+          "location_id": "playground",
+          "sex": "male",
+          "appearance": "Mr. Pike is a tall, thin man in blue overalls. He wears a tool belt and a flat cap.",
+          "personality": "Slow, dry and observant. He answers what he is asked and no more, takes his time over it, has a dry remark for most things, and is plainly kind to a child in trouble.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "pike_roof",
+              "text": "Mr. Pike says he has been up on the bike-shed roof since twelve, mending the felt, right across from the art room windows."
+            },
+            {
+              "id": "clue_pike_saw_bundle",
+              "text": "Mr. Pike says that at about a quarter past twelve he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon, and he looked very guilty."
+            },
+            {
+              "id": "clue_pike_saw_nina",
+              "text": "Mr. Pike says that from a few minutes past twelve until a quarter to one, Nina was beside the bike shed, whispering to herself. He could see her the whole time, and she never went near the hall."
+            }
+          ]
+        }
+      ]
+    },
+    "ground_truth": {
+      "what_happened": "Wednesday 12:00: lunch begins. Nina, sick with nerves about her big speech, heads for the bike shed in the playground to practise it alone. She asks her friend Sam to say she spent lunch with him in the library, so nobody finds out and laughs. Sam signs in at the library at 12:05, alone.\n12:00 to 12:45: Mr. Pike is up a ladder on the bike-shed roof, mending the felt. From there he can see the art room windows across the way, and from about 12:06 Nina beside the shed, the whole time.\n12:05: Mrs. Abara, still in the hall, sees Nina hurry past the hall door towards the playground with a bundle of script cards stuffed under her jumper. Nina reaches the bike shed a minute later.\n12:10: Mrs. Abara sets the golden crown on its cushion on the stage steps and goes to the staff room for tea.\n12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown flat, smearing gold glitter over the step and the seat of his trousers. He panics.\n12:15: Leo wraps the bent crown in his painting apron, hurries to the art room and wedges it behind the big paper dragon. He tries to glue the bend flat, and leaves the glue tube without its lid. Mr. Pike sees him through the window. Leo decides to say nothing and to point at Nina, who has been grumbling about the play.\n12:45: Mrs. Abara comes back and finds only the squashed cushion. The play starts at two.",
+      "why_it_happened": "Leo never meant to break the crown: he sat on it by accident. He hid it and blamed Nina, who had been grumbling about the play, because he was terrified of getting into trouble.",
+      "timeline": [
+        "Wednesday 12:00: lunch begins. Nina, sick with nerves about her big speech, heads for the bike shed in the playground to practise it alone. She asks her friend Sam to say she spent lunch with him in the library, so nobody finds out and laughs. Sam signs in at the library at 12:05, alone.",
+        "12:00 to 12:45: Mr. Pike is up a ladder on the bike-shed roof, mending the felt. From there he can see the art room windows across the way, and from about 12:06 Nina beside the shed, the whole time.",
+        "12:05: Mrs. Abara, still in the hall, sees Nina hurry past the hall door towards the playground with a bundle of script cards stuffed under her jumper. Nina reaches the bike shed a minute later.",
+        "12:10: Mrs. Abara sets the golden crown on its cushion on the stage steps and goes to the staff room for tea.",
+        "12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown flat, smearing gold glitter over the step and the seat of his trousers. He panics.",
+        "12:15: Leo wraps the bent crown in his painting apron, hurries to the art room and wedges it behind the big paper dragon. He tries to glue the bend flat, and leaves the glue tube without its lid. Mr. Pike sees him through the window. Leo decides to say nothing and to point at Nina, who has been grumbling about the play.",
+        "12:45: Mrs. Abara comes back and finds only the squashed cushion. The play starts at two."
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "4f5d225d-13d7-45e4-9522-469ff180b8d1",
+      "sequence": 1,
+      "event_type": "start",
+      "actor": "system",
+      "payload": {
+        "case_format": "clue-graph/3",
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "blueprint_image_id": null,
+        "starting_knowledge": {
+          "mystery_summary": "The golden crown for today's school play, The Dragon's Birthday, has gone missing from the hall."
+        },
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 1,
+          "event_type": "start",
+          "part_count": 2,
+          "action": "start",
+          "event_category": "start",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 0,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You step into the school hall. It smells of fresh paint and glitter. Paper dragons hang above the stage.\n\nBut something is wrong. The golden crown has gone missing! It was made for today's school play, The Dragon's Birthday.\n\nMrs. Abara wrings her hands. \"I left the crown on its cushion at ten past twelve. I put it on the stage steps myself.\"\n\nShe points to a red velvet cushion. \"At a quarter to one, I came back. The cushion was empty!\"\n\nThe play starts at two.\n\nNina plays the queen. She was heard wishing the play would be cancelled. Now everyone is whispering about Nina.\n\nWhere will you start, investigator?\n\nTip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge asks how it was done, and it is free. Type \"help\" to see what else you can do.",
+      "narration_parts": [
+        {
+          "text": "You step into the school hall. It smells of fresh paint and glitter. Paper dragons hang above the stage.\n\nBut something is wrong. The golden crown has gone missing! It was made for today's school play, The Dragon's Birthday.\n\nMrs. Abara wrings her hands. \"I left the crown on its cushion at ten past twelve. I put it on the stage steps myself.\"\n\nShe points to a red velvet cushion. \"At a quarter to one, I came back. The cushion was empty!\"\n\nThe play starts at two.\n\nNina plays the queen. She was heard wishing the play would be cancelled. Now everyone is whispering about Nina.\n\nWhere will you start, investigator?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge asks how it was done, and it is free. Type \"help\" to see what else you can do.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:53:15.896Z",
+      "request_id": "e252a585-dbd7-4421-8bb2-d803fd529fce"
+    },
+    {
+      "id": "54f6b4a5-2aea-458d-9aae-f89fe44640f2",
+      "sequence": 2,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "role": "enter",
+        "destination": "hall",
+        "location_id": "hall",
+        "location_name": "The School Hall",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 2,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "enter",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 0,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You push open the big doors and step into the School Hall. It is huge! Your footsteps echo all around you. The air smells of shiny floor polish.\n\nAt the far end stands a stage. Wooden steps lead up to it. You could look at the stage steps.\n\nBeside the stage is a props table. Next to it hangs a costume rail full of green dragon costumes. Their scaly tails dangle down. The props table and the costume rail are both worth a closer look.\n\nA teacher is here. It is Mrs. Abara. A pencil is tucked behind her ear. She wears a long cardigan. A rolled-up script pokes out of its pocket.\n\nShe looks up and gives you a quick, kind smile.\n\n\"Oh, hello there!\" she says, tapping her script. \"Come in, come in.\"",
+      "narration_parts": [
+        {
+          "text": "You push open the big doors and step into the School Hall. It is huge! Your footsteps echo all around you. The air smells of shiny floor polish.\n\nAt the far end stands a stage. Wooden steps lead up to it. You could look at the stage steps.\n\nBeside the stage is a props table. Next to it hangs a costume rail full of green dragon costumes. Their scaly tails dangle down. The props table and the costume rail are both worth a closer look.\n\nA teacher is here. It is Mrs. Abara. A pencil is tucked behind her ear. She wears a long cardigan. A rolled-up script pokes out of its pocket.\n\nShe looks up and gives you a quick, kind smile.\n\n\"Oh, hello there!\" she says, tapping her script. \"Come in, come in.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:53:19.693Z",
+      "request_id": "549f237d-5109-4ddf-9d40-5e8e3b28d543"
+    },
+    {
+      "id": "e182a5ae-9fd0-48f1-94b9-8ed64e490a48",
+      "sequence": 3,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "hall",
+        "location_name": "The School Hall",
+        "search_query": "stage steps",
+        "revealed_clue_id": "clue_gold_on_steps",
+        "revealed_clue_text": "Stage steps: gold glitter on the middle step. The velvet cushion there has a bottom-shaped dent. Someone sat on something gold, now gone, and got gold glitter on their trouser seat.",
+        "revealed_clue_ids": [
+          "clue_gold_on_steps"
+        ],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the stage steps",
+          "notebook": {
+            "clue_gold_on_steps": "Stage steps: gold glitter on the middle step. The velvet cushion there has a bottom-shaped dent. Someone sat on something gold, now gone, and got gold glitter on their trouser seat."
+          }
+        },
+        "lore": [
+          {
+            "about": {
+              "location": "hall"
+            },
+            "fact": "The wooden stage steps creak when you kneel on them."
+          }
+        ],
+        "input": "search stage steps",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 3,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 1,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You kneel down by the stage steps. The wood creaks under your knees. Something sparkles! There is gold glitter smeared across the middle step. A velvet cushion lies on that step too. It has a big dent in it, the shape of a bottom! Someone sat right here, on something gold. Now the gold thing is gone. And that someone got gold glitter on the seat of their trousers!",
+      "narration_parts": [
+        {
+          "text": "You kneel down by the stage steps. The wood creaks under your knees. Something sparkles! There is gold glitter smeared across the middle step. A velvet cushion lies on that step too. It has a big dent in it, the shape of a bottom! Someone sat right here, on something gold. Now the gold thing is gone. And that someone got gold glitter on the seat of their trousers!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:53:25.577Z",
+      "request_id": "160d5240-8439-48c8-9dde-4942268ecfc2"
+    },
+    {
+      "id": "ff82fb44-98ad-46a5-bea9-980378131d1f",
+      "sequence": 4,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "abara",
+        "character_name": "Mrs. Abara",
+        "location_id": "hall",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [
+          "abara_missing",
+          "abara_nina_jumper"
+        ],
+        "clue_graph": {
+          "type": "talk",
+          "character": "abara",
+          "notebook": {
+            "abara_missing": "Mrs. Abara says she put the golden crown on its cushion on the stage steps at ten past twelve. Then she went to the staff room. At a quarter to one, only the cushion was there.",
+            "abara_nina_jumper": "Mrs. Abara says that just after twelve, before she put the crown down, Nina hurried past the hall door with something bulging under her jumper."
+          }
+        },
+        "input": "talk to Mrs. Abara",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 4,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 2,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Abara stands by the stage steps in the hall. A pencil is tucked behind her ear. She wears a long cardigan with a rolled-up script in its pocket.\n\n\"Oh, a detective! Thank goodness,\" she says, clapping her hands once. \"The golden crown is gone! I put it on its cushion on the stage steps at ten past twelve. Then I went to the staff room. I came back at a quarter to one. Only the cushion was there!\"\n\nShe pulls the pencil from her ear and taps her chin.\n\n\"There's something else. Just after twelve, I saw Nina. That was before I put the crown down. She hurried past the hall door. Something was bulging under her jumper.\"",
+      "narration_parts": [
+        {
+          "text": "Mrs. Abara stands by the stage steps in the hall. A pencil is tucked behind her ear. She wears a long cardigan with a rolled-up script in its pocket.\n\n\"Oh, a detective! Thank goodness,\" she says, clapping her hands once. \"The golden crown is gone! I put it on its cushion on the stage steps at ten past twelve. Then I went to the staff room. I came back at a quarter to one. Only the cushion was there!\"\n\nShe pulls the pencil from her ear and taps her chin.\n\n\"There's something else. Just after twelve, I saw Nina. That was before I put the crown down. She hurried past the hall door. Something was bulging under her jumper.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:53:34.234Z",
+      "request_id": "b698a9cc-734a-4fb3-8eff-0017df09bfc1"
+    },
+    {
+      "id": "6d6eef35-5b30-48fb-acde-eb7beeb66a7d",
+      "sequence": 5,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "abara",
+        "character_name": "Mrs. Abara",
+        "location_id": "hall",
+        "player_input": "Did you see anyone else near the hall between ten past twelve and a quarter to one? And has anyone got gold glitter on their trousers?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:mrs-abara",
+          "label": "Mrs. Abara"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "abara",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "Did you see anyone else near the hall between ten past twelve and a quarter to one? And has anyone got gold glitter on their trousers?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 5,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 2,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Abara shakes her head. The script in her cardigan pocket rustles.\n\n\"I'm sorry, no. I was in the staff room with my tea. I went over the running order for the play. You can't see the hall door from there. So I couldn't see who came in.\"\n\nShe looks down at her own skirt and gives a small laugh.\n\n\"Gold glitter on trousers? Goodness. I haven't been looking at anyone's trousers. I've been too busy worrying about my crown!\"\n\nShe tucks the pencil back behind her ear. \"Glitter, though. That's a clever thing to look for.\"",
+      "narration_parts": [
+        {
+          "text": "Mrs. Abara shakes her head. The script in her cardigan pocket rustles.\n\n\"I'm sorry, no. I was in the staff room with my tea. I went over the running order for the play. You can't see the hall door from there. So I couldn't see who came in.\"\n\nShe looks down at her own skirt and gives a small laugh.\n\n\"Gold glitter on trousers? Goodness. I haven't been looking at anyone's trousers. I've been too busy worrying about my crown!\"\n\nShe tucks the pencil back behind her ear. \"Glitter, though. That's a clever thing to look for.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-abara",
+            "label": "Mrs. Abara"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:53:43.038Z",
+      "request_id": "8c555de8-a190-4c30-b1b1-c21d04e19f44"
+    },
+    {
+      "id": "609eacaf-9ed4-4d55-9d7e-fce219102787",
+      "sequence": 6,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "abara",
+        "character_name": "Mrs. Abara",
+        "location_id": "hall",
+        "player_input": "What do you think Nina had under her jumper? And who knew the crown would be left on the stage steps?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:mrs-abara",
+          "label": "Mrs. Abara"
+        },
+        "revealed_clue_ids": [
+          "abara_nina_wish"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "abara",
+          "opened": [],
+          "asked": [
+            "abara_nina_wish"
+          ],
+          "seen": [],
+          "notebook": {
+            "abara_nina_wish": "Mrs. Abara says Nina told her last week she hoped something would happen so there'd be no play. Mrs. Abara thought it was nerves, but now she isn't sure."
+          }
+        },
+        "input": "What do you think Nina had under her jumper? And who knew the crown would be left on the stage steps?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 6,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 2,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Abara stops. She pulls her cardigan tight around her.\n\n\"Under her jumper? I really don't know. I only saw a bulge.\"\n\nShe lowers her voice.\n\n\"But last week, Nina told me something. She said she hoped something would happen. Then there would be no play. I thought it was just nerves. Lots of children feel wobbly before a show. Now I don't know what to think.\"\n\nShe shakes her head firmly. \"Still, Nina is a kind girl. Nobody should blame her without being sure.\"\n\nShe frowns at the empty cushion. \"Who knew the crown would be on the steps? That's a good question. I hadn't even thought about it.\"",
+      "narration_parts": [
+        {
+          "text": "Mrs. Abara stops. She pulls her cardigan tight around her.\n\n\"Under her jumper? I really don't know. I only saw a bulge.\"\n\nShe lowers her voice.\n\n\"But last week, Nina told me something. She said she hoped something would happen. Then there would be no play. I thought it was just nerves. Lots of children feel wobbly before a show. Now I don't know what to think.\"\n\nShe shakes her head firmly. \"Still, Nina is a kind girl. Nobody should blame her without being sure.\"\n\nShe frowns at the empty cushion. \"Who knew the crown would be on the steps? That's a good question. I hadn't even thought about it.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mrs-abara",
+            "label": "Mrs. Abara"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:53:54.552Z",
+      "request_id": "d4a381d2-b11b-47c8-bc4c-4a5f48546153"
+    },
+    {
+      "id": "370ecd52-986e-4075-99ee-2e7fed847100",
+      "sequence": 7,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "abara",
+        "character_name": "Mrs. Abara",
+        "location_id": "hall",
+        "location_name": "The School Hall",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 7,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 2,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mrs. Abara smiles and pats the script in her pocket.\n\n\"Thank you, detective. I know you'll find my crown. Good luck!\"\n\nYou stand in the quiet hall. It smells of floor polish. You're ready to look around.",
+      "narration_parts": [
+        {
+          "text": "Mrs. Abara smiles and pats the script in her pocket.\n\n\"Thank you, detective. I know you'll find my crown. Good luck!\"\n\nYou stand in the quiet hall. It smells of floor polish. You're ready to look around.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:53:59.521Z",
+      "request_id": "18e386e3-21a5-43a1-bb4f-759f07ecfc11"
+    },
+    {
+      "id": "84826735-f2fe-493e-a5c3-6681bb3b9a81",
+      "sequence": 8,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "hall",
+        "location_name": "The School Hall",
+        "search_query": "props table",
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the props table"
+        },
+        "lore": [
+          {
+            "about": {
+              "location": "hall"
+            },
+            "fact": "The props table holds wooden swords and paper shields in neat rows."
+          }
+        ],
+        "input": "search props table",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 8,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 3,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You walk over to the props table. Wooden swords and paper shields lie in neat rows. You peek under each one. Nothing here helps solve the mystery.",
+      "narration_parts": [
+        {
+          "text": "You walk over to the props table. Wooden swords and paper shields lie in neat rows. You peek under each one. Nothing here helps solve the mystery.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:54:05.302Z",
+      "request_id": "0756a5f7-13d9-4b07-a8df-fd0ce437bd91"
+    },
+    {
+      "id": "52944747-dbd5-408c-a884-4cec1aec8799",
+      "sequence": 9,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "hall",
+        "location_name": "The School Hall",
+        "search_query": "costume rail",
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the costume rail"
+        },
+        "lore": [
+          {
+            "about": {
+              "location": "hall"
+            },
+            "fact": "The green dragon costumes on the costume rail swish when pushed apart, and their scaly tails tickle your hands."
+          }
+        ],
+        "input": "search costume rail",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 9,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 4,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You go over to the costume rail. The green dragon costumes swish as you push them apart. Their scaly tails tickle your hands. You check each one. Nothing here helps solve the mystery.",
+      "narration_parts": [
+        {
+          "text": "You go over to the costume rail. The green dragon costumes swish as you push them apart. Their scaly tails tickle your hands. You check each one. Nothing here helps solve the mystery.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:54:11.177Z",
+      "request_id": "70434db3-5d87-4b50-94b0-3214807ef947"
+    },
+    {
+      "id": "02b895ab-3fc4-46fd-8689-81f59ac505f0",
+      "sequence": 10,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "destination": "art_room",
+        "location_id": "art_room",
+        "location_name": "The Art Room",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "move",
+          "location": "art_room"
+        },
+        "input": "go to The Art Room",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 10,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "move",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 5,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You push open the door to The Art Room. It smells of paint and glue.\n\nPaint pots, brushes and glittery scraps cover every table. Half-finished scenery leans against the walls. Drip, drip, drip. The sink drips into a stained bucket.\n\nAlong one wall stands the paint shelf, full of bright pots. Near the window is the drying rack, with its rows of thin wire shelves.\n\nA boy with messy hair looks up. It is Leo. There is paint on his fingers. His school jumper has paint-spattered sleeves.\n\nHe taps his brush on the table and grins. \"Oh, hello! Come in. Mind the bucket!\"",
+      "narration_parts": [
+        {
+          "text": "You push open the door to The Art Room. It smells of paint and glue.\n\nPaint pots, brushes and glittery scraps cover every table. Half-finished scenery leans against the walls. Drip, drip, drip. The sink drips into a stained bucket.\n\nAlong one wall stands the paint shelf, full of bright pots. Near the window is the drying rack, with its rows of thin wire shelves.\n\nA boy with messy hair looks up. It is Leo. There is paint on his fingers. His school jumper has paint-spattered sleeves.\n\nHe taps his brush on the table and grins. \"Oh, hello! Come in. Mind the bucket!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:54:17.371Z",
+      "request_id": "fd156e9e-91d6-4077-8416-7a299d004fd4"
+    },
+    {
+      "id": "1dde417c-a9db-4cb5-9f06-91648161353c",
+      "sequence": 11,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "art_room",
+        "location_name": "The Art Room",
+        "search_query": "drying rack",
+        "revealed_clue_id": null,
+        "revealed_clue_text": null,
+        "revealed_clue_ids": [],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the drying rack"
+        },
+        "lore": [
+          {
+            "about": {
+              "location": "art_room"
+            },
+            "fact": "A few wet, shiny paintings sit drying on the wire shelves of the drying rack."
+          }
+        ],
+        "input": "search drying rack",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 11,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 6,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You peek along the thin wire shelves of the drying rack. A few paintings sit there, still wet and shiny. Nothing here helps with the mystery.",
+      "narration_parts": [
+        {
+          "text": "You peek along the thin wire shelves of the drying rack. A few paintings sit there, still wet and shiny. Nothing here helps with the mystery.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:54:22.416Z",
+      "request_id": "36a55aea-d529-467b-b137-cf7f328bb5b4"
+    },
+    {
+      "id": "8eed6385-42a8-4386-8aca-31389969656f",
+      "sequence": 12,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "art_room",
+        "location_name": "The Art Room",
+        "search_query": "paint shelf",
+        "revealed_clue_id": "clue_glue_out",
+        "revealed_clue_text": "Super-strong glue tube on the Art Room paint shelf: no lid, sticky gold glitter fingerprints. Someone glued something gold.",
+        "revealed_clue_ids": [
+          "clue_glue_out"
+        ],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the paint shelf",
+          "notebook": {
+            "clue_glue_out": "Super-strong glue tube on the Art Room paint shelf: no lid, sticky gold glitter fingerprints. Someone glued something gold."
+          }
+        },
+        "input": "search paint shelf",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 12,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 7,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You run your eyes along the paint shelf. The bright pots are lined up in rows. Then something catches your eye.\n\nIt is a tube of super-strong glue. Its lid is missing! Sticky gold glitter fingerprints cover the tube.\n\nSomeone has been gluing something gold.\n\nLeo peeks over. \"Ooh, sparkly,\" he says, wiggling his painty fingers.",
+      "narration_parts": [
+        {
+          "text": "You run your eyes along the paint shelf. The bright pots are lined up in rows. Then something catches your eye.\n\nIt is a tube of super-strong glue. Its lid is missing! Sticky gold glitter fingerprints cover the tube.\n\nSomeone has been gluing something gold.\n\nLeo peeks over. \"Ooh, sparkly,\" he says, wiggling his painty fingers.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:54:28.035Z",
+      "request_id": "7161ab2d-fed5-44ce-bd87-811585327eff"
+    },
+    {
+      "id": "893b011f-e90e-4f23-a5a3-c9d8fb753f18",
+      "sequence": 13,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "leo",
+        "character_name": "Leo",
+        "location_id": "art_room",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [
+          "leo_alibi",
+          "react_leo_seat",
+          "leo_blames_nina"
+        ],
+        "clue_graph": {
+          "type": "talk",
+          "character": "leo",
+          "notebook": {
+            "leo_alibi": "Leo says he was in the art room all lunchtime, painting the dragon's wing, and never went near the hall.",
+            "react_leo_seat": "Leo keeps tugging his jumper down over the back of his trousers, where something gold sparkles.",
+            "leo_blames_nina": "Leo says it was Nina. He says she wished the play would be cancelled, and he saw her sneaking about with a bundle."
+          }
+        },
+        "lore": [
+          {
+            "about": {
+              "character": "leo"
+            },
+            "fact": "Leo holds a paintbrush and wiggles it while he talks."
+          }
+        ],
+        "input": "talk to Leo",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 13,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Leo stands by the drying rack. He is a boy with messy hair. There is paint on his fingers. His school jumper has paint splashes all over the sleeves.\n\n\"Hi! I'm Leo. I paint the scenery,\" he says. He grins and wiggles his brush. \"I was in here all lunchtime. I was painting the dragon's wing. I never went near the hall. Not once!\"\n\nHe tugs his jumper down over the back of his trousers. Something gold sparkles there. He tugs it again.\n\n\"I bet it was Nina,\" he whispers. \"She said she wished the play would be cancelled. And I saw her sneaking about with a bundle!\"",
+      "narration_parts": [
+        {
+          "text": "Leo stands by the drying rack. He is a boy with messy hair. There is paint on his fingers. His school jumper has paint splashes all over the sleeves.\n\n\"Hi! I'm Leo. I paint the scenery,\" he says. He grins and wiggles his brush. \"I was in here all lunchtime. I was painting the dragon's wing. I never went near the hall. Not once!\"\n\nHe tugs his jumper down over the back of his trousers. Something gold sparkles there. He tugs it again.\n\n\"I bet it was Nina,\" he whispers. \"She said she wished the play would be cancelled. And I saw her sneaking about with a bundle!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:54:36.475Z",
+      "request_id": "c9514f68-0131-4217-b291-be788a3394b8"
+    },
+    {
+      "id": "d7d47682-8776-479b-974f-e244deacb3e3",
+      "sequence": 14,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "leo",
+        "character_name": "Leo",
+        "location_id": "art_room",
+        "player_input": "Leo, why do you keep pulling your jumper down? There is gold glitter on the back of your trousers, just like the glitter on the stage step where someone sat on the crown. Can you show me?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:leo",
+          "label": "Leo"
+        },
+        "revealed_clue_ids": [
+          "leo_admits_hall"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "leo",
+          "opened": [
+            "leo_admits_hall"
+          ],
+          "asked": [],
+          "seen": [],
+          "cited": {
+            "leo_admits_hall": [
+              "clue_gold_on_steps"
+            ]
+          },
+          "notebook": {
+            "leo_admits_hall": "Leo admits he went to the hall to fetch the gold glitter paint, and sat on the stage steps to tie his shoe."
+          }
+        },
+        "input": "Leo, why do you keep pulling your jumper down? There is gold glitter on the back of your trousers, just like the glitter on the stage step where someone sat on the crown. Can you show me?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 14,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Leo stops wiggling his brush. He looks down at his shoes. Then he turns round, very slowly. Gold glitter twinkles on the seat of his trousers.\n\n\"Okay, okay,\" he says, all in a rush. \"I did go to the hall. I fetched the gold glitter paint. And I sat on the stage steps to tie my shoe. That's all! So I wasn't in here all lunchtime. Not really.\"\n\nHe puts his brush down. His ears go pink.\n\n\"Can we talk about the dragon now?\" he asks in a small voice.",
+      "narration_parts": [
+        {
+          "text": "Leo stops wiggling his brush. He looks down at his shoes. Then he turns round, very slowly. Gold glitter twinkles on the seat of his trousers.\n\n\"Okay, okay,\" he says, all in a rush. \"I did go to the hall. I fetched the gold glitter paint. And I sat on the stage steps to tie my shoe. That's all! So I wasn't in here all lunchtime. Not really.\"\n\nHe puts his brush down. His ears go pink.\n\n\"Can we talk about the dragon now?\" he asks in a small voice.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:leo",
+            "label": "Leo"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:54:45.463Z",
+      "request_id": "d39d7dee-d827-4c5c-9eb2-58e56f462612"
+    },
+    {
+      "id": "134453ae-9178-4697-a07b-59c388d25af9",
+      "sequence": 15,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "leo",
+        "character_name": "Leo",
+        "location_id": "art_room",
+        "player_input": "What time did you sit on the stage steps, Leo? Was the golden crown on the cushion when you sat down? The glue tube on the paint shelf has gold glitter fingerprints on it. Did you squash the crown and try to glue it back together?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:leo",
+          "label": "Leo"
+        },
+        "revealed_clue_ids": [
+          "leo_drops_nina",
+          "leo_confession"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "leo",
+          "opened": [
+            "leo_confession",
+            "leo_drops_nina"
+          ],
+          "asked": [],
+          "seen": [],
+          "cited": {
+            "leo_confession": [
+              "clue_glue_out",
+              "clue_gold_on_steps",
+              "abara_missing"
+            ]
+          },
+          "notebook": {
+            "leo_confession": "Leo says he sat on the crown and squashed it flat. He tried gluing it straight, hid it behind the dragon, too scared to tell.",
+            "leo_drops_nina": "Leo says if Nina was only practising, maybe it was not Nina. He only thought she looked cross."
+          }
+        },
+        "input": "What time did you sit on the stage steps, Leo? Was the golden crown on the cushion when you sat down? The glue tube on the paint shelf has gold glitter fingerprints on it. Did you squash the crown and try to glue it back together?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 15,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Leo's brush goes still. He stares at the sticky glue tube on the paint shelf. His eyes fill up.\n\n\"It was about twelve past twelve,\" he whispers. \"The crown was on the cushion. I didn't see it. I just sat down on the step.\"\n\nHe sniffs.\n\n\"I sat on the crown and squashed it flat. I tried to glue it straight again. Then I hid it behind the dragon. I was too scared to tell anyone.\"\n\nHe twists his jumper in his fingers.\n\n\"And Nina... if she was only practising, maybe it wasn't Nina at all. I only thought she looked cross. I'm sorry I said it was her.\"",
+      "narration_parts": [
+        {
+          "text": "Leo's brush goes still. He stares at the sticky glue tube on the paint shelf. His eyes fill up.\n\n\"It was about twelve past twelve,\" he whispers. \"The crown was on the cushion. I didn't see it. I just sat down on the step.\"\n\nHe sniffs.\n\n\"I sat on the crown and squashed it flat. I tried to glue it straight again. Then I hid it behind the dragon. I was too scared to tell anyone.\"\n\nHe twists his jumper in his fingers.\n\n\"And Nina... if she was only practising, maybe it wasn't Nina at all. I only thought she looked cross. I'm sorry I said it was her.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:leo",
+            "label": "Leo"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:54:56.909Z",
+      "request_id": "31c8500e-d9be-49fb-bbaa-4537de6e9e48"
+    },
+    {
+      "id": "a8e924dd-0a78-4565-91bd-a84fd231578e",
+      "sequence": 16,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "leo",
+        "character_name": "Leo",
+        "location_id": "art_room",
+        "player_input": "Thank you for telling the truth, Leo. Which dragon did you hide the crown behind, and where is it now? Can you show me?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:leo",
+          "label": "Leo"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "leo",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "input": "Thank you for telling the truth, Leo. Which dragon did you hide the crown behind, and where is it now? Can you show me?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 16,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Leo wipes his nose on his paint-splashed sleeve. He takes a big, wobbly breath.\n\n\"I hid it behind the dragon,\" he says quietly. \"Like I told you.\"\n\nHe picks at a dry blob of blue paint on his thumb. He doesn't say anything more. He just stares at the floor.\n\n\"Am I going to be in big trouble?\" he whispers. \"Will I still get to paint the scenery?\"",
+      "narration_parts": [
+        {
+          "text": "Leo wipes his nose on his paint-splashed sleeve. He takes a big, wobbly breath.\n\n\"I hid it behind the dragon,\" he says quietly. \"Like I told you.\"\n\nHe picks at a dry blob of blue paint on his thumb. He doesn't say anything more. He just stares at the floor.\n\n\"Am I going to be in big trouble?\" he whispers. \"Will I still get to paint the scenery?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:leo",
+            "label": "Leo"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:55:06.084Z",
+      "request_id": "cb6675ad-86e6-4f28-b1db-1d234e127d03"
+    },
+    {
+      "id": "705290e1-927c-4e08-9ccd-5258b6f13d37",
+      "sequence": 17,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "leo",
+        "character_name": "Leo",
+        "location_id": "art_room",
+        "player_input": "You were brave to tell the truth, Leo. It was an accident, and Mrs. Abara is kind. I think she will understand. Bye for now.",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:leo",
+          "label": "Leo"
+        },
+        "revealed_clue_ids": [],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "leo",
+          "opened": [],
+          "asked": [],
+          "seen": []
+        },
+        "lore": [
+          {
+            "about": {
+              "character": "leo"
+            },
+            "fact": "Leo says Mrs. Abara let him pick the colours for the dragon scenery."
+          }
+        ],
+        "input": "You were brave to tell the truth, Leo. It was an accident, and Mrs. Abara is kind. I think she will understand. Bye for now.",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 17,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Leo lets out a long, shaky breath. Then a small smile creeps onto his face.\n\n\"You really think so?\" he says. \"Mrs. Abara is nice. She let me pick the dragon colours.\"\n\nHe picks his brush back up and gives it a tiny wiggle.\n\n\"Thank you for being kind to me,\" he says. \"Bye! I'll keep painting.\"\n\nYou leave him humming quietly by the drying rack.",
+      "narration_parts": [
+        {
+          "text": "Leo lets out a long, shaky breath. Then a small smile creeps onto his face.\n\n\"You really think so?\" he says. \"Mrs. Abara is nice. She let me pick the dragon colours.\"\n\nHe picks his brush back up and gives it a tiny wiggle.\n\n\"Thank you for being kind to me,\" he says. \"Bye! I'll keep painting.\"\n\nYou leave him humming quietly by the drying rack.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:leo",
+            "label": "Leo"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:55:14.513Z",
+      "request_id": "aa390215-70f8-4307-9ba0-568d16db4826"
+    },
+    {
+      "id": "79e44a92-1596-4871-b139-ce872f987ba7",
+      "sequence": 18,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "leo",
+        "character_name": "Leo",
+        "location_id": "art_room",
+        "location_name": "The Art Room",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 18,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 8,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Leo dips his brush in a paint pot and waves it at you.\n\n\"Bye! Come back and see the dragon when it's done,\" he says.\n\nHe hums as he paints. Behind you, the sink drips into its bucket. You are still in the Art Room, ready to look around.",
+      "narration_parts": [
+        {
+          "text": "Leo dips his brush in a paint pot and waves it at you.\n\n\"Bye! Come back and see the dragon when it's done,\" he says.\n\nHe hums as he paints. Behind you, the sink drips into its bucket. You are still in the Art Room, ready to look around.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:55:20.832Z",
+      "request_id": "e7c82a39-cce8-42d9-b0b1-74204439f21b"
+    },
+    {
+      "id": "3a556cdf-a809-4077-a862-e1802cc7720d",
+      "sequence": 19,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "destination": "playground",
+        "location_id": "playground",
+        "location_name": "The Playground",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "move",
+          "location": "playground"
+        },
+        "input": "go to The Playground",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 19,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "move",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 9,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You step into the playground. A cool breeze tickles your nose.\n\nBright hopscotch squares are painted on the ground. A tall climbing frame stands in the middle. A row of bikes waits by the bike shed.\n\nA ladder leans on the shed roof. Beside it sits a pot of black roofing felt. That is the soft, tarry stuff that keeps roofs dry.\n\nNina stands near the hopscotch. Her hair is in two tight plaits. Her jumper sleeves are pulled over her hands. She gives you a small, careful look.\n\nMr. Pike leans by the ladder. He is tall and thin, in blue overalls. He wears a tool belt and a flat cap.\n\nHe tips his cap slowly. \"Afternoon. Mind the ladder.\"\n\nYou could look behind the bike shed. You could also check the climbing frame.",
+      "narration_parts": [
+        {
+          "text": "You step into the playground. A cool breeze tickles your nose.\n\nBright hopscotch squares are painted on the ground. A tall climbing frame stands in the middle. A row of bikes waits by the bike shed.\n\nA ladder leans on the shed roof. Beside it sits a pot of black roofing felt. That is the soft, tarry stuff that keeps roofs dry.\n\nNina stands near the hopscotch. Her hair is in two tight plaits. Her jumper sleeves are pulled over her hands. She gives you a small, careful look.\n\nMr. Pike leans by the ladder. He is tall and thin, in blue overalls. He wears a tool belt and a flat cap.\n\nHe tips his cap slowly. \"Afternoon. Mind the ladder.\"\n\nYou could look behind the bike shed. You could also check the climbing frame.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:55:28.802Z",
+      "request_id": "27f57a37-70f1-4c37-a159-80f09e31e8d3"
+    },
+    {
+      "id": "327b8d2a-f162-4369-af45-b00feb6ded58",
+      "sequence": 20,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "nina",
+        "character_name": "Nina",
+        "location_id": "playground",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [
+          "nina_not_me",
+          "react_nina_cards"
+        ],
+        "clue_graph": {
+          "type": "talk",
+          "character": "nina",
+          "notebook": {
+            "nina_not_me": "Nina says she did not take the crown and was not in the hall. She says to ask Sam.",
+            "react_nina_cards": "Nina hides a fistful of crumpled cards behind her back and glances at the bike shed."
+          }
+        },
+        "input": "talk to Nina",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 20,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 10,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Nina stands by the playground wall. She wears her hair in two tight plaits. Her school jumper sleeves are pulled down over her hands. She hides a fistful of crumpled cards behind her back. Her eyes flick to the bike shed. \"I didn't take the crown,\" she snaps. \"I wasn't even in the hall. Go and ask Sam.\"",
+      "narration_parts": [
+        {
+          "text": "Nina stands by the playground wall. She wears her hair in two tight plaits. Her school jumper sleeves are pulled down over her hands. She hides a fistful of crumpled cards behind her back. Her eyes flick to the bike shed. \"I didn't take the crown,\" she snaps. \"I wasn't even in the hall. Go and ask Sam.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:55:36.531Z",
+      "request_id": "6afcc616-7da0-4c9b-b8c1-40efc0c83ce1"
+    },
+    {
+      "id": "b5cb16d3-a097-4457-913c-dd8d684af065",
+      "sequence": 21,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "nina",
+        "character_name": "Nina",
+        "location_id": "playground",
+        "player_input": "I don't think you took it, Nina. But what are those crumpled cards behind your back? And what was under your jumper when you hurried past the hall just after twelve?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:nina",
+          "label": "Nina"
+        },
+        "revealed_clue_ids": [
+          "nina_admits_practising"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "nina",
+          "opened": [
+            "nina_admits_practising"
+          ],
+          "asked": [],
+          "seen": [],
+          "cited": {
+            "nina_admits_practising": [
+              "abara_nina_jumper"
+            ]
+          },
+          "notebook": {
+            "nina_admits_practising": "Nina says at twelve she was behind the bike shed practising her big speech. She gets so nervous she feels sick. She asked Sam to say she was with him so nobody would laugh."
+          }
+        },
+        "input": "I don't think you took it, Nina. But what are those crumpled cards behind your back? And what was under your jumper when you hurried past the hall just after twelve?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 21,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 10,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Nina's cheeks go pink. She looks at the bike shed, then back at you. Slowly, she brings the crumpled cards out from behind her back.\n\n\"They're my lines,\" she mutters. \"My big speech. That's what was under my jumper.\"\n\nShe scuffs her shoe on the ground.\n\n\"At twelve I was behind the bike shed. Practising. I get so nervous I feel sick.\" She swallows. \"I asked Sam to say I was with him. I didn't want anyone to laugh at me.\"",
+      "narration_parts": [
+        {
+          "text": "Nina's cheeks go pink. She looks at the bike shed, then back at you. Slowly, she brings the crumpled cards out from behind her back.\n\n\"They're my lines,\" she mutters. \"My big speech. That's what was under my jumper.\"\n\nShe scuffs her shoe on the ground.\n\n\"At twelve I was behind the bike shed. Practising. I get so nervous I feel sick.\" She swallows. \"I asked Sam to say I was with him. I didn't want anyone to laugh at me.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:nina",
+            "label": "Nina"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:55:49.663Z",
+      "request_id": "f2fb988e-86de-45e1-ac46-86c5ad2f8685"
+    },
+    {
+      "id": "10d3f6b2-2248-4489-afb8-5377a16f5a31",
+      "sequence": 22,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "nina",
+        "character_name": "Nina",
+        "location_id": "playground",
+        "location_name": "The Playground",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 22,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 10,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Nina tucks the cards into her sleeve. A tiny smile tugs at her mouth.\n\n\"Thanks for not laughing,\" she says. \"Bye, then.\"\n\nYou're still in the playground. You look around at the hopscotch squares.",
+      "narration_parts": [
+        {
+          "text": "Nina tucks the cards into her sleeve. A tiny smile tugs at her mouth.\n\n\"Thanks for not laughing,\" she says. \"Bye, then.\"\n\nYou're still in the playground. You look around at the hopscotch squares.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:55:56.046Z",
+      "request_id": "7c5e0c63-ab6b-4e50-9846-54a86d184e81"
+    },
+    {
+      "id": "1c49dda2-7d03-4dfd-9345-072760f089d3",
+      "sequence": 23,
+      "event_type": "accuse_failed",
+      "actor": "system",
+      "payload": {
+        "spent": false,
+        "role": "graph_judge",
+        "player_reasoning": "Leo because he sat on the crown by accident on the stage steps at about twelve past twelve and squashed it. The cushion has a bottom-shaped dent with gold glitter, and Leo has gold glitter on the seat of his trousers that he kept hiding with his jumper. The super-strong glue tube in the Art Room has sticky gold glitter fingerprints, because he tried to glue the crown straight. Then he hid it behind the dragon. He lied at first that he never left the art room, and he tried to blame Nina. But Nina was only practising her speech behind the bike shed, and her bulge was her speech cards. Leo admitted it all to me.",
+        "judge_result": "continue",
+        "clue_graph_accusation": {
+          "accused": "leo",
+          "cited": [
+            "clue_gold_on_steps",
+            "react_leo_seat",
+            "clue_glue_out",
+            "leo_confession",
+            "leo_alibi",
+            "leo_blames_nina",
+            "nina_admits_practising",
+            "abara_nina_jumper",
+            "react_nina_cards",
+            "abara_missing"
+          ],
+          "move": "probe",
+          "ruling": null,
+          "hole": null
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "accuse Leo because he sat on the crown by accident on the stage steps at about twelve past twelve and squashed it. The cushion has a bottom-shaped dent with gold glitter, and Leo has gold glitter on the seat of his trousers that he kept hiding with his jumper. The super-strong glue tube in the Art Room has sticky gold glitter fingerprints, because he tried to glue the crown straight. Then he hid it behind the dragon. He lied at first that he never left the art room, and he tried to blame Nina. But Nina was only practising her speech behind the bike shed, and her bulge was her speech cards. Leo admitted it all to me.",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 23,
+          "event_type": "accuse_failed",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_failed",
+          "mode": "accuse",
+          "resulting_mode": "accuse",
+          "action_count": 10,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You stand in the sunny playground and lay it all out, step by step. The sparkly dent in the cushion. The gold on Leo's trousers. The sticky glue tube. You have thought hard about this. One thing still puzzles me. Leo sat on the crown by accident. So why do you think he hid it instead of telling someone?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration_parts": [
+        {
+          "text": "You stand in the sunny playground and lay it all out, step by step. The sparkly dent in the cushion. The gold on Leo's trousers. The sticky glue tube. You have thought hard about this. One thing still puzzles me. Leo sat on the crown by accident. So why do you think he hid it instead of telling someone?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:56:07.853Z",
+      "request_id": "46a26bb3-16f3-4c4e-ae6b-4c0b9cdee686"
+    },
+    {
+      "id": "ce69d17f-2a68-4255-84d6-11ac301f6818",
+      "sequence": 24,
+      "event_type": "accuse_resolved",
+      "actor": "system",
+      "payload": {
+        "role": "graph_ending",
+        "player_reasoning": "Leo told me he was too scared to tell anyone. He even asked me if he would be in big trouble and if he could still paint the scenery. He tried to glue the crown straight with the super-strong glue so nobody would notice, and that is why there are gold glitter fingerprints on the glue tube. When that did not work, he hid it behind the dragon. He was scared, so he lied that he never left the art room and blamed Nina, because everyone was already whispering about her for wishing the play would be cancelled.",
+        "judge_result": "win",
+        "clue_graph_accusation": {
+          "accused": "leo",
+          "cited": [
+            "clue_gold_on_steps",
+            "react_leo_seat",
+            "clue_glue_out",
+            "leo_confession",
+            "leo_alibi",
+            "leo_blames_nina",
+            "nina_admits_practising",
+            "abara_nina_jumper",
+            "react_nina_cards",
+            "abara_missing",
+            "abara_nina_wish"
+          ],
+          "move": "rule",
+          "ruling": "proven",
+          "hole": null
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "Leo told me he was too scared to tell anyone. He even asked me if he would be in big trouble and if he could still paint the scenery. He tried to glue the crown straight with the super-strong glue so nobody would notice, and that is why there are gold glitter fingerprints on the glue tube. When that did not work, he hid it behind the dragon. He was scared, so he lied that he never left the art room and blamed Nina, because everyone was already whispering about her for wishing the play would be cancelled.",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "4f9991f9-ee65-4ff7-b320-e42d35d11e0b",
+          "sequence": 24,
+          "event_type": "accuse_resolved",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_resolved",
+          "mode": "accuse",
+          "resulting_mode": "ended",
+          "action_count": 10,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "The playground goes quiet. A soft breeze lifts your notebook pages. Everything fits together now. The glitter dent is on the step and on Leo's trousers. The sticky glue tube shows he tried to fix it. Then Leo told you the whole story himself. He was scared, so he hid the crown and blamed Nina. It was an accident, not a mean trick. Your case is proven, investigator. Well done!\n\nYou did it! A happy breeze rustles across the sunny playground. Leo took the golden crown. He never meant to break it. He sat on it by accident and squashed it flat. He was terrified of getting into trouble. So he hid it and blamed Nina.\n\nHere is how you knew.\n\nMrs. Abara put the crown on its cushion on the stage steps at ten past twelve. By a quarter to one, only the cushion was left.\n\nThe cushion had a bottom-shaped dent. Gold glitter sparkled on the middle step. Someone had sat on something gold.\n\nLeo kept tugging his jumper down. Gold glitter sparkled on the back of his trousers.\n\nThe super-strong glue tube in the Art Room had sticky gold glitter fingerprints. Someone had tried to glue something gold.\n\nLeo said he was in the art room all lunchtime. That was not true.\n\nHe said it was Nina. He said she wished the play would be cancelled. He said she was sneaking about with a bundle.\n\nMrs. Abara did see Nina hurry past with something bulging under her jumper. Nina had once told her she hoped there would be no play.\n\nBut Nina was only hiding crumpled cards. She was behind the bike shed, practising her big speech. She gets very nervous.\n\nIn the end, Leo told you everything. He squashed the crown and tried to glue it. Then he hid it behind the dragon.\n\nYou cracked the case in 10 actions. Is there anything you still wonder about? Just ask!",
+      "narration_parts": [
+        {
+          "text": "The playground goes quiet. A soft breeze lifts your notebook pages. Everything fits together now. The glitter dent is on the step and on Leo's trousers. The sticky glue tube shows he tried to fix it. Then Leo told you the whole story himself. He was scared, so he hid the crown and blamed Nina. It was an accident, not a mean trick. Your case is proven, investigator. Well done!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You did it! A happy breeze rustles across the sunny playground. Leo took the golden crown. He never meant to break it. He sat on it by accident and squashed it flat. He was terrified of getting into trouble. So he hid it and blamed Nina.\n\nHere is how you knew.\n\nMrs. Abara put the crown on its cushion on the stage steps at ten past twelve. By a quarter to one, only the cushion was left.\n\nThe cushion had a bottom-shaped dent. Gold glitter sparkled on the middle step. Someone had sat on something gold.\n\nLeo kept tugging his jumper down. Gold glitter sparkled on the back of his trousers.\n\nThe super-strong glue tube in the Art Room had sticky gold glitter fingerprints. Someone had tried to glue something gold.\n\nLeo said he was in the art room all lunchtime. That was not true.\n\nHe said it was Nina. He said she wished the play would be cancelled. He said she was sneaking about with a bundle.\n\nMrs. Abara did see Nina hurry past with something bulging under her jumper. Nina had once told her she hoped there would be no play.\n\nBut Nina was only hiding crumpled cards. She was behind the bike shed, practising her big speech. She gets very nervous.\n\nIn the end, Leo told you everything. He squashed the crown and tried to glue it. Then he hid it behind the dragon.\n\nYou cracked the case in 10 actions. Is there anything you still wonder about? Just ask!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-05T04:56:25.960Z",
+      "request_id": "e2cd982b-43d4-408d-8cf2-2d76f9bcc96c"
+    }
+  ],
+  "clue_graph": {
+    "format": "clue-graph/3",
+    "revision": 1,
+    "progress": {
+      "supported_conclusions": [
+        {
+          "id": "culprit_leo",
+          "text": "Leo squashed the crown by accident and hid it, then pointed at Nina."
+        },
+        {
+          "id": "how",
+          "text": "The crown was squashed when Leo sat on it by mistake; nobody meant to break it."
+        }
+      ],
+      "culprit_supported": true,
+      "taken_back": [
+        "Leo says he was in the art room all lunchtime, painting the dragon's wing, and never went near the hall.",
+        "Leo says it was Nina. He says she wished the play would be cancelled, and he saw her sneaking about with a bundle."
+      ]
+    }
+  }
+}

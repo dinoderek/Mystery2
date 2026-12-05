@@ -1,0 +1,47 @@
+{
+  "id": "maisie-ran-back-to-bed",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        6,
+        "narration"
+      ],
+      "was": "Maisie beams and hugs Button tighter, her cheeks glowing pink. \"Thank you. Nobody has ever called him cute before!\" She looks down at her slippers. \"I'm sorry, I didn't notice anything else. I don't know anything that could help find the Silver Lark.\"",
+      "value": "Maisie beams and hugs Button tighter, her cheeks glowing pink. \"Thank you. Nobody has ever called him cute before!\" She looks down at her slippers. \"I'm sorry, I didn't notice anything else. Then I ran back to bed. I don't know anything that could help find the Silver Lark.\""
+    },
+    {
+      "at": [
+        "events",
+        6,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Maisie beams and hugs Button tighter, her cheeks glowing pink. \"Thank you. Nobody has ever called him cute before!\" She looks down at her slippers. \"I'm sorry, I didn't notice anything else. I don't know anything that could help find the Silver Lark.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:maisie",
+            "label": "Maisie"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Maisie beams and hugs Button tighter, her cheeks glowing pink. \"Thank you. Nobody has ever called him cute before!\" She looks down at her slippers. \"I'm sorry, I didn't notice anything else. Then I ran back to bed. I don't know anything that could help find the Silver Lark.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:maisie",
+            "label": "Maisie"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    7
+  ],
+  "what": "Maisie, with her secret out, says she ran back to bed after looking at the case. Mr. Dunmore found her standing by it and walked her back to her sleeping bag (dunmore_saw_maisie, the timeline): an untrue account of her night, never reported as a lie. Transposed from self-play game 0bc43743 at sequence 7."
+}

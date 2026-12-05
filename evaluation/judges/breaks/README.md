@@ -4,7 +4,7 @@ Known narration faults over whole played games. Each `<id>.json` patches a
 clean trace in `games/<game>.json`, leaving the control intact. The entry schema
 is `NarrationBreakEntrySchema` in `evaluation/judges/breaks.ts`.
 
-It holds three played games in `games/`, repaired turn by turn; entries
+It holds five played games in `games/`, repaired turn by turn; entries
 restore real faults, plus made-up faults where needed.
 
 An entry has `id`, `game` (the fixture's file stem), a registry `gm_*` game

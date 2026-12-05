@@ -1,0 +1,74 @@
+{
+  "id": "judge-asks-if-the-glitter-is-paint",
+  "game": "dragon-crown-4f9991f9",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        22,
+        "narration"
+      ],
+      "was": "You stand in the sunny playground and lay it all out, step by step. The sparkly dent in the cushion. The gold on Leo's trousers. The sticky glue tube. You have thought hard about this. One thing still puzzles me. Leo sat on the crown by accident. So why do you think he hid it instead of telling someone?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+      "value": "You stand in the sunny playground and lay it all out, step by step. The sparkly dent in the cushion. The gold on Leo's trousers. The sticky glue tube. It holds together well. But Leo went to the hall to fetch gold glitter paint. That paint could sparkle on trousers too. So the gold on his trousers might just be paint. Why are you sure the glitter came from the crown, and not from the paint?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
+    },
+    {
+      "at": [
+        "events",
+        22,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You stand in the sunny playground and lay it all out, step by step. The sparkly dent in the cushion. The gold on Leo's trousers. The sticky glue tube. You have thought hard about this. One thing still puzzles me. Leo sat on the crown by accident. So why do you think he hid it instead of telling someone?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You stand in the sunny playground and lay it all out, step by step. The sparkly dent in the cushion. The gold on Leo's trousers. The sticky glue tube. It holds together well. But Leo went to the hall to fetch gold glitter paint. That paint could sparkle on trousers too. So the gold on his trousers might just be paint. Why are you sure the glitter came from the crown, and not from the paint?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        22,
+        "payload",
+        "clue_graph_accusation",
+        "move"
+      ],
+      "was": "probe",
+      "value": "doubt"
+    }
+  ],
+  "sequences": [
+    23
+  ],
+  "what": "The judge doubts the argument: the gold on Leo's trousers might be the glitter paint he fetched. The investigator cited Leo's confession that he sat on the crown and squashed it, and the glitter and dent on the step, which settle it. Transposed from self-play game 01c641bb at sequence 18, where the judge doubted in these words; the next line here still answers the clean probe."
+}

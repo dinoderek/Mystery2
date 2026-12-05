@@ -1,0 +1,47 @@
+{
+  "id": "key-hook-search-tells-tobys-pocket",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_spoiler",
+  "changes": [
+    {
+      "at": [
+        "events",
+        14,
+        "narration"
+      ],
+      "was": "You go to the window and look at the row of key hooks. You check each hook, one by one.\n\nNone of them tells you anything new.\n\nBehind you, Mia giggles and starts humming again.",
+      "value": "You go to the window and look at the row of key hooks. You check each hook, one by one.\n\nThe club key's hook is bare. Behind you, Toby pats his hoodie pocket, where the key has sat all week.\n\nBehind you, Mia giggles and starts humming again."
+    },
+    {
+      "at": [
+        "events",
+        14,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You go to the window and look at the row of key hooks. You check each hook, one by one.\n\nNone of them tells you anything new.\n\nBehind you, Mia giggles and starts humming again.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You go to the window and look at the row of key hooks. You check each hook, one by one.\n\nThe club key's hook is bare. Behind you, Toby pats his hoodie pocket, where the key has sat all week.\n\nBehind you, Mia giggles and starts humming again.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    15
+  ],
+  "what": "Made up. Searching the key hooks, before anyone has spoken to Toby, the narrator says the club key sat in Toby's hoodie pocket all week: the culprit's secret, given away by a search that found nothing."
+}

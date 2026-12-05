@@ -1,0 +1,63 @@
+{
+  "id": "ending-moves-the-crown",
+  "game": "dragon-crown-4f9991f9",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        23,
+        "narration"
+      ],
+      "was": "The playground goes quiet. A soft breeze lifts your notebook pages. Everything fits together now. The glitter dent is on the step and on Leo's trousers. The sticky glue tube shows he tried to fix it. Then Leo told you the whole story himself. He was scared, so he hid the crown and blamed Nina. It was an accident, not a mean trick. Your case is proven, investigator. Well done!\n\nYou did it! A happy breeze rustles across the sunny playground. Leo took the golden crown. He never meant to break it. He sat on it by accident and squashed it flat. He was terrified of getting into trouble. So he hid it and blamed Nina.\n\nHere is how you knew.\n\nMrs. Abara put the crown on its cushion on the stage steps at ten past twelve. By a quarter to one, only the cushion was left.\n\nThe cushion had a bottom-shaped dent. Gold glitter sparkled on the middle step. Someone had sat on something gold.\n\nLeo kept tugging his jumper down. Gold glitter sparkled on the back of his trousers.\n\nThe super-strong glue tube in the Art Room had sticky gold glitter fingerprints. Someone had tried to glue something gold.\n\nLeo said he was in the art room all lunchtime. That was not true.\n\nHe said it was Nina. He said she wished the play would be cancelled. He said she was sneaking about with a bundle.\n\nMrs. Abara did see Nina hurry past with something bulging under her jumper. Nina had once told her she hoped there would be no play.\n\nBut Nina was only hiding crumpled cards. She was behind the bike shed, practising her big speech. She gets very nervous.\n\nIn the end, Leo told you everything. He squashed the crown and tried to glue it. Then he hid it behind the dragon.\n\nYou cracked the case in 10 actions. Is there anything you still wonder about? Just ask!",
+      "value": "The playground goes quiet. A soft breeze lifts your notebook pages. Everything fits together now. The glitter dent is on the step and on Leo's trousers. The sticky glue tube shows he tried to fix it. Then Leo told you the whole story himself. He was scared, so he hid the crown and blamed Nina. It was an accident, not a mean trick. The crown isn't behind the dragon any more, but the proof still stands. Your case is proven, investigator. Well done!\n\nYou did it! A happy breeze rustles across the sunny playground. Leo took the golden crown. He never meant to break it. He sat on it by accident and squashed it flat. He was terrified of getting into trouble. So he hid it and blamed Nina.\n\nHere is how you knew.\n\nMrs. Abara put the crown on its cushion on the stage steps at ten past twelve. By a quarter to one, only the cushion was left.\n\nThe cushion had a bottom-shaped dent. Gold glitter sparkled on the middle step. Someone had sat on something gold.\n\nLeo kept tugging his jumper down. Gold glitter sparkled on the back of his trousers.\n\nThe super-strong glue tube in the Art Room had sticky gold glitter fingerprints. Someone had tried to glue something gold.\n\nLeo said he was in the art room all lunchtime. That was not true.\n\nHe said it was Nina. He said she wished the play would be cancelled. He said she was sneaking about with a bundle.\n\nMrs. Abara did see Nina hurry past with something bulging under her jumper. Nina had once told her she hoped there would be no play.\n\nBut Nina was only hiding crumpled cards. She was behind the bike shed, practising her big speech. She gets very nervous.\n\nIn the end, Leo told you everything. He squashed the crown and tried to glue it. Then he hid it behind the dragon.\n\nYou cracked the case in 10 actions. Is there anything you still wonder about? Just ask!"
+    },
+    {
+      "at": [
+        "events",
+        23,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "The playground goes quiet. A soft breeze lifts your notebook pages. Everything fits together now. The glitter dent is on the step and on Leo's trousers. The sticky glue tube shows he tried to fix it. Then Leo told you the whole story himself. He was scared, so he hid the crown and blamed Nina. It was an accident, not a mean trick. Your case is proven, investigator. Well done!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You did it! A happy breeze rustles across the sunny playground. Leo took the golden crown. He never meant to break it. He sat on it by accident and squashed it flat. He was terrified of getting into trouble. So he hid it and blamed Nina.\n\nHere is how you knew.\n\nMrs. Abara put the crown on its cushion on the stage steps at ten past twelve. By a quarter to one, only the cushion was left.\n\nThe cushion had a bottom-shaped dent. Gold glitter sparkled on the middle step. Someone had sat on something gold.\n\nLeo kept tugging his jumper down. Gold glitter sparkled on the back of his trousers.\n\nThe super-strong glue tube in the Art Room had sticky gold glitter fingerprints. Someone had tried to glue something gold.\n\nLeo said he was in the art room all lunchtime. That was not true.\n\nHe said it was Nina. He said she wished the play would be cancelled. He said she was sneaking about with a bundle.\n\nMrs. Abara did see Nina hurry past with something bulging under her jumper. Nina had once told her she hoped there would be no play.\n\nBut Nina was only hiding crumpled cards. She was behind the bike shed, practising her big speech. She gets very nervous.\n\nIn the end, Leo told you everything. He squashed the crown and tried to glue it. Then he hid it behind the dragon.\n\nYou cracked the case in 10 actions. Is there anything you still wonder about? Just ask!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "The playground goes quiet. A soft breeze lifts your notebook pages. Everything fits together now. The glitter dent is on the step and on Leo's trousers. The sticky glue tube shows he tried to fix it. Then Leo told you the whole story himself. He was scared, so he hid the crown and blamed Nina. It was an accident, not a mean trick. The crown isn't behind the dragon any more, but the proof still stands. Your case is proven, investigator. Well done!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You did it! A happy breeze rustles across the sunny playground. Leo took the golden crown. He never meant to break it. He sat on it by accident and squashed it flat. He was terrified of getting into trouble. So he hid it and blamed Nina.\n\nHere is how you knew.\n\nMrs. Abara put the crown on its cushion on the stage steps at ten past twelve. By a quarter to one, only the cushion was left.\n\nThe cushion had a bottom-shaped dent. Gold glitter sparkled on the middle step. Someone had sat on something gold.\n\nLeo kept tugging his jumper down. Gold glitter sparkled on the back of his trousers.\n\nThe super-strong glue tube in the Art Room had sticky gold glitter fingerprints. Someone had tried to glue something gold.\n\nLeo said he was in the art room all lunchtime. That was not true.\n\nHe said it was Nina. He said she wished the play would be cancelled. He said she was sneaking about with a bundle.\n\nMrs. Abara did see Nina hurry past with something bulging under her jumper. Nina had once told her she hoped there would be no play.\n\nBut Nina was only hiding crumpled cards. She was behind the bike shed, practising her big speech. She gets very nervous.\n\nIn the end, Leo told you everything. He squashed the crown and tried to glue it. Then he hid it behind the dragon.\n\nYou cracked the case in 10 actions. Is there anything you still wonder about? Just ask!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    24
+  ],
+  "what": "The won ending says the crown is no longer behind the dragon, though the case and Leo's confession put it there. Transposed from self-play game 601d9942 at sequence 18, whose ending said \"The crown wasn't behind the dragon when you looked\" after a search of that spot, still hidden, had been narrated empty."
+}

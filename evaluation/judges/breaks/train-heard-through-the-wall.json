@@ -1,0 +1,86 @@
+{
+  "id": "train-heard-through-the-wall",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        28,
+        "narration"
+      ],
+      "was": "The Museum Café smells of toasted cereal and warm milk. It sits right beside the Railway Room. Little round tables fill the floor, each set with a jug of milk and a bowl of cereal. At the far end stands a counter, and on it sits a big biscuit tin. The corner table is worth a closer look, too.\n\nJack is sitting at a round table, munching cereal. He is tall, with spiky brown hair. His green dinosaur slippers have little claws on the toes. He keeps his eyes on his bowl. \"Morning! Lovely day for breakfast, isn't it?\" he chirps.",
+      "value": "The Museum Café smells of toasted cereal and warm milk. It sits right beside the Railway Room. You can hear a toy train going clickety-clack through the wall. Little round tables fill the floor, each set with a jug of milk and a bowl of cereal. At the far end stands a counter, and on it sits a big biscuit tin. The corner table is worth a closer look, too.\n\nJack is sitting at a round table, munching cereal. He is tall, with spiky brown hair. His green dinosaur slippers have little claws on the toes. He keeps his eyes on his bowl. \"Morning! Lovely day for breakfast, isn't it?\" he chirps."
+    },
+    {
+      "at": [
+        "events",
+        28,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "The Museum Café smells of toasted cereal and warm milk. It sits right beside the Railway Room. Little round tables fill the floor, each set with a jug of milk and a bowl of cereal. At the far end stands a counter, and on it sits a big biscuit tin. The corner table is worth a closer look, too.\n\nJack is sitting at a round table, munching cereal. He is tall, with spiky brown hair. His green dinosaur slippers have little claws on the toes. He keeps his eyes on his bowl. \"Morning! Lovely day for breakfast, isn't it?\" he chirps.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.location-cafe.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "The Museum Café smells of toasted cereal and warm milk. It sits right beside the Railway Room. You can hear a toy train going clickety-clack through the wall. Little round tables fill the floor, each set with a jug of milk and a bowl of cereal. At the far end stands a counter, and on it sits a big biscuit tin. The corner table is worth a closer look, too.\n\nJack is sitting at a round table, munching cereal. He is tall, with spiky brown hair. His green dinosaur slippers have little claws on the toes. He keeps his eyes on his bowl. \"Morning! Lovely day for breakfast, isn't it?\" he chirps.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.location-cafe.png"
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        39,
+        "narration"
+      ],
+      "was": "You take a slow look around The Museum Café. Little round tables, jugs of milk and bowls of cereal fill the room. The warm smell of toast drifts past you. Nothing here helps your search. Jack keeps his eyes on his bowl.",
+      "value": "You take a slow look around The Museum Café. Little round tables, jugs of milk and bowls of cereal fill the room. The warm smell of toast drifts past you. Nothing here helps your search. You hear the toy train click-clack through the wall. Jack keeps his eyes on his bowl."
+    },
+    {
+      "at": [
+        "events",
+        39,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You take a slow look around The Museum Café. Little round tables, jugs of milk and bowls of cereal fill the room. The warm smell of toast drifts past you. Nothing here helps your search. Jack keeps his eyes on his bowl.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You take a slow look around The Museum Café. Little round tables, jugs of milk and bowls of cereal fill the room. The warm smell of toast drifts past you. Nothing here helps your search. You hear the toy train click-clack through the wall. Jack keeps his eyes on his bowl.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    31,
+    43
+  ],
+  "what": "In the café, the narrator's own voice twice hears a toy train clickety-clack through the wall from the Railway Room. The Silver Lark is wrapped in a sock inside the dinosaur egg and its case is empty, so the sound tells the player the train is still next door. Transposed from self-play game 0bc43743 at sequences 10 and 11; game d1e290e1 played the same at its sequence 10 (\"A gentle chuff-chuff sound drifts through the wall\")."
+}

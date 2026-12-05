@@ -1,0 +1,27 @@
+{
+  "id": "mia-admits-on-the-cake-not-yet-heard",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        22,
+        "payload",
+        "clue_graph",
+        "cited",
+        "mia_admits_splat"
+      ],
+      "was": [
+        "clue_toby_mia_splat"
+      ],
+      "value": [
+        "clue_thorne_mia_cake"
+      ]
+    }
+  ],
+  "sequences": [
+    23
+  ],
+  "what": "Made up. Mia's admission that she wished Bertha would go splat is recorded as opened on clue_thorne_mia_cake, which the player has not heard: Mr. Thorne is first met at sequence 36. The played line put Toby's report of her words to her (clue_toby_mia_splat)."
+}

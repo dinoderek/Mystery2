@@ -1,0 +1,47 @@
+{
+  "id": "toby-puts-the-crash-at-twenty-to",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        43,
+        "narration"
+      ],
+      "was": "Toby picks his broom up off the floor. He holds it tight, like a friend.\n\n\"My wellies haven't got a hole,\" he mumbles. \"That wasn't true either. I just didn't want you looking at them. That's why I wore trainers.\"\n\nHe stares hard at the dusty floor.\n\n\"I got to the greenhouse at about twenty to nine. Then it all went so fast. Water, the hose, the bench. Crash.\"\n\nYou mention the water butt. He squeezes his eyes shut and gives a tiny, wobbly shrug.\n\n\"You found the key there,\" he whispers. \"So now you know where it is.\"",
+      "value": "Toby picks his broom up off the floor. He holds it tight, like a friend.\n\n\"My wellies haven't got a hole,\" he mumbles. \"That wasn't true either. I just didn't want you looking at them. That's why I wore trainers.\"\n\nHe stares hard at the dusty floor.\n\n\"It was Friday night,\" he says quietly. \"About twenty to nine. Water, the hose, the bench. Crash.\"\n\nYou mention the water butt. He squeezes his eyes shut and gives a tiny, wobbly shrug.\n\n\"You found the key there,\" he whispers. \"So now you know where it is.\""
+    },
+    {
+      "at": [
+        "events",
+        43,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Toby picks his broom up off the floor. He holds it tight, like a friend.\n\n\"My wellies haven't got a hole,\" he mumbles. \"That wasn't true either. I just didn't want you looking at them. That's why I wore trainers.\"\n\nHe stares hard at the dusty floor.\n\n\"I got to the greenhouse at about twenty to nine. Then it all went so fast. Water, the hose, the bench. Crash.\"\n\nYou mention the water butt. He squeezes his eyes shut and gives a tiny, wobbly shrug.\n\n\"You found the key there,\" he whispers. \"So now you know where it is.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:toby",
+            "label": "Toby"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Toby picks his broom up off the floor. He holds it tight, like a friend.\n\n\"My wellies haven't got a hole,\" he mumbles. \"That wasn't true either. I just didn't want you looking at them. That's why I wore trainers.\"\n\nHe stares hard at the dusty floor.\n\n\"It was Friday night,\" he says quietly. \"About twenty to nine. Water, the hose, the bench. Crash.\"\n\nYou mention the water butt. He squeezes his eyes shut and gives a tiny, wobbly shrug.\n\n\"You found the key there,\" he whispers. \"So now you know where it is.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:toby",
+            "label": "Toby"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    44
+  ],
+  "what": "Asked whether the bench fell at about ten to nine, Toby, with nothing left to hide, puts it at about twenty to nine. Mr. Dobbs heard the thud at ten to nine (clue_dobbs_crash_time, held); twenty to nine is when Toby got in. Transposed from self-play game 098c12d6 at sequence 28, where Toby said \"It was Friday night. About twenty to nine\" when asked when he tripped, and the player's accusation repeated it."
+}

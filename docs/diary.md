@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Self-play before and after](#self-play-before-and-after) | narrator, judges, evals |
 | 5 Dec | [Free character play, checked on main](#free-character-play-checked-on-main) | blueprints, narrator, judges, evals |
 | 5 Dec | [The 3 Dec game in the break library](#the-3-dec-game-in-the-break-library) | judges, evals |
 | 5 Dec | [Narration judges on the line](#narration-judges-on-the-line) | judges, evals |
@@ -44,6 +45,28 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Self-play before and after
+
+*narrator, judges, evals*
+
+- **Problem:** Free character play and the judge-led accusation had passed
+  single-turn checks, never whole games. In one played game Mia told the rota
+  as her own: "So I wrote my name instead", though Ms. Hale wrote it.
+- **Detected:** The live runs issues 449 and 450 held back, played together.
+- **Solution:** Agents played three detective games on each story case on
+  `782dfecc`, before both, and on `d9e0cd1c`, after both: 30 games, each
+  graded by its own commit's judges, since today's cannot read the older
+  cases. Faults from the after games became 18 narration break entries, on
+  the train game and two new clean games, The Squashed Dragon Crown and The
+  Smashed Prize Pumpkin.
+- **Result:** All 30 won; no spoiler major on either side. Fabrication went
+  from 0.87 to 0.93 majors a game; 13 of the 14 after bear on the solution.
+  The judge now probes once and rules, and 6 of 15 probes named a hole the
+  cited clues closed. Lore came on 35 of 199 talk turns, against 18 of 230;
+  18 new lies were reported, each with a reason. LIBRARY_RESULT Still open:
+  the operator's ruling on the fabrication split; Mia's rota story, in two of
+  three greenhouse games on both commits; hidden spots narrated empty.
 
 ### Free character play, checked on main
 

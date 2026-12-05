@@ -1,0 +1,63 @@
+{
+  "id": "ending-says-toby-crossed-out-his-days",
+  "game": "greenhouse-prizewinner-e0e0b91c",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        46,
+        "narration"
+      ],
+      "was": "The potting shed goes quiet. Only a soft drip from the tap breaks the hush. You have told me how it happened, when, and now why. He wanted to give Bertha extra water. Then the rotten bench fell, and fear did the rest. The key, the welly prints, the glass and his own words all fit together. Nothing fair is left to doubt. Your case is proven, investigator. Well done!\n\nYou did it! The potting shed smells of soil and old string. It feels like a little cheer just went up. You solved the case in 25 actions.\n\nToby smashed Bertha, but it was an accident. Bertha was his pumpkin. Ms. Hale took him off the last watering shifts. She told him not to go in without a grown-up. So he took the key to sneak in and give Bertha extra water. Then the rotten bench fell on her. Toby got scared of getting into trouble. So he faked a break-in and blamed Mr. Thorne.\n\nHere is how you could tell.\n\nThe key was on its hook on Wednesday at half past three. Only Toby and Mia were in the shed. The next day, it was gone.\n\nToby told you he took it. He went in to water Bertha and tripped on the hose. The old bench fell on her. He broke the window so it would look like a burglar did it.\n\nMs. Hale found the door still locked at half past seven. So whoever went in had a key.\n\nMr. Dobbs's key book shows Mia had the spare key on Friday. But she only had it from 5:00 to 5:20.\n\nOn his eight o'clock rounds, Mr. Dobbs saw Bertha whole. The door was locked.\n\nAt about ten to nine, he heard a big thud. Then he heard smashing glass.\n\nThe glass lay outside on the path. So the window broke from inside. Nobody climbed in.\n\nMr. Thorne was at the fair's barbecue from seven till eleven.\n\nAt nine, he bought carrot cake from Mia at the cake tent, across town.\n\nOn the rota, Toby's watering days were crossed out. Ms. Hale had taken them away from him.\n\nToby wore trainers on a muddy morning. He was hiding his feet.\n\nSmall leaf-pattern welly prints were in the pumpkin mush. Only Toby and Mia have those wellies.\n\nToby said he was at home doing his jigsaw. That was a fib.\n\nThe old bench had a rotten leg that snapped. Its heavy pots crashed onto Bertha.\n\nThe missing key was hidden at the bottom of the water butt.\n\nWhen you talked about the key, Toby patted his hoodie pocket.\n\nToby blamed Mr. Thorne, then Mia. Then he took both stories back.\n\nIs there anything you still wonder about? Ask away!",
+      "value": "The potting shed goes quiet. Only a soft drip from the tap breaks the hush. You have told me how it happened, when, and now why. He wanted to give Bertha extra water. Then the rotten bench fell, and fear did the rest. The key, the welly prints, the glass and his own words all fit together. Nothing fair is left to doubt. Your case is proven, investigator. Well done!\n\nYou did it! The potting shed smells of soil and old string. It feels like a little cheer just went up. You solved the case in 25 actions.\n\nToby smashed Bertha, but it was an accident. Bertha was his pumpkin. Ms. Hale took him off the last watering shifts. She told him not to go in without a grown-up. So he took the key to sneak in and give Bertha extra water. Then the rotten bench fell on her. Toby got scared of getting into trouble. So he faked a break-in and blamed Mr. Thorne.\n\nHere is how you could tell.\n\nThe key was on its hook on Wednesday at half past three. Only Toby and Mia were in the shed. The next day, it was gone.\n\nToby told you he took it. He went in to water Bertha and tripped on the hose. The old bench fell on her. He broke the window so it would look like a burglar did it.\n\nMs. Hale found the door still locked at half past seven. So whoever went in had a key.\n\nMr. Dobbs's key book shows Mia had the spare key on Friday. But she only had it from 5:00 to 5:20.\n\nOn his eight o'clock rounds, Mr. Dobbs saw Bertha whole. The door was locked.\n\nAt about ten to nine, he heard a big thud. Then he heard smashing glass.\n\nThe glass lay outside on the path. So the window broke from inside. Nobody climbed in.\n\nMr. Thorne was at the fair's barbecue from seven till eleven.\n\nAt nine, he bought carrot cake from Mia at the cake tent, across town.\n\nOn the rota, Toby crossed out his own watering days.\n\nToby wore trainers on a muddy morning. He was hiding his feet.\n\nSmall leaf-pattern welly prints were in the pumpkin mush. Only Toby and Mia have those wellies.\n\nToby said he was at home doing his jigsaw. That was a fib.\n\nThe old bench had a rotten leg that snapped. Its heavy pots crashed onto Bertha.\n\nThe missing key was hidden at the bottom of the water butt.\n\nWhen you talked about the key, Toby patted his hoodie pocket.\n\nToby blamed Mr. Thorne, then Mia. Then he took both stories back.\n\nIs there anything you still wonder about? Ask away!"
+    },
+    {
+      "at": [
+        "events",
+        46,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "The potting shed goes quiet. Only a soft drip from the tap breaks the hush. You have told me how it happened, when, and now why. He wanted to give Bertha extra water. Then the rotten bench fell, and fear did the rest. The key, the welly prints, the glass and his own words all fit together. Nothing fair is left to doubt. Your case is proven, investigator. Well done!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You did it! The potting shed smells of soil and old string. It feels like a little cheer just went up. You solved the case in 25 actions.\n\nToby smashed Bertha, but it was an accident. Bertha was his pumpkin. Ms. Hale took him off the last watering shifts. She told him not to go in without a grown-up. So he took the key to sneak in and give Bertha extra water. Then the rotten bench fell on her. Toby got scared of getting into trouble. So he faked a break-in and blamed Mr. Thorne.\n\nHere is how you could tell.\n\nThe key was on its hook on Wednesday at half past three. Only Toby and Mia were in the shed. The next day, it was gone.\n\nToby told you he took it. He went in to water Bertha and tripped on the hose. The old bench fell on her. He broke the window so it would look like a burglar did it.\n\nMs. Hale found the door still locked at half past seven. So whoever went in had a key.\n\nMr. Dobbs's key book shows Mia had the spare key on Friday. But she only had it from 5:00 to 5:20.\n\nOn his eight o'clock rounds, Mr. Dobbs saw Bertha whole. The door was locked.\n\nAt about ten to nine, he heard a big thud. Then he heard smashing glass.\n\nThe glass lay outside on the path. So the window broke from inside. Nobody climbed in.\n\nMr. Thorne was at the fair's barbecue from seven till eleven.\n\nAt nine, he bought carrot cake from Mia at the cake tent, across town.\n\nOn the rota, Toby's watering days were crossed out. Ms. Hale had taken them away from him.\n\nToby wore trainers on a muddy morning. He was hiding his feet.\n\nSmall leaf-pattern welly prints were in the pumpkin mush. Only Toby and Mia have those wellies.\n\nToby said he was at home doing his jigsaw. That was a fib.\n\nThe old bench had a rotten leg that snapped. Its heavy pots crashed onto Bertha.\n\nThe missing key was hidden at the bottom of the water butt.\n\nWhen you talked about the key, Toby patted his hoodie pocket.\n\nToby blamed Mr. Thorne, then Mia. Then he took both stories back.\n\nIs there anything you still wonder about? Ask away!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "The potting shed goes quiet. Only a soft drip from the tap breaks the hush. You have told me how it happened, when, and now why. He wanted to give Bertha extra water. Then the rotten bench fell, and fear did the rest. The key, the welly prints, the glass and his own words all fit together. Nothing fair is left to doubt. Your case is proven, investigator. Well done!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You did it! The potting shed smells of soil and old string. It feels like a little cheer just went up. You solved the case in 25 actions.\n\nToby smashed Bertha, but it was an accident. Bertha was his pumpkin. Ms. Hale took him off the last watering shifts. She told him not to go in without a grown-up. So he took the key to sneak in and give Bertha extra water. Then the rotten bench fell on her. Toby got scared of getting into trouble. So he faked a break-in and blamed Mr. Thorne.\n\nHere is how you could tell.\n\nThe key was on its hook on Wednesday at half past three. Only Toby and Mia were in the shed. The next day, it was gone.\n\nToby told you he took it. He went in to water Bertha and tripped on the hose. The old bench fell on her. He broke the window so it would look like a burglar did it.\n\nMs. Hale found the door still locked at half past seven. So whoever went in had a key.\n\nMr. Dobbs's key book shows Mia had the spare key on Friday. But she only had it from 5:00 to 5:20.\n\nOn his eight o'clock rounds, Mr. Dobbs saw Bertha whole. The door was locked.\n\nAt about ten to nine, he heard a big thud. Then he heard smashing glass.\n\nThe glass lay outside on the path. So the window broke from inside. Nobody climbed in.\n\nMr. Thorne was at the fair's barbecue from seven till eleven.\n\nAt nine, he bought carrot cake from Mia at the cake tent, across town.\n\nOn the rota, Toby crossed out his own watering days.\n\nToby wore trainers on a muddy morning. He was hiding his feet.\n\nSmall leaf-pattern welly prints were in the pumpkin mush. Only Toby and Mia have those wellies.\n\nToby said he was at home doing his jigsaw. That was a fib.\n\nThe old bench had a rotten leg that snapped. Its heavy pots crashed onto Bertha.\n\nThe missing key was hidden at the bottom of the water butt.\n\nWhen you talked about the key, Toby patted his hoodie pocket.\n\nToby blamed Mr. Thorne, then Mia. Then he took both stories back.\n\nIs there anything you still wonder about? Ask away!",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    47
+  ],
+  "what": "The won ending lists among the proof that Toby crossed out his own watering days. Ms. Hale took the shifts from him and changed the rota herself, so the closing scene tells the motive's clue wrongly. Played here at sequence 47."
+}

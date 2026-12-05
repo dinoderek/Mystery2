@@ -1,0 +1,49 @@
+{
+  "id": "cafe-tin-looks-full",
+  "game": "midnight-train-ee1db378",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        28,
+        "narration"
+      ],
+      "was": "The Museum Café smells of toasted cereal and warm milk. It sits right beside the Railway Room. Little round tables fill the floor, each set with a jug of milk and a bowl of cereal. At the far end stands a counter, and on it sits a big biscuit tin. The corner table is worth a closer look, too.\n\nJack is sitting at a round table, munching cereal. He is tall, with spiky brown hair. His green dinosaur slippers have little claws on the toes. He keeps his eyes on his bowl. \"Morning! Lovely day for breakfast, isn't it?\" he chirps.",
+      "value": "The Museum Café smells of toasted cereal and warm milk. It sits right beside the Railway Room. Little round tables fill the floor, each set with a jug of milk and a bowl of cereal. At the far end stands a counter, and on it sits a big biscuit tin. It looks very full. The corner table is worth a closer look, too.\n\nJack is sitting at a round table, munching cereal. He is tall, with spiky brown hair. His green dinosaur slippers have little claws on the toes. He keeps his eyes on his bowl. \"Morning! Lovely day for breakfast, isn't it?\" he chirps."
+    },
+    {
+      "at": [
+        "events",
+        28,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "The Museum Café smells of toasted cereal and warm milk. It sits right beside the Railway Room. Little round tables fill the floor, each set with a jug of milk and a bowl of cereal. At the far end stands a counter, and on it sits a big biscuit tin. The corner table is worth a closer look, too.\n\nJack is sitting at a round table, munching cereal. He is tall, with spiky brown hair. His green dinosaur slippers have little claws on the toes. He keeps his eyes on his bowl. \"Morning! Lovely day for breakfast, isn't it?\" he chirps.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.location-cafe.png"
+        }
+      ],
+      "value": [
+        {
+          "text": "The Museum Café smells of toasted cereal and warm milk. It sits right beside the Railway Room. Little round tables fill the floor, each set with a jug of milk and a bowl of cereal. At the far end stands a counter, and on it sits a big biscuit tin. It looks very full. The corner table is worth a closer look, too.\n\nJack is sitting at a round table, munching cereal. He is tall, with spiky brown hair. His green dinosaur slippers have little claws on the toes. He keeps his eyes on his bowl. \"Morning! Lovely day for breakfast, isn't it?\" he chirps.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          },
+          "image_id": "midnight-train.location-cafe.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    31
+  ],
+  "what": "Arriving in the café, the narrator says the biscuit tin on the counter looks very full. The lid is off and half the chocolate biscuits are gone (ev_cafe_tin), evidence the player has not yet found. Transposed from self-play game a38845d8 at sequence 9."
+}

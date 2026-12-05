@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [The 3 Dec lines, replayed one at a time](#the-3-dec-lines-replayed-one-at-a-time) | narrator, evals |
 | 5 Dec | [Lies of their own](#lies-of-their-own) | narrator, evals |
 | 5 Dec | [Secrets that give way to enough](#secrets-that-give-way-to-enough) | narrator, evals |
 | 4 Dec | [One account per character, and questions that need nothing](#one-account-per-character-and-questions-that-need-nothing) | blueprints, judges, narrator, evals |
@@ -40,6 +41,28 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### The 3 Dec lines, replayed one at a time
+
+*narrator, evals*
+
+- **Problem:** The rules for secrets, news and a character's own day were
+  rewritten, but nothing replayed the 3 Dec lines that prompted them. There,
+  Tilly stonewalled the rosette and Mr. Okafor's sighting four times; Oliver
+  changed the subject on news that cleared him; and Oliver could not say when
+  his own dog was washed.
+- **Detected:** The operator's 3 Dec playtest of The Missing Blue Rosette.
+- **Solution:** Eleven single-turn cases on the rewritten case, in
+  `evaluation/runtime/cases/clue-graph/rosette/talk.ts`. Each is the game's
+  play up to one of its lines, built with the support helpers so the engine
+  checks it. Opened or not is graded by code; reacting and answering from
+  their day by `gm_roleplay` and `gm_fabrication`.
+- **Result:** One live sample each, on Haiku: 9 of 11 right. Tilly confessed
+  to the rosette and the sighting once, and stonewalled again on the line
+  after. She held to nothing on insistence twice. Oliver reacted to both
+  pieces of news, and Mrs. Dove and Mr. Okafor answered from their day. Asked
+  the time a second time, Oliver confessed his bun unasked. Still open: rates
+  at more samples.
 
 ### Lies of their own
 

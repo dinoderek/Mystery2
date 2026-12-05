@@ -65,9 +65,9 @@ Nothing merged between 29 October and 9 November.
   account contradicts the timeline were caught. The replayed lines went
   from 6 to 9 of 11 right with the prompt change; all five own-day lines
   were answered. Seven break entries were caught; the four known misses
-  were missed again. The three clean games passed every judge. Still open:
-  Oliver's crumb beat on news, Tilly holding out on the motive alone, and
-  the rates at three samples in issue 449.
+  were missed again. No judge raised a major on the three clean games.
+  Still open: Oliver's crumb beat on news, Tilly holding out on the motive
+  alone, and the rates at three samples in issue 449.
 
 ### The 3 Dec game in the break library
 

@@ -1636,10 +1636,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Mrs. Dove pauses, her tea towel swinging. \"I went straight back to my stall, dear, and there was such a queue for tea that I never looked up at the marquee door,\" she says. \"But it wasn't Oliver, I can tell you that. From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the judges' tea in, and he was still there when I came back. He never went back to the marquee.\"",
+      "narration": "Mrs. Dove pauses, her tea towel swinging. \"I went straight back to my stall, dear. I won't have folk blaming that boy, and I can tell you it wasn't Oliver,\" she says. \"From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the judges' tea in, and he was still there when I came back. He never went back to the marquee.\"",
       "narration_parts": [
         {
-          "text": "Mrs. Dove pauses, her tea towel swinging. \"I went straight back to my stall, dear, and there was such a queue for tea that I never looked up at the marquee door,\" she says. \"But it wasn't Oliver, I can tell you that. From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the judges' tea in, and he was still there when I came back. He never went back to the marquee.\"",
+          "text": "Mrs. Dove pauses, her tea towel swinging. \"I went straight back to my stall, dear. I won't have folk blaming that boy, and I can tell you it wasn't Oliver,\" she says. \"From quarter past ten until ten to eleven he stayed at my stall stacking paper cups. He even minded the stall while I took the judges' tea in, and he was still there when I came back. He never went back to the marquee.\"",
           "speaker": {
             "kind": "character",
             "key": "character:mrs-dove",
@@ -1743,10 +1743,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You step into the striped Dog-Washing Tent. Three big wash tubs fill the space. It smells of soap and wet dog. At the back, a towel rack holds fluffy towels. Water has spilled onto the grass by the door, next to a mud puddle.\n\nTall Mr. Okafor rinses a tub. \"Hello there!\" he says, smiling.\n\nTilly holds a damp terrier called Biscuit. \"Hi,\" she whispers.",
+      "narration": "You step into the striped Dog-Washing Tent. Three big wash tubs fill the space. It smells of soap and wet dog. At the back, a towel rack holds fluffy towels. Water has spilled onto the grass by the door, next to a mud puddle.\n\nTall Mr. Okafor rinses a tub. He looks up and gives you a friendly nod.\n\nTilly holds a damp terrier called Biscuit. \"Hi,\" she whispers.",
       "narration_parts": [
         {
-          "text": "You step into the striped Dog-Washing Tent. Three big wash tubs fill the space. It smells of soap and wet dog. At the back, a towel rack holds fluffy towels. Water has spilled onto the grass by the door, next to a mud puddle.\n\nTall Mr. Okafor rinses a tub. \"Hello there!\" he says, smiling.\n\nTilly holds a damp terrier called Biscuit. \"Hi,\" she whispers.",
+          "text": "You step into the striped Dog-Washing Tent. Three big wash tubs fill the space. It smells of soap and wet dog. At the back, a towel rack holds fluffy towels. Water has spilled onto the grass by the door, next to a mud puddle.\n\nTall Mr. Okafor rinses a tub. He looks up and gives you a friendly nod.\n\nTilly holds a damp terrier called Biscuit. \"Hi,\" she whispers.",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",
@@ -2453,10 +2453,10 @@
           "related_sequence": null
         }
       },
-      "narration": "You stand in the Dog-Washing Tent. It smells of soap and wet fur. Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
+      "narration": "Back in the Dog-Washing Tent, Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
       "narration_parts": [
         {
-          "text": "You stand in the Dog-Washing Tent. It smells of soap and wet fur. Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
+          "text": "Back in the Dog-Washing Tent, Tilly is brushing Biscuit's damp coat. She looks up, then down again. \"Oh. You're back.\"",
           "speaker": {
             "kind": "narrator",
             "key": "narrator",

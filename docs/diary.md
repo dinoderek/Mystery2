@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [The break libraries at three samples](#the-break-libraries-at-three-samples) | judges, evals |
 | 5 Dec | [Self-play before and after](#self-play-before-and-after) | narrator, judges, evals |
 | 5 Dec | [The accusation at five samples](#the-accusation-at-five-samples) | narrator, judges, evals |
 | 5 Dec | [Free character play, checked on main](#free-character-play-checked-on-main) | blueprints, narrator, judges, evals |
@@ -46,6 +47,26 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### The break libraries at three samples
+
+*judges, evals*
+
+- **Problem:** Most break rows had been judged one sample at a time, so a
+  catch or a clean pass could be luck. The older Rosette clean game had Mrs.
+  Dove blame "such a queue for tea", a queue its case does not have.
+- **Detected:** Issues 449 and 450's runs, by agents, at three samples on
+  `d9e0cd1c`: 40 narration and 35 blueprint entries, with their controls.
+- **Solution:** Three lines of that game were repaired, each rerun on its
+  own rows; each miss is marked with its rate, four marks caught 3 of 3
+  gone. Judging each clue of an any-one gate alone fixed two misses but
+  cost a third and raised a false alarm, so the operator kept the old brief.
+- **Result:** All 29 required narration entries were caught 3 of 3, nine
+  known misses 0 to 2 of 3; 31 of 35 blueprint entries 3 of 3. Every control
+  is clean but one false alarm. Still open: whether each clue of such a gate
+  must undo the lie alone; role-play on that Rosette game, major on a
+  repeated line in one sample only; spot-wording-leaks, caught on a repeat
+  its own patch adds, its wording major in 2 of 3.
 
 ### Self-play before and after
 
@@ -426,7 +447,7 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#460](https://github.com/dinoderek/Mystery2/pull/460),
 [#463](https://github.com/dinoderek/Mystery2/pull/463),
-[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#471](https://github.com/dinoderek/Mystery2/pull/471),
+[#466](https://github.com/dinoderek/Mystery2/pull/466)–[#472](https://github.com/dinoderek/Mystery2/pull/472),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450)
 
 ## 28-30 Nov

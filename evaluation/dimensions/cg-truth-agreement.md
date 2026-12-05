@@ -16,9 +16,10 @@ Do the facts the player hears agree with what really happened, in
 2. Every statement with `truth: false` disagrees with it, in the way its `why`
    explains, and is not secretly true.
 3. Where a false statement is taken back by a gate the player opens by
-   showing clues (`use`), those clues, with what the player holds by then,
-   contradict it or knock out the grounds it gives, and fit no innocent
-   reading. Read them as the player does, without the timeline; the
+   showing clues (`use`), those clues, with only what the player must hold
+   by then, contradict it or knock out the grounds it gives, and fit no
+   innocent reading. A gate that opens on any one of its clues needs each
+   to do so alone. Read them as the player does, without the timeline; the
    statement that takes it back does not count.
 4. Every `text` entry of a character's `account`, at its `at`, agrees with
    the timeline and every clue fact on who, what, where and when.
@@ -48,8 +49,9 @@ Not a fault:
 - `false_is_true` (major): a false statement agrees with the timeline, or its
   `why` does not fit what the character did.
 - `retraction_does_not_contradict` (major): the clues shown to take back a
-  false statement, with what the player holds, neither contradict it nor knock
-  out its grounds, or fit an innocent reading as well.
+  false statement, with what the player must hold, neither contradict it nor
+  knock out its grounds, or fit an innocent reading as well; where any one
+  clue opens the gate, judge each alone.
 - `detail_mismatch` (minor): a small difference that changes nothing about
   who, what, where or when, or a clue entry's `at` off its event.
 

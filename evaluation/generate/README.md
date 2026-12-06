@@ -69,7 +69,7 @@ human play remains the test of the experience.
 ### Creative expansion
 
 ```bash
-./dev generate blueprints/clue-graph/briefs/luigino-rum-baba.brief.json --compare --judge --repair 2 --config evaluation/config.codex.json
+./dev generate evaluation/experiments/luigino-rum-baba/input.brief.json --compare --judge --repair 2 --config evaluation/config.codex.json
 ```
 
 A brief with `coreTruth` instead of `hiddenTruth` lets each strategy expand the core cast, places and events independently. The core timeline, motive and identities stay fixed; each expanded truth is then locked before repairs. Multi-agent locks at truth architecture; single-agent locks its first case projection. Reports distinguish the shared core from per-arm truth hashes. This compares creativity, not identical stories. Luigino is an input, not an installed game. The dog is the only direct witness.

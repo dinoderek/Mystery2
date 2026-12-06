@@ -802,7 +802,7 @@
       }
     },
     "oscar_sock_in_egg": {
-      "text": "Oscar hid the Silver Lark in the dinosaur egg, wrapped in the green sock missing from his bare foot, and the torch left switched on beside it is the one he used.",
+      "text": "Oscar hid the Silver Lark in the dinosaur egg, wrapped in the green sock missing from his bare foot, and a museum torch was left switched on beside it.",
       "rule": {
         "all": [
           "ev_egg",

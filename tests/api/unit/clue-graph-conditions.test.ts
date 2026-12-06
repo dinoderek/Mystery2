@@ -230,6 +230,21 @@ describe("a named inference", () => {
     expect(issues(graph).filter((issue) => issue.startsWith("conclusions."))).toEqual([]);
   });
 
+  it("never names the culprit in an after or a seen tell either", () => {
+    const graph = greenhouse();
+    graph.conclusions.toby_owned_up = { text: "Toby owned up.", rule: { all: ["toby_drops_burglar", "culprit_toby"] } };
+    const confession = graph.clues.toby_confession;
+    if (confession.kind !== "statement" || confession.reached.by !== "gated") throw new Error("toby_confession is gated");
+    confession.reached.gate.after = { all: ["toby_not_mia", "toby_owned_up"] };
+    graph.clues.react_toby_pocket = { ...graph.clues.react_toby_pocket, reached: { by: "seen", with: "toby_owned_up" } } as ClueGraphCase["clues"][string];
+    expect(issues(graph)).toEqual(
+      expect.arrayContaining([
+        'clues.toby_confession.reached.gate.after.all.1: Conclusion "toby_owned_up" names the culprit through "culprit_toby"; only a conclusion\'s rule may',
+        'clues.react_toby_pocket.reached.with: Conclusion "toby_owned_up" names the culprit through "culprit_toby"; only a conclusion\'s rule may',
+      ]),
+    );
+  });
+
   it("is rejected where it needs the clue it opens, naming the field", () => {
     const graph = greenhouse();
     graph.conclusions.pen_and_rota = {

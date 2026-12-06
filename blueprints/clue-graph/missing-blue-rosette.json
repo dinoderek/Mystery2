@@ -553,7 +553,7 @@
       }
     },
     "biscuit_print_on_table": {
-      "text": "The muddy paw print beside the rosette's empty place is Biscuit's, left after twenty past ten: from then until his bath he was the only dog on the dry green with muddy paws.",
+      "text": "The muddy paw print beside the rosette's empty place is Biscuit's, the one muddy dog on the dry green, so it was left after twenty past ten, when he rolled in the mud.",
       "rule": {
         "all": [
           "clue_paw_print",

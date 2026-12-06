@@ -93,7 +93,7 @@ describe("generation strategies through the real command", () => {
   });
 
   it("repairs a changed truth while preserving team calls in their first round", async () => {
-    expect(await generate(["--strategy", "multi-agent", "--truth", write("seed.json", seed), "--repair", "1"], true)).toBe(0);
+    expect(await generate(["--strategy", "multi-agent", "--repair-strategy", "generalist", "--truth", write("seed.json", seed), "--repair", "1"], true)).toBe(0);
     const [file] = filesEnding("result.json");
     const result = await readResult(file);
     expect(result.rounds).toHaveLength(2);
@@ -108,7 +108,7 @@ describe("generation strategies through the real command", () => {
   });
 
   it("locks the architect's truth for checks and repair when none was supplied", async () => {
-    expect(await generate(["--strategy", "multi-agent", "--repair", "1"], true)).toBe(0);
+    expect(await generate(["--strategy", "multi-agent", "--repair-strategy", "generalist", "--repair", "1"], true)).toBe(0);
     const result = await readResult(filesEnding("result.json")[0]);
     expect(result.rounds![0].calls).toHaveLength(5);
     expect(result.rounds![0].summary.passed).toBe(false);

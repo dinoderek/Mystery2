@@ -65,8 +65,8 @@ Nothing merged between 29 October and 9 November.
 
 - **Problem:** Luigino's external repairs added claims the sequential plan could not prove.
 - **Detected:** The saved rounds showed a persistent proof gap and a new claim that the baba caused the illness.
-- **Solution:** Replay from the same archived draft with either the generalist or the owning authors, preserving both truth locks.
-- **Result:** Both arms record candidates and model calls. Targeted repair holds a regressive candidate and retries from the last accepted case.
+- **Solution:** Diagnose defects from the plans and send them to the owning authors while preserving both truth locks.
+- **Result:** Targeted repair is the default for sequential and parallel team generation. It keeps the last accepted case and can still be replayed against the generalist.
 
 ### Creative expansion of mystery seeds
 

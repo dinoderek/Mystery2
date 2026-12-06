@@ -23,10 +23,9 @@
  * blueprint, the narrator's for a turn, and for a game the narrator's on the
  * `server` binding, else the investigator's.
  *
- * Rounds (`generate --repair`) flatten into rows by round number: each round's
- * generator call and verdicts, then the generator call of a round that broke
- * before it was judged. Without rounds, `round` is null and the rows are the
- * result's production calls and verdicts.
+ * Rounds (`generate --repair`) flatten into rows by round number, followed by
+ * production calls without a judged round. Without rounds, `round` is null
+ * and the rows are the result's production calls and verdicts.
  */
 
 import fs from "node:fs";
@@ -43,6 +42,7 @@ import {
   SUBJECT_KINDS,
   TokensSchema,
   VerdictSchema,
+  unjudgedRepairCalls,
 } from "../core/result.ts";
 import type { ModelCall, Result, RunInfo, Subject, Verdict } from "../core/result.ts";
 
@@ -195,9 +195,10 @@ function subjectRows(result: Result, subject: number, versionOf: (id: string) =>
       }
       judged(round.verdicts, round.round);
     }
-    // A round that broke before it was judged left only its generator call, after the judged rounds' in `production`.
-    const recorded = rounds.reduce((count, round) => count + (round.calls?.length ?? 1), 0);
-    production.slice(recorded).forEach((call, index) => calls.push(callRow(call, { subject, round: rounds.length + index }, "generator", null)));
+    const targeted = result.run.attributes?.options.repair_strategy === "targeted-multi-agent";
+    unjudgedRepairCalls(result).forEach((call, index) => {
+      calls.push(callRow(call, { subject, round: targeted ? null : rounds.length + index }, "generator", null));
+    });
   }
   return { calls, verdicts };
 }

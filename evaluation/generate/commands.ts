@@ -43,10 +43,14 @@ import { caseParser } from "./blueprint-answer.ts";
 import { writeGenerationComparison } from "./comparison.ts";
 import { runMultiAgentGeneration } from "./multi-agent.ts";
 import { repairLoop, roundLines, runCostLine } from "./repair.ts";
+import { finishTargetedGeneration } from "./repair-selection.ts";
+import type { RepairStrategy } from "./repair-selection.ts";
 import { generationStrategies, lockBrief, readHiddenTruth } from "./strategy.ts";
 import type { GenerationStrategy } from "./strategy.ts";
 import { projectHiddenTruth } from "../../packages/blueprint-generator/src/hidden-truth.ts";
 import type { HiddenTruthSeed } from "../../packages/blueprint-generator/src/hidden-truth.ts";
+import { STORED_BLUEPRINT } from "../blueprint/inputs.ts";
+import { originalRepairPlans } from "./targeted-repair.ts";
 
 /** A case's repair rounds when `--repair` is not given, and the most it may ask for. */
 export const CLUE_GRAPH_REPAIR = { default: 2, max: 5 } as const;
@@ -65,7 +69,8 @@ const HELP = formatHelp({
     ["--compare", "run all three strategies with the same locked truth or expandable core, model and repair ceiling; save comparison.json and comparison.md"],
     ["--judge", "judge each case straight after, as judge blueprint does"],
     ["--repair <n>", `up to n rounds in which the generator fixes the faults its failing checks and judges report, and every check and judge runs again (default: ${CLUE_GRAPH_REPAIR.default}, at most ${CLUE_GRAPH_REPAIR.max})`],
-    ["--install", "copy each case into the game's library at blueprints/clue-graph/<metadata.id>.json once its final round passed every check and judge it ran"],
+    ["--repair-strategy <name>", "generalist or targeted-multi-agent (default for a multi-agent generation outside --compare)"],
+    ["--install", "copy each selected case into blueprints/clue-graph/<metadata.id>.json if it passed every check and judge it ran"],
     ["--parallelism <n>", "how many cases to generate at once (default: 1)"],
     ["--quiet", "no live progress digest"],
   ],
@@ -93,6 +98,15 @@ export function parseRepair(value: OptionValue): number {
   if (!Number.isInteger(parsed) || parsed < 0) throw new UsageError(`--repair needs a whole number of rounds, got "${String(value)}"`);
   if (parsed > CLUE_GRAPH_REPAIR.max) throw new UsageError(`--repair runs at most ${CLUE_GRAPH_REPAIR.max} rounds on a case, got ${parsed}`);
   return parsed;
+}
+
+function repairStrategy(value: OptionValue, strategies: readonly GenerationStrategy[]): RepairStrategy {
+  const team = strategies.length === 1 && strategies[0] !== "single-agent";
+  if (value === undefined) return team ? "targeted-multi-agent" : "generalist";
+  if (value === "generalist") return value;
+  if (value !== "targeted-multi-agent") throw new UsageError("--repair-strategy needs generalist or targeted-multi-agent");
+  if (!team) throw new UsageError("targeted-multi-agent repair needs one multi-agent generation strategy");
+  return value;
 }
 
 interface BriefInput {
@@ -156,7 +170,9 @@ interface RunSettings {
  * Sends the generation prompt through the job's binding and returns the case
  * to keep. Throws, with the stage tagged, when the call gave nothing to keep.
  */
-async function produce(job: Job, subject: BlueprintSubject, settings: RunSettings): Promise<unknown> {
+async function produce(
+  job: Job, subject: BlueprintSubject, settings: RunSettings,
+): Promise<{ blueprint: unknown; artifacts?: Record<string, unknown> }> {
   const { timer, folder } = subject;
   if (job.strategy !== "single-agent") {
     subject.production = [];
@@ -169,7 +185,7 @@ async function produce(job: Job, subject: BlueprintSubject, settings: RunSetting
     }));
     subject.blueprintCall = made.blueprintCall;
     job.brief = { ...job.brief, hiddenTruth: made.hiddenTruth };
-    return made.blueprint;
+    return { blueprint: made.blueprint, artifacts: made.artifacts };
   }
   const chatInput = await timer.stage("build_generation_input", () => buildClueGraphGenerationChatInput(job.brief));
   settings.write(`[eval] ${job.id}: generating via ${job.binding.name}${job.binding.model ? ` (${job.binding.model})` : ""}`);
@@ -192,9 +208,9 @@ async function produce(job: Job, subject: BlueprintSubject, settings: RunSetting
     );
     subject.production = [outcome.call];
     if (!settings.quiet && outcome.ok) settings.write(`[eval] ${job.id}: generated (${formatDuration(timer.lastStageMs())})`);
-    if (outcome.ok) return outcome.value;
+    if (outcome.ok) return { blueprint: outcome.value };
     // An answer that was JSON but not an object is still the subject.
-    if (parser.lastRejected() !== undefined) return parser.lastRejected();
+    if (parser.lastRejected() !== undefined) return { blueprint: parser.lastRejected() };
     throw Object.assign(new Error(`generation failed after ${outcome.call.attempts.length} attempt(s): ${outcome.error}`), { runErrorStage: "generate" });
   } finally {
     digest.stop();
@@ -205,6 +221,7 @@ interface JudgeSettings {
   binding: ResolvedBinding | null;
   /** The most repair rounds after round 0; 0 for none. */
   repair: number;
+  repairStrategy: RepairStrategy;
 }
 
 /** Generates, stores and checks one case, and writes its result. A broken generation is that result's `run_error`. */
@@ -212,7 +229,7 @@ async function runJob(job: Job, settings: RunSettings & JudgeSettings): Promise<
   const folder = settings.run.subject({ kind: "blueprint", id: job.id });
   const subject: BlueprintSubject = { run: settings.run, folder, id: job.id, timer: createRunTimer(), production: null };
   try {
-    const blueprint = await produce(job, subject, settings);
+    const { blueprint, artifacts } = await produce(job, subject, settings);
     if (job.brief.coreTruth && !job.brief.hiddenTruth) {
       // Single-agent expansion is part of its first case; freeze before repair.
       try { job.brief = { ...job.brief, hiddenTruth: projectHiddenTruth(blueprint) }; }
@@ -235,6 +252,16 @@ async function runJob(job: Job, settings: RunSettings & JudgeSettings): Promise<
         quiet: settings.quiet,
         write: settings.write,
       };
+      if (settings.repairStrategy === "targeted-multi-agent") {
+        const { hiddenTruth } = job.brief;
+        if (!artifacts || !hiddenTruth) throw new Error("Targeted repair requires the authoring artifacts and frozen truth");
+        const sequential = job.strategy === "multi-agent-sequential";
+        return { job, subject, result: await finishTargetedGeneration(subject, repairSettings, {
+          brief: { ...job.brief, hiddenTruth }, original: artifacts, sequential,
+          initial: { blueprint, verdicts: result.verdicts, path: STORED_BLUEPRINT,
+            plans: originalRepairPlans(artifacts, hiddenTruth, sequential) },
+        }, result) };
+      }
       return { job, result: await repairLoop(subject, repairSettings, { blueprint, result }), subject };
     } catch (error) {
       // Round 0 stays the result; the error that stopped the loop is its run error.
@@ -323,6 +350,7 @@ export const generateCommand: EvalCommand = {
         compare: { type: "boolean" },
         judge: { type: "boolean" },
         repair: { type: "string" },
+        "repair-strategy": { type: "string" },
         install: { type: "boolean" },
         parallelism: { type: "string" },
         quiet: { type: "boolean" },
@@ -334,6 +362,7 @@ export const generateCommand: EvalCommand = {
     const quiet = values.quiet === true;
     const repair = parseRepair(values.repair);
     const strategies = generationStrategies(values);
+    const chosenRepair = repairStrategy(values["repair-strategy"], strategies);
     const compare = values.compare === true;
     const briefs = await readBriefs(positionals, await readHiddenTruth(values.truth), compare);
 
@@ -352,7 +381,8 @@ export const generateCommand: EvalCommand = {
       bindings: bindingsUsed(jobs, judge),
       attributes: {
         // `--install` acts after the run, on what it made; `--judge` shows in the judges.
-        options: { repair, ...(compare ? { strategy: "comparison" } : strategies[0] !== "single-agent" ? { strategy: strategies[0] } : {}) },
+        options: { repair, ...(compare ? { strategy: "comparison" } : strategies[0] !== "single-agent"
+          ? { strategy: strategies[0], repair_strategy: chosenRepair } : {}) },
         inputs: briefs.map(({ slug, brief }) => ({ id: slug, hash: contentHash(brief) })),
         judges: selectedJudgeIds(judge ? "all" : "none"),
         models: { generator: jobs.map((job) => bindingLabel(job.binding)), judge: judge ? [bindingLabel(judge)] : [] },
@@ -361,7 +391,7 @@ export const generateCommand: EvalCommand = {
       },
     });
     context.out(`[eval] run=${run.dir}`);
-    const settings = { run, quiet, write: context.out, binding: judge, repair };
+    const settings = { run, quiet, write: context.out, binding: judge, repair, repairStrategy: chosenRepair };
     const done = await mapPool(jobs, parallelism, (job) => runJob(job, settings));
     const index = await run.finish();
     const comparable = compare ? await compareAll(done, settings) : true;

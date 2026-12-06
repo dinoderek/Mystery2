@@ -59,9 +59,8 @@ task's count once, on the final tree.
 copies a case that passed everything into the config root's
 `blueprints/clue-graph/`, never replacing files; a failed install exits 1.
 
-**Repair** (`docs/blueprint-generation-flows.md`): round `n` is kept in
-`rounds/<n>/` and `result.json`'s `rounds[]`; the result is the last round's,
-installed only if it passed everything.
+**Repair.** Candidates are saved under `rounds/<n>/`. The result and
+installation use the selected case. See [repair strategies](generate/README.md#repair-and-replay).
 
 ## Output
 

@@ -39,9 +39,8 @@ write `case.json`.
 and place identities. A brief can supply `hiddenTruth` instead. Checks and
 repairs enforce this lock.
 
-`--compare` requires a fixed truth or expandable core and runs all three strategies for each brief/model
-pair. It refuses `--strategy` and `--install`: all three candidates remain available
-for review. The ordinary single-strategy command retains installation support.
+`--compare` requires fixed or expandable truth and uses generalist repair
+across all three strategies. It refuses `--strategy` and `--install`.
 
 Reports appear under `comparisons/` as `comparison.json` and `comparison.md`.
 They preserve first-pass and final measurements, exact truth hashes, validation
@@ -49,14 +48,10 @@ and judge outcomes, distinct feasible culprit routes, confession dependence,
 turn costs, detour allowance and common rule leaves. Common leaves are not a
 complete bottleneck analysis; additional prerequisites may be shared.
 
-The existing engine's route calculation accounts for walking, searching,
-conversation and the final-turn greeting limit. It checks paths without
-bluffing. Multiple orderings of the same evidence do not count as new routes.
-At least two feasible routes, including one without the culprit's gated true
-statements, must pass the normal validator; size requirements can demand more.
-Logical reachability cannot prove that a child will notice a clue or find a
-deduction convincing. The independent case judges assess those questions;
-human play remains the test of the experience.
+The engine counts distinct minimal evidence sets and costs walking, search
+and conversation without bluffs. Validation requires at least two feasible
+routes, including one without gated culprit admissions. The judges assess
+deduction and discoverability.
 
 
 ### Creative expansion
@@ -72,7 +67,17 @@ Multi-agent locks at truth architecture; single-agent locks its first case
 projection. Reports distinguish the shared core from per-arm truth hashes.
 Luigino is an input, and the dog is the only direct witness.
 
-## Repair replay pilot
+## Repair and replay
+
+Normal multi-agent generation defaults to `targeted-multi-agent` repair.
+It reuses unaffected plans, including the independent planner in parallel
+mode. Use `--repair-strategy generalist` to opt out. Single-agent generation
+uses generalist repair. `--repair 0` skips repair and `--judge` selects the
+five blueprint judges.
+
+Targeted repair freezes the truth and promotes only improvements without a
+new major finding, lost pass or editor regression. `result.json` points to
+the selected case and `selected.json` records the attempt decisions.
 
 ```bash
 ./dev eval repair replay <saved-sequential-subject-dir> --config evaluation/config.codex.json
@@ -81,11 +86,6 @@ Luigino is an input, and the dog is the only direct witness.
 Replay starts from archived round zero and its five blueprint verdicts.
 Use `--repair-strategy generalist` or `--repair-strategy targeted-multi-agent`
 to run one arm. Both get two attempts by default, or one with `--repair 1`.
-The coordinator diagnoses the earliest faulty role. Targeted repairs keep both
-truth locks and reuse valid upstream plans. They promote only improvements
-without a new major finding, lost pass or editor regression. Disputed findings
-and blocked routes stay available for review.
-
 The archive stays untouched. The new run's `repair-comparison.json` counts
 all replay calls, including rejected attempts. Each arm keeps the candidates,
 verdicts and selection. Replay writes no installed case.

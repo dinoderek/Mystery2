@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 6 Dec | [Every multi-clue gate to the bar](#every-multi-clue-gate-to-the-bar) | blueprints, judges, evals |
 | 5 Dec | [Gates that name their inferences](#gates-that-name-their-inferences) | blueprints, judges, narrator, evals |
 | 5 Dec | [One bar for clue logic](#one-bar-for-clue-logic) | judges, narrator, evals |
 | 5 Dec | [Cooperating mystery authors](#cooperating-mystery-authors) | blueprints, evals |
@@ -52,7 +53,29 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 3-5 Dec
+## 3-6 Dec
+
+### Every multi-clue gate to the bar
+
+*blueprints, judges, evals*
+
+- **Problem:** Some gates broke a lie on a clue that, alone, did not make
+  sense as breaking it: Mia's cake-tent alibi answered Toby's "she could have
+  slipped away" with no crash time, and a floury bag in the willow had Sam
+  confess to the tower with nothing tying him to the willow.
+- **Detected:** The bar's library run caught the Mia gate on the clean case;
+  agents audited the other gates holding two or more clues, and a reviewer
+  found the willow.
+- **Solution:** Of 18 such gates, four now open on named inferences: the
+  torch or the sock in the egg (Oscar), Biscuit's print (Tilly), the crash
+  time with the cake (Mia), and Mrs. Reed's sighting with the key or the star
+  prints with the trainers (Sam). The case judges' preamble reads
+  `clue-graph/4` conditions, and no gate, tell or hidden spot may name the
+  culprit's conclusion.
+- **Result:** All five case judges moved. The case library caught 32 of 35
+  entries 3 of 3, and every clean case, Greenhouse included, came out clean
+  3 of 3 in its last run. Still open: the glow and Sam's-lunch entries, which
+  passing samples graded minor, are known misses, as the operator ruled.
 
 ### Gates that name their inferences
 
@@ -562,7 +585,7 @@ Also:
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#482](https://github.com/dinoderek/Mystery2/pull/482)–[#483](https://github.com/dinoderek/Mystery2/pull/483),
 [#485](https://github.com/dinoderek/Mystery2/pull/485),
-[#487](https://github.com/dinoderek/Mystery2/pull/487)–[#488](https://github.com/dinoderek/Mystery2/pull/488),
+[#487](https://github.com/dinoderek/Mystery2/pull/487)–[#489](https://github.com/dinoderek/Mystery2/pull/489),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
 [#478](https://github.com/dinoderek/Mystery2/issues/478)–[#479](https://github.com/dinoderek/Mystery2/issues/479)
 

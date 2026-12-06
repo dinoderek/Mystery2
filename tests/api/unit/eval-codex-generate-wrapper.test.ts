@@ -22,7 +22,7 @@ if (fs.existsSync("case.json")) fs.copyFileSync("case.json", "seen-by-agent-case
 const stage = JSON.parse(fs.readFileSync("generation-stage.json", "utf8"));
 if (!process.env.STUB_SKIP_OUTPUT) fs.writeFileSync(stage.output_file, process.env.STUB_OUTPUT);
 const answerAt = args.indexOf("--output-last-message");
-fs.writeFileSync(args[answerAt + 1], "A summary, not the JSON artifact.");
+fs.writeFileSync(args[answerAt + 1], process.env.STUB_REPLY || "A summary, not the JSON artifact.");
 process.stdout.write(process.env.STUB_EVENTS);
 process.stderr.write(process.env.STUB_STDERR || "");
 process.exit(Number(process.env.STUB_EXIT || "0"));
@@ -37,6 +37,7 @@ interface WrapperOptions {
   events?: unknown[];
   rawOutput?: string;
   skipOutput?: boolean;
+  reply?: string;
   exitCode?: number;
   existingWorkspace?: boolean;
   stderr?: string;
@@ -69,6 +70,7 @@ async function runWrapper(options: WrapperOptions = {}) {
       EVAL_STREAM_FILE: streamFile,
       STUB_OUTPUT: options.rawOutput ?? JSON.stringify(FIXTURE_CASE),
       STUB_SKIP_OUTPUT: options.skipOutput ? "1" : "",
+      STUB_REPLY: options.reply ?? "",
       STUB_EVENTS: `${(options.events ?? []).map((event) => JSON.stringify(event)).join("\n")}\n`,
       STUB_EXIT: String(options.exitCode ?? 0),
       STUB_STDERR: options.stderr ?? "",
@@ -164,9 +166,22 @@ describe("codex-generate.sh wrapper", () => {
   });
 
   it("fails if no output file was written, even if the final chat answer exists", async () => {
-    const { result } = await runWrapper({ skipOutput: true });
+    const { result } = await runWrapper({ skipOutput: true, reply: JSON.stringify(FIXTURE_CASE) });
     expect(result.status).toBe(3);
     expect(result.stderr).toContain("agent did not produce case.json");
+  });
+
+  it("keeps a JSON reply for an opted-in coordinator plan with no output file", async () => {
+    const plan = { disposition: "blocked", reason: "The proof is absent from the lock." };
+    const { result, workspace } = await runWrapper({
+      skipOutput: true, reply: JSON.stringify(plan),
+      userMessage: {
+        generation_stage: { role: "repair-coordinator", output_kind: "plan", output_file: "artifact.json", accept_reply: true },
+      },
+    });
+    expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(JSON.parse(result.stdout).result)).toEqual(plan);
+    expect(await readJson(path.join(workspace, "artifact.json"))).toEqual(plan);
   });
 
   it("surfaces startup diagnostics when Codex fails before emitting a stream error", async () => {

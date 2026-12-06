@@ -113,8 +113,9 @@ async function runStage<T>(
   return result.value;
 }
 
-const COORDINATOR = `Diagnose defects in a children's mystery. Your output is a repair plan, never a story or a blueprint.
+const COORDINATOR = `Diagnose defects in a children's mystery. Write the plan to artifact.json or return it as your final JSON reply.
 Trace each finding to the earliest faulty authoring artifact. A judge is fallible. Cite actual fields supporting your diagnosis.
+Use blueprint for the current case. The historical case-assembler artifact predates case-revision and may lack clues introduced later.
 Choose one owner this attempt. Group related findings if the same owner can address them; prefer a local fix when supported.
 If an existing clue or statement disproves a judge's finding, record the disagreement; do not invent evidence to satisfy a mistaken reading.
 Target at least one repairable major finding where possible. If required proof depends on a missing fact in the frozen truth, explain exactly what is missing.
@@ -164,7 +165,9 @@ async function coordinate(input: TargetedInput): Promise<Plan> {
   return runStage(context, "repair-coordinator", {
     systemPrompt: COORDINATOR + "\n\n" + JSON.stringify(answerSchema),
     userMessage: JSON.stringify({
-      story_brief: brief, generation_stage: { role: "repair-coordinator", output_kind: "plan", output_file: "artifact.json" },
+      story_brief: brief, generation_stage: {
+        role: "repair-coordinator", output_kind: "plan", output_file: "artifact.json", accept_reply: true,
+      },
       artifacts, verdicts: parent.verdicts, major_findings: major, history,
       dependencies: { "character-dramaturg": ["hiddenTruth"], "route-designer": ["hiddenTruth", "character-dramaturg"],
         "case-assembler": ["hiddenTruth", "character-dramaturg", "route-designer"], "story-editor": ["candidate"],

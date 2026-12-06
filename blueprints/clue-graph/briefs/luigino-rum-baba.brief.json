@@ -1,0 +1,60 @@
+{
+  "brief": "A short domestic mystery: a rum baba disappears from Nonna's fridge and someone has been sick in a corner of her living room. Nonna blames the dog. The human detective must find out what happened. Preserve the locked facts; do not introduce a human eyewitness to the taking, eating or sickness. The dog is the only direct witness and communicates through ordinary dog behaviour, never speech or human-like testimony. Keep the incident gentle and brief; Luigino is now well. Do not add a new decisive trace, event, person or place to make a proof route work. If the locked facts cannot support sufficient independent proof, report the limitation rather than inventing it.",
+  "size": "small",
+  "titleHint": "Luigino and the Missing Rum Baba",
+  "sizeOverrides": {
+    "locations": {
+      "min": 2,
+      "max": 2
+    },
+    "suspects": {
+      "min": 1,
+      "max": 1
+    },
+    "witnesses": {
+      "min": 1,
+      "max": 1
+    },
+    "clues": {
+      "min": 8,
+      "max": 12
+    },
+    "gated_clues": {
+      "min": 1
+    }
+  },
+  "hiddenTruth": {
+    "truth": {
+      "timeline": [
+        "15:00: Nonna's rum baba is in the fridge in her kitchen.",
+        "15:05: Luigino takes the rum baba from the fridge and eats it secretly. The dog sees him. Luigino keeps a sticky napkin with baba residue in his pocket.",
+        "15:10: Luigino feels sick and vomits in a corner of Nonna's living room, leaving a vomit stain on his sleeve. The dog sees this too. No other person witnesses the taking, eating or vomiting.",
+        "15:15: Nonna discovers the mess in the living room and blames the dog. Luigino stays silent because he fears being scolded. The dog did not eat the baba or make the mess. The sticky napkin and the stained sleeve are still present.",
+        "At the start of the investigation, Luigino has recovered and is well."
+      ],
+      "motive": "Luigino wanted to eat the tempting rum baba without asking permission. After being sick, he was afraid of being scolded and let the dog take the blame."
+    },
+    "characters": {
+      "luigino": {
+        "name": "Luigino",
+        "role": "culprit"
+      },
+      "dog": {
+        "name": "The dog",
+        "role": "suspect"
+      },
+      "nonna": {
+        "name": "Nonna",
+        "role": "witness"
+      }
+    },
+    "locations": {
+      "kitchen": {
+        "name": "Nonna's kitchen"
+      },
+      "living_room": {
+        "name": "Nonna's living room"
+      }
+    }
+  }
+}

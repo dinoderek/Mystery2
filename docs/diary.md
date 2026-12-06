@@ -76,6 +76,8 @@ Nothing merged between 29 October and 9 November.
   entries 3 of 3, and every clean case, Greenhouse included, came out clean
   3 of 3 in its last run. Still open: the glow and Sam's-lunch entries, which
   passing samples graded minor, are known misses, as the operator ruled.
+- Also: Oliver's account now tells his morning at the tea stall, which the
+  knowledge judge found missing on the clean Rosette.
 
 ### Gates that name their inferences
 
@@ -584,8 +586,7 @@ Also:
 [#451](https://github.com/dinoderek/Mystery2/pull/451)–[#456](https://github.com/dinoderek/Mystery2/pull/456),
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#482](https://github.com/dinoderek/Mystery2/pull/482)–[#483](https://github.com/dinoderek/Mystery2/pull/483),
-[#485](https://github.com/dinoderek/Mystery2/pull/485),
-[#487](https://github.com/dinoderek/Mystery2/pull/487)–[#489](https://github.com/dinoderek/Mystery2/pull/489),
+[#485](https://github.com/dinoderek/Mystery2/pull/485)–[#489](https://github.com/dinoderek/Mystery2/pull/489),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
 [#478](https://github.com/dinoderek/Mystery2/issues/478)–[#479](https://github.com/dinoderek/Mystery2/issues/479)
 

@@ -1,5 +1,5 @@
 /**
- * `generate --repair <n>`: after round 0 (generate, check, judge), each later
+ * Generalist repair: after round 0 (generate, check, judge), each later
  * round hands the generator agent its last case and the reports it failed,
  * and has it fix those faults in place; then the mechanical check and every
  * judge runs again, since a fix can break another dimension. The loop stops
@@ -24,7 +24,7 @@ import { runErrorOf, writeBlueprintResult } from "../blueprint/subject.ts";
 import type { BlueprintSubject } from "../blueprint/subject.ts";
 import type { ResolvedBinding } from "../core/config.ts";
 import { formatDuration, startDigest } from "../core/progress.ts";
-import { summarize } from "../core/result.ts";
+import { summarize, unjudgedRepairCalls } from "../core/result.ts";
 import type { ModelCall, Result, Round, RunError, Verdict } from "../core/result.ts";
 import { runModel } from "../core/runner.ts";
 import { createRunTimer } from "../core/timing.ts";
@@ -102,9 +102,10 @@ function formatTotal(costs: ReadonlyArray<number | null>): string {
 export function roundCosts(result: Result): Array<{ label: string; cost: number | null }> {
   const rounds = result.rounds ?? [];
   const costs = rounds.map((round) => ({ label: `round ${round.round}`, cost: round.cost_usd }));
-  const recorded = rounds.reduce((count, round) => count + (round.calls?.length ?? 1), 0);
-  const unjudged = (result.production?.calls ?? []).slice(recorded);
-  unjudged.forEach((call, index) => costs.push({ label: `round ${rounds.length + index} (broke)`, cost: call.cost_usd }));
+  const targeted = result.run?.attributes?.options.repair_strategy === "targeted-multi-agent";
+  unjudgedRepairCalls(result).forEach((call, index) => costs.push({
+    label: targeted ? `unjudged call ${index + 1}` : `round ${rounds.length + index} (broke)`, cost: call.cost_usd,
+  }));
   return costs;
 }
 
@@ -158,7 +159,7 @@ interface RepairRequest {
 }
 
 /** Calls the generator to repair a blueprint; returns the blueprint to judge next. Records the call even when it gave nothing to keep. */
-async function repairCall(subject: BlueprintSubject, settings: RepairSettings, { round, blueprint, verdicts, dir }: RepairRequest) {
+export async function repairCall(subject: BlueprintSubject, settings: RepairSettings, { round, blueprint, verdicts, dir }: RepairRequest) {
   const step = `repair-${round}`;
   const digest = startDigest(`${subject.id} ${step}`, [step], { logDir: path.join(dir, "logs"), quiet: settings.quiet, write: settings.write });
   const parser = settings.parser();

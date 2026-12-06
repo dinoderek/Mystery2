@@ -11,7 +11,7 @@
  * | `summary`    | Counts by status and one `passed` flag, which must agree with `verdicts` |
  * | `run_error`  | Set only when the run itself broke |
  * | `timing`     | Stage timings, in milliseconds |
- * | `rounds`     | Only from `generate --repair`: each round's blueprint, model call, verdicts and cost, round 0 first; the last is the result's own |
+ * | `rounds`     | Judged generation and repair rounds; `subject.path` identifies the selected blueprint |
  *
  * A stored subject keeps the shape it has on its own (a blueprint is a
  * clue-graph case, a trace or a captured turn its harness's shape), so the same
@@ -280,7 +280,7 @@ export const ResultSchema = z
   });
 export type Result = z.infer<typeof ResultSchema>;
 
-/** Rounds count up from 0, each summary matches its verdicts, and the last round is the result's blueprint and verdicts. */
+/** Rounds count up from 0, with the selected case's verdicts also on the result. */
 function checkRounds(result: Result, ctx: z.RefinementCtx): void {
   const rounds = result.rounds ?? [];
   rounds.forEach((round, index) => {
@@ -293,12 +293,38 @@ function checkRounds(result: Result, ctx: z.RefinementCtx): void {
   });
   const last = rounds.at(-1);
   if (last === undefined) return;
+  if (result.run.attributes?.options.repair_strategy === "targeted-multi-agent") {
+    const selected = rounds.find(({ path: file }) => file === result.subject.path);
+    if (!selected || JSON.stringify(selected.verdicts) !== JSON.stringify(result.verdicts))
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["rounds"], message: "the selected round must match the result's path and verdicts" });
+    return;
+  }
   if (JSON.stringify(last.verdicts) !== JSON.stringify(result.verdicts)) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["rounds"], message: "the last round's verdicts are not the result's" });
   }
   if (last.path !== result.subject.path) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["rounds"], message: `the last round's blueprint ${last.path} is not the subject's (${result.subject.path})` });
   }
+}
+
+/** Targeted attempts without a judged case can occur between recorded rounds. */
+export function unjudgedRepairCalls(result: Result): ModelCall[] {
+  const production = result.production?.calls ?? [];
+  const recorded = (result.rounds ?? []).flatMap((round) => round.calls ?? [round.call]);
+  if (result.run?.attributes?.options.repair_strategy !== "targeted-multi-agent")
+    return production.slice(recorded.length);
+  const remaining = new Map<string, number>();
+  for (const call of recorded) {
+    const key = JSON.stringify(call);
+    remaining.set(key, (remaining.get(key) ?? 0) + 1);
+  }
+  return production.filter((call) => {
+    const key = JSON.stringify(call);
+    const count = remaining.get(key) ?? 0;
+    if (count === 0) return true;
+    remaining.set(key, count - 1);
+    return false;
+  });
 }
 
 /** Version 3 holds no `analyzer` verdict, in the result or any round. */

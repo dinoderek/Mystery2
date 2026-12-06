@@ -237,6 +237,7 @@ describe("evaluation", () => {
       "judge blueprint",
       "judge breaks",
       "validate",
+      "repair replay",
       "judge game",
       "judge turn",
       "cases",

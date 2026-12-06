@@ -10,15 +10,13 @@ store ids.
 `./dev generate` writes `clue-graph/4` cases from a
 brief (`packages/blueprint-generator/src/clue-graph-brief.ts`). The default is one
 author; `--strategy multi-agent` and `--strategy multi-agent-sequential`
-use cooperating authors.
-Locked-truth comparisons: [generation runbook](../evaluation/generate/README.md).
+use cooperating authors and targeted repair by default.
+[Generation and repair runbook](../evaluation/generate/README.md).
 Prompt: `packages/blueprint-generator/src/clue-graph-prompt.md`; workspace:
 `evaluation/generator-harness/template/README.md`. `--repair <n>` runs
-up to `n` rounds while anything fails, two by default and five at most
-(`evaluation/generate/repair.ts`): the agent fixes the faults `repair.json`
-quotes as data, and the check and, with `--judge`, every judge reruns on the
-case alone. Round 0 is kept. `--install` copies a
-passing final case to `blueprints/clue-graph/`.
+up to `n` attempts, two by default and five at most. The check and, with
+`--judge`, every judge reruns on revised cases. Round 0 is kept.
+`--install` copies a passing selected case to `blueprints/clue-graph/`.
 
 ## Generating images
 

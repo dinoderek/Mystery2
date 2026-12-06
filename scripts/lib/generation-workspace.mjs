@@ -34,7 +34,8 @@ function stageOf(message) {
   if (stage.output_file !== expected) {
     throw new Error(`generation_stage.output_file must be ${expected} for ${stage.output_kind}`);
   }
-  return { role: stage.role, output_kind: stage.output_kind, output_file: expected };
+  return { role: stage.role, output_kind: stage.output_kind, output_file: expected,
+    ...(stage.accept_reply === true && stage.output_kind === "plan" ? { accept_reply: true } : {}) };
 }
 
 function newWorkspace() {
@@ -183,6 +184,15 @@ function finish(provider, workspace, streamFile, status = "0") {
   const reported = provider === "codex" ? codexReported(streamFile, status, workspace) : {};
   const stage = stageOf({ generation_stage: JSON.parse(fs.readFileSync(path.join(workspace, "generation-stage.json"), "utf8")) });
   const output = path.join(workspace, stage.output_file);
+  if (provider === "codex" && stage.accept_reply && !fs.existsSync(output)) {
+    const reply = path.join(workspace, "codex-answer.txt");
+    if (fs.existsSync(reply)) {
+      const raw = fs.readFileSync(reply, "utf8").trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, "$1");
+      let value;
+      try { value = JSON.parse(raw); } catch { /* A prose reply is not an artifact. */ }
+      if (value && typeof value === "object" && !Array.isArray(value)) writeJson(output, value);
+    }
+  }
   if (!fs.existsSync(output)) {
     process.stderr.write(`agent did not produce ${stage.output_file} in ${workspace}\n`);
     process.exit(3);

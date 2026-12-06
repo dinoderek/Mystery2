@@ -158,7 +158,7 @@ interface RepairRequest {
 }
 
 /** Calls the generator to repair a blueprint; returns the blueprint to judge next. Records the call even when it gave nothing to keep. */
-async function repairCall(subject: BlueprintSubject, settings: RepairSettings, { round, blueprint, verdicts, dir }: RepairRequest) {
+export async function repairCall(subject: BlueprintSubject, settings: RepairSettings, { round, blueprint, verdicts, dir }: RepairRequest) {
   const step = `repair-${round}`;
   const digest = startDigest(`${subject.id} ${step}`, [step], { logDir: path.join(dir, "logs"), quiet: settings.quiet, write: settings.write });
   const parser = settings.parser();

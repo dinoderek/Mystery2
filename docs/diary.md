@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 6 Dec | [Targeted repair replay](#targeted-repair-replay) | evals |
 | 6 Dec | [Creative expansion of mystery seeds](#creative-expansion-of-mystery-seeds) | blueprints, evals |
 | 6 Dec | [Sequential mystery authors](#sequential-mystery-authors) | blueprints, evals |
 | 6 Dec | [One bar and named inferences, checked on main](#one-bar-and-named-inferences-checked-on-main) | judges, narrator, evals |
@@ -57,6 +58,15 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 6 Dec
+
+### Targeted repair replay
+
+*evals*
+
+- **Problem:** Luigino's external repairs added claims the sequential plan could not prove.
+- **Detected:** The saved rounds showed a persistent proof gap and a new claim that the baba caused the illness.
+- **Solution:** Replay from the same archived draft with either the generalist or the owning authors, preserving both truth locks.
+- **Result:** Both arms record candidates and model calls. Targeted repair holds a regressive candidate and retries from the last accepted case.
 
 ### Creative expansion of mystery seeds
 

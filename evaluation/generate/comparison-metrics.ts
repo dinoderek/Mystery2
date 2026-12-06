@@ -104,7 +104,7 @@ export interface GenerationCost {
   elapsed_ms: number | null;
 }
 
-function callUsage(calls: readonly ModelCall[]): CallUsage {
+export function callUsage(calls: readonly ModelCall[]): CallUsage {
   const attempts = calls.flatMap((call) => call.attempts);
   const reported = calls.map((call) => call.cost_usd).filter((cost): cost is number => cost !== null);
   const missing = attempts.filter((attempt) => attempt.cost_usd === null).length;

@@ -68,11 +68,12 @@ describe("the evaluation tree", () => {
 });
 
 describe("./dev eval", () => {
-  it("lists exactly the fifteen evaluation commands", () => {
+  it("lists exactly the sixteen evaluation commands", () => {
     expect(COMMANDS.map((command) => command.name)).toEqual([
       "judge blueprint",
       "judge breaks",
       "validate",
+      "repair replay",
       "judge game",
       "judge turn",
       "cases",
@@ -88,7 +89,7 @@ describe("./dev eval", () => {
     ]);
     const listing = listCommands(COMMANDS).split("\n");
     const listed = listing.filter((line) => /^ {2}\S/.test(line));
-    expect(listed).toHaveLength(15);
+    expect(listed).toHaveLength(16);
   });
 
   it("has a test that runs each command's main path on stub bindings", () => {
@@ -98,6 +99,7 @@ describe("./dev eval", () => {
       "judge blueprint": ["tests/api/unit/eval-blueprint-command.test.ts", '["judge", "blueprint"'],
       "judge breaks": ["tests/api/unit/clue-graph-judges.test.ts", '"judge", "breaks"'],
       validate: ["tests/api/unit/eval-blueprint-command.test.ts", '["validate"'],
+      "repair replay": ["tests/api/unit/eval-repair-replay.test.ts", '["eval", "repair", "replay"'],
       "judge game": ["tests/api/unit/trace-judge-game.test.ts", '["judge", "game"'],
       "judge turn": ["tests/api/unit/runtime-judge-turn.test.ts", '["judge", "turn"'],
       cases: ["tests/api/unit/no-turn-readers.test.ts", "casesCommand.run("],

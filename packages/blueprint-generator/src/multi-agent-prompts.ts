@@ -2,7 +2,7 @@ import { zodToJsonSchema } from "zod-to-json-schema";
 
 import { sizeBounds } from "../../shared/src/clue-graph-sizes.ts";
 import type { ClueGraphBrief } from "./clue-graph-brief.ts";
-import { HIDDEN_TRUTH_INSTRUCTIONS } from "./hidden-truth.ts";
+import { CORE_TRUTH_INSTRUCTIONS, HIDDEN_TRUTH_INSTRUCTIONS } from "./hidden-truth.ts";
 import { loadClueGraphGeneratorPrompt } from "./prompt.ts";
 import {
   storyAgentSchema,
@@ -75,7 +75,7 @@ export async function buildStoryAgentInput(
       caseGuidance,
       `## Your role: ${role}`,
       instructions,
-      brief.hiddenTruth ? HIDDEN_TRUTH_INSTRUCTIONS : "",
+      brief.hiddenTruth ? HIDDEN_TRUTH_INSTRUCTIONS : brief.coreTruth ? CORE_TRUTH_INSTRUCTIONS : "",
       `## Output contract\n${contract}`,
     ]
       .filter(Boolean)

@@ -1,0 +1,64 @@
+{
+  "brief": "A short domestic mystery: a rum baba disappears from Nonna's fridge and someone has been sick in a corner of her living room. Nonna blames the dog. The human detective must find out what happened. Creatively expand the core with one to three additional characters, plausible innocent secrets, indirect observations, traces and secondary events. Each added character must contribute to the mystery, not merely fill a quota. Do not introduce any other direct eyewitness to the taking, eating or sickness. The dog is the sole direct witness and communicates through ordinary dog behaviour, never speech or human-like testimony. Luigino is now well. Write the complete case and all authoring artifacts in British English. Keep the story short, fair and suitable for children. Keep the name Luigino and the dessert rum baba. Preserve the core facts and develop the expanded timeline before designing evidence. Aim for at least two meaningful investigative routes, including one without a confession.",
+  "size": "small",
+  "titleHint": "Luigino and the Missing Rum Baba",
+  "sizeOverrides": {
+    "time_budget": {
+      "min": 10,
+      "max": 10
+    },
+    "locations": {
+      "min": 2,
+      "max": 4
+    },
+    "suspects": {
+      "min": 1,
+      "max": 2
+    },
+    "witnesses": {
+      "min": 2,
+      "max": 3
+    },
+    "clues": {
+      "min": 12,
+      "max": 18
+    },
+    "gated_clues": {
+      "min": 2
+    }
+  },
+  "coreTruth": {
+    "truth": {
+      "timeline": [
+        "Nonna's rum baba is in the fridge in her kitchen.",
+        "Luigino takes the rum baba from the fridge and eats it secretly. The dog sees him.",
+        "Luigino feels sick and vomits in a corner of Nonna's living room. The dog sees this too. No other person witnesses the taking, eating or vomiting.",
+        "Nonna discovers the mess and blames the dog. The dog did not eat the baba or make the mess. Luigino stays silent for fear of being scolded.",
+        "At the start of the investigation Luigino has recovered and is well."
+      ],
+      "motive": "Luigino wanted to eat the tempting rum baba without asking permission. After being sick, he was afraid of being scolded and let the dog take the blame."
+    },
+    "characters": {
+      "luigino": {
+        "name": "Luigino",
+        "role": "culprit"
+      },
+      "dog": {
+        "name": "The dog",
+        "role": "suspect"
+      },
+      "nonna": {
+        "name": "Nonna",
+        "role": "witness"
+      }
+    },
+    "locations": {
+      "kitchen": {
+        "name": "Nonna's kitchen"
+      },
+      "living_room": {
+        "name": "Nonna's living room"
+      }
+    }
+  }
+}

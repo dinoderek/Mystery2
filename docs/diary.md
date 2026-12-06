@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 6 Dec | [Creative expansion of mystery seeds](#creative-expansion-of-mystery-seeds) | blueprints, evals |
 | 6 Dec | [Sequential mystery authors](#sequential-mystery-authors) | blueprints, evals |
 | 6 Dec | [One bar and named inferences, checked on main](#one-bar-and-named-inferences-checked-on-main) | judges, narrator, evals |
 | 6 Dec | [Every multi-clue gate to the bar](#every-multi-clue-gate-to-the-bar) | blueprints, judges, evals |
@@ -56,6 +57,15 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 6 Dec
+
+### Creative expansion of mystery seeds
+
+*blueprints, evals*
+
+- **Problem:** An exact truth lock froze Luigino's cast and prevented the three strategies from developing distinct stories.
+- **Detected:** The operator wanted to compare creativity as well as deduction.
+- **Solution:** Allow a common core with independent expansions, then lock each arm's truth for repairs and record both hashes.
+- **Result:** The Luigino input permits additional characters and locations. Still open: live generation and independent judge results.
 
 ### Sequential mystery authors
 

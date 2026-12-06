@@ -38,12 +38,13 @@ export async function readHiddenTruth(file: OptionValue): Promise<HiddenTruthSee
 }
 
 export function lockBrief(brief: ClueGraphBrief, seed: HiddenTruthSeed | undefined, compare: boolean): ClueGraphBrief {
+  if (brief.coreTruth && (seed || brief.hiddenTruth)) throw new InputError("Creative expansion takes coreTruth, not --truth or an existing hiddenTruth lock");
   if (seed && brief.hiddenTruth && !isDeepStrictEqual(seed, brief.hiddenTruth)) {
     throw new InputError("--truth disagrees with the brief's hiddenTruth; provide one identical truth for the comparison");
   }
   const locked = seed ? { ...brief, hiddenTruth: seed } : brief;
-  if (compare && !locked.hiddenTruth) {
-    throw new UsageError("--compare needs --truth <seed-or-case.json> or hiddenTruth in every brief, so all strategies receive the same facts");
+  if (compare && !locked.hiddenTruth && !locked.coreTruth) {
+    throw new UsageError("--compare needs --truth <seed-or-case.json> or hiddenTruth/coreTruth in every brief, so all strategies receive the same facts");
   }
   return locked;
 }

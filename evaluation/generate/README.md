@@ -46,7 +46,7 @@ can instead contain `hiddenTruth` with that seed shape. Conflicting inputs
 are refused. Every check and repair holds the output to the lock; changing
 the culprit or events cannot make a failed story pass.
 
-`--compare` requires fixed truth and runs both strategies for each brief/model
+`--compare` requires a fixed truth or expandable core and runs all three strategies for each brief/model
 pair. It refuses `--strategy` and `--install`: all three candidates remain available
 for review. The ordinary single-strategy command retains installation support.
 
@@ -65,12 +65,21 @@ Logical reachability cannot prove that a child will notice a clue or find a
 deduction convincing. The independent case judges assess those questions;
 human play remains the test of the experience.
 
+
+### Creative expansion
+
+```bash
+./dev generate evaluation/experiments/luigino-rum-baba/input.brief.json --compare --judge --repair 2 --config evaluation/config.codex.json
+```
+
+A brief with `coreTruth` instead of `hiddenTruth` lets each strategy expand the core cast, places and events independently. The core timeline, motive and identities stay fixed; each expanded truth is then locked before repairs. Multi-agent locks at truth architecture; single-agent locks its first case projection. Reports distinguish the shared core from per-arm truth hashes. This compares creativity, not identical stories. Luigino is an input, not an installed game. The dog is the only direct witness.
+
 ## Fairness and accounting
 
-All three arms receive the same brief, truth, model, judge battery and external
+All three arms receive the same brief, truth or core, model, judge battery and external
 repair ceiling. The teams' planners, editor and internal revision are extra
 work, explicitly counted. Equal repair limits do not mean equal computation.
-One pair is an example, not evidence of a general quality improvement.
+One comparison is an example, not evidence of a general quality improvement.
 
 `result.json` keeps all production calls once. A cooperating round also records
 `rounds[].calls`; `rounds[].call` identifies its assembler or revision. Costs

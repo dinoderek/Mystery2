@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { projectHiddenTruth } from "../../../packages/blueprint-generator/src/hidden-truth.ts";
+import { coreTruthIssues, projectHiddenTruth } from "../../../packages/blueprint-generator/src/hidden-truth.ts";
 import { readResult } from "../../../evaluation/core/result.ts";
 import { generationStrategies, lockBrief, readHiddenTruth } from "../../../evaluation/generate/strategy.ts";
 import { roundCosts } from "../../../evaluation/generate/repair.ts";
@@ -46,8 +46,8 @@ process.stdout.write(JSON.stringify({result:JSON.stringify(value),total_cost_usd
   } });
 }
 
-async function generate(args: string[], changeTruth = false) {
-  return main(["generate", write("brief.json", brief), "--config", stubConfig(changeTruth), "--output-root", path.join(scratch, "out"), "--quiet", ...args], {
+async function generate(args: string[], changeTruth = false, storyBrief: typeof brief & { coreTruth?: typeof seed } = brief) {
+  return main(["generate", write("brief.json", storyBrief), "--config", stubConfig(changeTruth), "--output-root", path.join(scratch, "out"), "--quiet", ...args], {
     root: process.cwd(), env: {}, out: (line: string) => output.push(line), err: (line: string) => output.push(line),
   });
 }
@@ -77,6 +77,19 @@ describe("generation strategies through the real command", () => {
     expect(reports).toHaveLength(1);
     expect(JSON.parse(fs.readFileSync(reports[0], "utf8"))).toMatchObject({ comparable: true });
     expect(output.join("\n")).toContain("comparison.md");
+  });
+
+  it("allows the three strategies to expand a shared core and freezes each result", async () => {
+    const core = { ...seed, truth: { ...seed.truth, timeline: seed.truth.timeline.slice(0, 1) }, characters: Object.fromEntries(Object.entries(seed.characters).filter(([, person]) => person.role === "culprit")) };
+    expect(coreTruthIssues(seed, core)).toEqual([]);
+    expect(await generate(["--compare", "--repair", "0"], false, { ...brief, coreTruth: core })).toBe(0);
+    const [reportPath] = filesEnding("comparison.json");
+    const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+    expect(report).toMatchObject({ comparable: true, truth_mode: "creative-expansion", truth_seed: core });
+    expect(report.arms).toHaveLength(3);
+    expect(report.arms.every((arm: { final: { truth_sha256: string | null } }) => arm.final.truth_sha256 !== null)).toBe(true);
+    expect(coreTruthIssues({ ...seed, truth: { ...seed.truth, motive: "Changed" } }, core)).not.toEqual([]);
+    expect(() => lockBrief({ ...brief, coreTruth: core }, seed, true)).toThrow("Creative expansion");
   });
 
   it("repairs a changed truth while preserving team calls in their first round", async () => {

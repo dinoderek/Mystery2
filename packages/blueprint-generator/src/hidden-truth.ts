@@ -78,11 +78,12 @@ function mapIssues(
   actual: Record<string, unknown>,
   expected: Record<string, unknown>,
   fields: readonly string[],
+  allowAdditions = false,
 ): HiddenTruthIssue[] {
   const issues: HiddenTruthIssue[] = [];
   for (const key of new Set([
     ...Object.keys(expected),
-    ...Object.keys(actual),
+    ...(allowAdditions ? [] : Object.keys(actual)),
   ])) {
     if (!Object.hasOwn(actual, key) || !Object.hasOwn(expected, key)) {
       issues.push({
@@ -139,6 +140,28 @@ export function hiddenTruthIssues(
   );
   return issues;
 }
+
+/** Core events must survive verbatim in order, with room for additional facts. */
+export function coreTruthIssues(candidate: unknown, seed: HiddenTruthSeed): HiddenTruthIssue[] {
+  const source = record(candidate);
+  const truth = record(source?.truth);
+  const timeline = Array.isArray(truth?.timeline) ? truth.timeline : [];
+  const issues: HiddenTruthIssue[] = [];
+  let cursor = 0;
+  seed.truth.timeline.forEach((event, index) => {
+    const found = timeline.indexOf(event, cursor);
+    if (found < 0) issues.push({ path: ["truth", "timeline", index], message: "Must preserve the exact core event in order" });
+    else cursor = found + 1;
+  });
+  if (truth?.motive !== seed.truth.motive)
+    issues.push({ path: ["truth", "motive"], message: "Must preserve the core motive" });
+  issues.push(...mapIssues("characters", record(source?.characters) ?? {}, seed.characters, ["name", "role"], true));
+  issues.push(...mapIssues("locations", record(source?.locations) ?? {}, seed.locations, ["name"], true));
+  return issues;
+}
+
+export const CORE_TRUTH_INSTRUCTIONS =
+  "Expand story_brief.coreTruth creatively before designing evidence: preserve every core timeline sentence verbatim and in order, the exact motive, and all core character IDs/names/roles and location IDs/names. Add useful supporting characters, places, observations, physical traces and secondary events within the brief's size bounds. Do not contradict the core or its limits on witnesses. The expanded truth must be coherent; it will be frozen for later stages and repairs.";
 
 export const HIDDEN_TRUTH_INSTRUCTIONS =
   "story_brief.hiddenTruth is fixed. Copy its truth.timeline and truth.motive exactly into the case; preserve every character ID, name and role and every location ID and name exactly, without additions or removals. Design clues, gates, accounts and alternative human-playable routes around these facts. Do not change the culprit, events or motive to make a route work. The human player is the detective; do not create an AI detective or prewritten player decisions.";

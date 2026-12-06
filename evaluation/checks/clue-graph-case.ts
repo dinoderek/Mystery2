@@ -11,7 +11,7 @@ import { isDeepStrictEqual } from "node:util";
 import { ZodError } from "zod";
 
 import { ClueGraphBriefSchema } from "../../packages/blueprint-generator/src/clue-graph-brief.ts";
-import { hiddenTruthIssues } from "../../packages/blueprint-generator/src/hidden-truth.ts";
+import { coreTruthIssues, hiddenTruthIssues } from "../../packages/blueprint-generator/src/hidden-truth.ts";
 import { validateClueGraph } from "../../packages/shared/src/clue-graph-validator.ts";
 
 /** One mechanical check's result; `details` holds what failed, or is null. */
@@ -41,6 +41,10 @@ export function briefIssues(brief: unknown, candidate: unknown): string[] {
   const issues = asked
     .filter(([field, wanted]) => !isDeepStrictEqual(metadata[field], wanted))
     .map(([field, wanted, from]) => `metadata.${field}: the brief's ${from} is ${JSON.stringify(wanted) ?? "not given"}, the case has ${JSON.stringify(metadata[field]) ?? "none"}`);
+  if (parsed.data.coreTruth) {
+    issues.push(...coreTruthIssues(candidate, parsed.data.coreTruth).map((issue) => `${issue.path.join(".")}: ${issue.message}`));
+    if (!parsed.data.hiddenTruth) issues.push("Creative expansion has no valid expanded truth lock");
+  }
   if (parsed.data.hiddenTruth) {
     issues.push(...hiddenTruthIssues(candidate, parsed.data.hiddenTruth).map((issue) => `${issue.path.join(".")}: ${issue.message}`));
   }

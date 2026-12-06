@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 6 Dec | [One bar and named inferences, checked on main](#one-bar-and-named-inferences-checked-on-main) | judges, narrator, evals |
 | 6 Dec | [Every multi-clue gate to the bar](#every-multi-clue-gate-to-the-bar) | blueprints, judges, evals |
 | 5 Dec | [Gates that name their inferences](#gates-that-name-their-inferences) | blueprints, judges, narrator, evals |
 | 5 Dec | [One bar for clue logic](#one-bar-for-clue-logic) | judges, narrator, evals |
@@ -52,6 +53,35 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 Nothing merged between 29 October and 9 November.
 
 ---
+
+## 6 Dec
+
+### One bar and named inferences, checked on main
+
+*judges, narrator, evals*
+
+- **Problem:** The bar and named inferences changed every case judge, the
+  talk prompt, the accusation and five cases, each PR proving only its own
+  rows. Told her reason after the rosette and the sighting, Tilly no longer
+  confessed: "Please don't say things like that... Biscuit isn't a thief.
+  He's just old."
+- **Detected:** The plan's closing check on main, by agents: both break
+  libraries at three samples, and the 19 accusations and 11 Rosette lines
+  once each against 5 Dec. Tilly's line moved, and was bisected to the gate
+  rewrites, where her paw print became a named inference.
+- **Solution:** The undated café and Tilly named with Oliver open, caught
+  3 of 3 in every run on the current judges, lost their marks; Sam's lunch
+  keeps its own. A talk sentence letting a secret open with nothing listed
+  brought Tilly back, but had Leo confess on the glue tube alone, so it was
+  dropped.
+- **Result:** Every required entry caught and every clean case clean 3 of 3,
+  after a rerun of four rows short in one sample; each game's judges after the
+  first read its shared prompt from the cache. Accusations 19 of 19 and talk
+  9 of 11, as on 5 Dec. Still open, as the operator ruled, for a follow-up on
+  how talk shows a named inference a secret brings out: Tilly's line, 0 of 9,
+  against 7 of 15 before the gate rewrites.
+
+[#490](https://github.com/dinoderek/Mystery2/pull/490)
 
 ## 3-6 Dec
 

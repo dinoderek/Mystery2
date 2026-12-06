@@ -18,20 +18,20 @@ Everything a player can learn is a clue; what holds one back is a gate.
 | Tell | What a character does, hinting at more | Yes |
 | Conclusion | A named inference: its `rule` over clues and conclusions | No |
 
-Every condition on clues is an ID, a list (any of them), `{"any": [...]}` or
+Every condition on clues is an ID, a list (any one), `{"any": [...]}` or
 `{"all": [...]}`, nested. An ID may be a conclusion, used by showing its
 clues or making its point.
 
 A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
 only), `with` their statements (a line later if together) or on a `subject`;
 `asked`, with nothing held, when talk reaches it; or `gated`, when its `gate`
-opens: once `after` (their clues) holds, on `use` (clues shown to them) or
+opens: once `after` (their clues) holds, on `use` (clues shown them) or
 `line` (questioning a tell hints at, `hinted_by`); `after` alone, when asked
 (a confession). `physical: true` cannot be bluffed. A gated statement may `takes_back` earlier false ones.
 
 ## The bar
 
-Every prompt judging clue logic states it word for word
+Every prompt judging clue logic states it verbatim
 (`packages/game-engine/src/clue-graph/bar.ts`):
 
 > Would a reasonable person, holding what the player holds, accept that these
@@ -49,17 +49,17 @@ stubborn one.
 
 ## The case file
 
-One JSON file, `"format": "clue-graph/4"`, maps keyed by ID; unknown
-fields and other formats are rejected by name. Facts, not narration, stating every name,
+One JSON file, `"format": "clue-graph/4"`, maps keyed by ID; unknown or
+removed fields and other formats are rejected by name. Facts, not narration, stating every name,
 time, place and object. Beyond the schema:
 
 - A spot with `revealed_by` is hidden until it holds.
-- `personality` and `wants` direct the narrator.
+- `personality` and `wants` (`want`, `fear`) direct the narrator.
 - `account`, required: their day in time order, each entry one of their
   clues, worded only by its `fact`, or `text`. Every true statement once,
   tells optionally, lies never. Anything hidden is a clue; an entry is secret
   while it, or a tell's statement, is gated and not out.
-- `common_knowledge`: who people are, how the day runs.
+- `common_knowledge`, per case: who people are, how the day runs.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
 
@@ -70,7 +70,7 @@ time, place and object. Beyond the schema:
 `node scripts/print-clue-graph-trails.mjs <file>` prints
 routes.
 
-References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions resting only on them;
+References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
 the cover names what the case holds;
 `clears` names a suspect; one culprit, named by one conclusion. From the opening, adding reachable clues without bluffs, it rejects:
 

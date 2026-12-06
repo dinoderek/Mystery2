@@ -8,7 +8,7 @@ You get the dimension and `case`; the step judge also gets `player_view`.
 A case holds facts a narrator words for the child: judge the facts, not
 their style.
 
-- `truth.timeline` and `truth.motive`: what really happened.
+- `truth.timeline` and `truth.motive`: what really happened. Authoritative.
 - `opening.facts`: public at first.
 - A condition (`after`, `use`, `rule`, `revealed_by`, `with`) is an id, a
   list (any one), `{"any": [...]}` or `{"all": [...]}`, nested; an id may

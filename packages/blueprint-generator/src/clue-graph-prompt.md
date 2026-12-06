@@ -25,10 +25,11 @@ In short:
   is true, and it proves only what it shows.
 - A **statement** is what a character says. It is true, or false with a
   reason (`why`). The child is never told which.
-- A **tell** is what a character does that shows there is more to learn, such
-  as a glance or a fidget.
+- A **tell** is what a character does that shows there is more to learn, like
+  a glance or a fidget.
 - A **conclusion** is a named inference over clues and other conclusions. It
-  clears a suspect, names the culprit, explains a red herring or feeds a gate.
+  clears a suspect, names the culprit (no gate may), explains a red herring
+  or feeds a gate.
   The child never sees one; the game checks the child's notebook against them
   when they accuse.
 

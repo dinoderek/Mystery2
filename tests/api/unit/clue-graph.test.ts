@@ -146,8 +146,12 @@ describe("the graph checks", () => {
     expect(issues(graph)).toEqual([
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit within the turn budget; it needs two',
     ]);
-    // The confession's route needs a talk before the last turn.
-    graph.metadata.time_budget = 9;
+    // The confession's route, which needs the crash time before Toby backs down on Mia, comes in at eight.
+    graph.metadata.time_budget = 7;
+    expect(issues(graph)).toEqual([
+      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit within the turn budget; it needs two',
+    ]);
+    graph.metadata.time_budget = 8;
     expect(issues(graph)).toEqual([]);
   });
 

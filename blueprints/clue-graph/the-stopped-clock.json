@@ -824,7 +824,7 @@
           "use": {
             "any": [
               "sam_hid_key",
-              "star_prints"
+              "sam_climbed_tower"
             ]
           }
         }
@@ -1098,11 +1098,20 @@
       }
     },
     "sam_hid_key": {
-      "text": "Sam hid the clock tower's brass key in the old willow: Mrs. Reed saw him push something in a paper bag into its hollow at twenty past six, and the key is in there, wrapped in a floury Okafor's Bakery bag.",
+      "text": "Sam hid the clock tower's brass key in the old willow: Mrs. Reed saw him on the river path at twenty past six, and the key is in the willow's hollow, wrapped in a floury Okafor's Bakery bag.",
       "rule": {
         "all": [
           "key_in_willow",
           "reed_sam_willow"
+        ]
+      }
+    },
+    "sam_climbed_tower": {
+      "text": "Sam went up the clock tower stairs to the clock room: the floury star-pattern prints on them match his floury trainers with star-patterned soles.",
+      "rule": {
+        "all": [
+          "star_prints",
+          "sam_trainers"
         ]
       }
     }

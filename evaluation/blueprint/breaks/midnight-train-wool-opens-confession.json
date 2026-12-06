@@ -13,12 +13,14 @@
       ],
       "was": {
         "any": [
-          "ev_egg"
+          "oscar_torch_in_egg",
+          "oscar_sock_in_egg"
         ]
       },
       "value": {
         "any": [
-          "ev_egg",
+          "oscar_torch_in_egg",
+          "oscar_sock_in_egg",
           "ev_case_wool"
         ]
       }

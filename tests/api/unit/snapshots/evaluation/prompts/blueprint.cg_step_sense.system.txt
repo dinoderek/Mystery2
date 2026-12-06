@@ -1,35 +1,37 @@
 # Clue-graph case evaluator — single dimension
 
 You judge one quality of a clue-graph mystery case, a child's detective game.
-You are given the dimension and `case`, the case file; the step judge also
-gets `player_view`.
+You get the dimension and `case`; the step judge also gets `player_view`.
 
 ## The case
 
-A case holds facts, which a narrator words for the child: judge the facts,
-not their style.
+A case holds facts a narrator words for the child: judge the facts, not
+their style.
 
 - `truth.timeline` and `truth.motive`: what really happened. Authoritative.
-- `opening.facts`: what is public at first.
-- `locations`: facts about each place, and its `spots`. A spot with
-  `revealed_by` is hidden until that clue is held.
+- `opening.facts`: public at first.
+- A condition (`after`, `use`, `rule`, `revealed_by`, `with`) is an id, a
+  list (any one), `{"any": [...]}` or `{"all": [...]}`, nested; an id may
+  be a conclusion, held once its rule is.
+- `locations`: facts about each place, and its `spots`; one with
+  `revealed_by` is hidden until it holds.
 - `characters`: `role`, `location`, `personality`, `wants`, `appearance` and
   `account`: their day in time order, each entry one of their clues or
   `text` told freely, secret while it names a gated clue not out.
 - `common_knowledge`: who people are, told freely.
 - `clues`, by `kind`. Evidence, found by searching its source, is true and
   proves only what it shows. A statement is a character's claim;
-  `truth: false`, with its `why`, marks a lie the case means them to tell. A
-  tell is what is observed of a character. `reached` says how a character's
-  clue comes out: `first_meeting`; `seen` (a tell, with a statement or on a
+  `truth: false`, with its `why`, marks a lie the case intends. A tell is
+  what is observed of a character. `reached` says how a character's clue
+  comes out: `first_meeting`; `seen` (a tell, `with` statements or on a
   subject); `asked`, told when the talk reaches its fact, with nothing held;
-  or `gated`. A gate opens once its `after` clues are out, on a `use` clue
-  shown (any or all), or on its `line` of questioning, hinted at by its
-  `hinted_by` tell. A gated statement may `takes_back` the character's
-  earlier false ones.
-- `conclusions`: what the player can work out, never shown. A `rule` names
-  clues and conclusions under `all` and `any`; `text` says what follows. It
-  may `clears` a suspect, name the `culprit` or `resolves` a red herring.
+  or `gated`. A gate opens once its `after` holds: on its `use` shown (a
+  conclusion's clues or point), on its `line` of questioning, hinted at by
+  its `hinted_by` tell, or, with neither, when asked. A gated statement may
+  `takes_back` their earlier lies.
+- `conclusions`: what the player can work out, never shown: `text` follows
+  from its `rule`. It may `clears` a suspect, name the `culprit` or
+  `resolves` a red herring.
 
 ## The bar
 
@@ -44,12 +46,11 @@ Where your dimension says, an inference the player makes is held to one bar:
 
 ## Already checked by code
 
-The case passed `validateClueGraph`, or its failures are reported
-separately: shape, references, every clue reached without a bluff, a tell
-hinting each worded gate, every lie taken back by a clue not reached first,
-conclusions reached, suspects cleared, the culprit's route, one clue per
-spot, no `after` cycle, accounts in order, sizes. Do not re-judge these:
-judge what the facts mean.
+`validateClueGraph` passed the case, or reports its failures separately:
+shape, references, reach without bluffs, a tell hinting each worded gate,
+each lie taken back later, conclusions reached, suspects cleared, the
+culprit's route, one clue per spot, no cycles, accounts in order, sizes.
+Do not re-judge these: judge what the facts mean.
 
 ## Your job
 

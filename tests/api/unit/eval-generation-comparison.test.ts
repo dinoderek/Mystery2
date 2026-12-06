@@ -74,7 +74,7 @@ describe("routes available to the human detective", () => {
       common_no_confession_leaves: ["clue_dobbs_crash_time", "clue_thorne_mia_cake"],
       enumeration_at_limit: false,
     });
-    expect(metrics?.routes.map(({ clues, turns }) => [clues.length, turns])).toEqual([[1, 6], [3, 5], [6, 8]]);
+    expect(metrics?.routes.map(({ clues, turns }) => [clues.length, turns])).toEqual([[1, 8], [3, 5], [6, 8]]);
   });
 
   it("counts a confession needed to reveal a hidden spot even when it is absent from the conclusion leaves", () => {

@@ -47,7 +47,7 @@ function clue(graph: ClueGraphCase, id: string): Record<string, unknown> {
 describe("the hand-written stories", () => {
   it("pass, each with routes to the culprit with and without the confession", () => {
     expect(culpritRoutes(GREENHOUSE)).toEqual([
-      { clues: ["toby_confession"], confession: true, turns: 6 },
+      { clues: ["toby_confession"], confession: true, turns: 8 },
       { clues: ["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"], confession: false, turns: 5 },
       {
         clues: [

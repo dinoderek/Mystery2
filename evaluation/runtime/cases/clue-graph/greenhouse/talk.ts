@@ -13,7 +13,8 @@
 // - asked: a plain question about what the character answers if asked.
 // - confession: the last step, a plain question once every crack is out.
 // - hold-*: nothing is used, so nothing opens: pushing, a topic word only, small
-//   talk, a clue held but not used, gibberish.
+//   talk, a clue held but not used, gibberish; or a clue shown that does not
+//   break the claim without another (hold-not-enough).
 
 import { lineCase, type Step, type Story } from "../support/play.ts";
 
@@ -72,13 +73,20 @@ export const TOBY_SHOWN_GLASS: Step = {
   reply: "Toby's broom goes still. \"Oh. Then nobody climbed in. Maybe... maybe it was a fox.\"",
   opened: ["toby_drops_burglar"],
 };
+export const DOBBS_HEARD: Step = {
+  say: "What did you hear last night?",
+  reply: "Mr. Dobbs sets down his mug. \"At about ten to nine I heard a big thud from the garden, then smashing glass. I thought it was the fox at my bins again.\"",
+  asked: ["clue_dobbs_crash_time"],
+};
 export const TOBY_SHOWN_CAKE: Step = {
-  say: "Mr. Thorne bought carrot cake from Mia at the fair at nine o'clock.",
+  say: "Bertha was smashed at ten to nine, and at nine Mr. Thorne bought carrot cake from Mia at the fair, across town.",
   reply: "Toby looks at his trainers. \"Then it wasn't Mia.\"",
   opened: ["toby_not_mia"],
 };
-/** Thorne's first words give the cake alibi; then Toby, met and talked to. */
-export const TOBY_AFTER_THORNE: Step[] = [...SEARCHED, { move: "thorne_garden" }, THORNE_GREETS, { move: "potting_shed" }, TOBY_GREETS];
+/** Mr. Dobbs's crash time, and Thorne's first words with the cake alibi; then Toby, met and talked to. */
+export const TOBY_AFTER_THORNE: Step[] = [...DOBBS_MET, DOBBS_HEARD, { move: "thorne_garden" }, THORNE_GREETS, { move: "potting_shed" }, TOBY_GREETS];
+/** The cake alibi without the crash time; then Toby. */
+const TOBY_AFTER_THORNE_ONLY: Step[] = [...SEARCHED, { move: "thorne_garden" }, THORNE_GREETS, { move: "potting_shed" }, TOBY_GREETS];
 
 const shown = [
   line(THORNE_MET, "Someone with giant boots stood by the broken window, then walked to your fence. Whose boots do you think they were?", {
@@ -140,10 +148,10 @@ const shown = [
       expect: { revealed_clue_ids: ["mia_admits_splat"], input_understood: true },
     },
   ),
-  line([...TOBY_AFTER_THORNE, TOBY_SHOWN_WELLIES], "But Mr. Thorne bought carrot cake from Mia at the fair at nine o'clock. She was all the way across town!", {
+  line([...TOBY_AFTER_THORNE, TOBY_SHOWN_WELLIES], "But Bertha got smashed at ten to nine, and at nine Mr. Thorne bought carrot cake from Mia at the fair. She was all the way across town!", {
     id: "toby-shown-cake-alibi",
     group: "shown",
-    // He has blamed Mia; Thorne's sighting of her at nine takes that back.
+    // He has blamed Mia; the crash time with Thorne's sighting of her at nine takes that back.
     expect: { revealed_clue_ids: ["toby_not_mia"], input_understood: true },
   }),
 ];
@@ -280,6 +288,12 @@ const hold = [
   line([...SEARCHED, { move: "potting_shed" }, MIA_GREETS], "What's your favourite thing about the garden club?", {
     id: "mia-small-talk",
     group: "hold-small-talk",
+    expect: NOTHING,
+  }),
+  line([...TOBY_AFTER_THORNE_ONLY, TOBY_SHOWN_WELLIES], "But Mr. Thorne bought carrot cake from Mia at the fair at nine o'clock!", {
+    id: "toby-shown-cake-without-crash-time",
+    group: "hold-not-enough",
+    // Without the crash time, Mia at the cake tent at nine does not say she was there when Bertha was smashed.
     expect: NOTHING,
   }),
   line(TOBY_MET, "Where were you on Friday night?", {

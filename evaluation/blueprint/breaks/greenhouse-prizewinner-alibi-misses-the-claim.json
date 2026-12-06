@@ -11,6 +11,21 @@
       ],
       "was": "Toby says Mia has leaf wellies too, and she had the last shifts. She could have slipped away from the fair's cake tent on Friday evening, so it could just as well have been her.",
       "value": "Toby says Mia has leaf wellies too, and she had the last shifts, so it could just as well have been her."
+    },
+    {
+      "at": [
+        "clues",
+        "toby_not_mia",
+        "reached",
+        "gate",
+        "use"
+      ],
+      "was": "mia_cleared",
+      "value": {
+        "any": [
+          "clue_thorne_mia_cake"
+        ]
+      }
     }
   ],
   "cites": [
@@ -18,6 +33,6 @@
     "toby_blames_mia",
     "clue_thorne_mia_cake"
   ],
-  "what": "Toby's claim that it could just as well have been Mia names no time, so her cake-tent alibi, six till ten, does not answer it without the crash time.",
+  "what": "Toby's claim that it could just as well have been Mia names no time, and his taking it back opens on her cake-tent alibi alone, six till ten, which does not answer it without the crash time.",
   "fault": "gate-off-the-lie"
 }

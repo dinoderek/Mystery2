@@ -647,11 +647,7 @@
           "after": [
             "toby_blames_mia"
           ],
-          "use": {
-            "any": [
-              "clue_thorne_mia_cake"
-            ]
-          }
+          "use": "mia_cleared"
         }
       },
       "takes_back": [

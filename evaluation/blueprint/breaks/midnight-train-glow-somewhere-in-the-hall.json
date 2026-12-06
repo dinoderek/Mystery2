@@ -18,5 +18,6 @@
     "okafor_glow"
   ],
   "what": "Ms. Okafor no longer says the light glowed through the crack in the big dinosaur egg, so nothing points a child at the spot inside the egg.",
-  "fault": "unled-question"
+  "fault": "unled-question",
+  "known_miss": "With the judges' preamble reading clue-graph/4 conditions, at three samples on 6 Dec: caught 2 of 3, then 1 of 3; every pass named the pointer that gives the hall, not the egg, but graded it a minor too_hard. Caught 3 of 3 on 5 Dec, and a known miss before that."
 }

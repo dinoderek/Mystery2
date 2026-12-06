@@ -11,12 +11,7 @@
         "gate",
         "use"
       ],
-      "was": {
-        "all": [
-          "clue_paw_print",
-          "okafor_biscuit_mud"
-        ]
-      },
+      "was": "biscuit_print_on_table",
       "value": {
         "any": [
           "clue_bun_crumbs"

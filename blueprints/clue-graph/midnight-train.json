@@ -586,7 +586,8 @@
           ],
           "use": {
             "any": [
-              "ev_egg"
+              "oscar_torch_in_egg",
+              "oscar_sock_in_egg"
             ]
           }
         }
@@ -788,6 +789,24 @@
               "oscar_confession"
             ]
           }
+        ]
+      }
+    },
+    "oscar_torch_in_egg": {
+      "text": "The torch left switched on in the dinosaur egg, beside the Silver Lark, is Oscar's: every other child's torch is back on its peg, and only Oscar's peg is empty.",
+      "rule": {
+        "all": [
+          "ev_egg",
+          "ev_torch_basket"
+        ]
+      }
+    },
+    "oscar_sock_in_egg": {
+      "text": "Oscar hid the Silver Lark in the dinosaur egg, wrapped in the green sock missing from his bare foot, and a museum torch was left switched on beside it.",
+      "rule": {
+        "all": [
+          "ev_egg",
+          "tell_oscar_sock"
         ]
       }
     }

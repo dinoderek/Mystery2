@@ -134,6 +134,10 @@
           "clue": "oliver_admits_bun"
         },
         {
+          "at": "10:15",
+          "text": "From quarter past ten until ten to eleven, Oliver stacks paper cups at the back of the tea stall for Mrs. Dove."
+        },
+        {
           "at": "10:50",
           "text": "Oliver hears Mrs. Finch cry out that the blue rosette is gone. He did not see who took it, and soon people are whispering about him."
         }
@@ -474,12 +478,7 @@
       "reached": {
         "by": "gated",
         "gate": {
-          "use": {
-            "all": [
-              "clue_paw_print",
-              "okafor_biscuit_mud"
-            ]
-          }
+          "use": "biscuit_print_on_table"
         }
       },
       "takes_back": [
@@ -554,6 +553,15 @@
               "tilly_confession"
             ]
           }
+        ]
+      }
+    },
+    "biscuit_print_on_table": {
+      "text": "The muddy paw print beside the rosette's empty place is Biscuit's: from twenty past ten until his bath he was the one muddy dog on the dry green.",
+      "rule": {
+        "all": [
+          "clue_paw_print",
+          "okafor_biscuit_mud"
         ]
       }
     }

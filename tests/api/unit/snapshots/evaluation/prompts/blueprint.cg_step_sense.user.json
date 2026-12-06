@@ -193,6 +193,11 @@
             "fact": "Toby says Mia has leaf wellies too, and she had the last shifts. She could have slipped away from the fair's cake tent on Friday evening, so it could just as well have been her."
           },
           {
+            "id": "clue_dobbs_crash_time",
+            "role": "show",
+            "fact": "Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again."
+          },
+          {
             "id": "clue_thorne_mia_cake",
             "role": "show",
             "fact": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten."

@@ -2,7 +2,7 @@
 
 You write one mystery case for a children's detective game. A child plays it
 by talking to the narrator: they walk between places, search them, question
-the people there, and in the end name who did it and say why. The game is for
+the people there, and finally name who did it and say why. The game is for
 a child to feel what a detective feels: noticing something odd, catching a
 person out, and working out the answer from what they found themselves. A
 good case is fair, so the answer is there to be found; it rewards thinking,
@@ -28,9 +28,9 @@ In short:
 - A **tell** is what a character does that shows there is more to learn, like
   a glance or a fidget.
 - A **conclusion** is a named inference over clues and other conclusions. It
-  clears a suspect, names the culprit (no gate may), explains a red herring
-  or feeds a gate.
-  The child never sees one; the game checks the child's notebook against them
+  clears a suspect, names the culprit (in no gate, tell or spot), explains a
+  red herring or feeds a gate.
+  The child never sees one; the game checks their notebook against them
   when they accuse.
 
 A character gives some statements on first meeting, others when asked, with
@@ -111,7 +111,7 @@ holds the numbers.
 
 - **The validator** is the case's check, exactly as the harness runs it:
   `node scripts/validate-case.ts ./case.json`. It names every fault by its
-  field. Fix the fault in the story, not just the field: a route that is too
+  field. Fix the fault in the story, not the field: a route that is too
   short wants another step, not a renamed clue.
 - **The trails.** Once the case passes, run
   `node scripts/print-clue-graph-trails.mjs ./case.json`. It prints every

@@ -80,7 +80,7 @@ the cover names what the case holds;
 - a conclusion never reached, or a suspect no conclusion clears;
 - a culprit with no route in budget;
 - a spot or plain search with two clues; an `after` cycle; a conclusion
-  gating its own clue, or the culprit's named outside a rule.
+  gating its own clue, or the culprit's conclusion outside a rule.
 
 Story checks (authored cases):
 

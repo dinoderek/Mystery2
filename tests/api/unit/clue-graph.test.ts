@@ -147,7 +147,7 @@ describe("the graph checks", () => {
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit within the turn budget; it needs two',
     ]);
     // The confession's route needs a talk before the last turn.
-    graph.metadata.time_budget = 7;
+    graph.metadata.time_budget = 9;
     expect(issues(graph)).toEqual([]);
   });
 
@@ -203,7 +203,7 @@ describe("the graph checks", () => {
     set(graph, "clues.clue_ladder_tape.source.spot", "the roof");
     set(graph, "clues.react_mia_pen.reached.with", "clue_spare_key_book");
     set(graph, "clues.clue_hale_toby_upset.reached.gate.line.hinted_by", "hale_toby_fine");
-    set(graph, "clues.toby_not_mia.reached.gate.use.any", ["ghost"]);
+    set(graph, "clues.toby_not_mia.reached.gate.use", { any: ["ghost"] });
     set(graph, "clues.toby_not_mia.reached.gate.after", ["mia_alibi"]);
     set(graph, "clues.toby_confession.takes_back", ["toby_alibi", "clue_toby_thorne_ladder"]);
     graph.locations.workshop.spots[0].revealed_by = "missing";
@@ -258,7 +258,7 @@ describe("the graph checks", () => {
     set(graph, "clues.clue_ladder_tape.source.location", "toString");
     graph.conclusions.how.rule = "toString";
     graph.conclusions.thorne_cleared.clears = "valueOf";
-    set(graph, "clues.toby_not_mia.reached.gate.use.any", ["hasOwnProperty"]);
+    set(graph, "clues.toby_not_mia.reached.gate.use", { any: ["hasOwnProperty"] });
     expect(issues(graph)).toEqual([
       'opening.location: Reference "constructor" must name a location',
       'clues.clue_ladder_tape.source.location: Reference "toString" must name a location',

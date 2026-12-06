@@ -72,15 +72,15 @@ routes.
 
 References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
 the cover names what the case holds;
-`clears` names a suspect; one culprit, named by one conclusion. From the opening, adding reachable clues without bluffs, it rejects:
+`clears` names a suspect; one culprit, named by one conclusion. From the opening, without bluffs, it rejects:
 
 - a clue never reached;
 - a worded gate no tell hints at;
 - a false statement never taken back, or only by a clue reached first;
 - a conclusion never reached, or a suspect no conclusion clears;
-- a culprit with no route in the turn budget;
-- a spot or plain search with two clues; a cycle of `after` links, or a
-  conclusion gating its own clue.
+- a culprit with no route in budget;
+- a spot or plain search with two clues; an `after` cycle; a conclusion
+  gating its own clue, or the culprit's named outside a rule.
 
 Story checks (authored cases):
 

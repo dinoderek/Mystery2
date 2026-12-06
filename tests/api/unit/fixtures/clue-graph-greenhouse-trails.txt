@@ -121,10 +121,12 @@ Rule: any of (all of (clue_welly_prints, mia_cleared), all of (nobody_broke_in, 
   - reached: show clue_welly_prints or clue_key_in_water_butt
   - why it is said: The evidence points at the club, and there are only two of them.
   - taken back by: `toby_not_mia`
+- `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
+  - reached: asked
 - `clue_thorne_mia_cake` (statement, true; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.
   - reached: said on first meeting
 - `toby_not_mia` (statement, true; Toby, The Potting Shed): Toby admits that then it was not Mia.
-  - reached: show clue_thorne_mia_cake
+  - reached: show mia_cleared
   - takes back: `toby_blames_mia`
 - `toby_confession` (statement, true; Toby, The Potting Shed): Toby says he took the greenhouse key on Wednesday. He only went in to give Bertha extra water. He tripped on the hose, and the old bench fell on her. He broke the window so it would look like a burglar.
   - reached: asked once toby_drops_burglar and toby_not_mia are out

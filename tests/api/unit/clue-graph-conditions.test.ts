@@ -214,6 +214,22 @@ describe("a named inference", () => {
     ]);
   });
 
+  it("never names the culprit outside a conclusion's rule, even through another conclusion", () => {
+    const graph = greenhouse();
+    graph.conclusions.toby_did_it = { text: "Toby is the one.", rule: { all: ["culprit_toby", "clue_snapped_bench"] } };
+    const notMia = graph.clues.toby_not_mia;
+    if (notMia.kind !== "statement" || notMia.reached.by !== "gated") throw new Error("toby_not_mia is gated");
+    notMia.reached.gate.use = ["mia_cleared", "culprit_toby"];
+    graph.locations.greenhouse.spots[3].revealed_by = "toby_did_it";
+    expect(issues(graph)).toEqual(
+      expect.arrayContaining([
+        'clues.toby_not_mia.reached.gate.use.1: Conclusion "culprit_toby" names the culprit through "culprit_toby"; only a conclusion\'s rule may',
+        'locations.greenhouse.spots.3.revealed_by: Conclusion "toby_did_it" names the culprit through "culprit_toby"; only a conclusion\'s rule may',
+      ]),
+    );
+    expect(issues(graph).filter((issue) => issue.startsWith("conclusions."))).toEqual([]);
+  });
+
   it("is rejected where it needs the clue it opens, naming the field", () => {
     const graph = greenhouse();
     graph.conclusions.pen_and_rota = {
@@ -398,10 +414,11 @@ describe("the clue-graph/3 migration", () => {
   });
 
   it("gives every case its committed form, which validates with the routes it had", () => {
-    // Each case's culprit routes in turns, as clue-graph/3 had them before the migration.
+    // Each case's culprit routes in turns, as clue-graph/3 had them before the migration,
+    // but the Greenhouse confession: Toby backs down on Mia only with the crash time.
     const before: Record<string, (number | null)[]> = {
       "dragon-crown": [4, 4, 7],
-      "greenhouse-prizewinner": [6, 5, 8],
+      "greenhouse-prizewinner": [8, 5, 8],
       "midnight-train": [7, 6, 4, 5],
       "missing-blue-rosette": [4, 4, 6],
       "mock-case": [5, 3, 5],

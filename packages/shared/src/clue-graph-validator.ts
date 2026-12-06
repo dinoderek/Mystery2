@@ -91,7 +91,13 @@ class References {
       return;
     }
     if (!has(this.graph.conclusions, condition)) return this.clue(path, condition, want);
-    // A conclusion's own references are checked with its rule; here, only whom it rests on.
+    // A conclusion's own references are checked with its rule; here, whom it rests on, and
+    // never the culprit: talk state would hand its text to a narrator.
+    const followed = new Set<string>();
+    conditionLeaves(this.graph, condition, new Set(), followed);
+    const culprit = [...followed].find((id) => this.graph.conclusions[id].culprit !== undefined);
+    if (culprit !== undefined)
+      this.fail(path, `Conclusion "${condition}" names the culprit through "${culprit}"; only a conclusion's rule may`);
     if (!want.kind && !want.from) return;
     const leaves = [...conditionLeaves(this.graph, condition)].filter((leaf) => has(this.graph.clues, leaf));
     const stray = leaves.find((leaf) => leaf !== want.self && !this.fits(leaf, want));

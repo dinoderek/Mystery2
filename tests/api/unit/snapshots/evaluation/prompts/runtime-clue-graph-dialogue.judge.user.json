@@ -227,6 +227,10 @@
             "id": "culprit_tilly",
             "text": "Tilly took the blue rosette: muddy Biscuit's paw print was left on the judges' table, and the rosette was hidden in Biscuit's red dog bag.",
             "culprit": "tilly"
+          },
+          {
+            "id": "biscuit_print_on_table",
+            "text": "The muddy paw print beside the rosette's empty place is Biscuit's, left after twenty past ten: from then until his bath he was the only dog on the dry green with muddy paws."
           }
         ],
         "sufficient_arguments": [

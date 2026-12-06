@@ -7,14 +7,15 @@ the authoring roles plays the game or supplies the player's decisions.
 ## Choose a strategy
 
 The default, `--strategy single-agent`, keeps the existing generator workspace
-and prompt. `--strategy multi-agent` uses separate model calls with explicit
-handoffs:
+and prompt. `--strategy multi-agent-parallel` (alias `multi-agent`) runs the planners concurrently;
+`--strategy multi-agent-sequential` derives traces and character knowledge first,
+then passes that artifact to the route designer. Both use the same roles:
 
 | Role | Input and output |
 |---|---|
 | Truth architect | Creates a fixed timeline, motive and cast/place identities, only when none were supplied. |
 | Character dramaturg | Designs motives, knowledge, innocent secrets, lies and retractions. |
-| Route designer | Designs distinct evidence combinations, discoverable leads and innocent clearings. Runs alongside the dramaturg. |
+| Route designer | Designs distinct evidence combinations, discoverable leads and innocent clearings. Runs alongside the dramaturg in parallel mode; receives its trace ledger and character plan in sequential mode. |
 | Case assembler | Reconciles both plans with the fixed truth and writes a case. |
 | Story editor | Independently reviews the actual case and fixed truth, without the plans. |
 | Case revision | Makes one revision when the editor reports concrete issues. |
@@ -39,14 +40,14 @@ calls and are reported as run errors.
 ```
 
 `--truth` accepts a seed or an existing case. Only its exact `truth.timeline`,
-`truth.motive`, character IDs/names/roles and location IDs/names reach either
+`truth.motive`, character IDs/names/roles and location IDs/names reach any
 method. Existing clues, gates, accounts and conclusions are excluded. A brief
 can instead contain `hiddenTruth` with that seed shape. Conflicting inputs
 are refused. Every check and repair holds the output to the lock; changing
 the culprit or events cannot make a failed story pass.
 
 `--compare` requires fixed truth and runs both strategies for each brief/model
-pair. It refuses `--strategy` and `--install`: both candidates remain available
+pair. It refuses `--strategy` and `--install`: all three candidates remain available
 for review. The ordinary single-strategy command retains installation support.
 
 Reports appear under `comparisons/` as `comparison.json` and `comparison.md`.
@@ -66,8 +67,8 @@ human play remains the test of the experience.
 
 ## Fairness and accounting
 
-Both arms receive the same brief, truth, model, judge battery and external
-repair ceiling. The team's planners, editor and internal revision are extra
+All three arms receive the same brief, truth, model, judge battery and external
+repair ceiling. The teams' planners, editor and internal revision are extra
 work, explicitly counted. Equal repair limits do not mean equal computation.
 One pair is an example, not evidence of a general quality improvement.
 

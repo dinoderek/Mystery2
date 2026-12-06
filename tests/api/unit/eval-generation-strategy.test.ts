@@ -35,6 +35,7 @@ const stage = message.generation_stage?.role;
 let value = good;
 if (stage === 'truth-architect') value = ${JSON.stringify(seed)};
 if (stage === 'character-dramaturg') value = {characters:[{id:Object.keys(good.characters)[0],personality:'curious',want:'a happy fete',fear:'blame',truthful_account:['Was at the fete.'],secret_or_misunderstanding:'A small mistake.',lie_and_retraction:[]}],notes:[]};
+if (stage === 'character-dramaturg' && message.instructions.includes('trace_ledger')) value.trace_ledger = [{event_ref:message.story_brief.hiddenTruth.truth.timeline[0],observation:'A trace',source:'A witness',proves:'An observation',does_not_prove:'Identity',alternative_explanations:[]}];
 if (stage === 'route-designer') value = {routes:[1,2].map(n=>({id:'route-'+n,approach:'Evidence route '+n,steps:[{action:'Ask a witness',discovery:'An observation',inference:'Opportunity'}],independent_of_confession:true})),innocent_clearings:[],red_herrings:[],risks:[]};
 if (stage === 'story-editor') value = {issues:[],strengths:['Two evidence routes.']};
 if (${changeTruth} && (!stage || stage === 'case-assembler') && !message.repair) value = {...good,truth:{...good.truth,motive:'A changed and forbidden motive.'}};
@@ -60,11 +61,11 @@ beforeEach(() => { scratch = fs.mkdtempSync(path.join(os.tmpdir(), "mystery-stra
 afterEach(() => { fs.rmSync(scratch, { recursive: true, force: true }); });
 
 describe("generation strategies through the real command", () => {
-  it("gives both methods exactly the same projected truth and records a paired comparison", async () => {
+  it("gives all three methods exactly the same projected truth and records a comparison", async () => {
     expect(await generate(["--compare", "--truth", write("source-case.json", good), "--repair", "0"])).toBe(0);
     const results = await Promise.all(filesEnding("result.json").map(readResult));
-    expect(results).toHaveLength(2);
-    expect(results.map((result) => result.production!.calls.length).sort()).toEqual([1, 4]);
+    expect(results).toHaveLength(3);
+    expect(results.map((result) => result.production!.calls.length).sort()).toEqual([1, 4, 4]);
     for (const file of filesEnding("received.json")) {
       const message = JSON.parse(fs.readFileSync(file, "utf8"));
       expect(message.story_brief.hiddenTruth).toEqual(seed);
@@ -108,8 +109,10 @@ describe("comparison input safeguards", () => {
   it("rejects missing or ambiguous strategy choices before starting a run", async () => {
     expect(await generate(["--compare"])).toBe(1);
     expect(fs.existsSync(path.join(scratch, "out"))).toBe(false);
-    expect(output.join("\n")).toContain("both strategies receive the same facts");
-    expect(() => generationStrategies({ strategy: "ensemble" })).toThrow("single-agent or multi-agent");
+    expect(output.join("\n")).toContain("all strategies receive the same facts");
+    expect(() => generationStrategies({ strategy: "ensemble" })).toThrow("multi-agent-sequential");
+    expect(generationStrategies({ strategy: "multi-agent-parallel" })).toEqual(["multi-agent"]);
+    expect(generationStrategies({ strategy: "multi-agent-sequential" })).toEqual(["multi-agent-sequential"]);
     expect(() => generationStrategies({ compare: true, strategy: "single-agent" })).toThrow("omit --strategy");
     expect(() => generationStrategies({ compare: true, install: true })).toThrow("chosen candidate");
   });

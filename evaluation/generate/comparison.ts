@@ -13,7 +13,9 @@ import { canonicalJson } from "../core/suite-attributes.ts";
 import { generationCost, generationJudgeCalls, measureHumanRoutes } from "./comparison-metrics.ts";
 import type { GenerationCost, HumanRouteAnalysis } from "./comparison-metrics.ts";
 
-export type GenerationStrategy = "single-agent" | "multi-agent";
+import { GENERATION_STRATEGIES } from "./strategy.ts";
+import type { GenerationStrategy } from "./strategy.ts";
+export type { GenerationStrategy } from "./strategy.ts";
 
 export interface ComparisonSettings {
   repair?: number;
@@ -197,7 +199,7 @@ async function readArm(input: GenerationComparisonInput, arm: ComparisonArmInput
 
 function settingsIssues(arms: readonly GenerationComparisonArm[]): string[] {
   const issues = arms.flatMap((arm) => arm.input_issues.map((issue) => `${arm.strategy}: ${issue}`));
-  const [left, right] = arms;
+  const [left, ...others] = arms;
   for (const arm of arms) {
     if (arm.settings.generator_models.length === 0 || arm.settings.generator_models.includes(null)) issues.push(`${arm.strategy}: the generator model was not reported.`);
     if (arm.settings.repair_limit === null) issues.push(`${arm.strategy}: the repair limit was not recorded.`);
@@ -205,7 +207,7 @@ function settingsIssues(arms: readonly GenerationComparisonArm[]): string[] {
       if (Object.values(arm.settings[role]).includes(null)) issues.push(`${arm.strategy}: some ${role} configuration was not recorded.`);
   }
   for (const key of ["generator_models", "generator_bindings", "judge_models", "judge_bindings", "judge_ids", "judge_versions", "repair_limit"] as const)
-    if (canonicalJson(left.settings[key]) !== canonicalJson(right.settings[key])) issues.push(`The arms differ in ${key}.`);
+    if (others.some((arm) => canonicalJson(left.settings[key]) !== canonicalJson(arm.settings[key]))) issues.push(`The arms differ in ${key}.`);
   return issues;
 }
 
@@ -287,10 +289,10 @@ export function renderGenerationComparison(report: GenerationComparison): string
     "# Generation comparison", "",
     `Final comparison: **${report.comparable ? "comparable" : "not comparable"}**. First-pass comparison: **${report.first_pass_comparable ? "comparable" : "not comparable"}**.`, "",
     `Frozen truth SHA-256: \`${report.truth_sha256}\`.`, "",
-    "Both arms are checked against the same hidden truth, identity roster and brief. The detective remains human. Routes are minimal evidence sets costed by the game's existing movement, search and conversation rules; they are not play transcripts, independent paths, measured human success rates or a judgement of prose.", "",
-    "The same repair ceiling gives both methods the same number of repair opportunities. It does not give them equal computation: all team, repair and judge calls are counted. Missing usage remains unknown. More routes alone do not establish a better mystery; read the clue graph and independent judges alongside the counts.", "",
+    "All arms are checked against the same hidden truth, identity roster and brief. The detective remains human. Routes are minimal evidence sets costed by the game's existing movement, search and conversation rules; they are not play transcripts, independent paths, measured human success rates or a judgement of prose.", "",
+    "The same repair ceiling gives all methods the same number of repair opportunities. It does not give them equal computation: all team, repair and judge calls are counted. Missing usage remains unknown. More routes alone do not establish a better mystery; read the clue graph and independent judges alongside the counts.", "",
     `| Metric | ${report.arms.map((arm) => arm.strategy).join(" | ")} |`,
-    "|---|---|---|",
+    `|---|${report.arms.map(() => "---").join("|")}|`,
     ...rows.map(([label, value]) => `| ${label} | ${report.arms.map((arm) => cell(value(arm))).join(" | ")} |`), "",
   ];
   for (const [label, issues] of [["Final comparison limitations", report.comparability_issues], ["First-pass comparison limitations", report.first_pass_comparability_issues]] as const)
@@ -301,9 +303,12 @@ export function renderGenerationComparison(report: GenerationComparison): string
 
 /** Reads generated artifacts and writes the paired report; never alters a case. */
 export async function writeGenerationComparison(input: GenerationComparisonInput): Promise<GenerationComparison> {
-  if (input.arms.length !== 2 || new Set(input.arms.map((arm) => arm.strategy)).size !== 2)
-    throw new InputError("A generation comparison needs one single-agent arm and one multi-agent arm.");
-  const arms = await Promise.all([...input.arms].sort((a, b) => a.strategy === b.strategy ? 0 : a.strategy === "single-agent" ? -1 : 1).map((arm) => readArm(input, arm)));
+  const strategies = new Set(input.arms.map((arm) => arm.strategy));
+  const legacyPair = strategies.size === 2 && strategies.has("single-agent") && strategies.has("multi-agent");
+  const fullComparison = strategies.size === GENERATION_STRATEGIES.length && GENERATION_STRATEGIES.every((strategy) => strategies.has(strategy));
+  if (strategies.size !== input.arms.length || (!legacyPair && !fullComparison))
+    throw new InputError("A generation comparison needs one single-agent arm and one multi-agent arm, with an optional multi-agent-sequential arm.");
+  const arms = await Promise.all([...input.arms].sort((a, b) => GENERATION_STRATEGIES.indexOf(a.strategy) - GENERATION_STRATEGIES.indexOf(b.strategy)).map((arm) => readArm(input, arm)));
   const settings = settingsIssues(arms);
   const finalIssues = [...settings, ...snapshotIssues(arms, "final")];
   const firstIssues = [...settings, ...snapshotIssues(arms, "first_pass")];

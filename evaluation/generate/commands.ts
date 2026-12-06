@@ -59,9 +59,9 @@ const HELP = formatHelp({
     "Turns each clue-graph brief (a brief file or a spec directory holding input.brief.json) into a clue-graph case, checks it, and writes one result.json per brief and model. Exits 0 when all pass, 2 when a case fails a check or a judge, 1 when the run breaks.",
   options: [
     ["--model <id>", "the generator agent's model for these runs. Repeatable; every brief runs with every model (default: the binding's own)"],
-    ["--strategy <name>", "single-agent (default) or multi-agent: cooperating case authors; the detective is always human"],
+    ["--strategy <name>", "single-agent (default), multi-agent-parallel (alias multi-agent), or multi-agent-sequential; the detective is always human"],
     ["--truth <file>", "lock the truth and cast/place identities from a seed or case JSON; authored clues are excluded"],
-    ["--compare", "run both strategies with the same locked truth, model and repair ceiling; save comparison.json and comparison.md"],
+    ["--compare", "run all three strategies with the same locked truth, model and repair ceiling; save comparison.json and comparison.md"],
     ["--judge", "judge each case straight after, as judge blueprint does"],
     ["--repair <n>", `up to n rounds in which the generator fixes the faults its failing checks and judges report, and every check and judge runs again (default: ${CLUE_GRAPH_REPAIR.default}, at most ${CLUE_GRAPH_REPAIR.max})`],
     ["--install", "copy each case into the game's library at blueprints/clue-graph/<metadata.id>.json once its final round passed every check and judge it ran"],
@@ -131,7 +131,7 @@ function planJobs(briefs: readonly BriefInput[], binding: ResolvedBinding, model
       const jobBinding = model === null ? binding : { ...binding, model };
       const comparisonId = slugify([slug, jobBinding.model].filter(Boolean).join(" "));
       return strategies.map((strategy) => ({
-        id: strategies.length > 1 || strategy === "multi-agent" ? `${comparisonId}-${strategy}` : comparisonId,
+        id: strategies.length > 1 || strategy !== "single-agent" ? `${comparisonId}-${strategy}` : comparisonId,
         comparisonId, strategy, brief, binding: jobBinding,
       }));
     }),
@@ -157,10 +157,11 @@ interface RunSettings {
  */
 async function produce(job: Job, subject: BlueprintSubject, settings: RunSettings): Promise<unknown> {
   const { timer, folder } = subject;
-  if (job.strategy === "multi-agent") {
+  if (job.strategy !== "single-agent") {
     subject.production = [];
     const made = await timer.stage("generate_multi_agent", () => runMultiAgentGeneration({
       brief: job.brief, binding: job.binding, logDir: folder.logDir,
+      sequential: job.strategy === "multi-agent-sequential",
       artifactDir: path.join(folder.dir, "authors"),
       onCall: (call) => { subject.production!.push(call); },
       write: settings.quiet ? undefined : settings.write,
@@ -343,7 +344,7 @@ export const generateCommand: EvalCommand = {
       bindings: bindingsUsed(jobs, judge),
       attributes: {
         // `--install` acts after the run, on what it made; `--judge` shows in the judges.
-        options: { repair, ...(compare ? { strategy: "comparison" } : strategies[0] === "multi-agent" ? { strategy: "multi-agent" } : {}) },
+        options: { repair, ...(compare ? { strategy: "comparison" } : strategies[0] !== "single-agent" ? { strategy: strategies[0] } : {}) },
         inputs: briefs.map(({ slug, brief }) => ({ id: slug, hash: contentHash(brief) })),
         judges: selectedJudgeIds(judge ? "all" : "none"),
         models: { generator: jobs.map((job) => bindingLabel(job.binding)), judge: judge ? [bindingLabel(judge)] : [] },

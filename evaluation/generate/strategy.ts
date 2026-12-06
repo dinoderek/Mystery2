@@ -8,18 +8,19 @@ import { readJsonFile } from "../blueprint/inputs.ts";
 import type { OptionValue } from "../core/args.ts";
 import { InputError, UsageError } from "../core/errors.ts";
 
-export const GENERATION_STRATEGIES = ["single-agent", "multi-agent"] as const;
+export const GENERATION_STRATEGIES = ["single-agent", "multi-agent", "multi-agent-sequential"] as const;
 export type GenerationStrategy = (typeof GENERATION_STRATEGIES)[number];
 
 export function generationStrategies(values: Record<string, OptionValue>): readonly GenerationStrategy[] {
   if (values.compare === true) {
-    if (values.strategy !== undefined) throw new UsageError("--compare already selects both strategies; omit --strategy");
-    if (values.install === true) throw new UsageError("--compare keeps both candidates for review; install a chosen candidate separately");
+    if (values.strategy !== undefined) throw new UsageError("--compare already selects all three strategies; omit --strategy");
+    if (values.install === true) throw new UsageError("--compare keeps all candidates for review; install a chosen candidate separately");
     return GENERATION_STRATEGIES;
   }
-  const strategy = values.strategy ?? "single-agent";
-  if (strategy !== "single-agent" && strategy !== "multi-agent") {
-    throw new UsageError(`--strategy must be single-agent or multi-agent, got ${JSON.stringify(strategy)}`);
+  const requested = values.strategy ?? "single-agent";
+  const strategy = requested === "multi-agent-parallel" ? "multi-agent" : requested;
+  if (strategy !== "single-agent" && strategy !== "multi-agent" && strategy !== "multi-agent-sequential") {
+    throw new UsageError(`--strategy must be single-agent, multi-agent-parallel (alias multi-agent), or multi-agent-sequential, got ${JSON.stringify(strategy)}`);
   }
   return [strategy];
 }
@@ -42,7 +43,7 @@ export function lockBrief(brief: ClueGraphBrief, seed: HiddenTruthSeed | undefin
   }
   const locked = seed ? { ...brief, hiddenTruth: seed } : brief;
   if (compare && !locked.hiddenTruth) {
-    throw new UsageError("--compare needs --truth <seed-or-case.json> or hiddenTruth in every brief, so both strategies receive the same facts");
+    throw new UsageError("--compare needs --truth <seed-or-case.json> or hiddenTruth in every brief, so all strategies receive the same facts");
   }
   return locked;
 }

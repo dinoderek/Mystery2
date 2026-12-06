@@ -67,9 +67,9 @@ Nothing merged between 29 October and 9 November.
   `clue-graph/4`; a script migrated every case, break entry and recorded game,
   and talk state gives the narrator an inference's text with its clues.
 - **Result:** No case's validator result, routes or player view changed; the
-  step-sense judge caught four entries 3 of 3 and Nina's gate 2 of 3, ruled
-  variance. Still open: the judges' prompts and a culprit conclusion in a
-  gate, left to the gate audit.
+  step-sense judge caught four entries 3 of 3 and Nina's gate 2 of 3, which
+  the operator ruled variance. Still open: the judges' prompts and a culprit
+  conclusion in a gate, left to the gate audit.
 
 ### One bar for clue logic
 

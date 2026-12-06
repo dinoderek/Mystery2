@@ -30,6 +30,15 @@ Check whether the encoded clues really imply each conclusion; whether multiple m
 Return a complete clue-graph/4 case, not a patch or review. Keep the exact hidden truth and cast/location identities. Preserve multiple evidence routes, the route without confession, innocent clearings and earned clues. Never fix a complaint by deleting a necessary mystery complication or predetermining the human player's decisions. Validate and inspect trails where the workspace scripts are available. This is the team's only internal revision.`,
 };
 
+const SEQUENTIAL_GUIDANCE: Record<StoryAgentRole, string> = {
+  "truth-architect": "Develop the mystery and motive first, then the culprit's actions, obstacles and causal traces, then the people around the deed and their observations. Complete all three layers before freezing the truth. Do not design proof routes yet.",
+  "character-dramaturg": "First derive a trace_ledger from the locked timeline: for each observation, copy the exact timeline event in event_ref, identify the source, what it proves, what it does not prove, and plausible innocent explanations. Then derive each character's knowledge, lies and retractions from these traces and the timeline. Never add a decisive observation or event not supported by the lock. Return the ledger and character plan together; do not design culprit proof routes.",
+  "route-designer": "Use collaboration.characters.trace_ledger and the character knowledge plan as your starting material. Build routes from traces, not desired conclusions. Identify shared mandatory evidence and gate prerequisites, including a shared witness or location. Seek alternatives that survive missing a clue or source and prefer two non-confession routes where the truth permits. Record limitations in risks rather than inventing facts.",
+  "case-assembler": "Preserve the ledger's limits on what each observation proves. Use named clue-graph/4 inferences where justified; do not count equivalent rules as independent routes. Follow the sequential plans rather than the generic prompt's instruction to decide conclusions before evidence. Output the case, not the ledger itself.",
+  "story-editor": "Check the actual case for indispensable clues, including transitive gate prerequisites and shared sources. Flag avoidable bottlenecks; do not require alternatives that the fixed truth cannot support.",
+  "case-revision": "Repair avoidable bottlenecks with existing supported observations, without altering the locked truth or weakening proof requirements.",
+};
+
 export interface StoryAgentInput {
   systemPrompt: string;
   userMessage: string;
@@ -41,6 +50,7 @@ export async function buildStoryAgentInput(
   role: StoryAgentRole,
   brief: ClueGraphBrief,
   collaboration: Record<string, unknown> = {},
+  sequential = false,
 ): Promise<StoryAgentInput> {
   const outputKind =
     role === "story-editor"
@@ -48,7 +58,8 @@ export async function buildStoryAgentInput(
       : role === "case-assembler" || role === "case-revision"
         ? "case"
         : "plan";
-  const answerSchema = zodToJsonSchema(storyAgentSchema(role, brief)) as Record<
+  const instructions = sequential ? ROLE_INSTRUCTIONS[role] + "\n\n" + SEQUENTIAL_GUIDANCE[role] : ROLE_INSTRUCTIONS[role];
+  const answerSchema = zodToJsonSchema(storyAgentSchema(role, brief, sequential)) as Record<
     string,
     unknown
   >;
@@ -63,7 +74,7 @@ export async function buildStoryAgentInput(
       COMMON,
       caseGuidance,
       `## Your role: ${role}`,
-      ROLE_INSTRUCTIONS[role],
+      instructions,
       brief.hiddenTruth ? HIDDEN_TRUTH_INSTRUCTIONS : "",
       `## Output contract\n${contract}`,
     ]
@@ -72,7 +83,7 @@ export async function buildStoryAgentInput(
     userMessage: JSON.stringify({
       story_brief: brief,
       size_requirements: sizeBounds(brief.size, brief.sizeOverrides),
-      instructions: ROLE_INSTRUCTIONS[role],
+      instructions,
       generation_stage: {
         role,
         output_kind: outputKind,

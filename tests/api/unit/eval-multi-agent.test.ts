@@ -133,9 +133,10 @@ function binding(overrides: Record<string, unknown> = {}): ResolvedBinding {
   };
 }
 
-function generate(overrides: Record<string, unknown> = {}, seeded = true) {
+function generate(overrides: Record<string, unknown> = {}, seeded = true, sequential = false) {
   return runMultiAgentGeneration({
     brief: seeded ? { ...brief, hiddenTruth: truth } : brief,
+    sequential,
     binding: binding(overrides),
     artifactDir: path.join(dir, "team"),
     logDir: path.join(dir, "logs"),
@@ -422,6 +423,30 @@ describe("cooperating story writers", () => {
     expect(artifact("route-designer", "artifact.json")).toEqual(routePlan);
     expect(artifact("character-dramaturg", "failure.json").error).toBeTruthy();
     expect(fs.existsSync(path.join(dir, "team", "case-assembler"))).toBe(false);
+  });
+
+  it("hands a validated trace ledger and character plan to the sequential route designer", async () => {
+    const sequentialPlan = { ...characterPlan, trace_ledger: [{
+      event_ref: truth.truth.timeline[0], observation: "A trace", source: "A witness",
+      proves: "An observation", does_not_prove: "Identity", alternative_explanations: [],
+    }] };
+    await generate({ "character-dramaturg": sequentialPlan }, true, true);
+    expect(calls).toHaveLength(4);
+    expect(artifact("route-designer").user.collaboration).toEqual({ characters: sequentialPlan });
+    expect(artifact("case-assembler").user.collaboration).toEqual({ characters: sequentialPlan, routes: routePlan });
+    expect(artifact("story-editor").user.collaboration).toEqual({ blueprint: caseFixture });
+  });
+
+  it("stops sequential authoring when the required trace ledger is absent", async () => {
+    await expect(generate({}, true, true)).rejects.toThrow("character-dramaturg failed");
+    expect(calls).toHaveLength(1);
+    expect(fs.existsSync(path.join(dir, "team", "route-designer"))).toBe(false);
+  });
+
+  it("rejects invented timeline references in a sequential ledger", () => {
+    expect(storyAgentSchema("character-dramaturg", { ...brief, hiddenTruth: truth }, true).safeParse({
+      ...characterPlan, trace_ledger: [{ event_ref: "Invented event", observation: "A trace", source: "A witness", proves: "An observation", does_not_prove: "Identity", alternative_explanations: [] }],
+    }).success).toBe(false);
   });
 
   it("rejects route plans with only confessions or repeated route IDs", () => {

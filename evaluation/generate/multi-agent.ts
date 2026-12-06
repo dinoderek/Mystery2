@@ -21,6 +21,8 @@ import { runModel } from "../core/runner.ts";
 
 export interface MultiAgentGenerationOptions {
   brief: ClueGraphBrief;
+  /** Pass character and trace planning to the route designer instead of running them concurrently. */
+  sequential?: boolean;
   binding: ResolvedBinding;
   logDir: string;
   artifactDir: string;
@@ -55,7 +57,7 @@ async function runStage(
 ): Promise<StageOutput> {
   const stageDir = path.join(options.artifactDir, role);
   await fs.mkdir(stageDir, { recursive: true });
-  const input = await buildStoryAgentInput(role, brief, collaboration);
+  const input = await buildStoryAgentInput(role, brief, collaboration, options.sequential);
   const message = JSON.parse(input.userMessage) as {
     generation_stage: { output_file: string };
   };
@@ -69,7 +71,7 @@ async function runStage(
     answerSchema: input.answerSchema,
     logDir: options.logDir,
     env: { EVAL_RUN_DIR: stageDir },
-    parse: (answer) => storyAgentSchema(role, brief).parse(JSON.parse(answer)),
+    parse: (answer) => storyAgentSchema(role, brief, options.sequential).parse(JSON.parse(answer)),
   });
   options.onCall(outcome.call);
   await writeJson(path.join(stageDir, "call.json"), outcome.call);
@@ -104,6 +106,19 @@ async function designInParallel(
   return { characters: characters.value.value, routes: routes.value.value };
 }
 
+/** The trace ledger and character knowledge must exist before any route is designed. */
+async function designSequentially(
+  options: MultiAgentGenerationOptions,
+  artifacts: Record<string, unknown>,
+  brief: ClueGraphBrief,
+): Promise<Record<string, unknown>> {
+  const characters = await runStage(options, artifacts, "character-dramaturg", brief);
+  const routes = await runStage(options, artifacts, "route-designer", brief, {
+    characters: characters.value,
+  });
+  return { characters: characters.value, routes: routes.value };
+}
+
 /**
  * Cooperating writers create a case for a human detective. Plan/review artifacts
  * are not gameplay; the existing case checker and judges assess the final graph.
@@ -124,7 +139,9 @@ export async function runMultiAgentGeneration(
     path.join(options.artifactDir, "hidden-truth.json"),
     hiddenTruth,
   );
-  const plans = await designInParallel(options, artifacts, brief);
+  const plans = options.sequential
+    ? await designSequentially(options, artifacts, brief)
+    : await designInParallel(options, artifacts, brief);
   let made = await runStage(options, artifacts, "case-assembler", brief, plans);
   // The reviewer receives the actual case, not the designers' intended story.
   const reviewed = await runStage(options, artifacts, "story-editor", brief, {

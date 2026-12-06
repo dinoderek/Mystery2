@@ -237,6 +237,16 @@ describe("paired generated artifacts", () => {
     expect(fs.readFileSync(path.join(directory, "comparison.md"), "utf8")).toContain("1 major / 2 minor / 0 other");
   });
 
+  it("compares all three arms and detects differences in the third", async () => {
+    const single = storeArm("single-agent");
+    const parallel = storeArm("multi-agent");
+    const sequential = storeArm("multi-agent-sequential", good, result("sequential", [call(1, { model: "other-model" })]));
+    const report = await compare([sequential, parallel, single]);
+    expect(report.arms.map((arm) => arm.strategy)).toEqual(["single-agent", "multi-agent", "multi-agent-sequential"]);
+    expect(report.comparable).toBe(false);
+    expect(report.comparability_issues).toContain("The arms differ in generator_models.");
+  });
+
   it("requires both strategies and refuses case paths outside a subject", async () => {
     const single = storeArm("single-agent");
     await expect(compare([single, single])).rejects.toThrow("one single-agent arm and one multi-agent arm");

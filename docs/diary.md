@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 6 Dec | [Sequential mystery authors](#sequential-mystery-authors) | blueprints, evals |
 | 6 Dec | [One bar and named inferences, checked on main](#one-bar-and-named-inferences-checked-on-main) | judges, narrator, evals |
 | 6 Dec | [Every multi-clue gate to the bar](#every-multi-clue-gate-to-the-bar) | blueprints, judges, evals |
 | 5 Dec | [Gates that name their inferences](#gates-that-name-their-inferences) | blueprints, judges, narrator, evals |
@@ -55,6 +56,15 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 6 Dec
+
+### Sequential mystery authors
+
+*blueprints, evals*
+
+- **Problem:** The two routes in the cooperating authors' rosette experiment both needed the recovered prize.
+- **Detected:** The operator requested a sequential option, after a trace-first pilot found a possible corroborated-admission route.
+- **Solution:** Add a trace ledger to the dramaturg's sequential output, hand it to the route designer, and compare all three strategies at fixed truth.
+- **Result:** The single author and parallel method remain available. Still open: live comparisons and whether the sequential method improves route independence.
 
 ### One bar and named inferences, checked on main
 

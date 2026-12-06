@@ -38,6 +38,18 @@ export const CharacterDesignSchema = z
   })
   .strict();
 
+/** Derived observations, not new events. */
+export const SequentialCharacterDesignSchema = CharacterDesignSchema.extend({
+  trace_ledger: z.array(z.object({
+    event_ref: text,
+    observation: text,
+    source: text,
+    proves: text,
+    does_not_prove: text,
+    alternative_explanations: notes,
+  }).strict()).min(1),
+});
+
 export const RouteDesignSchema = z
   .object({
     routes: z
@@ -127,10 +139,22 @@ function truthContract(brief: ClueGraphBrief) {
 export function storyAgentSchema(
   role: StoryAgentRole,
   brief?: ClueGraphBrief,
+  sequential = false,
 ): z.ZodTypeAny {
   if (role === "truth-architect")
     return brief ? truthContract(brief) : HiddenTruthSeedSchema;
-  if (role === "character-dramaturg") return CharacterDesignSchema;
+  if (role === "character-dramaturg") {
+    if (!sequential) return CharacterDesignSchema;
+    return SequentialCharacterDesignSchema.superRefine((plan, ctx) => {
+      const timeline = brief?.hiddenTruth?.truth.timeline;
+      if (!timeline) return;
+      plan.trace_ledger.forEach((trace, index) => {
+        if (!timeline.includes(trace.event_ref)) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["trace_ledger", index, "event_ref"], message: "Must reference an exact locked timeline event" });
+        }
+      });
+    });
+  }
   if (role === "route-designer") {
     const required = brief
       ? sizeBounds(brief.size, brief.sizeOverrides).culprit_routes.min

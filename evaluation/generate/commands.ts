@@ -45,6 +45,7 @@ import { runMultiAgentGeneration } from "./multi-agent.ts";
 import { repairLoop, roundLines, runCostLine } from "./repair.ts";
 import { generationStrategies, lockBrief, readHiddenTruth } from "./strategy.ts";
 import type { GenerationStrategy } from "./strategy.ts";
+import { projectHiddenTruth } from "../../packages/blueprint-generator/src/hidden-truth.ts";
 import type { HiddenTruthSeed } from "../../packages/blueprint-generator/src/hidden-truth.ts";
 
 /** A case's repair rounds when `--repair` is not given, and the most it may ask for. */
@@ -61,7 +62,7 @@ const HELP = formatHelp({
     ["--model <id>", "the generator agent's model for these runs. Repeatable; every brief runs with every model (default: the binding's own)"],
     ["--strategy <name>", "single-agent (default), multi-agent-parallel (alias multi-agent), or multi-agent-sequential; the detective is always human"],
     ["--truth <file>", "lock the truth and cast/place identities from a seed or case JSON; authored clues are excluded"],
-    ["--compare", "run all three strategies with the same locked truth, model and repair ceiling; save comparison.json and comparison.md"],
+    ["--compare", "run all three strategies with the same locked truth or expandable core, model and repair ceiling; save comparison.json and comparison.md"],
     ["--judge", "judge each case straight after, as judge blueprint does"],
     ["--repair <n>", `up to n rounds in which the generator fixes the faults its failing checks and judges report, and every check and judge runs again (default: ${CLUE_GRAPH_REPAIR.default}, at most ${CLUE_GRAPH_REPAIR.max})`],
     ["--install", "copy each case into the game's library at blueprints/clue-graph/<metadata.id>.json once its final round passed every check and judge it ran"],
@@ -212,10 +213,15 @@ async function runJob(job: Job, settings: RunSettings & JudgeSettings): Promise<
   const subject: BlueprintSubject = { run: settings.run, folder, id: job.id, timer: createRunTimer(), production: null };
   try {
     const blueprint = await produce(job, subject, settings);
+    if (job.brief.coreTruth && !job.brief.hiddenTruth) {
+      // Single-agent expansion is part of its first case; freeze before repair.
+      try { job.brief = { ...job.brief, hiddenTruth: projectHiddenTruth(blueprint) }; }
+      catch { /* The mechanical check reports the missing/invalid truth lock. */ }
+    }
     const result = settings.binding
       ? await judgeBlueprintSubject(subject, { brief: job.brief, blueprint, binding: settings.binding, selection: "all", quiet: settings.quiet, write: settings.write })
       : await validateBlueprintSubject(subject, { brief: job.brief, blueprint });
-    if (settings.repair === 0 || result.run_error !== null) return { job, result, subject };
+    if (settings.repair === 0 || result.run_error !== null || (job.brief.coreTruth && !job.brief.hiddenTruth)) return { job, result, subject };
     try {
       const chatInput = await buildClueGraphGenerationChatInput(job.brief);
       const repairSettings = {
@@ -291,8 +297,10 @@ async function compareAll(done: ReadonlyArray<{ job: Job; result: Result; subjec
     const pair = done.filter(({ job }) => job.comparisonId === id);
     const first = pair[0].job;
     const directory = path.join(settings.run.dir, "comparisons", id);
+    const comparisonBrief = { ...first.brief };
+    if (comparisonBrief.coreTruth) delete comparisonBrief.hiddenTruth;
     const report = await writeGenerationComparison({
-      directory, brief: first.brief, truthSeed: first.brief.hiddenTruth!,
+      directory, brief: comparisonBrief, truthSeed: comparisonBrief.coreTruth ?? comparisonBrief.hiddenTruth!,
       arms: pair.map(({ job, result, subject }) => ({ strategy: job.strategy, directory: subject.folder.dir, result })),
       settings: { repair: settings.repair, judge: settings.binding !== null, model: first.binding.model },
     });

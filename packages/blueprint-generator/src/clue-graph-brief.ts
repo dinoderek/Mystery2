@@ -21,6 +21,8 @@ export const ClueGraphBriefSchema = z
     mustInclude: z.array(z.string().trim().min(1)).optional(),
     /** Optional immutable story facts, shared when comparing generation methods. */
     hiddenTruth: HiddenTruthSeedSchema.optional(),
+    /** Expand the core independently; hiddenTruth is the resulting per-arm lock. */
+    coreTruth: HiddenTruthSeedSchema.optional(),
   })
   .strict();
 

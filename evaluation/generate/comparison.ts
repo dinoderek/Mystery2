@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import type { ClueGraphBrief } from "../../packages/blueprint-generator/src/clue-graph-brief.ts";
-import { hiddenTruthIssues, projectHiddenTruth } from "../../packages/blueprint-generator/src/hidden-truth.ts";
+import { ClueGraphBriefSchema, type ClueGraphBrief } from "../../packages/blueprint-generator/src/clue-graph-brief.ts";
+import { coreTruthIssues, hiddenTruthIssues, projectHiddenTruth } from "../../packages/blueprint-generator/src/hidden-truth.ts";
 import type { HiddenTruthSeed } from "../../packages/blueprint-generator/src/hidden-truth.ts";
 import { readJsonFile, STORED_BLUEPRINT, STORED_BRIEF } from "../blueprint/inputs.ts";
 import { InputError } from "../core/errors.ts";
@@ -86,6 +86,7 @@ export interface GenerationComparison {
   schema_version: "mystery-generation-comparison/1";
   truth_sha256: string;
   truth_seed: HiddenTruthSeed;
+  truth_mode?: "creative-expansion";
   brief_sha256: string;
   settings: ComparisonSettings;
   comparable: boolean;
@@ -172,18 +173,29 @@ async function readArm(input: GenerationComparisonInput, arm: ComparisonArmInput
   const rounds = result.rounds ?? [];
   const firstFile = rounds[0]?.path ?? (result.subject.path === null ? null : STORED_BLUEPRINT);
   const firstVerdicts = rounds[0]?.verdicts ?? result.verdicts;
-  const first = await snapshot(arm.directory, firstFile, input.truthSeed, firstVerdicts);
-  const final = result.subject.path === firstFile
-    ? { ...first }
-    : await snapshot(arm.directory, result.subject.path, input.truthSeed, result.verdicts);
-  if (result.run_error !== null) final.passed = false;
   const inputIssues: string[] = [];
+  let expandedSeed = input.truthSeed;
   try {
-    const brief = await readJsonFile(path.join(arm.directory, STORED_BRIEF), "stored brief");
-    if (canonicalJson(brief) !== canonicalJson(input.brief)) inputIssues.push("The stored brief differs from the paired comparison's brief.");
+    const rawBrief = await readJsonFile(path.join(arm.directory, STORED_BRIEF), "stored brief");
+    if (input.brief.coreTruth) {
+      const brief = ClueGraphBriefSchema.parse(rawBrief);
+      if (!brief.hiddenTruth) inputIssues.push("Missing per-arm expanded truth lock.");
+      else {
+        expandedSeed = brief.hiddenTruth;
+        inputIssues.push(...coreTruthIssues(expandedSeed, input.truthSeed).map((issue) => issue.path.join(".") + ": " + issue.message));
+      }
+      delete brief.hiddenTruth;
+      if (canonicalJson(brief) !== canonicalJson(input.brief)) inputIssues.push("The stored brief differs from the comparison core brief.");
+    } else if (canonicalJson(rawBrief) !== canonicalJson(input.brief)) inputIssues.push("The stored brief differs from the paired comparison's brief.");
   } catch (error) {
     inputIssues.push(messageOf(error));
   }
+  const first = await snapshot(arm.directory, firstFile, expandedSeed, firstVerdicts);
+  const final = result.subject.path === firstFile
+    ? { ...first }
+    : await snapshot(arm.directory, result.subject.path, expandedSeed, result.verdicts);
+  if (result.run_error !== null) final.passed = false;
+  if (input.brief.coreTruth && inputIssues.length) { first.passed = false; final.passed = false; }
   return {
     strategy: arm.strategy,
     directory: portable(path.relative(input.directory, arm.directory)),
@@ -267,6 +279,7 @@ function armNotes(arm: GenerationComparisonArm): string[] {
 /** A reviewable report with no claim that graph feasibility measures human success. */
 export function renderGenerationComparison(report: GenerationComparison): string {
   const rows: Array<[string, (arm: GenerationComparisonArm) => unknown]> = [
+    ...(report.truth_mode === "creative-expansion" ? [["Expanded truth SHA-256", (arm: GenerationComparisonArm) => arm.final.truth_sha256 ?? "Unavailable"], ["Cast size", (arm: GenerationComparisonArm) => { const s = arm.final.metrics?.size_measurements; return s ? 1 + s.suspects + s.witnesses : "Unavailable"; }]] as Array<[string, (arm: GenerationComparisonArm) => unknown]> : []),
     ["First pass passed", (arm) => arm.first_pass.passed],
     ["Final passed", (arm) => arm.final.passed],
     ["First-pass judge findings", (arm) => judgeFindings(arm.first_pass)],
@@ -288,8 +301,8 @@ export function renderGenerationComparison(report: GenerationComparison): string
   const lines = [
     "# Generation comparison", "",
     `Final comparison: **${report.comparable ? "comparable" : "not comparable"}**. First-pass comparison: **${report.first_pass_comparable ? "comparable" : "not comparable"}**.`, "",
-    `Frozen truth SHA-256: \`${report.truth_sha256}\`.`, "",
-    "All arms are checked against the same hidden truth, identity roster and brief. The detective remains human. Routes are minimal evidence sets costed by the game's existing movement, search and conversation rules; they are not play transcripts, independent paths, measured human success rates or a judgement of prose.", "",
+    `${report.truth_mode === "creative-expansion" ? "Shared core" : "Frozen truth"} SHA-256: \`${report.truth_sha256}\`.`, "",
+    (report.truth_mode === "creative-expansion" ? "All arms receive the same core and may expand the cast, places and events independently. Each expanded truth is frozen within its arm; this compares complete creative workflows, not identical mysteries." : "All arms are checked against the same hidden truth, identity roster and brief.") + " The detective remains human. Routes are minimal evidence sets costed by the game's existing movement, search and conversation rules; they are not play transcripts, independent paths, measured human success rates or a judgement of prose.", "",
     "The same repair ceiling gives all methods the same number of repair opportunities. It does not give them equal computation: all team, repair and judge calls are counted. Missing usage remains unknown. More routes alone do not establish a better mystery; read the clue graph and independent judges alongside the counts.", "",
     `| Metric | ${report.arms.map((arm) => arm.strategy).join(" | ")} |`,
     `|---|${report.arms.map(() => "---").join("|")}|`,
@@ -314,6 +327,7 @@ export async function writeGenerationComparison(input: GenerationComparisonInput
   const firstIssues = [...settings, ...snapshotIssues(arms, "first_pass")];
   const report: GenerationComparison = {
     schema_version: "mystery-generation-comparison/1",
+    ...(input.brief.coreTruth ? { truth_mode: "creative-expansion" as const } : {}),
     truth_sha256: hash(input.truthSeed), truth_seed: input.truthSeed, brief_sha256: hash(input.brief),
     settings: input.settings ?? {},
     comparable: finalIssues.length === 0, comparability_issues: finalIssues,

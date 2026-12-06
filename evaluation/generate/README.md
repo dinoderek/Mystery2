@@ -46,7 +46,7 @@ can instead contain `hiddenTruth` with that seed shape. Conflicting inputs
 are refused. Every check and repair holds the output to the lock; changing
 the culprit or events cannot make a failed story pass.
 
-`--compare` requires fixed truth and runs all three strategies for each brief/model
+`--compare` requires a fixed truth or expandable core and runs all three strategies for each brief/model
 pair. It refuses `--strategy` and `--install`: all three candidates remain available
 for review. The ordinary single-strategy command retains installation support.
 
@@ -66,17 +66,17 @@ deduction convincing. The independent case judges assess those questions;
 human play remains the test of the experience.
 
 
-### Short fixed-truth fixture
+### Creative expansion
 
 ```bash
 ./dev generate blueprints/clue-graph/briefs/luigino-rum-baba.brief.json --compare --judge --repair 2 --config evaluation/config.codex.json
 ```
 
-Luigino's brief embeds its truth. Read round 0 before external repairs and the final verdicts separately. The dog is an innocent suspect and the only direct witness; Nonna witnesses the aftermath only. The small-size overrides allow a two-room, three-character case. This is an experimental input, not an installed game or a recorded result. Keep the historical blueprint-loop baseline unchanged.
+A brief with `coreTruth` instead of `hiddenTruth` lets each strategy expand the core cast, places and events independently. The core timeline, motive and identities stay fixed; each expanded truth is then locked before repairs. Multi-agent locks at truth architecture; single-agent locks its first case projection. Reports distinguish the shared core from per-arm truth hashes. This compares creativity, not identical stories. Luigino is an input, not an installed game. The dog is the only direct witness.
 
 ## Fairness and accounting
 
-All three arms receive the same brief, truth, model, judge battery and external
+All three arms receive the same brief, truth or core, model, judge battery and external
 repair ceiling. The teams' planners, editor and internal revision are extra
 work, explicitly counted. Equal repair limits do not mean equal computation.
 One comparison is an example, not evidence of a general quality improvement.

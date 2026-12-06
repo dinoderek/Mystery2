@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { sizeBounds } from "../../shared/src/clue-graph-sizes.ts";
 import type { ClueGraphBrief } from "./clue-graph-brief.ts";
-import { HiddenTruthSeedSchema } from "./hidden-truth.ts";
+import { coreTruthIssues, HiddenTruthSeedSchema } from "./hidden-truth.ts";
 
 const text = z.string().trim().min(1);
 const notes = z.array(text);
@@ -116,6 +116,9 @@ export type StoryReview = z.infer<typeof StoryReviewSchema>;
 function truthContract(brief: ClueGraphBrief) {
   const bounds = sizeBounds(brief.size, brief.sizeOverrides);
   return HiddenTruthSeedSchema.superRefine((seed, ctx) => {
+    if (brief.coreTruth) {
+      for (const issue of coreTruthIssues(seed, brief.coreTruth)) ctx.addIssue({ code: z.ZodIssueCode.custom, ...issue });
+    }
     const cast = Object.values(seed.characters);
     const counts = {
       locations: Object.keys(seed.locations).length,

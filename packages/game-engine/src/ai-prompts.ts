@@ -50,8 +50,8 @@ const OUTCOME_LENGTH_BY_ROLE: Partial<
 const MUST_SAY = {
   intro: "every opening fact below",
   ambience: "every fact about the place, each person here and how they look, and the searchable areas",
-  talk_greeting: 'how they look, on a first meeting, and every says_first entry with its "with", every name, time, place and object',
-  talk_round: 'every says_first entry and everything this line opens or answers, each with its "with", every name, time, place and object',
+  talk_greeting: 'how they look, on a first meeting, and every says_first entry with its "with", and shows_now, every name, time, place and object',
+  talk_round: 'every says_first and shows_now entry and everything this line opens or answers, each with its "with", every name, time, place and object',
   search_find: "all of the found clue's fact, every name, time, place and object",
   search_empty: "plainly, that nothing here helps",
   search_judged: "a clue you reveal, all of its fact, every name, time, place and object",

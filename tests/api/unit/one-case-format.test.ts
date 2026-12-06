@@ -65,7 +65,7 @@ describe("the catalog", () => {
 
     expect(fs.readdirSync(path.join(ROOT, "blueprints")).sort()).toEqual(["clue-graph"]);
     expect(entries.map(({ source }) => source).sort()).toEqual(committed.sort());
-    expect(new Set(entries.map(({ blueprint }) => blueprint.schema_version))).toEqual(new Set(["clue-graph/3"]));
+    expect(new Set(entries.map(({ blueprint }) => blueprint.schema_version))).toEqual(new Set(["clue-graph/4"]));
     expect(logger.errors).toEqual([]);
   });
 

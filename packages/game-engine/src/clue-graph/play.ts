@@ -4,11 +4,12 @@
 // every call; nothing is stored beside the events. The model is
 // `docs/clue-graph.md`.
 
-import { has, ruleMet } from "../../../shared/src/clue-graph-reach.ts";
+import { conditionLeaves, conditionMet, conditionParts, has } from "../../../shared/src/clue-graph-reach.ts";
 import {
   FIRST_WORDS_PER_LINE,
   type ClueGraphCase,
   type ClueGraphClue,
+  type ClueGraphCondition,
   type ClueGraphGate,
 } from "../../../shared/src/clue-graph-schema.ts";
 
@@ -109,14 +110,23 @@ export function gateOf(clue: ClueGraphClue): ClueGraphGate | null {
     : null;
 }
 
-/** Tells seen with a statement: they come out with it. */
-export function ridersOf(graph: ClueGraphCase, statement: string): string[] {
+/**
+ * Tells seen with a statement: they come out with it. A tell's `with` names
+ * the statement and holds once it is out, with what `holds` admits; by
+ * default, everything, so every tell that may come with it.
+ */
+export function ridersOf(
+  graph: ClueGraphCase,
+  statement: string,
+  holds: (id: string) => boolean = () => true,
+): string[] {
   return Object.keys(graph.clues).filter((id) => {
     const clue = graph.clues[id];
+    if (clue.kind !== "tell" || clue.reached.by !== "seen" || clue.reached.with === undefined) return false;
+    const condition = clue.reached.with;
     return (
-      clue.kind === "tell" &&
-      clue.reached.by === "seen" &&
-      clue.reached.with === statement
+      conditionLeaves(graph, condition).has(statement) &&
+      conditionMet(graph, condition, (other) => other === statement || holds(other))
     );
   });
 }
@@ -140,14 +150,19 @@ export function isLive(play: ClueGraphPlay, id: string): boolean {
 }
 
 /** Whether the clues `holds` admits satisfy a gate's `use`. */
-export function useHeld(gate: ClueGraphGate, held: (id: string) => boolean): boolean {
-  if (!gate.use) return false;
-  return "any" in gate.use ? gate.use.any.some(held) : gate.use.all.every(held);
+export function useHeld(graph: ClueGraphCase, gate: ClueGraphGate, held: (id: string) => boolean): boolean {
+  return gate.use !== undefined && conditionMet(graph, gate.use, held);
+}
+
+/** Out: held, or taken back before it was said. */
+function outIn(play: ClueGraphPlay): (id: string) => boolean {
+  const held = holds(play);
+  return (id) => held(id) || play.retracted.includes(id);
 }
 
 /**
  * A character's gated clues whose turn has come: not yet out nor taken back,
- * every `after` clue out (held, or taken back). A physical gate with `use` also needs those clues held; any other
+ * its `after` met on what is out (held, or taken back). A physical gate with `use` also needs those clues held; any other
  * gate is available without them, so a bluff can open it.
  */
 export function availableGates(
@@ -161,9 +176,8 @@ export function availableGates(
     const gate = gateOf(graph.clues[id]);
     if (!gate || held(id) || play.retracted.includes(id)) continue;
     // A statement taken back before it was said still counts as out.
-    if (!(gate.after ?? []).every((earlier) => held(earlier) || play.retracted.includes(earlier)))
-      continue;
-    if (gate.physical && gate.use && !useHeld(gate, held)) continue;
+    if (gate.after !== undefined && !conditionMet(graph, gate.after, outIn(play))) continue;
+    if (gate.physical && gate.use && !useHeld(graph, gate, held)) continue;
     out.push({ id, bluffable: !gate.physical && gate.use !== undefined });
   }
   return out;
@@ -184,18 +198,55 @@ export function secretsOf(graph: ClueGraphCase, play: ClueGraphPlay, character: 
 }
 
 /**
- * What a secret brings out when it opens: every clue of its `after` chain not
- * yet out, earliest first, then the secret itself.
+ * The clues to bring out so a condition holds, on what is out: none when it
+ * already does; for an any-of, the part whose clues cost least, the first on a
+ * tie.
+ */
+function toMeet(
+  graph: ClueGraphCase,
+  condition: ClueGraphCondition,
+  out: (id: string) => boolean,
+  cost: (ids: string[]) => number,
+): string[] {
+  if (conditionMet(graph, condition, out)) return [];
+  if (typeof condition === "string")
+    return has(graph.conclusions, condition) ? toMeet(graph, graph.conclusions[condition].rule, out, cost) : [condition];
+  const { match, parts } = conditionParts(condition);
+  const needs = parts.map((part) => toMeet(graph, part, out, cost));
+  if (match === "all") return [...new Set(needs.flat())];
+  return needs.reduce((best, need) => (cost(need) < cost(best) ? need : best));
+}
+
+/**
+ * A clue's chain on what `isOut` holds: what its `after` needs not yet out,
+ * earliest first, each step planned on the chain so far, then the clue. An
+ * any-of takes the part whose chains bring out fewest.
+ */
+function planChain(graph: ClueGraphCase, isOut: (id: string) => boolean, id: string, visiting: ReadonlySet<string>): string[] {
+  if (isOut(id) || visiting.has(id)) return [];
+  const inChain = new Set(visiting).add(id);
+  const out: string[] = [];
+  const now = (clue: string) => isOut(clue) || out.includes(clue);
+  const cost = (ids: string[]) => new Set(ids.flatMap((clue) => planChain(graph, now, clue, inChain))).size;
+  const after = gateOf(graph.clues[id])?.after;
+  if (after !== undefined)
+    for (;;) {
+      const next = toMeet(graph, after, now, cost).find((clue) => !now(clue) && !inChain.has(clue));
+      if (next === undefined) break;
+      const steps = planChain(graph, now, next, inChain);
+      if (steps.length === 0) break;
+      out.push(...steps.filter((clue) => !out.includes(clue)));
+    }
+  out.push(id);
+  return out;
+}
+
+/**
+ * What a secret brings out when it opens: what its `after` chain needs not
+ * yet out, earliest first, then the secret itself (`planChain`).
  */
 export function chainOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): string[] {
-  const out: string[] = [];
-  const visit = (clue: string) => {
-    if (out.includes(clue) || !notOut(play, clue)) return;
-    for (const earlier of gateOf(graph.clues[clue])?.after ?? []) visit(earlier);
-    out.push(clue);
-  };
-  visit(id);
-  return out;
+  return planChain(graph, outIn(play), id, new Set());
 }
 
 /**
@@ -261,13 +312,13 @@ export function subjectTells(
   });
 }
 
-/** The first words a character has not yet said, a line's worth at most. */
+/** The first words a character has not yet said, a line's worth at most, then the tells now due (`dueTells`). */
 export function nextFirstWords(
   graph: ClueGraphCase,
   play: ClueGraphPlay,
   character: string,
 ): string[] {
-  return cluesOf(graph, character)
+  const first = cluesOf(graph, character)
     .filter((id) => {
       const clue = graph.clues[id];
       return (
@@ -278,6 +329,26 @@ export function nextFirstWords(
       );
     })
     .slice(0, FIRST_WORDS_PER_LINE);
+  return [...first, ...dueTells(graph, play, character)];
+}
+
+/**
+ * A character's tells seen with statements whose `with` holds on what is
+ * held, yet not shown: their statements came out together on one line, so
+ * none completed the `with` alone. They are shown on the next line.
+ */
+function dueTells(graph: ClueGraphCase, play: ClueGraphPlay, character: string): string[] {
+  const held = holds(play);
+  return cluesOf(graph, character).filter((id) => {
+    const clue = graph.clues[id];
+    return (
+      clue.kind === "tell" &&
+      clue.reached.by === "seen" &&
+      clue.reached.with !== undefined &&
+      !held(id) &&
+      conditionMet(graph, clue.reached.with, held)
+    );
+  });
 }
 
 /** Supported conclusions: those whose rule holds over live clues only. */
@@ -287,7 +358,7 @@ export function supportedConclusions(
 ): string[] {
   const live = (id: string) => isLive(play, id);
   return Object.keys(graph.conclusions).filter((id) =>
-    ruleMet(graph, graph.conclusions[id].rule, live),
+    conditionMet(graph, graph.conclusions[id].rule, live),
   );
 }
 
@@ -299,7 +370,7 @@ export function visibleSpots(
 ): string[] {
   const held = holds(play);
   return graph.locations[location].spots
-    .filter((spot) => spot.revealed_by === undefined || held(spot.revealed_by))
+    .filter((spot) => spot.revealed_by === undefined || conditionMet(graph, spot.revealed_by, held))
     .map((spot) => spot.name);
 }
 
@@ -328,15 +399,19 @@ class Fold {
 
   private readonly notebook: NotebookLines;
 
+  /** What was held before the event: a statement's riders are judged on it, as the narrator was told them. */
+  private readonly before: (id: string) => boolean;
+
   constructor(graph: ClueGraphCase, play: ClueGraphPlay, notebook: NotebookLines = {}) {
     this.graph = graph;
     this.play = structuredClone(play);
     this.notebook = notebook;
+    this.before = holds(play);
   }
 
   give(ids: string[]) {
     for (const id of ids)
-      for (const clue of [id, ...ridersOf(this.graph, id)]) {
+      for (const clue of [id, ...ridersOf(this.graph, id, this.before)]) {
         if (this.play.held.includes(clue)) continue;
         this.play.held.push(clue);
         this.revealed.push(clue);

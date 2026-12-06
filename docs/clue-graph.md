@@ -16,22 +16,22 @@ Everything a player can learn is a clue; what holds one back is a gate.
 | Evidence | A true finding in a place, proving only what it shows | Yes |
 | Statement | What a character says: true, or false with why | Yes, unmarked |
 | Tell | What a character does, hinting at more | Yes |
-| Conclusion | An all-of or any-of rule over clues and conclusions | No |
+| Conclusion | A named inference: its `rule` over clues and conclusions | No |
+
+Every condition on clues is an ID, a list (any one), `{"any": [...]}` or
+`{"all": [...]}`, nested. An ID may be a conclusion, used by showing its
+clues or making its point.
 
 A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
-only), `with` a statement of theirs or on a `subject`; `asked`,
-with nothing held, when the talk reaches it; or `gated`, when its `gate`
-opens.
-
-A gate has up to three parts: `after`, the character's clues that must be
-out first; `use`, clues the player shows them, `any` or `all`; `line`, a line
-of questioning a tell hints at (`hinted_by`). With `after` alone, it comes
-when asked (a confession); with `use` and `line`, either opens it. `physical: true` cannot be bluffed. A
-gated statement may `takes_back` earlier false ones.
+only), `with` their statements (a line later if together) or on a `subject`;
+`asked`, with nothing held, when talk reaches it; or `gated`, when its `gate`
+opens: once `after` (their clues) holds, on `use` (clues shown them) or
+`line` (questioning a tell hints at, `hinted_by`); `after` alone, when asked
+(a confession). `physical: true` cannot be bluffed. A gated statement may `takes_back` earlier false ones.
 
 ## The bar
 
-Every prompt judging clue logic states it word for word
+Every prompt judging clue logic states it verbatim
 (`packages/game-engine/src/clue-graph/bar.ts`):
 
 > Would a reasonable person, holding what the player holds, accept that these
@@ -49,11 +49,11 @@ stubborn one.
 
 ## The case file
 
-One JSON file, `"format": "clue-graph/3"`, maps keyed by ID; unknown or
+One JSON file, `"format": "clue-graph/4"`, maps keyed by ID; unknown or
 removed fields and other formats are rejected by name. Facts, not narration, stating every name,
 time, place and object. Beyond the schema:
 
-- A spot with `revealed_by` is hidden until the clue naming it is held.
+- A spot with `revealed_by` is hidden until it holds.
 - `personality` and `wants` (`want`, `fear`) direct the narrator.
 - `account`, required: their day in time order, each entry one of their
   clues, worded only by its `fact`, or `text`. Every true statement once,
@@ -67,10 +67,10 @@ time, place and object. Beyond the schema:
 
 `npm run validate:clue-graph -- <file>` names each fault's field.
 
-`node scripts/print-clue-graph-trails.mjs <file>` prints the
+`node scripts/print-clue-graph-trails.mjs <file>` prints
 routes.
 
-References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues;
+References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
 the cover names what the case holds;
 `clears` names a suspect; one culprit, named by one conclusion. From the opening, adding reachable clues without bluffs, it rejects:
 
@@ -79,9 +79,10 @@ the cover names what the case holds;
 - a false statement never taken back, or only by a clue reached first;
 - a conclusion never reached, or a suspect no conclusion clears;
 - a culprit with no route in the turn budget;
-- a spot or plain search with two clues; a cycle of `after` links.
+- a spot or plain search with two clues; a cycle of `after` links, or a
+  conclusion gating its own clue.
 
-Story checks, for authored cases:
+Story checks (authored cases):
 
 - a gate the character's own clues open, lines aside;
 - a suspect cleared only on retracted statements;
@@ -136,14 +137,12 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 ## Accusation
 
 A [conversation](game.md#the-accusation) `graph_judge` leads, one call a
-line: who is accused, the held clues cited, its move (`clarify`, `probe`,
+line, each saved: who is accused, the held clues cited, its move (`clarify`, `probe`,
 `doubt`, `rule`) and with `rule` a ruling (`proven`, or `not_proven` with its
 `hole`).
 
-The engine checks it before saving: cited clues not held are dropped; at the
-sixth line it must rule; `proven` needs the culprit named and a standing clue
-cited. Else the turn fails. Each line saves its `move`, `ruling` and
-`hole`.
+Before saving, the engine drops cited clues not held; the turn fails if the
+sixth line does not rule, or `proven` lacks the culprit or a standing clue.
 
 ## The narrator's judgement
 

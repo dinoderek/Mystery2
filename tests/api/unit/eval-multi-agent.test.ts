@@ -383,10 +383,10 @@ describe("cooperating story writers", () => {
 
   it("keeps structurally invalid case objects for the existing validator and repair loop", async () => {
     const result = await generate({
-      "case-assembler": { format: "clue-graph/3", incomplete: true },
+      "case-assembler": { format: "clue-graph/4", incomplete: true },
     });
     expect(result.blueprint).toEqual({
-      format: "clue-graph/3",
+      format: "clue-graph/4",
       incomplete: true,
     });
     expect(calls).toHaveLength(4);

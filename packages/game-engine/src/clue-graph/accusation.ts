@@ -8,8 +8,8 @@
 // (`accusations.ts`). A won closing scene, and the questions after it, get the
 // truth; a lost one gets nothing of it.
 
-import { ruleMet } from "../../../shared/src/clue-graph-reach.ts";
-import type { ClueGraphCase, ClueGraphRule } from "../../../shared/src/clue-graph-schema.ts";
+import { conditionLeaves, conditionMet, conditionParts } from "../../../shared/src/clue-graph-reach.ts";
+import type { ClueGraphCase, ClueGraphCondition } from "../../../shared/src/clue-graph-schema.ts";
 import { parseGraphJudgeOutput, type GraphJudgeOutput, type JudgeMove, type Ruling } from "../ai-contracts.ts";
 import { accusationsLeft, isLastAccusation, judgeTurnsLeft, openRounds } from "../accusations.ts";
 import { playOf } from "./history.ts";
@@ -40,41 +40,32 @@ export function culpritOf(graph: ClueGraphCase): { conclusion: string; character
 }
 
 /** The held clues, not taken back, that make a met rule hold: every met branch's. */
-function supportOf(graph: ClueGraphCase, rule: ClueGraphRule, live: (id: string) => boolean, out: Set<string>): void {
+function supportOf(graph: ClueGraphCase, rule: ClueGraphCondition, live: (id: string) => boolean, out: Set<string>): void {
   if (typeof rule === "string") {
     if (Object.hasOwn(graph.conclusions, rule)) supportOf(graph, graph.conclusions[rule].rule, live, out);
     else if (live(rule)) out.add(rule);
     return;
   }
-  for (const part of "all" in rule ? rule.all : rule.any)
-    if (ruleMet(graph, part, live)) supportOf(graph, part, live, out);
-}
-
-/** The leaves a rule names, through the conclusions it names. */
-function leaves(graph: ClueGraphCase, rule: ClueGraphRule, out = new Set<string>()): Set<string> {
-  if (typeof rule !== "string") ("all" in rule ? rule.all : rule.any).forEach((part) => leaves(graph, part, out));
-  else if (Object.hasOwn(graph.conclusions, rule)) leaves(graph, graph.conclusions[rule].rule, out);
-  else out.add(rule);
-  return out;
+  for (const part of conditionParts(rule).parts)
+    if (conditionMet(graph, part, live)) supportOf(graph, part, live, out);
 }
 
 /** The culprit's confession: their gated true statements the culprit conclusion names. */
 export function confessionClues(graph: ClueGraphCase): string[] {
   const { conclusion, character } = culpritOf(graph);
-  return [...leaves(graph, graph.conclusions[conclusion].rule)].filter((id) => {
+  return [...conditionLeaves(graph, graph.conclusions[conclusion].rule)].filter((id) => {
     const clue = graph.clues[id];
     return clue?.kind === "statement" && clue.truth && clue.reached.by === "gated" && clue.source.character === character;
   });
 }
 
 /** Each way a rule can hold, as the clues it takes, through the conclusions it names. */
-function waysOf(graph: ClueGraphCase, rule: ClueGraphRule): string[][] {
-  if (typeof rule === "string") {
-    if (Object.hasOwn(graph.conclusions, rule)) return waysOf(graph, graph.conclusions[rule].rule);
-    return [[rule]];
-  }
-  if ("any" in rule) return rule.any.flatMap((part) => waysOf(graph, part));
-  return rule.all.reduce<string[][]>(
+function waysOf(graph: ClueGraphCase, rule: ClueGraphCondition): string[][] {
+  if (typeof rule === "string")
+    return Object.hasOwn(graph.conclusions, rule) ? waysOf(graph, graph.conclusions[rule].rule) : [[rule]];
+  const split = conditionParts(rule);
+  if (split.match === "any") return split.parts.flatMap((part) => waysOf(graph, part));
+  return split.parts.reduce<string[][]>(
     (ways, part) => ways.flatMap((way) => waysOf(graph, part).map((more) => [...new Set([...way, ...more])])),
     [[]],
   );
@@ -159,7 +150,7 @@ function clearedBy(graph: ClueGraphCase, play: ClueGraphPlay): GraphJudgeContext
   const live = (id: string) => isLive(play, id);
   const byPerson = new Map<string, Set<string>>();
   for (const conclusion of Object.values(graph.conclusions)) {
-    if (!conclusion.clears || !ruleMet(graph, conclusion.rule, live)) continue;
+    if (!conclusion.clears || !conditionMet(graph, conclusion.rule, live)) continue;
     const clues = byPerson.get(conclusion.clears) ?? new Set<string>();
     supportOf(graph, conclusion.rule, live, clues);
     byPerson.set(conclusion.clears, clues);

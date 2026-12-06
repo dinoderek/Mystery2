@@ -165,7 +165,7 @@ export function makeRawTrace(overrides: Record<string, unknown> = {}): RawTrace 
     session: makeSession(),
     ai_profile: { id: "default", model: "mock" },
     blueprint: makeBlueprint(),
-    clue_graph: { format: "clue-graph/3", revision: 1, progress: { supported_conclusions: [], culprit_supported: false, taken_back: [] } },
+    clue_graph: { format: "clue-graph/4", revision: 1, progress: { supported_conclusions: [], culprit_supported: false, taken_back: [] } },
     events: makeEvents(),
     ...overrides,
   } as unknown as RawTrace;
@@ -192,7 +192,7 @@ export function makeClueGraphRawTrace(): RawTrace {
   });
   return makeRawTrace({
     blueprint: buildClueGraphWorld(graph),
-    clue_graph: { format: "clue-graph/3", revision: 1, progress: { supported_conclusions: [], culprit_supported: false, taken_back: [] } },
+    clue_graph: { format: "clue-graph/4", revision: 1, progress: { supported_conclusions: [], culprit_supported: false, taken_back: [] } },
     events: [
       row(1, "start", { location_id: "greenhouse" }, "You arrive at the greenhouse.", null),
       row(2, "search", { role: "search", location_id: "greenhouse", search_query: "the smashed pumpkin", revealed_clue_id: "clue_welly_prints", revealed_clue_ids: ["clue_welly_prints"], revealed_off_script: [], clue_graph: { type: "search", spot: "the smashed pumpkin", notebook: { clue_welly_prints: "Small leaf-pattern welly prints in the pumpkin mush. Only Toby and Mia have leaf wellies." } } }, "In the pulp you see the print of a welly."),

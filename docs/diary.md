@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 5 Dec | [Gates that name their inferences](#gates-that-name-their-inferences) | blueprints, judges, narrator, evals |
 | 5 Dec | [One bar for clue logic](#one-bar-for-clue-logic) | judges, narrator, evals |
 | 5 Dec | [Cooperating mystery authors](#cooperating-mystery-authors) | blueprints, evals |
 | 5 Dec | [Self-play on Haiku](#self-play-on-haiku) | narrator, evals |
@@ -52,6 +53,23 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 3-5 Dec
+
+### Gates that name their inferences
+
+*blueprints, judges, narrator, evals*
+
+- **Problem:** A case could not say which clues together break a lie: a gate's
+  `after` meant all of its clues, its `use` any or all, and an inference like
+  "the print came after the wipe" could not be named and used.
+- **Detected:** The operator, preparing one bar and one condition language.
+- **Solution:** Every condition on clues is one expression (an ID, a list
+  meaning any, `any` or `all`, nested) that may name a conclusion, in
+  `clue-graph/4`; a script migrated every case, break entry and recorded game,
+  and talk state gives the narrator an inference's text with its clues.
+- **Result:** No case's validator result, routes or player view changed; the
+  step-sense judge caught four entries 3 of 3 and Nina's gate 2 of 3, which
+  the operator ruled variance. Still open: the judges' prompts and a culprit
+  conclusion in a gate, left to the gate audit.
 
 ### One bar for clue logic
 
@@ -544,7 +562,7 @@ Also:
 [#459](https://github.com/dinoderek/Mystery2/pull/459)–[#473](https://github.com/dinoderek/Mystery2/pull/473),
 [#482](https://github.com/dinoderek/Mystery2/pull/482)–[#483](https://github.com/dinoderek/Mystery2/pull/483),
 [#485](https://github.com/dinoderek/Mystery2/pull/485),
-[#487](https://github.com/dinoderek/Mystery2/pull/487),
+[#487](https://github.com/dinoderek/Mystery2/pull/487)–[#488](https://github.com/dinoderek/Mystery2/pull/488),
 [#449](https://github.com/dinoderek/Mystery2/issues/449)–[#450](https://github.com/dinoderek/Mystery2/issues/450),
 [#478](https://github.com/dinoderek/Mystery2/issues/478)–[#479](https://github.com/dinoderek/Mystery2/issues/479)
 

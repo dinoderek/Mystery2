@@ -152,7 +152,7 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
     ...witnesses.map((id) => [id, person(id, id, "witness", clues)]),
   ]);
   return {
-    format: "clue-graph/3",
+    format: "clue-graph/4",
     metadata: {
       id: "sized-fixture",
       title: "A Sized Case",

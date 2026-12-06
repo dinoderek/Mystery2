@@ -1,11 +1,11 @@
-import { has, reachReason, ruleMet } from "./clue-graph-reach.ts";
+import { conditionLeaves, conditionMet, conditionParts, has, reachReason } from "./clue-graph-reach.ts";
 import { cheapestRoute, relevantClues } from "./clue-graph-route.ts";
 import {
   FIRST_WORDS_PER_LINE,
   type ClueGraphCase,
   type ClueGraphClue,
   type ClueGraphGate,
-  type ClueGraphRule,
+  type ClueGraphCondition,
 } from "./clue-graph-schema.ts";
 import { sizeBounds, SIZE_COUNTS, type CountRange, type SizeCount } from "./clue-graph-sizes.ts";
 
@@ -34,10 +34,6 @@ export interface CulpritRoute {
   turns: number | null;
 }
 
-function parts(rule: ClueGraphRule): ClueGraphRule[] {
-  return typeof rule === "string" ? [] : "all" in rule ? rule.all : rule.any;
-}
-
 /** The sets smallest first, without duplicates or supersets of another. */
 function minimal(sets: Set<string>[]): Set<string>[] {
   const sorted = [...sets].sort((a, b) => a.size - b.size);
@@ -51,30 +47,23 @@ function minimal(sets: Set<string>[]): Set<string>[] {
  * dropped, and whether there were more than MAX_ROUTES, past which the rest
  * are left out.
  */
-function ruleTerms(graph: ClueGraphCase, rule: ClueGraphRule): { terms: Set<string>[]; cut: boolean } {
+function ruleTerms(graph: ClueGraphCase, rule: ClueGraphCondition): { terms: Set<string>[]; cut: boolean } {
   let cut = false;
   const keep = (sets: Set<string>[]) => {
     const kept = minimal(sets);
     if (kept.length > MAX_ROUTES) cut = true;
     return kept.slice(0, MAX_ROUTES);
   };
-  const expand = (part: ClueGraphRule): Set<string>[] => {
+  const expand = (part: ClueGraphCondition): Set<string>[] => {
     if (typeof part === "string")
       return has(graph.conclusions, part) ? expand(graph.conclusions[part].rule) : [new Set([part])];
-    const each = parts(part).map(expand);
-    if ("any" in part) return keep(each.flat());
+    const split = conditionParts(part);
+    const each = split.parts.map(expand);
+    if (split.match === "any") return keep(each.flat());
     return each.reduce((left, right) => keep(left.flatMap((a) => right.map((b) => new Set([...a, ...b])))));
   };
   const terms = expand(rule);
   return { terms, cut };
-}
-
-/** Every clue a conclusion's rule names, through the conclusions it names. */
-function ruleLeaves(graph: ClueGraphCase, rule: ClueGraphRule, out = new Set<string>()): Set<string> {
-  if (typeof rule !== "string") parts(rule).forEach((part) => ruleLeaves(graph, part, out));
-  else if (has(graph.conclusions, rule)) ruleLeaves(graph, graph.conclusions[rule].rule, out);
-  else out.add(rule);
-  return out;
 }
 
 function culpritOf(graph: ClueGraphCase): [string, string] {
@@ -128,17 +117,17 @@ export function culpritRoutes(graph: ClueGraphCase): CulpritRoute[] {
 /** The clues another clue, a conclusion or a spot depends on. */
 function dependedOn(graph: ClueGraphCase): Set<string> {
   const named = new Set<string>();
-  for (const conclusion of Object.values(graph.conclusions)) ruleLeaves(graph, conclusion.rule, named);
-  for (const location of Object.values(graph.locations))
-    location.spots.forEach((spot) => spot.revealed_by && named.add(spot.revealed_by));
+  const name = (condition: ClueGraphCondition | undefined) => condition !== undefined && conditionLeaves(graph, condition, named);
+  for (const conclusion of Object.values(graph.conclusions)) name(conclusion.rule);
+  for (const location of Object.values(graph.locations)) location.spots.forEach((spot) => name(spot.revealed_by));
   for (const [id, clue] of Object.entries(graph.clues)) {
     if (clue.kind === "evidence") continue;
     const { reached } = clue;
-    if (reached.by === "seen" && reached.with) named.add(reached.with);
+    if (reached.by === "seen") name(reached.with);
     if (reached.by === "gated") {
-      const { after = [], use, line } = reached.gate;
-      after.forEach((earlier) => named.add(earlier));
-      if (use) ("any" in use ? use.any : use.all).forEach((shown) => named.add(shown));
+      const { after, use, line } = reached.gate;
+      name(after);
+      name(use);
       if (line?.hinted_by) named.add(line.hinted_by);
     }
     // A retraction and what it takes back are both steps of the story.
@@ -156,11 +145,12 @@ function isFree(graph: ClueGraphCase, clue: ClueGraphClue): boolean {
 }
 
 /** Whether a gate opens on `held` by its `after` and `use` alone, never a line of questioning. */
-function opensWithoutLine(gate: ClueGraphGate, held: Set<string>): boolean {
-  const { after = [], use, line } = gate;
-  if (!after.every((earlier) => held.has(earlier))) return false;
+function opensWithoutLine(graph: ClueGraphCase, gate: ClueGraphGate, held: Set<string>): boolean {
+  const { after, use, line } = gate;
+  const holds = (id: string) => held.has(id);
+  if (after !== undefined && !conditionMet(graph, after, holds)) return false;
   if (!use) return !line;
-  return "any" in use ? use.any.some((id) => held.has(id)) : use.all.every((id) => held.has(id));
+  return conditionMet(graph, use, holds);
 }
 
 /**
@@ -177,7 +167,7 @@ function selfOpened(graph: ClueGraphCase, character: string): string[] {
   const opened: string[] = [];
   const reached = (clue: ClueGraphClue) =>
     clue.kind !== "evidence" && clue.reached.by === "gated"
-      ? opensWithoutLine(clue.reached.gate, held)
+      ? opensWithoutLine(graph, clue.reached.gate, held)
       : reachReason(graph, clue, (other) => held.has(other)) !== null;
   let grew = true;
   while (grew) {
@@ -220,7 +210,7 @@ export function falseAlibis(graph: ClueGraphCase, routes: CulpritRoute[]): strin
       (conclusion) =>
         conclusion.clears !== undefined &&
         conclusion.clears !== speaker &&
-        ruleLeaves(graph, conclusion.rule).has(id),
+        conditionLeaves(graph, conclusion.rule).has(id),
     );
     const retractions = Object.keys(graph.clues).filter((other) => {
       const by = graph.clues[other];
@@ -240,7 +230,7 @@ export function measureCase(graph: ClueGraphCase, routes = culpritRoutes(graph))
   const clearedOn = (suspect: string, route: CulpritRoute) =>
     Object.values(graph.conclusions).some(
       (conclusion) =>
-        conclusion.clears === suspect && ruleMet(graph, conclusion.rule, (id) => route.clues.includes(id)),
+        conclusion.clears === suspect && conditionMet(graph, conclusion.rule, (id) => route.clues.includes(id)),
     );
   return {
     time_budget: graph.metadata.time_budget,
@@ -330,10 +320,10 @@ function checkClearings(graph: ClueGraphCase, reached: Set<string>, report: Repo
   for (const [id, character] of Object.entries(graph.characters)) {
     if (character.role !== "suspect") continue;
     const clearings = Object.values(graph.conclusions).filter((conclusion) => conclusion.clears === id);
-    const met = clearings.filter((conclusion) => ruleMet(graph, conclusion.rule, (clue) => reached.has(clue)));
+    const met = clearings.filter((conclusion) => conditionMet(graph, conclusion.rule, (clue) => reached.has(clue)));
     if (met.length === 0) continue;
     const lasting = met.some((conclusion) =>
-      ruleMet(graph, conclusion.rule, (clue) => reached.has(clue) && !gone.has(clue)),
+      conditionMet(graph, conclusion.rule, (clue) => reached.has(clue) && !gone.has(clue)),
     );
     if (!lasting)
       report(["characters", id], `Suspect "${id}" is cleared only on statements later taken back`);

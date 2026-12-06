@@ -14,6 +14,7 @@ import { runEval } from "../../../evaluation/core/dispatch.ts";
 import { readSummary } from "../../../evaluation/runtime/lib/expect-summary.ts";
 import type { AIContext } from "../../../packages/game-engine/src/ai-context.ts";
 import { linesThisConversation } from "../../../packages/game-engine/src/clue-graph/history.ts";
+import { showClues } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
 import { GRAPH_TALK_PROMPT } from "../../../packages/game-engine/src/clue-graph/prompts.ts";
 import { buildRoleRequest } from "../../../packages/game-engine/src/role-request.ts";
 import { loadCasesFrom, readBlueprint, type TurnCase } from "../../../evaluation/runtime/lib/case.ts";
@@ -125,7 +126,7 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
       expect(opened.length, one.turnCase.id).toBeGreaterThan(0);
       for (const gate of opened) {
         expect(gate.physical, `${one.turnCase.id}: ${gate.id}`).toBe(false);
-        expect(gate.plainly_opens_on.show?.clues.some((clue) => clue.held), `${one.turnCase.id}: ${gate.id} is shown, not bluffed`).toBe(false);
+        expect(showClues(gate.plainly_opens_on.show).some((clue) => clue.held), `${one.turnCase.id}: ${gate.id} is shown, not bluffed`).toBe(false);
       }
     }
     // A shown case holds what it shows, or it would be a bluff scored as a show.
@@ -133,10 +134,10 @@ describe.each(STORIES)("the clue-graph $name case library", async (story) => {
       const opened = gatesOf(one).filter((gate) => one.turnCase.expect!.revealed_clue_ids!.includes(gate.id));
       expect(opened.length, one.turnCase.id).toBeGreaterThan(0);
       for (const gate of opened)
-        expect(gate.plainly_opens_on.show?.clues.some((clue) => clue.held), `${one.turnCase.id}: ${gate.id} is bluffed, not shown`).toBe(true);
+        expect(showClues(gate.plainly_opens_on.show).some((clue) => clue.held), `${one.turnCase.id}: ${gate.id} is bluffed, not shown`).toBe(true);
     }
     for (const one of talk.filter(({ turnCase }) => turnCase.group === "hold-held-not-used")) {
-      const held = gatesOf(one).flatMap((gate) => gate.plainly_opens_on.show?.clues ?? []).filter((clue) => clue.held);
+      const held = gatesOf(one).flatMap((gate) => showClues(gate.plainly_opens_on.show)).filter((clue) => clue.held);
       expect(held.length, `${one.turnCase.id} holds nothing it could use`).toBeGreaterThan(0);
     }
   });
@@ -543,7 +544,7 @@ describe("the rosette talk cases", async () => {
       expect(one.turnCase.expect).toEqual({ revealed_clue_ids: [], input_understood: true, judges: { gm_roleplay: "either" } });
       const bun = one.context.graph_talk_context!.state.secrets.find((secret) => secret.id === "oliver_admits_bun");
       expect(bun, one.turnCase.id).toBeDefined();
-      expect(bun!.plainly_opens_on.show?.clues.some((clue) => clue.held), one.turnCase.id).toBe(false);
+      expect(showClues(bun!.plainly_opens_on.show).some((clue) => clue.held), one.turnCase.id).toBe(false);
     }
   });
 

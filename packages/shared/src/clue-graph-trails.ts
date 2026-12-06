@@ -1,6 +1,6 @@
-import { reachClues } from "./clue-graph-reach.ts";
+import { conditionParts, reachClues } from "./clue-graph-reach.ts";
 import { prerequisites } from "./clue-graph-route.ts";
-import type { ClueGraphCase, ClueGraphClue, ClueGraphRule } from "./clue-graph-schema.ts";
+import type { ClueGraphCase, ClueGraphClue, ClueGraphCondition } from "./clue-graph-schema.ts";
 
 /**
  * A case's graph printed as trails, in Markdown: for each conclusion, the
@@ -13,21 +13,22 @@ import type { ClueGraphCase, ClueGraphClue, ClueGraphRule } from "./clue-graph-s
 const MAX_ROUTES = 12;
 
 /** The leaf clues of each way a rule can hold, through nested conclusions; the first `MAX_ROUTES`. */
-function routesOf(graph: ClueGraphCase, rule: ClueGraphRule): string[][] {
+function routesOf(graph: ClueGraphCase, rule: ClueGraphCondition): string[][] {
   if (typeof rule === "string")
     return Object.hasOwn(graph.conclusions, rule) ? routesOf(graph, graph.conclusions[rule].rule) : [[rule]];
-  if ("any" in rule) return rule.any.flatMap((part) => routesOf(graph, part)).slice(0, MAX_ROUTES);
-  return rule.all.reduce<string[][]>(
+  const split = conditionParts(rule);
+  if (split.match === "any") return split.parts.flatMap((part) => routesOf(graph, part)).slice(0, MAX_ROUTES);
+  return split.parts.reduce<string[][]>(
     (routes, part) =>
       routes.flatMap((route) => routesOf(graph, part).map((more) => [...new Set([...route, ...more])])).slice(0, MAX_ROUTES),
     [[]],
   );
 }
 
-function ruleWords(rule: ClueGraphRule): string {
+function ruleWords(rule: ClueGraphCondition): string {
   if (typeof rule === "string") return rule;
-  if ("all" in rule) return `all of (${rule.all.map(ruleWords).join(", ")})`;
-  return `any of (${rule.any.map(ruleWords).join(", ")})`;
+  const split = conditionParts(rule);
+  return `${split.match} of (${split.parts.map(ruleWords).join(", ")})`;
 }
 
 function sourceWords(graph: ClueGraphCase, clue: ClueGraphClue): string {

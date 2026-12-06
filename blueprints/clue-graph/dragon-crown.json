@@ -1,5 +1,5 @@
 {
-  "format": "clue-graph/3",
+  "format": "clue-graph/4",
   "metadata": {
     "id": "dragon-crown",
     "title": "The Squashed Dragon Crown",
@@ -466,10 +466,12 @@
       "reached": {
         "by": "gated",
         "gate": {
-          "after": [
-            "leo_drops_nina",
-            "leo_admits_hall"
-          ]
+          "after": {
+            "all": [
+              "leo_drops_nina",
+              "leo_admits_hall"
+            ]
+          }
         }
       }
     },

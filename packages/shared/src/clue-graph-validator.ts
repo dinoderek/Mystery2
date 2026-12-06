@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { checkAccounts } from "./clue-graph-account.ts";
-import { has, reachClues, ruleMet } from "./clue-graph-reach.ts";
+import { conditionLeaves, conditionMet, conditionParts, has, reachClues } from "./clue-graph-reach.ts";
 import { cheapestRoute } from "./clue-graph-route.ts";
 import { checkStory } from "./clue-graph-story.ts";
 import {
   ClueGraphCaseSchema,
   type ClueGraphCase,
   type ClueGraphClue,
-  type ClueGraphRule,
+  type ClueGraphCondition,
 } from "./clue-graph-schema.ts";
 
 /**
@@ -19,6 +19,20 @@ import {
 
 type IssuePath = (string | number)[];
 type Report = (path: IssuePath, message: string) => void;
+
+/** What a reference must name: a clue, optionally of one kind and from one character, never `self`. */
+interface Want {
+  self: string;
+  kind?: ClueGraphClue["kind"];
+  from?: string;
+  false?: true;
+}
+
+/** Each part of a condition with its path: a list's by index, `any` and `all` under their key. */
+function partsAt(path: IssuePath, condition: Exclude<ClueGraphCondition, string>): [IssuePath, ClueGraphCondition][] {
+  const at = Array.isArray(condition) ? path : [...path, "all" in condition ? "all" : "any"];
+  return conditionParts(condition).parts.map((part, index) => [[...at, index], part]);
+}
 
 class References {
   private readonly graph: ClueGraphCase;
@@ -45,38 +59,53 @@ class References {
       this.fail(path, `Reference "${value}" must name a character`);
   }
 
-  /** A clue, optionally of one kind and from one character, never `self`. */
-  clue(
-    path: IssuePath,
-    value: string,
-    want: { self: string; kind?: ClueGraphClue["kind"]; from?: string; false?: true },
-  ) {
+  private fits(value: string, want: Want): boolean {
     const target = has(this.graph.clues, value) ? this.graph.clues[value] : undefined;
-    const needs = [
-      want.false ? "false" : "",
-      want.kind ?? "clue",
-      want.from ? `from "${want.from}"` : "",
-    ]
-      .filter(Boolean)
-      .join(" ");
-    const fits =
+    return (
       target !== undefined &&
       value !== want.self &&
       (!want.kind || target.kind === want.kind) &&
       (!want.from || ("character" in target.source && target.source.character === want.from)) &&
-      (!want.false || (target.kind === "statement" && !target.truth));
-    if (!fits) this.fail(path, `Reference "${value}" must name another ${needs}`);
+      (!want.false || (target.kind === "statement" && !target.truth))
+    );
   }
 
-  rule(path: IssuePath, rule: ClueGraphRule) {
-    if (typeof rule === "string") {
-      if (!has(this.graph.clues, rule) && !has(this.graph.conclusions, rule))
-        this.fail(path, `Reference "${rule}" must name a clue or conclusion`);
+  private static needs(want: Want): string {
+    return [want.false ? "false" : "", want.kind ?? "clue", want.from ? `from "${want.from}"` : ""]
+      .filter(Boolean)
+      .join(" ");
+  }
+
+  /** A clue, optionally of one kind and from one character, never `self`. */
+  clue(path: IssuePath, value: string, want: Want) {
+    if (!this.fits(value, want)) this.fail(path, `Reference "${value}" must name another ${References.needs(want)}`);
+  }
+
+  /**
+   * A condition: each id a clue that fits `want`, or a conclusion every clue
+   * of which does, the clue itself aside, which the shape check reports.
+   */
+  condition(path: IssuePath, condition: ClueGraphCondition, want: Want) {
+    if (typeof condition !== "string") {
+      for (const [at, part] of partsAt(path, condition)) this.condition(at, part, want);
       return;
     }
-    const parts = "all" in rule ? rule.all : rule.any;
-    const field = "all" in rule ? "all" : "any";
-    parts.forEach((part, index) => this.rule([...path, field, index], part));
+    if (!has(this.graph.conclusions, condition)) return this.clue(path, condition, want);
+    // A conclusion's own references are checked with its rule; here, only whom it rests on.
+    if (!want.kind && !want.from) return;
+    const leaves = [...conditionLeaves(this.graph, condition)].filter((leaf) => has(this.graph.clues, leaf));
+    const stray = leaves.find((leaf) => leaf !== want.self && !this.fits(leaf, want));
+    if (stray !== undefined)
+      this.fail(path, `Conclusion "${condition}" rests on "${stray}", which is not another ${References.needs(want)}`);
+  }
+
+  rule(path: IssuePath, rule: ClueGraphCondition) {
+    if (typeof rule !== "string") {
+      for (const [at, part] of partsAt(path, rule)) this.rule(at, part);
+      return;
+    }
+    if (!has(this.graph.clues, rule) && !has(this.graph.conclusions, rule))
+      this.fail(path, `Reference "${rule}" must name a clue or conclusion`);
   }
 }
 
@@ -100,18 +129,13 @@ function checkClueReferences(
   const { reached } = clue;
   const at = [...path, "reached"];
   if (reached.by === "seen" && reached.with !== undefined)
-    refs.clue([...at, "with"], reached.with, { self: id, kind: "statement", from });
+    refs.condition([...at, "with"], reached.with, { self: id, kind: "statement", from });
   if (reached.by === "gated") {
     const { gate } = reached;
     // A self-reference in `after` is reported as a cycle, with the others.
-    (gate.after ?? []).forEach((earlier, index) => {
-      if (earlier !== id) refs.clue([...at, "gate", "after", index], earlier, { self: id, from });
-    });
-    const use = gate.use ? ("any" in gate.use ? gate.use.any : gate.use.all) : [];
-    const field = gate.use && "any" in gate.use ? "any" : "all";
-    use.forEach((shown, index) =>
-      refs.clue([...at, "gate", "use", field, index], shown, { self: id }),
-    );
+    if (gate.after !== undefined)
+      refs.condition([...at, "gate", "after"], gate.after, { self: "", from });
+    if (gate.use !== undefined) refs.condition([...at, "gate", "use"], gate.use, { self: id });
     if (gate.line?.hinted_by !== undefined)
       refs.clue([...at, "gate", "line", "hinted_by"], gate.line.hinted_by, {
         self: id,
@@ -144,9 +168,7 @@ function checkReferences(graph: ClueGraphCase, report: Report): boolean {
         refs.fail(["locations", id, "spots", index, "name"], `Spot "${spot.name}" is listed twice`);
       names.add(spot.name);
       if (spot.revealed_by !== undefined)
-        refs.clue(["locations", id, "spots", index, "revealed_by"], spot.revealed_by, {
-          self: "",
-        });
+        refs.condition(["locations", id, "spots", index, "revealed_by"], spot.revealed_by, { self: "" });
     });
   }
   for (const [id, clue] of Object.entries(graph.clues))
@@ -194,9 +216,10 @@ function checkRoles(graph: ClueGraphCase, report: Report): boolean {
   return ok && checkConclusionCycles(graph, report);
 }
 
-function directParts(rule: ClueGraphRule): string[] {
+/** The ids a condition names itself, not through the conclusions it names. */
+function directParts(rule: ClueGraphCondition): string[] {
   if (typeof rule === "string") return [rule];
-  return ("all" in rule ? rule.all : rule.any).flatMap(directParts);
+  return conditionParts(rule).parts.flatMap(directParts);
 }
 
 /** A ring of links back to `start`, as the path round it, or null. */
@@ -229,19 +252,45 @@ function checkConclusionCycles(graph: ClueGraphCase, report: Report): boolean {
   return ok;
 }
 
-function after(clue: ClueGraphClue): string[] {
-  return clue.kind !== "evidence" && clue.reached.by === "gated" ? (clue.reached.gate.after ?? []) : [];
+/** The clues a clue's `after` rests on, through the conclusions it names. */
+function after(graph: ClueGraphCase, clue: ClueGraphClue): string[] {
+  if (clue.kind === "evidence" || clue.reached.by !== "gated" || clue.reached.gate.after === undefined) return [];
+  return [...conditionLeaves(graph, clue.reached.gate.after)].filter((id) => has(graph.clues, id));
+}
+
+/** The condition fields of a clue, beyond `after`, with their paths. */
+function conditionsOf(graph: ClueGraphCase, id: string, clue: ClueGraphClue): [IssuePath, ClueGraphCondition][] {
+  if (clue.kind === "evidence") {
+    const { location, spot } = clue.source;
+    const index = graph.locations[location].spots.findIndex((entry) => entry.name === spot);
+    const pointer = index === -1 ? undefined : graph.locations[location].spots[index].revealed_by;
+    return pointer === undefined ? [] : [[["locations", location, "spots", index, "revealed_by"], pointer]];
+  }
+  const { reached } = clue;
+  const at = ["clues", id, "reached"];
+  if (reached.by === "seen" && reached.with !== undefined) return [[[...at, "with"], reached.with]];
+  if (reached.by === "gated" && reached.gate.use !== undefined) return [[[...at, "gate", "use"], reached.gate.use]];
+  return [];
+}
+
+/** A condition on a clue that names a conclusion resting on that clue: the inference needs its own clue. */
+function checkOwnInference(graph: ClueGraphCase, id: string, clue: ClueGraphClue, report: Report) {
+  for (const [path, condition] of conditionsOf(graph, id, clue))
+    for (const named of directParts(condition))
+      if (has(graph.conclusions, named) && conditionLeaves(graph, named).has(id))
+        report(path, `Clue "${id}" waits on conclusion "${named}", which needs "${id}" itself`);
 }
 
 function checkShape(graph: ClueGraphCase, report: Report) {
   const spots = new Map<string, string[]>();
   for (const [id, clue] of Object.entries(graph.clues)) {
+    checkOwnInference(graph, id, clue, report);
     if (clue.kind === "evidence") {
       const place = JSON.stringify([clue.source.location, clue.source.spot ?? null]);
       spots.set(place, [...(spots.get(place) ?? []), id]);
       continue;
     }
-    const ring = findCycle(id, (node) => after(graph.clues[node]));
+    const ring = findCycle(id, (node) => after(graph, graph.clues[node]));
     if (ring)
       report(["clues", id, "reached", "gate", "after"], `Clue "${id}" needs itself first: ${ring.join(" → ")}`);
     const { reached } = clue;
@@ -282,7 +331,7 @@ function checkGraph(graph: ClueGraphCase, report: Report, story: boolean) {
   }
   checkRetractionOrder(graph, reached, report);
   for (const [id, conclusion] of Object.entries(graph.conclusions))
-    if (!ruleMet(graph, conclusion.rule, holds))
+    if (!conditionMet(graph, conclusion.rule, holds))
       report(["conclusions", id], `Conclusion "${id}" cannot be reached`);
   for (const [id, character] of Object.entries(graph.characters)) {
     const cleared = Object.values(graph.conclusions).some((conclusion) => conclusion.clears === id);
@@ -292,7 +341,7 @@ function checkGraph(graph: ClueGraphCase, report: Report, story: boolean) {
   const [culprit, conclusion] = Object.entries(graph.conclusions).find(
     ([, value]) => value.culprit !== undefined,
   )!;
-  if (ruleMet(graph, conclusion.rule, holds) && cheapestRoute(graph, conclusion.rule) === null)
+  if (conditionMet(graph, conclusion.rule, holds) && cheapestRoute(graph, conclusion.rule) === null)
     report(
       ["metadata", "time_budget"],
       `Conclusion "${culprit}" has no route within ${graph.metadata.time_budget} turns without a bluff`,

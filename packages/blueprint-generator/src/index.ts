@@ -20,7 +20,7 @@ export {
 
 /** What a clue-graph case's agent is told to do with its brief; the craft is in the prompt. */
 export const CLUE_GRAPH_GENERATION_INSTRUCTIONS =
-  "Write one clue-graph/3 case for story_brief to ./case.json, following ./CLAUDE.md. Set metadata.size to size, and metadata.size_overrides to sizeOverrides when it is given.";
+  "Write one clue-graph/4 case for story_brief to ./case.json, following ./CLAUDE.md. Set metadata.size to size, and metadata.size_overrides to sizeOverrides when it is given.";
 
 /**
  * The prompt for a clue-graph case: the clue-graph generator prompt alone, as

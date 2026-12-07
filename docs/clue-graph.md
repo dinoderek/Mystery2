@@ -8,31 +8,24 @@ briefs: `blueprints/clue-graph/briefs/`.
 
 ## The model
 
-Everything a player can learn is a clue; what holds one back is a gate.
+Everything a player can learn is a clue; what holds one back is a gate. The
+opening, evidence, statements, tells and conclusions (named inferences, never
+shown) are described once, in `packages/shared/prompts/case-format.md`, which
+the generator prompt takes. An ID in a condition may be a conclusion, used by
+showing its clues or making its point.
 
-| Node | What it is | Player sees it |
-|---|---|---|
-| Opening | What is public at the start | Yes |
-| Evidence | A true finding in a place, proving only what it shows | Yes |
-| Statement | What a character says: true, or false with why | Yes, unmarked |
-| Tell | What a character does, hinting at more | Yes |
-| Conclusion | A named inference: its `rule` over clues and conclusions | No |
-
-Every condition on clues is an ID, a list (any one), `{"any": [...]}` or
-`{"all": [...]}`, nested. An ID may be a conclusion, used by showing its
-clues or making its point.
-
-A character's clue is reached (`reached.by`): `first_meeting`; `seen` (tells
+A clue is reached (`reached.by`): `opening`; `first_meeting`; `seen` (tells
 only), `with` their statements (a line later if together) or on a `subject`;
 `asked`, with nothing held, when talk reaches it; or `gated`, when its `gate`
-opens: once `after` (their clues) holds, on `use` (clues shown them) or
-`line` (questioning a tell hints at, `hinted_by`); `after` alone, when asked
-(a confession). `physical: true` cannot be bluffed. A gated statement may `takes_back` earlier false ones.
+opens: once `after` (their clues) holds, on `use` (clues shown) or `line`
+(questioning a tell hints at, `hinted_by`); `after` alone, when asked (a
+confession). `physical: true` cannot be bluffed. A gated statement may
+`takes_back` earlier false ones.
 
 ## The bar
 
 Every prompt judging clue logic states it verbatim
-(`packages/game-engine/src/clue-graph/bar.ts`):
+(`packages/shared/src/clue-graph-bar.ts`; the judges' preamble as a fragment):
 
 > Would a reasonable person, holding what the player holds, accept that these
 > clues show this? It fails only when it is incoherent (it contradicts the
@@ -49,9 +42,10 @@ stubborn one.
 
 ## The case file
 
-One JSON file, `"format": "clue-graph/4"`, maps keyed by ID; unknown or
-removed fields and other formats are rejected by name. Facts, not narration, stating every name,
-time, place and object. Beyond the schema:
+One JSON file, `"format": "clue-graph/5"`, maps keyed by ID; unknown or
+removed fields and other formats are rejected by name (`clue-graph/4`:
+`scripts/migrate-clue-graph-5.mjs`). Facts, not narration, stating every
+name, time, place and object. Beyond the schema:
 
 - A spot with `revealed_by` is hidden until it holds.
 - `personality` and `wants` (`want`, `fear`) direct the narrator.
@@ -62,13 +56,13 @@ time, place and object. Beyond the schema:
 - `common_knowledge`, per case: who people are, how the day runs.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
+- Optional, unread in play: timeline `{id, fact, deed, concealed}`, clue
+  `event` and `decisive`, character `views` and `about`, `metadata.difficulty`.
 
 ## Validation
 
-`npm run validate:clue-graph -- <file>` names each fault's field.
-
-`node scripts/print-clue-graph-trails.mjs <file>` prints
-routes.
+`npm run validate:clue-graph -- <file>` names each fault's field;
+`node scripts/print-clue-graph-trails.mjs <file>` prints routes.
 
 References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
 the cover names what the case holds;
@@ -78,7 +72,7 @@ the cover names what the case holds;
 - a worded gate no tell hints at;
 - a false statement never taken back, or only by a clue reached first;
 - a conclusion never reached, or a suspect no conclusion clears;
-- a culprit with no route in budget;
+- a culprit with no route (searched up to talks and searches × places);
 - a spot or plain search with two clues; an `after` cycle; a conclusion
   gating its own clue, or the culprit's conclusion outside a rule.
 
@@ -96,19 +90,18 @@ Story checks (authored cases):
 - a case outside its size.
 
 A statement taken back counts as held. Routes use the game's costs
-(`docs/game.md`); a conversation yields all it can reach, one begun on the
-last turn only the greeting.
+(`docs/game.md`); a conversation yields all it can reach.
 
 ## Sizes
 
 `metadata.size` holds a case to these counts
-(`packages/shared/src/clue-graph-sizes.ts`); a brief's overrides travel in
-`size_overrides`. No size, no checks. The first row is
-exact, clues a range, the rest floors.
+(`packages/shared/src/clue-graph-sizes.ts`), a brief's overrides to
+`size_overrides`. No size, no checks. The first row is exact, clues a range,
+the rest floors.
 
 | | Small | Medium | Large |
 |---|---|---|---|
-| Turns, locations, suspects, witnesses | 8, 3, 1, 2 | 12, 4, 2, 2 | 16, 6, 3, 3 |
+| Locations, suspects, witnesses | 3, 1, 2 | 4, 2, 2 | 6, 3, 3 |
 | Clues | 15–20 | 25–35 | 40–55 |
 | Gated, false, hidden spots, routes | 3, 1, 0, 2 | 5, 2, 1, 2 | 8, 4, 2, 3 |
 | Without the confession: shortest route, false alibis, suspects always cleared | 3, 0, 0 | 4, 1, 0 | 5, 1, 1 |
@@ -116,10 +109,18 @@ exact, clues a range, the rest floors.
 The shortest counts its rule's clues. A false alibi clears someone else and
 is false; such a route draws on it or its retraction.
 
+## Difficulty
+
+`./dev eval difficulty` bands each route without the confession
+(`clue-graph-difficulty.ts`) by barriers (non-retraction gates, hidden spots)
+before the `decisive` fact or culprit, caught lies, and conclusion depth: easy
+none, medium one, hard two at depth 3. A case takes its easiest.
+
 ## In play
 
-Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns without story checks. Each turn that counts saves its event in
-`payload.clue_graph`; all else derives from it.
+Starting saves `game_sessions.clue_graph_snapshot`, played on resume and
+turns without story checks; another format fails as retired. Each turn that
+counts saves its event in `payload.clue_graph`; all else derives from it.
 
 - **Talk** (`graph_talk`) plays a character from `talkState`, reporting what
   it `answered` and `opened`
@@ -128,18 +129,18 @@ Starting saves `game_sessions.clue_graph_snapshot`, played on resume and turns w
 - **Search** (`graph_search`) gives one clue: the spot's the engine names,
   else a visible spot's, the room's or none, as the narrator picks
   ([hidden spots](ai-runtime.md#what-each-role-sees)).
-- **Notebook**: each clue a turn brings out saves one line in the event's
-  `notebook`, which every reader uses. It lists held clues, marked if taken
-  back, then the leads, new on their turn
+- **Notebook**: each clue a turn brings out saves a line in the event's
+  `notebook`, which every reader uses: held clues, marked if taken back,
+  then leads, new on their turn
   ([`leads.ts`](../packages/game-engine/src/clue-graph/leads.ts)). No conclusion, truth, rule or gate
   wording reaches the browser.
 
 ## Accusation
 
 A [conversation](game.md#the-accusation) `graph_judge` leads, one call a
-line, each saved: who is accused, the held clues cited, its move (`clarify`, `probe`,
-`doubt`, `rule`) and with `rule` a ruling (`proven`, or `not_proven` with its
-`hole`).
+line, each saving who is accused, held clues cited, its move (`clarify`,
+`probe`, `doubt`, `rule`) and with `rule` a ruling (`proven`, or
+`not_proven` with a `hole`).
 
 Before saving, the engine drops cited clues not held; the turn fails if the
 sixth line does not rule, or `proven` lacks the culprit or a standing clue.

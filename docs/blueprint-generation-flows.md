@@ -7,7 +7,7 @@ store ids.
 
 ## Generating a clue-graph case
 
-`./dev generate` writes `clue-graph/4` cases from a
+`./dev generate` writes `clue-graph/5` cases from a
 brief (`packages/blueprint-generator/src/clue-graph-brief.ts`). The default is one
 author; `--strategy multi-agent` and `--strategy multi-agent-sequential`
 use cooperating authors and targeted repair by default.

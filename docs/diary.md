@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 7 Dec | [No turn budget, and the case format stated once](#no-turn-budget-and-the-case-format-stated-once) | blueprints, judges, evals |
 | 6 Dec | [Targeted repair replay](#targeted-repair-replay) | evals |
 | 6 Dec | [Creative expansion of mystery seeds](#creative-expansion-of-mystery-seeds) | blueprints, evals |
 | 6 Dec | [Sequential mystery authors](#sequential-mystery-authors) | blueprints, evals |
@@ -57,7 +58,26 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 6 Dec
+## 6-7 Dec
+
+### No turn budget, and the case format stated once
+
+*blueprints, judges, evals*
+
+- **Problem:** Every case carried a turn budget play never read, the clock's
+  set at 32 by override, and the generator and judge prompts each kept their
+  own copy of the bar and the format.
+- **Detected:** Agents planning the next case format (`clue-graph/5`).
+- **Solution:** The budget goes from cases, briefs, checks and prompts; a
+  route search stops at talks and searches times places. The format and the
+  bar are each a shared fragment, put into the prompt that held them as it is
+  read. New optional fields (opening clues, timeline deeds, `decisive`,
+  `views`, `about`, `difficulty`) are read by nothing yet; `./dev eval
+  difficulty` measures barriers, caught lies and depth with no model.
+- **Result:** Every case's routes are as before. The judges' preamble is the
+  same text; the generator prompt lost one line, on the budget. The clock and
+  two other cases band medium, three easy. Still open: the judge preamble's
+  own description of the case, folded into the fragment when its cap rises.
 
 ### Targeted repair replay
 

@@ -35,22 +35,15 @@
     "model": "anthropic/claude-haiku-5.5"
   },
   "blueprint": {
-    "schema_version": "clue-graph/4",
+    "schema_version": "clue-graph/5",
     "id": "88ad4767-7766-8c1a-b48b-b28d618d3a48",
     "clue_graph": {
-      "format": "clue-graph/4",
+      "format": "clue-graph/5",
       "metadata": {
         "id": "missing-blue-rosette",
         "title": "The Missing Blue Rosette",
         "image_id": "missing-blue-rosette.blueprint.png",
-        "time_budget": 16,
-        "size": "small",
-        "size_overrides": {
-          "time_budget": {
-            "min": 16,
-            "max": 16
-          }
-        }
+        "size": "small"
       },
       "opening": {
         "location": "marquee",
@@ -625,8 +618,7 @@
     },
     "metadata": {
       "title": "The Missing Blue Rosette",
-      "image_id": "missing-blue-rosette.blueprint.png",
-      "time_budget": 16
+      "image_id": "missing-blue-rosette.blueprint.png"
     },
     "narrative": {
       "premise": "It is the morning of the Hollyfield village dog show on the village green. Mrs. Finch, the judge, put the big blue Best in Show rosette on the judges' table in the marquee at half past nine. At ten to eleven Mrs. Finch came back to the judges' table and the blue rosette was gone. The prizes are meant to be given out at eleven o'clock. It is a dry, sunny morning, and the grass on the green is dry. Mrs. Dove from the tea stall carried the judges their tea this morning. Oliver's spaniel Pepper won the blue rosette last year, and Oliver was heard saying he wished Pepper could have it again. People at the show are whispering about Oliver.",
@@ -879,7 +871,7 @@
       "event_type": "start",
       "actor": "system",
       "payload": {
-        "case_format": "clue-graph/4",
+        "case_format": "clue-graph/5",
         "speaker": {
           "kind": "narrator",
           "key": "narrator",
@@ -3178,7 +3170,7 @@
     }
   ],
   "clue_graph": {
-    "format": "clue-graph/4",
+    "format": "clue-graph/5",
     "revision": 1,
     "progress": {
       "supported_conclusions": [

@@ -45,7 +45,7 @@ across all three strategies. It refuses `--strategy` and `--install`.
 Reports appear under `comparisons/` as `comparison.json` and `comparison.md`.
 They preserve first-pass and final measurements, exact truth hashes, validation
 and judge outcomes, distinct feasible culprit routes, confession dependence,
-turn costs, detour allowance and common rule leaves. Common leaves are not a
+turn costs and common rule leaves. Common leaves are not a
 complete bottleneck analysis; additional prerequisites may be shared.
 
 The engine counts distinct minimal evidence sets and costs walking, search

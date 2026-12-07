@@ -173,7 +173,6 @@ describe('playtest loop', () => {
 			steps: PLAYED.length,
 			parser_rejections: 4,
 			failed_calls: 0,
-			time_budget: MOCK_BLUEPRINT.metadata.time_budget,
 			// One accusation closed unproven, the player explored again and then won.
 			accusations_spent: 1,
 			won_on_third_accusation: false,

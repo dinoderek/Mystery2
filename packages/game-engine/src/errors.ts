@@ -76,6 +76,25 @@ export class RequestRejectedError extends Error {
   }
 }
 
+/**
+ * A saved game whose case snapshot is on a case format this version no longer
+ * reads: it cannot be opened, resumed or played. Saves are not migrated.
+ */
+export class RetiredCaseFormatError extends RequestRejectedError {
+  readonly format: unknown;
+
+  constructor(format: unknown) {
+    super(
+      404,
+      `This game was saved on case format ${JSON.stringify(format)}, which this version no longer reads, so it cannot be opened`,
+      "retired_case_format",
+      "RETIRED_CASE_FORMAT",
+    );
+    this.name = "RetiredCaseFormatError";
+    this.format = format;
+  }
+}
+
 export function asRejectedResponse(error: unknown): Response | null {
   if (!(error instanceof RequestRejectedError)) return null;
   return jsonError(error.status, error.message, error.code ? { code: error.code } : undefined);

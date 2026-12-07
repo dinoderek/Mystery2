@@ -128,6 +128,7 @@ export function reachReason(
   clue: ClueGraphClue,
   holds: Holds,
 ): string | null {
+  if (clue.reached?.by === "opening") return "given in the opening";
   if (clue.kind === "evidence") {
     const { location, spot } = clue.source;
     const pointer = hiddenBy(graph, location, spot);

@@ -75,7 +75,7 @@ describe("extraction from a database the test made", () => {
     // The world view of the case the session saved, with the graph itself and what the player had earned.
     expect((trace.blueprint as unknown as { id: string }).id).toBe(game.blueprintId);
     expect(trace.blueprint.clue_graph?.metadata.id).toBe("mock-case");
-    expect(trace.clue_graph).toMatchObject({ format: "clue-graph/4", revision: 1 });
+    expect(trace.clue_graph).toMatchObject({ format: "clue-graph/5", revision: 1 });
     expect(trace.source).toEqual({ kind: "local", database: path.resolve(game.databasePath) });
   });
 

@@ -115,13 +115,12 @@ describe('summarizing a game', () => {
 		expect(summary).toMatchObject({
 			game_number: 2,
 			game_id: 'game-1',
-			blueprint: { id: MOCK_CASE_ID, title: BLUEPRINT.metadata.title, format: 'clue-graph/4', revision: 1 },
+			blueprint: { id: MOCK_CASE_ID, title: BLUEPRINT.metadata.title, format: 'clue-graph/5', revision: 1 },
 			outcome: 'win',
 			stop_reason: 'ended',
 			final_mode: 'ended',
 			steps: 3,
 			action_count: 4,
-			time_budget: 10,
 			parser_rejections: 1,
 			failed_calls: 1,
 			clues_found: 2,
@@ -212,7 +211,7 @@ describe('writing the game folder', () => {
 		expect(transcript).toContain(`# ${BLUEPRINT.metadata.title}: detective`);
 		expect(transcript).toContain('*(look for crumbs)*\n**> search kitchen**');
 		expect(transcript).toContain('- Outcome: win (stopped: ended)');
-		expect(transcript).toContain("- Actions: 4 (the case's budget: 10); steps: 3 (1 not understood by the parser, 1 failed calls)");
+		expect(transcript).toContain("- Actions: 4; steps: 3 (1 not understood by the parser, 1 failed calls)");
 		expect(transcript).toContain(`- Clues found: 2 of ${CLUES}`);
 		expect(transcript).toContain('- Cost: narrator $0.050, investigator $0.750');
 		expect(transcript).toContain('- Wall time: 12s');

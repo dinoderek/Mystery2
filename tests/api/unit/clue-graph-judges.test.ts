@@ -329,7 +329,7 @@ describe("judge blueprint on a clue-graph case", () => {
 
   it("validates a case with no model, and fails one that is not valid", async () => {
     expect(await run(["validate", path.join(dir, "dragon-crown.json"), "--output-root", path.join(dir, "out")])).toBe(0);
-    fs.writeFileSync(path.join(dir, "dragon-crown.json"), JSON.stringify({ format: "clue-graph/4" }));
+    fs.writeFileSync(path.join(dir, "dragon-crown.json"), JSON.stringify({ format: "clue-graph/5" }));
     expect(await run(["validate", path.join(dir, "dragon-crown.json"), "--output-root", path.join(dir, "out2")])).toBe(2);
   });
 });

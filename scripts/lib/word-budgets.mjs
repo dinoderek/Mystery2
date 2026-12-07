@@ -12,6 +12,8 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
+import { assemblePrompt } from "../../packages/shared/src/prompt-assembly.ts";
+
 export const REGISTRY_PATH = "docs/word-budgets.tsv";
 export const BUDGET_STEP = 50;
 const HEADER = "path\tbudget";
@@ -121,7 +123,8 @@ export function describeProblems(problems) {
  * plus untracked files git does not ignore (so a doc that is not yet added
  * fails here, not first in CI), minus tracked files deleted from the working
  * tree. Symlinks and submodules are skipped: a symlink such as `CLAUDE.md`
- * answers to its target's row. Read from git, not from a directory walk, so an
+ * answers to its target's row. A prompt that names shared fragments
+ * (`packages/shared/src/prompt-assembly.ts`) counts with them put in. Read from git, not from a directory walk, so an
  * ignored file never counts.
  */
 export function listMarkdownDocs(repoRoot) {
@@ -137,7 +140,8 @@ export function listMarkdownDocs(repoRoot) {
     .filter((docPath) => isRegularFile(path.join(repoRoot, docPath)))
     .map((docPath) => ({
       path: docPath,
-      words: countWords(fs.readFileSync(path.join(repoRoot, docPath), "utf8")),
+      // A prompt that takes shared fragments is measured as it is sent.
+      words: countWords(assemblePrompt(fs.readFileSync(path.join(repoRoot, docPath), "utf8"))),
     }))
     .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 }

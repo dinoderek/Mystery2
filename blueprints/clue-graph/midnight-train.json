@@ -1,16 +1,9 @@
 {
-  "format": "clue-graph/4",
+  "format": "clue-graph/5",
   "metadata": {
     "id": "midnight-train",
     "title": "The Midnight Train",
-    "time_budget": 24,
-    "size": "medium",
-    "size_overrides": {
-      "time_budget": {
-        "min": 24,
-        "max": 24
-      }
-    }
+    "size": "medium"
   },
   "opening": {
     "location": "railway_room",

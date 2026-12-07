@@ -160,11 +160,30 @@ function checkClueReferences(
     );
 }
 
+/** The timeline's event IDs; an ID listed twice is reported. */
+function timelineEvents(graph: ClueGraphCase, refs: References): Set<string> {
+  const events = new Set<string>();
+  graph.truth.timeline.forEach((entry, index) => {
+    if (typeof entry === "string") return;
+    if (events.has(entry.id)) refs.fail(["truth", "timeline", index, "id"], `Timeline event "${entry.id}" is listed twice`);
+    events.add(entry.id);
+  });
+  return events;
+}
+
 function checkReferences(graph: ClueGraphCase, report: Report): boolean {
   const refs = new References(graph, report);
   refs.location(["opening", "location"], graph.opening.location);
-  for (const [id, character] of Object.entries(graph.characters))
+  const events = timelineEvents(graph, refs);
+  for (const [id, clue] of Object.entries(graph.clues))
+    if (clue.event !== undefined && !events.has(clue.event))
+      refs.fail(["clues", id, "event"], `Reference "${clue.event}" must name a timeline event`);
+  for (const [id, character] of Object.entries(graph.characters)) {
     refs.location(["characters", id, "location"], character.location);
+    for (const other of Object.keys(character.views ?? {}))
+      if (other === id || !has(graph.characters, other))
+        refs.fail(["characters", id, "views", other], `Reference "${other}" must name another character`);
+  }
   graph.cover?.locations?.forEach((location, index) => refs.location(["cover", "locations", index], location));
   graph.cover?.characters?.forEach((character, index) => refs.character(["cover", "characters", index], character));
   for (const [id, location] of Object.entries(graph.locations)) {
@@ -348,10 +367,7 @@ function checkGraph(graph: ClueGraphCase, report: Report, story: boolean) {
     ([, value]) => value.culprit !== undefined,
   )!;
   if (conditionMet(graph, conclusion.rule, holds) && cheapestRoute(graph, conclusion.rule) === null)
-    report(
-      ["metadata", "time_budget"],
-      `Conclusion "${culprit}" has no route within ${graph.metadata.time_budget} turns without a bluff`,
-    );
+    report(["conclusions", culprit, "rule"], `Conclusion "${culprit}" has no route without a bluff`);
   if (story) checkStory(graph, reached, report);
 }
 

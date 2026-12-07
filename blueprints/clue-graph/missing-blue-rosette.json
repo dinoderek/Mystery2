@@ -1,16 +1,9 @@
 {
-  "format": "clue-graph/4",
+  "format": "clue-graph/5",
   "metadata": {
     "id": "missing-blue-rosette",
     "title": "The Missing Blue Rosette",
-    "time_budget": 16,
-    "size": "small",
-    "size_overrides": {
-      "time_budget": {
-        "min": 16,
-        "max": 16
-      }
-    }
+    "size": "small"
   },
   "opening": {
     "location": "marquee",

@@ -1,5 +1,5 @@
 import { conditionLeaves } from "./clue-graph-reach.ts";
-import { CLUE_GRAPH_FORMAT, type ClueGraphCase } from "./clue-graph-schema.ts";
+import { CLUE_GRAPH_FORMAT, timelineFact, type ClueGraphCase } from "./clue-graph-schema.ts";
 
 function fnv1a(text: string): number {
   let hash = 0x811c9dc5;
@@ -77,7 +77,6 @@ export interface ClueGraphWorld {
   metadata: {
     title: string;
     image_id?: string;
-    time_budget: number;
   };
   narrative: { premise: string; starting_knowledge: { mystery_summary: string } };
   world: {
@@ -139,7 +138,7 @@ export function buildClueGraphWorld(graph: ClueGraphCase): ClueGraphWorld {
       clue.kind !== "evidence" && clue.source.character === id ? [{ id: clueId, text: clue.fact }] : [],
     ),
   }));
-  const { timeline } = graph.truth;
+  const timeline = graph.truth.timeline.map(timelineFact);
   return {
     schema_version: CLUE_GRAPH_FORMAT,
     id: clueGraphCaseId(graph.metadata.id),
@@ -147,7 +146,6 @@ export function buildClueGraphWorld(graph: ClueGraphCase): ClueGraphWorld {
     metadata: {
       title: graph.metadata.title,
       ...(graph.metadata.image_id ? { image_id: graph.metadata.image_id } : {}),
-      time_budget: graph.metadata.time_budget,
     },
     narrative: {
       premise: graph.opening.facts.join(" "),

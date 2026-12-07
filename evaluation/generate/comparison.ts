@@ -244,7 +244,7 @@ function costText(cost: GenerationCost): string {
   return `${known}; ${total.unreported_cost_attempts} attempt(s) unreported`;
 }
 
-function routeValue(arm: GenerationComparisonArm, key: "feasible_routes" | "no_confession_routes" | "cheapest_no_confession_turns" | "no_confession_turns_spare"): string {
+function routeValue(arm: GenerationComparisonArm, key: "feasible_routes" | "no_confession_routes" | "cheapest_no_confession_turns"): string {
   const metrics = arm.final.metrics;
   if (metrics === null || metrics[key] === null) return "Unavailable";
   return `${metrics[key]}${metrics.enumeration_at_limit ? " (enumeration at limit)" : ""}`;
@@ -271,7 +271,7 @@ function armNotes(arm: GenerationComparisonArm): string[] {
   const metrics = arm.final.metrics;
   if (metrics === null) return lines;
   lines.push("### Final evidence routes", "", "| Route | Required clue IDs | Turns | Needs confession |", "|---|---|---:|---|");
-  metrics.routes.forEach((route, index) => lines.push(`| ${index + 1} | ${cell(route.clues.join(", "))} | ${route.turns ?? "Does not fit"} | ${route.confession ? "Yes" : "No"} |`));
+  metrics.routes.forEach((route, index) => lines.push(`| ${index + 1} | ${cell(route.clues.join(", "))} | ${route.turns ?? "No route"} | ${route.confession ? "Yes" : "No"} |`));
   lines.push("", `Shared leaves on feasible routes without confession: ${metrics.common_no_confession_leaves.map(cell).join(", ") || "none"}. These are rule leaves; prerequisites may impose further bottlenecks.`, "");
   return lines;
 }
@@ -289,7 +289,6 @@ export function renderGenerationComparison(report: GenerationComparison): string
     ["Feasible evidence routes", (arm) => routeValue(arm, "feasible_routes")],
     ["Routes without confession", (arm) => routeValue(arm, "no_confession_routes")],
     ["Cheapest route without confession (turns)", (arm) => routeValue(arm, "cheapest_no_confession_turns")],
-    ["Turns spare on that route", (arm) => routeValue(arm, "no_confession_turns_spare")],
     ["Production / judge calls", (arm) => `${arm.cost.production.calls} / ${arm.cost.judging.calls}`],
     ["Total attempts / retries", (arm) => `${arm.cost.total.attempts} / ${arm.cost.total.retries}`],
     ["Actual cost (USD)", (arm) => costText(arm.cost)],

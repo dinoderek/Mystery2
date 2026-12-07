@@ -37,12 +37,7 @@ their style.
 
 Where your dimension says, an inference the player makes is held to one bar:
 
-> Would a reasonable person, holding what the player holds, accept that these
-> clues show this? It fails only when it is incoherent (it contradicts the
-> truth, another clue or itself), implausible (a reasonable person would
-> reject it, or would think of an innocent reading first) or unconnected (it
-> does not lead to what it is said to show: a paw print in the café that
-> cannot be dated does not show anyone left the dinosaur room that night).
+{{quote: the-bar}}
 
 ## Already checked by code
 

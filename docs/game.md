@@ -11,8 +11,7 @@ contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
   judges what searches and questions earn, never contradicting the blueprint.
 - **The blueprint** is the case: who did what, why, and where the clues are
   ([clue graph](clue-graph.md)).
-- **The action count** (below) is shown and limits nothing;
-  `metadata.time_budget` is unused in play.
+- **The action count** (below) is shown and limits nothing.
 - **The reading age** is the profile's: chosen at creation, changed in settings
   or by `age <n>`, read on every request and recorded on each narrated event; a
   profile without one is asked before its next game.

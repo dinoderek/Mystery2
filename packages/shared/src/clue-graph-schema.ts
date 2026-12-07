@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CLUE_GRAPH_SIZES, SizeOverridesSchema } from "./clue-graph-sizes.ts";
+import { CLUE_GRAPH_DIFFICULTIES, CLUE_GRAPH_SIZES, SizeOverridesSchema } from "./clue-graph-sizes.ts";
 
 /**
  * The clue graph case format: an opening, clues and conclusions, with the
@@ -10,10 +10,13 @@ import { CLUE_GRAPH_SIZES, SizeOverridesSchema } from "./clue-graph-sizes.ts";
  */
 
 /** The format a case file declares. Earlier formats are rejected, never read. */
-export const CLUE_GRAPH_FORMAT = "clue-graph/4";
+export const CLUE_GRAPH_FORMAT = "clue-graph/5";
 
-/** The format before this one, where a list of clues meant all of them: rejected by name. */
-const PREVIOUS_FORMAT = "clue-graph/3";
+/** The format before this one, with a turn budget: rejected by name, pointing to its migration. */
+const PREVIOUS_FORMAT = "clue-graph/4";
+
+/** The script that rewrites a case, or a recorded game, of the previous format as this one. */
+export const MIGRATION_SCRIPT = "scripts/migrate-clue-graph-5.mjs";
 
 /**
  * Whether a parsed file claims to be a clue-graph case, of any format: the
@@ -154,11 +157,12 @@ const AccountEntrySchema = z
 const WantsSchema = z.object({ want: text, fear: text }).strict();
 
 /**
- * Fields earlier formats held that this one has dropped, each with what took
- * its place: a file that still carries one is rejected by name.
+ * Fields earlier formats held that this one has dropped, each with the format
+ * that dropped it and what took its place: a file that still carries one is
+ * rejected by name.
  */
-function removed(replacement: string) {
-  return z.never({ errorMap: () => ({ message: `Removed in ${PREVIOUS_FORMAT}: ${replacement}` }) }).optional();
+function removed(format: string, replacement: string) {
+  return z.never({ errorMap: () => ({ message: `Removed in ${format}: ${replacement}` }) }).optional();
 }
 
 const CharacterSchema = z
@@ -173,9 +177,16 @@ const CharacterSchema = z
     /** Their day around the mystery, in time order; checked in `clue-graph-account.ts`. */
     account: z.array(AccountEntrySchema).min(1),
     wants: WantsSchema,
-    knows: removed("their day is the account, and what everyone knows is common_knowledge"),
-    does_not_know: removed("their day is the account"),
-    demeanor: removed("personality and wants direct the narrator"),
+    knows: removed("clue-graph/3", "their day is the account, and what everyone knows is common_knowledge"),
+    does_not_know: removed("clue-graph/3", "their day is the account"),
+    demeanor: removed("clue-graph/3", "personality and wants direct the narrator"),
+    /**
+     * Their opinion of each other character they know, by ID: one short line,
+     * an opinion, never an observation. Told freely.
+     */
+    views: z.record(id, text).optional(),
+    /** Timeless facts about themselves and their own world, told freely. */
+    about: facts().optional(),
     /** What the character looks like, for the narrator and the artwork. */
     appearance: facts(2),
     portrait_image_id: text.optional(),
@@ -203,12 +214,14 @@ const GateSchema = z
   );
 
 const FirstMeeting = z.object({ by: z.literal("first_meeting") }).strict();
+/** Given in the opening: held from the first turn, never searched for or asked. */
+const Opening = z.object({ by: z.literal("opening") }).strict();
 /** Told when the talk reaches it by meaning, with nothing held first. */
 const Asked = z
   .object({
     by: z.literal("asked"),
-    about: removed("an asked clue is told when the talk reaches its fact"),
-    prompted_by: removed("an asked clue needs nothing held"),
+    about: removed("clue-graph/3", "an asked clue is told when the talk reaches its fact"),
+    prompted_by: removed("clue-graph/3", "an asked clue needs nothing held"),
   })
   .strict();
 const Gated = z.object({ by: z.literal("gated"), gate: GateSchema }).strict();
@@ -219,6 +232,10 @@ const Seen = z
 
 /** Marks a clue nothing depends on by design: atmosphere, not a step. */
 const colour = z.literal(true).optional();
+/** Marks the fact that singles out the culprit, on a clue or a conclusion. */
+const decisive = z.literal(true).optional();
+/** The timeline entry, by its ID, that this clue is a trace of; a standing fact names none. */
+const event = id.optional();
 
 const EvidenceSchema = z
   .object({
@@ -226,6 +243,10 @@ const EvidenceSchema = z
     /** What the finding establishes, stated plainly and completely. */
     fact: text,
     source: z.object({ location: id, spot: text.optional() }).strict(),
+    /** Absent, found by searching its source; `opening`, given at the start. */
+    reached: Opening.optional(),
+    event,
+    decisive,
     colour,
   })
   .strict();
@@ -240,8 +261,10 @@ const StatementSchema = z
     source: characterSource,
     truth: z.boolean(),
     why: text.optional(),
-    reached: z.discriminatedUnion("by", [FirstMeeting, Asked, Gated]),
+    reached: z.discriminatedUnion("by", [FirstMeeting, Opening, Asked, Gated]),
     takes_back: ids(1).optional(),
+    event,
+    decisive,
     colour,
   })
   .strict();
@@ -253,6 +276,8 @@ const TellSchema = z
     fact: text,
     source: characterSource,
     reached: z.discriminatedUnion("by", [FirstMeeting, Seen]),
+    event,
+    decisive,
     colour,
   })
   .strict();
@@ -279,7 +304,11 @@ function clueIssues(clue: z.infer<typeof StatementSchema> | z.infer<typeof TellS
 export const ClueGraphClueSchema = z
   .discriminatedUnion("kind", [EvidenceSchema, StatementSchema, TellSchema])
   .superRefine((clue, ctx) => {
-    if (clue.kind === "evidence") return;
+    if (clue.kind === "evidence") {
+      if (clue.reached && clue.source.spot !== undefined)
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["source", "spot"], message: "Evidence given in the opening sits in no spot" });
+      return;
+    }
     for (const issue of clueIssues(clue))
       ctx.addIssue({ code: z.ZodIssueCode.custom, ...issue });
   });
@@ -291,6 +320,7 @@ const ConclusionSchema = z
     clears: id.optional(),
     culprit: id.optional(),
     resolves: text.optional(),
+    decisive,
   })
   .strict()
   .refine(
@@ -300,6 +330,28 @@ const ConclusionSchema = z
       ).length <= 1,
     "A conclusion clears, names the culprit or resolves, at most one",
   );
+
+/**
+ * One event of the truth: plain text, or with an `id` that clues name as
+ * their `event`. `deed` marks an event that is the deed; `concealed`, a deed
+ * event the culprit left no trace of.
+ */
+const TimelineEventSchema = z
+  .object({ id, fact: text, deed: z.literal(true).optional(), concealed: z.literal(true).optional() })
+  .strict()
+  .refine((entry) => !entry.concealed || entry.deed, { path: ["concealed"], message: "Only a deed event is concealed" });
+
+const TimelineEntrySchema = z.union([text, TimelineEventSchema], {
+  errorMap: (issue, ctx) =>
+    issue.code === z.ZodIssueCode.invalid_union
+      ? { message: 'A timeline entry is text, or {"id", "fact"} with optional "deed" and "concealed"' }
+      : { message: ctx.defaultError },
+});
+
+/** A timeline entry's wording, with or without an ID. */
+export function timelineFact(entry: string | { fact: string }): string {
+  return typeof entry === "string" ? entry : entry.fact;
+}
 
 /** Direction for generated images: the case's `visual_direction`. */
 const VisualDirectionSchema = z
@@ -327,7 +379,7 @@ const FormatSchema = z.literal(CLUE_GRAPH_FORMAT, {
   errorMap: (_issue, ctx) => ({
     message:
       ctx.data === PREVIOUS_FORMAT
-        ? `Format "${PREVIOUS_FORMAT}" is not read: a case file is "${CLUE_GRAPH_FORMAT}", where a list of clues means any of them; \`node scripts/migrate-clue-graph-4.mjs <file>\` rewrites one`
+        ? `Format "${PREVIOUS_FORMAT}" is not read: a case file is "${CLUE_GRAPH_FORMAT}", which has no turn budget; \`node ${MIGRATION_SCRIPT} <file>\` rewrites one`
         : `Format ${JSON.stringify(ctx.data)} is not read: a case file is "${CLUE_GRAPH_FORMAT}"`,
   }),
 });
@@ -340,10 +392,12 @@ export const ClueGraphCaseSchema = z
         id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Must be kebab-case"),
         title: text,
         image_id: text.optional(),
-        time_budget: z.number().int().positive().safe(),
+        time_budget: removed(CLUE_GRAPH_FORMAT, "there is no turn budget; a route search is bounded by the graph"),
         /** The story size the case is held to; none, no size checks. */
         size: z.enum(CLUE_GRAPH_SIZES).optional(),
         size_overrides: SizeOverridesSchema.optional(),
+        /** The difficulty its brief asked for. */
+        difficulty: z.enum(CLUE_GRAPH_DIFFICULTIES).optional(),
       })
       .strict()
       .refine(
@@ -353,7 +407,7 @@ export const ClueGraphCaseSchema = z
     /** The public facts at the start. */
     opening: z.object({ location: id, facts: facts() }).strict(),
     /** What really happened: a won ending tells the motive, and questions after it the timeline too. */
-    truth: z.object({ timeline: facts(), motive: text }).strict(),
+    truth: z.object({ timeline: z.array(TimelineEntrySchema).min(1), motive: text }).strict(),
     /** What everyone in the story knows: who people are and how the day runs. */
     common_knowledge: facts(),
     locations: idMap(LocationSchema),
@@ -373,3 +427,4 @@ export type ClueGraphEvidence = z.infer<typeof EvidenceSchema>;
 export type ClueGraphGate = z.infer<typeof GateSchema>;
 export type ClueGraphConclusion = z.infer<typeof ConclusionSchema>;
 export type ClueGraphAccountEntry = z.infer<typeof AccountEntrySchema>;
+export type ClueGraphTimelineEntry = z.infer<typeof TimelineEntrySchema>;

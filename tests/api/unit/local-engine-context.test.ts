@@ -67,7 +67,7 @@ describe("createLocalEngine", () => {
         ai_profile_id: profile!.id,
         mode: "explore",
         current_location_id: blueprint!.world.starting_location_id,
-        action_count: blueprint!.metadata.time_budget,
+        action_count: 12,
       });
 
       await ctx.events.insert({

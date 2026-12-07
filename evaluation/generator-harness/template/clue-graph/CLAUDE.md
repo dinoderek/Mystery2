@@ -35,7 +35,7 @@ this workspace, and do not commit or run tests.
 
 ## Hard rules
 
-- `"format": "clue-graph/4"`, where a list of ids means any of them.
+- `"format": "clue-graph/5"`, where a list of ids means any of them.
   `metadata.id` is kebab-case and names this story.
 - `metadata.size` and `metadata.size_overrides` are the brief's `size` and
   `sizeOverrides`; leave `size_overrides` out when the brief has none. A case

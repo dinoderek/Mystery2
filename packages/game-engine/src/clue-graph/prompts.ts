@@ -5,7 +5,7 @@
 // earned, and writes the notebook line each clue keeps from then on. The
 // opening and arrival are built in `ai-prompts.ts`.
 
-import { THE_BAR } from "./bar.ts";
+import { THE_BAR } from "../../../shared/src/clue-graph-bar.ts";
 import { LORE_LABEL, LORE_RULE } from "./lore.ts";
 
 const TALK_LORE = LORE_RULE.replace(

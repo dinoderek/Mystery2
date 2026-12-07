@@ -59,14 +59,13 @@
     "model": "claude-sonnet-5-5"
   },
   "blueprint": {
-    "schema_version": "clue-graph/4",
+    "schema_version": "clue-graph/5",
     "id": "9afa1ef4-b543-81b5-a50f-4a366ec7e2ef",
     "clue_graph": {
-      "format": "clue-graph/4",
+      "format": "clue-graph/5",
       "metadata": {
         "id": "greenhouse-prizewinner",
-        "title": "The Smashed Prize Pumpkin",
-        "time_budget": 24
+        "title": "The Smashed Prize Pumpkin"
       },
       "opening": {
         "location": "greenhouse",
@@ -1018,8 +1017,7 @@
       }
     },
     "metadata": {
-      "title": "The Smashed Prize Pumpkin",
-      "time_budget": 24
+      "title": "The Smashed Prize Pumpkin"
     },
     "narrative": {
       "premise": "Big Bertha, the prize pumpkin, was smashed overnight. A greenhouse window is broken. The greenhouse key has been missing for days. Mr. Dobbs saw Bertha whole on his 8pm rounds. Ms. Hale found Bertha smashed at 7:30. Toby and Mia are the club's two pupils. Mr. Thorne is the rival grower next door, and he is being blamed.",
@@ -1384,7 +1382,7 @@
       "event_type": "start",
       "actor": "system",
       "payload": {
-        "case_format": "clue-graph/4",
+        "case_format": "clue-graph/5",
         "speaker": {
           "kind": "narrator",
           "key": "narrator",
@@ -4369,7 +4367,7 @@
     }
   ],
   "clue_graph": {
-    "format": "clue-graph/4",
+    "format": "clue-graph/5",
     "revision": 1,
     "progress": {
       "supported_conclusions": [

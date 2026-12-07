@@ -1,9 +1,8 @@
 {
-  "format": "clue-graph/4",
+  "format": "clue-graph/5",
   "metadata": {
     "id": "dragon-crown",
-    "title": "The Squashed Dragon Crown",
-    "time_budget": 20
+    "title": "The Squashed Dragon Crown"
   },
   "opening": {
     "location": "hall",

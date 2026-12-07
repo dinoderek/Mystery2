@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import type { z } from "zod";
 
+import { assemblePrompt } from "../../packages/shared/src/prompt-assembly.ts";
 import { getEntry, getJudgeEntry } from "./registry.ts";
 import type { CodeRef, JudgeEntry } from "./registry.ts";
 
@@ -69,7 +70,7 @@ export async function loadJudge(idOrEntry: string | JudgeEntry): Promise<JudgeDe
   const schemaPath = resolveRegistryPath(entry.prompt.schema);
   const [text, preamble, schema] = await Promise.all([
     fs.readFile(filePath, "utf8"),
-    fs.readFile(resolveRegistryPath(entry.prompt.preamble), "utf8"),
+    fs.readFile(resolveRegistryPath(entry.prompt.preamble), "utf8").then(assemblePrompt),
     loadSchema(entry.id, schemaPath),
   ]);
   return { id: entry.id, entry, text, filePath, schema, schemaPath, preamble };

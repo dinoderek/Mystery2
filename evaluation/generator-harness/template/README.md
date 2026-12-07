@@ -31,8 +31,9 @@ an earlier run.
 - **Symlinked from the repo:** schema, validator, examples, so repo edits reach
   the next workspace.
 - **Written per run:** `prompts/generator-prompt.md` is a copy of the prompt the
-  pipeline rendered. Run by hand without one, the wrapper leaves a symlink to
-  the canonical prompt (`packages/blueprint-generator/src/clue-graph-prompt.md`).
+  pipeline rendered. Run by hand without one, it is the canonical prompt
+  (`packages/blueprint-generator/src/clue-graph-prompt.md`) with its shared
+  fragments put in.
 - **Copied:** `CLAUDE.md` and `docs/clue-graph.md`, so an in-flight workspace is
   unaffected if you edit them mid-run.
 

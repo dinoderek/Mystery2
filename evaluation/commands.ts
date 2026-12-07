@@ -5,6 +5,7 @@
 
 import { judgeBreaksCommand } from "./blueprint/breaks-command.ts";
 import { judgeBlueprintCommand, validateCommand } from "./blueprint/commands.ts";
+import { difficultyCommand } from "./blueprint/difficulty-command.ts";
 import type { EvalCommand } from "./core/dispatch.ts";
 import { replayRepairCommand } from "./generate/replay-repair.ts";
 import { baselineCompareCommand, baselineSaveCommand, baselineStatusCommand } from "./runtime/baseline.ts";
@@ -22,6 +23,7 @@ export const COMMANDS: readonly EvalCommand[] = [
   judgeBlueprintCommand,
   judgeBreaksCommand,
   validateCommand,
+  difficultyCommand,
   replayRepairCommand,
   judgeGame,
   judgeTurnCommand,

@@ -11,8 +11,14 @@ import { z } from "zod";
 export const CLUE_GRAPH_SIZES = ["small", "medium", "large"] as const;
 export type ClueGraphSize = (typeof CLUE_GRAPH_SIZES)[number];
 
+/**
+ * How hard a case is to solve, apart from its size: its bands and how a case
+ * is measured against them are in `clue-graph-difficulty.ts`.
+ */
+export const CLUE_GRAPH_DIFFICULTIES = ["easy", "medium", "hard"] as const;
+export type ClueGraphDifficulty = (typeof CLUE_GRAPH_DIFFICULTIES)[number];
+
 export const SIZE_COUNTS = [
-  "time_budget",
   "locations",
   "suspects",
   "witnesses",
@@ -38,7 +44,6 @@ const atLeast = (count: number): CountRange => ({ min: count });
 
 export const SIZE_TABLE: Record<ClueGraphSize, Record<SizeCount, CountRange>> = {
   small: {
-    time_budget: exactly(8),
     locations: exactly(3),
     suspects: exactly(1),
     witnesses: exactly(2),
@@ -52,7 +57,6 @@ export const SIZE_TABLE: Record<ClueGraphSize, Record<SizeCount, CountRange>> = 
     cleared_on_every_route: atLeast(0),
   },
   medium: {
-    time_budget: exactly(12),
     locations: exactly(4),
     suspects: exactly(2),
     witnesses: exactly(2),
@@ -66,7 +70,6 @@ export const SIZE_TABLE: Record<ClueGraphSize, Record<SizeCount, CountRange>> = 
     cleared_on_every_route: atLeast(0),
   },
   large: {
-    time_budget: exactly(16),
     locations: exactly(6),
     suspects: exactly(3),
     witnesses: exactly(3),

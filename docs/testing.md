@@ -84,11 +84,11 @@ components read 0%; act on a low file only when its boundary is unit. Every `./d
 
 ## Evaluation snapshots
 
-`eval-snapshots.test.ts` runs each evaluation harness with its model CLI
-swapped for a stub that keeps what it is sent, and compares every prompt and
-the verdicts on fixed stub answers with
-`tests/api/unit/snapshots/evaluation/`. Re-record with `npm run test:snapshots:record` and read the diff; judge
-content is the operator's call.
+`eval-snapshots.test.ts` runs each evaluation harness with a stub model CLI
+that keeps what it is sent, and compares every prompt and verdict on fixed
+answers with `tests/api/unit/snapshots/evaluation/`; the generator prompt is
+in `snapshots/generator/`. Re-record: `npm run test:snapshots:record`, and
+read the diff; judge content is the operator's call.
 
 ## Golden transcripts
 

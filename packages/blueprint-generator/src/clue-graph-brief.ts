@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import {
+  CLUE_GRAPH_DIFFICULTIES,
   CLUE_GRAPH_SIZES,
   SizeOverridesSchema,
 } from "../../shared/src/clue-graph-sizes.ts";
@@ -17,6 +18,8 @@ export const ClueGraphBriefSchema = z
     size: z.enum(CLUE_GRAPH_SIZES),
     /** Counts set apart from the size, each replacing that count's bounds. */
     sizeOverrides: SizeOverridesSchema.optional(),
+    /** The band asked for (`docs/clue-graph.md`, "Difficulty"). Nothing reads it yet. */
+    difficulty: z.enum(CLUE_GRAPH_DIFFICULTIES).optional(),
     titleHint: z.string().trim().min(1).optional(),
     mustInclude: z.array(z.string().trim().min(1)).optional(),
     /** Optional immutable story facts, shared when comparing generation methods. */

@@ -266,7 +266,6 @@ export interface ReportGame {
   error: string | null;
   replayOf: string | null;
   actionCount: number | null;
-  timeBudget: number | null;
   accusationsSpent: number | null;
   wonOnThird: boolean;
   steps: number;
@@ -313,7 +312,6 @@ function buildGame(number: number, dir: string, summary: GameSummary, clueText: 
     error: summary.error ?? grades?.error ?? null,
     replayOf: summary.replay_of ?? null,
     actionCount: summary.action_count ?? null,
-    timeBudget: summary.time_budget ?? null,
     accusationsSpent: summary.accusations_spent ?? null,
     wonOnThird: summary.won_on_third_accusation ?? false,
     steps: summary.steps ?? steps.length,

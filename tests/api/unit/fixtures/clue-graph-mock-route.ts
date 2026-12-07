@@ -6,7 +6,7 @@
 
 import type { ClueGraphCase } from "@my2/shared";
 import { gateOpens, reachReason, type Holds } from "../../../../packages/shared/src/clue-graph-reach.ts";
-import { relevantClues } from "../../../../packages/shared/src/clue-graph-route.ts";
+import { relevantClues, routeBound } from "../../../../packages/shared/src/clue-graph-route.ts";
 
 type Action =
   | { kind: "move"; location: string }
@@ -66,9 +66,11 @@ function next(graph: ClueGraphCase, relevant: Set<string>, state: State): State[
  */
 export function plan(graph: ClueGraphCase, route: string[], without: ReadonlySet<string> = new Set()): Action[] {
   const relevant = relevantClues(graph, { all: route }, without);
-  let frontier: State[] = [{ at: graph.opening.location, held: new Set(), actions: [] }];
+  const opening = Object.keys(graph.clues).filter((id) => graph.clues[id].reached?.by === "opening");
+  let frontier: State[] = [{ at: graph.opening.location, held: new Set(opening), actions: [] }];
   const seen = new Set(frontier.map(key));
-  for (let turn = 0; turn < graph.metadata.time_budget; turn++) {
+  const bound = routeBound(graph);
+  for (let turn = 0; turn < bound; turn++) {
     const after: State[] = [];
     for (const state of frontier)
       for (const candidate of next(graph, relevant, state)) {
@@ -79,7 +81,7 @@ export function plan(graph: ClueGraphCase, route: string[], without: ReadonlySet
       }
     frontier = after;
   }
-  throw new Error(`No plan holds ${route.join(", ")} within ${graph.metadata.time_budget} turns`);
+  throw new Error(`No plan holds ${route.join(", ")} within ${bound} turns`);
 }
 
 /** The line that brings one clue out in a conversation, as the mock reads lines; none for what the greeting or another clue carries. */
@@ -87,7 +89,7 @@ function lineFor(graph: ClueGraphCase, id: string, held: Holds): string | null {
   const clue = graph.clues[id];
   if (clue.kind === "evidence") throw new Error(`${id} is found by searching`);
   const { reached } = clue;
-  if (reached.by === "first_meeting") return null;
+  if (reached.by === "first_meeting" || reached.by === "opening") return null;
   if (reached.by === "seen") return reached.subject === undefined ? null : `Tell me about ${reached.subject}.`;
   if (reached.by === "asked") return `Did you see this? ${clue.fact}`;
   const { gate } = reached;

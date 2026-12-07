@@ -5,7 +5,8 @@
  * `judge-versions.json` lists, for every judge in the registry, the hash of
  * each of its versions in order: version 1 is the first hash, version N the
  * Nth. A judge's hash covers what its registry entry names: the brief, schema
- * and preamble (or the file its prompt is built in), the context, the id checks and the verdict rule, for a clue-graph judge its
+ * and preamble, the preamble assembled with its shared fragments (or the file
+ * its prompt is built in), the context, the id checks and the verdict rule, for a clue-graph judge its
  * format and, when it is sent the player's view, the code that derives it,
  * and for a game-master judge where `judge turn` puts the case (`turnCase`)
  * and where `judge game` puts the case and the game (`gameSubject`), with the
@@ -28,6 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { assemblePrompt } from "../../packages/shared/src/prompt-assembly.ts";
 import { REGISTRY } from "./registry.ts";
 import type { JudgeEntry } from "./registry.ts";
 
@@ -57,7 +59,7 @@ function read(file: string): string {
 export function judgeHash(entry: JudgeEntry): string {
   const prompt =
     entry.prompt.kind === "files"
-      ? { brief: read(entry.prompt.brief), schema: read(entry.prompt.schema), preamble: read(entry.prompt.preamble) }
+      ? { brief: read(entry.prompt.brief), schema: read(entry.prompt.schema), preamble: assemblePrompt(read(entry.prompt.preamble)) }
       : { built: read(entry.prompt.source) };
   const identity = {
     prompt,

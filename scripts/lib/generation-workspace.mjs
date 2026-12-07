@@ -58,7 +58,7 @@ function allocate(userFile) {
 function copyPrompt(workspace, systemFile) {
   if (systemFile && fs.existsSync(systemFile) && fs.statSync(systemFile).isFile()) {
     const target = path.join(workspace, "prompts/generator-prompt.md");
-    fs.unlinkSync(target); // Never copy through the canonical prompt symlink.
+    fs.rmSync(target, { force: true }); // Replace the assembled copy, never write through a link.
     fs.copyFileSync(systemFile, target);
   } else {
     process.stderr.write(`warning: no rendered system prompt (arg 1: '${systemFile}'); the workspace keeps the canonical generator prompt\n`);

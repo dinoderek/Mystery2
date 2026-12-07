@@ -12,13 +12,13 @@ import type {
   SessionStore,
   TurnSave,
 } from "../context.ts";
-import { SaveConflictError } from "../errors.ts";
+import { RetiredCaseFormatError, SaveConflictError } from "../errors.ts";
 import { readGameMode } from "../state-machine.ts";
 import type { Db, SqlValue } from "./client.ts";
 import { insertEventRow } from "./events.ts";
 import { validateClueGraph } from "../../../shared/src/clue-graph-validator.ts";
 import { clueGraphCaseId } from "../../../shared/src/clue-graph-case.ts";
-import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
+import { CLUE_GRAPH_FORMAT, type ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 
 export const SUMMARY_COLUMNS =
   "id, blueprint_id, mode, action_count, outcome, updated_at, created_at, json_extract(clue_graph_snapshot, '$.metadata.title') as clue_graph_title";
@@ -54,10 +54,12 @@ function readJsonArray(value: unknown): string[] {
   }
 }
 
-/** The saved clue-graph case. */
+/** The saved clue-graph case; one saved on an earlier format is refused by name, never read. */
 function readClueGraphSnapshot(value: unknown): ClueGraphCase | undefined {
   if (typeof value !== "string") return undefined;
-  return validateClueGraph(JSON.parse(value), { story: false });
+  const saved = JSON.parse(value) as { format?: unknown } | null;
+  if (saved?.format !== CLUE_GRAPH_FORMAT) throw new RetiredCaseFormatError(saved?.format);
+  return validateClueGraph(saved, { story: false });
 }
 
 function toSessionRow(row: Record<string, unknown>): GameSessionRow {

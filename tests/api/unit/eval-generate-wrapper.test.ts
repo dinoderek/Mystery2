@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { buildClueGraphGenerationChatInput } from "../../../packages/blueprint-generator/src/index.ts";
+import { readAssembled } from "../../../packages/shared/src/prompt-assembly.ts";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const WRAPPER = path.join(REPO_ROOT, "evaluation/config/wrappers/claude-generate.sh");
@@ -107,11 +108,11 @@ describe("claude-generate.sh wrapper", () => {
   });
 
   it("seeds a repair round's case and reports, and starts the repair protocol", async () => {
-    const repair = { round: 2, blueprint: { format: "clue-graph/4" }, notice: "quoted data", reports: [{ id: "clue_graph_valid", tier: "mechanical" }] };
+    const repair = { round: 2, blueprint: { format: "clue-graph/5" }, notice: "quoted data", reports: [{ id: "clue_graph_valid", tier: "mechanical" }] };
     const { result, workspace } = await runWrapper({ renderedPrompt: "p", userMessage: { story_brief: { brief: "b" }, instructions: "i", repair } });
     expect(result.status, result.stderr).toBe(0);
     expect(JSON.parse(await fs.readFile(path.join(workspace, "brief.json"), "utf8"))).toEqual({ story_brief: { brief: "b" }, instructions: "i" });
-    expect(JSON.parse(await fs.readFile(path.join(workspace, "seen-by-agent-case.json"), "utf8"))).toEqual({ format: "clue-graph/4" });
+    expect(JSON.parse(await fs.readFile(path.join(workspace, "seen-by-agent-case.json"), "utf8"))).toEqual({ format: "clue-graph/5" });
     expect(JSON.parse(await fs.readFile(path.join(workspace, "repair.json"), "utf8"))).toEqual({ round: 2, notice: "quoted data", reports: repair.reports });
     const args = await agentArgs(workspace);
     expect(args.at(-1)).toContain("./case.json is your earlier case");
@@ -184,8 +185,8 @@ describe("claude-generate.sh wrapper", () => {
     expect(result.stderr).toContain("no rendered system prompt");
 
     const workspacePrompt = path.join(workspace, "prompts/generator-prompt.md");
-    expect((await fs.lstat(workspacePrompt)).isSymbolicLink()).toBe(true);
-    expect(await fs.readFile(workspacePrompt, "utf8")).toBe(await fs.readFile(CANONICAL_PROMPT, "utf8"));
+    expect((await fs.lstat(workspacePrompt)).isSymbolicLink()).toBe(false);
+    expect(await fs.readFile(workspacePrompt, "utf8")).toBe(readAssembled(CANONICAL_PROMPT));
     expect(JSON.parse(result.stdout)).toHaveProperty("result");
   });
 
@@ -194,6 +195,6 @@ describe("claude-generate.sh wrapper", () => {
 
     expect(result.status, result.stderr).toBe(0);
     expect(result.stderr).toContain("no rendered system prompt");
-    expect((await fs.lstat(path.join(workspace, "prompts/generator-prompt.md"))).isSymbolicLink()).toBe(true);
+    expect(await fs.readFile(path.join(workspace, "prompts/generator-prompt.md"), "utf8")).toBe(readAssembled(CANONICAL_PROMPT));
   });
 });

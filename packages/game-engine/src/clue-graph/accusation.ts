@@ -9,7 +9,7 @@
 // truth; a lost one gets nothing of it.
 
 import { conditionLeaves, conditionMet, conditionParts } from "../../../shared/src/clue-graph-reach.ts";
-import type { ClueGraphCase, ClueGraphCondition } from "../../../shared/src/clue-graph-schema.ts";
+import { timelineFact, type ClueGraphCase, type ClueGraphCondition } from "../../../shared/src/clue-graph-schema.ts";
 import { parseGraphJudgeOutput, type GraphJudgeOutput, type JudgeMove, type Ruling } from "../ai-contracts.ts";
 import { accusationsLeft, isLastAccusation, judgeTurnsLeft, openRounds } from "../accusations.ts";
 import { playOf } from "./history.ts";
@@ -167,7 +167,7 @@ export function judgeContext(graph: ClueGraphCase, history: HistoryRow[]): Graph
       culprit: character,
       what_happened: graph.conclusions[conclusion].text,
       motive: graph.truth.motive,
-      timeline: graph.truth.timeline,
+      timeline: graph.truth.timeline.map(timelineFact),
       people: Object.entries(graph.characters).map(([id, person]) => ({ id, name: person.name, role: person.role })),
       clues: Object.entries(graph.clues).map(([id, clue]) => ({
         id,
@@ -332,7 +332,7 @@ export function caseFile(graph: ClueGraphCase, play: ClueGraphPlay): GraphCaseFi
     culprit: graph.characters[character].name,
     what_happened: graph.conclusions[conclusion].text,
     motive: graph.truth.motive,
-    timeline: graph.truth.timeline,
+    timeline: graph.truth.timeline.map(timelineFact),
     conclusions: Object.entries(graph.conclusions)
       .filter(([id]) => id !== conclusion)
       .map(([, entry]) => entry.text),

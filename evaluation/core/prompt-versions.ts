@@ -21,13 +21,14 @@ export const NARRATOR_PROMPT_FILES: readonly string[] = [
   "packages/game-engine/src/role-request.ts",
   "packages/game-engine/src/clue-graph/prompts.ts",
   "packages/game-engine/src/clue-graph/judge-guidance.ts",
-  "packages/game-engine/src/clue-graph/bar.ts",
+  "packages/shared/src/clue-graph-bar.ts",
   "packages/shared/src/age-profile.ts",
 ];
 
-/** What the generator agent is sent: its prompt, the task message beside the brief (`index.ts`) and the instructions of its workspace. */
+/** What the generator agent is sent: its prompt and the shared fragments it takes, the task message beside the brief (`index.ts`) and the instructions of its workspace. */
 export const GENERATOR_PROMPT_FILES: readonly string[] = [
   "packages/blueprint-generator/src/clue-graph-prompt.md",
+  "packages/shared/prompts/case-format.md",
   "packages/blueprint-generator/src/index.ts",
   "packages/blueprint-generator/src/hidden-truth.ts",
   "packages/blueprint-generator/src/multi-agent-prompts.ts",

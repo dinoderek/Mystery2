@@ -43,22 +43,15 @@
     "model": "anthropic/claude-haiku-5.5"
   },
   "blueprint": {
-    "schema_version": "clue-graph/4",
+    "schema_version": "clue-graph/5",
     "id": "728ff2e8-170a-8655-a5bd-a6b67754965b",
     "clue_graph": {
-      "format": "clue-graph/4",
+      "format": "clue-graph/5",
       "metadata": {
         "id": "midnight-train",
         "title": "The Midnight Train",
         "image_id": "midnight-train.blueprint.png",
-        "time_budget": 24,
-        "size": "medium",
-        "size_overrides": {
-          "time_budget": {
-            "min": 24,
-            "max": 24
-          }
-        }
+        "size": "medium"
       },
       "opening": {
         "location": "railway_room",
@@ -860,8 +853,7 @@
     },
     "metadata": {
       "title": "The Midnight Train",
-      "image_id": "midnight-train.blueprint.png",
-      "time_budget": 24
+      "image_id": "midnight-train.blueprint.png"
     },
     "narrative": {
       "premise": "It is breakfast time on Saturday morning, at the end of Class 2's sleepover at Millbrook Town Museum. The Silver Lark, a little clockwork model of the town's old steam train, has gone missing from its glass case in the Railway Room. Last night, on the museum tour, Mr. Dunmore the night guard wound up the Silver Lark and the children watched it chuff round its little track inside the case. The children slept in a row of sleeping bags in the Dinosaur Hall, and every child was given a museum torch for the night. Mr. Dunmore found the glass case empty at seven o'clock this morning. Mr. Dunmore says he saw Maisie by the train case in the night, so everyone is whispering that Maisie took it. At dinner last night, Jack told everyone he wished he could take the Silver Lark home.",
@@ -1179,7 +1171,7 @@
       "event_type": "start",
       "actor": "system",
       "payload": {
-        "case_format": "clue-graph/4",
+        "case_format": "clue-graph/5",
         "speaker": {
           "kind": "narrator",
           "key": "narrator",
@@ -4745,7 +4737,7 @@
     }
   ],
   "clue_graph": {
-    "format": "clue-graph/4",
+    "format": "clue-graph/5",
     "revision": 1,
     "progress": {
       "supported_conclusions": [

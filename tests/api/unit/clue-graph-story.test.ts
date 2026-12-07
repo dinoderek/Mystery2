@@ -99,7 +99,7 @@ describe("the story checks", () => {
     // Ms. Hale's key sighting served only the spare-key route.
     clue(graph, "clue_hale_key_last_seen").colour = true;
     expect(issues(graph)).toEqual([
-      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit within the turn budget; it needs two',
+      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit; it needs two',
     ]);
   });
 
@@ -111,7 +111,7 @@ describe("the story checks", () => {
     // Ms. Hale's key sighting served only the spare-key route.
     clue(graph, "clue_hale_key_last_seen").colour = true;
     expect(issues(graph)).toEqual([
-      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route within the turn budget without the confession',
+      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route without the confession',
     ]);
   });
 
@@ -131,7 +131,7 @@ describe("the story checks", () => {
     clue(graph, "clue_hale_key_last_seen").colour = true;
     expect(culpritRoutes(graph).map((route) => route.confession)).toEqual([true, true]);
     expect(issues(graph)).toEqual([
-      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route within the turn budget without the confession',
+      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route without the confession',
     ]);
     // With the welly prints alone as a third way, one route is free of it.
     graph.conclusions.culprit_toby.rule = { any: [...hammerRoutes, { all: ["clue_welly_prints", "mia_cleared"] }] };
@@ -213,7 +213,6 @@ describe("the story checks", () => {
 });
 
 const PATHS: Record<SizeCount, string> = {
-  time_budget: "metadata.time_budget",
   locations: "locations",
   suspects: "characters",
   witnesses: "characters",
@@ -257,18 +256,18 @@ describe.each(["small", "medium", "large"] as ClueGraphSize[])("a %s case", (siz
 describe("size overrides", () => {
   it("change only the count they name", () => {
     expect(sizeBounds("medium", { clues: { min: 20 } })).toEqual({ ...SIZE_TABLE.medium, clues: { min: 20 } });
-    const shape = { ...floors("small"), time_budget: 10 };
+    const shape = { ...floors("small"), locations: 4 };
     const graph = sizedCase(shape, "small");
-    expect(issues(graph)).toEqual(["metadata.time_budget: Has 10 turns; a small case needs exactly 8"]);
-    graph.metadata.size_overrides = { time_budget: { min: 10, max: 10 } };
+    expect(issues(graph)).toEqual(["locations: Has 4 locations; a small case needs exactly 3"]);
+    graph.metadata.size_overrides = { locations: { min: 4, max: 4 } };
     expect(issues(graph)).toEqual([]);
-    const thin = sizedCase({ ...shape, locations: 2 }, "small");
-    thin.metadata.size_overrides = { time_budget: { min: 9 } };
-    expect(issues(thin)).toEqual(["locations: Has 2 locations; a small case needs exactly 3"]);
-    thin.metadata.size_overrides.time_budget = { min: 11 };
+    const thin = sizedCase({ ...shape, clues: 21 }, "small");
+    thin.metadata.size_overrides = { locations: { min: 3 } };
+    expect(issues(thin)).toEqual(["clues: Has 21 clues; a small case needs 15 to 20"]);
+    thin.metadata.size_overrides.locations = { min: 5 };
     expect(issues(thin)).toEqual([
-      "metadata.time_budget: Has 10 turns; metadata.size_overrides.time_budget needs at least 11",
-      "locations: Has 2 locations; a small case needs exactly 3",
+      "locations: Has 4 locations; metadata.size_overrides.locations needs at least 5",
+      "clues: Has 21 clues; a small case needs 15 to 20",
     ]);
   });
 

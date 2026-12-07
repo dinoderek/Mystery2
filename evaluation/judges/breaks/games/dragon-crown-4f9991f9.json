@@ -38,14 +38,13 @@
     "model": "claude-sonnet-5-5"
   },
   "blueprint": {
-    "schema_version": "clue-graph/4",
+    "schema_version": "clue-graph/5",
     "id": "899c67fa-d2f1-8253-bf6d-e2bc1c2eacbd",
     "clue_graph": {
-      "format": "clue-graph/4",
+      "format": "clue-graph/5",
       "metadata": {
         "id": "dragon-crown",
-        "title": "The Squashed Dragon Crown",
-        "time_budget": 20
+        "title": "The Squashed Dragon Crown"
       },
       "opening": {
         "location": "hall",
@@ -710,8 +709,7 @@
       }
     },
     "metadata": {
-      "title": "The Squashed Dragon Crown",
-      "time_budget": 20
+      "title": "The Squashed Dragon Crown"
     },
     "narrative": {
       "premise": "The golden crown for today's school play, The Dragon's Birthday, has gone missing from the hall. Mrs. Abara left the crown on its cushion on the stage steps at ten past twelve. At a quarter to one the cushion was empty. The play starts at two. Nina plays the queen, and she was heard wishing the play would be cancelled. Everyone is now whispering about Nina.",
@@ -998,7 +996,7 @@
       "event_type": "start",
       "actor": "system",
       "payload": {
-        "case_format": "clue-graph/4",
+        "case_format": "clue-graph/5",
         "speaker": {
           "kind": "narrator",
           "key": "narrator",
@@ -2494,7 +2492,7 @@
     }
   ],
   "clue_graph": {
-    "format": "clue-graph/4",
+    "format": "clue-graph/5",
     "revision": 1,
     "progress": {
       "supported_conclusions": [

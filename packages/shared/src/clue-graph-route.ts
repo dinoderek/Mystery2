@@ -6,18 +6,13 @@ import {
   reachReason,
   type Holds,
 } from "./clue-graph-reach.ts";
-import {
-  FIRST_WORDS_PER_LINE,
-  type ClueGraphCase,
-  type ClueGraphCondition,
-} from "./clue-graph-schema.ts";
+import { type ClueGraphCase, type ClueGraphCondition } from "./clue-graph-schema.ts";
 
 /**
- * The cheapest route to a conclusion within the turn budget, without a bluff.
- * The cost model is the game's (`docs/clue-graph.md`): a move, a search and
- * starting a talk cost one turn each; lines while talking cost none. A talk
- * started on the budget's last turn gives only the greeting: the first
- * `FIRST_WORDS_PER_LINE` first words, with the tells seen with them.
+ * The cheapest route to a conclusion, without a bluff. The cost model is the
+ * game's (`docs/clue-graph.md`): a move, a search and starting a talk cost
+ * one turn each; lines while talking cost none. Clues given in the opening
+ * are held from the start.
  */
 
 /** Held clues as bits, in file order. */
@@ -135,9 +130,9 @@ class Router {
   private readonly bit = new Map<string, bigint>();
   private readonly byLocation = new Map<string, string[]>();
   private readonly byCharacter = new Map<string, string[]>();
-  /** The first words a greeting hands out. */
-  private readonly greeting = new Set<string>();
   private readonly mandatory: string[][];
+  /** The clues held from the start: those the opening gives. */
+  readonly opening: Held = 0n;
 
   constructor(graph: ClueGraphCase, rule: ClueGraphCondition, without: ReadonlySet<string>) {
     this.graph = graph;
@@ -152,14 +147,11 @@ class Router {
         clue.kind === "evidence"
           ? [this.byLocation, clue.source.location]
           : [this.byCharacter, clue.source.character];
+      if (clue.reached?.by === "opening") {
+        this.opening |= this.bit.get(id)!;
+        continue;
+      }
       map.set(owner, [...(map.get(owner) ?? []), id]);
-    }
-    const said = new Map<string, number>();
-    for (const [id, clue] of Object.entries(graph.clues)) {
-      if (clue.kind === "evidence" || clue.reached.by !== "first_meeting") continue;
-      const count = said.get(clue.source.character) ?? 0;
-      if (count < FIRST_WORDS_PER_LINE) this.greeting.add(id);
-      said.set(clue.source.character, count + 1);
     }
   }
 
@@ -220,14 +212,14 @@ class Router {
    * held, free, one line at a time. Returns the clues held after it and
    * whether the rule held after some line.
    */
-  talk(character: string, held: Held, greetingOnly: boolean): [Held, boolean] {
+  talk(character: string, held: Held): [Held, boolean] {
     let out = held;
     const mine = this.byCharacter.get(character) ?? [];
     let grew = true;
     while (grew) {
       grew = false;
       for (const id of mine) {
-        if (this.holds(out)(id) || !this.allowed(id, out, greetingOnly ? held : undefined)) continue;
+        if (this.holds(out)(id) || !this.reachable(id, out)) continue;
         out |= this.bit.get(id)!;
         grew = true;
         if (this.done(out)) return [out, true];
@@ -236,32 +228,8 @@ class Router {
     return [out, false];
   }
 
-  /**
-   * Whether a clue can come out of a talk on `held`; with `greetingOnly`, what
-   * was held as the talk began, only in its greeting: first words, and a tell
-   * one of them brings, its `with` met on that one alone, and a tell due.
-   */
-  private allowed(id: string, held: Held, greetingOnly?: Held): boolean {
-    const clue = this.graph.clues[id];
-    if (clue.kind === "evidence") return false;
-    if (greetingOnly !== undefined && !this.greeting.has(id)) {
-      const { reached } = clue;
-      if (reached.by !== "seen" || reached.with === undefined) return false;
-      const before = this.holds(greetingOnly);
-      const { with: pointer } = reached;
-      const due = conditionMet(this.graph, pointer, before);
-      const rides = due || [...conditionLeaves(this.graph, pointer)].some(
-        (statement) =>
-          this.greeting.has(statement) &&
-          conditionMet(this.graph, pointer, (other) => other === statement || before(other)),
-      );
-      if (!rides) return false;
-    }
-    return this.reachable(id, held);
-  }
-
   /** Every state one turn on, and whether the rule holds in one of them. */
-  step(state: State, lastTurn: boolean): [State[], boolean] {
+  step(state: State): [State[], boolean] {
     const next: State[] = [];
     for (const location of Object.keys(this.graph.locations))
       if (location !== state.at) next.push({ held: state.held, at: location });
@@ -271,7 +239,7 @@ class Router {
     }
     for (const [character, value] of Object.entries(this.graph.characters)) {
       if (value.location !== state.at) continue;
-      const [held, done] = this.talk(character, state.held, lastTurn);
+      const [held, done] = this.talk(character, state.held);
       if (done) return [next, true];
       next.push({ held, at: state.at });
     }
@@ -299,37 +267,66 @@ function covered(seen: Map<string, Visit[]>, state: State, turns: number): boole
   return false;
 }
 
-/** Whether some route reaches the rule in at most `limit` turns, depth first. */
-function routeWithin(router: Router, start: State, limit: number, budget: number): boolean {
+/**
+ * Whether some route reaches the rule in at most `limit` turns, depth first:
+ * `found`; `cut`, when none did but the limit or the lower bound turned a
+ * state away; `exhausted`, when every state was tried, so no limit finds one.
+ */
+function routeWithin(router: Router, start: State, limit: number): "found" | "cut" | "exhausted" {
   const seen = new Map<string, Visit[]>();
   const pending = [{ state: start, turns: 0 }];
+  let cut = false;
   while (pending.length > 0) {
     const { state, turns } = pending.pop()!;
-    if (turns === limit || covered(seen, state, turns)) continue;
-    const [states, done] = router.step(state, turns + 1 === budget);
-    if (done) return true;
+    if (covered(seen, state, turns)) continue;
+    if (turns === limit) {
+      cut = true;
+      continue;
+    }
+    const [states, done] = router.step(state);
+    if (done) return "found";
     // Moves come first in `states`, so searches and talks are tried first.
-    for (const next of states)
+    for (const next of states) {
       if (turns + 1 + router.atLeast(next) <= limit) pending.push({ state: next, turns: turns + 1 });
+      else cut = true;
+    }
   }
-  return false;
+  return cut ? "cut" : "exhausted";
 }
 
 /**
- * The fewest turns that support `rule` within the case's turn budget, never
- * relying on a bluff, or null when no route fits. Deepens one turn at a time,
- * so each search is bounded by the turns it may still spend. `without` names
- * clues the route may not hold, even on the way.
+ * How far the route search deepens: (talks + searches) × locations, from the
+ * graph, counting a talk for each statement or tell and a search for each
+ * piece of evidence the opening does not give. Every talk or search on a
+ * cheapest route brings out a clue it lacked, so it holds at most one per
+ * clue, each with at most one move before it: no more turns than that bound
+ * with two places or more, and no moves with one.
+ */
+export function routeBound(graph: ClueGraphCase): number {
+  const actions = Object.values(graph.clues).filter((clue) => clue.reached?.by !== "opening").length;
+  return actions * Object.keys(graph.locations).length;
+}
+
+/**
+ * The fewest turns that support `rule`, never relying on a bluff, or null when
+ * no route does. Deepens one turn at a time, so each search is bounded by the
+ * turns it may still spend, and stops at `bound` (`routeBound`), or sooner
+ * once a search tried every state. `without` names clues the route may not hold, even on the
+ * way.
  */
 export function cheapestRoute(
   graph: ClueGraphCase,
   rule: ClueGraphCondition,
   without: ReadonlySet<string> = new Set(),
+  bound = routeBound(graph),
 ): number | null {
   const router = new Router(graph, rule, without);
-  const start: State = { held: 0n, at: graph.opening.location };
-  const budget = graph.metadata.time_budget;
-  for (let limit = router.atLeast(start); limit <= budget; limit++)
-    if (routeWithin(router, start, limit, budget)) return limit;
+  const start: State = { held: router.opening, at: graph.opening.location };
+  if (router.done(start.held)) return 0;
+  for (let limit = router.atLeast(start); limit <= bound; limit++) {
+    const outcome = routeWithin(router, start, limit);
+    if (outcome === "found") return limit;
+    if (outcome === "exhausted") return null;
+  }
   return null;
 }

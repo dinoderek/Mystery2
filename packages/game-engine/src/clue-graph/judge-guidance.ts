@@ -5,7 +5,7 @@
 // explains it, and the questions after it the whole truth; a lost one is given
 // nothing of it.
 
-import { THE_BAR } from "./bar.ts";
+import { THE_BAR } from "../../../shared/src/clue-graph-bar.ts";
 
 /** A shared role's extra guidance on a clue-graph case. */
 export function clueGraphRoleGuidance(role: string): string {

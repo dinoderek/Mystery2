@@ -150,7 +150,7 @@ describe("Full E2E API Investigation Flow", () => {
   ];
 
   for (const { action, input, events } of countedCases) {
-    it(`counts a ${action} past the case's turn budget and forces nothing`, async () => {
+    it(`counts a ${action} in a long game and forces nothing`, async () => {
       const headers = auth.headers;
       const gameId = await startGameSession(headers);
       setStoredActionCount(gameId, 40);

@@ -6,8 +6,9 @@
 #   <target-dir>/
 #     CLAUDE.md                       (copied from template/clue-graph/)
 #     docs/clue-graph.md              (copied from the repo's docs/)
-#     prompts/generator-prompt.md     (symlink -> repo; the wrapper replaces it
-#                                      with the pipeline's rendered prompt)
+#     prompts/generator-prompt.md     (written: the repo's prompt, assembled; the
+#                                      wrapper replaces it with the pipeline's
+#                                      rendered prompt)
 #     schema/clue-graph-schema.ts     (symlink -> repo)
 #     schema/clue-graph-sizes.ts      (symlink -> repo)
 #     examples/<case>.json            (symlinks -> the hand-written cases)
@@ -16,8 +17,8 @@
 #
 # The wrapper then writes <target-dir>/brief.json before invoking claude.
 #
-# Symlinks ensure schema + validator (and the prompt, for a hand run) stay in
-# lockstep with the repo (so an edit is visible to the very next eval run).
+# Symlinks ensure schema + validator stay in lockstep with the repo (so an
+# edit is visible to the very next eval run).
 # Copies of CLAUDE.md and the docs make in-flight workspaces immune to
 # mid-run edits.
 
@@ -41,8 +42,8 @@ fi
 mkdir -p "$TARGET/prompts" "$TARGET/schema" "$TARGET/scripts" "$TARGET/docs" "$TARGET/examples"
 cp "$TEMPLATE_DIR/clue-graph/CLAUDE.md" "$TARGET/CLAUDE.md"
 cp "$REPO_ROOT/docs/clue-graph.md" "$TARGET/docs/clue-graph.md"
-ln -s "$REPO_ROOT/packages/blueprint-generator/src/clue-graph-prompt.md" \
-      "$TARGET/prompts/generator-prompt.md"
+node "$REPO_ROOT/scripts/assemble-prompt.mjs" "$REPO_ROOT/packages/blueprint-generator/src/clue-graph-prompt.md" \
+  > "$TARGET/prompts/generator-prompt.md"
 for name in clue-graph-schema.ts clue-graph-sizes.ts; do
   ln -s "$REPO_ROOT/packages/shared/src/$name" "$TARGET/schema/$name"
 done

@@ -26,7 +26,6 @@ import { chainOf, replay, ridersOf, visibleSpots, type ClueGraphEvent } from "..
 import { currentLeads } from "../../../packages/game-engine/src/clue-graph/leads.ts";
 import { talkState } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
 import { playerView } from "../../../evaluation/blueprint/player-view.ts";
-import { migrateBreakEntry, migrateCase, migrateGame } from "../../../scripts/migrate-clue-graph-4.mjs";
 
 const CASES = path.join("blueprints", "clue-graph");
 const GREENHOUSE = path.join(CASES, "greenhouse-prizewinner.json");
@@ -51,19 +50,6 @@ const MIA_AT_THE_CAKE_TENT = {
   text: "Mia was at the cake tent when Bertha was smashed.",
   rule: { all: ["clue_dobbs_crash_time", "clue_thorne_mia_cake"] },
 };
-
-/** The clue-graph/3 form of a case: `after` lists meaning all of them. */
-function asFormat3(graph: ClueGraphCase): unknown {
-  const old = structuredClone(graph) as unknown as Record<string, unknown> & ClueGraphCase;
-  (old as { format: string }).format = "clue-graph/3";
-  for (const clue of Object.values(old.clues)) {
-    if (clue.kind === "evidence" || clue.reached.by !== "gated") continue;
-    const { after } = clue.reached.gate;
-    if (after !== undefined && typeof after === "object" && !Array.isArray(after) && "all" in after)
-      (clue.reached.gate as { after: unknown }).after = after.all;
-  }
-  return old;
-}
 
 describe("a condition", () => {
   it.each<[string, ClueGraphCondition]>([
@@ -108,10 +94,8 @@ describe("a condition", () => {
 });
 
 describe("the case format", () => {
-  it("rejects a clue-graph/3 case by name, saying how to migrate it", () => {
-    expect(issues({ ...greenhouse(), format: "clue-graph/3" })).toContain(
-      'format: Format "clue-graph/3" is not read: a case file is "clue-graph/4", where a list of clues means any of them; `node scripts/migrate-clue-graph-4.mjs <file>` rewrites one',
-    );
+  it("rejects a clue-graph/3 case by name", () => {
+    expect(issues({ ...greenhouse(), format: "clue-graph/3" })).toContain('format: Format "clue-graph/3" is not read: a case file is "clue-graph/5"');
   });
 
   it("takes a condition in a gate's after and use, a rule, a hidden spot and a seen tell", () => {
@@ -121,7 +105,7 @@ describe("the case format", () => {
     graph.locations.greenhouse.spots[2].revealed_by = { all: ["clue_hale_toby_upset", ["hale_toby_fine"]] };
     graph.clues.react_toby_pocket = { ...graph.clues.react_toby_pocket, reached: { by: "seen", with: { all: ["toby_no_key", "toby_alibi"] } } } as ClueGraphCase["clues"][string];
     expect(issues(graph)).toEqual([]);
-    expect(ClueGraphCaseSchema.parse(graph).format).toBe("clue-graph/4");
+    expect(ClueGraphCaseSchema.parse(graph).format).toBe("clue-graph/5");
   });
 });
 
@@ -345,14 +329,12 @@ describe("a condition in play", () => {
     expect(state.shows_now.map((entry) => [entry.id, entry.names_spot?.spot])).toEqual([["react_toby_sweeping", "the toppled bench"]]);
   });
 
-  it("counts a tell its statements bring only together a line after a last-turn greeting", () => {
+  it("counts a tell its statements bring only together as reached with the second of them", () => {
     const graph = greenhouse();
     graph.clues.react_toby_sweeping = { ...graph.clues.react_toby_sweeping, reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } } } as ClueGraphCase["clues"][string];
-    graph.metadata.time_budget = cheapestRoute(graph, "toby_blames_thorne")!;
-    expect(cheapestRoute(graph, "react_toby_trainers")).toBe(graph.metadata.time_budget);
-    expect(cheapestRoute(graph, "react_toby_sweeping")).toBeNull();
-    graph.metadata.time_budget += 1;
-    expect(cheapestRoute(graph, "react_toby_sweeping")).toBe(graph.metadata.time_budget - 1);
+    const both = cheapestRoute(graph, "toby_blames_thorne")!;
+    expect(cheapestRoute(graph, "react_toby_trainers")).toBe(both);
+    expect(cheapestRoute(graph, "react_toby_sweeping")).toBe(both);
   });
 
   it("shows a hidden spot once its condition holds", () => {
@@ -403,63 +385,5 @@ describe("a condition in play", () => {
     expect(ridersOf(graph, "toby_no_key", () => false)).toEqual([]);
     expect(ridersOf(graph, "toby_no_key", (id) => id === "toby_alibi")).toEqual(["react_toby_pocket"]);
     expect(ridersOf(graph, "toby_no_key")).toEqual(["react_toby_pocket"]);
-  });
-});
-
-describe("the clue-graph/3 migration", () => {
-  it("rewrites an after of several clues as all of them, and leaves one clue alone", () => {
-    const old = {
-      format: "clue-graph/3",
-      clues: {
-        a: { reached: { by: "gated", gate: { after: ["x", "y"], use: { any: ["z"] } } } },
-        b: { reached: { by: "gated", gate: { after: ["x"], use: { all: ["y", "z"] } } } },
-        c: { reached: { by: "seen", with: "x" } },
-      },
-    };
-    expect(migrateCase(old)).toEqual({
-      format: "clue-graph/4",
-      clues: {
-        a: { reached: { by: "gated", gate: { after: { all: ["x", "y"] }, use: { any: ["z"] } } } },
-        b: { reached: { by: "gated", gate: { after: ["x"], use: { all: ["y", "z"] } } } },
-        c: { reached: { by: "seen", with: "x" } },
-      },
-    });
-    expect(old.format).toBe("clue-graph/3");
-    expect(() => migrateCase({ format: "clue-graph/4" })).toThrow(/Not a clue-graph\/3 case/);
-  });
-
-  it("gives every case its committed form, which validates with the routes it had", () => {
-    // Each case's culprit routes in turns, as clue-graph/3 had them before the migration,
-    // but the Greenhouse confession: Toby backs down on Mia only with the crash time.
-    const before: Record<string, (number | null)[]> = {
-      "dragon-crown": [4, 4, 7],
-      "greenhouse-prizewinner": [8, 5, 8],
-      "midnight-train": [7, 6, 4, 5],
-      "missing-blue-rosette": [4, 4, 6],
-      "mock-case": [5, 3, 5],
-      "the-stopped-clock": [5, 9, 8, 7],
-    };
-    for (const file of fs.readdirSync(CASES).filter((name) => name.endsWith(".json"))) {
-      const graph = validateClueGraph(JSON.parse(fs.readFileSync(path.join(CASES, file), "utf8")));
-      expect(migrateCase(asFormat3(graph)), file).toEqual(graph);
-      expect(culpritRoutes(graph).map((route) => route.turns), file).toEqual(before[graph.metadata.id]);
-    }
-  });
-
-  it("carries a break entry and a recorded game over at the same paths", () => {
-    const old = asFormat3(greenhouse()) as Record<string, unknown>;
-    const entry = {
-      id: "x",
-      case: "greenhouse-prizewinner",
-      changes: [{ at: ["clues", "toby_confession", "reached", "gate"], was: { after: ["toby_drops_burglar", "toby_not_mia"] }, value: { after: ["toby_drops_burglar"] } }],
-    };
-    expect(migrateBreakEntry(entry, old).changes).toEqual([
-      { at: entry.changes[0].at, was: { after: { all: ["toby_drops_burglar", "toby_not_mia"] } }, value: { after: ["toby_drops_burglar"] } },
-    ]);
-    const game = { blueprint: { schema_version: "clue-graph/3", clue_graph: old }, events: [{ payload: { case_format: "clue-graph/3" } }] };
-    expect(migrateGame(game)).toEqual({
-      blueprint: { schema_version: "clue-graph/4", clue_graph: greenhouse() },
-      events: [{ payload: { case_format: "clue-graph/4" } }],
-    });
   });
 });

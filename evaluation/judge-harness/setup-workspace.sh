@@ -8,7 +8,7 @@
 #     README.md                          (copied)
 #     dimension-id                       (written: contains <dimension-id>)
 #     dimension.md                       (symlink -> repo)
-#     prompts/judge-system.md            (symlink -> repo)
+#     prompts/judge-system.md            (written: the repo's preamble, assembled)
 #     schema/output-schema.ts            (symlink -> repo)
 #     scripts/validate-judge-output.ts  (symlink -> repo)
 #
@@ -53,11 +53,12 @@ cp "$INSTRUCTIONS" "$TARGET/CLAUDE.md"
 cp "$TEMPLATE_DIR/README.md" "$TARGET/README.md"
 printf '%s\n' "$DIM_ID" > "$TARGET/dimension-id"
 
+# The preamble as the judge is sent it, its shared fragments put in
+node "$REPO_ROOT/scripts/assemble-prompt.mjs" "$PREAMBLE" > "$TARGET/prompts/judge-system.md"
+
 # Symlinks to authoritative artifacts in the repo
 ln -s "$REPO_ROOT/evaluation/dimensions/${DIM_FILE_SLUG}.md" \
       "$TARGET/dimension.md"
-ln -s "$PREAMBLE" \
-      "$TARGET/prompts/judge-system.md"
 ln -s "$REPO_ROOT/evaluation/dimensions/${DIM_FILE_SLUG}.schema.ts" \
       "$TARGET/schema/output-schema.ts"
 ln -s "$REPO_ROOT/evaluation/judge-harness/scripts/validate-judge-output.ts" \

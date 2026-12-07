@@ -36,7 +36,8 @@ judge's question is its brief, `evaluation/dimensions/<id>.md` (underscores
 become hyphens). `--judges` and
 `--no-judges` mark unselected judges skipped.
 To iterate on a judge, run `judge blueprint` on a saved case and edit its
-files.
+files. `difficulty` prints each case's difficulty band and levers, with no
+model ([`docs/clue-graph.md`](../docs/clue-graph.md#difficulty)).
 
 **Case judges** are scored on the break library:
 `evaluation/blueprint/breaks/README.md`. **`gm_*` judges** are scored on the

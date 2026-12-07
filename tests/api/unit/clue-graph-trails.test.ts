@@ -102,9 +102,9 @@ describe("the trails command", () => {
       expect(invalid.stderr).toContain('Format "clue-graph/1" is not read');
       expect(invalid.stderr).toBe(validate([file]).stderr);
 
-      const unbudgeted = load(GREENHOUSE);
-      unbudgeted.metadata.time_budget = 4;
-      fs.writeFileSync(file, JSON.stringify(unbudgeted));
+      const oneRoute = load(GREENHOUSE);
+      oneRoute.conclusions.culprit_toby.rule = { all: ["toby_confession"] };
+      fs.writeFileSync(file, JSON.stringify(oneRoute));
       expect(run([file])).toMatchObject({ status: 1, stdout: "", stderr: validate([file]).stderr });
 
       fs.writeFileSync(file, "{");

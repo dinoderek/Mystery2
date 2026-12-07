@@ -1,40 +1,50 @@
 #!/usr/bin/env node
-// Rewrites clue-graph/3 cases as clue-graph/4 (`docs/clue-graph.md`), meaning
-// the same: a gate's `after` list, which meant all of its clues, becomes
-// `{all: [...]}`, since a list now means any; a one-clue list stays as it is.
-// Nothing else changes. Never runs a model.
+// Rewrites clue-graph/4 cases as clue-graph/5 (`docs/clue-graph.md`), meaning
+// the same: the turn budget, `metadata.time_budget`, and its size override go,
+// since play never used it and routes are now bounded by the graph. Nothing
+// else changes. A file already on clue-graph/5 is left as it is. Never runs a
+// model.
 //
-//   node scripts/migrate-clue-graph-4.mjs            the repo's cases, blueprint
+//   node scripts/migrate-clue-graph-5.mjs            the repo's cases, blueprint
 //                                                    break entries and narration
 //                                                    break games
-//   node scripts/migrate-clue-graph-4.mjs <file>...  each case, or game holding one
+//   node scripts/migrate-clue-graph-5.mjs <file>...  each case, or game holding one
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-export const FROM = "clue-graph/3";
-export const TO = "clue-graph/4";
+export const FROM = "clue-graph/4";
+export const TO = "clue-graph/5";
 
-/** A clue-graph/3 case as clue-graph/4, meaning the same; a copy, never the case itself. */
+/** The turn budget's fields, gone from a case's metadata and the world view's. */
+function dropBudget(metadata) {
+  if (metadata === null || typeof metadata !== "object") return;
+  delete metadata.time_budget;
+  if (metadata.size_overrides && typeof metadata.size_overrides === "object") {
+    delete metadata.size_overrides.time_budget;
+    if (Object.keys(metadata.size_overrides).length === 0) delete metadata.size_overrides;
+  }
+}
+
+/** A clue-graph/4 case as clue-graph/5, meaning the same; a copy, never the case itself. One already on clue-graph/5 comes back unchanged. */
 export function migrateCase(story) {
+  if (story?.format === TO) return structuredClone(story);
   if (story?.format !== FROM) throw new Error(`Not a ${FROM} case: format ${JSON.stringify(story?.format)}`);
   const out = structuredClone(story);
   out.format = TO;
-  for (const clue of Object.values(out.clues ?? {})) {
-    const gate = clue?.reached?.by === "gated" ? clue.reached.gate : undefined;
-    if (Array.isArray(gate?.after) && gate.after.length > 1) gate.after = { all: gate.after };
-  }
+  dropBudget(out.metadata);
   return out;
 }
 
 /**
- * A recorded game, as the narration break library holds one: its case
- * migrated, and every format it records the game was played on.
+ * A recorded game, as the narration break library holds one: its case and
+ * its world view migrated, and every format it records the game was played on.
  */
 export function migrateGame(game) {
   const out = structuredClone(game);
   if (out.blueprint?.clue_graph) out.blueprint.clue_graph = migrateCase(out.blueprint.clue_graph);
+  if (out.blueprint?.metadata) dropBudget(out.blueprint.metadata);
   const relabel = (node) => {
     if (node === null || typeof node !== "object") return;
     for (const [key, value] of Object.entries(node)) {
@@ -62,7 +72,7 @@ function patched(story, changes) {
 }
 
 /**
- * A blueprint break entry against its case's clue-graph/4 form: each change's
+ * A blueprint break entry against its case's clue-graph/5 form: each change's
  * `was` and `value` read from the migrated case and the migrated broken copy,
  * at the same path. Throws when a path no longer exists.
  */
@@ -73,7 +83,7 @@ export function migrateBreakEntry(entry, story) {
     const was = valueAt(before, change.at);
     const value = valueAt(broken, change.at);
     if (was === undefined || value === undefined)
-      throw new Error(`${entry.id}: ${change.at.join(".")} has no clue-graph/4 form at the same path`);
+      throw new Error(`${entry.id}: ${change.at.join(".")} has no ${TO} form at the same path`);
     return { ...change, was, value };
   });
   return { ...entry, changes };
@@ -86,7 +96,7 @@ const jsonIn = (dir) =>
 
 function migrateFile(file) {
   const value = readJson(file);
-  writeJson(file, value?.format === FROM ? migrateCase(value) : migrateGame(value));
+  writeJson(file, typeof value?.format === "string" ? migrateCase(value) : migrateGame(value));
   return file;
 }
 

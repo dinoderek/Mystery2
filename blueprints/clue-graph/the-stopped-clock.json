@@ -1,16 +1,9 @@
 {
-  "format": "clue-graph/4",
+  "format": "clue-graph/5",
   "metadata": {
     "id": "the-stopped-clock",
     "title": "The Stopped Clock",
-    "time_budget": 32,
-    "size": "large",
-    "size_overrides": {
-      "time_budget": {
-        "min": 32,
-        "max": 32
-      }
-    }
+    "size": "large"
   },
   "opening": {
     "location": "town_square",

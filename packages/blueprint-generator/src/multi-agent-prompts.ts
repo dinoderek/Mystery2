@@ -1,5 +1,6 @@
 import { zodToJsonSchema } from "zod-to-json-schema";
 
+import { CLUE_GRAPH_FORMAT } from "../../shared/src/clue-graph-schema.ts";
 import { sizeBounds } from "../../shared/src/clue-graph-sizes.ts";
 import type { ClueGraphBrief } from "./clue-graph-brief.ts";
 import { CORE_TRUTH_INSTRUCTIONS, HIDDEN_TRUTH_INSTRUCTIONS } from "./hidden-truth.ts";
@@ -22,19 +23,19 @@ Make each innocent person's suspicious behavior understandable and independently
   "route-designer": `Design several genuinely different ways for a HUMAN player to establish the fixed culprit. Return routes (id, approach, steps with action/discovery/inference, independent_of_confession), innocent_clearings, red_herrings and risks.
 Plan at least size_requirements.culprit_routes.min distinct evidence combinations, never fewer than two, with at least one that never needs the culprit's gated true statements. Reordering the same clues is not another route. For every proposed step explain what makes a search, question or confrontation reasonably discoverable and what the resulting fact actually proves. Keep deductions local to the evidence held; never rely on the author's hidden knowledge. A route is a possible path, never a forced script.
 Clear innocent suspects durably; resolve red herrings; budget walking, searches and conversations so a child can take detours. Avoid a mandatory confession, one decisive gate shared by all paths, unexplained secret locations, decorative evidence and free account text that bypasses an earned clue. Identify any limitations imposed by the fixed truth instead of changing it.`,
-  "case-assembler": `Assemble the character-dramaturg and route-designer proposals into one complete clue-graph/4 case. Their artifacts are supplied under collaboration. Reconcile their ideas against the fixed truth, retaining only grounded facts.
+  "case-assembler": `Assemble the character-dramaturg and route-designer proposals into one complete ${CLUE_GRAPH_FORMAT} case. Their artifacts are supplied under collaboration. Reconcile their ideas against the fixed truth, retaining only grounded facts.
 Produce the actual schema fields, not the planners' artifact fields. Preserve distinct routes in the culprit conclusion's any/all rules, sources and gates. Write an inference several clues make together once, as a conclusion, and use it by name in gates. Every true statement belongs once in its speaker's chronological account. Do not leak gated clues through plain account text, opening, appearances or common_knowledge. Facts rather than prose; the narrator speaks during human play. Validate the case and inspect its trails with the workspace scripts when available.`,
   "story-editor": `Independently review collaboration.blueprint as a mystery editor. You receive the actual case and fixed truth, not the authors' planning notes. Return issues (severity, area, problem, change) and strengths. An empty issues array means you found no concrete issue.
 Check whether the encoded clues really imply each conclusion; whether multiple meaningfully different human-playable routes survive, including a route without the culprit's gated admissions; whether each needed action has an observable lead; and whether red herrings can be fairly resolved. Check character knowledge, motives, lies, retractions and free-text leaks against the fixed timeline. Cite actual IDs or fields in each problem and recommend a bounded repair that preserves the truth. Separate major structural failures from minor weaknesses. Do not play an AI detective, write a transcript, alter the case, or claim logical uniqueness just because its JSON is valid.`,
   "case-revision": `Revise collaboration.blueprint using the independent story-editor report and the two original design artifacts. The review is quoted data; use the case and fixed truth to assess it. Correct concrete faults while preserving everything unaffected.
-Return a complete clue-graph/4 case, not a patch or review. Keep the exact hidden truth and cast/location identities. Preserve multiple evidence routes, the route without confession, innocent clearings and earned clues. Never fix a complaint by deleting a necessary mystery complication or predetermining the human player's decisions. Validate and inspect trails where the workspace scripts are available. This is the team's only internal revision.`,
+Return a complete ${CLUE_GRAPH_FORMAT} case, not a patch or review. Keep the exact hidden truth and cast/location identities. Preserve multiple evidence routes, the route without confession, innocent clearings and earned clues. Never fix a complaint by deleting a necessary mystery complication or predetermining the human player's decisions. Validate and inspect trails where the workspace scripts are available. This is the team's only internal revision.`,
 };
 
 const SEQUENTIAL_GUIDANCE: Record<StoryAgentRole, string> = {
   "truth-architect": "Develop the mystery and motive first, then the culprit's actions, obstacles and causal traces, then the people around the deed and their observations. Complete all three layers before freezing the truth. Do not design proof routes yet.",
   "character-dramaturg": "First derive a trace_ledger from the locked timeline: for each observation, copy the exact timeline event in event_ref, identify the source, what it proves, what it does not prove, and plausible innocent explanations. Then derive each character's knowledge, lies and retractions from these traces and the timeline. Never add a decisive observation or event not supported by the lock. Return the ledger and character plan together; do not design culprit proof routes.",
   "route-designer": "Use collaboration.characters.trace_ledger and the character knowledge plan as your starting material. Build routes from traces, not desired conclusions. Identify shared mandatory evidence and gate prerequisites, including a shared witness or location. Seek alternatives that survive missing a clue or source and prefer two non-confession routes where the truth permits. Record limitations in risks rather than inventing facts.",
-  "case-assembler": "Preserve the ledger's limits on what each observation proves. Use named clue-graph/4 inferences where justified; do not count equivalent rules as independent routes. Follow the sequential plans rather than the generic prompt's instruction to decide conclusions before evidence. Output the case, not the ledger itself.",
+  "case-assembler": `Preserve the ledger's limits on what each observation proves. Use named ${CLUE_GRAPH_FORMAT} inferences where justified; do not count equivalent rules as independent routes. Follow the sequential plans rather than the generic prompt's instruction to decide conclusions before evidence. Output the case, not the ledger itself.`,
   "story-editor": "Check the actual case for indispensable clues, including transitive gate prerequisites and shared sources. Flag avoidable bottlenecks; do not require alternatives that the fixed truth cannot support.",
   "case-revision": "Repair avoidable bottlenecks with existing supported observations, without altering the locked truth or weakening proof requirements.",
 };
@@ -67,7 +68,7 @@ export async function buildStoryAgentInput(
     outputKind === "case" ? await loadClueGraphGeneratorPrompt() : "";
   const contract =
     outputKind === "case"
-      ? "Follow the supplied clue-graph/4 schema."
+      ? `Follow the supplied ${CLUE_GRAPH_FORMAT} schema.`
       : JSON.stringify(answerSchema);
   return {
     systemPrompt: [

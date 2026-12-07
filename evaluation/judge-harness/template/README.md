@@ -18,7 +18,7 @@ Every run gets its own `<run-stamp>` subtree, never overwritten.
 ├── context.json                       Copied: per-judge context ({} if none)
 ├── verdict.json                       Written by the agent
 ├── prompts/
-│   └── judge-system.md                Symlink: the clue-graph judges' preamble
+│   └── judge-system.md                Written: the clue-graph judges' preamble, assembled
 ├── schema/
 │   └── output-schema.ts               Symlink: the judge's Zod output schema
 └── scripts/
@@ -27,9 +27,11 @@ Every run gets its own `<run-stamp>` subtree, never overwritten.
 
 ## Symlinks vs copies
 
-- **Symlinks** to authoritative repo artifacts: `prompts/judge-system.md`,
-  `schema/output-schema.ts`, `dimension.md`, `scripts/validate-judge-output.ts`.
-  Edits to these flow into the next eval run.
+- **Symlinks** to authoritative repo artifacts: `schema/output-schema.ts`,
+  `dimension.md`, `scripts/validate-judge-output.ts`. Edits to these flow into
+  the next eval run.
+- **Written:** `prompts/judge-system.md`, the preamble assembled
+  (`scripts/assemble-prompt.mjs`).
 - **Copies** of per-run inputs: `case.json`, `player_view.json`, `context.json`.
 - **Copies** of harness static files: `CLAUDE.md`, `README.md`.
 

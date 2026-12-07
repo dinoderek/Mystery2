@@ -10,7 +10,6 @@ import { sumTokens } from "../core/result.ts";
 import type { ModelCall, Result, Tokens } from "../core/result.ts";
 
 export interface HumanRouteMetrics {
-  time_budget: number;
   /** Minimal evidence sets, not distinct action sequences or measured human success. */
   routes: CulpritRoute[];
   enumeration_limit: number;
@@ -20,7 +19,6 @@ export interface HumanRouteMetrics {
   no_confession_routes: number;
   cheapest_turns: number | null;
   cheapest_no_confession_turns: number | null;
-  no_confession_turns_spare: number | null;
   /** Shared rule leaves only; prerequisites may impose further bottlenecks. */
   common_no_confession_leaves: string[];
   size_measurements: Record<SizeCount, number>;
@@ -47,7 +45,6 @@ function routeMetrics(graph: ClueGraphCase): HumanRouteMetrics {
   const plain = feasible.filter((route) => !route.confession);
   const cheapestPlain = minimum(plain.map((route) => route.turns!));
   return {
-    time_budget: graph.metadata.time_budget,
     routes,
     enumeration_limit: MAX_ROUTES,
     enumeration_at_limit: routes.length === MAX_ROUTES,
@@ -55,15 +52,13 @@ function routeMetrics(graph: ClueGraphCase): HumanRouteMetrics {
     no_confession_routes: plain.length,
     cheapest_turns: minimum(feasible.map((route) => route.turns!)),
     cheapest_no_confession_turns: cheapestPlain,
-    no_confession_turns_spare: cheapestPlain === null ? null : graph.metadata.time_budget - cheapestPlain,
     common_no_confession_leaves: (plain[0]?.clues ?? []).filter((id) => plain.every((route) => route.clues.includes(id))).sort(),
     size_measurements: measureCase(graph, routes),
   };
 }
 
 /**
- * Uses the validator's own route search, including movement and last-turn
- * greetings. A failed story can still be measured, but unsafe references,
+ * Uses the validator's own route search, including movement. A failed story can still be measured, but unsafe references,
  * cycles and mechanically unreachable cases never enter the route enumerator.
  */
 export function measureHumanRoutes(candidate: unknown): HumanRouteAnalysis {

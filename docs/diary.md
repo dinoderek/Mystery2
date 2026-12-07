@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 7 Dec | [No turn budget, and the case format stated once](#no-turn-budget-and-the-case-format-stated-once) | blueprints, judges, evals |
 | 6 Dec | [Targeted repair replay](#targeted-repair-replay) | evals |
 | 6 Dec | [Creative expansion of mystery seeds](#creative-expansion-of-mystery-seeds) | blueprints, evals |
 | 6 Dec | [Sequential mystery authors](#sequential-mystery-authors) | blueprints, evals |
@@ -57,7 +58,21 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 6 Dec
+## 6-7 Dec
+
+### No turn budget, and the case format stated once
+
+*blueprints, judges, evals*
+
+- **Problem:** Every case carried a turn budget play never read (the clock's
+  32 by override), and each prompt kept its own copy of the bar and format.
+- **Detected:** Agents planning the next case format (`clue-graph/5`).
+- **Solution:** The budget goes; route search counts a talk or search per
+  clue, × places. The format and bar are shared fragments; new optional
+  fields are read by nothing yet; `./dev eval difficulty` bands each case.
+- **Result:** Routes and the judges' preamble unchanged; the generator lost
+  one budget line. Three cases band medium, two easy. Still open: the judge
+  preamble's own case description, folded in when its cap rises.
 
 ### Targeted repair replay
 
@@ -111,7 +126,8 @@ Nothing merged between 29 October and 9 November.
   how talk shows a named inference a secret brings out: Tilly's line, 0 of 9,
   against 7 of 15 before the gate rewrites.
 
-[#490](https://github.com/dinoderek/Mystery2/pull/490)
+[#490](https://github.com/dinoderek/Mystery2/pull/490),
+[#496](https://github.com/dinoderek/Mystery2/pull/496)
 
 ## 3-6 Dec
 

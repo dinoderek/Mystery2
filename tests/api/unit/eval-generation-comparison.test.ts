@@ -70,7 +70,7 @@ describe("routes available to the human detective", () => {
     expect(validation_issues).toEqual([]);
     expect(metrics).toMatchObject({
       feasible_routes: 3, no_confession_routes: 2, cheapest_turns: 5,
-      cheapest_no_confession_turns: 5, no_confession_turns_spare: 19,
+      cheapest_no_confession_turns: 5,
       common_no_confession_leaves: ["clue_dobbs_crash_time", "clue_thorne_mia_cake"],
       enumeration_at_limit: false,
     });
@@ -88,9 +88,9 @@ describe("routes available to the human detective", () => {
     graph.conclusions.culprit_toby.rule = { any: [{ all: ["hammer", "clue_welly_prints"] }, { all: ["hammer", "mia_cleared"] }] };
     const analysis = measureHumanRoutes(graph);
     expect(analysis.structural_issues).toEqual([]);
-    expect(analysis.validation_issues).toContain('conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route within the turn budget without the confession');
+    expect(analysis.validation_issues).toContain('conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route without the confession');
     expect(analysis.metrics?.routes.every((route) => route.confession)).toBe(true);
-    expect(analysis.metrics).toMatchObject({ no_confession_routes: 0, cheapest_no_confession_turns: null, no_confession_turns_spare: null });
+    expect(analysis.metrics).toMatchObject({ no_confession_routes: 0, cheapest_no_confession_turns: null });
   });
 
   it("does not mistake duplicate rules or supersets for additional routes", () => {

@@ -30,7 +30,7 @@ export interface CulpritRoute {
   clues: string[];
   /** Whether the route holds the culprit's confession. */
   confession: boolean;
-  /** The fewest turns it takes, or null when it does not fit the turn budget. */
+  /** The fewest turns it takes, or null when no route reaches it. */
   turns: number | null;
 }
 
@@ -96,6 +96,16 @@ function confessions(graph: ClueGraphCase, terms: Set<string>[]): Set<string> {
 function culpritTerms(graph: ClueGraphCase) {
   const [conclusion] = culpritOf(graph);
   return ruleTerms(graph, graph.conclusions[conclusion].rule);
+}
+
+/** The culprit's confession, as `culpritRoutes` leaves it out of a route without it. */
+export function culpritConfession(graph: ClueGraphCase): Set<string> {
+  return confessions(graph, culpritTerms(graph).terms);
+}
+
+/** The culprit conclusion's ID. */
+export function culpritConclusion(graph: ClueGraphCase): string {
+  return culpritOf(graph)[0];
 }
 
 /**
@@ -233,7 +243,6 @@ export function measureCase(graph: ClueGraphCase, routes = culpritRoutes(graph))
         conclusion.clears === suspect && conditionMet(graph, conclusion.rule, (id) => route.clues.includes(id)),
     );
   return {
-    time_budget: graph.metadata.time_budget,
     locations: Object.keys(graph.locations).length,
     suspects: suspects.length,
     witnesses: people.filter((person) => person.role === "witness").length,
@@ -253,7 +262,6 @@ export function measureCase(graph: ClueGraphCase, routes = culpritRoutes(graph))
 }
 
 const COUNT_WORDS: Record<SizeCount, string> = {
-  time_budget: "turns",
   locations: "locations",
   suspects: "suspects",
   witnesses: "witnesses",
@@ -262,7 +270,7 @@ const COUNT_WORDS: Record<SizeCount, string> = {
   false_statements: "false statements",
   hidden_spots: "hidden spots",
   shortest_route: "clues on its shortest culprit route without the confession",
-  culprit_routes: "routes to the culprit within the turn budget",
+  culprit_routes: "routes to the culprit",
   false_alibis: "false alibis for someone else on a culprit route",
   cleared_on_every_route: "suspects cleared on every culprit route but the confession",
 };
@@ -277,7 +285,6 @@ function checkSize(graph: ClueGraphCase, routes: CulpritRoute[], report: Report)
   if (size === undefined) return;
   const [conclusion] = culpritOf(graph);
   const where: Record<SizeCount, IssuePath> = {
-    time_budget: ["metadata", "time_budget"],
     locations: ["locations"],
     suspects: ["characters"],
     witnesses: ["characters"],
@@ -307,12 +314,11 @@ function checkRoutes(graph: ClueGraphCase, routes: CulpritRoute[], report: Repor
   const at = ["conclusions", conclusion, "rule"];
   if (culpritTerms(graph).cut)
     report(at, `Conclusion "${conclusion}" has more than ${MAX_ROUTES} routes to the culprit, too many to check`);
-  // No route at all is the turn-budget check's to report.
+  // No route at all is the graph check's to report.
   if (fitting.length === 0) return;
-  if (fitting.length < 2)
-    report(at, `Conclusion "${conclusion}" has one route to the culprit within the turn budget; it needs two`);
+  if (fitting.length < 2) report(at, `Conclusion "${conclusion}" has one route to the culprit; it needs two`);
   if (fitting.every((route) => route.confession))
-    report(at, `Conclusion "${conclusion}" has no route within the turn budget without the confession`);
+    report(at, `Conclusion "${conclusion}" has no route without the confession`);
 }
 
 function checkClearings(graph: ClueGraphCase, reached: Set<string>, report: Report) {

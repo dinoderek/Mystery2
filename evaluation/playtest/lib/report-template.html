@@ -255,7 +255,7 @@ document.getElementById("matrix").innerHTML =
   (graded.length ? row("reading level", (g) => (g.readability ? `${g.readability.pass}/${g.readability.total}` : "—")) : "") +
   row("outcome", (g) => esc(g.outcome ?? g.stopReason ?? "—")) +
   row("clues found", (g) => (g.cluesFound != null ? `${g.cluesFound}/${g.cluesTotal}` : "—")) +
-  row("actions", (g) => (g.actionCount != null ? `${g.actionCount}/${g.timeBudget}` : "—")) +
+  row("actions", (g) => (g.actionCount != null ? `${g.actionCount}` : "—")) +
   row("accusations spent", (g) => (g.accusationsSpent != null ? `${g.accusationsSpent}${g.wonOnThird ? " · won on the third" : ""}` : "—")) +
   row("cost", (g) => money(gameCost(g))) +
   `</tbody>`;

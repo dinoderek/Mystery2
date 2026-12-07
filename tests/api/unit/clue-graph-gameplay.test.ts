@@ -28,7 +28,8 @@ import { handle as startGame } from "../../../packages/game-engine/src/endpoints
 import { handle as getGame } from "../../../packages/game-engine/src/endpoints/game-get.ts";
 import { handle as listSessions } from "../../../packages/game-engine/src/endpoints/game-sessions-list.ts";
 import { playTurn } from "../../../packages/game-engine/src/turn/play-turn.ts";
-import { RetriableAIError } from "../../../packages/game-engine/src/errors.ts";
+import { RetiredCaseFormatError, RetriableAIError } from "../../../packages/game-engine/src/errors.ts";
+import { timelineFact } from "../../../packages/shared/src/clue-graph-schema.ts";
 import { clueGraphEvents } from "../../../packages/game-engine/src/clue-graph/history.ts";
 import { replay } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import { showClues } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
@@ -204,7 +205,7 @@ describe("clue-graph sessions and turns", () => {
     expect(entries[index].blueprint.metadata.title).toBe("The Smashed Prize Pumpkin");
 
     const started = await start(clueGraphCaseId("greenhouse-prizewinner"));
-    expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/4" });
+    expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/5" });
     expect((await ctx.sessions.getById(started.game_id))?.clue_graph_snapshot).toEqual(greenhouse());
   });
 
@@ -236,11 +237,17 @@ describe("clue-graph sessions and turns", () => {
     await expect(ctx.sessions.getById(opened.game_id)).rejects.toThrow("does not match");
   });
 
-  it.each(["clue-graph/2", "clue-graph/3"])("refuses a save on %s, naming its format", async (format) => {
+  it.each(["clue-graph/2", "clue-graph/3", "clue-graph/4"])("refuses a save on %s with a named error, naming its format", async (format) => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
     const old = { ...greenhouse(), format };
     local.db.prepare("update game_sessions set clue_graph_snapshot = ? where id = ?").run(JSON.stringify(old), opened.game_id);
-    await expect(ctx.sessions.getById(opened.game_id)).rejects.toThrow(new RegExp(`"received": "${format}"[^]*"expected": "clue-graph/4"`));
+    const refused = ctx.sessions.getById(opened.game_id);
+    await expect(refused).rejects.toBeInstanceOf(RetiredCaseFormatError);
+    await expect(refused).rejects.toMatchObject({
+      format,
+      code: "RETIRED_CASE_FORMAT",
+      message: `This game was saved on case format "${format}", which this version no longer reads, so it cannot be opened`,
+    });
   });
 
   it("gives first words with the greeting, records an opened gate's clue that turn and applies its retraction", async () => {
@@ -682,7 +689,7 @@ describe("clue-graph sessions and turns", () => {
     answers.push(JSON.stringify(await (await getGame(new Request(`http://test/api/game-get?game_id=${opened.game_id}`), ctx)).json()));
     const seen = answers.join("\n");
     const secrets = [
-      ...graph.truth.timeline,
+      ...graph.truth.timeline.map(timelineFact),
       ...Object.values(graph.conclusions).map((conclusion) => conclusion.text),
       ...Object.values(graph.clues).flatMap((clue) => {
         if (clue.kind !== "statement") return [];

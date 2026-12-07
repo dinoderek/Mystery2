@@ -76,7 +76,8 @@ Generation and judging each run an agent in a one-shot **workspace**: its
 inputs, reference docs, a validator it must pass, and an output path. The
 workspace records everything the agent saw. The generator's is described in
 `evaluation/generator-harness/template/README.md`, the judge's in
-`evaluation/judge-harness/template/README.md`.
+`evaluation/judge-harness/template/README.md`. Their prompts take shared
+fragments as read (`packages/shared/src/prompt-assembly.ts`).
 
 ## Judges
 

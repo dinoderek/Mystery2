@@ -1,7 +1,7 @@
 // The clue-graph cases played start to finish over HTTP on the mock narrator:
 // the greenhouse to a win after the judge asks what shows it and probes, and a
 // question about it; to a loss on three accusations heard out, which keeps the answer;
-// and past its turn budget with nothing forced; the kid-7
+// and through a long game with nothing forced; the kid-7
 // self-play loss replayed into a win, and the dragon crown to a win through a
 // retracted alibi and a hidden spot.
 
@@ -98,7 +98,7 @@ describe("the greenhouse clue-graph case", () => {
     for (const kept of [conclusions.culprit_toby.text, truth.motive, ...truth.timeline, "Toby"]) expect(narration).not.toContain(kept);
   });
 
-  it("past its turn budget, keeps the way back and returns to exploring when an accusation is heard out", async () => {
+  it("through a long game, keeps the way back and returns to exploring when an accusation is heard out", async () => {
     const { answers } = await playThrough(
       "clue-graph-past-budget",
       ["search", "accuse", "back", ...HEARD_OUT("Mia").map((line, index) => (index === 0 ? `accuse ${line}` : line))],

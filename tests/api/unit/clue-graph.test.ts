@@ -13,6 +13,7 @@ import {
   type ClueGraphCase,
 } from "@my2/shared";
 import { reachReason } from "../../../packages/shared/src/clue-graph-reach.ts";
+import { routeBound } from "../../../packages/shared/src/clue-graph-route.ts";
 
 const GREENHOUSE = "blueprints/clue-graph/greenhouse-prizewinner.json";
 const committed = validateClueGraph(JSON.parse(fs.readFileSync(GREENHOUSE, "utf8")));
@@ -136,23 +137,16 @@ describe("the graph checks", () => {
     ]);
   });
 
-  it("rejects a culprit with no route within the turn budget", () => {
+  it("rejects a culprit with one route to it", () => {
+    // Without the crash time, Mia is never cleared: only the confession's route is left.
     const graph = greenhouse();
-    graph.metadata.time_budget = 4;
-    expect(issues(graph)).toEqual([
-      'metadata.time_budget: Conclusion "culprit_toby" has no route within 4 turns without a bluff',
-    ]);
-    graph.metadata.time_budget = 5;
-    expect(issues(graph)).toEqual([
-      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit within the turn budget; it needs two',
-    ]);
-    // The confession's route, which needs the crash time before Toby backs down on Mia, comes in at eight.
-    graph.metadata.time_budget = 7;
-    expect(issues(graph)).toEqual([
-      'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit within the turn budget; it needs two',
-    ]);
-    graph.metadata.time_budget = 8;
-    expect(issues(graph)).toEqual([]);
+    graph.conclusions.culprit_toby.rule = { all: ["toby_confession"] };
+    expect(issues(graph)).toEqual(
+      expect.arrayContaining([
+        'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit; it needs two',
+        'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route without the confession',
+      ]),
+    );
   });
 
   it("rejects a spot, or a plain search, with more than one clue", () => {
@@ -300,24 +294,61 @@ describe("the graph checks", () => {
 });
 
 describe("the culprit route", () => {
-  it("gives only the greeting to a talk started on the last turn", () => {
-    const graph = greenhouse();
-    graph.metadata.time_budget = 2;
-    expect(cheapestRoute(graph, "clue_dobbs_crash_time")).toBeNull();
-    expect(cheapestRoute(graph, "react_dobbs_slippers")).toBe(2);
-    graph.metadata.time_budget = 3;
-    expect(cheapestRoute(graph, "clue_dobbs_crash_time")).toBe(2);
-  });
-
-  it("gives a last-turn greeting only its first three first words", () => {
+  it("counts a move and a talk as a turn each, with every first word in the greeting", () => {
     // Four first words for Toby, one more than the validator allows.
     const graph = greenhouse();
+    expect(cheapestRoute(graph, "clue_dobbs_crash_time")).toBe(2);
+    expect(cheapestRoute(graph, "react_dobbs_slippers")).toBe(2);
     set(graph, "clues.react_toby_trainers.reached", { by: "first_meeting" });
-    graph.metadata.time_budget = 2;
     expect(cheapestRoute(graph, "toby_blames_thorne")).toBe(2);
-    expect(cheapestRoute(graph, "clue_toby_thorne_ladder")).toBeNull();
-    graph.metadata.time_budget = 3;
     expect(cheapestRoute(graph, "clue_toby_thorne_ladder")).toBe(2);
+  });
+
+  it("starts from what the opening gives, and needs no turn for it", () => {
+    const graph = greenhouse();
+    set(graph, "clues.clue_glass_outside.reached", { by: "opening" });
+    set(graph, "clues.clue_glass_outside.source", { location: "potting_shed" });
+    expect(issues(graph)).toEqual([]);
+    expect(cheapestRoute(graph, "clue_glass_outside")).toBe(0);
+    expect(reachReason(graph, graph.clues.clue_glass_outside, () => false)).toBe("given in the opening");
+    set(graph, "clues.clue_glass_outside.source", { location: "greenhouse", spot: "the smashed pumpkin" });
+    expect(issues(graph)).toContain('clues.clue_glass_outside.source.spot: Evidence given in the opening sits in no spot');
+  });
+
+  it("is bounded by the talks and searches there are, times the places", () => {
+    const graph = greenhouse();
+    // A talk or search for each of 39 clues, over four places.
+    expect(routeBound(graph)).toBe(156);
+    expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(), 1)).toBeNull();
+    expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(), 2)).toBe(2);
+    // Held out of every route, the crash time is found by none, without deepening to the bound.
+    expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(["clue_dobbs_crash_time"]))).toBeNull();
+  });
+
+  it("finds a route that goes back to the same character, however long", () => {
+    // One character, asked twice, each time after a search in the other place:
+    // move, search, move, talk, move, search, move, talk.
+    const graph = {
+      format: "clue-graph/5",
+      metadata: { id: "x", title: "X" },
+      opening: { location: "a", facts: ["Something happened."] },
+      truth: { timeline: ["It happened."], motive: "None." },
+      common_knowledge: ["Everyone knows."],
+      locations: {
+        a: { name: "A", facts: ["A."], spots: [] },
+        b: { name: "B", facts: ["B."], spots: [{ name: "plain" }, { name: "hidden", revealed_by: "s2" }] },
+      },
+      characters: { x: { name: "X", location: "a" } },
+      clues: {
+        e1: { kind: "evidence", fact: "E1.", source: { location: "b", spot: "plain" } },
+        e2: { kind: "evidence", fact: "E2.", source: { location: "b", spot: "hidden" } },
+        s2: { kind: "statement", fact: "S2.", truth: true, source: { character: "x" }, reached: { by: "gated", gate: { use: "e1" } } },
+        s3: { kind: "statement", fact: "S3.", truth: true, source: { character: "x" }, reached: { by: "gated", gate: { use: "e2" } } },
+      },
+      conclusions: {},
+    } as unknown as ClueGraphCase;
+    expect(routeBound(graph)).toBe(8);
+    expect(cheapestRoute(graph, "s3")).toBe(8);
   });
 
   it("stays quick on a case with every spot stocked", () => {
@@ -338,14 +369,8 @@ describe("the culprit route", () => {
             colour: true,
           };
     const story = { all: ["toby_confession", "thorne_cleared", "motive", "how"] };
-    graph.metadata.time_budget = 9;
-    expect(cheapestRoute(graph, story)).toBeNull();
-    graph.metadata.time_budget = 30;
+    expect(cheapestRoute(graph, story, new Set(), 9)).toBeNull();
     expect(cheapestRoute(graph, { all: Object.keys(graph.clues) })).toBe(26);
-    graph.metadata.time_budget = 4;
-    expect(issues(graph)).toEqual([
-      'metadata.time_budget: Conclusion "culprit_toby" has no route within 4 turns without a bluff',
-    ]);
   });
 
   it("keeps its bound sound past the alternatives it tracks", () => {
@@ -412,7 +437,7 @@ describe("the clue graph schema", () => {
   });
 });
 
-describe("the clue graph/4 case file", () => {
+describe("the clue-graph/5 case file", () => {
   const artwork = {
     visual_direction: {
       art_style: "soft watercolour",
@@ -423,9 +448,82 @@ describe("the clue graph/4 case file", () => {
     cover: { facts: ["Big Bertha lies smashed in the greenhouse."], locations: ["greenhouse"], characters: ["toby", "hale"] },
   };
 
-  it.each(["clue-graph/1", "clue-graph/2"])("rejects a %s file, naming the format", (format) => {
+  it.each(["clue-graph/1", "clue-graph/2", "clue-graph/3"])("rejects a %s file, naming the format", (format) => {
     const old = { ...greenhouse(), format };
-    expect(issues(old)).toContain(`format: Format "${format}" is not read: a case file is "clue-graph/4"`);
+    expect(issues(old)).toContain(`format: Format "${format}" is not read: a case file is "clue-graph/5"`);
+  });
+
+  it("rejects a clue-graph/4 file, naming the script that migrates it", () => {
+    expect(issues({ ...greenhouse(), format: "clue-graph/4" })).toContain(
+      'format: Format "clue-graph/4" is not read: a case file is "clue-graph/5", which has no turn budget; `node scripts/migrate-clue-graph-5.mjs <file>` rewrites one',
+    );
+  });
+
+  it("rejects a turn budget, saying there is none", () => {
+    const graph = greenhouse();
+    set(graph, "metadata.time_budget", 12);
+    expect(issues(graph)).toEqual([
+      "metadata.time_budget: Removed in clue-graph/5: there is no turn budget; a route search is bounded by the graph",
+    ]);
+  });
+
+  /** Each optional field clue-graph/5 adds, set on the greenhouse. */
+  const OPTIONAL: Record<string, (graph: ClueGraphCase) => void> = {
+    "an opening clue": (graph) => {
+      set(graph, "clues.clue_glass_outside.reached", { by: "opening" });
+      set(graph, "clues.clue_glass_outside.source", { location: "potting_shed" });
+    },
+    "timeline events, a deed and a concealed deed": (graph) => {
+      graph.truth.timeline = [
+        graph.truth.timeline[0],
+        { id: "crash", fact: "Bertha was smashed at ten to nine.", deed: true, concealed: true },
+        { id: "key", fact: "Toby dropped the key in the water butt.", deed: true },
+        { id: "found", fact: "Mr. Hale found the greenhouse locked." },
+      ];
+      set(graph, "clues.clue_dobbs_crash_time.event", "crash");
+    },
+    "a decisive clue and conclusion": (graph) => {
+      set(graph, "clues.clue_key_in_water_butt.decisive", true);
+      set(graph, "conclusions.mia_cleared.decisive", true);
+    },
+    "a character's views and what they know about": (graph) => {
+      set(graph, "characters.toby.views", { mia: "Mia always wins, and he is sick of it." });
+      set(graph, "characters.toby.about", ["The greenhouse key hangs by the potting shed door."]);
+    },
+    "a difficulty": (graph) => set(graph, "metadata.difficulty", "medium"),
+  };
+
+  it.each(Object.keys(OPTIONAL))("accepts a case with %s, and one without", (name) => {
+    expect(issues(greenhouse())).toEqual([]);
+    const graph = greenhouse();
+    OPTIONAL[name](graph);
+    expect(issues(graph)).toEqual([]);
+  });
+
+  it("rejects an optional field that names what is not there", () => {
+    const graph = greenhouse();
+    OPTIONAL["timeline events, a deed and a concealed deed"](graph);
+    set(graph, "clues.clue_boot_prints.event", "nothing");
+    (graph.truth.timeline as unknown[]).push({ id: "crash", fact: "Again." }, { id: "plain", fact: "Plain.", concealed: true });
+    set(graph, "characters.toby.views", { toby: "Himself.", ghost: "Nobody." });
+    set(graph, "metadata.difficulty", "fiendish");
+    expect(issues(graph)).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/^truth\.timeline\.5.*Only a deed event is concealed/),
+        expect.stringMatching(/^metadata\.difficulty: /),
+      ]),
+    );
+    const references = greenhouse();
+    OPTIONAL["timeline events, a deed and a concealed deed"](references);
+    set(references, "clues.clue_boot_prints.event", "nothing");
+    references.truth.timeline.push({ id: "crash", fact: "Again." });
+    set(references, "characters.toby.views", { toby: "Himself.", ghost: "Nobody." });
+    expect(issues(references)).toEqual([
+      'truth.timeline.4.id: Timeline event "crash" is listed twice',
+      'clues.clue_boot_prints.event: Reference "nothing" must name a timeline event',
+      'characters.toby.views.toby: Reference "toby" must name another character',
+      'characters.toby.views.ghost: Reference "ghost" must name another character',
+    ]);
   });
 
   it("rejects the clue-graph/1 fields", () => {
@@ -475,7 +573,7 @@ describe("the clue graph/4 case file", () => {
 
   it("gives the world view its facts, appearance and motive, and leaves artwork to the artwork view", () => {
     const view = buildClueGraphWorld(validateClueGraph({ ...greenhouse(), ...artwork }));
-    expect(view.schema_version).toBe("clue-graph/4");
+    expect(view.schema_version).toBe("clue-graph/5");
     expect(view.world.locations.find((place) => place.id === "workshop")?.description).toBe(
       committed.locations.workshop.facts.join(" "),
     );
@@ -554,23 +652,23 @@ describe("the clue graph command", () => {
     try {
       expect(run([GREENHOUSE])).toMatchObject({
         status: 0,
-        stdout: `OK: ${GREENHOUSE} (clue-graph/4, 39 clues, 8 conclusions)\n`,
+        stdout: `OK: ${GREENHOUSE} (clue-graph/5, 39 clues, 8 conclusions)\n`,
       });
       const broken = greenhouse();
-      broken.metadata.time_budget = 4;
+      broken.conclusions.culprit_toby.rule = { all: ["toby_confession"] };
       fs.writeFileSync(file, JSON.stringify(broken));
       expect(run([file])).toMatchObject({
         status: 1,
-        stderr: expect.stringContaining('["metadata","time_budget"]: Conclusion "culprit_toby"'),
+        stderr: expect.stringContaining('["conclusions","culprit_toby","rule"]: Conclusion "culprit_toby" has one route'),
       });
       fs.writeFileSync(file, JSON.stringify({ ...greenhouse(), format: "clue-graph/1" }));
       expect(run([file])).toMatchObject({
         status: 1,
-        stderr: expect.stringContaining('["format"]: Format "clue-graph/1" is not read: a case file is "clue-graph/4"'),
+        stderr: expect.stringContaining('["format"]: Format "clue-graph/1" is not read: a case file is "clue-graph/5"'),
       });
       fs.writeFileSync(file, "{");
       expect(run([file])).toMatchObject({ status: 2, stderr: expect.stringContaining(file) });
-      fs.writeFileSync(file, '{"format": "clue-graph/4", "format": "clue-graph/4"}');
+      fs.writeFileSync(file, '{"format": "clue-graph/5", "format": "clue-graph/5"}');
       expect(run([file])).toMatchObject({ status: 2, stderr: expect.stringContaining("Duplicate JSON key") });
       expect(run([path.join(dir, "missing.json")])).toMatchObject({
         status: 2,

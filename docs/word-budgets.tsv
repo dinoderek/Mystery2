@@ -43,6 +43,7 @@ evaluation/prompts/clue-graph-judge-system.md	550
 evaluation/runtime/README.md	1050
 evaluation/trace/README.md	600
 packages/blueprint-generator/src/clue-graph-prompt.md	1500
+packages/shared/prompts/case-format.md	300
 packages/game-engine/AGENTS.md	150
 evaluation/judges/breaks/README.md	300
 evaluation/experiments/cooperating-authors-2026-12-05/README.md	1150

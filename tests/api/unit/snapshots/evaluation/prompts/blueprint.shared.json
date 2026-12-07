@@ -1,10 +1,9 @@
 {
   "case": {
-    "format": "clue-graph/4",
+    "format": "clue-graph/5",
     "metadata": {
       "id": "greenhouse-prizewinner",
-      "title": "The Smashed Prize Pumpkin",
-      "time_budget": 24
+      "title": "The Smashed Prize Pumpkin"
     },
     "opening": {
       "location": "greenhouse",

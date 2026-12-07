@@ -37,10 +37,8 @@ function conclusionsAfter(events: ClueGraphEvent[]): string[] {
 }
 
 describe("the dragon-crown clue graph", () => {
-  it("passes the schema and the validator, and its culprit has a route within the turn budget", () => {
-    expect(graph.metadata.time_budget).toBe(20);
-    const rule = graph.conclusions.culprit_leo.rule;
-    expect(cheapestRoute(graph, rule)).toBeLessThanOrEqual(graph.metadata.time_budget);
+  it("passes the schema and the validator, and its culprit has a route of four turns", () => {
+    expect(cheapestRoute(graph, graph.conclusions.culprit_leo.rule)).toBe(4);
   });
 
   it("holds a false statement that covers another character, and a clue that takes it back", () => {

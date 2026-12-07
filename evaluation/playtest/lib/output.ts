@@ -23,7 +23,7 @@ import { renderEntry } from "./view.ts";
 export interface PlaytestBlueprint {
   clue_graph: ClueGraphCase;
   id: string;
-  metadata: { title: string; time_budget: number };
+  metadata: { title: string };
 }
 
 /** A replay's source, and where it first found different clues. */
@@ -56,7 +56,6 @@ export interface GameSummary {
   final_mode: string;
   steps: number;
   action_count: number;
-  time_budget: number;
   /** Accusations that closed unproven: each spent one of the game's three. */
   accusations_spent: number;
   /** The game was won on its third accusation, after two closed unproven. */
@@ -146,7 +145,6 @@ export function summarizeGame({
     final_mode: game.finalState.mode,
     steps: game.steps.length,
     action_count: game.finalState.action_count,
-    time_budget: blueprint.metadata.time_budget,
     ...countAccusations(game.steps, game.result),
     parser_rejections: game.steps.filter((step) => step.action.kind === "refused" || step.action.kind === "view").length,
     failed_calls: game.steps.filter((step) => step.response && !step.response.ok).length,
@@ -191,7 +189,7 @@ function renderTranscript(game: PlayedGame, summary: GameSummary): string {
     ...(summary.clue_drift
       ? [`- Clues first differed before step ${summary.clue_drift.step} (\`${summary.clue_drift.input}\`)`]
       : []),
-    `- Actions: ${summary.action_count} (the case's budget: ${summary.time_budget}); steps: ${summary.steps}` +
+    `- Actions: ${summary.action_count}; steps: ${summary.steps}` +
       ` (${summary.parser_rejections} not understood by the parser, ${summary.failed_calls} failed calls)`,
     `- Accusations spent: ${summary.accusations_spent} of ${ACCUSATIONS}` +
       (summary.won_on_third_accusation ? " (won on the third accusation)" : ""),

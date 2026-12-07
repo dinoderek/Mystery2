@@ -1,7 +1,7 @@
 // The scripted games whose transcripts are committed in `transcripts/`.
 //
 // Together they play every command in docs/game.md under every alias, every
-// refusal, `help`, play running past the case's turn budget by each kind of
+// refusal, `help`, long play by each kind of
 // counted action with nothing forced, a question back left for free and
 // explored past into a win, and accusations argued with the judge and closed
 // by `back`, by a ruling and by the turn cap into a loss, on the mock case; and the
@@ -110,7 +110,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
     ],
   },
   {
-    // More conversations and searches than the case's budget, then a won
+    // Many conversations and searches, then a won
     // accusation on the confession: a statement taken back, then owned up to.
     name: "mock-past-budget-won-on-confession",
     blueprint: "mock-case",
@@ -142,7 +142,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
     ],
   },
   {
-    // Twelve moves, past the case's budget, a free way back, then three
+    // Twelve moves, a free way back, then three
     // accusations each heard out to the judge's turn cap into a loss.
     name: "mock-past-budget-lost",
     blueprint: "mock-case",
@@ -168,7 +168,7 @@ export const GOLDEN_GAMES: GoldenGame[] = [
     ],
   },
   {
-    // Twelve searches, past the case's budget, and the case left by quitting
+    // Twelve searches, and the case left by quitting
     // the accusation.
     name: "mock-past-budget-quit",
     blueprint: "mock-case",

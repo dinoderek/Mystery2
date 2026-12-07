@@ -13,6 +13,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { repoRoot } from "../../../evaluation/core/judge-loader.ts";
+import { readAssembled } from "../../../packages/shared/src/prompt-assembly.ts";
 
 const WRAPPER = path.join(repoRoot(), "evaluation/config/wrappers/claude-judge.sh");
 const VERDICT = { verdict: "pass" };
@@ -27,7 +28,7 @@ afterEach(async () => {
   await Promise.all(tmpDirs.splice(0).map((dir) => fs.rm(dir, { recursive: true, force: true })));
 });
 
-const MESSAGE = { dimension_id: "cg_soundness", context: {}, case: { format: "clue-graph/4" } };
+const MESSAGE = { dimension_id: "cg_soundness", context: {}, case: { format: "clue-graph/5" } };
 
 async function runWrapper(
   message: Record<string, unknown> = MESSAGE,
@@ -75,7 +76,7 @@ describe("the blueprint judge wrapper", () => {
   });
 
   it("gives a clue-graph judge the case, the player's view, and the clue-graph instructions and preamble", async () => {
-    const message = { dimension_id: "cg_step_sense", context: {}, case: { format: "clue-graph/4" }, player_view: { waves: [] } };
+    const message = { dimension_id: "cg_step_sense", context: {}, case: { format: "clue-graph/5" }, player_view: { waves: [] } };
     const run = await runWrapper(message);
     expect(run.status, run.stderr).toBe(0);
     const files = await fs.readdir(run.workspace);
@@ -87,8 +88,8 @@ describe("the blueprint judge wrapper", () => {
     expect(await fs.readFile(path.join(run.workspace, "CLAUDE.md"), "utf8")).toBe(
       await fs.readFile(path.join(repoRoot(), "evaluation/judge-harness/template/clue-graph/CLAUDE.md"), "utf8"),
     );
-    expect(await fs.realpath(path.join(run.workspace, "prompts", "judge-system.md"))).toBe(
-      path.join(repoRoot(), "evaluation/prompts/clue-graph-judge-system.md"),
-    );
+    const preamble = path.join(run.workspace, "prompts", "judge-system.md");
+    expect((await fs.lstat(preamble)).isSymbolicLink()).toBe(false);
+    expect(await fs.readFile(preamble, "utf8")).toBe(readAssembled(path.join(repoRoot(), "evaluation/prompts/clue-graph-judge-system.md")));
   });
 });

@@ -1,13 +1,15 @@
 // The one bar for clue logic (`docs/clue-graph.md`, "The bar"): the doc that
 // owns it and every prompt that judges clue logic word it the same. Each copy
-// is read out of its own text, so a one-word change to any of them fails.
+// is read out of its own text, as it is sent, so a one-word change to any of
+// them fails. The blueprint judges' preamble takes it as a shared fragment.
 
 import fs from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { THE_BAR } from "../../../packages/game-engine/src/clue-graph/bar.ts";
+import { THE_BAR } from "../../../packages/shared/src/clue-graph-bar.ts";
+import { fragmentsNamed, readAssembled } from "../../../packages/shared/src/prompt-assembly.ts";
 import { GRAPH_JUDGE_PROMPT } from "../../../packages/game-engine/src/clue-graph/judge-guidance.ts";
 import { GRAPH_TALK_PROMPT } from "../../../packages/game-engine/src/clue-graph/prompts.ts";
 
@@ -29,7 +31,7 @@ function barIn(text: string): string {
 
 const PLACES: [string, () => string][] = [
   ["docs/clue-graph.md, its owner", () => read("docs/clue-graph.md")],
-  ["the blueprint judges' system prompt", () => read("evaluation/prompts/clue-graph-judge-system.md")],
+  ["the blueprint judges' system prompt", () => readAssembled(path.join(ROOT, "evaluation/prompts/clue-graph-judge-system.md"))],
   ["the talk prompt", () => GRAPH_TALK_PROMPT],
   ["the accusation judge's prompt", () => GRAPH_JUDGE_PROMPT],
 ];
@@ -43,6 +45,12 @@ describe("the bar for clue logic", () => {
 
   it.each(PLACES)("is worded the same in %s", (_place, text) => {
     expect(barIn(text())).toBe(THE_BAR);
+  });
+
+  it("is the shared fragment in the blueprint judges' preamble, not a copy of it", () => {
+    const source = read("evaluation/prompts/clue-graph-judge-system.md");
+    expect(fragmentsNamed(source)).toContain("the-bar");
+    expect(source).not.toContain(START);
   });
 
   it("fails on a one-word change to any copy", () => {

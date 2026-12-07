@@ -1,9 +1,13 @@
 /**
- * Wording the generator prompt and the blueprint judges' preamble share,
- * stated once and put into each when it is read. A prompt source names a
- * fragment on a line of its own: `{{fragment: name}}` for its text,
- * `{{quote: name}}` for its text as a Markdown quote. A fragment is `packages/shared/prompts/<name>.md`,
- * or one stated in code that the narrator's prompts also quote (`the-bar`).
+ * Wording a prompt shares with other prompts or code, stated once and put in
+ * when the prompt is read: the case format (`case-format`), today in the
+ * generator prompt, and the bar (`the-bar`), today in the blueprint judges'
+ * preamble, which still describes the case in its own words.
+ *
+ * A prompt source names a fragment on a line of its own: `{{fragment: name}}`
+ * for its text, `{{quote: name}}` for its text as a Markdown quote. A fragment
+ * is `packages/shared/prompts/<name>.md`, or one stated in code that the
+ * narrator's prompts also quote (`the-bar`).
  * Every reader of these prompts reads them assembled: the loaders, the word
  * budgets, the judge versions and the agents' workspaces
  * (`scripts/assemble-prompt.mjs`).

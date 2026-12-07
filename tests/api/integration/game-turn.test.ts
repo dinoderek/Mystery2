@@ -218,7 +218,7 @@ describe("game-turn endpoint", () => {
     });
   });
 
-  it("counts on past the case's turn budget, never forcing the accusation", async () => {
+  it("counts on through a long game, never forcing the accusation", async () => {
     const gameId = await startGame();
     setStoredActionCount(gameId, 40);
 

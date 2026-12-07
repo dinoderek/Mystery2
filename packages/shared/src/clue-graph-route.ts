@@ -296,13 +296,15 @@ function routeWithin(router: Router, start: State, limit: number): "found" | "cu
 
 /**
  * How far the route search deepens: (talks + searches) × locations, from the
- * graph. A talk to each character and each search, with a move before each,
- * cost no more than that, so a cheapest route never needs more.
+ * graph, counting a talk for each statement or tell and a search for each
+ * piece of evidence the opening does not give. Every talk or search on a
+ * cheapest route brings out a clue it lacked, so it holds at most one per
+ * clue, each with at most one move before it: no more turns than that bound
+ * with two places or more, and no moves with one.
  */
 export function routeBound(graph: ClueGraphCase): number {
-  const talks = Object.keys(graph.characters).length;
-  const searches = Object.values(graph.clues).filter((clue) => clue.kind === "evidence").length;
-  return (talks + searches) * Object.keys(graph.locations).length;
+  const actions = Object.values(graph.clues).filter((clue) => clue.reached?.by !== "opening").length;
+  return actions * Object.keys(graph.locations).length;
 }
 
 /**

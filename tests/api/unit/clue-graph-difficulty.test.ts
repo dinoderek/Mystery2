@@ -47,6 +47,27 @@ describe("the difficulty levers", () => {
     }
   });
 
+  it("count the clues a decisive conclusion names as its own, as for a decisive clue", () => {
+    // The same fact, drawn as a conclusion: Leo hid the crown behind the dragon.
+    const graph = load("dragon-crown");
+    graph.conclusions.leo_hid_crown = {
+      text: "Leo hid the crown behind the paper dragon.",
+      rule: { all: ["clue_crown_behind_dragon", "clue_pike_saw_bundle"] },
+      decisive: true,
+    };
+    const rule = graph.conclusions.culprit_leo.rule as { any: unknown[] };
+    expect(rule.any[0]).toEqual({ all: ["clue_crown_behind_dragon", "clue_pike_saw_bundle"] });
+    rule.any[0] = "leo_hid_crown";
+    const routes = measureDifficulty(validateClueGraph(graph))!.routes;
+    expect(routes.map((route) => [route.band, route.barriers, route.lies])).toEqual([["easy", 0, 0], ["medium", 0, 1]]);
+  });
+
+  it("count a lie caught on the way to the decisive fact, so that route is medium", () => {
+    const graph = load("dragon-crown");
+    graph.clues.clue_script_cards.decisive = true;
+    expect(measureDifficulty(graph)!.routes[1]).toMatchObject({ band: "medium", barriers: 0, lies: 1 });
+  });
+
   it("are printed for every committed case, each route's and the case's band, the easiest route's", async () => {
     const { code, lines } = await difficulty();
     expect(code).toBe(0);

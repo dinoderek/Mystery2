@@ -75,9 +75,11 @@ Nothing merged between 29 October and 9 November.
   `views`, `about`, `difficulty`) are read by nothing yet; `./dev eval
   difficulty` measures barriers, caught lies and depth with no model.
 - **Result:** Every case's routes are as before. The judges' preamble is the
-  same text; the generator prompt lost one line, on the budget. The clock and
-  two other cases band medium, three easy. Still open: the judge preamble's
-  own description of the case, folded into the fragment when its cap rises.
+  same text; the generator prompt lost one line, on the budget. Of the five
+  cases, three band medium (the clock, Dragon Crown, Midnight Train) and two
+  easy; Dragon Crown is medium only because its crown sits in a hidden spot
+  and no fact is marked `decisive` yet. Still open: the judge preamble's own
+  description of the case, folded into the fragment when its cap rises.
 
 ### Targeted repair replay
 

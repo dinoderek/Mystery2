@@ -148,6 +148,17 @@ describe("the committed registry", () => {
   });
 });
 
+describe("a prompt with shared fragments", () => {
+  it("counts with its fragments put in, as it is sent", () => {
+    const docs = new Map(listMarkdownDocs(REPO_ROOT).map((doc: { path: string; words: number }) => [doc.path, doc.words] as const));
+    const read = (file: string) => fs.readFileSync(path.join(REPO_ROOT, file), "utf8");
+    const source = countWords(read("packages/blueprint-generator/src/clue-graph-prompt.md"));
+    const fragment = countWords(read("packages/shared/prompts/case-format.md"));
+    // The marker line, two words, gives way to the fragment.
+    expect(docs.get("packages/blueprint-generator/src/clue-graph-prompt.md")).toBe(source - 2 + fragment);
+  });
+});
+
 describe("listMarkdownDocs", () => {
   let repo: string;
 

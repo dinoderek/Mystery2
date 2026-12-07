@@ -10,9 +10,9 @@ briefs: `blueprints/clue-graph/briefs/`.
 
 Everything a player can learn is a clue; what holds one back is a gate. The
 opening, evidence, statements, tells and conclusions (named inferences, never
-shown) are described once, in `packages/shared/prompts/case-format.md`, which
-the generator prompt takes. An ID in a condition may be a conclusion, used by
-showing its clues or making its point.
+shown): `packages/shared/prompts/case-format.md`, the generator prompt's
+fragment. An ID in a condition may be a conclusion, used by showing its clues
+or making its point.
 
 A clue is reached (`reached.by`): `opening`; `first_meeting`; `seen` (tells
 only), `with` their statements (a line later if together) or on a `subject`;
@@ -36,8 +36,7 @@ Every prompt judging clue logic states it verbatim
 
 Mrs. Okafor's order book ("Sam to carry" the rolls at six) breaks her word
 that Sam never left; wool on the glass case would not open Oscar's torch
-confession; undated scrape marks do not show the door was wedged this
-morning, fresh ones do. In talk, a line may corner a timid character, not a
+confession. In talk, a line may corner a timid character, not a
 stubborn one.
 
 ## The case file
@@ -72,7 +71,8 @@ the cover names what the case holds;
 - a worded gate no tell hints at;
 - a false statement never taken back, or only by a clue reached first;
 - a conclusion never reached, or a suspect no conclusion clears;
-- a culprit with no route (searched up to talks and searches × places);
+- a culprit with no route (searched up to a talk or search per clue, ×
+  places);
 - a spot or plain search with two clues; an `after` cycle; a conclusion
   gating its own clue, or the culprit's conclusion outside a rule.
 
@@ -114,7 +114,9 @@ is false; such a route draws on it or its retraction.
 `./dev eval difficulty` bands each route without the confession
 (`clue-graph-difficulty.ts`) by barriers (non-retraction gates, hidden spots)
 before the `decisive` fact or culprit, caught lies, and conclusion depth: easy
-none, medium one, hard two at depth 3. A case takes its easiest.
+none, medium one, hard two at depth 3. A case takes its easiest. The decisive
+fact's own gate or spot is no barrier, so an easy case may earn it so; one
+earned by a caught lie is medium.
 
 ## In play
 

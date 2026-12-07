@@ -16,10 +16,13 @@ import { culpritConclusion, culpritConfession, culpritRoutes, type CulpritRoute 
  * - **Barriers** before the decisive fact: gated clues other than a
  *   retraction, and clues in hidden spots, that the route needs before it
  *   reaches a `decisive` clue or conclusion. The decisive fact's own gate or
- *   spot is what earns it, not a barrier before it. With no decisive fact on
- *   the route, barriers are counted up to the culprit conclusion.
+ *   spot (for a conclusion, its rule's own clues') is what earns it, not a
+ *   barrier before it, so an easy case may hold a decisive fact earned by a
+ *   gate or a hidden spot. With no decisive fact on the route, barriers are
+ *   counted up to the culprit conclusion.
  * - **Lies** that must be caught: false statements the route holds, and those
- *   a retraction it holds takes back.
+ *   a retraction it holds takes back, wherever they fall, so a decisive fact
+ *   earned by catching a lie makes the route medium at least.
  * - **Depth**: the longest chain of conclusions the route draws, the culprit
  *   conclusion counted: a conclusion on clues is 1, one resting on that is 2.
  *
@@ -156,21 +159,31 @@ function liesIn(graph: ClueGraphCase, set: Support): number {
 /**
  * The barriers on one way through a route before its decisive fact: before
  * the decisive fact that comes cheapest, and with none, before the culprit
- * conclusion, so every barrier on it.
+ * conclusion, so every barrier on it. A decisive fact's own gate or spot is
+ * what earns it, not a barrier before it: a decisive clue's, or for a
+ * decisive conclusion, those of the clues its rule names itself.
  */
 function barriersIn(graph: ClueGraphCase, supports: Supports, set: Support): number {
-  const count = (ids: Iterable<string>, self?: string) =>
-    [...ids].filter((id) => id !== self && isBarrier(graph, id)).length;
+  const count = (ids: Iterable<string>, own: ReadonlySet<string> = new Set()) =>
+    [...ids].filter((id) => !own.has(id) && isBarrier(graph, id)).length;
   const holds = (id: string) => set.has(id);
   const within = (ways: Support[]) => ways.filter((way) => [...way].every(holds));
   const before: number[] = [];
   for (const id of set)
     if (graph.clues[id].decisive)
-      before.push(...within(supports.of(id)).map((way) => count(way, id)));
+      before.push(...within(supports.of(id)).map((way) => count(way, new Set([id]))));
   for (const conclusion of Object.values(graph.conclusions))
-    if (conclusion.decisive && conditionMet(graph, conclusion.rule, holds))
-      before.push(...within(supports.of(conclusion.rule)).map((way) => count(way)));
+    if (conclusion.decisive && conditionMet(graph, conclusion.rule, holds)) {
+      const own = namedClues(graph, conclusion.rule);
+      before.push(...within(supports.of(conclusion.rule)).map((way) => count(way, own)));
+    }
   return before.length > 0 ? Math.min(...before) : count(set);
+}
+
+/** The clues a rule names itself, not through another conclusion: a decisive conclusion's own facts. */
+function namedClues(graph: ClueGraphCase, condition: ClueGraphCondition): Set<string> {
+  if (typeof condition === "string") return has(graph.clues, condition) ? new Set([condition]) : new Set();
+  return new Set(conditionParts(condition).parts.flatMap((part) => [...namedClues(graph, part)]));
 }
 
 /** The chain of conclusions a condition draws on what is held: the shallowest way an any-of is met. */

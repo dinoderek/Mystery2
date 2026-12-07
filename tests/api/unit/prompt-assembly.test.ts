@@ -1,6 +1,6 @@
 // Shared prompt fragments (`packages/shared/src/prompt-assembly.ts`): the case
-// format and the bar, each stated once and put into the generator prompt and
-// the blueprint judges' preamble as they are read. The generator prompt is held
+// format, put into the generator prompt, and the bar, put into the blueprint
+// judges' preamble, each stated once and put in as the prompt is read. The generator prompt is held
 // to a stored snapshot here; the preamble is held by the blueprint judges'
 // system-prompt snapshots (`eval-snapshots.test.ts`).
 import fs from "node:fs";

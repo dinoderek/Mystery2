@@ -317,10 +317,38 @@ describe("the culprit route", () => {
 
   it("is bounded by the talks and searches there are, times the places", () => {
     const graph = greenhouse();
-    // Five characters and eight pieces of evidence, over four places.
-    expect(routeBound(graph)).toBe(52);
+    // A talk or search for each of 39 clues, over four places.
+    expect(routeBound(graph)).toBe(156);
     expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(), 1)).toBeNull();
     expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(), 2)).toBe(2);
+    // Held out of every route, the crash time is found by none, without deepening to the bound.
+    expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(["clue_dobbs_crash_time"]))).toBeNull();
+  });
+
+  it("finds a route that goes back to the same character, however long", () => {
+    // One character, asked twice, each time after a search in the other place:
+    // move, search, move, talk, move, search, move, talk.
+    const graph = {
+      format: "clue-graph/5",
+      metadata: { id: "x", title: "X" },
+      opening: { location: "a", facts: ["Something happened."] },
+      truth: { timeline: ["It happened."], motive: "None." },
+      common_knowledge: ["Everyone knows."],
+      locations: {
+        a: { name: "A", facts: ["A."], spots: [] },
+        b: { name: "B", facts: ["B."], spots: [{ name: "plain" }, { name: "hidden", revealed_by: "s2" }] },
+      },
+      characters: { x: { name: "X", location: "a" } },
+      clues: {
+        e1: { kind: "evidence", fact: "E1.", source: { location: "b", spot: "plain" } },
+        e2: { kind: "evidence", fact: "E2.", source: { location: "b", spot: "hidden" } },
+        s2: { kind: "statement", fact: "S2.", truth: true, source: { character: "x" }, reached: { by: "gated", gate: { use: "e1" } } },
+        s3: { kind: "statement", fact: "S3.", truth: true, source: { character: "x" }, reached: { by: "gated", gate: { use: "e2" } } },
+      },
+      conclusions: {},
+    } as unknown as ClueGraphCase;
+    expect(routeBound(graph)).toBe(8);
+    expect(cheapestRoute(graph, "s3")).toBe(8);
   });
 
   it("stays quick on a case with every spot stocked", () => {

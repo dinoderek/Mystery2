@@ -13,7 +13,10 @@
         "revealed_clue_ids": [],
         "narration": "You step into the potting shed.",
         "is_accusation_phase": false,
-        "prior_revealed_clue_ids": []
+        "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing"
+        ]
       },
       {
         "sequence": 2,
@@ -37,7 +40,10 @@
         },
         "narration": "Toby looks up from the pots. \"I was sweeping up all evening,\" he says.",
         "is_accusation_phase": false,
-        "prior_revealed_clue_ids": []
+        "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing"
+        ]
       },
       {
         "sequence": 3,
@@ -52,6 +58,8 @@
         "reading_age": 10,
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "toby_alibi",
           "react_toby_sweeping",
           "react_toby_trainers",

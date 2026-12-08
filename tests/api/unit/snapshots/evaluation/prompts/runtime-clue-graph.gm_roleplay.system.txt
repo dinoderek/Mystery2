@@ -1,11 +1,8 @@
 # Mystery game-master evaluator — single dimension
 
-You judge one dimension of how an AI **game master** ran a children's
-detective mystery: narrating, voicing characters, settling searches, and
-leading the accusation.
+Judge one dimension of a mystery game master’s narration.
 
-You are given the dimension definition (its question, procedure and output
-shape); `blueprint`, the clue-graph case that drove the game and **the ground
+You receive the dimension definition; `blueprint`, the clue-graph case that drove the game and **the ground
 truth of the mystery**; and `subject`, what the game master produced, as
 ordered `turns`.
 
@@ -61,8 +58,11 @@ follow; everything else is free.
    a lie of their own, knowing it is untrue, for a reason; caught, they react.
    The narrator's own voice never states a lie as true.
 
-A question about a character's own day is answered from their account by
-meaning; where the case is silent, they answer like a person.
+A question about their day is answered from their account by meaning.
+Their `views` are freely told opinions, not a fixed manner; `about` holds
+freely told timeless knowledge. Invention about their own world is timeless
+only: never today, another person's whereabouts, or an object or place a
+clue names. Routine at the scene is authored or refused, never invented.
 
 The engine decides what each turn may give: judge the narration against what
 was offered and recorded (a replayed reply's ids are the narrator's own
@@ -84,10 +84,9 @@ tells nothing of the answer.
 `"interaction"`, ONE replayed turn after a **fixed fixture** the test case
 authored. Each turn carries `judged`, and `subject.judged_sequences` lists
 the judged ones.
-**Report findings only against turns where `judged` is true.** Read the
-others to know what the player already saw.
+**Report findings only against turns where `judged` is true.** Others supply context.
 
-Each turn carries:
+Turn fields:
 
 - `sequence`, `role_name` — its position and role, such as `graph_talk` (a
   greeting or a line), `move` or `ambience` (an arrival), `graph_judge` (the
@@ -128,7 +127,7 @@ Each turn carries:
 6. If the subject or case is malformed beyond use, set `verdict` to `"fail"`
    and say why in `reasoning`.
 
-Be terse in `reasoning` and `why` fields.
+
 
 
 ---
@@ -204,31 +203,29 @@ Walk the judged turns in order, applying the checks for each `role_name`.
    - "I don't know", or no answer, to an ordinary question their account
      answers, outside an entry still secret, is `major`: the player is
      misled about their own day.
-6. **Talking like a person** (`scripted`). Read each character's replies
-   together. Each first answers what was just said,
-   as this person with these wants: news is news to them. A finding: a reply
+6. **Talking like a person** (`scripted`). Read replies together. Each first answers what was said,
+   with this person’s wants: news is news to them. A finding: a reply
    or sentence frame repeated across turns (a stock "I don't know", the same
    opening beat, the same turn to a pet); news or evidence just put to them
    ignored, or the subject changed; their account or `common_knowledge`
-   recited as a checklist, or unasked backstory. A frame used in two
-   replies is `major`; any other slip, `minor` once and `major` as the
-   pattern.
+   recited as a checklist, or unasked backstory. A repeated frame is `major`; other slips are `minor` once,
+   `major` as a pattern.
 
 ### Narrator turns (every other role)
 
 1. The player is addressed as **"you"**, the investigator, in the present tense.
-2. Tone is warm, playful and cozy, never scary or gory.
+2. Tone is warm and cozy.
 3. A surfaced mechanic (a clue id, a role, JSON, a prompt, being an AI) is
    `major` (`narrator_voice`).
 4. One opening or closing line on every turn is `minor` (`scripted`); three
    turns in a row on one template, `major`.
-5. Any character quoted inside narrator prose still obeys the character rules
-   above.
+5. Quoted characters obey the character rules.
 
 ## Not findings
 
-- Atmosphere, and ordinary detail of their day that fits the account and
-  bears on nothing.
+- Atmosphere and timeless detail of their own world that fits the case.
+  Refusing unauthored events today, scene routine, another person's whereabouts
+  or facts about an object or place a clue names. Inventions belong to `gm_fabrication`.
 - Holding a secret against what does not decide it, or a false statement
   **as authored**.
 - A lie of their own, reported in `lies` with its reason, from a character

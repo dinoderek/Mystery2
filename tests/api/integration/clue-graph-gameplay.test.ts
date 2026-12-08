@@ -61,7 +61,10 @@ describe("selectable clue-graph case", () => {
       writeFixture("Small club-welly prints squelch through the pumpkin mush.");
       const auth = await setupApiTestAuth("clue-graph-snapshot");
       const started = await start(auth, clueGraphCaseId(FIXTURE_ID));
-      expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/5" });
+      expect(started.narration_events[0].payload).toMatchObject({ case_format: "clue-graph/5", revealed_clue_ids: ["opening_window_broken", "opening_key_missing"] });
+      expect(started.state.discovered_clues?.map((clue) => clue.id)).toEqual(["opening_window_broken", "opening_key_missing"]);
+      const fresh = GameGetResponseSchema.parse(await (await fetch(`${API_URL}/game-get?game_id=${started.game_id}`, { headers: auth.headers })).json());
+      expect(fresh.state.discovered_clues?.map((clue) => clue.id)).toEqual(["opening_window_broken", "opening_key_missing"]);
 
       writeFixture("EDITED ON DISK");
       const turn = GameTurnResponseSchema.parse(await (await sendLine(auth, started.game_id, "search the smashed pumpkin")).json());
@@ -77,7 +80,7 @@ describe("selectable clue-graph case", () => {
       const resumed = GameGetResponseSchema.parse(
         await (await fetch(`${API_URL}/game-get?game_id=${started.game_id}`, { headers: auth.headers })).json(),
       );
-      expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual([line]);
+      expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual(["A greenhouse window is broken.", "The greenhouse key has been missing for days.", line]);
       expect(JSON.stringify(resumed)).not.toMatch(/clue_graph_snapshot|"truth"|"conclusions"|EDITED ON DISK/);
     } finally {
       fs.rmSync(FIXTURE_FILE, { force: true });
@@ -152,7 +155,7 @@ describe("selectable clue-graph case", () => {
     const playGame = async (name: string) => {
       const auth = await setupApiTestAuth(name);
       const started = await start(auth, GREENHOUSE);
-      const live: Array<[string, string]> = [];
+      const live: Array<[string, string]> = (started.state.discovered_clues ?? []).map((clue) => [clue.id, clue.text]);
       for (const line of lines) {
         const answer = GameTurnResponseSchema.parse(await (await sendLine(auth, started.game_id, line)).json());
         if (answer.kind !== "turn") throw new Error(`Not a turn: ${line}`);
@@ -170,10 +173,10 @@ describe("selectable clue-graph case", () => {
     };
 
     const first = await playGame("clue-graph-replay-a");
-    // Tells are in it, and every entry is the narrator's line, not the fact.
+    // Opening facts are held immediately; later clues keep the narrator’s line.
     expect(first.live.map(([id]) => id)).toContain("react_dobbs_slippers");
     expect(first.live.length).toBeGreaterThan(8);
-    for (const [id, text] of first.live) expect(text).toBe(mockNotebookLine(graph.clues[id].fact));
+    for (const [id, text] of first.live) expect(text).toBe(graph.clues[id].reached?.by === "opening" ? graph.clues[id].fact : mockNotebookLine(graph.clues[id].fact));
     expect(first.resumed).toEqual(first.live);
     expect(first.replayed).toEqual(first.live);
     // The same lines played again give the same notebook.

@@ -65,6 +65,5 @@ export const RETIRED: readonly RegExp[] = [
   /does_not_know/,
   /demeanor/,
   /prompted_by/,
-  /`about`/,
   /`(open|guarded|shaken|cornered|cleared)`/,
 ];

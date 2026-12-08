@@ -7,14 +7,11 @@ reach which output is `docs/blueprint-generation-flows.md`.
 
 ## How a request is assembled
 
-Pure `packages/game-engine/src/role-request.ts` builds each role's authorised
-context (`ai-context.ts`) and renders its prompt (`ai-prompts.ts`) at the
-request's `reading_age` (`packages/game-engine/src/reading-age.ts` reads the
-profile's); it imports no database, so the eval harness calls it too
-(`tests/api/unit/role-request.test.ts`). `buildRoleMessages` and
+`packages/game-engine/src/role-request.ts` builds context (`ai-context.ts`)
+and prompt (`ai-prompts.ts`) at the profile’s reading age. It is pure, shared
+with evaluation (`tests/api/unit/role-request.test.ts`). `buildRoleMessages` and
 `buildNarrationMessages` build the system/user pair for every provider and
-replay: the system message sets the output format, the user message carries
-the prompt and context. Tests compare live and replay
+replay: system sets the format; user carries prompt and context. Tests compare live and replay
 messages byte for byte (`tests/api/unit/narrator-messages.test.ts`).
 
 ## Roles
@@ -29,7 +26,7 @@ and `talk_end` closes a conversation, moving nobody; `gm_fabrication`
 reports invented movement.
 
 `one_liner`, outside a game, words every listed case's line in one call, from
-its first opening fact, at the profile's age and `lineBudget`. A case without
+the mystery framed by its opening, at the profile's age and `lineBudget`. A case without
 exactly one line fails the call; the endpoint logs it once and answers the
 titles alone. Nothing caches a line.
 
@@ -41,7 +38,10 @@ Only the narrator speaks as the judge, at the ending and after it, which may
 quote a character. No role mentions a deadline; `graph_ending` states the action
 count. A scene may add harmless scenery and manner
 within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
-Talk and search return their inventions as `lore` (facts about a place or
+Talk receives the opening, `views` (opinions, never a fixed manner) and
+`about`. Invention in their own world is timeless only: never today, another
+person’s whereabouts, or an object or place a clue names. Scene routine is
+authored or refused. Talk and search return inventions as `lore` (facts about a place or
 person), saved in `payload.lore` for later turns
 (`clue-graph/lore.ts`). A character's new lie and reason go in `payload.lies`
 if narrated, handed back only to their later lines, never the browser, as
@@ -57,7 +57,7 @@ foresee states both budgets.
 ## What each role sees
 
 Which case fields reach which role is the "Narration at play" table in
-`docs/blueprint-generation-flows.md`. The rules and reasons behind it:
+`docs/blueprint-generation-flows.md`. Rules:
 
 - Talk and search contexts come from the graph and the events
   (`clue-graph/narrator-context.ts`): what a character may say now, and what a
@@ -104,12 +104,12 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
 
 ## Clue discovery
 
-A clue is discovered once a `search`, `ask` or `talk` event records its id;
+Opening clues are held immediately; later clues are discovered when an event records their ids;
 only `packages/game-engine/src/clue-discovery.ts` knows how.
 `game_sessions.discovered_clues` is a cache; `game-get` rebuilds the notebook
 from history.
 
-A character may restate a held clue, but it is not recorded again: the report
+A restated held clue is not recorded again: the report
 is dropped and logged
 (`ask.clue_already_discovered`, `notebook.line_for_held_clue`).
 
@@ -138,15 +138,14 @@ parsed from narration.
 
 `game-enter` narrates arrival at the start once, uncounted, after the player
 confirms the opening: the same `ambience` call a move makes, as a first visit
-with no clues held. It is refused unless the session's only event is `start`,
+with opening clues held. It is refused unless the session's only event is `start`,
 so a double confirmation cannot narrate twice. Its
 `move` event carries `role: "enter"`, so replay invents no `move to …` line.
 
 ## The mock provider
 
-The deterministic default for `npm run dev` and automated suites. It voices
-the opening, menu and arrival facts and visible names, and tells one lore
-detail on a first meeting or look round.
+The deterministic default voices opening, menu and arrival facts, visible
+names and one lore detail at first meeting or look round.
 Contract, prompt, context and provider changes update its tests.
 
 ## Failures, logs and attribution

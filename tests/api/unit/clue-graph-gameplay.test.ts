@@ -224,7 +224,7 @@ describe("clue-graph sessions and turns", () => {
     const response = await getGame(new Request(`http://test/api/game-get?game_id=${opened.game_id}`), ctx);
     const resumed = GameGetResponseSchema.parse(await response.json());
     expect(resumed.state.locations.find((place) => place.id === "greenhouse")?.name).toBe("The Greenhouse");
-    expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual([line]);
+    expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual([graph.clues.opening_window_broken.fact, graph.clues.opening_key_missing.fact, line]);
     const catalog = await (await listSessions(new Request("http://test/api/game-sessions-list"), ctx)).json();
     expect(catalog.in_progress[0]).toMatchObject({ mystery_title: "The Smashed Prize Pumpkin" });
   });
@@ -844,14 +844,14 @@ describe("clue-graph sessions and turns", () => {
       expect(state.held).toContainEqual({ id: "clue_boot_prints", line: noted("clue_boot_prints") });
 
       const resumed = GameGetResponseSchema.parse(await (await getGame(new Request(`http://test/api/game-get?game_id=${opened.game_id}`), ctx)).json());
-      expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual(resumed.state.discovered_clues?.map((clue) => noted(clue.id)));
+      expect(resumed.state.discovered_clues?.map((clue) => clue.text)).toEqual(resumed.state.discovered_clues?.map((clue) => greenhouse().clues[clue.id].reached?.by === "opening" ? greenhouse().clues[clue.id].fact : noted(clue.id)));
 
       await play(opened.game_id, "bye", noting);
       await play(opened.game_id, "accuse", noting);
       await play(opened.game_id, "It was Toby: clue_boot_prints", noting);
       const { notebook } = (seen.get("graph_judge") as { graph_judge_context: { notebook: Array<{ id: string; text: string }> } }).graph_judge_context;
       expect(notebook.length).toBeGreaterThan(0);
-      for (const clue of notebook) expect(clue.text).toBe(noted(clue.id));
+      for (const clue of notebook) expect(clue.text).toBe(greenhouse().clues[clue.id].reached?.by === "opening" ? greenhouse().clues[clue.id].fact : noted(clue.id));
     });
 
     it("tells a farewell narrator the saved lines", async () => {

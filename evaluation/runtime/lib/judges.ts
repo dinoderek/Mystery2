@@ -53,6 +53,7 @@ import { UsageLimitError } from "../../core/errors.ts";
 import { promptSha256, runModel } from "../../core/runner.ts";
 import type { CallMemo, ModelCallRequest, ModelCallResult } from "../../core/runner.ts";
 import { judgedCase, resolveVerdict } from "../../judges/index.ts";
+import { openingClues } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import { projectInteractionSubject } from "../../judges/subject.ts";
 import { readCaseWorld, type BlueprintLike, type JudgeOptions } from "./case.ts";
 import { parseFencedJson } from "./model-json.ts";
@@ -129,7 +130,7 @@ export function buildJudgeUserMessage(judgeId: string, turn: StoredTurn, bluepri
   } catch {
     roleName = actionType;
   }
-  const subject = projectInteractionSubject(turn, { roleName, isAccusationPhase: isClosingScene(turn, roleName) });
+  const subject = projectInteractionSubject(turn, { roleName, isAccusationPhase: isClosingScene(turn, roleName), initialClues: openingClues(blueprint.clue_graph) });
   const parts = caseInSystemPrompt(getJudgeEntry(judgeId)) ? { subject } : { blueprint: judgedCase(blueprint), subject };
   return composeJudgeUserMessage(judgeId, null, parts);
 }

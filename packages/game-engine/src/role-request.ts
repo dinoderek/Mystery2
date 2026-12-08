@@ -109,11 +109,11 @@ interface SessionInput extends CommonInput {
   session: SessionSnapshot;
 }
 
-/** One menu case, as the `one_liner` role sees it: its title and its opening fact, both public. */
+/** One menu case, as the `one_liner` role sees it: its title and its opening framing, both public. */
 export interface OneLinerCase {
   id: string;
   title: string;
-  fact: string;
+  facts: string[];
 }
 
 // An alias, like `AIContext`, so a provider can take it as a record.
@@ -135,12 +135,12 @@ export interface OneLinerRequest {
   context: OneLinerContext;
 }
 
-/** Each case's line is told from its first opening fact, the one the case leads with. */
+/** The whole opening frames the mystery without exposing its answer. */
 export function oneLinerCases(blueprints: readonly BlueprintContext[]): OneLinerCase[] {
   return blueprints.map((blueprint) => ({
     id: blueprint.id,
     title: blueprint.metadata.title,
-    fact: blueprint.clue_graph.opening.facts[0],
+    facts: blueprint.clue_graph.opening.facts,
   }));
 }
 

@@ -259,6 +259,13 @@
       },
       "notebook": [
         {
+          "id": "opening_rosette_gone",
+          "kind": "evidence",
+          "text": "Mrs. Finch, the judge, put the big blue Best in Show rosette on the judges' table in the marquee at half past nine. At ten to eleven Mrs. Finch came back to the judges' table and the blue rosette was gone.",
+          "from": "The Marquee",
+          "taken_back": false
+        },
+        {
           "id": "oliver_never_inside",
           "kind": "statement",
           "text": "Oliver says he had not been inside the marquee at all this morning until just now, and that he would never take the rosette.",

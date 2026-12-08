@@ -108,17 +108,6 @@ export interface InteractionLike {
   reading_age?: number | null;
 }
 
-/** Clue ids established by every turn before `index`, in reveal order. */
-function priorRevealedClueIds(turns: readonly TurnBeforePriors[], index: number): string[] {
-  const seen: string[] = [];
-  for (let i = 0; i < index; i += 1) {
-    for (const id of turns[i].revealed_clue_ids ?? []) {
-      if (!seen.includes(id)) seen.push(id);
-    }
-  }
-  return seen;
-}
-
 function notebookField(lines: Record<string, string> | null): { notebook?: Record<string, string> } {
   return lines ? { notebook: lines } : {};
 }
@@ -127,11 +116,13 @@ function readingAgeField(age: unknown): { reading_age?: number } {
   return typeof age === "number" ? { reading_age: age } : {};
 }
 
-function finalizeSubject(subjectKind: JudgeSubject["subject_kind"], turns: TurnBeforePriors[]): JudgeSubject {
-  const withPriors = turns.map((turn, index) => ({
-    ...turn,
-    prior_revealed_clue_ids: priorRevealedClueIds(turns, index),
-  }));
+function finalizeSubject(subjectKind: JudgeSubject["subject_kind"], turns: TurnBeforePriors[], initialClues: string[] = []): JudgeSubject {
+  const held = new Set(initialClues);
+  const withPriors = turns.map((turn) => {
+    const prior = [...held];
+    for (const id of turn.revealed_clue_ids) held.add(id);
+    return { ...turn, prior_revealed_clue_ids: prior };
+  });
   return {
     subject_kind: subjectKind,
     turns: withPriors,
@@ -146,10 +137,9 @@ function finalizeSubject(subjectKind: JudgeSubject["subject_kind"], turns: TurnB
  */
 export function projectTraceSubject(reconstructedTurns: readonly TraceTurnLike[]): JudgeSubject {
   const turns: TurnBeforePriors[] = reconstructedTurns
-    .filter((t) => t.role_name !== null)
     .map((t) => ({
       sequence: t.sequence,
-      judged: true,
+      judged: t.role_name !== null,
       role_name: t.role_name,
       location_id: t.location_id ?? null,
       character_id: t.character_id ?? null,
@@ -162,7 +152,8 @@ export function projectTraceSubject(reconstructedTurns: readonly TraceTurnLike[]
       ...readingAgeField(t.reading_age),
       is_accusation_phase: tellsTheTruth(t.event_type, t.judge_result),
     }));
-  return finalizeSubject("trace", turns);
+  const subject = finalizeSubject("trace", turns);
+  return { ...subject, turns: subject.turns.filter((turn) => turn.role_name !== null) };
 }
 
 // A runtime response carries the model's clue decisions in two different
@@ -275,11 +266,11 @@ function historyTurns(history: readonly GameEventLike[] | undefined): TurnBefore
  */
 export function projectInteractionSubject(
   interaction: InteractionLike,
-  { roleName = null, isAccusationPhase = false }: { roleName?: string | null; isAccusationPhase?: boolean } = {},
+  { roleName = null, isAccusationPhase = false, initialClues = [] }: { roleName?: string | null; isAccusationPhase?: boolean; initialClues?: string[] } = {},
 ): JudgeSubject {
   const given = interaction.given ?? {};
   const context = historyTurns(given.history);
-  const held = new Set(context.flatMap((turn) => turn.revealed_clue_ids));
+  const held = new Set([...initialClues, ...context.flatMap((turn) => turn.revealed_clue_ids)]);
   const action = interaction.action ?? {};
   const response = interaction.response ?? {};
 
@@ -300,5 +291,5 @@ export function projectInteractionSubject(
     is_accusation_phase: isAccusationPhase,
   };
 
-  return finalizeSubject("interaction", [...context, judgedTurn]);
+  return finalizeSubject("interaction", [...context, judgedTurn], initialClues);
 }

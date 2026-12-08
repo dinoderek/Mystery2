@@ -94,7 +94,7 @@ export function revealedClueIdsForEvent(event: GameEventLike): string[] {
     const single = readField(payload, "revealed_clue_id");
     return single ? [single] : [];
   }
-  if (event.event_type === "ask") {
+  if (event.event_type === "ask" || (event.event_type === "start" && Array.isArray(payload?.revealed_clue_ids))) {
     return readStringArray(payload, "revealed_clue_ids");
   }
   // A clue-graph greeting hands out a character's first words.

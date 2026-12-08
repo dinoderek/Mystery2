@@ -60,6 +60,7 @@ describe("revealedClueIdsForEvent", () => {
         clues_revealed: [],
       }),
     ).toEqual(["a", "b"]);
+    expect(revealedClueIdsForEvent({ event_type: "start", payload: { revealed_clue_ids: ["opening-clue"] }, clues_revealed: [] })).toEqual(["opening-clue"]);
     // legacy/other events: fall back to the column.
     expect(
       revealedClueIdsForEvent({ event_type: "start", payload: null, clues_revealed: ["c"] }),

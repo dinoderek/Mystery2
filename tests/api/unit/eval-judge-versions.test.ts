@@ -80,6 +80,8 @@ describe("a judge's hash", () => {
 
   it("covers where `judge turn` puts the case, which only the game-master judges name", () => {
     expect(fabrication.turnCase).toBe("system_prompt");
+    expect(fabrication.openingPriors).toBe(true);
+    expect(judgeHash({ ...fabrication, openingPriors: undefined })).not.toBe(judgeHash(fabrication));
     expect(judgeHash({ ...fabrication, turnCase: undefined })).not.toBe(judgeHash(fabrication));
     expect(JUDGES.filter((entry) => entry.turnCase).map((entry) => entry.id)).toEqual(
       JUDGES.filter((entry) => entry.id.startsWith("gm_")).map((entry) => entry.id),

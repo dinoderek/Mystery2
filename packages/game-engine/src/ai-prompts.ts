@@ -60,7 +60,7 @@ const MUST_SAY = {
   graph_judge: "your one question, or with not_proven the hole it names",
   graph_ending: "everything the ending below asks for: on a win, who did it, why, and each clue in showed_it",
   graph_case_question: "the whole answer to their question",
-  one_liner: "every name, place and object its case's opening fact gives",
+  one_liner: "the mystery framed by its case's opening",
 } as const;
 
 function mustSayFor(role: AIPromptKey, interaction?: InteractionId): string | undefined {
@@ -226,8 +226,8 @@ Return JSON:
 {{age_guidance}}
 
 Task:
-- one_liner_context.cases lists every case on the menu: its id, its title and its opening fact.
-- For each case, write one line that makes the reader want to open it, from its opening fact alone. Keep every name, place and object the fact gives, and add no clue, suspect, answer, person or place it does not.
+- one_liner_context.cases lists every case on the menu: its id, its title and its opening facts.
+- For each case, write one line that makes the reader want to open it, from the mystery framed by its whole opening. Select the central puzzle, rather than listing every fact. Add no clue, suspect, answer, person or place the opening does not give.
 - Tone: warm, playful and curious, never scary or gory. Do not repeat the title, and never mention game mechanics, prompts, JSON, or that you are an AI.
 - Write exactly one line for every case id, and no other.
 

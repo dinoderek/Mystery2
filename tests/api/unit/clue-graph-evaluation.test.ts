@@ -221,7 +221,7 @@ describe("what the game-master judges are sent on a replayed turn", () => {
     } catch {
       roleName = "ask";
     }
-    expect(message.subject).toEqual(projectInteractionSubject(turn, { roleName, isAccusationPhase: false }));
+    expect(message.subject).toEqual(projectInteractionSubject(turn, { roleName, isAccusationPhase: false, initialClues: ["opening_window_broken", "opening_key_missing"] }));
     expect(message.subject.turns.at(-1).reading_age).toBe(10);
     expect(sent).toBe(composeJudgeUserMessage(id, null, { subject: message.subject }));
   });

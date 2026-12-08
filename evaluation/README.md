@@ -1,12 +1,13 @@
 # Evaluation runbook
 
-Design: `docs/evaluation-pipeline.md`. Options: `./dev eval <command> --help`.
+Design: `docs/evaluation-pipeline.md`. Help: `./dev eval <command> --help`.
 
 Harness runbooks:
 
 - played games, `judge game`: `evaluation/trace/README.md`
 - one turn replayed, `judge turn`, `cases` and `baseline`: `evaluation/runtime/README.md`
 - self-play, `play` and `report`: `evaluation/playtest/README.md`
+- blind guesses and character probes: `evaluation/free-surfaces/README.md`
 - the `gm_*` judges: `evaluation/judges/README.md`
 - what a run records, `--suite`/`--label` and `perf push`, `sync`, `report`, `baseline`: `evaluation/perf/README.md`
 - the generator agent's workspace: `evaluation/generator-harness/template/README.md`
@@ -16,7 +17,7 @@ Harness runbooks:
 
 `--config <file>` replaces `evaluation/config.json` (gitignored) and its default
 `evaluation/config.example.json`. `--model-override <binding>=<model>` changes a
-binding for one run. Missing or broken bindings stop the command. Wrappers can
+binding for one run. Broken bindings stop. Wrappers can
 stream to `$EVAL_STREAM_FILE`. Turn judge schemas arrive in `$EVAL_JSON_SCHEMA_FILE`.
 
 ### Codex
@@ -35,7 +36,7 @@ and judges. Self-play selects its server narrator via `--ai-profile`.
 judge's brief, `evaluation/dimensions/<id>.md` (underscores become hyphens),
 puts in the story principles it owns. `--judges` and `--no-judges` mark
 unselected judges skipped.
-To iterate on a judge, run `judge blueprint` on a saved case and edit its
+Run `judge blueprint` on a saved case and edit its
 files. `difficulty` prints each case's difficulty band and levers, with no
 model ([`docs/clue-graph.md`](../docs/clue-graph.md#difficulty)).
 
@@ -46,12 +47,9 @@ narration break library: `evaluation/judges/breaks/README.md`.
 **Versions.** `evaluation/core/judge-versions.json` holds each judge's hashes,
 version N the Nth; runs record them. Changing a judge's registry files fails
 the gate until its new hash is appended; a change outside them is named in
-its entry (`turnCase`), moving the hash.
+its entry (`openingPriors`), moving the hash.
 
-## Iterating
-
-Run only what a change touches, at `--samples 1` and fewest games; run the
-task's count once, on the final tree.
+Iterate at one sample on affected games; run the required count on the final tree.
 
 ## Generation
 

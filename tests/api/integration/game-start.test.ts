@@ -53,7 +53,7 @@ describe("game-start endpoint", () => {
     expect(data.state.story).toBe(`[Mock] ${MOCK_PREMISE}`);
     expect(data.state).not.toHaveProperty("premise");
     expect(data.state).not.toHaveProperty("mystery_summary");
-    expect(data.state.discovered_clues).toEqual([]);
+    expect(data.state.discovered_clues).toEqual([expect.objectContaining({ id: "cookies_gone", text: "The cookies vanished from the kitchen at noon.", kind: "evidence" })]);
     expect(data.state.locations).toContainEqual({
       id: "loc-kitchen",
       name: expect.any(String),

@@ -13,8 +13,8 @@
  * clues, and reaching them can need clues it does not name, so the play is
  * folded on a copy of the case that changes only how clues are reached: every
  * statement is asked for, every tell seen on a subject, every hidden spot
- * visible and every clue not held out of a search's reach. One search per
- * spot and one asked line per person then hold exactly those clues. Nothing
+ * visible and held evidence given in the synthetic opening. One asked line per person
+ * then holds exactly those clues. Nothing
  * the accusation judge reads changes; `foldedCase` checks that.
  */
 
@@ -95,7 +95,8 @@ function foldedCase(graph: ClueGraphCase, held: ReadonlySet<string>): ClueGraphC
   for (const [id, clue] of Object.entries(folded.clues)) {
     if (clue.kind === "statement") clue.reached = { by: "asked" };
     else if (clue.kind === "tell") clue.reached = { by: "seen", subject: clue.fact };
-    else if (!held.has(id)) clue.reached = { by: "opening" };
+    else if (held.has(id)) clue.reached = { by: "opening" };
+    else delete clue.reached;
   }
   for (const location of Object.values(folded.locations)) for (const spot of location.spots) delete spot.revealed_by;
   const reads = (each: ClueGraphCase) => JSON.stringify(judgeContext(each, []).case);
@@ -103,27 +104,18 @@ function foldedCase(graph: ClueGraphCase, held: ReadonlySet<string>): ClueGraphC
   return folded;
 }
 
-/** The events that hold `held` on the folded case: a move and a search per spot, then a move, a talk and one line per person. */
+/** Moves, greetings and lines adding held statements and tells to the synthetic opening. */
 function eventsHolding(folded: ClueGraphCase, held: readonly string[]): ClueGraphEvent[] {
-  const spots = new Map<string, Set<string | undefined>>();
   const told = new Map<string, { asked: string[]; seen: string[] }>();
   for (const id of held) {
     const clue = folded.clues[id];
-    if (clue.kind === "evidence") {
-      const at = spots.get(clue.source.location) ?? new Set();
-      spots.set(clue.source.location, at.add(clue.source.spot));
-      continue;
-    }
+    if (clue.kind === "evidence") continue; // Held by the synthetic opening.
     const lines = told.get(clue.source.character) ?? { asked: [], seen: [] };
     (clue.kind === "statement" ? lines.asked : lines.seen).push(id);
     told.set(clue.source.character, lines);
   }
   const takesBack = (id: string) => Number((folded.clues[id] as { takes_back?: string[] }).takes_back !== undefined);
   const events: ClueGraphEvent[] = [];
-  for (const [location, at] of spots) {
-    events.push({ type: "move", location });
-    for (const spot of at) events.push(spot === undefined ? { type: "search" } : { type: "search", spot });
-  }
   for (const [character, { asked, seen }] of told) {
     events.push(
       { type: "move", location: folded.characters[character].location },
@@ -204,8 +196,7 @@ interface Checked {
 async function check(input: ConfirmInput, route: ReturnType<typeof judgeRoutes>[number], clue: string): Promise<Checked> {
   const asked = (ruling: Ruling | null, hole: string | null) => ({ route: route.route, clue, ruling, hole });
   if (!route.clues.includes(clue)) return { check: asked(null, `route ${route.route} does not name it`), call: null, error: null };
-  // The game never holds a clue given in the opening: the judge reads it in the case.
-  const held = route.clues.filter((id) => id !== clue && input.graph.clues[id].reached?.by !== "opening");
+  const held = route.clues.filter((id) => id !== clue);
   if (held.length === 0) {
     return { check: asked("not_proven", "nothing held is left to cite, and the game never rules proven on none"), call: null, error: null };
   }

@@ -195,6 +195,19 @@ describe("what a subject's turn leaves out", () => {
   });
 });
 
+it("keeps opening clues as priors after dropping the trace opening", () => {
+  const turns = reconstructTrace(makeRawTrace()).turns;
+  const opening = { ...turns[0], sequence: 0, role_name: null, revealed_clue_ids: ["opening-clue"] };
+  const subject = projectTraceSubject([opening, ...turns]);
+  expect(subject.turns[0].prior_revealed_clue_ids).toContain("opening-clue");
+  expect(subject.turns.some((turn) => turn.sequence === 0)).toBe(false);
+});
+
+it("seeds a replayed interaction with its case's opening clues even without a start fixture", () => {
+  const subject = projectInteractionSubject(makeInteraction(), { initialClues: ["opening-clue"] });
+  expect(subject.turns.at(-1)?.prior_revealed_clue_ids).toContain("opening-clue");
+});
+
 describe("projectTraceSubject", () => {
   it("judges every turn and drops turns with no game-master role", () => {
     const subject = projectTraceSubject(reconstructTrace(makeRawTrace()).turns);

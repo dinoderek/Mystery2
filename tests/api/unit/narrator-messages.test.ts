@@ -59,7 +59,7 @@ describe("captured live and replay messages", () => {
           const request = await buildOneLinerRequest({ role, blueprints: [blueprint as unknown as ClueGraphWorld], reading_age: 8 });
           messages = buildRoleMessages(request);
           expect(messages.system).toBe('You are a strict JSON API for role "one_liner". Output JSON only.');
-          expect(request.context.one_liner_context.cases[0].fact).toBe(graphCase.opening.facts[0]);
+          expect(request.context.one_liner_context.cases[0].facts).toEqual(graphCase.opening.facts);
           for (const provider of providers) await provider.generateRoleOutput({ ...request, parse: (value) => value });
           expect(requests.at(-1)?.response_format).toEqual({ type: "json_object" });
         } else if (role === "intro" || role === "ambience") {

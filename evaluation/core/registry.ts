@@ -119,6 +119,8 @@ export interface JudgeEntry {
    * version's hash covers it and `evaluation/core/judge-prompt-shared.ts`.
    */
   gameSubject?: "system_prompt";
+  /** Opening knowledge in trace/replay priors; versions cover the projection code. */
+  openingPriors?: true;
 }
 
 export type RegistryEntry = CheckEntry | JudgeEntry;
@@ -145,6 +147,7 @@ function gameMasterJudge(id: string): JudgeEntry {
     verdict: "major_findings",
     turnCase: "system_prompt",
     gameSubject: "system_prompt",
+    openingPriors: true,
   };
 }
 

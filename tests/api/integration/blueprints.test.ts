@@ -50,10 +50,9 @@ describe("blueprints-list endpoint", () => {
     expect(age.status).toBe(200);
 
     const listed = await list("?one_liners=true");
-    // The case's own line is its first opening fact, which the mock also words,
-    // so only the prefix tells them apart here; that each line is told from the
-    // first fact, at the profile's age, is `unit/blueprints-list.test.ts`.
-    const authored = readMockCase().clue_graph.opening.facts[0];
+    // The mock words the whole opening to frame the mystery,
+    // at the profile’s age (`unit/blueprints-list.test.ts`).
+    const authored = readMockCase().clue_graph.opening.facts.join(" ");
 
     expect(listed.find((b) => b.id === MOCK_BLUEPRINT_ID)?.one_liner).toBe(`[Mock] ${authored}`);
     for (const entry of listed) {

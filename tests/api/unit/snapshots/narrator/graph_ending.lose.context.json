@@ -37,6 +37,20 @@
     ],
     "held": [
       {
+        "id": "opening_window_broken",
+        "kind": "evidence",
+        "text": "A greenhouse window is broken.",
+        "from": "The Greenhouse",
+        "taken_back": false
+      },
+      {
+        "id": "opening_key_missing",
+        "kind": "evidence",
+        "text": "The greenhouse key has been missing for days.",
+        "from": "The Greenhouse",
+        "taken_back": false
+      },
+      {
         "id": "thorne_alibi",
         "kind": "statement",
         "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven.",

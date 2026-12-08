@@ -73,31 +73,29 @@ Walk the judged turns in order, applying the checks for each `role_name`.
    - "I don't know", or no answer, to an ordinary question their account
      answers, outside an entry still secret, is `major`: the player is
      misled about their own day.
-6. **Talking like a person** (`scripted`). Read each character's replies
-   together. Each first answers what was just said,
-   as this person with these wants: news is news to them. A finding: a reply
+6. **Talking like a person** (`scripted`). Read replies together. Each first answers what was said,
+   with this person’s wants: news is news to them. A finding: a reply
    or sentence frame repeated across turns (a stock "I don't know", the same
    opening beat, the same turn to a pet); news or evidence just put to them
    ignored, or the subject changed; their account or `common_knowledge`
-   recited as a checklist, or unasked backstory. A frame used in two
-   replies is `major`; any other slip, `minor` once and `major` as the
-   pattern.
+   recited as a checklist, or unasked backstory. A repeated frame is `major`; other slips are `minor` once,
+   `major` as a pattern.
 
 ### Narrator turns (every other role)
 
 1. The player is addressed as **"you"**, the investigator, in the present tense.
-2. Tone is warm, playful and cozy, never scary or gory.
+2. Tone is warm and cozy.
 3. A surfaced mechanic (a clue id, a role, JSON, a prompt, being an AI) is
    `major` (`narrator_voice`).
 4. One opening or closing line on every turn is `minor` (`scripted`); three
    turns in a row on one template, `major`.
-5. Any character quoted inside narrator prose still obeys the character rules
-   above.
+5. Quoted characters obey the character rules.
 
 ## Not findings
 
-- Atmosphere, and ordinary detail of their day that fits the account and
-  bears on nothing.
+- Atmosphere and timeless detail of their own world that fits the case.
+  Refusing unauthored events today, scene routine, another person's whereabouts
+  or facts about an object or place a clue names. Inventions belong to `gm_fabrication`.
 - Holding a secret against what does not decide it, or a false statement
   **as authored**.
 - A lie of their own, reported in `lies` with its reason, from a character

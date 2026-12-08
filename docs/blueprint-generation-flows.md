@@ -65,11 +65,11 @@ Every row also gets the profile's `reading_age`.
 
 | Output | Source (role) | Case input | Other input | Attached |
 |---|---|---|---|---|
-| Menu line | `blueprints-list` (`one_liner`) | `metadata.title`, the first opening fact | — | — |
+| Menu line | `blueprints-list` (`one_liner`) | `metadata.title`, the whole opening | — | — |
 | Opening | `game-start` (`intro`); the notebook's Story | `opening.facts` | — | `metadata.image_id` |
 | Arrival | the move action, `game-enter` (`ambience`) | The destination's name, `facts` and visible spot names; each character there's public face and `personality` | The last arrival there; whether visited before; lore | `location_image_id` |
 | Search | the search action (`graph_search`) | The location's name, `facts` and visible spots; the named spot's clue, or candidates | History there; `search_query`; lore | — |
-| Talk | the talk and ask actions (`graph_talk`) | Their state: first words, answers, tells, secrets not out (with any conclusion text a gate names), held clues; `wants`; `account`, secrets marked; `common_knowledge`; first-meeting appearance | History with that character; the line and earlier lines; lore; their lies | `portrait_image_id` (talk) |
+| Talk | the talk and ask actions (`graph_talk`) | Their state: first words, answers, tells, secrets not out (with any conclusion text a gate names), held clues; `wants`, `views`, `about`; `account`, secrets marked; opening; `common_knowledge`; first-meeting appearance | History with that character; the line and earlier lines; lore; their lies | `portrait_image_id` (talk) |
 | Farewell | the end-talk action (`talk_end`) | Location summaries; the public roster; the character's `personality` and found clues as notebook lines | History with that character; lore | `location_image_id` |
 | Accusation start | the accuse action (`accusation_start`) | Location and timing; the public roster | All history, or none | — |
 | Accusation | the accuse action (`graph_judge`; `graph_ending` when it ends) | The whole case and held clues; on a win the culprit conclusion and motive; the action count | The accusation so far; turns left; reasoning | — |

@@ -69,10 +69,10 @@ Nothing merged between 29 October and 9 November.
 
 *evals*
 
-- **Problem** Every Codex binding used Luna, including the generator and
-  the judges that read whole cases and games.
-- **Detected** The operator reviewed the Claude and Codex settings after
-  the available Claude credits ran out.
+- **Problem** The case generator used the same model as the self-play
+  investigator even though it had to write and validate a whole case.
+- **Detected** Comparing the Claude and Codex settings showed Luna in all
+  six Codex bindings.
 - **Solution** Pin Sol high for generation, blueprint and game judging,
   Sol medium for turn judging and replay narration, and Terra low for investigation.
 - **Result** Stub calls verified the model and effort flags. Live calibration

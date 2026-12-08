@@ -75,7 +75,7 @@ describe("the story principles", () => {
 
 describe("the generator prompt", () => {
   it("carries the purpose, every principle and every question, word for word", async () => {
-    const { systemPrompt } = await buildClueGraphGenerationChatInput({ brief: "A missing cake at a village fete.", size: "small" });
+    const { systemPrompt } = await buildClueGraphGenerationChatInput({ brief: "A missing cake at a village fete.", size: "small", difficulty: "easy" });
     const prompt = flat(systemPrompt);
     for (const principle of principles()) expect(prompt, principle.id).toContain(flat(principle.text));
     for (const question of allQuestions()) expect(prompt, `question ${question.number}`).toContain(flat(questionLine(question)));

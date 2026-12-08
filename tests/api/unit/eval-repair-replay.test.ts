@@ -17,7 +17,7 @@ import { floors, sizedCase } from "./fixtures/clue-graph-sized.ts";
 const blueprint = sizedCase(floors("small"), "small");
 const hiddenTruth = projectHiddenTruth(blueprint);
 const coreTruth = { ...hiddenTruth, truth: { ...hiddenTruth.truth, timeline: hiddenTruth.truth.timeline.slice(0, 1) } };
-const brief = { brief: "A missing cake at the village fete.", size: "small", coreTruth, hiddenTruth };
+const brief = { brief: "A missing cake at the village fete.", size: "small", difficulty: "easy", coreTruth, hiddenTruth };
 const characters = {
   characters: [{ id: "culprit", personality: "Cheerful.", want: "Enjoy tea.", fear: "Being blamed.",
     truthful_account: ["At the fete."], secret_or_misunderstanding: "None.", lie_and_retraction: [] }],
@@ -143,7 +143,7 @@ function config(mode: string, owner: string, generation = false) {
 }
 
 async function generate(strategy: string, mode: string, owner: string, flags: string[]) {
-  const file = write(path.join(scratch, "input.brief.json"), { brief: brief.brief, size: brief.size, coreTruth });
+  const file = write(path.join(scratch, "input.brief.json"), { brief: brief.brief, size: brief.size, difficulty: brief.difficulty, coreTruth });
   const outputRoot = path.join(scratch, "generated");
   const library = path.join(scratch, "library");
   const code = await main(["generate", file, "--strategy", strategy, "--config", config(mode, owner, true),

@@ -31,7 +31,7 @@ const SETUP = path.join(REPO_ROOT, "evaluation/generator-harness/setup-workspace
 const good = sizedCase(floors("small"), "small");
 /** The same case one gated clue short of its size. */
 const thin = sizedCase({ ...floors("small"), gated_clues: 2 }, "small");
-const brief = { brief: "A missing cake at a village fete.", size: "small" };
+const brief = { brief: "A missing cake at a village fete.", size: "small", difficulty: "easy" };
 
 let dir = "";
 let out: string[] = [];
@@ -188,6 +188,16 @@ describe("generate, clue graph", () => {
         expect.stringMatching(/^metadata\.size: the brief's size is "small", the case has "medium"/),
       ]),
     );
+  });
+
+  it("does not install a valid case that misses its brief's difficulty", async () => {
+    write("brief.json", { ...brief, difficulty: "medium" });
+    const root = path.join(dir, "root");
+    expect(await generate(["--config", stubConfig([good]), "--repair", "0", "--install"], { MYSTERY_CONFIG_ROOT: root })).toBe(2);
+    expect((await onlyResult()).result.verdicts[0].details).toEqual({ issues: [
+      'metadata.difficulty: the brief\'s difficulty is "medium", the case has "easy"',
+    ] });
+    expect(fs.existsSync(installed(root))).toBe(false);
   });
 
   it("quotes a judge's finding the same way, and after the last round keeps the case and installs nothing", async () => {
@@ -447,6 +457,18 @@ describe("the brief and the generated case carry no reading age", () => {
 });
 
 describe("the clue-graph generator prompt", () => {
+  it("builds from the brief and truth through clues and argument before withholding, opening, people and pictures", async () => {
+    const { systemPrompt, userMessageContent } = await buildClueGraphGenerationChatInput(brief as never);
+    const method = systemPrompt.split("## The order of work")[1].split("## How to check")[0];
+    expect([...method.matchAll(/^\d\. \*\*(.+?)\*\*/gm)].map((match) => match[1])).toEqual([
+      "The brief.", "The truth.", "Traces into clues.", "The argument.",
+      "Holding back.", "The opening.", "The people.", "Check, then the pictures.",
+    ]);
+    const message = JSON.parse(userMessageContent);
+    expect(message.story_brief.difficulty).toBe(brief.difficulty);
+    expect(message.instructions).toContain("metadata.difficulty to difficulty");
+  });
+
   it("is at most 2,000 words and carries no reading-age guidance, only the solver's age as direction", async () => {
     const { systemPrompt } = await buildClueGraphGenerationChatInput(brief as never);
     expect(countWords(systemPrompt)).toBeLessThanOrEqual(2000);

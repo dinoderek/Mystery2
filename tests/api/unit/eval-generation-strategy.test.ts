@@ -13,7 +13,7 @@ import { floors, sizedCase } from "./fixtures/clue-graph-sized.ts";
 
 const good = sizedCase(floors("small"), "small");
 const seed = projectHiddenTruth(good);
-const brief = { brief: "A missing cake at a village fete.", size: "small" as const };
+const brief = { brief: "A missing cake at a village fete.", size: "small" as const, difficulty: "easy" as const };
 let scratch = "";
 let output: string[] = [];
 

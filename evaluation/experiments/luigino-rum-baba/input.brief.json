@@ -1,6 +1,7 @@
 {
   "brief": "A short domestic mystery: a rum baba disappears from Nonna's fridge and someone has been sick in a corner of her living room. Nonna blames the dog. The human detective must find out what happened. Creatively expand the core with one to three additional characters, plausible innocent secrets, indirect observations, traces and secondary events. Each added character must contribute to the mystery, not merely fill a quota. Do not introduce any other direct eyewitness to the taking, eating or sickness. The dog is the sole direct witness and communicates through ordinary dog behaviour, never speech or human-like testimony. Luigino is now well. Write the complete case and all authoring artifacts in British English. Keep the story short, fair and suitable for children. Keep the name Luigino and the dessert rum baba. Preserve the core facts and develop the expanded timeline before designing evidence. Aim for at least two meaningful investigative routes, including one without a confession.",
   "size": "small",
+  "difficulty": "easy",
   "titleHint": "Luigino and the Missing Rum Baba",
   "sizeOverrides": {
     "locations": {

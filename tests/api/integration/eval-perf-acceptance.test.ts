@@ -40,6 +40,7 @@ import { createPlayCommand } from "../../../evaluation/playtest/play.ts";
 import { createJudgeTurnCommand } from "../../../evaluation/runtime/judge-turn.ts";
 import type { StartServer, ThrowawayServer } from "../../../evaluation/runtime/lib/replay-server.ts";
 import { openDatabase } from "../../../packages/game-engine/src/db/client.ts";
+import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import { startTestServer } from "../../../scripts/lib/test-server.mjs";
 import { floors, sizedCase } from "../unit/fixtures/clue-graph-sized.ts";
 
@@ -104,6 +105,14 @@ function writeGenerator(): string {
     const overrides: Record<string, { min: number }> = brief.sizeOverrides ?? {};
     const shape = { ...floors(brief.size), ...Object.fromEntries(Object.entries(overrides).map(([name, range]) => [name, range.min])) };
     const made = sizedCase(shape, brief.size);
+    // The large fixture has a second route that bypasses the caught alibi.
+    // Its medium brief now requires catching that lie on both routes.
+    if (brief.difficulty === "medium" && made.metadata.difficulty === "easy") {
+      for (const spot of made.locations.place_0.spots)
+        if (spot.name.startsWith("the spot for route_")) spot.revealed_by = "alibi_retracted";
+      made.metadata.difficulty = "medium";
+    }
+    validateClueGraph(made);
     const metadata = { ...made.metadata, title: brief.titleHint, ...(brief.sizeOverrides ? { size_overrides: brief.sizeOverrides } : {}) };
     cases[brief.titleHint] = { ...made, metadata };
   }

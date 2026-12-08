@@ -2,15 +2,16 @@
 
 Case format: [clue graph](clue-graph.md); narrator context:
 `docs/ai-runtime.md`.
-“Input” goes to the model; “attached” pairs with its output; sessions
-store ids.
 
 ## Generating a clue-graph case
 
 `./dev generate` writes `clue-graph/5` cases from a
-brief (`packages/blueprint-generator/src/clue-graph-brief.ts`). The default is one
+brief requiring story, size and difficulty
+(`packages/blueprint-generator/src/clue-graph-brief.ts`). The default is one
 author; `--strategy multi-agent` and `--strategy multi-agent-sequential`
 use cooperating authors and targeted repair by default.
+`difficulty` is copied to metadata and checked against the measured band;
+size and difficulty are independent.
 [Generation and repair runbook](../evaluation/generate/README.md).
 Prompt: `packages/blueprint-generator/src/clue-graph-prompt.md`; workspace:
 `evaluation/generator-harness/template/README.md`. `--repair <n>` runs

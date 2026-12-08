@@ -6,6 +6,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 | Dates | Topic | Threads |
 |---|---|---|
 | 8 Dec | [People beyond their clues](#people-beyond-their-clues) | narrator, judges, evals |
+| 8 Dec | [Eight steps from the brief to a case](#eight-steps-from-the-brief-to-a-case) | blueprints, evals |
 | 7-8 Dec | [One set of story principles, and a judge of what is free](#one-set-of-story-principles-and-a-judge-of-what-is-free) | blueprints, judges, evals |
 | 7 Dec | [No turn budget, and the case format stated once](#no-turn-budget-and-the-case-format-stated-once) | blueprints, judges, evals |
 | 6 Dec | [Targeted repair replay](#targeted-repair-replay) | evals |
@@ -74,6 +75,18 @@ Nothing merged between 29 October and 9 November.
   play and the notebook; align narration judges with timeless invention.
 - **Result:** All 26 character probes passed; blind guesses hit 14 of 15.
   Still open: repair and recheck free-surface skew.
+
+### Eight steps from the brief to a case
+
+*blueprints, evals*
+
+- **Problem:** The generator designed conclusions before traces; the clock brief
+  claimed the missing key prevented the noon strike.
+- **Detected:** The operator's prompt review, then a capped regeneration run.
+- **Solution:** Eight steps, shared truth wording and exact self-check questions;
+  briefs require difficulty, checked independently of size.
+- **Result:** Two generations, 12 judge calls: 5/6 on the final candidate.
+  At the cap the existing clock stays; regeneration remains open.
 
 ### One set of story principles, and a judge of what is free
 

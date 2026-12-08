@@ -19,6 +19,7 @@ import {
   RouteDesignSchema,
   storyAgentSchema,
 } from "../../../packages/blueprint-generator/src/story-agent-contracts.ts";
+import { timelineFact } from "../../../packages/shared/src/clue-graph-schema.ts";
 import { sizeBounds } from "../../../packages/shared/src/clue-graph-sizes.ts";
 import { floors, sizedCase } from "./fixtures/clue-graph-sized.ts";
 
@@ -427,7 +428,7 @@ describe("cooperating story writers", () => {
 
   it("hands a validated trace ledger and character plan to the sequential route designer", async () => {
     const sequentialPlan = { ...characterPlan, trace_ledger: [{
-      event_ref: truth.truth.timeline[0], observation: "A trace", source: "A witness",
+      event_ref: timelineFact(truth.truth.timeline[0]), observation: "A trace", source: "A witness",
       proves: "An observation", does_not_prove: "Identity", alternative_explanations: [],
     }] };
     await generate({ "character-dramaturg": sequentialPlan }, true, true);

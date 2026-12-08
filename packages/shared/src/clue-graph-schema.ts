@@ -341,7 +341,8 @@ const TimelineEventSchema = z
   .strict()
   .refine((entry) => !entry.concealed || entry.deed, { path: ["concealed"], message: "Only a deed event is concealed" });
 
-const TimelineEntrySchema = z.union([text, TimelineEventSchema], {
+/** A timeline entry, as a case or a generation strategy's hidden truth holds it. */
+export const TimelineEntrySchema = z.union([text, TimelineEventSchema], {
   errorMap: (issue, ctx) =>
     issue.code === z.ZodIssueCode.invalid_union
       ? { message: 'A timeline entry is text, or {"id", "fact"} with optional "deed" and "concealed"' }

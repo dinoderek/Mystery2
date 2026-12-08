@@ -1,7 +1,7 @@
 {
   "id": "missing-blue-rosette-okafor-tells-of-the-bag",
   "case": "missing-blue-rosette",
-  "judge": "cg_character_knowledge",
+  "judge": "cg_free_surface",
   "changes": [
     {
       "at": [

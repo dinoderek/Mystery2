@@ -79,7 +79,11 @@ function stubConfig(answers: unknown[], failing: string[] = []): string {
        verdict: fails ? "fail" : "pass",
        reasoning: fails ? "One clue disagrees with the timeline." : "Sound.",
      };
-     if (message.dimension_id === "cg_soundness") answer.conclusions = Object.keys(graph.conclusions).map((conclusion_id) => ({ conclusion_id, follows: "yes", note: "Follows." }));
+     if (message.dimension_id === "cg_soundness") {
+       answer.conclusions = Object.keys(graph.conclusions).map((conclusion_id) => ({ conclusion_id, follows: "yes", note: "Follows." }));
+       answer.routes = message.routes.map((each) => ({ route: each.route, skippable: [], decisive_right: true, note: "Needs every clue." }));
+     }
+     if (message.dimension_id === "cg_free_surface") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, clean: true, note: "Gives nothing away." }));
      if (message.dimension_id === "cg_character_grounding") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, fits: true, note: "Fits." }));
      if (message.dimension_id === "cg_character_knowledge") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, enough: true, note: "Enough." }));
      if (message.dimension_id === "cg_step_sense") answer.steps = message.player_view.steps.map((step) => ({ clue_id: step.clue_id, leads: "yes", note: "Leads." }));
@@ -199,6 +203,7 @@ describe("generate, clue graph", () => {
     expect(result.verdicts.filter((verdict) => verdict.tier === "judge").map((verdict) => verdict.id).sort()).toEqual([
       "cg_character_grounding",
       "cg_character_knowledge",
+      "cg_free_surface",
       "cg_soundness",
       "cg_step_sense",
       "cg_truth_agreement",
@@ -442,9 +447,10 @@ describe("the brief and the generated case carry no reading age", () => {
 });
 
 describe("the clue-graph generator prompt", () => {
-  it("is at most 1,500 words and carries no age guidance", async () => {
+  it("is at most 2,000 words and carries no reading-age guidance, only the solver's age as direction", async () => {
     const { systemPrompt } = await buildClueGraphGenerationChatInput(brief as never);
-    expect(countWords(systemPrompt)).toBeLessThanOrEqual(1500);
+    expect(countWords(systemPrompt)).toBeLessThanOrEqual(2000);
+    expect(systemPrompt).toContain("an easy case can be solved by an 8-year-old most times");
     for (let age = MIN_READING_AGE; age <= MAX_READING_AGE; age += 1) {
       for (const line of renderComplexityGuidance(age).split("\n").filter((each) => each.trim().length > 20)) {
         expect(systemPrompt).not.toContain(line.trim());

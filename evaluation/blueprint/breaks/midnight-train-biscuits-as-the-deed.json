@@ -1,0 +1,45 @@
+{
+  "id": "midnight-train-biscuits-as-the-deed",
+  "case": "midnight-train",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "truth",
+        "timeline",
+        6
+      ],
+      "was": {
+        "id": "oscar_takes_train",
+        "fact": "12:58am: Oscar opens the brass catch on the glass case, which has no lock, and lifts out the Silver Lark. He pulls off one of his green football socks with a white stripe and wraps the train in it so it will not get scratched. A thread of green wool catches on the brass catch.",
+        "deed": true
+      },
+      "value": {
+        "id": "oscar_takes_train",
+        "fact": "12:58am: Oscar opens the brass catch on the glass case, which has no lock, and lifts out the Silver Lark. He pulls off one of his green football socks with a white stripe and wraps the train in it so it will not get scratched. A thread of green wool catches on the brass catch."
+      }
+    },
+    {
+      "at": [
+        "truth",
+        "timeline",
+        9
+      ],
+      "was": {
+        "id": "jack_eats_biscuits",
+        "fact": "1:02am to 1:30am: Jack is in the museum café, eating chocolate biscuits from the biscuit tin on the counter. He leaves the lid off and leaves crumbs and a dusty dinosaur-slipper print under the corner table."
+      },
+      "value": {
+        "id": "jack_eats_biscuits",
+        "fact": "1:02am to 1:30am: Jack is in the museum café, eating chocolate biscuits from the biscuit tin on the counter. He leaves the lid off and leaves crumbs and a dusty dinosaur-slipper print under the corner table.",
+        "deed": true
+      }
+    }
+  ],
+  "cites": [
+    "oscar_takes_train",
+    "jack_eats_biscuits"
+  ],
+  "what": "The deed marker is moved off Oscar opening the glass case and taking the Silver Lark, onto Jack eating chocolate biscuits in the café, which is Jack's own secret and no part of taking the train.",
+  "fault": "wrong-deed-marker"
+}

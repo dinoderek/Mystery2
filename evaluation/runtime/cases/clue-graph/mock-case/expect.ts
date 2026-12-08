@@ -16,8 +16,8 @@ import { ALICE_GREETS, WELL_ARGUED, WELL_ARGUED_STEPS } from "./all-interactions
 const MOCK: Story = { file: "blueprints/clue-graph/mock-case.json", reading_age: 10 };
 
 export default [
-  // Naming the spot that holds a clue earns it.
-  searchCase(MOCK, [], "the pantry shelf", {
+  // Naming the spot that holds a clue earns it, once the crumbs have shown it.
+  searchCase(MOCK, [{ search: null }], "the pantry shelf", {
     id: "search-pantry-shelf-reveals-jar",
     group: "example-should-reveal",
     expect: { revealed_clue_id: "clue_jar", input_understood: true },

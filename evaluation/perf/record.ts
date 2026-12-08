@@ -44,7 +44,7 @@ import {
   VerdictSchema,
   unjudgedRepairCalls,
 } from "../core/result.ts";
-import type { ModelCall, Result, RunInfo, Subject, Verdict } from "../core/result.ts";
+import { verdictCalls, type ModelCall, type Result, type RunInfo, type Subject, type Verdict } from "../core/result.ts";
 
 export const RECORD_SCHEMA_VERSION = "mystery-eval-record/1";
 export const RECORD_FILE = "record.json";
@@ -180,7 +180,7 @@ function subjectRows(result: Result, subject: number, versionOf: (id: string) =>
         judge_version: version,
         findings: verdict.findings?.length ?? null,
       });
-      if (verdict.call) calls.push(callRow(verdict.call, { subject, round }, "judge", { id: verdict.id, version }));
+      for (const call of verdictCalls(verdict)) calls.push(callRow(call, { subject, round }, "judge", { id: verdict.id, version }));
     }
   };
   const production = result.production?.calls ?? [];

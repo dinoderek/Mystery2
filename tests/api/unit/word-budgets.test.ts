@@ -14,6 +14,7 @@ import {
   parseRegistry,
   suggestBudget,
 } from "../../../scripts/lib/word-budgets.mjs";
+import { assemblePrompt } from "../../../packages/shared/src/prompt-assembly.ts";
 
 /**
  * The word budget check is only worth having if its verdict is trustworthy: a
@@ -152,10 +153,12 @@ describe("a prompt with shared fragments", () => {
   it("counts with its fragments put in, as it is sent", () => {
     const docs = new Map(listMarkdownDocs(REPO_ROOT).map((doc: { path: string; words: number }) => [doc.path, doc.words] as const));
     const read = (file: string) => fs.readFileSync(path.join(REPO_ROOT, file), "utf8");
-    const source = countWords(read("packages/blueprint-generator/src/clue-graph-prompt.md"));
-    const fragment = countWords(read("packages/shared/prompts/case-format.md"));
-    // The marker line, two words, gives way to the fragment.
-    expect(docs.get("packages/blueprint-generator/src/clue-graph-prompt.md")).toBe(source - 2 + fragment);
+    const source = read("packages/blueprint-generator/src/clue-graph-prompt.md");
+    const markers = source.split("\n").filter((line) => /^\{\{[a-z]+: [a-z0-9_-]+\}\}$/.test(line));
+    expect(markers).toContain("{{fragment: case-format}}");
+    // Each marker line, two words, gives way to what it names.
+    const put = markers.reduce((words, marker) => words - 2 + countWords(assemblePrompt(marker)), 0);
+    expect(docs.get("packages/blueprint-generator/src/clue-graph-prompt.md")).toBe(countWords(source) + put);
   });
 });
 

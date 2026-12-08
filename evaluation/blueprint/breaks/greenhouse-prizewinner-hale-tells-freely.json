@@ -1,7 +1,7 @@
 {
   "id": "greenhouse-prizewinner-hale-tells-freely",
   "case": "greenhouse-prizewinner",
-  "judge": "cg_character_knowledge",
+  "judge": "cg_free_surface",
   "changes": [
     {
       "at": [

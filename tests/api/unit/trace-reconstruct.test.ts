@@ -232,8 +232,8 @@ describe("reconstructTrace, for a spot revealed by a clue found elsewhere", () =
   });
 
   it("hides it before then", () => {
+    // The pantry shelf stays hidden too: nothing yet found the crumbs that lead to it.
     expect(spotsAfter([{ move: "loc-living-room" }, { talk: "char-bob", narration: "Bob waves." }])).toEqual([
-      "the pantry shelf",
       "under the kitchen sink",
     ]);
   });

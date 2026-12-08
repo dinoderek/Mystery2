@@ -182,6 +182,8 @@ export const VerdictSchema = z
     reason: z.string().optional(),
     /** A judge's model call; absent for code checks and for a judge that never ran. */
     call: ModelCallSchema.optional(),
+    /** The further calls a judge's verdict rests on: `cg_soundness`'s confirmations by the game's accusation judge. */
+    calls: z.array(ModelCallSchema).optional(),
     /** A judge's answer as the model gave it. */
     answer: z.unknown().optional(),
     /**
@@ -193,6 +195,11 @@ export const VerdictSchema = z
   })
   .strict();
 export type Verdict = z.infer<typeof VerdictSchema>;
+
+/** Every model call a verdict was reached by: its judge's, then the further ones. */
+export function verdictCalls(verdict: Pick<Verdict, "call" | "calls">): ModelCall[] {
+  return [...(verdict.call ? [verdict.call] : []), ...(verdict.calls ?? [])];
+}
 
 const CountsSchema = z
   .object({ pass: z.number().int(), fail: z.number().int(), error: z.number().int(), skipped: z.number().int() })

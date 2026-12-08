@@ -69,12 +69,12 @@ describe("routes available to the human detective", () => {
     const { metrics, validation_issues } = measureHumanRoutes(greenhouse());
     expect(validation_issues).toEqual([]);
     expect(metrics).toMatchObject({
-      feasible_routes: 3, no_confession_routes: 2, cheapest_turns: 5,
-      cheapest_no_confession_turns: 5,
+      feasible_routes: 3, no_confession_routes: 2, cheapest_turns: 6,
+      cheapest_no_confession_turns: 6,
       common_no_confession_leaves: ["clue_dobbs_crash_time", "clue_thorne_mia_cake"],
       enumeration_at_limit: false,
     });
-    expect(metrics?.routes.map(({ clues, turns }) => [clues.length, turns])).toEqual([[1, 8], [3, 5], [6, 8]]);
+    expect(metrics?.routes.map(({ clues, turns }) => [clues.length, turns])).toEqual([[1, 8], [4, 6], [6, 8]]);
   });
 
   it("counts a confession needed to reveal a hidden spot even when it is absent from the conclusion leaves", () => {

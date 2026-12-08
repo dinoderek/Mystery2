@@ -1,7 +1,7 @@
 {
   "id": "the-stopped-clock-bramble-tells-the-brick",
   "case": "the-stopped-clock",
-  "judge": "cg_character_knowledge",
+  "judge": "cg_free_surface",
   "changes": [
     {
       "at": [

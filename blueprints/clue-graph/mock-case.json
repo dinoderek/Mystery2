@@ -3,7 +3,8 @@
   "metadata": {
     "id": "mock-case",
     "title": "Mock Case",
-    "image_id": "mock-case.blueprint.png"
+    "image_id": "mock-case.blueprint.png",
+    "difficulty": "easy"
   },
   "opening": {
     "location": "loc-kitchen",
@@ -15,10 +16,10 @@
   },
   "truth": {
     "timeline": [
-      "11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf.",
-      "11:30: Bob starts a board game against himself in the living room and writes down every move.",
-      "Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar.",
-      "Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway."
+      { "id": "alice_bakes", "fact": "11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf." },
+      { "id": "bob_plays", "fact": "11:30: Bob starts a board game against himself in the living room and writes down every move." },
+      { "id": "alice_eats", "fact": "Noon: Alice eats every cookie in the pantry and leaves floury fingerprints on the empty jar.", "deed": true },
+      { "id": "alice_hides_apron", "fact": "Just after noon: Alice stuffs her crumby apron into the laundry basket, and Bob sees her through the doorway.", "deed": true }
     ],
     "motive": "Alice was hungry after baking all morning and could not resist the cookies. She blamed Bob because she was embarrassed."
   },
@@ -36,7 +37,7 @@
       ],
       "location_image_id": "mock-case.location-loc-kitchen.png",
       "spots": [
-        { "name": "the pantry shelf" },
+        { "name": "the pantry shelf", "revealed_by": "clue_crumbs" },
         { "name": "under the kitchen sink" },
         { "name": "the laundry basket", "revealed_by": "bob_saw_apron" }
       ]
@@ -71,6 +72,8 @@
         "want": "For nobody to find out that she ate every cookie.",
         "fear": "Being laughed at if anyone finds her crumby apron."
       },
+      "views": { "char-bob": "Alice thinks Bob is a polite guest, if a bit too quiet." },
+      "about": ["Alice bakes every Saturday and knows her recipes by heart.", "She sings while she cleans up."],
       "appearance": [
         "Alice is a tall girl with flour on her nose.",
         "She wears a striped T-shirt."
@@ -92,6 +95,8 @@
         "want": "To finish his board game in peace and be a good guest.",
         "fear": "Being blamed for something in a house that is not his own."
       },
+      "views": { "char-alice": "Bob thinks Alice is the friendliest host he has ever stayed with." },
+      "about": ["Bob collects board games and knows the rules of dozens of them.", "He is staying until Sunday evening."],
       "appearance": [
         "Bob is a small boy with round glasses.",
         "He wears a green jumper."
@@ -100,25 +105,38 @@
     }
   },
   "clues": {
+    "cookies_gone": {
+      "kind": "evidence",
+      "fact": "The cookies vanished from the kitchen at noon.",
+      "source": { "location": "loc-kitchen" },
+      "reached": { "by": "opening" },
+      "colour": true
+    },
     "clue_crumbs": {
       "kind": "evidence",
       "fact": "A trail of cookie crumbs runs from the pantry to the back of the kitchen, not towards the living room.",
-      "source": { "location": "loc-kitchen" }
+      "source": { "location": "loc-kitchen" },
+      "event": "alice_eats"
     },
     "clue_jar": {
       "kind": "evidence",
       "fact": "The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints.",
-      "source": { "location": "loc-kitchen", "spot": "the pantry shelf" }
+      "source": { "location": "loc-kitchen", "spot": "the pantry shelf" },
+      "event": "alice_eats",
+      "decisive": true
     },
     "clue_apron": {
       "kind": "evidence",
       "fact": "Alice's apron is balled up in the laundry basket, and its pocket is full of cookie crumbs.",
-      "source": { "location": "loc-kitchen", "spot": "the laundry basket" }
+      "source": { "location": "loc-kitchen", "spot": "the laundry basket" },
+      "event": "alice_hides_apron",
+      "decisive": true
     },
     "clue_score_sheet": {
       "kind": "evidence",
       "fact": "The board game's score sheet shows a move written in Bob's handwriting every five minutes from half past eleven to half past twelve.",
-      "source": { "location": "loc-living-room" }
+      "source": { "location": "loc-living-room" },
+      "event": "bob_plays"
     },
     "clue_bookshelf_toy": {
       "kind": "evidence",
@@ -147,6 +165,7 @@
       "source": { "character": "char-alice" },
       "truth": true,
       "reached": { "by": "asked" },
+      "event": "alice_eats",
       "colour": true
     },
     "alice_takes_back": {
@@ -168,7 +187,9 @@
       "reached": {
         "by": "gated",
         "gate": { "after": ["alice_takes_back"], "use": { "any": ["clue_jar", "clue_apron"] } }
-      }
+      },
+      "event": "alice_eats",
+      "decisive": true
     },
     "bob_alibi": {
       "kind": "statement",
@@ -176,6 +197,7 @@
       "source": { "character": "char-bob" },
       "truth": true,
       "reached": { "by": "first_meeting" },
+      "event": "bob_plays",
       "colour": true
     },
     "bob_saw_apron": {
@@ -183,7 +205,8 @@
       "fact": "Bob says that just after noon he saw Alice stuff her apron into the laundry basket in the kitchen.",
       "source": { "character": "char-bob" },
       "truth": true,
-      "reached": { "by": "asked" }
+      "reached": { "by": "asked" },
+      "event": "alice_hides_apron"
     }
   },
   "conclusions": {

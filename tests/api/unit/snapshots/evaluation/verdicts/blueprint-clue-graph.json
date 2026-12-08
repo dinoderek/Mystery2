@@ -16,7 +16,8 @@
         "major_count": 0,
         "minor_count": 1,
         "model_verdict": "pass",
-        "verdict_disagreement": false
+        "verdict_disagreement": false,
+        "skippable_checks": []
       },
       "findings": [
         {
@@ -79,6 +80,19 @@
       "findings": []
     },
     {
+      "id": "cg_free_surface",
+      "tier": "judge",
+      "status": "pass",
+      "details": {
+        "reasoning": "No free surface gives away an earned fact.",
+        "major_count": 0,
+        "minor_count": 0,
+        "model_verdict": "pass",
+        "verdict_disagreement": false
+      },
+      "findings": []
+    },
+    {
       "id": "cg_step_sense",
       "tier": "judge",
       "status": "pass",
@@ -94,7 +108,7 @@
   ],
   "summary": {
     "counts": {
-      "pass": 5,
+      "pass": 6,
       "fail": 1,
       "error": 0,
       "skipped": 0

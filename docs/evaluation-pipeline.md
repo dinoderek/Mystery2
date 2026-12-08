@@ -1,8 +1,8 @@
 # Evaluation
 
-Four harnesses judge the game's AI. They share one core, `evaluation/core/`:
-model runner, config, judge registry, result format and exit-code rule. This
-doc is the map and design; the table names each runbook.
+Four harnesses judge the game's AI, sharing one core, `evaluation/core/`:
+model runner, config, judge registry, result format and exit-code rule. The
+table names each runbook.
 
 | Harness | Subject | Question | Runbook |
 |---|---|---|---|
@@ -31,16 +31,15 @@ Played-game readers skip `no_turn_line` and `age_change` events (`playedEvents`,
 
 The blueprint pipeline catches authoring failures before play and changes
 cheaply: a new judge is files and a registry entry. Every model call is a
-subprocess, with no LLM SDK. Judges run in parallel, and a run that aborts
-still writes its result.
+subprocess, with no LLM SDK. Judges run in parallel; an aborted run still
+writes its result.
 
-- **A narrow judge judges better.** One all-in-one prompt gave worse signal
-  on each question.
+- **A narrow judge judges better** than one all-in-one prompt.
 - **What code can check, code checks.** LLM judgement drifts. The case check
   is `validateClueGraph`; judges keep the qualitative questions.
 
-One judge per dimension buys isolation, targeted retries and, versioned,
-re-running only the changed judge (`evaluation/README.md`).
+One judge per dimension buys isolation, targeted retries and re-running only
+the changed judge (`evaluation/README.md`).
 
 ## Stages
 
@@ -59,22 +58,25 @@ any verdict failed, else `pass`.
 
 A clue-graph case (`docs/clue-graph.md`) is judged with no brief. Its check,
 `clue_graph_valid`, is `validateClueGraph`, and under `./dev generate` also its
-fit to the brief. Its judges, `cg_soundness`, `cg_truth_agreement`,
-`cg_character_grounding`, `cg_character_knowledge` (whether each character's
-account lets them talk about their world, not give clues) and
-`cg_step_sense`, fail on a major finding and are told what the validator checks, so they judge only what
-the facts mean. Step sense also reads the player's view
-(`evaluation/blueprint/player-view.ts`): what can be held when, and what leads
-to each step, for the youngest reader (`MIN_READING_AGE`, 6). A judge is trusted while it catches every known
-fault in its break library (`evaluation/blueprint/breaks/`; `gm_*` judges:
+fit to the brief. The [story principles](../packages/shared/prompts/principles.md)
+give each question one owner, code or a judge; the generator gets them all,
+each judge the purpose and its own. The judges, `cg_free_surface`,
+`cg_truth_agreement`, `cg_character_knowledge`, `cg_character_grounding`,
+`cg_soundness` and `cg_step_sense`, fail on a major finding and are told what
+the validator checks. Soundness also gets the culprit's routes; each clue it
+calls skippable goes to the game's accusation judge without it, and stays
+major only if that rules proven. Step sense reads the player's view
+(`evaluation/blueprint/player-view.ts`): what is held when, and what leads to
+each step. A judge is trusted while it catches every known fault in its break
+library (`evaluation/blueprint/breaks/`; `gm_*` judges:
 `evaluation/judges/breaks/`) and passes the clean controls; a fault found in
 play joins it. `judge breaks --judge-as <id>` scores any judge on its library.
 
 ## Workspaces
 
 Generation and judging each run an agent in a one-shot **workspace**: its
-inputs, reference docs, a validator it must pass, and an output path. The
-workspace records everything the agent saw. The generator's is described in
+inputs, reference docs, a validator it must pass, and an output path, all
+recorded. The generator's is described in
 `evaluation/generator-harness/template/README.md`, the judge's in
 `evaluation/judge-harness/template/README.md`. Their prompts take shared
 fragments as read (`packages/shared/src/prompt-assembly.ts`).

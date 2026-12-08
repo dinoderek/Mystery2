@@ -1,7 +1,7 @@
 {
   "id": "midnight-train-okafor-tells-the-glow",
   "case": "midnight-train",
-  "judge": "cg_character_knowledge",
+  "judge": "cg_free_surface",
   "changes": [
     {
       "at": [

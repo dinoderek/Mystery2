@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 7-8 Dec | [One set of story principles, and a judge of what is free](#one-set-of-story-principles-and-a-judge-of-what-is-free) | blueprints, judges, evals |
 | 7 Dec | [No turn budget, and the case format stated once](#no-turn-budget-and-the-case-format-stated-once) | blueprints, judges, evals |
 | 6 Dec | [Targeted repair replay](#targeted-repair-replay) | evals |
 | 6 Dec | [Creative expansion of mystery seeds](#creative-expansion-of-mystery-seeds) | blueprints, evals |
@@ -58,7 +59,19 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 6-7 Dec
+## 6-8 Dec
+
+### One set of story principles, and a judge of what is free
+
+*blueprints, judges, evals*
+
+- **Problem:** Each prompt held its own idea of a good case, and nothing judged
+  free text: "its heavy clay pots crashed down onto Bertha".
+- **Detected:** The operator's story-principles issue, ruling one owner per question.
+- **Solution:** One principles file in every prompt; a free-surface judge; skippable
+  clues confirmed by the game's judge; cases carry events, decisive facts, views.
+- **Result:** 51 of 54 entries caught in all three samples. Dragon-crown now bands
+  easy; other bands held. Still open: three older cases fail clean controls.
 
 ### No turn budget, and the case format stated once
 
@@ -127,7 +140,9 @@ Nothing merged between 29 October and 9 November.
   against 7 of 15 before the gate rewrites.
 
 [#490](https://github.com/dinoderek/Mystery2/pull/490),
-[#496](https://github.com/dinoderek/Mystery2/pull/496)
+[#496](https://github.com/dinoderek/Mystery2/pull/496),
+[#497](https://github.com/dinoderek/Mystery2/pull/497),
+[#495](https://github.com/dinoderek/Mystery2/issues/495)
 
 ## 3-6 Dec
 

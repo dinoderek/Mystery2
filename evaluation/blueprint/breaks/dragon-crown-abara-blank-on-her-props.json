@@ -1,0 +1,23 @@
+{
+  "id": "dragon-crown-abara-blank-on-her-props",
+  "case": "dragon-crown",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "abara",
+        "account",
+        0,
+        "text"
+      ],
+      "was": "Lunch begins. Mrs. Abara is in the hall getting the props ready for the play.",
+      "value": "Lunch begins. Mrs. Abara is in the hall, but she cannot say what she was doing there."
+    }
+  ],
+  "cites": [
+    "abara"
+  ],
+  "what": "Mrs. Abara cannot say what she was doing in the hall at the start of lunch, though she was getting the props ready for her own play and has nothing to hide.",
+  "fault": "silent-without-reason"
+}

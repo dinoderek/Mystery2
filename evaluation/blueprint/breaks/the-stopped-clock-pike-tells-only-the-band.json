@@ -30,6 +30,5 @@
     "pike"
   ],
   "what": "Every text entry of Mr. Pike's account is about his band: beyond his clues he cannot say what he did at the bandstand this morning, that he could not see the tower door, or that he does not know where the key is.",
-  "fault": "thin-character",
-  "known_miss": "Caught 2 of 3 at three samples on 5 Dec: the miss graded Mr. Pike's two band-only entries a minor gap, with his not seeing the tower door a minor weak_ignorance. With the judges' system prompt stating the bar: caught 1 of 3; the misses graded the same two entries minor."
+  "fault": "thin-character"
 }

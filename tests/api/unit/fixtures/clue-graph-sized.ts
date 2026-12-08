@@ -1,6 +1,10 @@
 // A clue-graph case built to the counts asked of it, for the size checks: at a
 // size's floors by default, and with any one count moved to break it alone.
-// Everyone stands in the first location, so every route is short.
+// Everyone stands in the first location, so every route is short. It carries
+// the fields an authored case must (`clue-graph-challenge.ts`): an opening
+// clue, a decisive fact earned on every route (the confession on its own), a deed
+// traced once and concealed twice (enough for any difficulty), each
+// character's views and about, and the difficulty it measures.
 
 import {
   SIZE_TABLE,
@@ -8,6 +12,7 @@ import {
   type ClueGraphSize,
   type SizeCount,
 } from "@my2/shared";
+import { measureDifficulty } from "../../../../packages/shared/src/clue-graph-difficulty.ts";
 
 type Clue = ClueGraphCase["clues"][string];
 type Rule = ClueGraphCase["conclusions"][string]["rule"];
@@ -22,8 +27,11 @@ export function floors(size: ClueGraphSize): Shape {
   ) as Shape;
 }
 
-/** A character whose account is a plain morning, then every true statement of theirs among `clues`. */
-function person(id: string, name: string, role: "culprit" | "suspect" | "witness", clues: Record<string, Clue>) {
+/**
+ * A character whose account is a plain morning, then every true statement of
+ * theirs among `clues`, with a view of `other`.
+ */
+function person(id: string, name: string, role: "culprit" | "suspect" | "witness", clues: Record<string, Clue>, other: string) {
   const told = Object.keys(clues).filter((clue) => {
     const found = clues[clue];
     return found.kind === "statement" && found.truth && found.source.character === id;
@@ -37,6 +45,8 @@ function person(id: string, name: string, role: "culprit" | "suspect" | "witness
     account: [{ at: "09:00", text: `${name} has breakfast.` }, ...told.map((clue) => ({ at: "10:00", clue }))],
     wants: { want: `${name} wants a quiet day.`, fear: `${name} fears being blamed.` },
     appearance: [`${name} is tall.`, `${name} wears a red coat.`],
+    views: { [other]: `${name} thinks ${other} is kind.` },
+    about: [`${name} has lived here for years.`],
   };
 }
 
@@ -126,6 +136,42 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
       colour: true,
     });
 
+  // The decisive fact, earned, on every route without the confession: the
+  // first shared evidence when its spot is hidden, the sighting a retraction
+  // opens when it is the one route's own clue, or else a gated aside (with
+  // none, evidence in a hidden spot of its own) standing in for the last
+  // plain evidence every such route holds.
+  let decisive = first;
+  if (shape.hidden_spots === 0) {
+    const list = shared >= 2 ? sharedIds : plainRoutes === 1 ? ownClues : null;
+    if (list === null) throw new Error(`No fixture fits ${JSON.stringify(shape)}: nowhere for the decisive fact`);
+    const replaced = list.at(-1)!;
+    if (replaced === "saw_culprit") decisive = replaced;
+    else {
+      delete clues[replaced];
+      spots.splice(spots.findIndex((spot) => spot.name === `the spot for ${replaced}`), 1);
+      if (extraGated > 0) {
+        decisive = `extra_${extraGated}`;
+        delete (clues[decisive] as { colour?: true }).colour;
+      } else {
+        clues.pointer_decisive = statement(witness(0), `Look at ${replaced}.`, asked);
+        evidence(replaced, "pointer_decisive");
+        decisive = replaced;
+      }
+      list[list.length - 1] = decisive;
+    }
+  }
+  clues[decisive] = { ...clues[decisive], decisive: true };
+  // The confession, gated, is the decisive fact of its own route.
+  clues.confession = { ...clues.confession, event: "taken", decisive: true };
+  clues.opening_news = {
+    kind: "evidence",
+    fact: "Everyone has heard that something is missing.",
+    source: { location: "place_0" },
+    reached: { by: "opening" },
+    colour: true,
+  };
+
   const routes: Rule[] = ownClues.map((own) => ({
     all: [...sharedIds, own, ...(cleared ? [`${suspects[0]}_cleared`] : [])],
   }));
@@ -147,11 +193,11 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
     ]),
   );
   const characters = Object.fromEntries([
-    ["culprit", person("culprit", "Culprit", "culprit", clues)],
-    ...suspects.map((id) => [id, person(id, id, "suspect", clues)]),
-    ...witnesses.map((id) => [id, person(id, id, "witness", clues)]),
+    ["culprit", person("culprit", "Culprit", "culprit", clues, [...suspects, ...witnesses][0])],
+    ...suspects.map((id) => [id, person(id, id, "suspect", clues, "culprit")]),
+    ...witnesses.map((id) => [id, person(id, id, "witness", clues, "culprit")]),
   ]);
-  return {
+  const graph: ClueGraphCase = {
     format: "clue-graph/5",
     metadata: {
       id: "sized-fixture",
@@ -159,11 +205,20 @@ export function sizedCase(shape: Shape, size: ClueGraphSize | null = null): Clue
       ...(size ? { size } : {}),
     },
     opening: { location: "place_0", facts: ["Something went missing."] },
-    truth: { timeline: ["The culprit took it."], motive: "They wanted it." },
+    truth: {
+      timeline: [
+        { id: "taken", fact: "The culprit took it.", deed: true },
+        { id: "hidden", fact: "The culprit hid it.", deed: true, concealed: true },
+        { id: "tidied", fact: "The culprit tidied up after.", deed: true, concealed: true },
+      ],
+      motive: "They wanted it.",
+    },
     common_knowledge: ["Everyone here knows everyone else."],
     locations,
     characters,
     clues,
     conclusions,
   };
+  graph.metadata.difficulty = measureDifficulty(graph)?.band ?? "easy";
+  return graph;
 }

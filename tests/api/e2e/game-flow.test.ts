@@ -97,6 +97,8 @@ describe("Full E2E API Investigation Flow", () => {
     expect(speakers(await line(headers, game_id, "go to the Living Room"))).toEqual(["narrator"]);
     expect(speakers(await line(headers, game_id, "search"))).toEqual(["narrator"]);
     expect(speakers(await line(headers, game_id, "go to the Kitchen"))).toEqual(["narrator"]);
+    // The crumbs on the kitchen floor lead to the pantry shelf.
+    expect(speakers(await line(headers, game_id, "search"))).toEqual(["narrator"]);
     expect(speakers(await line(headers, game_id, "search the pantry shelf"))).toEqual(["narrator"]);
     expect(speakers(await line(headers, game_id, "talk to Alice"))).toEqual(["narrator"]);
 

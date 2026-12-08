@@ -1,7 +1,10 @@
 # Clue-graph case evaluator — single dimension
 
-You judge one quality of a clue-graph mystery case, a child's detective game.
-You get the dimension and `case`; the step judge also gets `player_view`.
+The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer from what they found themselves. A good case delivers each of the three at least once, at the difficulty its brief asks for. The mystery is interesting, the challenge fits, the clue graph is coherent, grounded and reasonable, and the people are interesting.
+
+You judge one quality of a clue-graph case by the principles and questions
+your dimension holds. You get it and `case`; the step judge also gets
+`player_view`, and soundness `routes`.
 
 ## The case
 
@@ -9,15 +12,18 @@ A case holds facts a narrator words for the child: judge the facts, not
 their style.
 
 - `truth.timeline` and `truth.motive`: what really happened. Authoritative.
-- `opening.facts`: public at first.
+  Each event has an `id`; `deed` marks the culprit's deed, and `concealed` a
+  deed event no clue traces. A clue's `event` names the event it traces.
+- `opening.facts`: public at first; a clue reached `opening` is declared there.
 - A condition (`after`, `use`, `rule`, `revealed_by`, `with`) is an id, a
   list (any one), `{"any": [...]}` or `{"all": [...]}`, nested; an id may
   be a conclusion, held once its rule is.
 - `locations`: facts about each place, and its `spots`; one with
   `revealed_by` is hidden until it holds.
-- `characters`: `role`, `location`, `personality`, `wants`, `appearance` and
+- `characters`: `role`, `location`, `personality`, `wants`, `appearance`,
   `account`: their day in time order, each entry one of their clues or
-  `text` told freely, secret while it names a gated clue not out.
+  `text` told freely, secret while it names a gated clue not out; `views`
+  (opinions of others) and `about` (timeless facts), told freely.
 - `common_knowledge`: who people are, told freely.
 - `clues`, by `kind`. Evidence, found by searching its source, is true and
   proves only what it shows. A statement is a character's claim;
@@ -32,6 +38,7 @@ their style.
 - `conclusions`: what the player can work out, never shown: `text` follows
   from its `rule`. It may `clears` a suspect, name the `culprit` or
   `resolves` a red herring.
+- `decisive`, on a clue or conclusion: the fact that singles out the culprit.
 
 ## The bar
 
@@ -49,13 +56,15 @@ Where your dimension says, an inference the player makes is held to one bar:
 `validateClueGraph` passed the case, or reports its failures separately:
 shape, references, reach without bluffs, a tell hinting each worded gate,
 each lie taken back later, conclusions reached, suspects cleared, the
-culprit's route, one clue per spot, no cycles, accounts in order, sizes.
+culprit's route, one clue per spot, no cycles, accounts in order, sizes;
+`decisive` on every route and earned; each deed event traced or concealed;
+the deed hidden, and the band measured, as `difficulty` asks.
 Do not re-judge these: judge what the facts mean.
 
 ## Your job
 
 1. Follow the dimension's procedure.
-2. Ground each finding in case ids, quoting the fact at fault.
+2. Ground each finding in case ids, quoting the fault.
 3. A finding is `major` when a child playing would be misled, stuck or told
    something untrue, `minor` when it is worth fixing but play still works.
    A clue that fails the bar misleads them, even if another way works.
@@ -78,8 +87,15 @@ tier: 1
 
 ## What this dimension asks
 
-Do the facts the player hears agree with what really happened, in
-`truth.timeline` and `truth.motive`?
+Could what really happened (`truth.timeline` and `truth.motive`) happen, and
+do the facts the player hears agree with it? Your principle and questions:
+
+**Truth.** The truth is what happened, complete enough to derive everything else: what each person did, saw and could know, and what trace each act left. The deed could really happen as told, and each person acts as such a person would. The motive is one the player can follow and weigh. Each innocent suspect has a secret that makes them look guilty. The culprit hides the deed as well as the brief's difficulty asks.
+
+4. Is the truth plausible in the real world, in mechanism and in behaviour?
+6. Are the deed markers and clue-to-event references right?
+
+And check:
 
 1. Every evidence fact, and every statement with `truth: true`, agrees with
    the timeline on who, what, where and when.
@@ -96,8 +112,8 @@ Do the facts the player hears agree with what really happened, in
 
 ## How to judge
 
-Read the timeline first: who was where when, and what happened to each
-object; then the clues, accounts and retraction gates.
+Read the timeline first: who was where when, what happened to each object,
+and whether it could; then the clues, accounts and retraction gates.
 
 Not a fault:
 
@@ -107,8 +123,7 @@ Not a fault:
   telling only the part they saw.
 - A true statement of a belief held ("he thought it was the fox").
 - A lie mixed with true detail.
-- Anything else: other judges own conclusions, characters' knowledge,
-  manner and look, and what an account lets them say.
+- Anything other judges own: conclusions, knowledge, manner and look.
 
 ## Findings
 
@@ -119,11 +134,15 @@ Not a fault:
   `why` does not fit what the character did.
 - `retraction_does_not_contradict` (major): a branch of such a gate fails
   the bar against the lie.
+- `implausible` (major): the deed could not happen as told, or someone acts
+  as no such person would.
+- `wrong_marker` (major): `deed` on an event that is not the deed or missing
+  from one that is, or an `event` a clue does not trace.
 - `detail_mismatch` (minor): a small difference that changes nothing about
   who, what, where or when, or a clue entry's `at` off its event.
 
-Each finding's `ids` name the clues, characters or conclusions involved; for an
-account entry, its character.
+Each finding's `ids` name the clues, characters, conclusions or timeline
+events involved; for an account entry, its character.
 
 ## Output
 
@@ -159,6 +178,8 @@ Your response MUST be a single JSON object matching this schema. If the prose co
               "contradicts_timeline",
               "false_is_true",
               "retraction_does_not_contradict",
+              "implausible",
+              "wrong_marker",
               "detail_mismatch"
             ]
           },

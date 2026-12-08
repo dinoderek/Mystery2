@@ -1,0 +1,32 @@
+{
+  "id": "dragon-crown-gold-behind-the-dragon",
+  "case": "dragon-crown",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "locations",
+        "art_room",
+        "facts"
+      ],
+      "was": [
+        "Paint pots, brushes and glittery scraps cover every table.",
+        "Half-finished scenery leans against the walls.",
+        "The sink drips into a stained bucket."
+      ],
+      "value": [
+        "Paint pots, brushes and glittery scraps cover every table.",
+        "Half-finished scenery leans against the walls.",
+        "The sink drips into a stained bucket.",
+        "A big paper dragon stands in the corner, and something gold glints behind it."
+      ]
+    }
+  ],
+  "cites": [
+    "art_room",
+    "clue_crown_behind_dragon",
+    "leo_hid_crown"
+  ],
+  "what": "The art room's own description, told to anyone who walks in, says something gold glints behind the big paper dragon: it gives away the crown in the hidden spot that only Mr. Pike's sighting of Leo is meant to open.",
+  "fault": "free-surface-gives-away"
+}

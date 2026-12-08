@@ -1,0 +1,33 @@
+{
+  "id": "missing-blue-rosette-no-one-says-the-dogs-were-clean",
+  "case": "missing-blue-rosette",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "okafor_biscuit_mud",
+        "fact"
+      ],
+      "was": "Mr. Okafor says that at twenty past ten, while he waited for his bath, Biscuit rolled in the mud puddle by the tent door and got muddy from nose to tail. Every other dog had already been washed clean, so from twenty past ten until his bath at quarter to eleven Biscuit was the only dog on the green with muddy paws.",
+      "value": "Mr. Okafor says that at twenty past ten, while he waited for his bath, Biscuit rolled in the mud puddle by the tent door and got muddy from nose to tail."
+    },
+    {
+      "at": [
+        "clues",
+        "okafor_washed_dogs",
+        "fact"
+      ],
+      "was": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven.",
+      "value": "Mr. Okafor says he has been washing dogs for the show this morning, one after another since nine o'clock, and he washed old Biscuit at quarter to eleven."
+    }
+  ],
+  "cites": [
+    "okafor",
+    "okafor_biscuit_mud",
+    "clue_paw_print",
+    "biscuit_print_on_table"
+  ],
+  "what": "Reading the muddy paw print as Biscuit's needs the dog-washer's knowledge that every other dog had already been washed clean, and Mr. Okafor, who washed them all, no longer says so: nobody tells the child Biscuit was the only muddy dog.",
+  "fault": "reading-unsupplied"
+}

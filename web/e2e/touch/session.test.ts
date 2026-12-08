@@ -9,8 +9,9 @@ import { openNewProfileForm } from '../test-profile';
 // submit event, and a page-level listener proves that no keydown reached the
 // page.
 //
-// The win is the shortest the case allows: the empty jar, Bob cleared by his
-// score sheet, and Alice accused citing both (`blueprints/clue-graph/mock-case.json`).
+// The win is the shortest the case allows: the crumbs that lead to the pantry
+// shelf, the empty jar there, Bob cleared by his score sheet, and Alice accused
+// citing the jar and the sheet (`blueprints/clue-graph/mock-case.json`).
 
 test('a player plays a whole case to its end by touch and text entry only', async ({ page }) => {
   await page.addInitScript(() => {
@@ -57,6 +58,9 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   // Send a line with [ SEND ]; the input takes focus back once the turn is done.
   await input.tap();
   await expect(input).toBeFocused();
+  await input.fill('search');
+  await page.getByTestId('send-button').tap();
+  await expect(narration.getByText(/A trail of cookie crumbs runs from the pantry/)).toBeVisible();
   await input.fill('search the pantry shelf');
   await page.getByTestId('send-button').tap();
   await expect(narration.getByText(/The cookie jar on the pantry shelf is empty/)).toBeVisible();
@@ -140,6 +144,7 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
 
   // Each line went to the engine as typed.
   expect(lines).toEqual([
+    'search',
     'search the pantry shelf',
     'go to the living room',
     'search',

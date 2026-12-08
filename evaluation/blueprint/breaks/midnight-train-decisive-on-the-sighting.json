@@ -1,0 +1,82 @@
+{
+  "id": "midnight-train-decisive-on-the-sighting",
+  "case": "midnight-train",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "oscar_wool_on_catch"
+      ],
+      "was": {
+        "text": "Oscar was out of his sleeping bag at one o'clock in the night, and the thread of green wool with a white stripe on the glass case's undone catch matches the sock missing from his bare foot.",
+        "rule": {
+          "all": [
+            "jack_admits",
+            "ev_case_wool",
+            "tell_oscar_sock"
+          ]
+        },
+        "decisive": true
+      },
+      "value": {
+        "text": "Oscar was out of his sleeping bag at one o'clock in the night, and the thread of green wool with a white stripe on the glass case's undone catch matches the sock missing from his bare foot.",
+        "rule": {
+          "all": [
+            "jack_admits",
+            "ev_case_wool",
+            "tell_oscar_sock"
+          ]
+        }
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "jack_corridor"
+      ],
+      "was": {
+        "kind": "statement",
+        "fact": "Jack says that at about one o'clock, on his way to the café, he saw a small torch light, low down like a child's, come out of the Railway Room and go into the Dinosaur Hall, and he heard a tiny tick-tick-whirr like a clockwork toy. He hid behind the big map stand because he thought it was Mr. Dunmore.",
+        "source": {
+          "character": "jack"
+        },
+        "truth": true,
+        "reached": {
+          "by": "gated",
+          "gate": {
+            "after": [
+              "jack_admits"
+            ]
+          }
+        },
+        "event": "jack_sees_torch_in_corridor"
+      },
+      "value": {
+        "kind": "statement",
+        "fact": "Jack says that at about one o'clock, on his way to the café, he saw a small torch light, low down like a child's, come out of the Railway Room and go into the Dinosaur Hall, and he heard a tiny tick-tick-whirr like a clockwork toy. He hid behind the big map stand because he thought it was Mr. Dunmore.",
+        "source": {
+          "character": "jack"
+        },
+        "truth": true,
+        "reached": {
+          "by": "gated",
+          "gate": {
+            "after": [
+              "jack_admits"
+            ]
+          }
+        },
+        "event": "jack_sees_torch_in_corridor",
+        "decisive": true
+      }
+    }
+  ],
+  "cites": [
+    "jack_corridor",
+    "oscar_wool_on_catch",
+    "culprit_oscar"
+  ],
+  "what": "decisive is moved off the conclusion that Oscar was out of bed at one o'clock with wool from his missing sock on the case's catch, onto Jack's sighting of a small torch and a clockwork whirr in the corridor, which fits any child out of bed and singles nobody out.",
+  "fault": "decisive-misplaced"
+}

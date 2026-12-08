@@ -8,8 +8,12 @@ tier: 1
 
 ## What this dimension asks
 
-Do the facts the player hears agree with what really happened, in
-`truth.timeline` and `truth.motive`?
+Could what really happened (`truth.timeline` and `truth.motive`) happen, and
+do the facts the player hears agree with it? Your principle and questions:
+
+{{principles: cg_truth_agreement}}
+
+And check:
 
 1. Every evidence fact, and every statement with `truth: true`, agrees with
    the timeline on who, what, where and when.
@@ -26,8 +30,8 @@ Do the facts the player hears agree with what really happened, in
 
 ## How to judge
 
-Read the timeline first: who was where when, and what happened to each
-object; then the clues, accounts and retraction gates.
+Read the timeline first: who was where when, what happened to each object,
+and whether it could; then the clues, accounts and retraction gates.
 
 Not a fault:
 
@@ -37,8 +41,7 @@ Not a fault:
   telling only the part they saw.
 - A true statement of a belief held ("he thought it was the fox").
 - A lie mixed with true detail.
-- Anything else: other judges own conclusions, characters' knowledge,
-  manner and look, and what an account lets them say.
+- Anything other judges own: conclusions, knowledge, manner and look.
 
 ## Findings
 
@@ -49,11 +52,15 @@ Not a fault:
   `why` does not fit what the character did.
 - `retraction_does_not_contradict` (major): a branch of such a gate fails
   the bar against the lie.
+- `implausible` (major): the deed could not happen as told, or someone acts
+  as no such person would.
+- `wrong_marker` (major): `deed` on an event that is not the deed or missing
+  from one that is, or an `event` a clue does not trace.
 - `detail_mismatch` (minor): a small difference that changes nothing about
   who, what, where or when, or a clue entry's `at` off its event.
 
-Each finding's `ids` name the clues, characters or conclusions involved; for an
-account entry, its character.
+Each finding's `ids` name the clues, characters, conclusions or timeline
+events involved; for an account entry, its character.
 
 ## Output
 

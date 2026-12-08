@@ -70,6 +70,7 @@ describe("registry entries", () => {
       "cg_truth_agreement",
       "cg_character_grounding",
       "cg_character_knowledge",
+      "cg_free_surface",
       "cg_step_sense",
     ]);
     expect(judgesFor("game").map((j) => j.id)).toEqual([
@@ -96,6 +97,7 @@ describe("registry entries", () => {
       "cg_truth_agreement",
       "cg_character_grounding",
       "cg_character_knowledge",
+      "cg_free_surface",
       "cg_step_sense",
       "clue_accounting",
       "spoiler_leak",
@@ -270,6 +272,7 @@ describe("output validator: the id checks a registry entry declares", () => {
   const greenhouse = JSON.parse(fs.readFileSync(path.join(process.cwd(), "blueprints", "clue-graph", "greenhouse-prizewinner.json"), "utf8")) as {
     clues: Record<string, unknown>;
     characters: Record<string, unknown>;
+    truth: { timeline: Array<string | { id: string }> };
   };
   const characterIds = Object.keys(greenhouse.characters);
   const groundingAnswer = (ids: string[]) => ({ characters: ids.map((id) => ({ character_id: id })), findings: [] });
@@ -300,12 +303,13 @@ describe("output validator: the id checks a registry entry declares", () => {
     );
   });
 
-  it("lets a finding cite any clue, conclusion, character or location of the case, or the opening", () => {
+  it("lets a finding cite any clue, conclusion, character, location or timeline event of the case, or the opening", () => {
     const rules = getJudgeEntry("cg_truth_agreement").idChecks ?? [];
     const clue = Object.keys(greenhouse.clues)[0];
-    expect(checkAnswerIds(rules, { findings: [{ ids: [clue, characterIds[0], "opening"] }] }, greenhouse)).toEqual([]);
+    const event = greenhouse.truth.timeline.flatMap((entry) => (typeof entry === "string" ? [] : [entry.id]))[0];
+    expect(checkAnswerIds(rules, { findings: [{ ids: [clue, characterIds[0], event, "opening"] }] }, greenhouse)).toEqual([]);
     expect(checkAnswerIds(rules, { findings: [{ ids: ["ghost"] }] }, greenhouse)).toEqual([
-      expect.stringContaining('findings[0].ids[0] "ghost" is not a case clue, conclusion, character or location id, or opening'),
+      expect.stringContaining('findings[0].ids[0] "ghost" is not a case clue, conclusion, character, location or timeline event id, or opening'),
     ]);
   });
 });

@@ -37,7 +37,7 @@ const NAME = "repair replay";
 
 const HELP = formatHelp({
   usage: NAME + " <sequential-subject-directory>",
-  summary: "Compare repairs from a saved round-zero blueprint. Runs the five blueprint judges and writes to a fresh run.",
+  summary: "Compare repairs from a saved round-zero blueprint. Runs every blueprint judge and writes to a fresh run.",
   options: [
     ["--repair-strategy <name>", "generalist or targeted-multi-agent, default both"],
     ["--repair <n>", "candidate opportunities per arm, 1 or 2 (default 2)"],
@@ -67,7 +67,7 @@ async function readArchive(dir: string) {
     throw new InputError("Replay requires round zero of a saved blueprint generation.");
   const ids = selectedJudgeIds("all");
   if (ids.some((id) => !baseline.verdicts.some((v) => v.id === id && (v.status === "pass" || v.status === "fail"))))
-    throw new InputError("Replay requires saved verdicts from all five blueprint judges.");
+    throw new InputError("Replay requires saved verdicts from every blueprint judge.");
   const versions = judgeVersions();
   if (ids.some((id) => !result.run.judge_versions[id] || result.run.judge_versions[id] !== versions[id]))
     throw new InputError("Saved round-zero judge versions differ from the current blueprint battery.");

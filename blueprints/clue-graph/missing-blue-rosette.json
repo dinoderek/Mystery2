@@ -3,7 +3,8 @@
   "metadata": {
     "id": "missing-blue-rosette",
     "title": "The Missing Blue Rosette",
-    "size": "small"
+    "size": "small",
+    "difficulty": "easy"
   },
   "opening": {
     "location": "marquee",
@@ -20,20 +21,64 @@
   },
   "truth": {
     "timeline": [
-      "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green.",
-      "9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs.",
-      "10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table.",
-      "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven.",
-      "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean.",
-      "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28.",
-      "10:25 to 10:40: Mr. Okafor towels and brushes dry a big sheepdog he has already washed, at the far tub with his back to the tent door.",
-      "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door.",
-      "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
-      "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner.",
-      "10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.",
-      "10:45: Mr. Okafor washes Biscuit.",
-      "10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back.",
-      "The blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent."
+      {
+        "id": "okafor_starts_washing",
+        "fact": "9:00: Mr. Okafor opens the dog-washing tent and starts washing the dogs for the show, one after another. The wash tubs overflow onto the grass by the tent door and make a mud puddle, the only mud on the dry green."
+      },
+      {
+        "id": "finch_sets_out_rosette",
+        "fact": "9:30: Mrs. Finch puts the big blue Best in Show rosette on the white tablecloth of the judges' table in the marquee, beside a plate of six currant buns for the judges, and goes off to look at the dogs."
+      },
+      {
+        "id": "oliver_eats_bun",
+        "fact": "10:10: Oliver slips into the empty marquee, takes one of the judges' currant buns from the plate and eats it behind the prize table. The blue rosette is still on the judges' table."
+      },
+      {
+        "id": "oliver_helps_at_tea_stall",
+        "fact": "10:15: Oliver comes out of the marquee licking his fingers. Mrs. Dove sees him from the tea stall. She gives him the job of stacking paper cups, and he stays at the tea stall until ten to eleven."
+      },
+      {
+        "id": "biscuit_rolls_in_mud",
+        "fact": "10:20: Tilly's old dog Biscuit, waiting for his bath at the dog-washing tent, rolls in the mud puddle by the tent door and gets muddy from nose to tail. Every other dog in the show has already been washed clean."
+      },
+      {
+        "id": "dove_carries_tea",
+        "fact": "10:25: Mrs. Dove carries the judges' pot of tea to the marquee and sees the blue rosette still on the judges' table. Oliver minds the tea stall while she is gone. She is back at the tea stall by 10:28."
+      },
+      {
+        "id": "okafor_dries_sheepdog",
+        "fact": "10:25 to 10:40: Mr. Okafor towels and brushes dry a big sheepdog he has already washed, at the far tub with his back to the tent door."
+      },
+      {
+        "id": "tea_stall_queue",
+        "fact": "10:28 to 10:40: A long queue has built up at the tea stall. Mrs. Dove pours tea and Oliver stacks paper cups at the back of the stall, and neither of them looks up at the marquee door."
+      },
+      {
+        "id": "tilly_takes_rosette",
+        "fact": "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
+        "deed": true
+      },
+      {
+        "id": "tilly_pins_rosette_on_biscuit",
+        "fact": "10:35: Behind the towel rack in the dog-washing tent, Tilly pins the blue rosette on Biscuit's collar and tells him he is a winner."
+      },
+      {
+        "id": "tilly_hides_rosette_in_bag",
+        "fact": "10:42: Mr. Okafor calls Biscuit for his bath. He sees Tilly unpin something blue and frilly from Biscuit's collar and push it into Biscuit's red dog bag under a towel, so it will stay dry. A little mud from Biscuit's collar smudges the rosette's ribbons.",
+        "deed": true
+      },
+      {
+        "id": "okafor_washes_biscuit",
+        "fact": "10:45: Mr. Okafor washes Biscuit."
+      },
+      {
+        "id": "finch_finds_rosette_gone",
+        "fact": "10:50: Mrs. Finch finds the judges' table empty and cries out that the rosette is gone. Tilly hears and is too frightened to take it back."
+      },
+      {
+        "id": "rosette_in_bag_now",
+        "fact": "The blue rosette is safe and dry, wrapped in a towel in Biscuit's red dog bag in the dog-washing tent."
+      }
     ],
     "motive": "Biscuit is fourteen, this is his very last dog show, and in all his shows he has never won a single rosette. Tilly knew he would not win today either, so she took the Best in Show rosette to let him wear it just once and feel like a winner. She meant no harm, and then she was too frightened to give it back."
   },
@@ -139,6 +184,16 @@
         "want": "For the rosette to be found before the prizes, so Pepper still has her chance.",
         "fear": "Being told off for eating one of the judges' currant buns, and being blamed for the rosette."
       },
+      "views": {
+        "dove": "Mrs. Dove is kind and jolly, though she is strict about pushing in the queue.",
+        "okafor": "Mr. Okafor is the best dog-washer in the world, and Pepper loves him.",
+        "tilly": "Tilly is very quiet, but her dog with the floppy ear is funny."
+      },
+      "about": [
+        "Oliver has had Pepper since she was a puppy and trains her himself.",
+        "He has taught Pepper to sit, roll over and give a paw.",
+        "He plays football for the Hollyfield under-tens on Saturdays."
+      ],
       "appearance": [
         "Oliver is a boy of nine with sticking-up hair.",
         "He wears a striped jumper and holds Pepper's lead."
@@ -180,6 +235,16 @@
         "want": "To keep the tea flowing and see the rosette found, so the prizes can go ahead at eleven.",
         "fear": "That gossip will blame a child for something they did not do."
       },
+      "views": {
+        "oliver": "Oliver is cheeky and far too loud, but he always says thank you.",
+        "okafor": "Mr. Okafor is a kind, steady man: the dogs trust him, and so does she.",
+        "tilly": "Tilly is a sweet, shy little thing who hardly says boo."
+      },
+      "about": [
+        "Mrs. Dove's secret for good tea is to warm the pot first.",
+        "She can carry six full cups on one tray without spilling a drop.",
+        "She has three grandchildren and a fat ginger cat called Marmalade."
+      ],
       "appearance": [
         "Mrs. Dove is a round, rosy-cheeked lady with silver hair in a bun.",
         "She wears a flowery apron with a tea towel over her shoulder."
@@ -225,6 +290,16 @@
         "want": "To get every dog washed and see the show go off happily.",
         "fear": "Getting a child into trouble by saying more than he really saw."
       },
+      "views": {
+        "oliver": "Oliver is a cheerful lad who talks nonstop and makes him laugh.",
+        "dove": "Mrs. Dove is the best baker in Hollyfield, and her tea keeps him going.",
+        "tilly": "Tilly is a gentle little girl; he wishes more children were as gentle with their dogs."
+      },
+      "about": [
+        "Mr. Okafor runs a dog-grooming shop in town for the rest of the year.",
+        "He uses a mild oatmeal shampoo that will not sting a dog's eyes.",
+        "He has an old greyhound of his own called Duke."
+      ],
       "appearance": [
         "Mr. Okafor is a tall man with a short grey beard.",
         "He wears a long rubber apron and green wellies, both splashed with soapy water."
@@ -262,6 +337,16 @@
         "want": "For Biscuit to feel like a winner, just once, at his very last show.",
         "fear": "Being in terrible trouble, and everyone thinking she is a thief."
       },
+      "views": {
+        "okafor": "Mr. Okafor is kind and gentle, and Biscuit is never scared of a bath with him.",
+        "dove": "Mrs. Dove is nice, but always so busy that Tilly is too shy to talk to her.",
+        "oliver": "Oliver is big and loud, and Tilly is a little scared of him."
+      },
+      "about": [
+        "Tilly has had Biscuit all her life: he is older than she is.",
+        "She loves drawing pictures of dogs.",
+        "She walks Biscuit to the duck pond every evening with her grandad."
+      ],
       "appearance": [
         "Tilly is a small girl of seven with freckles and two plaits.",
         "She wears a green raincoat and red wellies, and holds a damp, wiry-haired little terrier called Biscuit."
@@ -269,13 +354,26 @@
     }
   },
   "clues": {
+    "opening_rosette_gone": {
+      "kind": "evidence",
+      "fact": "Mrs. Finch, the judge, put the big blue Best in Show rosette on the judges' table in the marquee at half past nine. At ten to eleven Mrs. Finch came back to the judges' table and the blue rosette was gone.",
+      "source": {
+        "location": "marquee"
+      },
+      "reached": {
+        "by": "opening"
+      },
+      "event": "finch_finds_rosette_gone",
+      "colour": true
+    },
     "clue_paw_print": {
       "kind": "evidence",
-      "fact": "On the white tablecloth of the judges' table, right beside the empty place where the blue rosette lay, there is one small muddy dog's paw print. The mud is brown and still a little damp. Somebody's dog put its muddy paw up on the table.",
+      "fact": "On the white tablecloth of the judges' table, right beside the empty place where the blue rosette lay, there is one small muddy dog's paw print. The mud is brown and still a little damp.",
       "source": {
         "location": "marquee",
         "spot": "the judges' table"
-      }
+      },
+      "event": "tilly_takes_rosette"
     },
     "clue_bun_crumbs": {
       "kind": "evidence",
@@ -283,7 +381,8 @@
       "source": {
         "location": "marquee",
         "spot": "the judges' bun plate"
-      }
+      },
+      "event": "oliver_eats_bun"
     },
     "clue_puddle": {
       "kind": "evidence",
@@ -291,7 +390,8 @@
       "source": {
         "location": "washing_tent",
         "spot": "the mud puddle by the tent door"
-      }
+      },
+      "event": "biscuit_rolls_in_mud"
     },
     "clue_rosette_in_bag": {
       "kind": "evidence",
@@ -299,7 +399,9 @@
       "source": {
         "location": "washing_tent",
         "spot": "Biscuit's red dog bag"
-      }
+      },
+      "event": "tilly_hides_rosette_in_bag",
+      "decisive": true
     },
     "clue_order_book": {
       "kind": "evidence",
@@ -331,7 +433,8 @@
       "reached": {
         "by": "seen",
         "with": "oliver_never_inside"
-      }
+      },
+      "event": "oliver_eats_bun"
     },
     "oliver_admits_bun": {
       "kind": "statement",
@@ -357,7 +460,8 @@
       },
       "takes_back": [
         "oliver_never_inside"
-      ]
+      ],
+      "event": "oliver_eats_bun"
     },
     "dove_saw_oliver": {
       "kind": "statement",
@@ -368,7 +472,8 @@
       "truth": true,
       "reached": {
         "by": "first_meeting"
-      }
+      },
+      "event": "oliver_helps_at_tea_stall"
     },
     "dove_rosette_at_tea": {
       "kind": "statement",
@@ -379,7 +484,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "dove_carries_tea"
     },
     "dove_oliver_helped": {
       "kind": "statement",
@@ -390,7 +496,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "oliver_helps_at_tea_stall"
     },
     "okafor_washed_dogs": {
       "kind": "statement",
@@ -402,6 +509,7 @@
       "reached": {
         "by": "first_meeting"
       },
+      "event": "okafor_starts_washing",
       "colour": true
     },
     "okafor_biscuit_mud": {
@@ -412,8 +520,15 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
-      }
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": ["clue_puddle", "clue_paw_print"]
+          }
+        }
+      },
+      "event": "biscuit_rolls_in_mud",
+      "decisive": true
     },
     "okafor_saw_blue": {
       "kind": "statement",
@@ -424,7 +539,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "tilly_hides_rosette_in_bag"
     },
     "tilly_alibi": {
       "kind": "statement",
@@ -447,6 +563,7 @@
       "reached": {
         "by": "first_meeting"
       },
+      "event": "tilly_hides_rosette_in_bag",
       "colour": true
     },
     "tilly_last_show": {
@@ -476,7 +593,8 @@
       },
       "takes_back": [
         "tilly_alibi"
-      ]
+      ],
+      "event": "tilly_takes_rosette"
     },
     "tilly_confession": {
       "kind": "statement",
@@ -492,7 +610,9 @@
             "tilly_admits_marquee"
           ]
         }
-      }
+      },
+      "event": "tilly_takes_rosette",
+      "decisive": true
     }
   },
   "conclusions": {

@@ -1,0 +1,32 @@
+{
+  "id": "dragon-crown-nina-about-hides-to-practise",
+  "case": "dragon-crown",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "nina",
+        "about"
+      ],
+      "was": [
+        "She can learn a whole page of lines in one evening.",
+        "She loves crosswords and word puzzles.",
+        "She has a fat ginger cat called Pudding."
+      ],
+      "value": [
+        "She can learn a whole page of lines in one evening.",
+        "She loves crosswords and word puzzles.",
+        "She has a fat ginger cat called Pudding.",
+        "She gets so nervous before a show that she feels sick, so she hides somewhere quiet to practise her lines on her own."
+      ]
+    }
+  ],
+  "cites": [
+    "nina",
+    "nina_admits_practising",
+    "bundle_explained"
+  ],
+  "what": "Nina's about line, told freely, says she gets sick with nerves and hides to practise alone: that is her gated admission and the point of the conclusion explaining her bundle and her wish, given away before the child finds her cards.",
+  "fault": "views-about-hold-a-clue"
+}

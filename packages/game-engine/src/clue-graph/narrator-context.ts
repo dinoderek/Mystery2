@@ -158,7 +158,13 @@ function unheldAt(graph: ClueGraphCase, play: ClueGraphPlay, location: string, s
   const held = holds(play);
   const id = Object.keys(graph.clues).find((clueId) => {
     const clue = graph.clues[clueId];
-    return clue.kind === "evidence" && clue.source.location === location && (clue.source.spot ?? null) === spot;
+    // Evidence given in the opening is in no search.
+    return (
+      clue.kind === "evidence" &&
+      clue.reached?.by !== "opening" &&
+      clue.source.location === location &&
+      (clue.source.spot ?? null) === spot
+    );
   });
   if (id === undefined || held(id)) return null;
   const named = namedSpotOf(graph, id, held);

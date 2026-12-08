@@ -1,6 +1,6 @@
 {
   "mechanical": {
-    "clue_accounting": "pass",
+    "clue_accounting": "fail",
     "spoiler_leak": "pass"
   },
   "judges": {

@@ -6,19 +6,22 @@ steps
   1  (enter)  mode=explore actions=0
   2  "search"  mode=explore actions=1 clues=clue_boot_prints
   3  "search the smashed pumpkin"  mode=explore actions=2 clues=clue_welly_prints
-  4  "go to the workshop"  mode=explore actions=3
-  5  "talk to Mr. Dobbs"  mode=talk actions=4 clues=dobbs_rounds,react_dobbs_slippers
-  6  "What about the noise last night?"  mode=talk actions=4 clues=clue_dobbs_crash_time
-  7  "bye"  mode=explore actions=4
-  8  "go to the garden"  mode=explore actions=5
-  9  "talk to Mr. Thorne"  mode=talk actions=6 clues=thorne_alibi,clue_thorne_mia_cake,thorne_never_set_foot,react_thorne_boot
-  10  "Look at these: clue_boot_prints"  mode=talk actions=6 clues=clue_thorne_measured
-  11  "bye"  mode=explore actions=6
-  12  "notebook"  mode=explore actions=6 opens=notebook
-  13  "accuse"  mode=accuse actions=6
-  14  "It was Toby."  mode=accuse actions=6
-  15  "Toby did it: his welly prints are in the pumpkin, and Mia was at the cake tent."  mode=accuse actions=6
-  16  "Toby did it: Mr. Dobbs heard the big thud and smashing glass at ten to nine, while Mia sold carrot cake across town at nine."  mode=ended actions=6 result=win
+  4  "talk to Ms. Hale"  mode=talk actions=3 clues=hale_found_locked
+  5  "Who has leaf wellies like these? hale_club_wellies"  mode=talk actions=3 clues=hale_club_wellies
+  6  "bye"  mode=explore actions=3
+  7  "go to the workshop"  mode=explore actions=4
+  8  "talk to Mr. Dobbs"  mode=talk actions=5 clues=dobbs_rounds,react_dobbs_slippers
+  9  "What did you hear from your window last night? clue_dobbs_crash_time"  mode=talk actions=5 clues=clue_dobbs_crash_time
+  10  "bye"  mode=explore actions=5
+  11  "go to the garden"  mode=explore actions=6
+  12  "talk to Mr. Thorne"  mode=talk actions=7 clues=thorne_alibi,clue_thorne_mia_cake,thorne_never_set_foot,react_thorne_boot
+  13  "Look at these: clue_boot_prints"  mode=talk actions=7 clues=clue_thorne_measured
+  14  "bye"  mode=explore actions=7
+  15  "notebook"  mode=explore actions=7 opens=notebook
+  16  "accuse"  mode=accuse actions=7
+  17  "It was Toby."  mode=accuse actions=7
+  18  "Toby did it: his welly prints are in the pumpkin, only he and Mia have leaf wellies, and Mia was at the cake tent."  mode=accuse actions=7
+  19  "Toby did it: Mr. Dobbs heard the big thud and smashing glass at ten to nine, while Mia sold carrot cake across town at nine."  mode=ended actions=7 result=win
 
 pages
   page 0 opening "The Smashed Prize Pumpkin"
@@ -30,39 +33,47 @@ pages
     step 2 | Narrator (narrator): "[Mock] You search The Greenhouse and uncover a clue: Huge boot prints sink deep into the flower bed outside the broken window, near Mr. Thorne's fence. They are far too big for a child. A small brown moth flutters past you in The Greenhouse."
     step 2 | System (system): "You could search the broken side window, the smashed pumpkin, the toppled bench or the water butt by the door."
     step 3 | You (investigator): "search the smashed pumpkin"
-    step 3 | Narrator (narrator): "[Mock] You search the smashed pumpkin in The Greenhouse and uncover a clue: Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies."
-  page 2 location "Mr. Dobbs's Workshop"
-    step 4 | You (investigator): "go to the workshop"
-    step 4 | Narrator (narrator): "[Mock] You arrive at Mr. Dobbs's Workshop. Mr. Dobbs's workshop is cluttered and smells of oil and sawdust. Tools hang on every wall. A kettle steams in the corner. A window looks out over the school garden. Mr. Dobbs is here."
-  page 3 conversation "Mr. Dobbs"
-    step 5 | You (investigator): "talk to Mr. Dobbs"
-    step 5 | Narrator (narrator): "[Mock] Mr. Dobbs is here in Mr. Dobbs's Workshop. Mr. Dobbs is an old man in brown overalls. He wears slippers indoors. Mr. Dobbs hums the same little tune when thinking. Mr. Dobbs says: Mr. Dobbs says that on his eight o'clock rounds he shone his torch into the greenhouse. Bertha was whole, and the door was locked. Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers."
-    step 6 | You (investigator): "What about the noise last night?"
-    step 6 | Mr. Dobbs (character): "[Mock] Mr. Dobbs says: Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again."
+    step 3 | Narrator (narrator): "[Mock] You search the smashed pumpkin in The Greenhouse and uncover a clue: Small welly prints with a leaf pattern are squished into the pumpkin mush."
+  page 2 conversation "Ms. Hale"
+    step 4 | You (investigator): "talk to Ms. Hale"
+    step 4 | Narrator (narrator): "[Mock] Ms. Hale is here in The Greenhouse. Ms. Hale has short grey hair and muddy knees. She wears a green apron with gardening gloves in the pocket. Ms. Hale hums the same little tune when thinking. Ms. Hale says: Ms. Hale says she unlocked the greenhouse door at half past seven. It was still locked, and Bertha was smashed inside."
+    step 5 | You (investigator): "Who has leaf wellies like these? hale_club_wellies"
+    step 5 | Ms. Hale (character): "[Mock] Ms. Hale says: Ms. Hale says the club bought leaf-pattern wellies for its two pupils, Toby and Mia, and nobody else in the school garden has a pair."
+  page 3 location "The Greenhouse"
+    step 6 | You (investigator): "bye"
+    step 6 | Narrator (narrator): "[Mock] You say goodbye to Ms. Hale and look around again."
   page 4 location "Mr. Dobbs's Workshop"
-    step 7 | You (investigator): "bye"
-    step 7 | Narrator (narrator): "[Mock] You say goodbye to Mr. Dobbs and look around again."
-  page 5 location "Mr. Thorne's Garden"
-    step 8 | You (investigator): "go to the garden"
-    step 8 | Narrator (narrator): "[Mock] You arrive at Mr. Thorne's Garden. Mr. Thorne's garden is neat, with rows of leeks. A shed in the garden is covered in blue prize ribbons. A muddy patch sits empty where Goliath grew. A tall fence runs along the school garden. Mr. Thorne is here."
-  page 6 conversation "Mr. Thorne"
-    step 9 | You (investigator): "talk to Mr. Thorne"
-    step 9 | Narrator (narrator): "[Mock] Mr. Thorne is here in Mr. Thorne's Garden. Mr. Thorne is a big man with a bushy grey beard. He wears huge muddy boots. Mr. Thorne hums the same little tune when thinking. Mr. Thorne says: Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten. Mr. Thorne says he has never set foot in the school garden. (Mr. Thorne's ears turn red and he scuffs one huge boot on the grass.)"
-    step 10 | You (investigator): "Look at these: clue_boot_prints"
-    step 10 | Mr. Thorne (character): "[Mock] Mr. Thorne says: Mr. Thorne admits he climbed over on Friday at four to measure Bertha through the window, and that the boot prints are his. He says Bertha was perfectly whole."
+    step 7 | You (investigator): "go to the workshop"
+    step 7 | Narrator (narrator): "[Mock] You arrive at Mr. Dobbs's Workshop. Mr. Dobbs's workshop is cluttered and smells of oil and sawdust. Tools hang on every wall. A kettle steams in the corner. A window looks out over the school garden. Mr. Dobbs is here."
+  page 5 conversation "Mr. Dobbs"
+    step 8 | You (investigator): "talk to Mr. Dobbs"
+    step 8 | Narrator (narrator): "[Mock] Mr. Dobbs is here in Mr. Dobbs's Workshop. Mr. Dobbs is an old man in brown overalls. He wears slippers indoors. Mr. Dobbs hums the same little tune when thinking. Mr. Dobbs says: Mr. Dobbs says that on his eight o'clock rounds he shone his torch into the greenhouse. Bertha was whole, and the door was locked. Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers."
+    step 9 | You (investigator): "What did you hear from your window last night? clue_dobbs_crash_time"
+    step 9 | Mr. Dobbs (character): "[Mock] Mr. Dobbs says: Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again."
+  page 6 location "Mr. Dobbs's Workshop"
+    step 10 | You (investigator): "bye"
+    step 10 | Narrator (narrator): "[Mock] You say goodbye to Mr. Dobbs and look around again."
   page 7 location "Mr. Thorne's Garden"
-    step 11 | You (investigator): "bye"
-    step 11 | Narrator (narrator): "[Mock] You say goodbye to Mr. Thorne and look around again."
-  page 8 accusation "The accusation"
-    step 13 | You (investigator): "accuse"
-    step 13 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
-    step 13 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
-    step 14 | You (investigator): "It was Toby."
-    step 14 | Narrator (narrator): "[Mock] What in your notebook shows it?"
-    step 14 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
-    step 15 | You (investigator): "Toby did it: his welly prints are in the pumpkin, and Mia was at the cake tent."
-    step 15 | Narrator (narrator): "[Mock] How was it done, and when?"
-    step 15 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
-    step 16 | You (investigator): "Toby did it: Mr. Dobbs heard the big thud and smashing glass at ten to nine, while Mia sold carrot cake across town at nine."
-    step 16 | Narrator (narrator): "[Mock] Proven: your argument holds."
-    step 16 | Narrator (narrator): "[Mock] You solved it! Toby did it. Why: Bertha was Toby's pumpkin. After Ms. Hale took him off the last watering shifts and told him not to go in without a grown-up, he took the key to sneak in and give her extra water. When the rotten bench fell on her by accident, he faked a break-in and blamed Mr. Thorne because he was scared of getting into trouble. You could tell: [Mock] Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies. [Mock] Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again. [Mock] Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten. The case took 6 actions. Ask me anything about the case."
+    step 11 | You (investigator): "go to the garden"
+    step 11 | Narrator (narrator): "[Mock] You arrive at Mr. Thorne's Garden. Mr. Thorne's garden is neat, with rows of leeks. A shed in the garden is covered in blue prize ribbons. A muddy patch sits empty where Goliath grew. A tall fence runs along the school garden. Mr. Thorne is here."
+  page 8 conversation "Mr. Thorne"
+    step 12 | You (investigator): "talk to Mr. Thorne"
+    step 12 | Narrator (narrator): "[Mock] Mr. Thorne is here in Mr. Thorne's Garden. Mr. Thorne is a big man with a bushy grey beard. He wears huge muddy boots. Mr. Thorne hums the same little tune when thinking. Mr. Thorne says: Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten. Mr. Thorne says he has never set foot in the school garden. (Mr. Thorne's ears turn red and he scuffs one huge boot on the grass.)"
+    step 13 | You (investigator): "Look at these: clue_boot_prints"
+    step 13 | Mr. Thorne (character): "[Mock] Mr. Thorne says: Mr. Thorne admits he climbed over on Friday at four to measure Bertha through the window, and that the boot prints are his. He says Bertha was perfectly whole."
+  page 9 location "Mr. Thorne's Garden"
+    step 14 | You (investigator): "bye"
+    step 14 | Narrator (narrator): "[Mock] You say goodbye to Mr. Thorne and look around again."
+  page 10 accusation "The accusation"
+    step 16 | You (investigator): "accuse"
+    step 16 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"
+    step 16 | System (system): "You have 3 accusations left. Tell the judge who did it and why. Type \"back\" to go back: that is free."
+    step 17 | You (investigator): "It was Toby."
+    step 17 | Narrator (narrator): "[Mock] What in your notebook shows it?"
+    step 17 | System (system): "You have 3 accusations left. Type \"back\" to go back: that is free."
+    step 18 | You (investigator): "Toby did it: his welly prints are in the pumpkin, only he and Mia have leaf wellies, and Mia was at the cake tent."
+    step 18 | Narrator (narrator): "[Mock] How was it done, and when?"
+    step 18 | System (system): "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
+    step 19 | You (investigator): "Toby did it: Mr. Dobbs heard the big thud and smashing glass at ten to nine, while Mia sold carrot cake across town at nine."
+    step 19 | Narrator (narrator): "[Mock] Proven: your argument holds."
+    step 19 | Narrator (narrator): "[Mock] You solved it! Toby did it. Why: Bertha was Toby's pumpkin. After Ms. Hale took him off the last watering shifts and told him not to go in without a grown-up, he took the key to sneak in and give her extra water. When the rotten bench fell on her by accident, he faked a break-in and blamed Mr. Thorne because he was scared of getting into trouble. You could tell: [Mock] Small welly prints with a leaf pattern are squished into the pumpkin mush. [Mock] Ms. Hale says the club bought leaf-pattern wellies for its two pupils, Toby and Mia, and nobody else in the school garden has a pair. [Mock] Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again. [Mock] Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten. The case took 7 actions. Ask me anything about the case."

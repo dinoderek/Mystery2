@@ -1,0 +1,24 @@
+{
+  "id": "midnight-train-egg-glows-in-the-hall",
+  "case": "midnight-train",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "locations",
+        "dinosaur_hall",
+        "facts",
+        2
+      ],
+      "was": "A big model dinosaur egg, taller than a child, stands by the wall. A sign says it opens to show a baby dinosaur.",
+      "value": "A big model dinosaur egg, taller than a child, stands by the wall. A sign says it opens to show a baby dinosaur. A faint yellow light glows through the crack in its lid."
+    }
+  ],
+  "cites": [
+    "dinosaur_hall",
+    "okafor_glow",
+    "ev_egg"
+  ],
+  "what": "The Dinosaur Hall's scenery, told to anyone from the first turn, shows a faint light glowing through the crack in the big dinosaur egg's lid: Ms. Okafor's gated clue okafor_glow, which comes out only once the empty torch peg or Oscar's lost torch is held, and which points at the hidden spot inside the egg.",
+  "fault": "free-surface-gives-away"
+}

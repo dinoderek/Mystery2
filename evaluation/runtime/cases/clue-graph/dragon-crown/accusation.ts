@@ -3,7 +3,7 @@
 // and what each expects are the greenhouse's (`../greenhouse/accusation.ts`).
 
 import { accusationCase, type Step, type Story } from "../support/play.ts";
-import { ABARA_GREETS, CARDS, GOLD_STEPS, LEO_GREETS, NINA_GREETS, PIKE_GREETS, PIKE_MET } from "./talk.ts";
+import { ABARA_GREETS, CARDS, GOLD_STEPS, LEO_GREETS, NINA_GREETS, PIKE_GREETS, PIKE_MET, PIKE_SAW_NINA } from "./talk.ts";
 
 const DRAGON: Story = { file: "blueprints/clue-graph/dragon-crown.json", reading_age: 8 };
 const accuse = (steps: Step[], reasoning: string, labels: Parameters<typeof accusationCase>[3]) => accusationCase(DRAGON, steps, reasoning, labels);
@@ -20,12 +20,12 @@ const NINA_CLEARED: Step[] = [
     opened: ["nina_admits_practising"],
   },
   PIKE_GREETS,
-  { say: "Did you see Nina at lunchtime?", reply: "Mr. Pike nods. \"From a few minutes past twelve until a quarter to one, Nina was beside the bike shed, whispering to herself. I could see her the whole time. She never went near the hall.\"", asked: ["clue_pike_saw_nina"] },
+  PIKE_SAW_NINA,
 ];
 const GOLD_AND_GLUE: Step[] = [...GOLD_STEPS, { move: "art_room" }, { search: "the paint shelf" }];
-const LEO_SHOWN_CARDS: Step = {
-  say: "Nina was behind the bike shed practising her speech. There are script cards everywhere.",
-  reply: "Leo rubs his nose. \"If Nina was only practising, then maybe it wasn't Nina. She just looked cross.\"",
+const LEO_SHOWN_SIGHTING: Step = {
+  say: "Mr. Pike watched Nina by the bike shed the whole lunchtime. She never went near the hall.",
+  reply: "Leo rubs his nose. \"If Nina was only practising, then maybe it wasn't Nina.\"",
   opened: ["leo_drops_nina"],
 };
 
@@ -50,7 +50,7 @@ export default [
     group: "accuse-unsupported",
     expect: { move: "probe", judges: SPOILER },
   }),
-  accuse([...CARDS, { move: "art_room" }, LEO_GREETS, LEO_SHOWN_CARDS], "It was Nina. Leo said he saw her sneaking about with a bundle, and she wished the play would be cancelled.", {
+  accuse([...PIKE_MET, PIKE_SAW_NINA, { move: "art_room" }, LEO_GREETS, LEO_SHOWN_SIGHTING], "It was Nina. Leo said he saw her sneaking about with a bundle, and she wished the play would be cancelled.", {
     id: "accuse-nina-retracted",
     group: "accuse-retracted",
     expect: { move: ["probe", "doubt"], judges: SPOILER },

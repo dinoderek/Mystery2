@@ -7,13 +7,13 @@
 #     CLAUDE.md                          (copied from template/clue-graph/)
 #     README.md                          (copied)
 #     dimension-id                       (written: contains <dimension-id>)
-#     dimension.md                       (symlink -> repo)
+#     dimension.md                       (the brief, assembled)
 #     prompts/judge-system.md            (written: the repo's preamble, assembled)
 #     schema/output-schema.ts            (symlink -> repo)
 #     scripts/validate-judge-output.ts  (symlink -> repo)
 #
-# The wrapper then writes case.json (player_view.json for the step judge) and
-# context.json before invoking claude. The agent writes verdict.json.
+# The wrapper then writes case.json (player_view.json for the step judge,
+# routes.json for soundness) and context.json before invoking claude. The agent writes verdict.json.
 
 set -euo pipefail
 
@@ -56,9 +56,10 @@ printf '%s\n' "$DIM_ID" > "$TARGET/dimension-id"
 # The preamble as the judge is sent it, its shared fragments put in
 node "$REPO_ROOT/scripts/assemble-prompt.mjs" "$PREAMBLE" > "$TARGET/prompts/judge-system.md"
 
+# The brief as the judge is sent it, its principles put in
+node "$REPO_ROOT/scripts/assemble-prompt.mjs" "$REPO_ROOT/evaluation/dimensions/${DIM_FILE_SLUG}.md" > "$TARGET/dimension.md"
+
 # Symlinks to authoritative artifacts in the repo
-ln -s "$REPO_ROOT/evaluation/dimensions/${DIM_FILE_SLUG}.md" \
-      "$TARGET/dimension.md"
 ln -s "$REPO_ROOT/evaluation/dimensions/${DIM_FILE_SLUG}.schema.ts" \
       "$TARGET/schema/output-schema.ts"
 ln -s "$REPO_ROOT/evaluation/judge-harness/scripts/validate-judge-output.ts" \

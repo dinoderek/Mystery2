@@ -41,14 +41,19 @@ describe("the clue-graph/4 migration", () => {
   });
 
   it("gives every case its committed form, with the routes it had, and leaves it alone the second time", () => {
-    // Each case's culprit routes in turns, as clue-graph/4 had them.
+    // Each case's culprit routes in turns, as committed: the migration changed
+    // none. Since, the mock case's pantry shelf is hidden behind the crumbs, a
+    // turn more on two routes, and the stopped clock's routes, now through
+    // conclusions, take the same turns in another order. Dragon-crown's
+    // second route clears Nina on Mr. Pike alone, a turn less, and the
+    // greenhouse welly-print route asks Ms. Hale about the wellies, a turn more.
     const routes: Record<string, number[]> = {
-      "dragon-crown": [4, 4, 7],
-      "greenhouse-prizewinner": [8, 5, 8],
+      "dragon-crown": [4, 4, 6],
+      "greenhouse-prizewinner": [8, 6, 8],
       "midnight-train": [7, 6, 4, 5],
       "missing-blue-rosette": [4, 4, 6],
-      "mock-case": [5, 3, 5],
-      "the-stopped-clock": [5, 9, 8, 7],
+      "mock-case": [6, 4, 5],
+      "the-stopped-clock": [5, 8, 7, 9],
     };
     for (const file of jsonIn(CASES)) {
       const graph = validateClueGraph(readJson(file));

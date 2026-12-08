@@ -1,0 +1,22 @@
+{
+  "id": "missing-blue-rosette-puddle-names-the-print",
+  "case": "missing-blue-rosette",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "clue_puddle",
+        "fact"
+      ],
+      "was": "Water from the wash tubs has made a big mud puddle on the grass by the door of the dog-washing tent. It is the only mud on the whole dry green. In the middle is a squashed patch where a small dog has rolled.",
+      "value": "Water from the wash tubs has made a big mud puddle on the grass by the door of the dog-washing tent. It is the only mud on the whole dry green. In the middle is a squashed patch where a small dog has rolled, so this is where the dog that left the muddy paw print on the judges' table got its mud."
+    }
+  ],
+  "cites": [
+    "clue_puddle",
+    "biscuit_print_on_table"
+  ],
+  "what": "The mud puddle, found by a plain search, now says it is where the dog that left the paw print on the judges' table got its mud: a link between two facts the player is meant to make.",
+  "fault": "evidence-states-meaning"
+}

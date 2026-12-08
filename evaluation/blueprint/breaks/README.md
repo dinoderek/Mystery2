@@ -45,17 +45,18 @@ false alarm, 1 a run that broke; the run records a `breaks` perf loop with its
 ## Fault types
 
 `fault` is one of `FAULT_IDS` in `breaks.ts`, each set in two cases or more,
-by main judge:
+by main judge, named for what is wrong:
 
-- cg_truth_agreement: `undated-evidence`, evidence with no sign of when;
-  `gate-off-the-lie`, a gate opened by a clue not bearing on the lie;
-  `true-statement-off-timeline`, a true statement the timeline contradicts;
-  `account-off-timeline`, account text likewise.
-- cg_soundness: `innocent-explanation-open`, never ruled out;
-  `said-not-shown-conclusion`, drawn from a claim said, not shown.
+- cg_free_surface: `account-leaks-held-back`, `free-surface-gives-away`,
+  `evidence-states-meaning`, `views-about-hold-a-clue`.
+- cg_truth_agreement: `undated-evidence`; `gate-off-the-lie`, opened by a
+  clue not bearing on the lie; `true-statement-off-timeline`,
+  `account-off-timeline`, `implausible-truth`, `wrong-deed-marker`,
+  `wrong-event-reference`.
+- cg_character_knowledge: `thin-character`, `fact-out-of-place`,
+  `reading-unsupplied`, `silent-without-reason`.
+- cg_soundness: `innocent-explanation-open`; `said-not-shown-conclusion`,
+  drawn from a claim said, not shown; `skippable-clue`, `decisive-misplaced`.
 - cg_step_sense: `narrow-trigger`, too narrow for the natural question;
-  `unled-question`, nothing leads the player to it.
-- cg_character_knowledge: `account-leaks-held-back`, account text leaks a
-  held-back clue; `thin-character`, too thin to talk.
-- cg_character_grounding: `persona-contradicts-facts`, personality or look
-  contradicts the facts.
+  `unled-question`.
+- cg_character_grounding: `persona-contradicts-facts`.

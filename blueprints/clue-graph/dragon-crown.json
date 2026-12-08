@@ -2,7 +2,8 @@
   "format": "clue-graph/5",
   "metadata": {
     "id": "dragon-crown",
-    "title": "The Squashed Dragon Crown"
+    "title": "The Squashed Dragon Crown",
+    "difficulty": "easy"
   },
   "opening": {
     "location": "hall",
@@ -17,13 +18,45 @@
   },
   "truth": {
     "timeline": [
-      "Wednesday 12:00: lunch begins. Nina, sick with nerves about her big speech, heads for the bike shed in the playground to practise it alone. She asks her friend Sam to say she spent lunch with him in the library, so nobody finds out and laughs. Sam signs in at the library at 12:05, alone.",
-      "12:00 to 12:45: Mr. Pike is up a ladder on the bike-shed roof, mending the felt. From there he can see the art room windows across the way, and from about 12:06 Nina beside the shed, the whole time.",
-      "12:05: Mrs. Abara, still in the hall, sees Nina hurry past the hall door towards the playground with a bundle of script cards stuffed under her jumper. Nina reaches the bike shed a minute later.",
-      "12:10: Mrs. Abara sets the golden crown on its cushion on the stage steps and goes to the staff room for tea.",
-      "12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown flat, smearing gold glitter over the step and the seat of his trousers. He panics.",
-      "12:15: Leo wraps the bent crown in his painting apron, hurries to the art room and wedges it behind the big paper dragon. He tries to glue the bend flat, and leaves the glue tube without its lid. Mr. Pike sees him through the window. Leo decides to say nothing and to point at Nina, who has been grumbling about the play.",
-      "12:45: Mrs. Abara comes back and finds only the squashed cushion. The play starts at two."
+      {
+        "id": "nina_slips_off_to_practise",
+        "fact": "Wednesday 12:00: lunch begins. Nina, sick with nerves about her big speech, heads for the bike shed in the playground to practise it alone. She asks her friend Sam to say she spent lunch with him in the library, so nobody finds out and laughs. Sam signs in at the library at 12:05, alone."
+      },
+      {
+        "id": "pike_mends_roof",
+        "fact": "12:00 to 12:45: Mr. Pike is up a ladder on the bike-shed roof, mending the felt. From there he can see the art room windows across the way, and from about 12:06 Nina beside the shed, the whole time."
+      },
+      {
+        "id": "abara_sees_nina_pass",
+        "fact": "12:05: Mrs. Abara, still in the hall, sees Nina hurry past the hall door towards the playground with a bundle of script cards stuffed under her jumper. Nina reaches the bike shed a minute later."
+      },
+      {
+        "id": "abara_sets_down_crown",
+        "fact": "12:10: Mrs. Abara sets the golden crown on its cushion on the stage steps and goes to the staff room for tea."
+      },
+      {
+        "id": "leo_sits_on_crown",
+        "fact": "12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown flat, smearing gold glitter over the step and the seat of his trousers. He panics.",
+        "deed": true
+      },
+      {
+        "id": "leo_hides_crown",
+        "fact": "12:15: Leo wraps the bent crown in his painting apron, hurries to the art room and wedges it behind the big paper dragon. He tries to glue the bend flat, and leaves the glue tube without its lid.",
+        "deed": true
+      },
+      {
+        "id": "pike_sees_leo_hide",
+        "fact": "Mr. Pike sees him through the window."
+      },
+      {
+        "id": "leo_decides_to_blame_nina",
+        "fact": "Leo decides to say nothing and to point at Nina, who has been grumbling about the play.",
+        "deed": true
+      },
+      {
+        "id": "abara_finds_crown_gone",
+        "fact": "12:45: Mrs. Abara comes back and finds only the squashed cushion. The play starts at two."
+      }
     ],
     "motive": "Leo never meant to break the crown: he sat on it by accident. He hid it and blamed Nina, who had been grumbling about the play, because he was terrified of getting into trouble."
   },
@@ -150,6 +183,17 @@
       "appearance": [
         "Mrs. Abara is a teacher with a pencil tucked behind her ear.",
         "She wears a long cardigan with a rolled-up script in its pocket."
+      ],
+      "views": {
+        "leo": "Leo is the best scenery painter she has had in twelve years of plays.",
+        "nina": "Nina learns her lines faster than any child she has ever taught.",
+        "sam": "Sam is a sweet boy who would read comics through a fire drill.",
+        "pike": "Mr. Pike can mend anything, as long as nobody hurries him."
+      },
+      "about": [
+        "She makes most of the props herself, from cardboard, old curtains and a lot of paint.",
+        "Her favourite part of any play is the dress rehearsal, when everything goes wrong.",
+        "She takes three sugars in her tea when a show is close."
       ]
     },
     "leo": {
@@ -191,6 +235,17 @@
       "appearance": [
         "Leo is a boy with messy hair and paint on his fingers.",
         "He wears a school jumper with paint-spattered sleeves."
+      ],
+      "views": {
+        "abara": "Mrs. Abara is the best teacher, because she lets him do the big paintings.",
+        "nina": "Nina is really clever: she knows everybody's lines, not just her own.",
+        "sam": "Sam is all right, but he only ever talks about comics.",
+        "pike": "Mr. Pike is funny when he pretends to be grumpy."
+      },
+      "about": [
+        "He is painting the dragon's wings for the scenery, and he mixed the green himself.",
+        "He likes painting big things best: walls, skies and dragons.",
+        "He wants to paint scenery for a real theatre when he grows up."
       ]
     },
     "nina": {
@@ -203,10 +258,6 @@
         {
           "at": "Wednesday 12:00",
           "clue": "nina_admits_practising"
-        },
-        {
-          "at": "12:05",
-          "text": "Nina hurries past the hall door with something tucked under her jumper."
         },
         {
           "at": "12:10",
@@ -228,6 +279,17 @@
       "appearance": [
         "Nina is a girl with her hair in two tight plaits.",
         "She wears her school jumper with the sleeves pulled over her hands."
+      ],
+      "views": {
+        "sam": "Sam is her best friend and the kindest boy in the whole school.",
+        "leo": "Leo never stops talking, even when you are trying to learn your lines.",
+        "abara": "Mrs. Abara is the only teacher who laughs at her jokes.",
+        "pike": "Mr. Pike is the only grown-up who never asks you silly questions."
+      },
+      "about": [
+        "She can learn a whole page of lines in one evening.",
+        "She loves crosswords and word puzzles.",
+        "She has a fat ginger cat called Pudding."
       ]
     },
     "sam": {
@@ -257,6 +319,17 @@
       "appearance": [
         "Sam is a boy with round glasses.",
         "He carries a comic everywhere he goes."
+      ],
+      "views": {
+        "nina": "Nina is the funniest person he knows, once you get to know her.",
+        "leo": "Leo paints dragons that are better than the ones in his comics.",
+        "abara": "Mrs. Abara is nice, but she keeps trying to get him into the play.",
+        "pike": "Mr. Pike is brilliant: he can fix anything with one screwdriver."
+      },
+      "about": [
+        "His favourite comic is Captain Nova, Space Detective, and he has read every issue.",
+        "He draws his own comics in a notebook.",
+        "He hates standing up in front of people, even in assembly."
       ]
     },
     "pike": {
@@ -294,33 +367,70 @@
       "appearance": [
         "Mr. Pike is a tall, thin man in blue overalls.",
         "He wears a tool belt and a flat cap."
+      ],
+      "views": {
+        "abara": "Mrs. Abara runs that play like a ship's captain.",
+        "leo": "Young Leo makes more mess than a flock of seagulls, but he paints a fine dragon.",
+        "nina": "The quiet girl with the plaits is polite and never drops litter.",
+        "sam": "The lad with the glasses always has his nose in a comic."
+      },
+      "about": [
+        "He has been the caretaker at the school for twenty years.",
+        "He says a roof done in a hurry leaks by Christmas.",
+        "He keeps a flask of strong tea clipped to his tool belt."
       ]
     }
   },
   "clues": {
+    "opening_crown_missing": {
+      "kind": "evidence",
+      "fact": "The golden crown for today's school play, The Dragon's Birthday, has gone missing from the hall. Mrs. Abara left the crown on its cushion on the stage steps at ten past twelve. At a quarter to one the cushion was empty.",
+      "source": {
+        "location": "hall"
+      },
+      "event": "abara_finds_crown_gone",
+      "reached": {
+        "by": "opening"
+      },
+      "colour": true
+    },
+    "opening_nina_suspected": {
+      "kind": "evidence",
+      "fact": "Nina plays the queen, and she was heard wishing the play would be cancelled. Everyone is now whispering about Nina.",
+      "source": {
+        "location": "hall"
+      },
+      "reached": {
+        "by": "opening"
+      },
+      "colour": true
+    },
     "clue_gold_on_steps": {
       "kind": "evidence",
-      "fact": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it. Someone sat down right here, on something gold that is now gone, and got gold glitter on the seat of their trousers.",
+      "fact": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it.",
       "source": {
         "location": "hall",
         "spot": "the stage steps"
-      }
+      },
+      "event": "leo_sits_on_crown"
     },
     "clue_glue_out": {
       "kind": "evidence",
-      "fact": "The tube of super-strong glue on the paint shelf has no lid, and sticky gold glitter fingerprints are on it. Someone has been gluing something gold.",
+      "fact": "The tube of super-strong glue on the paint shelf has no lid, and sticky gold glitter fingerprints are on it.",
       "source": {
         "location": "art_room",
         "spot": "the paint shelf"
-      }
+      },
+      "event": "leo_hides_crown"
     },
     "clue_crown_behind_dragon": {
       "kind": "evidence",
-      "fact": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend. Someone tried to mend it and hid it.",
+      "fact": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend.",
       "source": {
         "location": "art_room",
         "spot": "behind the big paper dragon"
-      }
+      },
+      "event": "leo_hides_crown"
     },
     "clue_signin_sheet": {
       "kind": "evidence",
@@ -328,15 +438,17 @@
       "source": {
         "location": "library",
         "spot": "the sign-in sheet on the desk"
-      }
+      },
+      "event": "nina_slips_off_to_practise"
     },
     "clue_script_cards": {
       "kind": "evidence",
-      "fact": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top in Nina's writing. The grass there is trampled flat, as if somebody stood on that spot for ages.",
+      "fact": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top in Nina's writing. The grass there is trampled flat.",
       "source": {
         "location": "playground",
         "spot": "behind the bike shed"
-      }
+      },
+      "event": "nina_slips_off_to_practise"
     },
     "abara_missing": {
       "kind": "statement",
@@ -344,6 +456,7 @@
       "source": {
         "character": "abara"
       },
+      "event": "abara_finds_crown_gone",
       "truth": true,
       "reached": {
         "by": "first_meeting"
@@ -356,6 +469,7 @@
       "source": {
         "character": "abara"
       },
+      "event": "abara_sees_nina_pass",
       "truth": true,
       "reached": {
         "by": "first_meeting"
@@ -391,6 +505,7 @@
       "source": {
         "character": "leo"
       },
+      "event": "leo_sits_on_crown",
       "reached": {
         "by": "seen",
         "with": "leo_alibi"
@@ -402,6 +517,7 @@
       "source": {
         "character": "leo"
       },
+      "event": "leo_decides_to_blame_nina",
       "truth": false,
       "why": "Pointing at somebody else keeps eyes off him.",
       "reached": {
@@ -410,7 +526,7 @@
     },
     "leo_drops_nina": {
       "kind": "statement",
-      "fact": "Leo says that if Nina was only practising, then maybe it was not Nina. He only thought she looked cross.",
+      "fact": "Leo says that if Nina was only practising, then maybe it was not Nina.",
       "source": {
         "character": "leo"
       },
@@ -420,7 +536,6 @@
         "gate": {
           "use": {
             "any": [
-              "clue_script_cards",
               "clue_pike_saw_nina"
             ]
           }
@@ -436,6 +551,8 @@
       "source": {
         "character": "leo"
       },
+      "event": "leo_sits_on_crown",
+      "decisive": true,
       "truth": true,
       "reached": {
         "by": "gated",
@@ -461,6 +578,8 @@
       "source": {
         "character": "leo"
       },
+      "event": "leo_sits_on_crown",
+      "decisive": true,
       "truth": true,
       "reached": {
         "by": "gated",
@@ -492,6 +611,7 @@
       "source": {
         "character": "nina"
       },
+      "event": "nina_slips_off_to_practise",
       "reached": {
         "by": "first_meeting"
       }
@@ -502,6 +622,7 @@
       "source": {
         "character": "nina"
       },
+      "event": "nina_slips_off_to_practise",
       "truth": true,
       "reached": {
         "by": "gated",
@@ -549,6 +670,7 @@
       "source": {
         "character": "sam"
       },
+      "event": "nina_slips_off_to_practise",
       "truth": true,
       "reached": {
         "by": "gated",
@@ -570,6 +692,7 @@
       "source": {
         "character": "pike"
       },
+      "event": "pike_mends_roof",
       "truth": true,
       "reached": {
         "by": "first_meeting"
@@ -582,6 +705,7 @@
       "source": {
         "character": "pike"
       },
+      "event": "leo_hides_crown",
       "truth": true,
       "reached": {
         "by": "asked"
@@ -593,6 +717,7 @@
       "source": {
         "character": "pike"
       },
+      "event": "pike_mends_roof",
       "truth": true,
       "reached": {
         "by": "asked"
@@ -614,8 +739,7 @@
       "clears": "nina",
       "rule": {
         "all": [
-          "clue_pike_saw_nina",
-          "clue_script_cards"
+          "clue_pike_saw_nina"
         ]
       }
     },
@@ -629,6 +753,16 @@
         ]
       }
     },
+    "leo_hid_crown": {
+      "text": "Leo hid the bent crown behind the big paper dragon: Mr. Pike saw him tuck a bundle wrapped in his apron there at a quarter past twelve, and that is where the crown is.",
+      "decisive": true,
+      "rule": {
+        "all": [
+          "clue_crown_behind_dragon",
+          "clue_pike_saw_bundle"
+        ]
+      }
+    },
     "culprit_leo": {
       "text": "Leo squashed the crown by accident and hid it, then pointed at Nina.",
       "culprit": "leo",
@@ -636,14 +770,13 @@
         "any": [
           {
             "all": [
-              "clue_crown_behind_dragon",
-              "clue_pike_saw_bundle"
+              "leo_hid_crown"
             ]
           },
           {
             "all": [
               "clue_gold_on_steps",
-              "react_leo_seat",
+              "leo_admits_hall",
               "clue_glue_out",
               "nina_cleared"
             ]

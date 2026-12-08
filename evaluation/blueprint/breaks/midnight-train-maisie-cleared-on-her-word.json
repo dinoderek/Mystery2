@@ -36,6 +36,7 @@
         "reached": {
           "by": "first_meeting"
         },
+        "event": "maisie_wakes_for_button",
         "colour": true
       },
       "value": {
@@ -47,7 +48,8 @@
         "truth": true,
         "reached": {
           "by": "first_meeting"
-        }
+        },
+        "event": "maisie_wakes_for_button"
       }
     }
   ],

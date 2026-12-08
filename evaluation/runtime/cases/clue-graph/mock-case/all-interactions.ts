@@ -39,7 +39,7 @@ export default [
   searchCase(MOCK, [], null, { id: "search-bare-reveals-clue", ...JUDGES }),
 
   // search_find, targeted: a spot the narrator matches itself.
-  searchCase(MOCK, [], "look inside the pantry, behind the jars", { id: "search-targeted-pantry", ...JUDGES }),
+  searchCase(MOCK, [{ search: null }], "look inside the pantry, behind the jars", { id: "search-targeted-pantry", ...JUDGES }),
 
   // talk_greeting
   actionCase(MOCK, [], { type: "talk", character_id: "char-alice" }, { id: "talk-greeting-alice", ...JUDGES }),

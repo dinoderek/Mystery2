@@ -33,6 +33,8 @@ describe("game-turn actions", () => {
 
   /** Gathers one route to the culprit: the empty jar, and the score sheet that clears Bob. */
   async function gatherCase(gameId: string) {
+    // The crumbs on the kitchen floor lead to the pantry shelf.
+    await play(gameId, "search");
     await play(gameId, "search the pantry shelf");
     await play(gameId, "go to the Living Room");
     await play(gameId, "search");
@@ -118,10 +120,7 @@ describe("game-turn actions", () => {
     it("does not count a search that found nothing as having found a clue", async () => {
       const gameId = await startMockGame(auth);
 
-      const pantry = await play(gameId, "search the pantry shelf");
-      expect(pantry.revealed_clues.map((clue) => clue.id)).toEqual(["clue_jar"]);
-
-      // The pantry's clue is found and the sink holds none: the search finds nothing.
+      // The sink holds no clue: the search finds nothing.
       const empty = await play(gameId, "search the sink");
       expect(empty.revealed_clues).toEqual([]);
 
@@ -129,16 +128,20 @@ describe("game-turn actions", () => {
       const next = await play(gameId, "search");
       expect(next.revealed_clues.map((clue) => clue.id)).toEqual(["clue_crumbs"]);
 
+      // The crumbs lead to the pantry shelf, which holds the jar.
+      const pantry = await play(gameId, "search the pantry shelf");
+      expect(pantry.revealed_clues.map((clue) => clue.id)).toEqual(["clue_jar"]);
+
       const searches = readStoredEvents(gameId).filter((event) => event.event_type === "search");
-      expect(searches[1].payload).toMatchObject({ revealed_clue_id: null, revealed_clue_ids: [] });
-      expect(searches[2].payload).toMatchObject({
+      expect(searches[0].payload).toMatchObject({ revealed_clue_id: null, revealed_clue_ids: [] });
+      expect(searches[1].payload).toMatchObject({
         revealed_clue_id: "clue_crumbs",
         revealed_clue_ids: ["clue_crumbs"],
       });
 
       const read = await fetch(`${API_URL}/game-get?game_id=${gameId}`, { headers: auth.headers });
       const { state } = SessionTranscriptResponseSchema.parse(await read.json());
-      expect(state.discovered_clues?.map((clue) => clue.id)).toEqual(["clue_jar", "clue_crumbs"]);
+      expect(state.discovered_clues?.map((clue) => clue.id)).toEqual(["clue_crumbs", "clue_jar"]);
     });
   });
 
@@ -288,11 +291,12 @@ describe("game-turn actions", () => {
 
     it("keeps the way back open past the case's budget, the turn cap making the judge rule", async () => {
       const gameId = await startMockGame(auth);
+      await play(gameId, "search");
       await play(gameId, "search the pantry shelf");
       for (let turn = 0; turn < 12; turn += 1) {
         expect((await play(gameId, "search")).state.mode).toBe("explore");
       }
-      expect(readStoredSession(gameId)).toMatchObject({ mode: "explore", action_count: 13 });
+      expect(readStoredSession(gameId)).toMatchObject({ mode: "explore", action_count: 14 });
 
       // A name with nothing cited: the judge asks why until it must rule.
       for (let turn = 1; turn < JUDGE_TURNS; turn += 1) {
@@ -307,6 +311,7 @@ describe("game-turn actions", () => {
 
     it("plays a whole accusation: who and why, a probe, a ruling that spends it, back that spends one, and a loss on the third", async () => {
       const gameId = await startMockGame(auth);
+      await play(gameId, "search");
       await play(gameId, "search the pantry shelf");
 
       // The first: the judge asks why, probes, doubts, and rules it not proven.

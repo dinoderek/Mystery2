@@ -15,6 +15,7 @@
           "location": "cafe",
           "spot": "the biscuit tin on the counter"
         },
+        "event": "jack_eats_biscuits",
         "colour": true
       },
       "value": {
@@ -23,7 +24,8 @@
         "source": {
           "location": "cafe",
           "spot": "the biscuit tin on the counter"
-        }
+        },
+        "event": "jack_eats_biscuits"
       }
     },
     {
@@ -63,5 +65,6 @@
     "ev_cafe_slipper"
   ],
   "what": "Jack's alibi, that he and Oscar never got up all night, falls to the café crumbs and slipper print, but nothing the player can hold shows they are from the night: breakfast is in the café this morning, and the tin's 'midnight feast' is said, not shown.",
-  "fault": "undated-evidence"
+  "fault": "undated-evidence",
+  "known_miss": "With the story principles, at three samples on 8 Dec: caught 1 of 3. The passes read the café clues as from the night and named only a minor detail_mismatch on Mr. Dunmore's mopping; the catch named Jack's retraction not contradicted by undated clues."
 }

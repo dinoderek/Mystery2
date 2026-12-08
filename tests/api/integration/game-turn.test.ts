@@ -117,6 +117,8 @@ describe("game-turn endpoint", () => {
 
   /** Spends one accusation on the mock case: a reasoned line the judge probes, then `back`. */
   async function spendOne(gameId: string) {
+    // The crumbs on the kitchen floor lead to the pantry shelf, which holds the jar.
+    await played(gameId, "search");
     await played(gameId, "search the pantry shelf");
     expect((await played(gameId, "accuse Bob because of the empty cookie jar")).state.mode).toBe("accuse");
     await played(gameId, "back");
@@ -146,6 +148,7 @@ describe("game-turn endpoint", () => {
         ["accuse_back", null],
         ["accuse_failed", "continue"],
         ["accuse_back", null],
+        ["search", null],
         ["search", null],
         ["accuse_failed", "continue"],
         ["accuse_back", null],

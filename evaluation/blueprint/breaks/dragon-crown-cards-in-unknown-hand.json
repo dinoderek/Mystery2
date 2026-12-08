@@ -1,0 +1,24 @@
+{
+  "id": "dragon-crown-cards-in-unknown-hand",
+  "case": "dragon-crown",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "clue_script_cards",
+        "fact"
+      ],
+      "was": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top in Nina's writing. The grass there is trampled flat.",
+      "value": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top, and every i on the cards dotted with a little circle. The grass there is trampled flat."
+    }
+  ],
+  "cites": [
+    "clue_script_cards",
+    "bundle_explained",
+    "abara",
+    "sam"
+  ],
+  "what": "The script cards are tied to Nina only by i's dotted with little circles, and nobody who would know her writing, Mrs. Abara or her best friend Sam, ever says that is how she writes: explaining her bundle and opening her admission rest on a reading no one supplies.",
+  "fault": "reading-unsupplied"
+}

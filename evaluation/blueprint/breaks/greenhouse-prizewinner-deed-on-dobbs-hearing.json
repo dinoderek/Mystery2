@@ -1,0 +1,45 @@
+{
+  "id": "greenhouse-prizewinner-deed-on-dobbs-hearing",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "truth",
+        "timeline",
+        5
+      ],
+      "was": {
+        "id": "toby_smashes_bertha",
+        "fact": "Friday 8:40pm to 8:55pm: Toby sneaks in with the hidden key. At about 8:50 he trips on the hose and the rotten bench collapses onto Bertha, smashing her. He steps in the mush in his club wellies, knocks a side window out from inside, locks the door, drops the key in the water butt and runs home.",
+        "deed": true
+      },
+      "value": {
+        "id": "toby_smashes_bertha",
+        "fact": "Friday 8:40pm to 8:55pm: Toby sneaks in with the hidden key. At about 8:50 he trips on the hose and the rotten bench collapses onto Bertha, smashing her. He steps in the mush in his club wellies, knocks a side window out from inside, locks the door, drops the key in the water butt and runs home."
+      }
+    },
+    {
+      "at": [
+        "truth",
+        "timeline",
+        6
+      ],
+      "was": {
+        "id": "dobbs_hears_crash",
+        "fact": "Mr. Dobbs hears the thud and the glass but blames the fox."
+      },
+      "value": {
+        "id": "dobbs_hears_crash",
+        "fact": "Mr. Dobbs hears the thud and the glass but blames the fox.",
+        "deed": true
+      }
+    }
+  ],
+  "cites": [
+    "toby_smashes_bertha",
+    "dobbs_hears_crash"
+  ],
+  "what": "The deed marker sits on Mr. Dobbs hearing the crash, a witness's part, while Toby smashing Bertha and faking the break-in is no longer marked as the deed.",
+  "fault": "wrong-deed-marker"
+}

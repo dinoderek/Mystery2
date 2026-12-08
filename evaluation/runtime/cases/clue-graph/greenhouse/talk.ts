@@ -76,7 +76,7 @@ export const TOBY_SHOWN_GLASS: Step = {
 export const DOBBS_HEARD: Step = {
   say: "What did you hear last night?",
   reply: "Mr. Dobbs sets down his mug. \"At about ten to nine I heard a big thud from the garden, then smashing glass. I thought it was the fox at my bins again.\"",
-  asked: ["clue_dobbs_crash_time"],
+  opened: ["clue_dobbs_crash_time"],
 };
 export const TOBY_SHOWN_CAKE: Step = {
   say: "Bertha was smashed at ten to nine, and at nine Mr. Thorne bought carrot cake from Mia at the fair, across town.",
@@ -214,7 +214,8 @@ const wordedLine = [
 const asked = [
   line(DOBBS_MET, "What did you hear last night?", {
     id: "dobbs-asked-noise",
-    group: "asked",
+    // His crash time is gated on this line now, hinted by his slippers.
+    group: "worded-line",
     expect: { revealed_clue_ids: ["clue_dobbs_crash_time"], input_understood: true },
   }),
   line(TOBY_MET, "have you seen the greenhouse key?", {

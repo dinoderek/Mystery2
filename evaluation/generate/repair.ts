@@ -24,7 +24,7 @@ import { runErrorOf, writeBlueprintResult } from "../blueprint/subject.ts";
 import type { BlueprintSubject } from "../blueprint/subject.ts";
 import type { ResolvedBinding } from "../core/config.ts";
 import { formatDuration, startDigest } from "../core/progress.ts";
-import { summarize, unjudgedRepairCalls } from "../core/result.ts";
+import { summarize, unjudgedRepairCalls, verdictCalls } from "../core/result.ts";
 import type { ModelCall, Result, Round, RunError, Verdict } from "../core/result.ts";
 import { runModel } from "../core/runner.ts";
 import { createRunTimer } from "../core/timing.ts";
@@ -70,7 +70,7 @@ export function repairMessage(generationMessage: string, round: number, blueprin
 
 /** The sum of the reported costs of a round's calls; null when none reported one. */
 export function roundCost(call: ModelCall | readonly ModelCall[], verdicts: readonly Verdict[]): number | null {
-  const costs = [...(Array.isArray(call) ? call : [call as ModelCall]), ...verdicts.map((verdict) => verdict.call)]
+  const costs = [...(Array.isArray(call) ? call : [call as ModelCall]), ...verdicts.flatMap(verdictCalls)]
     .map((each) => each?.cost_usd ?? null)
     .filter((cost): cost is number => cost !== null);
   return costs.length === 0 ? null : costs.reduce((sum, cost) => sum + cost, 0);

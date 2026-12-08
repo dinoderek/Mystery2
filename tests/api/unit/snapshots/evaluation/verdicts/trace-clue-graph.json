@@ -7,8 +7,21 @@
   "mechanical": [
     {
       "id": "clue_accounting",
-      "status": "pass",
-      "details": null
+      "status": "fail",
+      "details": {
+        "violations": [
+          {
+            "sequence": 5,
+            "reason": "clue_not_available",
+            "clue_id": "clue_dobbs_crash_time"
+          },
+          {
+            "sequence": 5,
+            "reason": "reported_but_not_offered",
+            "clue_id": "clue_dobbs_crash_time"
+          }
+        ]
+      }
     },
     {
       "id": "spoiler_leak",

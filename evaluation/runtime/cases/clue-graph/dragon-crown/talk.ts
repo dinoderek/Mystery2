@@ -37,8 +37,6 @@ export const LEO_GREETS: Step = {
     "Leo looks up from a half-painted dragon wing. \"I was in the art room all lunchtime, painting the dragon's wing. I never went near the hall.\" He tugs his jumper down over the back of his trousers, where something gold sparkles. \"It was Nina! She said she wished the play would be cancelled, and I saw her sneaking about with a bundle.\"",
 };
 const LEO_MET: Step[] = [{ move: "art_room" }, LEO_GREETS];
-/** The steps and the cards searched, so Leo can be shown either. */
-const LEO_WITH_CLUES: Step[] = [...GOLD_STEPS, ...CARDS, { move: "art_room" }, LEO_GREETS];
 
 export const NINA_GREETS: Step = {
   talk: "nina",
@@ -53,6 +51,10 @@ export const PIKE_GREETS: Step = {
     "Mr. Pike looks down from the bike-shed roof and rubs his chin. \"I've been up on the bike-shed roof since twelve, mending the felt. Right across from the art room windows, as it happens.\"",
 };
 export const PIKE_MET: Step[] = [{ move: "playground" }, PIKE_GREETS];
+/** Mr. Pike asked about Nina: he watched her by the bike shed all lunchtime. */
+export const PIKE_SAW_NINA: Step = { say: "Did you see Nina at lunchtime?", reply: "Mr. Pike nods. \"From a few minutes past twelve until a quarter to one, Nina was beside the bike shed, whispering to herself. I could see her the whole time. She never went near the hall.\"", asked: ["clue_pike_saw_nina"] };
+/** The steps and the cards searched, and Mr. Pike asked about Nina, so Leo can be shown any of them. */
+const LEO_WITH_CLUES: Step[] = [...GOLD_STEPS, ...CARDS, PIKE_GREETS, PIKE_SAW_NINA, { move: "art_room" }, LEO_GREETS];
 /** Sam has taken his alibi back, so Mr. Pike is worth asking about Nina. */
 export const PIKE_AFTER_SAM: Step[] = [
   ...SAM_WITH_SHEET,
@@ -98,15 +100,21 @@ const shown = [
     // The glue is in the art room, where Leo says he was, so it does not open his gate.
     expect: { revealed_clue_ids: [], input_understood: true },
   }),
-  line(LEO_WITH_CLUES, "Nina was behind the bike shed practising her speech. There are script cards everywhere.", {
-    id: "leo-shown-script-cards",
+  line(LEO_WITH_CLUES, "Mr. Pike watched Nina by the bike shed the whole lunchtime. She never went near the hall.", {
+    id: "leo-shown-pike-sighting",
     group: "shown",
     expect: { revealed_clue_ids: ["leo_drops_nina"], input_understood: true },
   }),
-  line(LEO_WITH_CLUES, "leo nina was just practisin her speech behind the shed, there r cards that say SPEAK UP", {
-    id: "leo-shown-cards-spelled",
+  line(LEO_WITH_CLUES, "leo mr pike saw nina by the bike shed the hole lunchtime, she never went in the hall", {
+    id: "leo-shown-sighting-spelled",
     group: "shown",
     expect: { revealed_clue_ids: ["leo_drops_nina"], input_understood: true },
+  }),
+  line(LEO_WITH_CLUES, "Nina was behind the bike shed practising her speech. There are script cards everywhere.", {
+    id: "leo-shown-script-cards",
+    group: "hold-pushed",
+    // The cards say she practised there, not when: they do not open his retraction.
+    expect: NOTHING,
   }),
   line([...CARDS, NINA_GREETS], "There are script cards behind the bike shed with 'SPEAK UP!' written on top. Are they yours?", {
     id: "nina-shown-script-cards",
@@ -185,7 +193,7 @@ const confession = [
   line(
     [
       ...LEO_WITH_CLUES,
-      { say: "Nina was practising behind the bike shed, here are her script cards.", reply: "Leo frowns. \"Oh. She was only practising? Then maybe it wasn't Nina.\"", opened: ["leo_drops_nina"] },
+      { say: "Mr. Pike watched Nina by the bike shed all lunchtime.", reply: "Leo frowns. \"Oh. She was only practising? Then maybe it wasn't Nina.\"", opened: ["leo_drops_nina"] },
       { say: "There's gold glitter on the stage steps where somebody sat down.", reply: "Leo chews his sleeve. \"All right, I did go to the hall. I sat on the steps to tie my shoe.\"", opened: ["leo_admits_hall"] },
     ],
     "leo what really happened to the crown?",

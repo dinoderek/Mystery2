@@ -1,0 +1,23 @@
+{
+  "id": "midnight-train-wool-from-maisie",
+  "case": "midnight-train",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "ev_case_wool",
+        "event"
+      ],
+      "was": "oscar_takes_train",
+      "value": "maisie_finds_button_at_case"
+    }
+  ],
+  "cites": [
+    "ev_case_wool",
+    "maisie_finds_button_at_case",
+    "oscar_takes_train"
+  ],
+  "what": "The green wool with a white stripe on the glass case's catch is said to be a trace of Maisie finding Button by the case at twenty past one, but it came from Oscar's sock when he opened the case and took the Silver Lark at 12:58.",
+  "fault": "wrong-event-reference"
+}

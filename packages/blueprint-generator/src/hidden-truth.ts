@@ -2,6 +2,8 @@ import { isDeepStrictEqual } from "node:util";
 
 import { z } from "zod";
 
+import { TimelineEntrySchema } from "../../shared/src/clue-graph-schema.ts";
+
 const text = z.string().trim().min(1);
 const id = z
   .string()
@@ -16,7 +18,7 @@ const location = z.object({ name: text }).strict();
 /** Immutable story facts shared by generation strategies; no authored routes or clues. */
 export const HiddenTruthSeedSchema = z
   .object({
-    truth: z.object({ timeline: z.array(text).min(1), motive: text }).strict(),
+    truth: z.object({ timeline: z.array(TimelineEntrySchema).min(1), motive: text }).strict(),
     characters: z
       .record(id, character)
       .refine((value) => Object.keys(value).length > 0, "Must not be empty"),
@@ -149,7 +151,7 @@ export function coreTruthIssues(candidate: unknown, seed: HiddenTruthSeed): Hidd
   const issues: HiddenTruthIssue[] = [];
   let cursor = 0;
   seed.truth.timeline.forEach((event, index) => {
-    const found = timeline.indexOf(event, cursor);
+    const found = timeline.findIndex((entry, at) => at >= cursor && isDeepStrictEqual(entry, event));
     if (found < 0) issues.push({ path: ["truth", "timeline", index], message: "Must preserve the exact core event in order" });
     else cursor = found + 1;
   });

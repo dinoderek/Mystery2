@@ -1,5 +1,45 @@
 {
   "dimension_id": "cg_soundness",
   "context": null,
-  "case": "<shared>"
+  "case": "<shared>",
+  "routes": [
+    {
+      "route": "r1",
+      "clues": [
+        "toby_confession"
+      ],
+      "confession": true,
+      "decisive": [
+        "toby_confession"
+      ]
+    },
+    {
+      "route": "r2",
+      "clues": [
+        "clue_welly_prints",
+        "hale_club_wellies",
+        "clue_dobbs_crash_time",
+        "clue_thorne_mia_cake"
+      ],
+      "confession": false,
+      "decisive": [
+        "mia_cleared"
+      ]
+    },
+    {
+      "route": "r3",
+      "clues": [
+        "clue_glass_outside",
+        "clue_key_in_water_butt",
+        "clue_spare_key_book",
+        "clue_hale_key_last_seen",
+        "clue_dobbs_crash_time",
+        "clue_thorne_mia_cake"
+      ],
+      "confession": false,
+      "decisive": [
+        "mia_cleared"
+      ]
+    }
+  ]
 }

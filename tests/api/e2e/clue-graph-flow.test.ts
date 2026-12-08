@@ -55,9 +55,14 @@ describe("the greenhouse clue-graph case", () => {
   it("is won on the welly prints with Mia cleared, after the judge asks what shows it, a free back, more exploring and a probe", async () => {
     const { last, clues, answers, narration } = await playThrough("clue-graph-win", [
       "search the smashed pumpkin",
+      "talk to Ms. Hale",
+      // Whose wellies they are is hers to tell when asked: the mock asks by the clue's id.
+      "Who has leaf wellies like these? hale_club_wellies",
+      "bye",
       "go to the workshop",
       "talk to Mr. Dobbs",
-      "What about the noise last night?",
+      // His crash time is gated on asking what he heard: the mock presses a worded line by its id.
+      "What did you hear from your window last night? clue_dobbs_crash_time",
       "bye",
       "accuse",
       "It was Toby.",
@@ -65,15 +70,15 @@ describe("the greenhouse clue-graph case", () => {
       "go to the garden",
       "talk to Mr. Thorne",
       "bye",
-      "accuse Toby did it: his welly prints are in the pumpkin.",
+      "accuse Toby did it: his welly prints are in the pumpkin, and only he and Mia have leaf wellies.",
       "He did it: there was a big thud and smashing glass at ten to nine, while the carrot cake was sold across town at nine.",
       "Why did Toby do it?",
     ]);
-    const asked = answers[6];
+    const asked = answers[9];
     expect(asked.kind === "turn" && asked.events[0]).toMatchObject({ event_type: "accuse_failed", payload: { clue_graph_accusation: { move: "clarify" } } });
     expect(asked.kind === "turn" && asked.state).toMatchObject({ mode: "accuse", accusations_left: 3 });
-    expect(answers[7].kind === "turn" && answers[7].state).toMatchObject({ mode: "explore", accusations_left: 3 });
-    expect(clues).toEqual(expect.arrayContaining(["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"]));
+    expect(answers[10].kind === "turn" && answers[10].state).toMatchObject({ mode: "explore", accusations_left: 3 });
+    expect(clues).toEqual(expect.arrayContaining(["clue_welly_prints", "hale_club_wellies", "clue_dobbs_crash_time", "clue_thorne_mia_cake"]));
     const won = answers.at(-2);
     expect(won?.kind === "turn" && won.result).toBe("win");
     // Solved, a question about the case is answered from the truth, free.
@@ -133,7 +138,8 @@ describe("the greenhouse clue-graph case", () => {
       "search the water butt by the door",
       "go to the workshop",
       "talk to Mr. Dobbs",
-      "What about the noise last night?",
+      // His crash time is gated on asking what he heard: the mock presses a worded line by its id.
+      "What did you hear from your window last night? clue_dobbs_crash_time",
       "bye",
       "search",
       "go to the garden",

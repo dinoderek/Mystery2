@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { checkAccounts } from "./clue-graph-account.ts";
+import { checkChallenge } from "./clue-graph-challenge.ts";
 import { conditionLeaves, conditionMet, conditionParts, has, reachClues } from "./clue-graph-reach.ts";
 import { cheapestRoute } from "./clue-graph-route.ts";
 import { checkStory } from "./clue-graph-story.ts";
@@ -311,6 +312,8 @@ function checkShape(graph: ClueGraphCase, report: Report) {
   for (const [id, clue] of Object.entries(graph.clues)) {
     checkOwnInference(graph, id, clue, report);
     if (clue.kind === "evidence") {
+      // Evidence given in the opening is in no search.
+      if (clue.reached?.by === "opening") continue;
       const place = JSON.stringify([clue.source.location, clue.source.spot ?? null]);
       spots.set(place, [...(spots.get(place) ?? []), id]);
       continue;
@@ -368,13 +371,14 @@ function checkGraph(graph: ClueGraphCase, report: Report, story: boolean) {
   )!;
   if (conditionMet(graph, conclusion.rule, holds) && cheapestRoute(graph, conclusion.rule) === null)
     report(["conclusions", culprit, "rule"], `Conclusion "${culprit}" has no route without a bluff`);
-  if (story) checkStory(graph, reached, report);
+  if (story) checkChallenge(graph, checkStory(graph, reached, report), report);
 }
 
 export interface ValidateOptions {
   /**
-   * The story and account checks, for an authored case (`clue-graph-story.ts`,
-   * `clue-graph-account.ts`); on by default. A saved game's snapshot leaves
+   * The story, account and challenge checks, for an authored case
+   * (`clue-graph-story.ts`, `clue-graph-account.ts`, `clue-graph-challenge.ts`,
+   * which also requires the fields the story principles read); on by default. A saved game's snapshot leaves
    * them out: they judge how good a case is, not whether a game started on it
    * can be played, and a stricter check must not lock a saved game out.
    */

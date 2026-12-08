@@ -40,7 +40,7 @@ import { runIdentity } from "../core/run-identity.ts";
 import { findEntry, judgesFor } from "../core/registry.ts";
 import type { JudgeEntry } from "../core/registry.ts";
 import { formatDuration } from "../core/progress.ts";
-import type { Result, Verdict } from "../core/result.ts";
+import { verdictCalls, type Result, type Verdict } from "../core/result.ts";
 import { loadConfig, resolveBinding } from "../core/config.ts";
 import type { ResolvedBinding } from "../core/config.ts";
 import { bindingLabel, contentHash } from "../core/suite-attributes.ts";
@@ -455,23 +455,23 @@ export interface JudgeTotal {
 export function judgeTotals(results: readonly Result[]): JudgeTotal[] {
   const totals = new Map<string, JudgeTotal>();
   for (const result of results)
-    for (const verdict of result.verdicts) {
-      if (!verdict.call) continue;
-      const total = totals.get(verdict.id) ?? {
-        judge: verdict.id,
-        calls: 0,
-        durationMs: 0,
-        costUsd: null,
-        costed: 0,
-      };
-      total.calls += 1;
-      total.durationMs += verdict.call.duration_ms;
-      if (verdict.call.cost_usd !== null) {
-        total.costUsd = (total.costUsd ?? 0) + verdict.call.cost_usd;
-        total.costed += 1;
+    for (const verdict of result.verdicts)
+      for (const call of verdictCalls(verdict)) {
+        const total = totals.get(verdict.id) ?? {
+          judge: verdict.id,
+          calls: 0,
+          durationMs: 0,
+          costUsd: null,
+          costed: 0,
+        };
+        total.calls += 1;
+        total.durationMs += call.duration_ms;
+        if (call.cost_usd !== null) {
+          total.costUsd = (total.costUsd ?? 0) + call.cost_usd;
+          total.costed += 1;
+        }
+        totals.set(verdict.id, total);
       }
-      totals.set(verdict.id, total);
-    }
   return [...totals.values()].sort((a, b) =>
     a.judge < b.judge ? -1 : a.judge > b.judge ? 1 : 0,
   );

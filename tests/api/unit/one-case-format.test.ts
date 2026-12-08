@@ -209,13 +209,14 @@ describe("the retired formats", () => {
 });
 
 describe("evaluation", () => {
-  it("registers the clue-graph check, the five clue-graph judges, and the game and turn judges, and nothing else", () => {
+  it("registers the clue-graph check, the six clue-graph judges, and the game and turn judges, and nothing else", () => {
     expect(REGISTRY.map((entry) => entry.id)).toEqual([
       "clue_graph_valid",
       "cg_soundness",
       "cg_truth_agreement",
       "cg_character_grounding",
       "cg_character_knowledge",
+      "cg_free_surface",
       "cg_step_sense",
       "clue_accounting",
       "spoiler_leak",

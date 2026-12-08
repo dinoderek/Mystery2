@@ -11,11 +11,21 @@ export const schema = z
         })
         .strict(),
     ),
+    routes: z.array(
+      z
+        .object({
+          route: z.string(),
+          skippable: z.array(z.string()),
+          decisive_right: z.boolean(),
+          note: z.string(),
+        })
+        .strict(),
+    ),
     findings: z.array(
       z
         .object({
           severity: z.enum(["major", "minor"]),
-          kind: z.enum(["does_not_follow", "wrong_target", "says_more"]),
+          kind: z.enum(["does_not_follow", "wrong_target", "skippable", "decisive_misplaced", "says_more"]),
           ids: z.array(z.string()).min(1),
           explanation: z.string().min(1),
         })

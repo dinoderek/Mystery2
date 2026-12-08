@@ -348,7 +348,8 @@ describe("the blueprint judge wrapper", () => {
       ...(dimension === null ? {} : { EVAL_DIMENSION_ID: dimension }),
     };
     const wrapper = path.join(ROOT, "evaluation/config/wrappers/claude-judge.sh");
-    const result = spawnSync("bash", [wrapper, path.join(dir, "system.txt"), path.join(dir, "user.json")], { encoding: "utf8", env });
+    // Run from the scratch folder, so a plain call's stand-in writes its verdict there, not in the repo.
+    const result = spawnSync("bash", [wrapper, path.join(dir, "system.txt"), path.join(dir, "user.json")], { encoding: "utf8", env, cwd: dir });
     return { status: result.status, args: JSON.parse(fs.readFileSync(path.join(dir, "args.json"), "utf8")) as string[] };
   }
 

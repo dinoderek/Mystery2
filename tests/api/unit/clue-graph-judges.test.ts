@@ -111,6 +111,14 @@ describe("each judge's prompt and answer", () => {
     expect((answer as { messages: string[] }).messages.join("\n")).toMatch(/no_such_clue/);
   });
 
+  it("never lets the advisory interest question fail a case: an indistinct character is minor, never major", async () => {
+    const definition = await loadJudge("cg_character_grounding");
+    const good = ANSWERS["blueprint.cg_character_grounding"];
+    const indistinct = (severity: string) => ({ ...good, findings: [{ severity, kind: "indistinct", ids: ["toby"], explanation: "Sounds like Mia." }] });
+    expect(validateJudgeAnswer(definition, indistinct("minor"), greenhouse)).toMatchObject({ ok: true });
+    expect(validateJudgeAnswer(definition, indistinct("major"), greenhouse)).toMatchObject({ ok: false, stage: "shape" });
+  });
+
   it("lets a finding cite the opening", async () => {
     const definition = await loadJudge("cg_step_sense");
     const good = ANSWERS["blueprint.cg_step_sense"];

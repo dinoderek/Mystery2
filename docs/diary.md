@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 8 Dec | [Shared story principles, checked on main](#shared-story-principles-checked-on-main) | blueprints, judges, narrator, evals |
 | 8 Dec | [People beyond their clues](#people-beyond-their-clues) | narrator, judges, evals |
 | 8 Dec | [Eight steps from the brief to a case](#eight-steps-from-the-brief-to-a-case) | blueprints, evals |
 | 7-8 Dec | [One set of story principles, and a judge of what is free](#one-set-of-story-principles-and-a-judge-of-what-is-free) | blueprints, judges, evals |
@@ -62,6 +63,20 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 6-8 Dec
+
+### Shared story principles, checked on main
+
+*blueprints, judges, narrator, evals*
+
+- **Problem** Free evidence could give away its own reading, as the clock
+  weight did.
+- **Detected** Agents checked the merged case format, routes and prompts and
+  compared them with the recorded judge and play evaluations.
+- **Solution** The generator and six case judges use the same story principles.
+  The case checks enforce earned decisive facts and measure difficulty.
+- **Result** The judges caught 51 of 54 breaks in all three samples, passed 23 of 30 clean controls and passed both examples.
+  Probes found no faults across 26 characters. Blind guesses hit 14 of 15. The replacement clock passed five of six judges.
+  **Still open** Clean controls, free-surface skew, clock regeneration and sharing the judge preamble's case description.
 
 ### People beyond their clues
 
@@ -169,6 +184,8 @@ Nothing merged between 29 October and 9 November.
 [#490](https://github.com/dinoderek/Mystery2/pull/490),
 [#496](https://github.com/dinoderek/Mystery2/pull/496),
 [#497](https://github.com/dinoderek/Mystery2/pull/497),
+[#498](https://github.com/dinoderek/Mystery2/pull/498),
+[#499](https://github.com/dinoderek/Mystery2/pull/499),
 [#495](https://github.com/dinoderek/Mystery2/issues/495)
 
 ## 3-6 Dec

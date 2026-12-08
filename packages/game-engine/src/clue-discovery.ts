@@ -36,7 +36,7 @@ function readString(
 // greeting gives first words). Reads the `revealed_clue_ids` array plus the
 // single `revealed_clue_id` a search also records.
 export function eventRevealedClueIds(event: DiscoveryHistoryRow): string[] {
-  if (!["search", "ask", "talk"].includes(event.event_type)) return [];
+  if (!["start", "search", "ask", "talk"].includes(event.event_type)) return [];
   const ids = new Set(readStringArray(event.payload, "revealed_clue_ids"));
   const single = readString(event.payload, "revealed_clue_id");
   if (single) ids.add(single);
@@ -146,7 +146,7 @@ export function buildDiscoveryRecords(
       records.push({
         id,
         text: entry.text,
-        source: event.event_type === "search" ? "search" : "talk",
+        source: event.event_type === "search" || (event.event_type === "start" && entry.origin.kind === "location") ? "search" : "talk",
         origin: entry.origin,
         discovered_at: event.created_at ?? null,
         off_script: offScript.has(id),

@@ -302,7 +302,7 @@ describe("ai-provider mock role output", () => {
 });
 
 describe("mock one-liners", () => {
-  it("gives every listed case its opening fact as given, one line per id", async () => {
+  it("gives every listed case its whole opening as given, one line per id", async () => {
     const mockCase = readMockCase();
     const second = { ...mockCase, id: "second", clue_graph: { ...mockCase.clue_graph, opening: { ...mockCase.clue_graph.opening, facts: ["A bell rang."] } } };
     const request = await buildOneLinerRequest({ role: "one_liner", blueprints: [mockCase, second], reading_age: 7 });
@@ -310,7 +310,7 @@ describe("mock one-liners", () => {
       .generateRoleOutput({ ...request, parse: (value) => parseOneLinerOutput(value, [mockCase.id, "second"]) });
 
     expect([...lines.entries()]).toEqual([
-      [mockCase.id, `[Mock] ${mockCase.clue_graph.opening.facts[0]}`],
+      [mockCase.id, `[Mock] ${mockCase.clue_graph.opening.facts.join(" ")}`],
       ["second", "[Mock] A bell rang."],
     ]);
   });

@@ -63,6 +63,12 @@ const ROUTES_SOURCES = [
 /** The code that lays out what `judge game` sends, which a game-master judge's hash covers with `gameSubject`. */
 const GAME_LAYOUT_SOURCE = "evaluation/core/judge-prompt-shared.ts";
 
+const OPENING_PRIOR_SOURCES = [
+  "evaluation/judges/subject.ts",
+  "evaluation/lib/game-events.ts",
+  "evaluation/runtime/lib/judges.ts",
+];
+
 /** How many hex digits of SHA-256 a version's hash keeps. */
 const HASH_LENGTH = 16;
 
@@ -94,6 +100,7 @@ export function judgeHash(entry: JudgeEntry): string {
     // Only a game-master judge carries this, so no other judge's hash moves.
     ...(entry.turnCase ? { turn_case: entry.turnCase } : {}),
     ...(entry.gameSubject ? { game_subject: entry.gameSubject, game_layout: read(GAME_LAYOUT_SOURCE) } : {}),
+    ...(entry.openingPriors ? { opening_priors: OPENING_PRIOR_SOURCES.map(read) } : {}),
   };
   return createHash("sha256").update(JSON.stringify(identity)).digest("hex").slice(0, HASH_LENGTH);
 }

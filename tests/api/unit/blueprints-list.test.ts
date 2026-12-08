@@ -89,8 +89,8 @@ describe("blueprints-list", () => {
     const user = JSON.parse(sent.messages[1].content);
     expect(user.prompt).toContain(renderComplexityGuidance(7));
     expect(user.context.one_liner_context.cases).toEqual([
-      { id: LISTED.id, title: LISTED.metadata.title, fact: LISTED.clue_graph.opening.facts[0] },
-      { id: SECOND.id, title: "The Second Case", fact: "The bell rang twice." },
+      { id: LISTED.id, title: LISTED.metadata.title, facts: LISTED.clue_graph.opening.facts },
+      { id: SECOND.id, title: "The Second Case", facts: ["The bell rang twice."] },
     ]);
     expect(JSON.stringify(user)).not.toContain(FIXTURE.id);
     expect(blueprints.map((entry) => entry.one_liner)).toEqual(["Someone took the cookies!", "Why did the bell ring?"]);

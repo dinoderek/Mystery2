@@ -17,7 +17,10 @@
         ],
         "narration": "The broken glass from the side window lies outside on the brick path, not inside.",
         "is_accusation_phase": false,
-        "prior_revealed_clue_ids": []
+        "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing"
+        ]
       },
       {
         "sequence": 2,
@@ -33,6 +36,8 @@
         "narration": "Small welly prints with a leaf pattern are squished into the pumpkin mush.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside"
         ]
       },
@@ -50,6 +55,8 @@
         "narration": "Huge boot prints sink deep into the flower bed outside the broken window, near Mr. Thorne's fence. They are far too big for a child.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints"
         ]
@@ -66,6 +73,8 @@
         "narration": "You head to Mr. Dobbs's Workshop.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints"
@@ -86,6 +95,8 @@
         "narration": "Mr. Dobbs looks up from his steaming kettle. \"On my eight o'clock rounds I shone my torch in. Bertha was whole, and the door was locked.\" He rubs the back of his neck and glances at the garden window. \"I should have gone out last night, slippers or no slippers.\"",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints"
@@ -111,6 +122,8 @@
         "narration": "Mr. Dobbs scratches his head. \"At about ten to nine I heard a big thud from the garden, then smashing glass. I thought it was the fox at my bins again.\"",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints",
@@ -130,6 +143,8 @@
         "narration": "You head to Mr. Thorne's Garden.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints",
@@ -155,6 +170,8 @@
         "narration": "Mr. Thorne leans on his fence with his arms crossed. \"I was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. At nine o'clock I bought carrot cake from young Mia at the cake tent, across town. And I've never set foot in that school garden!\" His ears turn red, and he scuffs one huge boot on the grass.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints",
@@ -175,6 +192,8 @@
         "narration": "You head to The Potting Shed.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints",
@@ -201,6 +220,8 @@
         "narration": "On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints",
@@ -225,6 +246,8 @@
         "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Type \"back\" to go back: that is free.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints",
@@ -251,6 +274,8 @@
         "reading_age": 10,
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_window_broken",
+          "opening_key_missing",
           "clue_glass_outside",
           "clue_welly_prints",
           "clue_boot_prints",

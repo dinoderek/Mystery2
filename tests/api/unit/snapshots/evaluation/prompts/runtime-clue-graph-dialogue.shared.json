@@ -16,7 +16,9 @@
         ],
         "narration": "Oliver stands near the prize table, Pepper sitting at his feet. He is nine, with sticking-up hair, a striped jumper and Pepper's lead. Small currant crumbs dot his front. He brushes at them quickly. \"Hello! Isn't Pepper looking smart? I haven't been inside the marquee at all this morning, honest. And I'd never take the rosette!\"",
         "is_accusation_phase": false,
-        "prior_revealed_clue_ids": []
+        "prior_revealed_clue_ids": [
+          "opening_rosette_gone"
+        ]
       },
       {
         "sequence": 2,
@@ -30,6 +32,7 @@
         "narration": "You head to The Tea Stall.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_rosette_gone",
           "oliver_never_inside",
           "tell_oliver_crumbs"
         ]
@@ -48,6 +51,7 @@
         "narration": "Mrs. Dove turns, wiping her hands on her flowery apron. \"Well, hello, dear! I saw something funny this morning. At quarter past ten young Oliver came out of the marquee licking his fingers, looking very pleased with himself.\"",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_rosette_gone",
           "oliver_never_inside",
           "tell_oliver_crumbs"
         ]
@@ -64,6 +68,7 @@
         "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Type \"back\" to go back: that is free.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_rosette_gone",
           "oliver_never_inside",
           "tell_oliver_crumbs",
           "dove_saw_oliver"
@@ -81,6 +86,7 @@
         "narration": "Mrs. Dove did see Oliver come out of the marquee, and he told you he had not been inside. How do you think he took the rosette?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_rosette_gone",
           "oliver_never_inside",
           "tell_oliver_crumbs",
           "dove_saw_oliver"
@@ -98,6 +104,7 @@
         "narration": "Your notebook says he came out licking his fingers, with currant crumbs on his jumper. That fits a snack as well as a rosette. What shows he had the rosette?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_rosette_gone",
           "oliver_never_inside",
           "tell_oliver_crumbs",
           "dove_saw_oliver"
@@ -116,6 +123,7 @@
         "reading_age": 10,
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
+          "opening_rosette_gone",
           "oliver_never_inside",
           "tell_oliver_crumbs",
           "dove_saw_oliver"

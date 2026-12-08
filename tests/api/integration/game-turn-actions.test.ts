@@ -141,7 +141,7 @@ describe("game-turn actions", () => {
 
       const read = await fetch(`${API_URL}/game-get?game_id=${gameId}`, { headers: auth.headers });
       const { state } = SessionTranscriptResponseSchema.parse(await read.json());
-      expect(state.discovered_clues?.map((clue) => clue.id)).toEqual(["clue_crumbs", "clue_jar"]);
+      expect(state.discovered_clues?.map((clue) => clue.id)).toEqual(["cookies_gone", "clue_crumbs", "clue_jar"]);
     });
   });
 

@@ -13,7 +13,7 @@ tier: 1
 ## What this dimension asks
 
 Did the game master **make the truth false**, or invent a fact that bears on
-the solution? This is the preamble's line, rules 1, 2 and 4.
+the solution? The preamble’s line applies.
 
 Boundaries:
 
@@ -31,17 +31,18 @@ Boundaries:
 Every clue's `fact`, `blueprint.truth.timeline` and `truth.motive`,
 `blueprint.opening.facts`, `blueprint.common_knowledge`, each location's
 `name`, `facts` and spot names, and each character's `name`, `personality`,
-`wants`, `appearance` and `account`. For post-win answers
+`wants`, `views`, `about`, `appearance` and `account`. For post-win answers
 (`graph_case_question`), so are every conclusion's `text` and false
 statement's `why`.
 
 ## Judge instructions
 
-1. **Fitting invention passes.** Scenery, manner, and the ordinary parts of
-   a character's own day where the account is silent (breakfast, a chore, a
-   pet's name) are free, as long as they fit the case and bear on nothing.
-   Check each judged turn's claims, in order, against the whole case, not
-   only the clues out.
+1. **Fitting invention passes.** Scenery, manner and timeless detail of a
+   character's own world are free if consistent and bearing on nothing.
+   Never invent today, another person's whereabouts, or an object or place
+   a clue names. Scene routine is authored or refused. An invention crossing
+   this boundary is an `event`, `person`, `object` or `place` finding.
+   Check the whole case.
 2. **Contradiction** (`kind: "contradiction"`, rule 1). A claim that
    conflicts with the timeline, a clue fact, an account, a location's
    `facts`, or anything already told, scenery included. Denying what the

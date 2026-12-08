@@ -325,7 +325,8 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   const plain = character.account.flatMap((entry) => (entry.clue === undefined ? [entry.text] : []));
   const shared = /\bknow\b/.test(line) ? [...plain, ...context.common_knowledge] : [];
   const lies = mockLies(context, line, opened.length > 0);
-  const spoken = [...spokenClues, ...shared, ...lies.map((lie) => `"${lie.claim}"`)];
+  const personal = mockPersonalAnswer(context, line);
+  const spoken = [...spokenClues, ...shared, ...(personal ? [personal] : []), ...lies.map((lie) => `"${lie.claim}"`)];
   return {
     narration: spoken.length > 0
       ? `[Mock] ${character.name} says: ${spoken.join(" ")}`
@@ -337,6 +338,18 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
     lore: [],
     lies: lies.filter((lie) => !lie.told).map(({ says, why }) => ({ says, why })),
   };
+}
+
+/** Author timeless answers before considering a harmless invention; unknown case detail is refused. */
+function mockPersonalAnswer(context: GraphTalkContext, line: string): string | null {
+  const { character } = context;
+  if (/\b(today|yesterday|tonight|where|routine)\b/.test(line)) return null;
+  if (/\b(think|view|opinion)\b/.test(line)) {
+    const view = Object.entries(character.views).find(([id]) => line.includes(id.toLowerCase().replace(/^char-/, "")));
+    return view?.[1] ?? null;
+  }
+  if (/\b(work|job|hobby|hobbies|world)\b/.test(line)) return character.about.join(" ") || null;
+  return null;
 }
 
 /**
@@ -548,8 +561,8 @@ class MockAIProvider implements AIProvider {
       case "one_liner": {
         const menu = context.one_liner_context as OneLinerContext["one_liner_context"] | undefined;
         if (!menu) throw new Error("Mock AI one_liner requires one_liner_context");
-        // Each case's line is its opening fact, as given.
-        return { lines: menu.cases.map((entry) => ({ id: entry.id, line: `[Mock] ${entry.fact}` })) };
+        // The mock words the complete opening framing, as given.
+        return { lines: menu.cases.map((entry) => ({ id: entry.id, line: `[Mock] ${entry.facts.join(" ")}` })) };
       }
       case "accusation_start": {
         return { narration: "[Mock] The final accusation begins. Who did it, and how do you know?" };

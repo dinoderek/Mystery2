@@ -75,13 +75,18 @@ export interface AvailableGate {
   bluffable: boolean;
 }
 
+/** Facts given in the opening are held before any action. */
+export function openingClues(graph: ClueGraphCase): string[] {
+  return Object.keys(graph.clues).filter((id) => graph.clues[id].reached?.by === "opening");
+}
+
 export function startPlay(graph: ClueGraphCase): ClueGraphPlay {
   return {
     at: graph.opening.location,
     turns: 0,
     talking: null,
     met: [],
-    held: [],
+    held: openingClues(graph),
     retracted: [],
     searched: [],
     lines: {},

@@ -98,7 +98,7 @@ describe("the dragon-crown clue graph", () => {
     const found = applyEvent(graph, told, search("behind the big paper dragon"));
     expect(found.revealed).toEqual(["clue_crown_behind_dragon"]);
     expect(supportedConclusions(graph, found.play)).toContain("culprit_leo");
-    expect(startPlay(graph).held).toEqual([]);
+    expect(startPlay(graph).held).toEqual(["opening_crown_missing", "opening_nina_suspected"]);
   });
 
   it("is won on the crown found where Mr. Pike saw it hidden, and lost on Nina", () => {

@@ -68,12 +68,14 @@ describe("the evaluation tree", () => {
 });
 
 describe("./dev eval", () => {
-  it("lists exactly the seventeen evaluation commands", () => {
+  it("lists exactly the nineteen evaluation commands", () => {
     expect(COMMANDS.map((command) => command.name)).toEqual([
       "judge blueprint",
       "judge breaks",
       "validate",
       "difficulty",
+      "blind-guess",
+      "off-case-probes",
       "repair replay",
       "judge game",
       "judge turn",
@@ -90,7 +92,7 @@ describe("./dev eval", () => {
     ]);
     const listing = listCommands(COMMANDS).split("\n");
     const listed = listing.filter((line) => /^ {2}\S/.test(line));
-    expect(listed).toHaveLength(17);
+    expect(listed).toHaveLength(19);
   });
 
   it("has a test that runs each command's main path on stub bindings", () => {
@@ -100,6 +102,8 @@ describe("./dev eval", () => {
       "judge blueprint": ["tests/api/unit/eval-blueprint-command.test.ts", '["judge", "blueprint"'],
       "judge breaks": ["tests/api/unit/clue-graph-judges.test.ts", '"judge", "breaks"'],
       validate: ["tests/api/unit/eval-blueprint-command.test.ts", '["validate"'],
+      "blind-guess": ["tests/api/unit/free-surfaces.test.ts", "surfaceCommand(mode, fake)"],
+      "off-case-probes": ["tests/api/unit/free-surfaces.test.ts", "surfaceCommand(mode, fake)"],
       difficulty: ["tests/api/unit/clue-graph-difficulty.test.ts", '["difficulty"'],
       "repair replay": ["tests/api/unit/eval-repair-replay.test.ts", '["eval", "repair", "replay"'],
       "judge game": ["tests/api/unit/trace-judge-game.test.ts", '["judge", "game"'],

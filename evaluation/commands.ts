@@ -3,6 +3,7 @@
  * `EvalCommand` (`core/dispatch.ts`); adding one is an entry here.
  */
 
+import { blindGuessCommand, offCaseProbesCommand } from "./free-surfaces/commands.ts";
 import { judgeBreaksCommand } from "./blueprint/breaks-command.ts";
 import { judgeBlueprintCommand, validateCommand } from "./blueprint/commands.ts";
 import { difficultyCommand } from "./blueprint/difficulty-command.ts";
@@ -24,6 +25,8 @@ export const COMMANDS: readonly EvalCommand[] = [
   judgeBreaksCommand,
   validateCommand,
   difficultyCommand,
+  blindGuessCommand,
+  offCaseProbesCommand,
   replayRepairCommand,
   judgeGame,
   judgeTurnCommand,

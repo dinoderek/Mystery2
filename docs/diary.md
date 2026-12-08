@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 8 Dec | [People beyond their clues](#people-beyond-their-clues) | narrator, judges, evals |
 | 8 Dec | [Eight steps from the brief to a case](#eight-steps-from-the-brief-to-a-case) | blueprints, evals |
 | 7-8 Dec | [One set of story principles, and a judge of what is free](#one-set-of-story-principles-and-a-judge-of-what-is-free) | blueprints, judges, evals |
 | 7 Dec | [No turn budget, and the case format stated once](#no-turn-budget-and-the-case-format-stated-once) | blueprints, judges, evals |
@@ -61,6 +62,19 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 6-8 Dec
+
+### People beyond their clues
+
+*narrator, judges, evals*
+
+- **Problem:** Conversations lacked the opening and people’s authored opinions
+  and trade knowledge; the menu used only the first opening fact.
+- **Detected:** The operator’s story review; agents found narration judges
+  still allowed inventing today’s events.
+- **Solution:** Pass the opening, views and about; seed opening clues into
+  play and the notebook; align narration judges with timeless invention.
+- **Result:** All 26 character probes passed; blind guesses hit 14 of 15.
+  Still open: repair and recheck free-surface skew.
 
 ### Eight steps from the brief to a case
 

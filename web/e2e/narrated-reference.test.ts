@@ -28,7 +28,7 @@ test('the menu shows the titles, then the narrated lines, and the Story is the o
   await expect(card).not.toContainText('[Mock]');
 
   release();
-  await expect(page.getByTestId(`case-line-${number}`)).toHaveText(`[Mock] ${facts[0]}`);
+  await expect(page.getByTestId(`case-line-${number}`)).toHaveText(`[Mock] ${facts.join(' ')}`);
   await expect(page.getByTestId(`case-line-loading-${number}`)).toHaveCount(0);
 
   const started = page.waitForResponse((response) => response.url().endsWith('/api/game-start'));

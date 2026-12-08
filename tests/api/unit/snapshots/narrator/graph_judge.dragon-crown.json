@@ -280,7 +280,22 @@
           ]
         ]
       },
-      "notebook": [],
+      "notebook": [
+        {
+          "id": "opening_crown_missing",
+          "kind": "evidence",
+          "text": "The golden crown for today's school play, The Dragon's Birthday, has gone missing from the hall. Mrs. Abara left the crown on its cushion on the stage steps at ten past twelve. At a quarter to one the cushion was empty.",
+          "from": "The School Hall",
+          "taken_back": false
+        },
+        {
+          "id": "opening_nina_suspected",
+          "kind": "evidence",
+          "text": "Nina plays the queen, and she was heard wishing the play would be cancelled. Everyone is now whispering about Nina.",
+          "from": "The School Hall",
+          "taken_back": false
+        }
+      ],
       "cleared": [],
       "taken_back": [],
       "so_far": {

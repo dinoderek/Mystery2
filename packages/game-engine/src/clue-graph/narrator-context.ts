@@ -34,8 +34,11 @@ export interface GraphTalkContext {
     wants: { want: string; fear: string };
     /** Their day around the mystery, in time order. */
     account: AccountLine[];
+    views: Record<string, string>;
+    about: string[];
   };
   /** What everyone in the story knows: who people are and how the day runs. */
+  opening: string[];
   common_knowledge: string[];
   location_id: string;
   location_name: string;
@@ -108,7 +111,10 @@ export function buildGraphTalkContext(
       ...(firstMeeting ? { appearance: person.appearance } : {}),
       wants: person.wants,
       account: accountOf(graph, play, characterId),
+      views: person.views ?? {},
+      about: person.about ?? [],
     },
+    opening: graph.opening.facts,
     common_knowledge: graph.common_knowledge,
     location_id: person.location,
     location_name: graph.locations[person.location].name,

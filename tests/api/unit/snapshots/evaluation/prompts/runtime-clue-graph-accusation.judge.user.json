@@ -425,6 +425,20 @@
       },
       "notebook": [
         {
+          "id": "opening_window_broken",
+          "kind": "evidence",
+          "text": "A greenhouse window is broken.",
+          "from": "The Greenhouse",
+          "taken_back": false
+        },
+        {
+          "id": "opening_key_missing",
+          "kind": "evidence",
+          "text": "The greenhouse key has been missing for days.",
+          "from": "The Greenhouse",
+          "taken_back": false
+        },
+        {
           "id": "clue_glass_outside",
           "kind": "evidence",
           "text": "The broken glass from the side window lies outside on the brick path, not inside.",

@@ -239,6 +239,8 @@ describe("evaluation", () => {
       "judge breaks",
       "validate",
       "difficulty",
+      "blind-guess",
+      "off-case-probes",
       "repair replay",
       "judge game",
       "judge turn",

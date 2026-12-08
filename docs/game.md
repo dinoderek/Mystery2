@@ -55,14 +55,14 @@ narrates and when it is opened. Earlier text stays as written.
 
 ## Talking
 
-The character answers from their own life, never makes up who, when or where,
-and remembers earlier questions.
+The character remembers earlier questions and never invents who, when or where.
 
 While talking, every line is said to the character except the end-talk words,
 `age <n>`, `help`, `quit`/`exit` and `notebook`/`n`. That includes `accuse …`:
 "I think you took it!" is answered in character. To accuse, say `bye` first.
 
-A character talks freely about their own day, but keeps secrets until the
+A character answers from their account, opinions and timeless knowledge. They
+never invent today’s events or scene routine. Secrets stay hidden until the
 player puts to them more than they could hold out against: clues used in the
 conversation, not merely held, a line of questioning, or a convincing bluff,
 unless the secret is physical. Insisting or accusing earns nothing. A secret

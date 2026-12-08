@@ -21,7 +21,9 @@ import {
   createAIProviderFromProfile,
 } from "../ai-provider.ts";
 import { ACCUSATIONS } from "../accusations.ts";
-import { notebookMarks } from "../clue-graph/notebook-view.ts";
+import { openingClues } from "../clue-graph/play.ts";
+import { buildDiscoveryRecords } from "../clue-discovery.ts";
+import { markClues, notebookMarks } from "../clue-graph/notebook-view.ts";
 import { buildGameState } from "../game-state-view.ts";
 import { buildNarrationPrompt } from "../role-request.ts";
 import { createRequestLogger, type LogWriter } from "../logging.ts";
@@ -98,6 +100,7 @@ function startDiagnostics(blueprint: PlayableCase, relatedSequence?: number) {
 function startPayload(blueprint: PlayableCase) {
   return {
     case_format: blueprint.clue_graph.format,
+    revealed_clue_ids: openingClues(blueprint.clue_graph),
     speaker: NARRATOR_SPEAKER,
     blueprint_image_id: blueprint.metadata.image_id ?? null,
     starting_knowledge: blueprint.narrative.starting_knowledge ?? null,
@@ -165,6 +168,7 @@ async function openCase(
         action_count: 0,
         clue_graph_snapshot: blueprint.clue_graph,
       },
+      patch: { discovered_clues: openingClues(blueprint.clue_graph) },
       events: [buildNarrationEvent(startEvent, 1)],
     });
   } catch (saveError) {
@@ -187,7 +191,9 @@ function startResponse(
   opened: { gameId: string; narration: string; narrationParts: ReturnType<typeof createNarrationPart>[] },
 ): Response {
   const state = buildGameState(blueprint, opened.narration, {
-    discovered_clues: [],
+    discovered_clues: markClues(blueprint.clue_graph,
+      buildDiscoveryRecords(blueprint, [{ event_type: "start", payload: startPayload(blueprint) }]),
+      notebookMarks(blueprint.clue_graph, [])),
     // Before anything is played, every lead is new.
     leads: notebookMarks(blueprint.clue_graph, []).leads,
     action_count: 0,

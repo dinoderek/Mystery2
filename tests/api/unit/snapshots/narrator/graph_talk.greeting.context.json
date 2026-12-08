@@ -61,8 +61,28 @@
           "at": "Saturday 08:00",
           "text": "Mr. Thorne hears that Bertha has been smashed, and that people are blaming him."
         }
+      ],
+      "views": {
+        "hale": "Ms. Hale is a decent gardener, for a schoolteacher.",
+        "toby": "The serious boy has a good eye for a plant, I'll grant him that.",
+        "mia": "The giggly girl is far too noisy for a garden.",
+        "dobbs": "Dobbs is a sensible man who keeps that school in good order."
+      },
+      "about": [
+        "Mr. Thorne has won blue ribbons at the town fair for twenty years.",
+        "He feeds his giant pumpkins a secret mix of seaweed and manure.",
+        "He grows prize leeks too, and talks to them in the mornings."
       ]
     },
+    "opening": [
+      "Big Bertha, the prize pumpkin, was smashed overnight.",
+      "A greenhouse window is broken.",
+      "The greenhouse key has been missing for days.",
+      "Mr. Dobbs saw Bertha whole on his 8pm rounds.",
+      "Ms. Hale found Bertha smashed at 7:30.",
+      "Toby and Mia are the club's two pupils.",
+      "Mr. Thorne is the rival grower next door, and he is being blamed."
+    ],
     "common_knowledge": [
       "Ms. Hale runs the school gardening club. It meets after school in the potting shed, where the tools, seed packets and watering rota are kept.",
       "Toby and Mia are the club's two pupils. Toby knows the name of every plant; Mia is chatty and giggly.",

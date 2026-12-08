@@ -256,14 +256,14 @@ describe("one case's prompts at two ages", () => {
 });
 
 describe("the menu's one-liners", () => {
-  it("tells every listed case's line from its first opening fact, at the reader's age, in one request", async () => {
+  it("tells every listed case's line from its whole opening, at the reader's age, in one request", async () => {
     const { role, prompt, context } = await buildOneLinerRequest(inputFor("one_liner", 7));
     expect(role).toBe("one_liner");
     expect(context.role_name).toBe("one_liner");
     expect(context.one_liner_context.cases).toEqual([mockCase, graphBlueprint].map((blueprint) => ({
       id: blueprint.id,
       title: blueprint.metadata.title,
-      fact: blueprint.clue_graph.opening.facts[0],
+      facts: blueprint.clue_graph.opening.facts,
     })));
     expect(prompt).toContain(renderComplexityGuidance(7));
     expect(prompt).toContain("aim for about 10 words in each line");
@@ -275,10 +275,10 @@ describe("the menu's one-liners", () => {
     expect(await promptFor("one_liner", 11)).toContain("about 18 words in each line");
   });
 
-  it("shows the narrator nothing of a case beyond its title and opening fact", async () => {
+  it("shows the narrator nothing of a case beyond its title and opening", async () => {
     const { context } = await buildOneLinerRequest(inputFor("one_liner"));
     const sent = JSON.stringify(context);
-    expect(sent).not.toContain(graphBlueprint.clue_graph.opening.facts.at(-1));
+    expect(context.one_liner_context.cases[1].facts).toEqual(graphBlueprint.clue_graph.opening.facts);
     for (const character of graphBlueprint.world.characters) expect(sent).not.toContain(character.appearance);
   });
 });

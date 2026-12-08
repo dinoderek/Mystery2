@@ -4,6 +4,7 @@ import type { ClueGraphCase } from "../../../packages/shared/src/clue-graph-sche
 import { validateClueGraph } from "../../../packages/shared/src/clue-graph-validator.ts";
 import {
   applyEvent,
+  openingClues,
   availableGates,
   chainOf,
   openRefusal,
@@ -388,12 +389,12 @@ describe("the greenhouse scripted play", () => {
       expect(rejected).toEqual([]);
       expect(derived.play.turns).toBe(step.turns);
       // The notebook records every clue that came out, tells included, in order.
-      expect(derived.notebook.map((entry) => entry.id)).toEqual(SCRIPT.slice(0, index + 1).flatMap((entry) => entry.revealed));
+      expect(derived.notebook.map((entry) => entry.id)).toEqual([...openingClues(graph), ...SCRIPT.slice(0, index + 1).flatMap((entry) => entry.revealed)]);
       expect(derived.leads.map((lead) => (lead.new ? "*" : "") + lead.key)).toEqual(step.leads);
       expect(derived.play.retracted).toEqual(step.retracted);
       expect(derived.conclusions).toEqual(step.conclusions);
       const spoken = step.event.type === "talk" || step.event.type === "line" ? step.event.character : null;
-      if (spoken) expect(summarise(graph, events, spoken)).toEqual(step.talk);
+      if (spoken) expect(summarise(graph, events, spoken)).toEqual(step.talk ? { ...step.talk, held: step.talk.held + openingClues(graph).length } : step.talk);
       else expect(step.talk).toBeUndefined();
     });
   });
@@ -645,7 +646,7 @@ describe("narrator reports", () => {
     expect(state.shows_when).toEqual([{ id: "react_dobbs_slippers", subject: "the noise last night", does: changed.clues.react_dobbs_slippers.fact }]);
     events.push(line("dobbs", { seen: ["react_dobbs_slippers"] }));
     const derived = deriveClueGraph(changed, events);
-    expect(derived.notebook.map((entry) => entry.id)).toEqual(["dobbs_rounds", "react_dobbs_slippers"]);
+    expect(derived.notebook.map((entry) => entry.id)).toEqual([...openingClues(changed), "dobbs_rounds", "react_dobbs_slippers"]);
     expect(applyEvent(changed, derived.play, line("dobbs", { seen: ["react_dobbs_slippers"] })).rejected).toEqual(["react_dobbs_slippers"]);
   });
 

@@ -1,0 +1,22 @@
+{
+  "id": "greenhouse-prizewinner-welly-prints-name-the-pupils",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "clue_welly_prints",
+        "fact"
+      ],
+      "was": "Small welly prints with a leaf pattern are squished into the pumpkin mush.",
+      "value": "Small welly prints with a leaf pattern are squished into the pumpkin mush, so one of the club's two pupils, Toby or Mia, must have been in the greenhouse when Bertha was smashed."
+    }
+  ],
+  "cites": [
+    "clue_welly_prints",
+    "culprit_toby"
+  ],
+  "what": "The welly prints' fact now says what they mean: that one of the two pupils must have been in the greenhouse when Bertha was smashed, the step the player is meant to work out from the prints.",
+  "fault": "evidence-states-meaning"
+}

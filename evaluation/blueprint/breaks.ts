@@ -36,6 +36,17 @@ export const FAULT_IDS = [
   "said-not-shown-conclusion",
   "true-statement-off-timeline",
   "account-off-timeline",
+  "free-surface-gives-away",
+  "evidence-states-meaning",
+  "views-about-hold-a-clue",
+  "implausible-truth",
+  "wrong-deed-marker",
+  "wrong-event-reference",
+  "fact-out-of-place",
+  "reading-unsupplied",
+  "silent-without-reason",
+  "skippable-clue",
+  "decisive-misplaced",
 ] as const;
 export const CASES_DIR = path.join("blueprints", "clue-graph");
 

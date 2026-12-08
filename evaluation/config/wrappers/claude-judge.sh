@@ -6,7 +6,7 @@
 #        the agent reads judge-system.md, the dimension definition, and the
 #        output schema from disk via workspace symlinks)
 #   $2 — path to the user message JSON
-#        ({ dimension_id, context, case, player_view? })
+#        ({ dimension_id, context, case, player_view?, routes? })
 #
 #   stdout — { "result": "<verdict-json-string>" } so the pipeline's default
 #            extract_path ".result" works unchanged.
@@ -31,6 +31,13 @@
 # dimensions are untouched regardless.
 
 set -euo pipefail
+
+# A call that judges no dimension, such as the game's accusation judge that
+# confirms cg_soundness's skippable clues (evaluation/blueprint/skippable.ts),
+# is one plain call, made as the runtime harness makes it.
+if [[ -z "${EVAL_DIMENSION_ID:-}" ]]; then
+  exec "$(dirname "${BASH_SOURCE[0]}")/../../runtime/config/wrappers/claude-runtime.sh" "$@"
+fi
 
 USER_MESSAGE_FILE="${2:?missing user message file path}"
 : "${EVAL_DIMENSION_ID:?EVAL_DIMENSION_ID env var required}"
@@ -65,6 +72,7 @@ node -e '
   const write = (name, value) => fs.writeFileSync(dest + "/" + name, JSON.stringify(value, null, 2));
   write("case.json", um.case);
   if (um.player_view !== undefined) write("player_view.json", um.player_view);
+  if (um.routes !== undefined) write("routes.json", um.routes);
   write("context.json", um.context ?? {});
 ' "$USER_MESSAGE_FILE" "$WORKSPACE"
 

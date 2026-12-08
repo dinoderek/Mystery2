@@ -84,9 +84,15 @@
         ],
         "clues": [
           {
+            "id": "opening_rosette_gone",
+            "kind": "evidence",
+            "fact": "Mrs. Finch, the judge, put the big blue Best in Show rosette on the judges' table in the marquee at half past nine. At ten to eleven Mrs. Finch came back to the judges' table and the blue rosette was gone.",
+            "from": "The Marquee"
+          },
+          {
             "id": "clue_paw_print",
             "kind": "evidence",
-            "fact": "On the white tablecloth of the judges' table, right beside the empty place where the blue rosette lay, there is one small muddy dog's paw print. The mud is brown and still a little damp. Somebody's dog put its muddy paw up on the table.",
+            "fact": "On the white tablecloth of the judges' table, right beside the empty place where the blue rosette lay, there is one small muddy dog's paw print. The mud is brown and still a little damp.",
             "from": "The Marquee: the judges' table"
           },
           {

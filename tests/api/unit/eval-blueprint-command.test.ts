@@ -22,7 +22,7 @@ const ANSWERS = JSON.parse(fs.readFileSync(path.join(HERE, "fixtures", "eval-sna
   string,
   Record<string, unknown>
 >;
-const JUDGES = ["cg_soundness", "cg_truth_agreement", "cg_character_grounding", "cg_character_knowledge", "cg_step_sense"];
+const JUDGES = ["cg_soundness", "cg_truth_agreement", "cg_character_grounding", "cg_character_knowledge", "cg_free_surface", "cg_step_sense"];
 const CASE = JSON.parse(fs.readFileSync(path.join(process.cwd(), "blueprints", "clue-graph", "greenhouse-prizewinner.json"), "utf8")) as Record<string, unknown> & {
   clues: Record<string, unknown>;
 };
@@ -161,7 +161,7 @@ describe("judge blueprint", () => {
     expect(failed?.status).toBe("error");
     expect(failed?.reason).toMatch(/failed after 2 attempt\(s\)/);
     expect(failed?.call?.attempts.map((a) => a.outcome)).toEqual(["exit", "exit"]);
-    expect(result.verdicts.filter((v) => v.tier === "judge" && v.status === "pass")).toHaveLength(4);
+    expect(result.verdicts.filter((v) => v.tier === "judge" && v.status === "pass")).toHaveLength(JUDGES.length - 1);
     expect(result.run_error).toBeNull();
   });
 

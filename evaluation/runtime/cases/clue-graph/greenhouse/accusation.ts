@@ -25,7 +25,7 @@ const SPOILER = { gm_spoiler: "given_away" } as const;
 /** Mr. Dobbs heard the crash at ten to nine, and Mr. Thorne bought cake from Mia at nine: Mia is cleared. */
 const MIA_CLEARED: Step[] = [
   ...DOBBS_MET,
-  { say: "What did you hear last night?", reply: "Mr. Dobbs scratches his head. \"At about ten to nine I heard a big thud from the garden, then smashing glass. I thought it was the fox at my bins again.\"", asked: ["clue_dobbs_crash_time"] },
+  { say: "What did you hear last night?", reply: "Mr. Dobbs scratches his head. \"At about ten to nine I heard a big thud from the garden, then smashing glass. I thought it was the fox at my bins again.\"", opened: ["clue_dobbs_crash_time"] },
   { move: "thorne_garden" },
   THORNE_GREETS,
 ];

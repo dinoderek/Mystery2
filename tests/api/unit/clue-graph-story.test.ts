@@ -48,7 +48,7 @@ describe("the hand-written stories", () => {
   it("pass, each with routes to the culprit with and without the confession", () => {
     expect(culpritRoutes(GREENHOUSE)).toEqual([
       { clues: ["toby_confession"], confession: true, turns: 8 },
-      { clues: ["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"], confession: false, turns: 5 },
+      { clues: ["clue_welly_prints", "hale_club_wellies", "clue_dobbs_crash_time", "clue_thorne_mia_cake"], confession: false, turns: 6 },
       {
         clues: [
           "clue_glass_outside",
@@ -62,7 +62,8 @@ describe("the hand-written stories", () => {
         turns: 8,
       },
     ]);
-    expect(culpritRoutes(DRAGON).map((route) => route.confession)).toEqual([true, false, false]);
+    // Leo's admission in the hall is his own gated word, so the route through it needs the confession.
+    expect(culpritRoutes(DRAGON).map((route) => route.confession)).toEqual([true, false, true]);
   });
 
   it("declare no size, so fit none and are checked for none", () => {
@@ -77,6 +78,13 @@ describe("the hand-written stories", () => {
     const graph = dragon();
     // Mr. Pike tells his sighting of Nina only when shown Sam taking his alibi back.
     clue(graph, "clue_pike_saw_nina").reached = { by: "gated", gate: { use: { any: ["sam_retracts"] } } };
+    expect(issues(graph)).toEqual([]);
+    // The one route clearing Nina holds Leo's admission, his own word, so it needs the confession.
+    expect(measureCase(graph).false_alibis).toBe(0);
+    // Led by Leo's sparkling trousers instead, it does not; clearing Nina is then its decisive fact.
+    const route = graph.conclusions.culprit_leo.rule as { any: { all: string[] }[] };
+    route.any[1].all = route.any[1].all.map((id) => (id === "leo_admits_hall" ? "react_leo_seat" : id));
+    graph.conclusions.nina_cleared.decisive = true;
     expect(issues(graph)).toEqual([]);
     expect(measureCase(graph).false_alibis).toBe(1);
   });
@@ -98,6 +106,8 @@ describe("the story checks", () => {
     clue(graph, "clue_spare_key_book").colour = true;
     // Ms. Hale's key sighting served only the spare-key route.
     clue(graph, "clue_hale_key_last_seen").colour = true;
+    // Her word on the club's wellies served only the welly-print route.
+    clue(graph, "hale_club_wellies").colour = true;
     expect(issues(graph)).toEqual([
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has one route to the culprit; it needs two',
     ]);
@@ -107,9 +117,13 @@ describe("the story checks", () => {
     const graph = greenhouse();
     // Toby clearing Mia is his own admission, so it counts as the confession.
     graph.conclusions.culprit_toby.rule = { any: ["toby_confession", { all: ["toby_not_mia", "clue_welly_prints"] }] };
+    // His word for Mia is that route's decisive fact.
+    clue(graph, "toby_not_mia").decisive = true;
     clue(graph, "clue_spare_key_book").colour = true;
     // Ms. Hale's key sighting served only the spare-key route.
     clue(graph, "clue_hale_key_last_seen").colour = true;
+    // Her word on the club's wellies served only the welly-print route.
+    clue(graph, "hale_club_wellies").colour = true;
     expect(issues(graph)).toEqual([
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route without the confession',
     ]);
@@ -123,12 +137,15 @@ describe("the story checks", () => {
       kind: "evidence",
       fact: "A hammer with Toby's name taped to the handle lies under the potting bench.",
       source: { location: "greenhouse", spot: "under the potting bench" },
+      decisive: true,
     };
     const hammerRoutes = [{ all: ["clue_hammer", "clue_welly_prints"] }, { all: ["clue_hammer", "mia_cleared"] }];
     graph.conclusions.culprit_toby.rule = { any: hammerRoutes };
     clue(graph, "clue_spare_key_book").colour = true;
     // Ms. Hale's key sighting served only the spare-key route.
     clue(graph, "clue_hale_key_last_seen").colour = true;
+    // Her word on the club's wellies served only the welly-print route.
+    clue(graph, "hale_club_wellies").colour = true;
     expect(culpritRoutes(graph).map((route) => route.confession)).toEqual([true, true]);
     expect(issues(graph)).toEqual([
       'conclusions.culprit_toby.rule: Conclusion "culprit_toby" has no route without the confession',
@@ -166,13 +183,14 @@ describe("the story checks", () => {
   });
 
   it("counts an asked clue as free: only a gate, a hidden spot or a held statement holds one back", () => {
-    const graph = sizedCase({ ...floors("small"), clues: 15 });
+    // Two gated asides: the second is the decisive fact, the first only an aside.
+    const graph = sizedCase({ ...floors("small"), clues: 20, gated_clues: 4 });
     for (const [id, entry] of Object.entries(graph.clues))
       if (entry.kind === "tell") clue(graph, id).reached = { by: "seen", subject: "the weather" };
     expect(issues(graph)).toEqual([]);
     // The aside told when asked, not behind its gate, tips the story over.
     clue(graph, "extra_1").reached = { by: "asked" };
-    expect(issues(graph)).toEqual(["clues: 13 of 15 clues are free from the opening; at most four in five may be"]);
+    expect(issues(graph)).toEqual(["clues: 17 of 20 clues are free from the opening; at most four in five may be"]);
   });
 
   it("rejects a character with more first words than a greeting carries", () => {

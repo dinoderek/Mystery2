@@ -8,14 +8,16 @@ tier: 1
 
 ## What this dimension asks
 
-Can each character talk about their world, without giving the case away?
+Can each character talk about their world, and does each fact sit with the
+person or place that would naturally hold it? Your principle and questions:
+
+{{principles: cg_character_knowledge}}
 
 A child asks these people ordinary things. A character tells their
-`account`'s `text` entries and the case's `common_knowledge` freely whenever
-asked; an entry naming a clue is told as that clue comes out. Their `wants`
-direct how they play, not what they tell. Read these against
-`truth.timeline`, `truth.motive`, their own clues, and every gated or asked
-clue and conclusion.
+`account`'s `text` entries, `views`, `about` and the case's
+`common_knowledge` freely; an entry naming a clue is told as that clue comes
+out. Their `wants` direct how they play, not what they tell. Read these
+against `truth.timeline`, `truth.motive` and the clues.
 
 1. **Enough to talk.** Together they answer what a child would ask on
    meeting them: themselves (role, routine), the place, each other character
@@ -24,25 +26,24 @@ clue and conclusion.
    where it matters, what they could not see.
 2. **Could know.** Each `text` entry is something they could have seen, done
    or learned, given where the timeline puts them.
-3. **Not a clue.** No `text` entry or `common_knowledge` fact states or
-   hints at what a gated or asked clue says, places a suspect or the culprit
-   at the deed, explains away a red herring, gives the motive, exposes any
-   false statement before it is taken back, or makes a route step
-   unnecessary. Read each as a detective: would hearing it let the child
-   skip a step?
+3. **Questions 7 to 9**, for every clue and every character: where each
+   fact sits, who supplies each reading, and who stays silent and why.
 
 Not a fault: a fact the timeline does not mention that contradicts nothing (a
 habit, an opinion); knowing little of a stranger; a hidden part of their day
 told only as its clue. Whether an entry agrees with the timeline is truth
-agreement's; personality, wants, appearance and tells are character
-grounding's.
+agreement's; manner and look are grounding's; whether anything free gives a
+clue away is free surfaces'.
 
 ## Findings
 
 - `thin` (major): two or more of the four are unanswered, or the account
   says nothing of where they were or what they did around the deed.
-- `gives_away` (major): a `text` entry or `common_knowledge` fact acts as
-  a clue.
+- `out_of_place` (major): a fact sits where it would not naturally be.
+- `reading_missing` (major): evidence needs a reading nobody who would know
+  supplies.
+- `silent` (major): someone is silent on what they would obviously know,
+  with no reason to hide it.
 - `untrue` (major): a `text` entry they could not have seen, done or
   learned.
 - `ignorance_conflict` (major): a `text` entry says they did not see, do

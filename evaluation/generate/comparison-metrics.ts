@@ -6,7 +6,7 @@ import type { CulpritRoute } from "../../packages/shared/src/clue-graph-story.ts
 import { validateClueGraph } from "../../packages/shared/src/clue-graph-validator.ts";
 import type { ClueGraphCase } from "../../packages/shared/src/clue-graph-schema.ts";
 import type { SizeCount } from "../../packages/shared/src/clue-graph-sizes.ts";
-import { sumTokens } from "../core/result.ts";
+import { sumTokens, verdictCalls } from "../core/result.ts";
 import type { ModelCall, Result, Tokens } from "../core/result.ts";
 
 export interface HumanRouteMetrics {
@@ -121,7 +121,7 @@ export function callUsage(calls: readonly ModelCall[]): CallUsage {
 export function generationJudgeCalls(result: Result): ModelCall[] {
   const rounds = result.rounds ?? [];
   const verdicts = rounds.length > 0 ? rounds.flatMap((round) => round.verdicts) : result.verdicts;
-  return verdicts.flatMap((verdict) => verdict.call ? [verdict.call] : []);
+  return verdicts.flatMap(verdictCalls);
 }
 
 /**

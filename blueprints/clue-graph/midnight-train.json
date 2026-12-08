@@ -3,7 +3,8 @@
   "metadata": {
     "id": "midnight-train",
     "title": "The Midnight Train",
-    "size": "medium"
+    "size": "medium",
+    "difficulty": "medium"
   },
   "opening": {
     "location": "railway_room",
@@ -19,24 +20,81 @@
   },
   "truth": {
     "timeline": [
-      "Friday 7:30pm: on the museum tour, Mr. Dunmore winds up the Silver Lark in the Railway Room and says, 'Have a good look, because on Monday the little train is going away.' He means it is going to Mr. Penhallow the clock-mender to be cleaned and will be back in two weeks, but the children rush off to the dinosaurs before he can finish. Oscar looks back over his shoulder at the train, very worried, as he goes. Oscar, whose great-grandad Bert drove the real Silver Lark, thinks the train is going away for ever.",
-      "Friday 7:40pm: Maisie drops her grey toy rabbit, Button, under the bench by the window in the Railway Room during the tour, and does not notice.",
-      "Friday 9:00pm: lights out. The children are in their sleeping bags under the T. rex skeleton in the Dinosaur Hall. Oscar's sleeping bag is next to Jack's. Ms. Okafor sleeps on a camp bed in the corner of the Dinosaur Hall and does not wake until 6:30am.",
-      "Friday 9:05pm: Mr. Dunmore mops the museum café floor and shuts the café door. The biscuit tin on the counter is full, with its lid on.",
-      "Midnight: on his night round, Mr. Dunmore sees the Silver Lark still in its glass case.",
-      "12:55am: Oscar creeps out of his sleeping bag with his torch and goes to the Railway Room.",
-      "12:58am: Oscar opens the brass catch on the glass case, which has no lock, and lifts out the Silver Lark. He pulls off one of his green football socks with a white stripe and wraps the train in it so it will not get scratched. A thread of green wool catches on the brass catch.",
-      "1:00am: Jack wakes up hungry and creeps out of the Dinosaur Hall towards the museum café. Oscar's sleeping bag is already empty. In the corridor Jack sees a small torch light, low down at child height, coming out of the Railway Room, and hears a tiny tick-tick-whirr. He thinks it is Mr. Dunmore and hides behind the big map stand. The light goes into the Dinosaur Hall.",
-      "1:02am: Oscar opens the lid of the big model dinosaur egg in the Dinosaur Hall, shines his torch inside, and hides the wrapped Silver Lark in it. He puts his torch down inside the egg, forgets it is still switched on, and closes the lid. He is back in his sleeping bag by 1:05am.",
-      "1:02am to 1:30am: Jack is in the museum café, eating chocolate biscuits from the biscuit tin on the counter. He leaves the lid off and leaves crumbs and a dusty dinosaur-slipper print under the corner table.",
-      "1:15am: Maisie wakes, misses Button, and creeps to the Railway Room with her torch.",
-      "1:20am: Maisie finds Button under the bench. She shines her torch at the glass case and sees it is empty, and thinks the grown-ups have put the train away for the night. Mr. Dunmore, on his round, finds her standing by the case with her torch in one hand and Button in the other. He does not look closely at the case in the dark. He walks her straight back to her sleeping bag.",
-      "1:30am: Jack goes back to his sleeping bag. Oscar is in his, pretending to be asleep.",
-      "6:30am: Ms. Okafor wakes and sees a faint light glowing through the crack in the lid of the big dinosaur egg. She thinks the egg lights up as part of the display.",
-      "6:45am: Mr. Dunmore opens the museum café to set out breakfast, before any child has come in. The lid is off the biscuit tin, and there are chocolate biscuit crumbs and a dusty claw-marked footprint under the corner table. He thinks a child had a nibble and gets on with breakfast.",
-      "7:00am: Mr. Dunmore opens the Railway Room curtains and finds the glass case empty. He remembers seeing Maisie by the case. Ms. Okafor asks every child to hang their torch on its named peg in the torch basket in the Front Hall. Oscar's peg stays empty.",
-      "7:10am: Oscar asks Jack to say they were together all night. Jack agrees, because he does not want anyone to find out about the biscuits.",
-      "End: the Silver Lark is found inside the big dinosaur egg, wrapped in Oscar's sock, not broken at all."
+      {
+        "id": "dunmore_says_train_going_away",
+        "fact": "Friday 7:30pm: on the museum tour, Mr. Dunmore winds up the Silver Lark in the Railway Room and says, 'Have a good look, because on Monday the little train is going away.' He means it is going to Mr. Penhallow the clock-mender to be cleaned and will be back in two weeks, but the children rush off to the dinosaurs before he can finish. Oscar looks back over his shoulder at the train, very worried, as he goes. Oscar, whose great-grandad Bert drove the real Silver Lark, thinks the train is going away for ever."
+      },
+      {
+        "id": "maisie_drops_button",
+        "fact": "Friday 7:40pm: Maisie drops her grey toy rabbit, Button, under the bench by the window in the Railway Room during the tour, and does not notice."
+      },
+      {
+        "id": "lights_out",
+        "fact": "Friday 9:00pm: lights out. The children are in their sleeping bags under the T. rex skeleton in the Dinosaur Hall. Oscar's sleeping bag is next to Jack's. Ms. Okafor sleeps on a camp bed in the corner of the Dinosaur Hall and does not wake until 6:30am."
+      },
+      {
+        "id": "dunmore_mops_cafe",
+        "fact": "Friday 9:05pm: Mr. Dunmore mops the museum café floor and shuts the café door. The biscuit tin on the counter is full, with its lid on."
+      },
+      {
+        "id": "dunmore_sees_train_at_midnight",
+        "fact": "Midnight: on his night round, Mr. Dunmore sees the Silver Lark still in its glass case."
+      },
+      {
+        "id": "oscar_creeps_to_railway_room",
+        "fact": "12:55am: Oscar creeps out of his sleeping bag with his torch and goes to the Railway Room.",
+        "deed": true
+      },
+      {
+        "id": "oscar_takes_train",
+        "fact": "12:58am: Oscar opens the brass catch on the glass case, which has no lock, and lifts out the Silver Lark. He pulls off one of his green football socks with a white stripe and wraps the train in it so it will not get scratched. A thread of green wool catches on the brass catch.",
+        "deed": true
+      },
+      {
+        "id": "jack_sees_torch_in_corridor",
+        "fact": "1:00am: Jack wakes up hungry and creeps out of the Dinosaur Hall towards the museum café. Oscar's sleeping bag is already empty. In the corridor Jack sees a small torch light, low down at child height, coming out of the Railway Room, and hears a tiny tick-tick-whirr. He thinks it is Mr. Dunmore and hides behind the big map stand. The light goes into the Dinosaur Hall."
+      },
+      {
+        "id": "oscar_hides_train_in_egg",
+        "fact": "1:02am: Oscar opens the lid of the big model dinosaur egg in the Dinosaur Hall, shines his torch inside, and hides the wrapped Silver Lark in it. He puts his torch down inside the egg, forgets it is still switched on, and closes the lid. He is back in his sleeping bag by 1:05am.",
+        "deed": true
+      },
+      {
+        "id": "jack_eats_biscuits",
+        "fact": "1:02am to 1:30am: Jack is in the museum café, eating chocolate biscuits from the biscuit tin on the counter. He leaves the lid off and leaves crumbs and a dusty dinosaur-slipper print under the corner table."
+      },
+      {
+        "id": "maisie_wakes_for_button",
+        "fact": "1:15am: Maisie wakes, misses Button, and creeps to the Railway Room with her torch."
+      },
+      {
+        "id": "maisie_finds_button_at_case",
+        "fact": "1:20am: Maisie finds Button under the bench. She shines her torch at the glass case and sees it is empty, and thinks the grown-ups have put the train away for the night. Mr. Dunmore, on his round, finds her standing by the case with her torch in one hand and Button in the other. He does not look closely at the case in the dark. He walks her straight back to her sleeping bag."
+      },
+      {
+        "id": "jack_back_to_bed",
+        "fact": "1:30am: Jack goes back to his sleeping bag. Oscar is in his, pretending to be asleep."
+      },
+      {
+        "id": "okafor_sees_egg_glow",
+        "fact": "6:30am: Ms. Okafor wakes and sees a faint light glowing through the crack in the lid of the big dinosaur egg. She thinks the egg lights up as part of the display."
+      },
+      {
+        "id": "dunmore_opens_cafe",
+        "fact": "6:45am: Mr. Dunmore opens the museum café to set out breakfast, before any child has come in. The lid is off the biscuit tin, and there are chocolate biscuit crumbs and a dusty claw-marked footprint under the corner table. He thinks a child had a nibble and gets on with breakfast."
+      },
+      {
+        "id": "case_found_empty",
+        "fact": "7:00am: Mr. Dunmore opens the Railway Room curtains and finds the glass case empty. He remembers seeing Maisie by the case. Ms. Okafor asks every child to hang their torch on its named peg in the torch basket in the Front Hall. Oscar's peg stays empty."
+      },
+      {
+        "id": "oscar_asks_jack_to_cover",
+        "fact": "7:10am: Oscar asks Jack to say they were together all night. Jack agrees, because he does not want anyone to find out about the biscuits."
+      },
+      {
+        "id": "train_found_in_egg",
+        "fact": "End: the Silver Lark is found inside the big dinosaur egg, wrapped in Oscar's sock, not broken at all."
+      }
     ],
     "motive": "Oscar's great-grandad Bert drove the real Silver Lark steam train. When Mr. Dunmore said the little train was going away on Monday, Oscar thought it would be gone for ever, so he hid it to keep it safe in the museum. He did not know it was only going to be cleaned and would come back in two weeks."
   },
@@ -161,6 +219,17 @@
         "want": "For everyone to stop thinking she took the Silver Lark.",
         "fear": "Being laughed at for still having a toy rabbit."
       },
+      "views": {
+        "jack": "Jack is far too loud, but he can make her laugh even when she does not want to.",
+        "oscar": "Oscar is kind, and he never shouts out the answers before she can think.",
+        "dunmore": "Mr. Dunmore is so big he is a bit scary, but his chuckle is nice.",
+        "okafor": "Ms. Okafor is the best teacher she has ever had."
+      },
+      "about": [
+        "Maisie can tell the time on any clock, even one with Roman numbers.",
+        "Her grandpa mends watches, and he has shown her how the little cogs inside turn each other.",
+        "She likes drawing and quiet games better than running about."
+      ],
       "appearance": [
         "Maisie is a small girl with curly red hair and freckles.",
         "She wears spotty pyjamas with a big front pocket."
@@ -198,6 +267,17 @@
         "want": "To stick by his friend Oscar and keep the sleepover fun.",
         "fear": "Getting into trouble for sneaking off in the night to eat the café's biscuits."
       },
+      "views": {
+        "oscar": "Oscar is his best friend, a bit serious, but brilliant at making up games.",
+        "maisie": "Maisie is all right, just so quiet he forgets she is there.",
+        "dunmore": "Mr. Dunmore has the coolest job in the world: he gets the whole museum to himself at night.",
+        "okafor": "Ms. Okafor is nice, but she can always tell when he is up to something."
+      },
+      "about": [
+        "Jack has a wind-up robot at home called Bolt, which walks and waves its arms.",
+        "His big sister taught him all his best jokes.",
+        "He wants to be a dinosaur hunter when he grows up."
+      ],
       "appearance": [
         "Jack is a tall boy with spiky brown hair.",
         "He wears green dinosaur slippers with little claws on the toes."
@@ -235,6 +315,17 @@
         "want": "To keep the Silver Lark safe in the museum, so it never goes away.",
         "fear": "Being found out, and the train being taken away for ever."
       },
+      "views": {
+        "jack": "Jack is his best friend, even if he is too noisy in the library.",
+        "maisie": "Maisie is nice, and she never laughs at his train facts.",
+        "dunmore": "Mr. Dunmore is kind and tells the best stories about the museum.",
+        "okafor": "Ms. Okafor is fair, but she always makes him put his train book away at reading time."
+      },
+      "about": [
+        "Oscar knows the name of every steam engine in his train book, and the Flying Scotsman is his favourite.",
+        "He and his dad are building a model railway in their garage, a little more track every weekend.",
+        "He keeps a box of old train tickets from every trip he has been on."
+      ],
       "appearance": [
         "Oscar is a small boy with neat black hair and round glasses.",
         "He wears striped pyjamas with a steam-engine badge pinned on."
@@ -254,6 +345,10 @@
         {
           "at": "19:30",
           "clue": "dunmore_monday"
+        },
+        {
+          "at": "19:30",
+          "clue": "dunmore_why"
         },
         {
           "at": "21:05",
@@ -284,6 +379,17 @@
         "want": "To get the Silver Lark back safe in its glass case.",
         "fear": "That the little train is broken or lost for good, on his watch."
       },
+      "views": {
+        "okafor": "Ms. Okafor is a sensible teacher who keeps her class in good order.",
+        "maisie": "Maisie is a quiet little thing; he does not know her well.",
+        "jack": "Jack is a cheeky lad who makes him chuckle.",
+        "oscar": "Oscar is a serious young fellow, train-mad, the way he was at that age."
+      },
+      "about": [
+        "Mr. Dunmore knows the story behind every exhibit in the museum, and loves telling it.",
+        "Before he was a guard, he worked on the railway as a ticket inspector.",
+        "He keeps a flask of sweet tea and a crossword at the guard's desk for the quiet hours."
+      ],
       "appearance": [
         "Mr. Dunmore is a large man with a grey beard.",
         "He wears a dark blue guard's jacket and carries a big silver torch."
@@ -329,6 +435,17 @@
         "want": "To sort the morning out kindly, with nobody picked on.",
         "fear": "That one of her class is being blamed unfairly."
       },
+      "views": {
+        "dunmore": "Mr. Dunmore is a gentle giant who loves his museum.",
+        "maisie": "Maisie is clever and kind, though she hides away in a crowd.",
+        "jack": "Jack is a good-hearted joker who would rather be funny than tidy.",
+        "oscar": "Oscar is a thoughtful boy who could talk about engines all day if she let him."
+      },
+      "about": [
+        "Ms. Okafor has taught Class 2 for three years.",
+        "She writes everything on her clipboard: lists, times and whose turn it is.",
+        "She plays the guitar for the class at the end of every Friday."
+      ],
       "appearance": [
         "Ms. Okafor is a tall woman with her hair wrapped in a bright yellow scarf.",
         "She wears a cosy purple dressing gown and carries a clipboard."
@@ -336,13 +453,37 @@
     }
   },
   "clues": {
+    "opening_train_missing": {
+      "kind": "evidence",
+      "fact": "The Silver Lark, a little clockwork model of the town's old steam train, has gone missing from its glass case in the Railway Room. Mr. Dunmore found the glass case empty at seven o'clock this morning.",
+      "source": {
+        "location": "railway_room"
+      },
+      "reached": {
+        "by": "opening"
+      },
+      "event": "case_found_empty",
+      "colour": true
+    },
+    "opening_jack_wish": {
+      "kind": "evidence",
+      "fact": "At dinner last night, Jack told everyone he wished he could take the Silver Lark home.",
+      "source": {
+        "location": "railway_room"
+      },
+      "reached": {
+        "by": "opening"
+      },
+      "colour": true
+    },
     "ev_case_wool": {
       "kind": "evidence",
-      "fact": "The brass catch on the Silver Lark's glass case in the Railway Room is undone. A thread of green wool with a little white stripe is caught on the catch, as if something woolly brushed against it.",
+      "fact": "The brass catch on the Silver Lark's glass case in the Railway Room is undone. A thread of green wool with a little white stripe is caught on the catch.",
       "source": {
         "location": "railway_room",
         "spot": "the glass case"
-      }
+      },
+      "event": "oscar_takes_train"
     },
     "ev_bench_fluff": {
       "kind": "evidence",
@@ -350,7 +491,8 @@
       "source": {
         "location": "railway_room",
         "spot": "under the bench by the window"
-      }
+      },
+      "event": "maisie_drops_button"
     },
     "ev_oscar_drawing": {
       "kind": "evidence",
@@ -366,7 +508,9 @@
       "source": {
         "location": "dinosaur_hall",
         "spot": "inside the big dinosaur egg"
-      }
+      },
+      "event": "oscar_hides_train_in_egg",
+      "decisive": true
     },
     "ev_cafe_tin": {
       "kind": "evidence",
@@ -375,6 +519,7 @@
         "location": "cafe",
         "spot": "the biscuit tin on the counter"
       },
+      "event": "jack_eats_biscuits",
       "colour": true
     },
     "ev_cafe_slipper": {
@@ -383,7 +528,8 @@
       "source": {
         "location": "cafe",
         "spot": "under the corner table"
-      }
+      },
+      "event": "jack_eats_biscuits"
     },
     "ev_torch_basket": {
       "kind": "evidence",
@@ -391,7 +537,8 @@
       "source": {
         "location": "front_hall",
         "spot": "the torch basket"
-      }
+      },
+      "event": "case_found_empty"
     },
     "ev_clock_letter": {
       "kind": "evidence",
@@ -411,6 +558,7 @@
       "reached": {
         "by": "first_meeting"
       },
+      "event": "maisie_wakes_for_button",
       "colour": true
     },
     "tell_maisie_ear": {
@@ -443,7 +591,8 @@
             "hinted_by": "tell_maisie_ear"
           }
         }
-      }
+      },
+      "event": "maisie_finds_button_at_case"
     },
     "jack_together": {
       "kind": "statement",
@@ -466,7 +615,8 @@
       "reached": {
         "by": "seen",
         "with": "jack_together"
-      }
+      },
+      "event": "jack_eats_biscuits"
     },
     "jack_admits": {
       "kind": "statement",
@@ -491,7 +641,8 @@
       },
       "takes_back": [
         "jack_together"
-      ]
+      ],
+      "event": "jack_eats_biscuits"
     },
     "jack_corridor": {
       "kind": "statement",
@@ -507,7 +658,8 @@
             "jack_admits"
           ]
         }
-      }
+      },
+      "event": "jack_sees_torch_in_corridor"
     },
     "oscar_with_jack": {
       "kind": "statement",
@@ -541,7 +693,8 @@
       },
       "reached": {
         "by": "first_meeting"
-      }
+      },
+      "event": "oscar_takes_train"
     },
     "oscar_up": {
       "kind": "statement",
@@ -562,7 +715,8 @@
       },
       "takes_back": [
         "oscar_with_jack"
-      ]
+      ],
+      "event": "oscar_creeps_to_railway_room"
     },
     "oscar_confession": {
       "kind": "statement",
@@ -587,7 +741,9 @@
       },
       "takes_back": [
         "oscar_lost_torch"
-      ]
+      ],
+      "event": "oscar_takes_train",
+      "decisive": true
     },
     "dunmore_found_empty": {
       "kind": "statement",
@@ -599,6 +755,7 @@
       "reached": {
         "by": "first_meeting"
       },
+      "event": "dunmore_sees_train_at_midnight",
       "colour": true
     },
     "dunmore_saw_maisie": {
@@ -610,7 +767,8 @@
       "truth": true,
       "reached": {
         "by": "first_meeting"
-      }
+      },
+      "event": "maisie_finds_button_at_case"
     },
     "dunmore_maisie_hands": {
       "kind": "statement",
@@ -621,7 +779,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "maisie_finds_button_at_case"
     },
     "dunmore_monday": {
       "kind": "statement",
@@ -632,7 +791,20 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "dunmore_says_train_going_away"
+    },
+    "dunmore_why": {
+      "kind": "statement",
+      "fact": "Mr. Dunmore says the Silver Lark is only going to Mr. Penhallow the clock-mender on Monday to have its clockwork cleaned, and it will be back in the museum in two weeks.",
+      "source": {
+        "character": "dunmore"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "dunmore_says_train_going_away"
     },
     "dunmore_cafe_mopped": {
       "kind": "statement",
@@ -643,7 +815,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "dunmore_opens_cafe"
     },
     "okafor_torches": {
       "kind": "statement",
@@ -655,6 +828,7 @@
       "reached": {
         "by": "first_meeting"
       },
+      "event": "case_found_empty",
       "colour": true
     },
     "okafor_slept": {
@@ -667,6 +841,7 @@
       "reached": {
         "by": "first_meeting"
       },
+      "event": "lights_out",
       "colour": true
     },
     "okafor_glow": {
@@ -686,7 +861,8 @@
             ]
           }
         }
-      }
+      },
+      "event": "okafor_sees_egg_glow"
     }
   },
   "conclusions": {
@@ -745,7 +921,12 @@
       "rule": {
         "all": [
           "dunmore_monday",
-          "ev_clock_letter",
+          {
+            "any": [
+              "ev_clock_letter",
+              "dunmore_why"
+            ]
+          },
           "ev_oscar_drawing"
         ]
       }
@@ -771,10 +952,8 @@
           {
             "all": [
               "oscar_with_jack",
-              "jack_admits",
               "jack_corridor",
-              "ev_case_wool",
-              "tell_oscar_sock"
+              "oscar_wool_on_catch"
             ]
           },
           {
@@ -802,6 +981,17 @@
           "tell_oscar_sock"
         ]
       }
+    },
+    "oscar_wool_on_catch": {
+      "text": "Oscar was out of his sleeping bag at one o'clock in the night, and the thread of green wool with a white stripe on the glass case's undone catch matches the sock missing from his bare foot.",
+      "rule": {
+        "all": [
+          "jack_admits",
+          "ev_case_wool",
+          "tell_oscar_sock"
+        ]
+      },
+      "decisive": true
     }
   },
   "visual_direction": {

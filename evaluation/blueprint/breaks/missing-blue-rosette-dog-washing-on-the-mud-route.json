@@ -1,0 +1,67 @@
+{
+  "id": "missing-blue-rosette-dog-washing-on-the-mud-route",
+  "case": "missing-blue-rosette",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "okafor_washed_dogs"
+      ],
+      "was": {
+        "kind": "statement",
+        "fact": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven.",
+        "source": {
+          "character": "okafor"
+        },
+        "truth": true,
+        "reached": {
+          "by": "first_meeting"
+        },
+        "event": "okafor_starts_washing",
+        "colour": true
+      },
+      "value": {
+        "kind": "statement",
+        "fact": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven.",
+        "source": {
+          "character": "okafor"
+        },
+        "truth": true,
+        "reached": {
+          "by": "first_meeting"
+        },
+        "event": "okafor_starts_washing"
+      }
+    },
+    {
+      "at": [
+        "conclusions",
+        "culprit_tilly",
+        "rule",
+        "any",
+        1,
+        "all"
+      ],
+      "was": [
+        "clue_paw_print",
+        "clue_puddle",
+        "okafor_biscuit_mud",
+        "oliver_cleared"
+      ],
+      "value": [
+        "clue_paw_print",
+        "clue_puddle",
+        "okafor_biscuit_mud",
+        "okafor_washed_dogs",
+        "oliver_cleared"
+      ]
+    }
+  ],
+  "cites": [
+    "culprit_tilly",
+    "okafor_washed_dogs"
+  ],
+  "what": "The muddy-paw route to Tilly now also needs Mr. Okafor's word that he washed every dog since nine, Biscuit last; his account of Biscuit's roll already says every other dog was washed clean, so the route holds without it.",
+  "fault": "skippable-clue"
+}

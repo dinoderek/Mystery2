@@ -31,10 +31,10 @@ and judges. Self-play selects its server narrator via `--ai-profile`.
 
 ## Judges
 
-`evaluation/core/registry.ts` lists the case's check and five judges; each
-judge's question is its brief, `evaluation/dimensions/<id>.md` (underscores
-become hyphens). `--judges` and
-`--no-judges` mark unselected judges skipped.
+`evaluation/core/registry.ts` lists the case's check and six judges; each
+judge's brief, `evaluation/dimensions/<id>.md` (underscores become hyphens),
+puts in the story principles it owns. `--judges` and `--no-judges` mark
+unselected judges skipped.
 To iterate on a judge, run `judge blueprint` on a saved case and edit its
 files. `difficulty` prints each case's difficulty band and levers, with no
 model ([`docs/clue-graph.md`](../docs/clue-graph.md#difficulty)).
@@ -55,10 +55,10 @@ task's count once, on the final tree.
 
 ## Generation
 
-`./dev generate` creates cases; [authoring strategies and comparisons](generate/README.md).
-`./dev eval judge blueprint` judges saved cases. `--install`
-copies a case that passed everything into the config root's
-`blueprints/clue-graph/`, never replacing files; a failed install exits 1.
+`./dev generate` creates cases ([strategies](generate/README.md)).
+`./dev eval judge blueprint` judges saved cases. `--install` copies a case
+that passed everything into the config root's `blueprints/clue-graph/`, never
+replacing files; a failed install exits 1.
 
 **Repair.** Candidates are saved under `rounds/<n>/`. The result and
 installation use the selected case. See [repair strategies](generate/README.md#repair-and-replay).

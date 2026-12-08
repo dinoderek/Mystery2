@@ -54,6 +54,7 @@ const ANSWERS = JSON.parse(
 
 /** The judges of a clue-graph case, run on the greenhouse story by `judge blueprint`. */
 const CASE_JUDGES = [
+  "cg_free_surface",
   "cg_soundness",
   "cg_truth_agreement",
   "cg_character_grounding",

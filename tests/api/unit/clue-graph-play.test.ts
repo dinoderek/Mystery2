@@ -71,6 +71,8 @@ interface TalkSummary {
 
 const ALL_MEET = ["meet:hale", "meet:toby", "meet:mia", "meet:dobbs", "meet:thorne"];
 const SOLVED = ["nobody_broke_in", "prints_explained", "mia_cleared", "culprit_toby"];
+/** Before his confession: the welly prints name Toby only once Ms. Hale says who owns leaf wellies, and the script never asks her. */
+const MIA_CLEARED = ["nobody_broke_in", "prints_explained", "mia_cleared"];
 
 const SCRIPT: Step[] = [
   {
@@ -175,7 +177,7 @@ const SCRIPT: Step[] = [
     talk: {
       says_first: [],
       asks: ["clue_mia_thorne_barbecue"],
-      secrets: ["mia_admits_splat"],
+      secrets: ["mia_lent_pen", "mia_saw_prints", "mia_admits_splat"],
       story: ["mia_alibi"],
       established: 1,
       held: 12,
@@ -238,20 +240,20 @@ const SCRIPT: Step[] = [
     conclusions: ["nobody_broke_in", "prints_explained"],
     talk: {
       says_first: [],
-      asks: ["clue_dobbs_crash_time"],
-      secrets: [],
+      asks: [],
+      secrets: ["clue_dobbs_crash_time"],
       story: ["dobbs_rounds"],
       established: 1,
       held: 19,
     },
   },
   {
-    event: line("dobbs", { asked: ["clue_dobbs_crash_time"] }),
+    event: line("dobbs", { opened: ["clue_dobbs_crash_time"] }),
     turns: 10,
     revealed: ["clue_dobbs_crash_time"],
     leads: ["meet:hale", "talk:toby", "talk:mia", "talk:thorne"],
     retracted: ["toby_blames_thorne", "thorne_never_set_foot"],
-    conclusions: SOLVED,
+    conclusions: MIA_CLEARED,
     talk: {
       says_first: [],
       asks: [],
@@ -267,7 +269,7 @@ const SCRIPT: Step[] = [
     revealed: [],
     leads: ["meet:hale", "talk:toby", "talk:mia", "talk:thorne"],
     retracted: ["toby_blames_thorne", "thorne_never_set_foot"],
-    conclusions: SOLVED,
+    conclusions: MIA_CLEARED,
   },
   {
     event: { type: "talk", character: "toby" },
@@ -275,7 +277,7 @@ const SCRIPT: Step[] = [
     revealed: [],
     leads: ["meet:hale", "talk:toby", "talk:mia", "talk:thorne"],
     retracted: ["toby_blames_thorne", "thorne_never_set_foot"],
-    conclusions: SOLVED,
+    conclusions: MIA_CLEARED,
     talk: {
       says_first: [],
       asks: ["toby_no_key"],
@@ -297,7 +299,7 @@ const SCRIPT: Step[] = [
     revealed: ["toby_not_mia"],
     leads: ["meet:hale", "talk:toby", "talk:mia", "talk:thorne"],
     retracted: ["toby_blames_thorne", "thorne_never_set_foot", "toby_blames_mia"],
-    conclusions: SOLVED,
+    conclusions: MIA_CLEARED,
     talk: {
       says_first: [],
       asks: ["toby_no_key"],

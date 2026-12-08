@@ -1,0 +1,177 @@
+{
+  "id": "greenhouse-prizewinner-thorne-knows-the-pen",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "clue_hale_borrowed_pen",
+        "fact"
+      ],
+      "was": "Ms. Hale says she changed the rota herself on Wednesday. Her pen ran dry, so she borrowed Mia's sparkly purple one.",
+      "value": "Mr. Thorne says Ms. Hale changed the rota herself on Wednesday. Her pen ran dry, so she borrowed Mia's sparkly purple one."
+    },
+    {
+      "at": [
+        "clues",
+        "clue_hale_borrowed_pen",
+        "source"
+      ],
+      "was": {
+        "character": "hale"
+      },
+      "value": {
+        "character": "thorne"
+      }
+    },
+    {
+      "at": [
+        "characters",
+        "hale",
+        "account"
+      ],
+      "was": [
+        {
+          "at": "Wednesday 15:30",
+          "clue": "clue_hale_borrowed_pen"
+        },
+        {
+          "at": "15:30",
+          "clue": "clue_hale_toby_upset"
+        },
+        {
+          "at": "15:30",
+          "clue": "clue_hale_key_last_seen"
+        },
+        {
+          "at": "16:15",
+          "text": "Ms. Hale locks the potting shed and goes home."
+        },
+        {
+          "at": "Thursday 17:00",
+          "text": "Ms. Hale searches the potting shed for the missing greenhouse key and cannot find it. From then on Mia borrows Mr. Dobbs's spare key for her watering shifts."
+        },
+        {
+          "at": "Friday 18:00",
+          "text": "Ms. Hale spends Friday evening at home, away from the school garden."
+        },
+        {
+          "at": "Saturday 07:30",
+          "clue": "hale_found_locked"
+        },
+        {
+          "at": "07:30",
+          "clue": "hale_club_wellies"
+        }
+      ],
+      "value": [
+        {
+          "at": "Wednesday 15:30",
+          "clue": "clue_hale_toby_upset"
+        },
+        {
+          "at": "15:30",
+          "clue": "clue_hale_key_last_seen"
+        },
+        {
+          "at": "16:15",
+          "text": "Ms. Hale locks the potting shed and goes home."
+        },
+        {
+          "at": "Thursday 17:00",
+          "text": "Ms. Hale searches the potting shed for the missing greenhouse key and cannot find it. From then on Mia borrows Mr. Dobbs's spare key for her watering shifts."
+        },
+        {
+          "at": "Friday 18:00",
+          "text": "Ms. Hale spends Friday evening at home, away from the school garden."
+        },
+        {
+          "at": "Saturday 07:30",
+          "clue": "hale_found_locked"
+        },
+        {
+          "at": "07:30",
+          "clue": "hale_club_wellies"
+        }
+      ]
+    },
+    {
+      "at": [
+        "characters",
+        "thorne",
+        "account"
+      ],
+      "was": [
+        {
+          "at": "Thursday 16:30",
+          "clue": "thorne_ladder_thursday"
+        },
+        {
+          "at": "Friday 16:00",
+          "clue": "clue_thorne_measured"
+        },
+        {
+          "at": "18:30",
+          "text": "Mr. Thorne takes Goliath to the town fair for the weigh-in."
+        },
+        {
+          "at": "19:00",
+          "clue": "thorne_alibi"
+        },
+        {
+          "at": "21:00",
+          "clue": "clue_thorne_mia_cake"
+        },
+        {
+          "at": "23:00",
+          "text": "Mr. Thorne leaves the growers' barbecue and goes home."
+        },
+        {
+          "at": "Saturday 08:00",
+          "text": "Mr. Thorne hears that Bertha has been smashed, and that people are blaming him."
+        }
+      ],
+      "value": [
+        {
+          "at": "Wednesday 15:30",
+          "clue": "clue_hale_borrowed_pen"
+        },
+        {
+          "at": "Thursday 16:30",
+          "clue": "thorne_ladder_thursday"
+        },
+        {
+          "at": "Friday 16:00",
+          "clue": "clue_thorne_measured"
+        },
+        {
+          "at": "18:30",
+          "text": "Mr. Thorne takes Goliath to the town fair for the weigh-in."
+        },
+        {
+          "at": "19:00",
+          "clue": "thorne_alibi"
+        },
+        {
+          "at": "21:00",
+          "clue": "clue_thorne_mia_cake"
+        },
+        {
+          "at": "23:00",
+          "text": "Mr. Thorne leaves the growers' barbecue and goes home."
+        },
+        {
+          "at": "Saturday 08:00",
+          "text": "Mr. Thorne hears that Bertha has been smashed, and that people are blaming him."
+        }
+      ]
+    }
+  ],
+  "cites": [
+    "clue_hale_borrowed_pen",
+    "thorne"
+  ],
+  "what": "Mr. Thorne, who lives behind the tall fence and was never in the potting shed on Wednesday, now tells whose pen Ms. Hale changed the rota with, a thing only she and the pupils in the shed would know.",
+  "fault": "fact-out-of-place"
+}

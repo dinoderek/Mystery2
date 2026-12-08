@@ -27,7 +27,13 @@ export const VERDICT_RULES = ["stated", "major_findings"] as const;
 export type VerdictRule = (typeof VERDICT_RULES)[number];
 
 /** Sets of ids a judge's answer may cite, read from the case it judged. */
-export type IdSetName = "case_clue_ids" | "case_conclusion_ids" | "case_character_ids" | "case_ids" | "case_step_ids";
+export type IdSetName =
+  | "case_clue_ids"
+  | "case_conclusion_ids"
+  | "case_character_ids"
+  | "case_ids"
+  | "case_step_ids"
+  | "case_route_ids";
 
 /**
  * One rule an answer must obey beyond its schema. `at` is a path into the
@@ -92,6 +98,13 @@ export interface JudgeEntry {
   /** A clue-graph judge also sent the player's view of the case (`evaluation/blueprint/player-view.ts`). */
   playerView?: true;
   /**
+   * A clue-graph judge also sent the routes to the culprit
+   * (`evaluation/blueprint/routes.ts`); each clue it says a route could drop
+   * is put to the game's accusation judge (`evaluation/blueprint/skippable.ts`).
+   * Its version's hash covers the code of both.
+   */
+  routes?: true;
+  /**
    * Where `judge turn` puts the case: `system_prompt`, at the end of the
    * system prompt, so every call on one case shares a cached prefix
    * (`evaluation/runtime/lib/judges.ts`). Absent, it rides in the user
@@ -135,8 +148,8 @@ function gameMasterJudge(id: string): JudgeEntry {
   };
 }
 
-/** What sets one clue-graph judge apart: its id checks and the player's view. */
-type ClueGraphOptions = Pick<JudgeEntry, "idChecks" | "playerView">;
+/** What sets one clue-graph judge apart: its id checks, the player's view and the routes. */
+type ClueGraphOptions = Pick<JudgeEntry, "idChecks" | "playerView" | "routes">;
 
 /** A judge of a clue-graph case: each finding is `major` or `minor`, and it fails on a major one. */
 function clueGraphJudge(id: string, extra: ClueGraphOptions = {}): JudgeEntry {
@@ -167,12 +180,12 @@ function gameCheck(id: string, context?: Readonly<Record<string, unknown>>): Che
   };
 }
 
-/** The ids a clue-graph finding may cite: any clue, conclusion, character or location of the case, or `opening`. */
+/** The ids a clue-graph finding may cite: any clue, conclusion, character, location or timeline event of the case, or `opening`. */
 const CASE_FINDING_IDS = {
   kind: "ref",
   at: "findings[].ids[]",
   set: "case_ids",
-  label: "case clue, conclusion, character or location id, or opening",
+  label: "case clue, conclusion, character, location or timeline event id, or opening",
 } as const;
 
 /** Every check and judge, in the order a harness runs them. */
@@ -184,6 +197,7 @@ export const REGISTRY: readonly RegistryEntry[] = [
     run: { module: "evaluation/checks/clue-graph-case.ts", export: "runClueGraphChecks" },
   },
   clueGraphJudge("cg_soundness", {
+    routes: true,
     idChecks: [
       {
         kind: "ref",
@@ -193,6 +207,8 @@ export const REGISTRY: readonly RegistryEntry[] = [
         unique: true,
         covers: true,
       },
+      { kind: "ref", at: "routes[].route", set: "case_route_ids", label: "route id from routes", unique: true, covers: true },
+      { kind: "ref", at: "routes[].skippable[]", set: "case_clue_ids", label: "case clue id" },
       CASE_FINDING_IDS,
     ],
   }),
@@ -211,6 +227,19 @@ export const REGISTRY: readonly RegistryEntry[] = [
     ],
   }),
   clueGraphJudge("cg_character_knowledge", {
+    idChecks: [
+      {
+        kind: "ref",
+        at: "characters[].character_id",
+        set: "case_character_ids",
+        label: "case character id",
+        unique: true,
+        covers: true,
+      },
+      CASE_FINDING_IDS,
+    ],
+  }),
+  clueGraphJudge("cg_free_surface", {
     idChecks: [
       {
         kind: "ref",

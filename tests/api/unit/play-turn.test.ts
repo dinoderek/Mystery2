@@ -254,6 +254,8 @@ describe("playTurn, for each action", () => {
     expect((await playAction("back")).state).toMatchObject({ mode: "explore", accusations_left: 3 });
 
     // One route to the culprit: the empty jar, and the score sheet that clears Bob.
+    // The crumbs on the kitchen floor lead to the pantry shelf.
+    await playAction("search");
     await playAction("search the pantry shelf");
     // A line typed with `accuse` is the conversation's first; a name and a reason earn a probing question.
     const argued = await playAction("accuse Bob, because of the empty cookie jar.");
@@ -295,6 +297,7 @@ describe("playTurn, for each action", () => {
   });
 
   it("spends an accusation on each ruling of not proven, and ends the case lost when the last closes unproven", async () => {
+    await playAction("search");
     await playAction("search the pantry shelf");
     for (const left of [2, 1]) {
       expect((await playAction("accuse Bob because of the empty cookie jar")).state).toMatchObject({ mode: "accuse", accusations_left: left + 1 });
@@ -317,7 +320,7 @@ describe("playTurn, for each action", () => {
     expect(last.result).toBe("lose");
     expect(last.state).toMatchObject({ mode: "ended", accusations_left: 0 });
     expect(storedEvents().map((event) => event.event_type)).toEqual([
-      "start", "search",
+      "start", "search", "search",
       "accuse_failed", "accuse_failed", "accuse_failed",
       "accuse_failed", "accuse_failed", "accuse_failed",
       "accuse_failed", "accuse_resolved",
@@ -328,6 +331,7 @@ describe("playTurn, for each action", () => {
   });
 
   it("never forces the accusation: however many actions, back works, and the turn cap makes the judge rule", async () => {
+    await playAction("search");
     await playAction("search the pantry shelf");
     await ctx.sessions.update(gameId, { action_count: 40 });
     const judged: Array<Record<string, unknown>> = [];
@@ -699,6 +703,7 @@ describe("playTurn, keeping a character's own lies", () => {
   it("keeps a lie told on the line that gives up the last secret: whether they may lie is read before the line", async () => {
     const contexts: Array<Record<string, unknown>> = [];
     const createProvider = talking(contexts);
+    await playAction("search", { createProvider });
     await playAction("search the pantry shelf", { createProvider });
     await playAction("go to the Living Room", { createProvider });
     await playAction("search", { createProvider });

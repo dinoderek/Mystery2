@@ -10,14 +10,17 @@
  * whose answer never passed the schema, is `error`.
  *
  * A case (`docs/clue-graph.md`) is judged without a brief: each judge is sent
- * the `case`, and the step judge also the `player_view` (`./player-view.ts`).
- * With the brief a case was generated from, its check also holds the case to
- * that brief.
+ * the `case`, the step judge also the `player_view` (`./player-view.ts`) and
+ * the soundness judge the `routes` to the culprit (`./routes.ts`), each clue
+ * of which it says a route could drop then put to the game's accusation judge
+ * (`./skippable.ts`). With the brief a case was generated from, its check also
+ * holds the case to that brief.
  */
 
 import { ClueGraphCaseSchema, type ClueGraphCase } from "../../packages/shared/src/clue-graph-schema.ts";
 import type { ResolvedBinding } from "../core/config.ts";
 import { UsageLimitError } from "../core/errors.ts";
+import { checkAnswerIds } from "../core/judge-id-checks.ts";
 import { validateJudgeOutput } from "../core/judge-output.ts";
 import { loadCheck, loadJudge } from "../core/judge-loader.ts";
 import { composeJudgeSystemPrompt, composeJudgeUserMessage } from "../core/judge-prompt.ts";
@@ -31,6 +34,8 @@ import { majorFindingsVerdict } from "../judges/index.ts";
 import type { CallMemo } from "../core/runner.ts";
 import type { DimensionTimer, RunTimer } from "../core/timing.ts";
 import { playerView } from "./player-view.ts";
+import { judgeRoutes } from "./routes.ts";
+import { confirmSkippable, settleSkippable, type Confirmation } from "./skippable.ts";
 
 /** Which judges run: all, none (`--no-judges`), or the named ones (`--judges a,b`). */
 export type JudgeSelection = "all" | "none" | readonly string[];
@@ -89,11 +94,12 @@ interface Dimension {
   parsed: unknown;
 }
 
-/** What a judge is sent besides its id and context: the case and, when its entry asks, the player's view. */
+/** What a judge is sent besides its id and context: the case and, when its entry asks, the player's view or the routes. */
 function subjectParts(dimension: Dimension, input: BlueprintJudgeInput): Record<string, unknown> {
   return {
     case: input.blueprint,
     ...(dimension.entry.playerView ? { player_view: playerView(dimension.parsed as ClueGraphCase) } : {}),
+    ...(dimension.entry.routes ? { routes: judgeRoutes(dimension.parsed as ClueGraphCase) } : {}),
   };
 }
 
@@ -151,14 +157,48 @@ async function judge(dimension: Dimension, input: BlueprintJudgeInput, timer: Di
       input.write(`[eval][${entry.id}] judge: error (${outcome.call.attempts.length} attempt(s), ${seconds})`);
       return { ...errorVerdict(entry.id, "judge", outcome.error), call: outcome.call };
     }
-    const reached = reachVerdict(entry, outcome.value);
+    const confirmed = entry.routes ? await confirm(dimension, input, timer, binding, outcome.value) : null;
+    const calls = confirmed && confirmed.calls.length > 0 ? { calls: confirmed.calls } : {};
+    if (confirmed?.error) {
+      input.write(`[eval][${entry.id}] judge: error (${confirmed.error})`);
+      const failed = errorVerdict(entry.id, "judge", confirmed.error);
+      return { ...failed, details: { skippable_checks: confirmed.checks }, call: outcome.call, ...calls, answer: outcome.value };
+    }
+    const reached = reachVerdict(entry, confirmed ? settleSkippable(outcome.value, confirmed.checks) : outcome.value);
+    if (confirmed) reached.details = { ...(reached.details as Record<string, unknown>), skippable_checks: confirmed.checks };
     const retries = outcome.call.attempts.length - 1;
     input.write(`[eval][${entry.id}] judge: ${reached.status}${retries > 0 ? ` (after ${retries} retry/retries)` : ""} (${seconds})`);
-    return { id: entry.id, tier: "judge", ...reached, call: outcome.call, answer: outcome.value };
+    return { id: entry.id, tier: "judge", ...reached, call: outcome.call, ...calls, answer: outcome.value };
   } catch (error) {
     if (error instanceof UsageLimitError) throw error;
     return errorVerdict(entry.id, "judge", (error as Error).message);
   }
+}
+
+/**
+ * Puts the clues a soundness answer says its routes could drop to the game's
+ * accusation judge, once the answer has passed its shape and id checks: an
+ * answer that fails them is the verdict's error, and nothing is asked.
+ */
+async function confirm(
+  dimension: Dimension,
+  input: BlueprintJudgeInput,
+  timer: DimensionTimer,
+  binding: ResolvedBinding,
+  answer: Record<string, unknown>,
+): Promise<Confirmation> {
+  const { entry } = dimension;
+  const issues = checkAnswerIds(entry.idChecks ?? [], answer, input.blueprint);
+  if (issues.length > 0) return { checks: [], calls: [], error: `answer failed its id checks: ${issues.join("; ")}` };
+  const confirmed = await timer.step(
+    "confirm_skippable",
+    () => confirmSkippable({ id: entry.id, graph: dimension.parsed as ClueGraphCase, answer, binding, logDir: input.logDir, memo: input.memo }),
+    (result) => ({ checks: result.checks.length, calls: result.calls.length }),
+  );
+  for (const check of confirmed.checks) {
+    input.write(`[eval][${entry.id}] ${check.route} without ${check.clue}: ${check.ruling ?? `not asked (${check.hole ?? "failed"})`}`);
+  }
+  return confirmed;
 }
 
 async function evaluateDimension(dimension: Dimension, input: BlueprintJudgeInput): Promise<Verdict[]> {

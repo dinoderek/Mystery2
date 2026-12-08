@@ -3,7 +3,8 @@
   "metadata": {
     "id": "the-stopped-clock",
     "title": "The Stopped Clock",
-    "size": "large"
+    "size": "large",
+    "difficulty": "medium"
   },
   "opening": {
     "location": "town_square",
@@ -18,21 +19,78 @@
   },
   "truth": {
     "timeline": [
-      "Friday evening: Mrs. Okafor writes in her order book that Sam will carry forty rolls to the bandstand for the band's breakfast at six o'clock on Saturday morning.",
-      "Saturday 5:30am: Mr. Hobbs unlocks the clock tower door and climbs to the clock room to polish the brass for the fair. The brass winding key hangs on its hook and the clock is ticking.",
-      "5:45am: At Okafor's Bakery, Sam slips on spilled flour while carrying the top tier of the birthday cake, and it smashes. Mrs. Okafor puts the smashed tier in the bin by the back door and puts a new tier in the oven, but it cannot be iced and ready until two o'clock. Sam cries and says it is all his fault.",
-      "5:50am: Ms. Fenn, the librarian, finds the tower door unlocked and slips in to put the 1925 clock logbook back on the shelf on the stair landing. She had borrowed it a week earlier for the library's centenary display without asking Mr. Hobbs. She hears Mr. Hobbs whistling upstairs and does not go up.",
-      "5:55am: Mr. Pike, the bandleader, crossing the square to the bandstand, sees Ms. Fenn hurry out of the tower and into the library.",
-      "6:00am: Mayor Bramble checks her watch against the tower clock; both say six o'clock and the clock is ticking. Ms. Fenn comes out to help her hang bunting along the library front, facing the library wall, and holds the ladder beside her until half past six.",
-      "6:01am: Mr. Hobbs comes down, wedges the tower door open with a brick so he will not need his keys, and walks off toward Okafor's Bakery for breakfast. As he goes he sees Ms. Fenn holding Mayor Bramble's ladder outside the library. Mayor Bramble sees him go.",
-      "6:02am: Sam leaves the bakery with the basket of forty rolls. He is late, so he cuts across the town square instead of taking the river path.",
-      "6:05am to 6:25am: Mr. Hobbs eats a currant bun and drinks tea at the bakery counter, chatting with Mrs. Okafor the whole time. Sam is not in the bakery.",
-      "6:06am: Sam sees the tower door propped open. He thinks that if the clock cannot strike noon, the fair cannot open until his mum's new cake is ready. He runs up the stone stairs in his floury trainers, leaving small star-pattern footprints.",
-      "6:10am: In the clock room, Sam turns the brass key backwards to let the great weight down, and the clock stops at ten past six. He takes the key, leaving a smudge of flour on the hook, and hides it at the bottom of his basket under the rolls.",
-      "6:15am: Sam brings the rolls to the bandstand, out of breath, running down from the square past the tower. He takes the rolls out himself so Mr. Pike will not tip the basket, and something metal clinks at the bottom.",
-      "6:20am: Going home along the river path, Sam wraps the key in an Okafor's Bakery paper bag and pushes it into the hollow of the old willow. Mrs. Reed, who has been feeding the ducks there since quarter to six, sees him. Nobody else came along the river path that morning.",
-      "6:25am: Mr. Hobbs walks back to the tower and finds the clock stopped at ten past six and the key gone. At half past six he tells Mayor Bramble. At half past six Sam gets back to the bakery, red in the face.",
-      "6:40am: The news spreads. Mrs. Okafor, scared Sam will be blamed because he was out, decides to say he never left the bakery, and to say the cake is perfect. Mr. Hobbs, afraid the council will retire him at once for leaving the tower open, decides to say he never left it."
+      {
+        "id": "okafor_writes_order",
+        "fact": "Friday evening: Mrs. Okafor writes in her order book that Sam will carry forty rolls to the bandstand for the band's breakfast at six o'clock on Saturday morning."
+      },
+      {
+        "id": "hobbs_climbs_to_polish",
+        "fact": "Saturday 5:30am: Mr. Hobbs unlocks the clock tower door and climbs to the clock room to polish the brass for the fair. The brass winding key hangs on its hook and the clock is ticking."
+      },
+      {
+        "id": "sam_smashes_cake_tier",
+        "fact": "5:45am: At Okafor's Bakery, Sam slips on spilled flour while carrying the top tier of the birthday cake, and it smashes. Mrs. Okafor puts the smashed tier in the bin by the back door and puts a new tier in the oven, but it cannot be iced and ready until two o'clock. Sam cries and says it is all his fault."
+      },
+      {
+        "id": "fenn_returns_logbook",
+        "fact": "5:50am: Ms. Fenn, the librarian, finds the tower door unlocked and slips in to put the 1925 clock logbook back on the shelf on the stair landing. She had borrowed it a week earlier for the library's centenary display without asking Mr. Hobbs. She hears Mr. Hobbs whistling upstairs and does not go up."
+      },
+      {
+        "id": "pike_sees_fenn_leave",
+        "fact": "5:55am: Mr. Pike, the bandleader, crossing the square to the bandstand, sees Ms. Fenn hurry out of the tower and into the library."
+      },
+      {
+        "id": "bramble_checks_clock",
+        "fact": "6:00am: Mayor Bramble checks her watch against the tower clock; both say six o'clock and the clock is ticking. Ms. Fenn comes out to help her hang bunting along the library front, facing the library wall, and holds the ladder beside her until half past six."
+      },
+      {
+        "id": "hobbs_wedges_door",
+        "fact": "6:01am: Mr. Hobbs comes down, wedges the tower door open with a brick so he will not need his keys, and walks off toward Okafor's Bakery for breakfast. As he goes he sees Ms. Fenn holding Mayor Bramble's ladder outside the library. Mayor Bramble sees him go."
+      },
+      {
+        "id": "sam_cuts_across_square",
+        "fact": "6:02am: Sam leaves the bakery with the basket of forty rolls. He is late, so he cuts across the town square instead of taking the river path."
+      },
+      {
+        "id": "hobbs_eats_at_bakery",
+        "fact": "6:05am to 6:25am: Mr. Hobbs eats a currant bun and drinks tea at the bakery counter, chatting with Mrs. Okafor the whole time. Sam is not in the bakery."
+      },
+      {
+        "id": "sam_runs_up_tower",
+        "fact": "6:06am: Sam sees the tower door propped open. He thinks that if the clock cannot strike noon, the fair cannot open until his mum's new cake is ready. He runs up the stone stairs in his floury trainers, leaving small star-pattern footprints.",
+        "deed": true
+      },
+      {
+        "id": "sam_stops_clock",
+        "fact": "6:10am: In the clock room, Sam turns the brass key backwards to let the great weight down, and the clock stops at ten past six. He takes the key, leaving a smudge of flour on the hook, and hides it at the bottom of his basket under the rolls.",
+        "deed": true
+      },
+      {
+        "id": "sam_delivers_rolls",
+        "fact": "6:15am: Sam brings the rolls to the bandstand, out of breath, running down from the square past the tower."
+      },
+      {
+        "id": "sam_hides_key_from_pike",
+        "fact": "He takes the rolls out himself so Mr. Pike will not tip the basket, and something metal clinks at the bottom.",
+        "deed": true
+      },
+      {
+        "id": "sam_hides_key_in_willow",
+        "fact": "6:20am: Going home along the river path, Sam wraps the key in an Okafor's Bakery paper bag and pushes it into the hollow of the old willow.",
+        "deed": true
+      },
+      {
+        "id": "reed_sees_sam_at_willow",
+        "fact": "Mrs. Reed, who has been feeding the ducks there since quarter to six, sees him. Nobody else came along the river path that morning."
+      },
+      {
+        "id": "hobbs_finds_clock_stopped",
+        "fact": "6:25am: Mr. Hobbs walks back to the tower and finds the clock stopped at ten past six and the key gone. At half past six he tells Mayor Bramble. At half past six Sam gets back to the bakery, red in the face."
+      },
+      {
+        "id": "okafor_and_hobbs_decide_to_lie",
+        "fact": "6:40am: The news spreads. Mrs. Okafor, scared Sam will be blamed because he was out, decides to say he never left the bakery, and to say the cake is perfect. Mr. Hobbs, afraid the council will retire him at once for leaving the tower open, decides to say he never left it."
+      }
     ],
     "motive": "Sam smashed the top tier of the town's birthday cake by accident. The cake was meant to be cut right after the clock struck noon, but the new tier could not be ready until two o'clock. Sam felt it was all his fault and did not want his mum shamed in front of the whole town, so he stopped the clock and hid its key to make the fair wait. He meant to put the key back once the cake was ready."
   },
@@ -158,6 +216,19 @@
         "want": "To open the birthday fair and cut the cake with the town gathered round.",
         "fear": "That the missing key will spoil the birthday celebration."
       },
+      "views": {
+        "hobbs": "A dear old man who cares more for that clock than for his own dinner.",
+        "okafor": "Bakes the finest cakes in the county; that is why the birthday cake is hers.",
+        "sam": "A sweet, helpful boy, the apple of his mother's eye.",
+        "fenn": "A treasure who knows the town's history inside out.",
+        "pike": "Loud and jolly, and his band makes any fair.",
+        "reed": "A wise old friend; I ask her advice on everything."
+      },
+      "about": [
+        "She has spent a whole year planning the birthday fair, down to the last string of bunting.",
+        "She keeps every arrangement in a little red notebook.",
+        "She grows roses in the town hall garden and talks to them."
+      ],
       "account": [
         {
           "at": "Saturday 06:00",
@@ -195,6 +266,19 @@
         "want": "To get his clock ticking again for the fair and keep caring for it.",
         "fear": "That the council will retire him at once for leaving the tower open."
       },
+      "views": {
+        "bramble": "A cheerful mayor, though she rushes about like a clock wound too tight.",
+        "okafor": "A hard worker, and nobody's fool.",
+        "sam": "A polite lad, which is rare these days.",
+        "fenn": "Clever with books, but she knows nothing about clocks.",
+        "pike": "His band plays a touch fast, but they keep time well enough.",
+        "reed": "A sensible woman; she never wastes a word."
+      },
+      "about": [
+        "He can name every wheel and spring in the tower clock.",
+        "He oils the clock works with a feather and a tiny can of oil.",
+        "His pocket watch was his father's, and he says it has never been more than a minute out."
+      ],
       "account": [
         {
           "at": "Saturday 05:30",
@@ -232,6 +316,19 @@
         "want": "To finish the replacement cake and have Sam treated kindly.",
         "fear": "That Sam will be blamed for the clock and the town will be ashamed of her cake."
       },
+      "views": {
+        "bramble": "A fair mayor, and she always pays on time.",
+        "hobbs": "A kind old soul who loves that clock like family.",
+        "sam": "My good boy, always eager to help, even when he is tired.",
+        "fenn": "Quiet and proper; a good customer and a kind one.",
+        "pike": "Eats more rolls than his whole band put together.",
+        "reed": "A dear, and the gentlest soul in Fairbridge."
+      },
+      "about": [
+        "She has baked every birthday and wedding cake in Fairbridge for twelve years.",
+        "Her sticky buns are famous across the county.",
+        "She learned to bake from her grandmother and still uses her recipes."
+      ],
       "account": [
         {
           "at": "Saturday 05:00",
@@ -269,6 +366,19 @@
         "want": "To spare his mum public embarrassment and put the key back once the new cake is ready.",
         "fear": "That everyone will learn what he did and his mum will suffer for his mistake."
       },
+      "views": {
+        "okafor": "The best baker in the world, and she works much too hard.",
+        "pike": "His band is brilliant; I want to play the trumpet in it one day.",
+        "fenn": "She does all the funny voices at storytime.",
+        "reed": "She is nice and tells the best stories about the old days.",
+        "bramble": "She is very important and has a real gold chain.",
+        "hobbs": "He is a bit grumpy, but he waves back."
+      },
+      "about": [
+        "He can shape rolls nearly as neatly as his mum.",
+        "His favourite thing in the bakery is a warm sticky bun.",
+        "He practises trumpet tunes by humming them while he works."
+      ],
       "account": [
         {
           "at": "Saturday 05:00",
@@ -294,6 +404,19 @@
         "want": "To help the birthday fair and have a peaceful storytime for the children.",
         "fear": "That Mr. Hobbs will find out she borrowed his logbook without asking."
       },
+      "views": {
+        "bramble": "Kind and capable, if a little too fond of bunting.",
+        "hobbs": "A fine craftsman, though he hardly says two words.",
+        "okafor": "Generous, and the warmest heart on the square.",
+        "sam": "One of my best listeners at storytime.",
+        "pike": "Pleasant enough, but his band is very loud.",
+        "reed": "A sensible woman with a good word for everyone."
+      },
+      "about": [
+        "She reads stories to the children in the library every Saturday.",
+        "She has catalogued every book in Fairbridge Library by hand.",
+        "Her favourite books are old ghost stories, which she never reads at storytime."
+      ],
       "account": [
         {
           "at": "Saturday 05:30",
@@ -327,6 +450,18 @@
         "want": "To have the band fed and ready to play for the town birthday.",
         "fear": "That the clock trouble will upset the fair and the band’s preparations."
       },
+      "views": {
+        "bramble": "A fine mayor who knows good music when she hears it.",
+        "okafor": "Her rolls are the best part of any band practice.",
+        "sam": "A good lad, and keen on the trumpet.",
+        "fenn": "A clever woman who knows a story for every street in town.",
+        "reed": "A gentle soul; I wish every audience were as kind."
+      },
+      "about": [
+        "He has led the Fairbridge Brass Band for fifteen years.",
+        "He conducts with a little black stick and can play a bit of every instrument in the band.",
+        "He says a band cannot play well on an empty stomach."
+      ],
       "account": [
         {
           "at": "Saturday 05:55",
@@ -364,6 +499,19 @@
         "want": "To feed the ducks and help her neighbours put the morning right.",
         "fear": "That someone will be blamed on a guess instead of what was actually seen."
       },
+      "views": {
+        "sam": "A kind boy with lovely manners.",
+        "okafor": "Her yesterday's bread keeps my ducks the fattest on the river.",
+        "pike": "His band is lovely from the river, if a bit loud.",
+        "bramble": "A good mayor, though she does fuss over her timetables.",
+        "hobbs": "We were at school together, and he was fussy even then.",
+        "fenn": "A good librarian, and patient with everybody."
+      },
+      "about": [
+        "She knows every duck on the river and has named most of them.",
+        "She says the ducks always know when rain is coming.",
+        "She used to keep bees in her back garden."
+      ],
       "account": [
         {
           "at": "Saturday 05:45",
@@ -385,6 +533,30 @@
     }
   },
   "clues": {
+    "clock_stopped_ten_past_six": {
+      "kind": "evidence",
+      "fact": "The clock in the old clock tower has stopped. Its hands point to ten past six.",
+      "source": {
+        "location": "town_square"
+      },
+      "reached": {
+        "by": "opening"
+      },
+      "event": "sam_stops_clock",
+      "colour": true
+    },
+    "key_missing": {
+      "kind": "evidence",
+      "fact": "The brass winding key is missing from its hook in the clock room at the top of the tower. Without the key, nobody can wind the clock to strike noon.",
+      "source": {
+        "location": "town_square"
+      },
+      "reached": {
+        "by": "opening"
+      },
+      "event": "sam_stops_clock",
+      "colour": true
+    },
     "cake_table_sign": {
       "kind": "evidence",
       "fact": "The cake table in the middle of the town square is empty. A sign on it says: 'Birthday cake from Okafor's Bakery, cut by Mayor Bramble at twelve noon.'",
@@ -407,7 +579,8 @@
       "source": {
         "location": "clock_tower",
         "spot": "the tower door"
-      }
+      },
+      "event": "hobbs_wedges_door"
     },
     "star_prints": {
       "kind": "evidence",
@@ -415,7 +588,8 @@
       "source": {
         "location": "clock_tower",
         "spot": "the stone stairs"
-      }
+      },
+      "event": "sam_runs_up_tower"
     },
     "logbook_landing": {
       "kind": "evidence",
@@ -423,7 +597,8 @@
       "source": {
         "location": "clock_tower",
         "spot": "the shelf on the stair landing"
-      }
+      },
+      "event": "fenn_returns_logbook"
     },
     "clock_weight": {
       "kind": "evidence",
@@ -431,7 +606,8 @@
       "source": {
         "location": "clock_tower",
         "spot": "the clock works"
-      }
+      },
+      "event": "sam_stops_clock"
     },
     "key_hook_flour": {
       "kind": "evidence",
@@ -439,7 +615,8 @@
       "source": {
         "location": "clock_tower",
         "spot": "the empty key hook"
-      }
+      },
+      "event": "sam_stops_clock"
     },
     "order_book": {
       "kind": "evidence",
@@ -456,6 +633,7 @@
         "location": "bakery",
         "spot": "the till"
       },
+      "event": "hobbs_eats_at_bakery",
       "colour": true
     },
     "smashed_tier": {
@@ -464,7 +642,8 @@
       "source": {
         "location": "bakery",
         "spot": "the bin by the back door"
-      }
+      },
+      "event": "sam_smashes_cake_tier"
     },
     "band_programme": {
       "kind": "evidence",
@@ -490,6 +669,7 @@
         "location": "library",
         "spot": "the centenary display"
       },
+      "event": "fenn_returns_logbook",
       "colour": true
     },
     "storytime_sign": {
@@ -514,7 +694,8 @@
       "source": {
         "location": "river_path",
         "spot": "the hollow in the old willow"
-      }
+      },
+      "event": "sam_hides_key_in_willow"
     },
     "bramble_clock_six": {
       "kind": "statement",
@@ -525,7 +706,8 @@
       "truth": true,
       "reached": {
         "by": "first_meeting"
-      }
+      },
+      "event": "bramble_checks_clock"
     },
     "bramble_fenn_bunting": {
       "kind": "statement",
@@ -536,7 +718,8 @@
       "truth": true,
       "reached": {
         "by": "first_meeting"
-      }
+      },
+      "event": "bramble_checks_clock"
     },
     "bramble_door_brick": {
       "kind": "statement",
@@ -547,7 +730,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "hobbs_wedges_door"
     },
     "hobbs_never_left": {
       "kind": "statement",
@@ -570,7 +754,8 @@
       "reached": {
         "by": "seen",
         "with": "hobbs_never_left"
-      }
+      },
+      "event": "hobbs_eats_at_bakery"
     },
     "hobbs_admits_bun": {
       "kind": "statement",
@@ -598,6 +783,7 @@
           }
         }
       },
+      "event": "hobbs_wedges_door",
       "takes_back": [
         "hobbs_never_left"
       ]
@@ -616,7 +802,8 @@
             "hobbs_admits_bun"
           ]
         }
-      }
+      },
+      "event": "hobbs_eats_at_bakery"
     },
     "hobbs_motor": {
       "kind": "statement",
@@ -692,7 +879,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "hobbs_eats_at_bakery"
     },
     "okafor_admits_sam_out": {
       "kind": "statement",
@@ -720,6 +908,7 @@
           }
         }
       },
+      "event": "sam_cuts_across_square",
       "takes_back": [
         "okafor_sam_alibi"
       ]
@@ -748,6 +937,7 @@
           }
         }
       },
+      "event": "sam_smashes_cake_tier",
       "takes_back": [
         "okafor_cake_fine"
       ]
@@ -773,7 +963,8 @@
       "reached": {
         "by": "seen",
         "with": "sam_route"
-      }
+      },
+      "event": "sam_runs_up_tower"
     },
     "sam_admits_square": {
       "kind": "statement",
@@ -822,9 +1013,11 @@
           }
         }
       },
+      "event": "sam_stops_clock",
       "takes_back": [
         "sam_admits_square"
-      ]
+      ],
+      "decisive": true
     },
     "fenn_not_tower": {
       "kind": "statement",
@@ -874,6 +1067,7 @@
           }
         }
       },
+      "event": "fenn_returns_logbook",
       "takes_back": [
         "fenn_not_tower"
       ]
@@ -898,7 +1092,8 @@
       "truth": true,
       "reached": {
         "by": "first_meeting"
-      }
+      },
+      "event": "pike_sees_fenn_leave"
     },
     "pike_sam_late": {
       "kind": "statement",
@@ -909,7 +1104,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "sam_delivers_rolls"
     },
     "pike_basket_clink": {
       "kind": "statement",
@@ -921,6 +1117,7 @@
       "reached": {
         "by": "asked"
       },
+      "event": "sam_hides_key_from_pike",
       "colour": true
     },
     "reed_no_one": {
@@ -932,7 +1129,8 @@
       "truth": true,
       "reached": {
         "by": "first_meeting"
-      }
+      },
+      "event": "reed_sees_sam_at_willow"
     },
     "reed_sam_willow": {
       "kind": "statement",
@@ -943,7 +1141,8 @@
       "truth": true,
       "reached": {
         "by": "asked"
-      }
+      },
+      "event": "reed_sees_sam_at_willow"
     }
   },
   "conclusions": {
@@ -1039,6 +1238,16 @@
         ]
       }
     },
+    "sam_floury_and_out": {
+      "text": "Floury fingers took the key from its hook, and Sam, the baker's boy, was out of the bakery from two minutes past six until half past six.",
+      "rule": {
+        "all": [
+          "key_hook_flour",
+          "okafor_admits_sam_out"
+        ]
+      },
+      "decisive": true
+    },
     "culprit_sam": {
       "text": "Sam went up to the clock room, stopped the clock at ten past six and took the brass winding key.",
       "culprit": "sam",
@@ -1046,25 +1255,22 @@
         "any": [
           {
             "all": [
-              "star_prints",
-              "sam_trainers",
+              "sam_climbed_tower",
               "pike_sam_late",
               "hobbs_cleared"
             ]
           },
           {
             "all": [
-              "key_in_willow",
-              "reed_sam_willow",
+              "sam_hid_key",
               "okafor_admits_sam_out",
               "hobbs_cleared"
             ]
           },
           {
             "all": [
-              "key_hook_flour",
+              "sam_floury_and_out",
               "okafor_cleared",
-              "okafor_admits_sam_out",
               "hobbs_cleared"
             ]
           },
@@ -1097,16 +1303,19 @@
           "key_in_willow",
           "reed_sam_willow"
         ]
-      }
+      },
+      "decisive": true
     },
     "sam_climbed_tower": {
-      "text": "Sam went up the clock tower stairs to the clock room: the floury star-pattern prints on them match his floury trainers with star-patterned soles.",
+      "text": "Sam went up the clock tower stairs to the clock room, though he says he never went near the tower: the floury star-pattern prints on the stairs match his floury trainers with star-patterned soles.",
       "rule": {
         "all": [
           "star_prints",
-          "sam_trainers"
+          "sam_trainers",
+          "sam_route"
         ]
-      }
+      },
+      "decisive": true
     }
   },
   "visual_direction": {

@@ -1,4 +1,4 @@
-// The five judges of a clue-graph case (`evaluation/dimensions/cg-*.md`): which
+// The six judges of a clue-graph case (`evaluation/dimensions/cg-*.md`): which
 // blueprints get them, what each is sent, what answers they accept, the
 // player's view the step judge reads, and the break library they are scored on.
 // The exact prompts are pinned by the snapshot tests; no model is called.
@@ -18,6 +18,7 @@ import { clueWaves, playerView } from "../../../evaluation/blueprint/player-view
 import { briefIssues, runClueGraphChecks } from "../../../evaluation/checks/clue-graph-case.ts";
 import { COMMANDS } from "../../../evaluation/commands.ts";
 import { runEval } from "../../../evaluation/core/dispatch.ts";
+import { timelineIds } from "../../../evaluation/core/judge-id-checks.ts";
 import { loadJudge } from "../../../evaluation/core/judge-loader.ts";
 import { validateJudgeAnswer } from "../../../evaluation/core/judge-output.ts";
 import { composeJudgeSystemPrompt } from "../../../evaluation/core/judge-prompt.ts";
@@ -38,6 +39,7 @@ const CASE_JUDGES = [
   "cg_truth_agreement",
   "cg_character_grounding",
   "cg_character_knowledge",
+  "cg_free_surface",
   "cg_step_sense",
 ];
 
@@ -49,7 +51,7 @@ const greenhouse = story("greenhouse-prizewinner");
 const dragon = story("dragon-crown");
 
 describe("which blueprints get the clue-graph judges", () => {
-  it("gives a case its own check and five judges, and nothing else", () => {
+  it("gives a case its own check and six judges, and nothing else", () => {
     expect(judgesFor("blueprint").map((j) => j.id)).toEqual(CASE_JUDGES);
     expect(checksFor("blueprint").map((c) => c.id)).toEqual(["clue_graph_valid"]);
   });
@@ -99,8 +101,10 @@ describe("each judge's prompt and answer", () => {
     const badSeverity = { ...good, findings: [{ severity: "fatal", kind: "x", ids: ["toby"], explanation: "no" }] };
     expect(validateJudgeAnswer(definition, badSeverity, greenhouse)).toMatchObject({ ok: false, stage: "shape" });
 
-    const firstKind = (definition.schema as unknown as { shape: { findings: { element: { shape: { kind: { options: string[] } } } } } })
-      .shape.findings.element.shape.kind.options[0];
+    // A finding is one object, or a union whose first member holds the kinds that may be major.
+    type Finding = { shape: { kind: { options: string[] } } };
+    const element = (definition.schema as unknown as { shape: { findings: { element: Finding | { options: Finding[] } } } }).shape.findings.element;
+    const firstKind = ("options" in element ? element.options[0] : element).shape.kind.options[0];
     const madeUpId = { ...good, findings: [{ severity: "minor", kind: firstKind, ids: ["no_such_clue"], explanation: "Cites nothing real." }] };
     const answer = validateJudgeAnswer(definition, madeUpId, greenhouse);
     expect(answer).toMatchObject({ ok: false, stage: "ids" });
@@ -231,7 +235,14 @@ describe("the break library", () => {
       (valueAt(restored, change.at.slice(0, -1)) as Record<string | number, unknown>)[change.at[change.at.length - 1]] = change.was;
     }
     expect(restored).toEqual(original);
-    const ids = new Set([...Object.keys(copy.clues), ...Object.keys(copy.conclusions), ...Object.keys(copy.characters), ...Object.keys(copy.locations)]);
+    const ids = new Set([
+      ...Object.keys(copy.clues),
+      ...Object.keys(copy.conclusions),
+      ...Object.keys(copy.characters),
+      ...Object.keys(copy.locations),
+      ...timelineIds(copy),
+      "opening",
+    ]);
     for (const id of entry.cites) expect(ids.has(id), `cites ${id}`).toBe(true);
   });
 
@@ -302,7 +313,8 @@ describe("judge blueprint on a clue-graph case", () => {
     expect(await run(caseArgv("--config", config, "--quiet"))).toBe(2);
     for (const id of CASE_JUDGES) {
       const message = JSON.parse(fs.readFileSync(path.join(capture, `blueprint.${id}.user.txt`), "utf8"));
-      expect(Object.keys(message), id).toEqual(id === "cg_step_sense" ? ["dimension_id", "context", "case", "player_view"] : ["dimension_id", "context", "case"]);
+      const extra = id === "cg_step_sense" ? ["player_view"] : id === "cg_soundness" ? ["routes"] : [];
+      expect(Object.keys(message), id).toEqual(["dimension_id", "context", "case", ...extra]);
       expect(message.case).toEqual(dragon);
     }
     const sent = JSON.parse(fs.readFileSync(path.join(capture, "blueprint.cg_step_sense.user.txt"), "utf8"));
@@ -323,7 +335,7 @@ describe("judge blueprint on a clue-graph case", () => {
     const [resultFile] = fs.globSync("**/result.json", { cwd: path.join(dir, "out") });
     const result = await readResult(path.join(dir, "out", resultFile));
     expect(result.verdicts[0]).toMatchObject({ id: "clue_graph_valid", status: "fail" });
-    expect(result.verdicts.slice(1).map((v) => v.status)).toEqual(["error", "error", "error", "error", "error"]);
+    expect(result.verdicts.slice(1).map((v) => v.status)).toEqual(["error", "error", "error", "error", "error", "error"]);
     expect(result.verdicts[1].reason).toMatch(/Case failed schema validation/);
   });
 

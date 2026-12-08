@@ -1,0 +1,22 @@
+{
+  "id": "missing-blue-rosette-tea-sighting-traces-the-theft",
+  "case": "missing-blue-rosette",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "dove_rosette_at_tea",
+        "event"
+      ],
+      "was": "dove_carries_tea",
+      "value": "tilly_takes_rosette"
+    }
+  ],
+  "cites": [
+    "dove_rosette_at_tea",
+    "tilly_takes_rosette"
+  ],
+  "what": "Mrs. Dove's word that the rosette was still on the judges' table at twenty-five past ten names Tilly taking it at half past ten as its event, but she saw nothing of Tilly or the theft: it is a trace of her carrying the tea.",
+  "fault": "wrong-event-reference"
+}

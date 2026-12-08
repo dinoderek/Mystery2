@@ -73,7 +73,7 @@ Normal multi-agent generation defaults to `targeted-multi-agent` repair.
 It reuses unaffected plans, including the independent planner in parallel
 mode. Use `--repair-strategy generalist` to opt out. Single-agent generation
 uses generalist repair. `--repair 0` skips repair and `--judge` selects the
-five blueprint judges.
+six blueprint judges.
 
 Targeted repair freezes the truth and promotes only improvements without a
 new major finding, lost pass or editor regression. `result.json` points to

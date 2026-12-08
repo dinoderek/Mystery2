@@ -6,6 +6,7 @@
  */
 
 import { stepIds } from "../blueprint/player-view.ts";
+import { routeIds } from "../blueprint/routes.ts";
 import type { IdCheck, IdSetName } from "./registry.ts";
 
 /** A clue-graph case's maps, keyed by id (`docs/clue-graph.md`). */
@@ -14,6 +15,7 @@ interface Case {
   conclusions?: Record<string, unknown>;
   characters?: Record<string, unknown>;
   locations?: Record<string, unknown>;
+  truth?: { timeline?: unknown };
 }
 
 interface Found {
@@ -46,6 +48,15 @@ function caseKeys(map: Record<string, unknown> | undefined): string[] {
   return map && typeof map === "object" ? Object.keys(map) : [];
 }
 
+/** The IDs of a case's timeline events; a plain-text entry has none. */
+export function timelineIds(subject: Case): string[] {
+  const timeline = subject.truth?.timeline;
+  if (!Array.isArray(timeline)) return [];
+  return timeline.flatMap((entry) =>
+    entry !== null && typeof entry === "object" && typeof (entry as { id?: unknown }).id === "string" ? [(entry as { id: string }).id] : [],
+  );
+}
+
 function caseSet(name: IdSetName, subject: Case): Set<string> {
   switch (name) {
     case "case_clue_ids":
@@ -56,9 +67,15 @@ function caseSet(name: IdSetName, subject: Case): Set<string> {
       return new Set(caseKeys(subject.characters));
     case "case_ids":
       // `opening` stands for the opening's facts.
-      return new Set([...[subject.clues, subject.conclusions, subject.characters, subject.locations].flatMap(caseKeys), "opening"]);
+      return new Set([
+        ...[subject.clues, subject.conclusions, subject.characters, subject.locations].flatMap(caseKeys),
+        ...timelineIds(subject),
+        "opening",
+      ]);
     case "case_step_ids":
       return stepIds(subject);
+    case "case_route_ids":
+      return routeIds(subject);
   }
 }
 

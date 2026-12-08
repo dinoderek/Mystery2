@@ -22,6 +22,7 @@ import {
   settleJudgeLine,
   sufficientArguments,
 } from "../../../packages/game-engine/src/clue-graph/accusation.ts";
+import { timelineFact } from "../../../packages/shared/src/clue-graph-schema.ts";
 import { startPlay, type ClueGraphEvent, type ClueGraphPlay } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import { buildRoleRequest } from "../../../packages/game-engine/src/role-request.ts";
 import { createAIProviderFromProfile, mockGraphJudge } from "../../../packages/game-engine/src/ai-provider.ts";
@@ -75,14 +76,16 @@ function answer(fields: Partial<GraphJudgeOutput>): GraphJudgeOutput {
   return { accused_character_id: "toby", cited_clue_ids: [], move: "probe", ruling: null, hole: null, narration: "How?", ...fields };
 }
 
-const WELLY_ROUTE = ["clue_welly_prints", "clue_dobbs_crash_time", "clue_thorne_mia_cake"];
+const WELLY_ROUTE = ["clue_welly_prints", "hale_club_wellies", "clue_dobbs_crash_time", "clue_thorne_mia_cake"];
 
-/** The investigator holds the welly route: the prints, the crash time and the cake tent. */
+/** The investigator holds the welly route: the prints, whose wellies they are, the crash time and the cake tent. */
 const FOUND = history([
   { type: "search", spot: "the smashed pumpkin", notebook: { clue_welly_prints: "Saved: tiny welly prints." } },
+  { type: "talk", character: "hale" },
+  { type: "line", character: "hale", asked: ["hale_club_wellies"], notebook: { hale_club_wellies: "Saved: only Toby and Mia have leaf wellies." } },
   { type: "move", location: "workshop" },
   { type: "talk", character: "dobbs" },
-  { type: "line", character: "dobbs", asked: ["clue_dobbs_crash_time"], notebook: { clue_dobbs_crash_time: "Saved: a crash at ten to nine." } },
+  { type: "line", character: "dobbs", opened: ["clue_dobbs_crash_time"], notebook: { clue_dobbs_crash_time: "Saved: a crash at ten to nine." } },
   { type: "move", location: "thorne_garden" },
   { type: "talk", character: "thorne", notebook: { clue_thorne_mia_cake: "Saved: Mia sold cake at nine.", thorne_never_set_foot: "Saved: never set foot in it." } },
 ]);
@@ -202,7 +205,7 @@ describe("what the judge is given", () => {
       culprit: "toby",
       what_happened: graph.conclusions.culprit_toby.text,
       motive: graph.truth.motive,
-      timeline: graph.truth.timeline,
+      timeline: graph.truth.timeline.map(timelineFact),
       sufficient_arguments: sufficientArguments(graph),
     });
     expect(given.case.clues.map((clue) => clue.id)).toEqual(Object.keys(graph.clues));
@@ -255,7 +258,11 @@ describe("what the judge is given", () => {
 
   it.each(["greenhouse-prizewinner", "dragon-crown"])("records the judge's prompt and context on %s", async (file) => {
     const caseGraph = load(file);
-    const first = Object.keys(caseGraph.clues).find((id) => caseGraph.clues[id].kind === "evidence")!;
+    // The first evidence a search finds: opening evidence is held from the start.
+    const first = Object.keys(caseGraph.clues).find((id) => {
+      const clue = caseGraph.clues[id];
+      return clue.kind === "evidence" && clue.reached?.by !== "opening";
+    })!;
     const conversation = [
       { sequence: 2, event_type: "search", actor: "system", narration: "…", payload: { clue_graph: { type: "search", notebook: { [first]: `Saved line for ${first}.` } } } },
       { sequence: 3, event_type: "accuse_start", actor: "player", narration: "Who did it?", payload: { role: "accusation_start" } },
@@ -340,7 +347,7 @@ describe("the closing scene", () => {
     expect(context.graph_accusation_context).toMatchObject({
       ending: { outcome: "win", culprit: "Toby", what_happened: graph.conclusions.culprit_toby.text, motive: graph.truth.motive },
     });
-    expect(JSON.stringify(context)).not.toContain(graph.truth.timeline[0]);
+    expect(JSON.stringify(context)).not.toContain(timelineFact(graph.truth.timeline[0]));
   });
 
   it("gives the closing scene of a loss nothing of the answer, so the case can be played again", async () => {
@@ -359,7 +366,7 @@ describe("the closing scene", () => {
     expect(context.graph_case_question_context).toMatchObject({
       culprit: "Toby",
       motive: graph.truth.motive,
-      timeline: graph.truth.timeline,
+      timeline: graph.truth.timeline.map(timelineFact),
       conclusions: file.conclusions,
       false_statements: file.false_statements,
     });

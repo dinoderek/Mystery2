@@ -28,5 +28,6 @@
     "tell_tilly_bag"
   ],
   "what": "Neither Mr. Okafor's sighting nor Tilly's tell names Biscuit's red dog bag any more, so nothing points a child at the spot where the rosette is.",
-  "fault": "unled-question"
+  "fault": "unled-question",
+  "known_miss": "With the story principles, at three samples on 8 Dec: caught 2 of 3."
 }

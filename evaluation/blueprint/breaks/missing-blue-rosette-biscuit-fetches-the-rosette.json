@@ -1,0 +1,33 @@
+{
+  "id": "missing-blue-rosette-biscuit-fetches-the-rosette",
+  "case": "missing-blue-rosette",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "truth",
+        "timeline",
+        8,
+        "fact"
+      ],
+      "was": "10:30: Tilly takes muddy Biscuit into the empty marquee. Biscuit puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. Tilly takes the blue rosette and hurries back to the dog-washing tent.",
+      "value": "10:30: Tilly takes muddy Biscuit to the door of the empty marquee and tells him to fetch the blue rosette. Old Biscuit, who has never been taught to fetch anything, trots alone to the far end of the marquee, puts a muddy front paw up on the judges' table and leaves a muddy paw print on the white tablecloth beside the rosette. He picks the blue rosette out from beside the plate of buns without touching a single bun, carries it back to Tilly in his teeth without a tooth mark on it, and Tilly hurries back to the dog-washing tent."
+    },
+    {
+      "at": [
+        "clues",
+        "tilly_confession",
+        "fact"
+      ],
+      "was": "Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back.",
+      "value": "Tilly says that at half past ten she stood at the door of the marquee and sent Biscuit to fetch the blue rosette from the judges' table, and he brought it back to her in his teeth. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back."
+    }
+  ],
+  "cites": [
+    "tilly_takes_rosette",
+    "tilly_confession",
+    "tilly"
+  ],
+  "what": "The deed now has old Biscuit, a fourteen-year-old terrier never taught to fetch, sent alone down the marquee to pick the rosette off the judges' table and bring it back unmarked, leaving the buns alone: no such dog would, and Tilly's confession tells the same.",
+  "fault": "implausible-truth"
+}

@@ -14,7 +14,7 @@ const blueprintJudges = judgesFor("blueprint");
 
 describe("blueprint battery", () => {
   it("is the registry's blueprint judges", () => {
-    expect(blueprintJudges.map((j) => j.id)).toEqual(["cg_soundness", "cg_truth_agreement", "cg_character_grounding", "cg_character_knowledge", "cg_step_sense"]);
+    expect(blueprintJudges.map((j) => j.id)).toEqual(["cg_soundness", "cg_truth_agreement", "cg_character_grounding", "cg_character_knowledge", "cg_free_surface", "cg_step_sense"]);
   });
 
   it("resolves every dimension to a loadable schema", async () => {

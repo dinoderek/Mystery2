@@ -6,9 +6,12 @@
     "reading_age": 6,
     "waves": [
       [
+        "opening_window_broken",
+        "opening_key_missing",
         "clue_boot_prints",
         "clue_glass_outside",
         "clue_welly_prints",
+        "hale_club_wellies",
         "clue_snapped_bench",
         "clue_key_in_water_butt",
         "clue_rota_purple_ink",
@@ -24,13 +27,13 @@
         "clue_mia_thorne_barbecue",
         "dobbs_rounds",
         "react_dobbs_slippers",
-        "clue_dobbs_crash_time",
         "thorne_alibi",
         "clue_thorne_mia_cake",
         "thorne_never_set_foot"
       ],
       [
         "clue_hale_borrowed_pen",
+        "mia_lent_pen",
         "hale_toby_fine",
         "react_toby_sweeping",
         "react_toby_trainers",
@@ -38,7 +41,9 @@
         "clue_toby_mia_splat",
         "toby_drops_burglar",
         "toby_blames_mia",
+        "mia_saw_prints",
         "react_mia_pen",
+        "clue_dobbs_crash_time",
         "react_thorne_boot",
         "clue_thorne_measured",
         "thorne_ladder_thursday"
@@ -60,6 +65,21 @@
         "way": "gate",
         "from": {
           "character": "hale"
+        },
+        "leads": [
+          {
+            "id": "clue_rota_purple_ink",
+            "role": "show",
+            "fact": "On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen."
+          }
+        ]
+      },
+      {
+        "clue_id": "mia_lent_pen",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "mia"
         },
         "leads": [
           {
@@ -115,7 +135,7 @@
           {
             "id": "clue_glass_outside",
             "role": "show",
-            "fact": "The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it."
+            "fact": "The broken glass from the side window lies outside on the brick path, not inside."
           }
         ]
       },
@@ -130,12 +150,43 @@
           {
             "id": "clue_welly_prints",
             "role": "show",
-            "fact": "Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies."
+            "fact": "Small welly prints with a leaf pattern are squished into the pumpkin mush."
           },
           {
             "id": "clue_key_in_water_butt",
             "role": "show",
             "fact": "A key with a green tag reading GREENHOUSE lies at the bottom of the murky water butt by the door. It is the missing greenhouse key."
+          }
+        ]
+      },
+      {
+        "clue_id": "mia_saw_prints",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "mia"
+        },
+        "leads": [
+          {
+            "id": "clue_boot_prints",
+            "role": "show",
+            "fact": "Huge boot prints sink deep into the flower bed outside the broken window, near Mr. Thorne's fence. They are far too big for a child."
+          }
+        ]
+      },
+      {
+        "clue_id": "clue_dobbs_crash_time",
+        "wave": 1,
+        "way": "gate",
+        "from": {
+          "character": "dobbs"
+        },
+        "line": "They ask what he heard or saw from his window last night, or why he should have gone out.",
+        "leads": [
+          {
+            "id": "react_dobbs_slippers",
+            "role": "hint",
+            "fact": "Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers."
           }
         ]
       },

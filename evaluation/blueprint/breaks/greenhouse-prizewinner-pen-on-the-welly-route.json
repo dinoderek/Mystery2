@@ -1,0 +1,34 @@
+{
+  "id": "greenhouse-prizewinner-pen-on-the-welly-route",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "culprit_toby",
+        "rule",
+        "any",
+        0,
+        "all"
+      ],
+      "was": [
+        "clue_welly_prints",
+        "hale_club_wellies",
+        "mia_cleared"
+      ],
+      "value": [
+        "clue_welly_prints",
+        "hale_club_wellies",
+        "clue_hale_borrowed_pen",
+        "mia_cleared"
+      ]
+    }
+  ],
+  "cites": [
+    "culprit_toby",
+    "clue_hale_borrowed_pen"
+  ],
+  "what": "The welly-print route to Toby now also needs Ms. Hale's borrowed pen, which explains the purple ink on the rota and says nothing about who smashed Bertha, so it can be dropped and the argument still stands.",
+  "fault": "skippable-clue"
+}

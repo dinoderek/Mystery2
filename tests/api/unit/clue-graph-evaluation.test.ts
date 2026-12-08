@@ -48,16 +48,21 @@ function greenhouseCase() {
 
 const WIN = [
   "search the smashed pumpkin",
+  "talk to Ms. Hale",
+  // Whose wellies they are is hers to tell when asked: the mock asks by the clue's id.
+  "Who has leaf wellies like these? hale_club_wellies",
+  "bye",
   "go to the workshop",
   "talk to Mr. Dobbs",
-  "What about the noise last night?",
+  // His crash time is gated on asking what he heard: the mock presses a worded line by its id.
+  "What did you hear from your window last night? clue_dobbs_crash_time",
   "bye",
   "go to the garden",
   "talk to Mr. Thorne",
   "bye",
   "accuse",
   "It was Toby.",
-  "accuse Toby did it: his welly prints are in the pumpkin.",
+  "accuse Toby did it: his welly prints are in the pumpkin, and only he and Mia have leaf wellies.",
   "He did it: there was a big thud and smashing glass at ten to nine, while the carrot cake was sold across town at nine.",
 ];
 
@@ -144,7 +149,7 @@ describe("a clue-graph game, extracted and judged", () => {
     const talks = reconstruction.turns.filter((turn) => turn.role_name === "graph_talk");
     expect(talks.length).toBeGreaterThanOrEqual(3);
     for (const turn of talks) expect(turn.reconstructed_context?.graph_talk_context, `turn ${turn.sequence}`).toBeDefined();
-    expect(talks[0].character_id).toBe("dobbs");
+    expect(talks[0].character_id).toBe("hale");
     const search = reconstruction.turns.find((turn) => turn.event_type === "search");
     expect(search?.reconstructed_context?.graph_search_context).toBeDefined();
     // An accusation turn is rebuilt as the role that wrote it: the closing scene holds the truth.
@@ -187,8 +192,8 @@ describe("a clue-graph game, extracted and judged", () => {
     const subject = projectTraceSubject(reconstructTrace(trace).turns);
     const asked = subject.turns.find((turn) => turn.role_name === "graph_talk" && turn.player_input);
     const greeting = subject.turns.find((turn) => turn.role_name === "graph_talk" && !turn.player_input);
-    expect(greeting?.revealed_clue_ids).toContain("dobbs_rounds");
-    expect(asked?.prior_revealed_clue_ids).toContain("dobbs_rounds");
+    expect(greeting?.revealed_clue_ids).toContain("hale_found_locked");
+    expect(asked?.prior_revealed_clue_ids).toContain("hale_found_locked");
   });
 });
 

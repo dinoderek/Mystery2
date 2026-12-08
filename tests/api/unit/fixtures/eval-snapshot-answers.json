@@ -87,6 +87,26 @@
         "note": "Follows from the named facts."
       }
     ],
+    "routes": [
+      {
+        "route": "r1",
+        "skippable": [],
+        "decisive_right": true,
+        "note": "Needs every clue it names."
+      },
+      {
+        "route": "r2",
+        "skippable": [],
+        "decisive_right": true,
+        "note": "Needs every clue it names."
+      },
+      {
+        "route": "r3",
+        "skippable": [],
+        "decisive_right": true,
+        "note": "Needs every clue it names."
+      }
+    ],
     "findings": [
       {
         "severity": "minor",
@@ -179,10 +199,52 @@
     "verdict": "pass",
     "reasoning": "Every character can talk about their world, and no account entry gives the case away."
   },
+  "blueprint.cg_free_surface": {
+    "characters": [
+      {
+        "character_id": "hale",
+        "clean": true,
+        "note": "Gives nothing earned away."
+      },
+      {
+        "character_id": "toby",
+        "clean": true,
+        "note": "Gives nothing earned away."
+      },
+      {
+        "character_id": "mia",
+        "clean": true,
+        "note": "Gives nothing earned away."
+      },
+      {
+        "character_id": "dobbs",
+        "clean": true,
+        "note": "Gives nothing earned away."
+      },
+      {
+        "character_id": "thorne",
+        "clean": true,
+        "note": "Gives nothing earned away."
+      }
+    ],
+    "findings": [],
+    "verdict": "pass",
+    "reasoning": "No free surface gives away an earned fact."
+  },
   "blueprint.cg_step_sense": {
     "steps": [
       {
         "clue_id": "clue_hale_borrowed_pen",
+        "leads": "yes",
+        "note": "A lead points the way."
+      },
+      {
+        "clue_id": "mia_lent_pen",
+        "leads": "yes",
+        "note": "A lead points the way."
+      },
+      {
+        "clue_id": "mia_saw_prints",
         "leads": "yes",
         "note": "A lead points the way."
       },
@@ -207,6 +269,11 @@
         "note": "A lead points the way."
       },
       {
+        "clue_id": "clue_dobbs_crash_time",
+        "leads": "yes",
+        "note": "A lead points the way."
+      },
+      {
         "clue_id": "clue_thorne_measured",
         "leads": "yes",
         "note": "A lead points the way."
@@ -217,17 +284,17 @@
         "note": "A lead points the way."
       },
       {
-        "clue_id": "clue_hale_toby_upset",
-        "leads": "yes",
-        "note": "A lead points the way."
-      },
-      {
         "clue_id": "toby_not_mia",
         "leads": "yes",
         "note": "A lead points the way."
       },
       {
         "clue_id": "mia_admits_splat",
+        "leads": "yes",
+        "note": "A lead points the way."
+      },
+      {
+        "clue_id": "clue_hale_toby_upset",
         "leads": "yes",
         "note": "A lead points the way."
       },

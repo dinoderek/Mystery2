@@ -365,12 +365,13 @@ function checkCharacters(graph: ClueGraphCase, report: Report) {
   }
 }
 
-/** The checks for generated stories, after the graph checks. */
-export function checkStory(graph: ClueGraphCase, reached: Set<string>, report: Report) {
+/** The checks for generated stories, after the graph checks; returns the culprit routes they measured. */
+export function checkStory(graph: ClueGraphCase, reached: Set<string>, report: Report): CulpritRoute[] {
   const routes = culpritRoutes(graph);
   checkClearings(graph, reached, report);
   checkRoutes(graph, routes, report);
   checkClues(graph, report);
   checkCharacters(graph, report);
   checkSize(graph, routes, report);
+  return routes;
 }

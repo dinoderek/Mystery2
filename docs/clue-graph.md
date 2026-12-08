@@ -10,8 +10,7 @@ briefs: `blueprints/clue-graph/briefs/`.
 
 Everything a player can learn is a clue; what holds one back is a gate. The
 opening, evidence, statements, tells and conclusions (named inferences, never
-shown): `packages/shared/prompts/case-format.md`, the generator prompt's
-fragment. An ID in a condition may be a conclusion, used by showing its clues
+shown): `packages/shared/prompts/case-format.md`. An ID in a condition may be a conclusion, used by showing its clues
 or making its point.
 
 A clue is reached (`reached.by`): `opening`; `first_meeting`; `seen` (tells
@@ -25,7 +24,8 @@ confession). `physical: true` cannot be bluffed. A gated statement may
 ## The bar
 
 Every prompt judging clue logic states it verbatim
-(`packages/shared/src/clue-graph-bar.ts`; the judges' preamble as a fragment):
+(`packages/shared/src/clue-graph-bar.ts`; the judges' preamble and generator
+prompt as a fragment):
 
 > Would a reasonable person, holding what the player holds, accept that these
 > clues show this? It fails only when it is incoherent (it contradicts the
@@ -33,11 +33,6 @@ Every prompt judging clue logic states it verbatim
 > reject it, or would think of an innocent reading first) or unconnected (it
 > does not lead to what it is said to show: a paw print in the café that
 > cannot be dated does not show anyone left the dinosaur room that night).
-
-Mrs. Okafor's order book ("Sam to carry" the rolls at six) breaks her word
-that Sam never left; wool on the glass case would not open Oscar's torch
-confession. In talk, a line may corner a timid character, not a
-stubborn one.
 
 ## The case file
 
@@ -55,15 +50,15 @@ name, time, place and object. Beyond the schema:
 - `common_knowledge`, per case: who people are, how the day runs.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
-- Optional, unread in play: timeline `{id, fact, deed, concealed}`, clue
-  `event` and `decisive`, character `views` and `about`, `metadata.difficulty`.
+- Authored, unread in play: timeline events `{id, fact}`, `deed`, and
+  `concealed` if untraced; clue `event` (traced) and `decisive` (singles out
+  the culprit; conclusions too); an opening clue; `views`; `about`;
+  `metadata.difficulty`.
 
 ## Validation
 
 `npm run validate:clue-graph -- <file>` names each fault's field;
-`node scripts/print-clue-graph-trails.mjs <file>` prints routes.
-
-References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
+`print-clue-graph-trails.mjs` prints routes. References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
 the cover names what the case holds;
 `clears` names a suspect; one culprit, named by one conclusion. From the opening, without bluffs, it rejects:
 
@@ -71,8 +66,7 @@ the cover names what the case holds;
 - a worded gate no tell hints at;
 - a false statement never taken back, or only by a clue reached first;
 - a conclusion never reached, or a suspect no conclusion clears;
-- a culprit with no route (searched up to a talk or search per clue, ×
-  places);
+- a culprit with no route (searched to a talk or search per clue × places);
 - a spot or plain search with two clues; an `after` cycle; a conclusion
   gating its own clue, or the culprit's conclusion outside a rule.
 
@@ -82,12 +76,18 @@ Story checks (authored cases):
 - a suspect cleared only on retracted statements;
 - a culprit with fewer than two routes, or none without the confession (the
   culprit's gated true statements, never held on it), or over 256 to check;
-- a clue nothing names unless marked `colour`, or a colour clue something does;
+- a clue nothing names unless `colour`, or a `colour` clue something names;
 - over four clues in five free: only a gate, a hidden spot or a held
   statement holds one back;
 - a character with more first words than a greeting carries;
 - an account out of order, or missing a true statement;
-- a case outside its size.
+- a case outside its size;
+- the [principles'](../packages/shared/prompts/principles.md) checks
+  (`clue-graph-challenge.ts`): a required field missing; a culprit route
+  with no `decisive` fact, or a free one (earned: gated, a lie, or hidden
+  past the opening); a deed event untraced, not `concealed`; fewer deed
+  events hidden (all traces earned) than the band's none, one, two; a band
+  not `metadata.difficulty`.
 
 A statement taken back counts as held. Routes use the game's costs
 (`docs/game.md`); a conversation yields all it can reach.
@@ -106,8 +106,8 @@ the rest floors.
 | Gated, false, hidden spots, routes | 3, 1, 0, 2 | 5, 2, 1, 2 | 8, 4, 2, 3 |
 | Without the confession: shortest route, false alibis, suspects always cleared | 3, 0, 0 | 4, 1, 0 | 5, 1, 1 |
 
-The shortest counts its rule's clues. A false alibi clears someone else and
-is false; such a route draws on it or its retraction.
+The shortest counts its rule's clues. A false alibi clears someone else; such
+a route draws on it or its retraction.
 
 ## Difficulty
 
@@ -120,8 +120,8 @@ earned by a caught lie is medium.
 
 ## In play
 
-Starting saves `game_sessions.clue_graph_snapshot`, played on resume and
-turns without story checks; another format fails as retired. Each turn that
+Starting saves `game_sessions.clue_graph_snapshot`, played without story
+checks; another format fails as retired. Each turn that
 counts saves its event in `payload.clue_graph`; all else derives from it.
 
 - **Talk** (`graph_talk`) plays a character from `talkState`, reporting what
@@ -131,18 +131,16 @@ counts saves its event in `payload.clue_graph`; all else derives from it.
 - **Search** (`graph_search`) gives one clue: the spot's the engine names,
   else a visible spot's, the room's or none, as the narrator picks
   ([hidden spots](ai-runtime.md#what-each-role-sees)).
-- **Notebook**: each clue a turn brings out saves a line in the event's
-  `notebook`, which every reader uses: held clues, marked if taken back,
-  then leads, new on their turn
+- **Notebook**: each clue out saves a line in the event's `notebook`, which
+  every reader uses: held clues, marked if taken back, then leads, new on their turn
   ([`leads.ts`](../packages/game-engine/src/clue-graph/leads.ts)). No conclusion, truth, rule or gate
   wording reaches the browser.
 
 ## Accusation
 
 A [conversation](game.md#the-accusation) `graph_judge` leads, one call a
-line, each saving who is accused, held clues cited, its move (`clarify`,
-`probe`, `doubt`, `rule`) and with `rule` a ruling (`proven`, or
-`not_proven` with a `hole`).
+line, each saving who is accused, held clues cited, its move, and a ruling
+(`proven`, or `not_proven` with a `hole`) on `rule`.
 
 Before saving, the engine drops cited clues not held; the turn fails if the
 sixth line does not rule, or `proven` lacks the culprit or a standing clue.

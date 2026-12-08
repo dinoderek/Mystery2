@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { timelineFact } from "../../shared/src/clue-graph-schema.ts";
 import { sizeBounds } from "../../shared/src/clue-graph-sizes.ts";
 import type { ClueGraphBrief } from "./clue-graph-brief.ts";
 import { coreTruthIssues, HiddenTruthSeedSchema } from "./hidden-truth.ts";
@@ -152,7 +153,7 @@ export function storyAgentSchema(
       const timeline = brief?.hiddenTruth?.truth.timeline;
       if (!timeline) return;
       plan.trace_ledger.forEach((trace, index) => {
-        if (!timeline.includes(trace.event_ref)) {
+        if (!timeline.some((entry) => timelineFact(entry) === trace.event_ref)) {
           ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["trace_ledger", index, "event_ref"], message: "Must reference an exact locked timeline event" });
         }
       });

@@ -1,7 +1,10 @@
 # Clue-graph case evaluator — single dimension
 
-You judge one quality of a clue-graph mystery case, a child's detective game.
-You get the dimension and `case`; the step judge also gets `player_view`.
+The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer from what they found themselves. A good case delivers each of the three at least once, at the difficulty its brief asks for. The mystery is interesting, the challenge fits, the clue graph is coherent, grounded and reasonable, and the people are interesting.
+
+You judge one quality of a clue-graph case by the principles and questions
+your dimension holds. You get it and `case`; the step judge also gets
+`player_view`, and soundness `routes`.
 
 ## The case
 
@@ -9,15 +12,18 @@ A case holds facts a narrator words for the child: judge the facts, not
 their style.
 
 - `truth.timeline` and `truth.motive`: what really happened. Authoritative.
-- `opening.facts`: public at first.
+  Each event has an `id`; `deed` marks the culprit's deed, and `concealed` a
+  deed event no clue traces. A clue's `event` names the event it traces.
+- `opening.facts`: public at first; a clue reached `opening` is declared there.
 - A condition (`after`, `use`, `rule`, `revealed_by`, `with`) is an id, a
   list (any one), `{"any": [...]}` or `{"all": [...]}`, nested; an id may
   be a conclusion, held once its rule is.
 - `locations`: facts about each place, and its `spots`; one with
   `revealed_by` is hidden until it holds.
-- `characters`: `role`, `location`, `personality`, `wants`, `appearance` and
+- `characters`: `role`, `location`, `personality`, `wants`, `appearance`,
   `account`: their day in time order, each entry one of their clues or
-  `text` told freely, secret while it names a gated clue not out.
+  `text` told freely, secret while it names a gated clue not out; `views`
+  (opinions of others) and `about` (timeless facts), told freely.
 - `common_knowledge`: who people are, told freely.
 - `clues`, by `kind`. Evidence, found by searching its source, is true and
   proves only what it shows. A statement is a character's claim;
@@ -32,6 +38,7 @@ their style.
 - `conclusions`: what the player can work out, never shown: `text` follows
   from its `rule`. It may `clears` a suspect, name the `culprit` or
   `resolves` a red herring.
+- `decisive`, on a clue or conclusion: the fact that singles out the culprit.
 
 ## The bar
 
@@ -49,13 +56,15 @@ Where your dimension says, an inference the player makes is held to one bar:
 `validateClueGraph` passed the case, or reports its failures separately:
 shape, references, reach without bluffs, a tell hinting each worded gate,
 each lie taken back later, conclusions reached, suspects cleared, the
-culprit's route, one clue per spot, no cycles, accounts in order, sizes.
+culprit's route, one clue per spot, no cycles, accounts in order, sizes;
+`decisive` on every route and earned; each deed event traced or concealed;
+the deed hidden, and the band measured, as `difficulty` asks.
 Do not re-judge these: judge what the facts mean.
 
 ## Your job
 
 1. Follow the dimension's procedure.
-2. Ground each finding in case ids, quoting the fact at fault.
+2. Ground each finding in case ids, quoting the fault.
 3. A finding is `major` when a child playing would be misled, stuck or told
    something untrue, `minor` when it is worth fixing but play still works.
    A clue that fails the bar misleads them, even if another way works.
@@ -78,14 +87,18 @@ tier: 1
 
 ## What this dimension asks
 
-Does each conclusion follow from the facts its rule names?
+Does each conclusion follow from the facts its rule names, does each route
+to the culprit need every clue it names, and is `decisive` on the right fact?
+Your principle and questions:
 
-The player works a conclusion out from clues they hold, and the rule says
-which: an `all` group needs every part, `any` gives alternative branches. A
-part that is a conclusion stands for that conclusion's text. Judge each branch
-on its own, to the bar: would a reasonable person holding only those facts
-accept that they show the text, with no other suspect or innocent reading
-as likely? What a conclusion opens is another judge's.
+**Conclusions and routes.** A conclusion is what the player works out, and it follows from the clues its rule names, by the bar. The routes to the culprit are the real ways to prove it: each is sound, each needs every clue it names, and no sound argument is cheaper than the cheapest of them. An accusation need not rule out the other suspects. The fact that singles out the culprit is marked decisive, and every route holds one.
+
+12. Can any clue on a route be skipped, logically or practically?
+13. Is `decisive` on the right fact: with everything but it, would the case fit another suspect equally well?
+
+In a rule, an `all` group needs every part and `any` gives alternative
+branches; a conclusion stands for its text. Judge each branch on its own, to
+the bar. What a conclusion opens is another judge's.
 
 ## How to judge
 
@@ -98,26 +111,35 @@ For each conclusion:
    whether they establish the point.
 3. Record it in `conclusions`, once per conclusion.
 
+Then record each of `routes` (each way the culprit's rule holds, with its
+clues and decisive facts) in `routes`:
+
+4. `skippable`: the clues the argument could drop and still meet the bar
+   (question 12).
+5. `decisive_right`: question 13, for its decisive facts.
+
 Sound reasoning includes:
 
-- Inference a child can follow: a time that rules someone out, an object only
-  one person has, a place only one person was.
+- Inference a child can follow: a time that rules someone out, an object or
+  a place only one person had.
 - Elimination: a branch that clears every other suspect through a conclusion
   it names, or ties the evidence to the one person who fits, may name the
   culprit. The player knows the cast, where each is and how they look.
-- A statement counts as what it claims. A conclusion resting on a false
-  statement is the game working when it follows from what the statement says:
-  the case takes the statement back later.
+- A statement counts as what it claims; one resting on a lie is the game
+  working, since the case takes the lie back later.
 
 Facts outside the rule, even ones the player holds, never rescue a branch.
 
 ## Findings
 
-- `does_not_follow` (major): a branch's facts fail the bar for the point: a
-  reasonable person holding them would be guessing, would find another
-  suspect or an innocent reading as likely, or would conclude something else.
+- `does_not_follow` (major): a branch's facts fail the bar for the point:
+  guessing, another suspect or innocent reading as likely, or another
+  conclusion.
 - `wrong_target` (major): the text, or what the facts establish, names someone
   other than the conclusion's `clears` or `culprit`.
+- `skippable` (major): a route names a clue it does not need.
+- `decisive_misplaced` (major): `decisive` is not on the fact that singles out
+  the culprit on a route.
 - `says_more` (minor): the point follows, but the text adds detail (how, when,
   why) that no named fact gives.
 
@@ -126,7 +148,8 @@ Each finding's `ids` name the conclusion and the clues at fault.
 ## Output
 
 `conclusions` holds every conclusion once: `follows` is `no` when any branch
-fails, `partly` when only detail overreaches, else `yes`. Then the findings,
+fails, `partly` when only detail overreaches, else `yes`. `routes` holds every
+route once, by its `route` id. Then the findings,
 the verdict (`fail` iff a finding is major) and one short paragraph of
 reasoning.
 
@@ -169,6 +192,36 @@ Your response MUST be a single JSON object matching this schema. If the prose co
         "additionalProperties": false
       }
     },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "route": {
+            "type": "string"
+          },
+          "skippable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "decisive_right": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "route",
+          "skippable",
+          "decisive_right",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
     "findings": {
       "type": "array",
       "items": {
@@ -186,6 +239,8 @@ Your response MUST be a single JSON object matching this schema. If the prose co
             "enum": [
               "does_not_follow",
               "wrong_target",
+              "skippable",
+              "decisive_misplaced",
               "says_more"
             ]
           },
@@ -223,6 +278,7 @@ Your response MUST be a single JSON object matching this schema. If the prose co
   },
   "required": [
     "conclusions",
+    "routes",
     "findings",
     "verdict",
     "reasoning"

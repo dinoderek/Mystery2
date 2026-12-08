@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 7-8 Dec | [One set of story principles, and a judge of what is free](#one-set-of-story-principles-and-a-judge-of-what-is-free) | blueprints, judges, evals |
 | 7 Dec | [No turn budget, and the case format stated once](#no-turn-budget-and-the-case-format-stated-once) | blueprints, judges, evals |
 | 6 Dec | [Targeted repair replay](#targeted-repair-replay) | evals |
 | 6 Dec | [Creative expansion of mystery seeds](#creative-expansion-of-mystery-seeds) | blueprints, evals |
@@ -58,7 +59,25 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 6-7 Dec
+## 6-8 Dec
+
+### One set of story principles, and a judge of what is free
+
+*blueprints, judges, evals*
+
+- **Problem:** The generator and each judge held their own idea of a good
+  case, and nothing judged what a player is told for free: the greenhouse's
+  bench evidence said "its heavy clay pots crashed down onto Bertha".
+- **Detected:** The operator's story-principles issue, with rulings naming
+  one owner for each question.
+- **Solution:** One principles file, put word for word into the generator and
+  each judge; a sixth judge for free surfaces; soundness confirms a skippable
+  clue with the game's judge; authored cases carry events, decisive facts,
+  views and about. Small case repairs kept every band.
+- **Result:** At three samples, 51 of 54 entries caught every time, three
+  made known misses; greenhouse and dragon-crown clean on all six judges.
+  Still open, as the operator ruled: midnight-train, the rosette and the
+  stopped clock fail clean controls on older weaknesses, for regeneration.
 
 ### No turn budget, and the case format stated once
 
@@ -127,7 +146,8 @@ Nothing merged between 29 October and 9 November.
   against 7 of 15 before the gate rewrites.
 
 [#490](https://github.com/dinoderek/Mystery2/pull/490),
-[#496](https://github.com/dinoderek/Mystery2/pull/496)
+[#496](https://github.com/dinoderek/Mystery2/pull/496),
+[#495](https://github.com/dinoderek/Mystery2/issues/495)
 
 ## 3-6 Dec
 

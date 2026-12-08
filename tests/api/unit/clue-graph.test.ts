@@ -44,15 +44,18 @@ function set(graph: ClueGraphCase, field: string, ...value: [unknown?]) {
 }
 
 // The order the original Python prototype checker reached the clues of the
-// graph the greenhouse case was converted from, kept as the golden.
+// graph the greenhouse case was converted from, kept as the golden, after the
+// two clues the opening gives, held from the start. The three clues added since
+// (hale_club_wellies, mia_lent_pen, mia_saw_prints) sit where they are reached.
 const PROTOTYPE_ORDER = [
-  "clue_boot_prints", "clue_glass_outside", "clue_welly_prints", "clue_snapped_bench",
+  "opening_window_broken", "opening_key_missing",
+  "clue_boot_prints", "clue_glass_outside", "clue_welly_prints", "hale_club_wellies", "clue_snapped_bench",
   "clue_key_in_water_butt", "clue_rota_purple_ink", "clue_spare_key_book", "clue_ladder_tape",
-  "hale_found_locked", "clue_hale_key_last_seen", "clue_hale_borrowed_pen", "hale_toby_fine",
+  "hale_found_locked", "clue_hale_key_last_seen", "clue_hale_borrowed_pen", "mia_lent_pen", "hale_toby_fine",
   "react_hale_gloves", "clue_hale_toby_upset", "toby_alibi", "react_toby_sweeping",
   "react_toby_trainers", "toby_blames_thorne", "clue_toby_thorne_ladder", "toby_no_key",
   "react_toby_pocket", "clue_toby_mia_splat", "toby_drops_burglar", "toby_blames_mia",
-  "mia_alibi", "react_mia_pen", "clue_mia_thorne_barbecue", "mia_admits_splat",
+  "mia_alibi", "mia_saw_prints", "react_mia_pen", "clue_mia_thorne_barbecue", "mia_admits_splat",
   "dobbs_rounds", "react_dobbs_slippers", "clue_dobbs_crash_time", "thorne_alibi",
   "clue_thorne_mia_cake", "thorne_never_set_foot", "react_thorne_boot", "clue_thorne_measured",
   "thorne_ladder_thursday", "toby_not_mia", "toby_confession",
@@ -81,9 +84,9 @@ describe("the greenhouse clue graph", () => {
     });
   });
 
-  it("names the culprit with a route of five turns", () => {
+  it("names the culprit with a route of six turns", () => {
     const graph = greenhouse();
-    expect(cheapestRoute(graph, graph.conclusions.culprit_toby.rule)).toBe(5);
+    expect(cheapestRoute(graph, graph.conclusions.culprit_toby.rule)).toBe(6);
   });
 });
 
@@ -99,7 +102,8 @@ describe("the graph checks", () => {
 
   it("reaches an asked clue with nothing held", () => {
     const graph = greenhouse();
-    for (const id of ["clue_hale_key_last_seen", "toby_no_key", "clue_mia_thorne_barbecue", "clue_dobbs_crash_time"])
+    // Mr. Dobbs's crash time is no longer asked: it waits on a line his slippers hint at.
+    for (const id of ["clue_hale_key_last_seen", "toby_no_key", "clue_mia_thorne_barbecue"])
       expect(reachReason(graph, graph.clues[id], () => false), id).toBe("asked");
   });
 
@@ -317,8 +321,8 @@ describe("the culprit route", () => {
 
   it("is bounded by the talks and searches there are, times the places", () => {
     const graph = greenhouse();
-    // A talk or search for each of 39 clues, over four places.
-    expect(routeBound(graph)).toBe(156);
+    // A talk or search for each of the 42 clues the opening does not give, over four places.
+    expect(routeBound(graph)).toBe(168);
     expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(), 1)).toBeNull();
     expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(), 2)).toBe(2);
     // Held out of every route, the crash time is found by none, without deepening to the bound.
@@ -375,7 +379,9 @@ describe("the culprit route", () => {
 
   it("keeps its bound sound past the alternatives it tracks", () => {
     const graph = greenhouse();
-    expect(cheapestRoute(graph, { any: Object.keys(graph.clues).reverse() })).toBe(1);
+    // The opening's clues are held from the start, so they are left out.
+    const found = Object.keys(graph.clues).filter((id) => graph.clues[id].reached?.by !== "opening");
+    expect(cheapestRoute(graph, { any: found.reverse() })).toBe(1);
     const pairs = ["clue_welly_prints", "clue_rota_purple_ink", "clue_spare_key_book", "clue_ladder_tape"].map(
       (far) => ({ any: [far, "clue_boot_prints", "clue_glass_outside"] }),
     );
@@ -467,59 +473,82 @@ describe("the clue-graph/5 case file", () => {
     ]);
   });
 
-  /** Each optional field clue-graph/5 adds, set on the greenhouse. */
-  const OPTIONAL: Record<string, (graph: ClueGraphCase) => void> = {
-    "an opening clue": (graph) => {
-      set(graph, "clues.clue_glass_outside.reached", { by: "opening" });
-      set(graph, "clues.clue_glass_outside.source", { location: "potting_shed" });
+  /**
+   * Each field clue-graph/5 adds: set on the greenhouse, an authored case,
+   * which carries them all; and taken off it, which only a saved game's
+   * snapshot may be.
+   */
+  const ADDED: Record<string, { add: (graph: ClueGraphCase) => void; strip: (graph: ClueGraphCase) => void }> = {
+    "an opening clue": {
+      add: (graph) => {
+        set(graph, "clues.clue_glass_outside.reached", { by: "opening" });
+        set(graph, "clues.clue_glass_outside.source", { location: "potting_shed" });
+      },
+      strip: (graph) => {
+        for (const [id, clue] of Object.entries(graph.clues)) if (clue.reached?.by === "opening") delete graph.clues[id];
+      },
     },
-    "timeline events, a deed and a concealed deed": (graph) => {
-      graph.truth.timeline = [
-        graph.truth.timeline[0],
-        { id: "crash", fact: "Bertha was smashed at ten to nine.", deed: true, concealed: true },
-        { id: "key", fact: "Toby dropped the key in the water butt.", deed: true },
-        { id: "found", fact: "Mr. Hale found the greenhouse locked." },
-      ];
-      set(graph, "clues.clue_dobbs_crash_time.event", "crash");
+    "timeline events, a deed and a concealed deed": {
+      add: (graph) => graph.truth.timeline.push({ id: "hose", fact: "Toby tripped on the hose in the dark.", deed: true, concealed: true }),
+      strip: (graph) => {
+        graph.truth.timeline = graph.truth.timeline.map((entry) => (typeof entry === "string" ? entry : entry.fact));
+        for (const id of Object.keys(graph.clues)) set(graph, `clues.${id}.event`);
+      },
     },
-    "a decisive clue and conclusion": (graph) => {
-      set(graph, "clues.clue_key_in_water_butt.decisive", true);
-      set(graph, "conclusions.mia_cleared.decisive", true);
+    "a decisive clue and conclusion": {
+      add: (graph) => set(graph, "clues.clue_dobbs_crash_time.decisive", true),
+      strip: (graph) => {
+        for (const id of Object.keys(graph.clues)) set(graph, `clues.${id}.decisive`);
+        for (const id of Object.keys(graph.conclusions)) set(graph, `conclusions.${id}.decisive`);
+      },
     },
-    "a character's views and what they know about": (graph) => {
-      set(graph, "characters.toby.views", { mia: "Mia always wins, and he is sick of it." });
-      set(graph, "characters.toby.about", ["The greenhouse key hangs by the potting shed door."]);
+    "a character's views and what they know about": {
+      add: (graph) => {
+        set(graph, "characters.toby.views", { mia: "Mia always wins, and he is sick of it." });
+        set(graph, "characters.toby.about", ["The greenhouse key hangs by the potting shed door."]);
+      },
+      strip: (graph) => {
+        for (const id of Object.keys(graph.characters)) {
+          set(graph, `characters.${id}.views`);
+          set(graph, `characters.${id}.about`);
+        }
+      },
     },
-    "a difficulty": (graph) => set(graph, "metadata.difficulty", "medium"),
+    // The greenhouse measures easy.
+    "a difficulty": { add: (graph) => set(graph, "metadata.difficulty", "easy"), strip: (graph) => set(graph, "metadata.difficulty") },
   };
 
-  it.each(Object.keys(OPTIONAL))("accepts a case with %s, and one without", (name) => {
+  it.each(Object.keys(ADDED))("accepts a case with %s, and a snapshot without", (name) => {
     expect(issues(greenhouse())).toEqual([]);
     const graph = greenhouse();
-    OPTIONAL[name](graph);
+    ADDED[name].add(graph);
     expect(issues(graph)).toEqual([]);
+    const snapshot = greenhouse();
+    ADDED[name].strip(snapshot);
+    expect(issues(snapshot)).not.toEqual([]);
+    expect(() => validateClueGraph(snapshot, { story: false })).not.toThrow();
   });
 
-  it("rejects an optional field that names what is not there", () => {
+  it("rejects an added field that names what is not there", () => {
     const graph = greenhouse();
-    OPTIONAL["timeline events, a deed and a concealed deed"](graph);
+    ADDED["timeline events, a deed and a concealed deed"].add(graph);
     set(graph, "clues.clue_boot_prints.event", "nothing");
-    (graph.truth.timeline as unknown[]).push({ id: "crash", fact: "Again." }, { id: "plain", fact: "Plain.", concealed: true });
+    (graph.truth.timeline as unknown[]).push({ id: "hose", fact: "Again." }, { id: "plain", fact: "Plain.", concealed: true });
     set(graph, "characters.toby.views", { toby: "Himself.", ghost: "Nobody." });
     set(graph, "metadata.difficulty", "fiendish");
     expect(issues(graph)).toEqual(
       expect.arrayContaining([
-        expect.stringMatching(/^truth\.timeline\.5.*Only a deed event is concealed/),
+        expect.stringMatching(/^truth\.timeline\.12.*Only a deed event is concealed/),
         expect.stringMatching(/^metadata\.difficulty: /),
       ]),
     );
     const references = greenhouse();
-    OPTIONAL["timeline events, a deed and a concealed deed"](references);
+    ADDED["timeline events, a deed and a concealed deed"].add(references);
     set(references, "clues.clue_boot_prints.event", "nothing");
-    references.truth.timeline.push({ id: "crash", fact: "Again." });
+    references.truth.timeline.push({ id: "hose", fact: "Again." });
     set(references, "characters.toby.views", { toby: "Himself.", ghost: "Nobody." });
     expect(issues(references)).toEqual([
-      'truth.timeline.4.id: Timeline event "crash" is listed twice',
+      'truth.timeline.11.id: Timeline event "hose" is listed twice',
       'clues.clue_boot_prints.event: Reference "nothing" must name a timeline event',
       'characters.toby.views.toby: Reference "toby" must name another character',
       'characters.toby.views.ghost: Reference "ghost" must name another character',
@@ -652,7 +681,7 @@ describe("the clue graph command", () => {
     try {
       expect(run([GREENHOUSE])).toMatchObject({
         status: 0,
-        stdout: `OK: ${GREENHOUSE} (clue-graph/5, 39 clues, 8 conclusions)\n`,
+        stdout: `OK: ${GREENHOUSE} (clue-graph/5, 44 clues, 8 conclusions)\n`,
       });
       const broken = greenhouse();
       broken.conclusions.culprit_toby.rule = { all: ["toby_confession"] };

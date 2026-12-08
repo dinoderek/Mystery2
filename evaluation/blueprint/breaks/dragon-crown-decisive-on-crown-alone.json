@@ -1,0 +1,65 @@
+{
+  "id": "dragon-crown-decisive-on-crown-alone",
+  "case": "dragon-crown",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "leo_hid_crown"
+      ],
+      "was": {
+        "text": "Leo hid the bent crown behind the big paper dragon: Mr. Pike saw him tuck a bundle wrapped in his apron there at a quarter past twelve, and that is where the crown is.",
+        "decisive": true,
+        "rule": {
+          "all": [
+            "clue_crown_behind_dragon",
+            "clue_pike_saw_bundle"
+          ]
+        }
+      },
+      "value": {
+        "text": "Leo hid the bent crown behind the big paper dragon: Mr. Pike saw him tuck a bundle wrapped in his apron there at a quarter past twelve, and that is where the crown is.",
+        "rule": {
+          "all": [
+            "clue_crown_behind_dragon",
+            "clue_pike_saw_bundle"
+          ]
+        }
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "clue_crown_behind_dragon"
+      ],
+      "was": {
+        "kind": "evidence",
+        "fact": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend.",
+        "source": {
+          "location": "art_room",
+          "spot": "behind the big paper dragon"
+        },
+        "event": "leo_hides_crown"
+      },
+      "value": {
+        "kind": "evidence",
+        "fact": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend.",
+        "source": {
+          "location": "art_room",
+          "spot": "behind the big paper dragon"
+        },
+        "event": "leo_hides_crown",
+        "decisive": true
+      }
+    }
+  ],
+  "cites": [
+    "clue_crown_behind_dragon",
+    "leo_hid_crown",
+    "clue_pike_saw_bundle",
+    "culprit_leo"
+  ],
+  "what": "Decisive sits on the crown found behind the paper dragon, which points at nobody: anyone could have hidden it in the art room. What singles Leo out on that route is Mr. Pike seeing him hide the bundle there, together with the crown, the conclusion no longer marked.",
+  "fault": "decisive-misplaced"
+}

@@ -50,8 +50,8 @@ describe("a brief", () => {
 });
 
 describe("the shared fragments", () => {
-  it("state the case format in the generator prompt and the bar in the judges' preamble, once each", () => {
-    expect(fragmentsNamed(read(GENERATOR_PROMPT))).toEqual(["case-format"]);
+  it("state the case format in the generator prompt, and the bar there and in the judges' preamble, once each", () => {
+    expect(fragmentsNamed(read(GENERATOR_PROMPT))).toEqual(["the-bar", "case-format"]);
     expect(fragmentsNamed(read(PREAMBLE))).toEqual(["the-bar"]);
   });
 

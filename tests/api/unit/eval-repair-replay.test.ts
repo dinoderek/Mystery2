@@ -10,6 +10,7 @@ import { readResult, RESULT_SCHEMA_VERSION, summarize } from "../../../evaluatio
 import type { Verdict } from "../../../evaluation/core/result.ts";
 import { contentHash } from "../../../evaluation/core/suite-attributes.ts";
 import { projectHiddenTruth } from "../../../packages/blueprint-generator/src/hidden-truth.ts";
+import { timelineFact } from "../../../packages/shared/src/clue-graph-schema.ts";
 import { main } from "../../../scripts/dev-cli.mjs";
 import { floors, sizedCase } from "./fixtures/clue-graph-sized.ts";
 
@@ -21,7 +22,7 @@ const characters = {
   characters: [{ id: "culprit", personality: "Cheerful.", want: "Enjoy tea.", fear: "Being blamed.",
     truthful_account: ["At the fete."], secret_or_misunderstanding: "None.", lie_and_retraction: [] }],
   notes: [],
-  trace_ledger: [{ event_ref: hiddenTruth.truth.timeline[0], observation: "A trace.", source: "A witness.",
+  trace_ledger: [{ event_ref: timelineFact(hiddenTruth.truth.timeline[0]), observation: "A trace.", source: "A witness.",
     proves: "Someone was there.", does_not_prove: "Who was there.", alternative_explanations: [] }],
 };
 const routes = {
@@ -89,7 +90,11 @@ if (id) {
   if (options.generation && id === "cg_soundness" && input.case.conclusions.culprit_named.text === options.blueprint.conclusions.culprit_named.text)
     findings.push(options.major);
   answer = { findings, verdict: findings.length ? "fail" : "pass", reasoning: "Stub verdict." };
-  if (id === "cg_soundness") answer.conclusions = Object.keys(input.case.conclusions).map(conclusion_id => ({ conclusion_id, follows: "yes", note: "" }));
+  if (id === "cg_soundness") {
+    answer.conclusions = Object.keys(input.case.conclusions).map(conclusion_id => ({ conclusion_id, follows: "yes", note: "" }));
+    answer.routes = input.routes.map(({ route }) => ({ route, skippable: [], decisive_right: true, note: "" }));
+  }
+  if (id === "cg_free_surface") answer.characters = Object.keys(input.case.characters).map(character_id => ({ character_id, clean: true, note: "" }));
   if (id === "cg_character_grounding") answer.characters = Object.keys(input.case.characters).map(character_id => ({ character_id, fits: true, note: "" }));
   if (id === "cg_character_knowledge") answer.characters = Object.keys(input.case.characters).map(character_id => ({ character_id, enough: true, note: "" }));
   if (id === "cg_step_sense") answer.steps = input.player_view.steps.map(({ clue_id }) => ({ clue_id, leads: "yes", note: "" }));
@@ -193,7 +198,7 @@ describe("saved sequential repair replay", () => {
     expect(targeted.selected).toBe("rounds/2/blueprint.json");
     expect(read(path.join(dir, "targeted-multi-agent/selected.json")).selected).toBe(targeted.selected);
     expect(targeted.usage.production.calls).toBe(8);
-    expect(targeted.usage.judging.calls).toBe(10);
+    expect(targeted.usage.judging.calls).toBe(2 * selectedJudgeIds("all").length);
     const targetedRound = path.join(dir, "targeted-multi-agent", "rounds/2");
     const handoff = read(path.join(targetedRound, "authors/route-designer/input.json"));
     expect(handoff.collaboration.characters).toEqual(characters);
@@ -229,7 +234,7 @@ describe("saved sequential repair replay", () => {
       unrelated: "No targeted major finding cleared on changed evidence",
       blocked: "No trace supports another proof.",
     }[mode]]);
-    expect(arm.usage.judging.calls).toBe(mode === "blocked" ? 0 : 5);
+    expect(arm.usage.judging.calls).toBe(mode === "blocked" ? 0 : selectedJudgeIds("all").length);
   });
 
   it("archives a control draft that preserves the core but changes expanded truth without selecting it", async () => {
@@ -264,7 +269,7 @@ describe("targeted repair during normal generation", () => {
     expect(code, output.join("\n")).toBe(0);
     expect(result.run.attributes?.options.repair_strategy).toBe("targeted-multi-agent");
     expect(result.subject.path).toBe("rounds/1/blueprint.json");
-    expect(result.rounds?.[1].verdicts.filter(({ tier }) => tier === "judge")).toHaveLength(5);
+    expect(result.rounds?.[1].verdicts.filter(({ tier }) => tier === "judge")).toHaveLength(selectedJudgeIds("all").length);
     const stages = path.join(dir, "rounds/1/authors");
     expect(fs.existsSync(path.join(stages, "route-designer"))).toBe(sequential);
     const assembled = read(path.join(stages, "case-assembler/input.json"));

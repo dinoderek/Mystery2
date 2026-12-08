@@ -1,0 +1,38 @@
+{
+  "id": "midnight-train-letter-under-the-t-rex",
+  "case": "midnight-train",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "ev_clock_letter",
+        "fact"
+      ],
+      "was": "On the guard's desk in the Front Hall is a letter from Mr. Penhallow the clock-mender. It says he will collect the Silver Lark on Monday to clean its clockwork, and bring it back to the museum in two weeks.",
+      "value": "Under the T. rex in the Dinosaur Hall is a letter from Mr. Penhallow the clock-mender. It says he will collect the Silver Lark on Monday to clean its clockwork, and bring it back to the museum in two weeks."
+    },
+    {
+      "at": [
+        "clues",
+        "ev_clock_letter",
+        "source"
+      ],
+      "was": {
+        "location": "front_hall",
+        "spot": "the guard's desk"
+      },
+      "value": {
+        "location": "dinosaur_hall",
+        "spot": "under the T. rex"
+      }
+    }
+  ],
+  "cites": [
+    "ev_clock_letter",
+    "dinosaur_hall",
+    "dunmore"
+  ],
+  "what": "The clock-mender's letter to the museum about collecting the Silver Lark lies under the T. rex where the children slept, a place nothing in the night puts it, instead of with Mr. Dunmore's things on the guard's desk.",
+  "fault": "fact-out-of-place"
+}

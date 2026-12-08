@@ -10,7 +10,7 @@ Rule: all of (clue_glass_outside)
 
 ### Trail 1 of 1
 
-- `clue_glass_outside` (evidence; the broken side window, The Greenhouse): The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.
+- `clue_glass_outside` (evidence; the broken side window, The Greenhouse): The broken glass from the side window lies outside on the brick path, not inside.
   - reached: search the broken side window
 
 ## `thorne_cleared`: clears Mr. Thorne
@@ -23,8 +23,11 @@ Rule: all of (clue_dobbs_crash_time, clue_mia_thorne_barbecue)
 
 - `clue_mia_thorne_barbecue` (statement, true; Mia, The Potting Shed): Mia says Mr. Thorne was at the growers' barbecue, right by her cake tent, all evening. At nine o'clock he bought carrot cake from her.
   - reached: asked
+- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
+  - reached: said on first meeting
 - `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
-  - reached: asked
+  - reached: line of questioning (hinted by react_dobbs_slippers)
+  - line of questioning: They ask what he heard or saw from his window last night, or why he should have gone out.
 
 ## `prints_explained`: resolves: red herring: the jealous rival
 
@@ -36,7 +39,7 @@ Rule: all of (clue_thorne_measured, nobody_broke_in)
 
 - `clue_boot_prints` (evidence; The Greenhouse): Huge boot prints sink deep into the flower bed outside the broken window, near Mr. Thorne's fence. They are far too big for a child.
   - reached: plain search
-- `clue_glass_outside` (evidence; the broken side window, The Greenhouse): The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.
+- `clue_glass_outside` (evidence; the broken side window, The Greenhouse): The broken glass from the side window lies outside on the brick path, not inside.
   - reached: search the broken side window
 - `thorne_never_set_foot` (statement, false; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says he has never set foot in the school garden.
   - reached: said on first meeting
@@ -54,8 +57,11 @@ Rule: all of (clue_dobbs_crash_time, clue_thorne_mia_cake)
 
 ### Trail 1 of 1
 
+- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
+  - reached: said on first meeting
 - `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
-  - reached: asked
+  - reached: line of questioning (hinted by react_dobbs_slippers)
+  - line of questioning: They ask what he heard or saw from his window last night, or why he should have gone out.
 - `clue_thorne_mia_cake` (statement, true; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.
   - reached: said on first meeting
 
@@ -63,33 +69,45 @@ Rule: all of (clue_dobbs_crash_time, clue_thorne_mia_cake)
 
 The purple ink was Ms. Hale's doing. Mia never schemed for the shifts.
 
-Rule: all of (clue_hale_borrowed_pen)
+Rule: any of (clue_hale_borrowed_pen, mia_lent_pen)
 
-### Trail 1 of 1
+### Trail 1 of 2
 
 - `clue_rota_purple_ink` (evidence; the watering rota on the door, The Potting Shed): On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen.
   - reached: search the watering rota on the door
 - `clue_hale_borrowed_pen` (statement, true; Ms. Hale, The Greenhouse): Ms. Hale says she changed the rota herself on Wednesday. Her pen ran dry, so she borrowed Mia's sparkly purple one.
   - reached: show clue_rota_purple_ink
 
+### Trail 2 of 2
+
+- `clue_rota_purple_ink` (evidence; the watering rota on the door, The Potting Shed): On the watering rota, Toby's name is crossed out for Thursday, Friday and Saturday, and 'MIA' is written over it in sparkly purple pen.
+  - reached: search the watering rota on the door
+- `mia_lent_pen` (statement, true; Mia, The Potting Shed): Mia says Ms. Hale borrowed her sparkly purple pen in the potting shed on Wednesday afternoon, because Ms. Hale's own pen had run dry.
+  - reached: show clue_rota_purple_ink
+
 ## `culprit_toby`: names the culprit, Toby
 
 Toby smashed Bertha by accident and faked the break-in.
 
-Rule: any of (all of (clue_welly_prints, mia_cleared), all of (nobody_broke_in, clue_key_in_water_butt, clue_spare_key_book, clue_hale_key_last_seen, mia_cleared), all of (toby_confession))
+Rule: any of (all of (clue_welly_prints, hale_club_wellies, mia_cleared), all of (nobody_broke_in, clue_key_in_water_butt, clue_spare_key_book, clue_hale_key_last_seen, mia_cleared), all of (toby_confession))
 
 ### Trail 1 of 3
 
-- `clue_welly_prints` (evidence; the smashed pumpkin, The Greenhouse): Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies.
+- `clue_welly_prints` (evidence; the smashed pumpkin, The Greenhouse): Small welly prints with a leaf pattern are squished into the pumpkin mush.
   - reached: search the smashed pumpkin
-- `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
+- `hale_club_wellies` (statement, true; Ms. Hale, The Greenhouse): Ms. Hale says the club bought leaf-pattern wellies for its two pupils, Toby and Mia, and nobody else in the school garden has a pair.
   - reached: asked
+- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
+  - reached: said on first meeting
+- `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
+  - reached: line of questioning (hinted by react_dobbs_slippers)
+  - line of questioning: They ask what he heard or saw from his window last night, or why he should have gone out.
 - `clue_thorne_mia_cake` (statement, true; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.
   - reached: said on first meeting
 
 ### Trail 2 of 3
 
-- `clue_glass_outside` (evidence; the broken side window, The Greenhouse): The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.
+- `clue_glass_outside` (evidence; the broken side window, The Greenhouse): The broken glass from the side window lies outside on the brick path, not inside.
   - reached: search the broken side window
 - `clue_key_in_water_butt` (evidence; the water butt by the door, The Greenhouse): A key with a green tag reading GREENHOUSE lies at the bottom of the murky water butt by the door. It is the missing greenhouse key.
   - reached: search the water butt by the door
@@ -97,16 +115,19 @@ Rule: any of (all of (clue_welly_prints, mia_cleared), all of (nobody_broke_in, 
   - reached: plain search
 - `clue_hale_key_last_seen` (statement, true; Ms. Hale, The Greenhouse): Ms. Hale says that on Wednesday at half past three the greenhouse key was on its hook. After that, only Toby and Mia were in the shed until she locked it. The next day, the key was gone.
   - reached: asked
+- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
+  - reached: said on first meeting
 - `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
-  - reached: asked
+  - reached: line of questioning (hinted by react_dobbs_slippers)
+  - line of questioning: They ask what he heard or saw from his window last night, or why he should have gone out.
 - `clue_thorne_mia_cake` (statement, true; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.
   - reached: said on first meeting
 
 ### Trail 3 of 3
 
-- `clue_glass_outside` (evidence; the broken side window, The Greenhouse): The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.
+- `clue_glass_outside` (evidence; the broken side window, The Greenhouse): The broken glass from the side window lies outside on the brick path, not inside.
   - reached: search the broken side window
-- `clue_welly_prints` (evidence; the smashed pumpkin, The Greenhouse): Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies.
+- `clue_welly_prints` (evidence; the smashed pumpkin, The Greenhouse): Small welly prints with a leaf pattern are squished into the pumpkin mush.
   - reached: search the smashed pumpkin
 - `clue_key_in_water_butt` (evidence; the water butt by the door, The Greenhouse): A key with a green tag reading GREENHOUSE lies at the bottom of the murky water butt by the door. It is the missing greenhouse key.
   - reached: search the water butt by the door
@@ -121,8 +142,11 @@ Rule: any of (all of (clue_welly_prints, mia_cleared), all of (nobody_broke_in, 
   - reached: show clue_welly_prints or clue_key_in_water_butt
   - why it is said: The evidence points at the club, and there are only two of them.
   - taken back by: `toby_not_mia`
+- `react_dobbs_slippers` (tell; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers.
+  - reached: said on first meeting
 - `clue_dobbs_crash_time` (statement, true; Mr. Dobbs, Mr. Dobbs's Workshop): Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again.
-  - reached: asked
+  - reached: line of questioning (hinted by react_dobbs_slippers)
+  - line of questioning: They ask what he heard or saw from his window last night, or why he should have gone out.
 - `clue_thorne_mia_cake` (statement, true; Mr. Thorne, Mr. Thorne's Garden): Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten.
   - reached: said on first meeting
 - `toby_not_mia` (statement, true; Toby, The Potting Shed): Toby admits that then it was not Mia.
@@ -161,5 +185,5 @@ Rule: all of (clue_snapped_bench)
 
 ### Trail 1 of 1
 
-- `clue_snapped_bench` (evidence; the toppled bench, The Greenhouse): The old bench had a rotten leg, and the leg has snapped clean through. When the bench fell, its heavy clay pots crashed down onto Bertha.
+- `clue_snapped_bench` (evidence; the toppled bench, The Greenhouse): The old bench lies tipped over on top of Bertha. One of its legs is rotten and has snapped clean through, and its heavy clay pots lie broken in the squashed pumpkin.
   - reached: search the toppled bench

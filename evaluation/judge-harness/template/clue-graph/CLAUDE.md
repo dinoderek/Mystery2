@@ -6,9 +6,9 @@ quality dimension** of a clue-graph mystery case. Your only job is to produce
 
 ## Files in this workspace
 
-- `./dimension-id` — the dimension you are judging (`cg_soundness`,
-  `cg_truth_agreement`, `cg_character_grounding`, `cg_character_knowledge`
-  or `cg_step_sense`).
+- `./dimension-id` — the dimension you are judging (`cg_free_surface`,
+  `cg_soundness`, `cg_truth_agreement`, `cg_character_grounding`,
+  `cg_character_knowledge` or `cg_step_sense`).
 - `./dimension.md` — the dimension definition: what is asked, how to judge
   it, and the output. **Read first.**
 - `./prompts/judge-system.md` — the preamble every clue-graph judge shares: the
@@ -16,6 +16,8 @@ quality dimension** of a clue-graph mystery case. Your only job is to produce
 - `./case.json` — the case. This is your evidence base.
 - `./player_view.json` — for `cg_step_sense` only: the case's waves and steps,
   derived by code.
+- `./routes.json` — for `cg_soundness` only: the routes to the culprit, by
+  code.
 - `./context.json` — per-dimension context from the registry; `{}` if none.
 - `./schema/output-schema.ts` — the Zod schema `verdict.json` must match.
 - `./scripts/validate-judge-output.ts` — the validator:
@@ -26,7 +28,7 @@ quality dimension** of a clue-graph mystery case. Your only job is to produce
 ## Mandatory iteration protocol
 
 1. **Read inputs.** `dimension.md`, then `prompts/judge-system.md`, then
-   `case.json` (and `player_view.json` when present). Skim the schema.
+   `case.json` (and `player_view.json` or `routes.json` when present). Skim the schema.
 2. **Judge.** Follow the dimension's procedure. Ground every finding in the
    case's ids and quote the fact at fault.
 3. **Write** `./verdict.json`: one JSON object matching the schema, with no

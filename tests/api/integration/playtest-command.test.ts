@@ -105,7 +105,9 @@ function playedLines(gameDir: string): string[] {
 describe('play on stub bindings', () => {
 	it('plays the clue-graph greenhouse by path, ID and title on the mock, and grades it', async () => {
 		const script = path.join(scratch, 'greenhouse-script.json');
-		const inputs = ['search the smashed pumpkin', 'go to the workshop', 'talk to Mr. Dobbs', 'What about the noise last night?', 'bye', 'go to the garden', 'talk to Mr. Thorne', 'bye', 'accuse', 'It was Toby.', 'accuse Toby did it: his welly prints are in the pumpkin.', 'He did it: there was a big thud and smashing glass at ten to nine, while the carrot cake was sold across town at nine.'];
+		// Whose wellies they are is Ms. Hale's to tell when asked, and Mr. Dobbs's crash
+		// time is gated on a worded line: the mock asks and presses each by the clue's id.
+		const inputs = ['search the smashed pumpkin', 'talk to Ms. Hale', 'Who has leaf wellies like these? hale_club_wellies', 'bye', 'go to the workshop', 'talk to Mr. Dobbs', 'What did you hear from your window last night? clue_dobbs_crash_time', 'bye', 'go to the garden', 'talk to Mr. Thorne', 'bye', 'accuse', 'It was Toby.', 'accuse Toby did it: his welly prints are in the pumpkin, and only he and Mia have leaf wellies.', 'He did it: there was a big thud and smashing glass at ten to nine, while the carrot cake was sold across town at nine.'];
 		const caseId = '9afa1ef4-b543-81b5-a50f-4a366ec7e2ef';
 		fs.writeFileSync(script, JSON.stringify({ blueprint_id: caseId, persona: 'kid-7', inputs }));
 		for (const query of ['blueprints/clue-graph/greenhouse-prizewinner.json', caseId, 'The Smashed Prize Pumpkin']) {

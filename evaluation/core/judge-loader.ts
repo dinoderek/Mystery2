@@ -32,7 +32,7 @@ export function resolveRegistryPath(file: string): string {
 export interface JudgeDefinition {
   id: string;
   entry: JudgeEntry;
-  /** The brief: the prose contract the judge is asked to follow. Empty for a judge whose prompt is built in code. */
+  /** The brief, assembled with its shared fragments: the prose contract the judge is asked to follow. Empty for a judge whose prompt is built in code. */
   text: string;
   /** Where the brief was read from, absolute. */
   filePath: string | null;
@@ -69,7 +69,7 @@ export async function loadJudge(idOrEntry: string | JudgeEntry): Promise<JudgeDe
   const filePath = resolveRegistryPath(entry.prompt.brief);
   const schemaPath = resolveRegistryPath(entry.prompt.schema);
   const [text, preamble, schema] = await Promise.all([
-    fs.readFile(filePath, "utf8"),
+    fs.readFile(filePath, "utf8").then(assemblePrompt),
     fs.readFile(resolveRegistryPath(entry.prompt.preamble), "utf8").then(assemblePrompt),
     loadSchema(entry.id, schemaPath),
   ]);

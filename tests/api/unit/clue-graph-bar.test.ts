@@ -32,6 +32,7 @@ function barIn(text: string): string {
 const PLACES: [string, () => string][] = [
   ["docs/clue-graph.md, its owner", () => read("docs/clue-graph.md")],
   ["the blueprint judges' system prompt", () => readAssembled(path.join(ROOT, "evaluation/prompts/clue-graph-judge-system.md"))],
+  ["the generator prompt", () => readAssembled(path.join(ROOT, "packages/blueprint-generator/src/clue-graph-prompt.md"))],
   ["the talk prompt", () => GRAPH_TALK_PROMPT],
   ["the accusation judge's prompt", () => GRAPH_JUDGE_PROMPT],
 ];
@@ -47,11 +48,14 @@ describe("the bar for clue logic", () => {
     expect(barIn(text())).toBe(THE_BAR);
   });
 
-  it("is the shared fragment in the blueprint judges' preamble, not a copy of it", () => {
-    const source = read("evaluation/prompts/clue-graph-judge-system.md");
-    expect(fragmentsNamed(source)).toContain("the-bar");
-    expect(source).not.toContain(START);
-  });
+  it.each(["evaluation/prompts/clue-graph-judge-system.md", "packages/blueprint-generator/src/clue-graph-prompt.md"])(
+    "is the shared fragment in %s, not a copy of it",
+    (file) => {
+      const source = read(file);
+      expect(fragmentsNamed(source)).toContain("the-bar");
+      expect(source).not.toContain(START);
+    },
+  );
 
   it("fails on a one-word change to any copy", () => {
     for (const [, text] of PLACES) {

@@ -1,0 +1,27 @@
+{
+  "id": "greenhouse-prizewinner-mia-view-gives-the-shifts",
+  "case": "greenhouse-prizewinner",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "mia",
+        "views",
+        "toby"
+      ],
+      "was": "Toby is my friend, but he's a bit of a know-it-all about plants.",
+      "value": "Toby is my friend, but he's been sulking ever since Ms. Hale gave me his watering shifts and told him to keep out of the greenhouse."
+    }
+  ],
+  "cites": [
+    "mia",
+    "toby",
+    "clue_hale_toby_upset",
+    "motive",
+    "clue_hale_borrowed_pen",
+    "rota_explained"
+  ],
+  "what": "Mia's view of Toby, told freely, holds what Ms. Hale only tells behind a gate: she took Toby off the last watering shifts and told him to keep out of the greenhouse, which gives away the motive and clears up the purple-ink rota.",
+  "fault": "views-about-hold-a-clue"
+}

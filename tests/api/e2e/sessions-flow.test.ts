@@ -147,8 +147,9 @@ describe('session list resume/view API flows', () => {
 
   it('opens a completed session in ended mode with persisted history', async () => {
     const gameId = await startSession(auth);
-    // One route to the culprit: the empty jar, and the score sheet that clears Bob.
-    for (const line of ['search the pantry shelf', 'go to the Living Room', 'search']) await playLine(auth, gameId, line);
+    // One route to the culprit: the empty jar, found once the crumbs lead to the
+    // pantry shelf, and the score sheet that clears Bob.
+    for (const line of ['search', 'search the pantry shelf', 'go to the Living Room', 'search']) await playLine(auth, gameId, line);
 
     // The judge probes the whole argument once, then rules it proven.
     await playLine(auth, gameId, 'accuse Alice: the cookie jar is empty, and the score sheet shows Bob was playing the board game.');
@@ -178,7 +179,7 @@ describe('session list resume/view API flows', () => {
     expect(lastEventParts.some((p: { speaker: { kind: string } }) => p.speaker.kind === 'narrator')).toBe(true);
     expect(
       getData.narration_events.map((entry: { event_type: string }) => entry.event_type),
-    ).toEqual(['start', 'search', 'move', 'search', 'accuse_failed', 'accuse_resolved']);
+    ).toEqual(['start', 'search', 'search', 'move', 'search', 'accuse_failed', 'accuse_resolved']);
     expect(getData.narration_events).toEqual(preResumeData.narration_events);
   });
 });

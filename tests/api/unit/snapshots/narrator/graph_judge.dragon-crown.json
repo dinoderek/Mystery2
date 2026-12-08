@@ -32,7 +32,9 @@
           "12:05: Mrs. Abara, still in the hall, sees Nina hurry past the hall door towards the playground with a bundle of script cards stuffed under her jumper. Nina reaches the bike shed a minute later.",
           "12:10: Mrs. Abara sets the golden crown on its cushion on the stage steps and goes to the staff room for tea.",
           "12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown flat, smearing gold glitter over the step and the seat of his trousers. He panics.",
-          "12:15: Leo wraps the bent crown in his painting apron, hurries to the art room and wedges it behind the big paper dragon. He tries to glue the bend flat, and leaves the glue tube without its lid. Mr. Pike sees him through the window. Leo decides to say nothing and to point at Nina, who has been grumbling about the play.",
+          "12:15: Leo wraps the bent crown in his painting apron, hurries to the art room and wedges it behind the big paper dragon. He tries to glue the bend flat, and leaves the glue tube without its lid.",
+          "Mr. Pike sees him through the window.",
+          "Leo decides to say nothing and to point at Nina, who has been grumbling about the play.",
           "12:45: Mrs. Abara comes back and finds only the squashed cushion. The play starts at two."
         ],
         "people": [
@@ -64,21 +66,33 @@
         ],
         "clues": [
           {
+            "id": "opening_crown_missing",
+            "kind": "evidence",
+            "fact": "The golden crown for today's school play, The Dragon's Birthday, has gone missing from the hall. Mrs. Abara left the crown on its cushion on the stage steps at ten past twelve. At a quarter to one the cushion was empty.",
+            "from": "The School Hall"
+          },
+          {
+            "id": "opening_nina_suspected",
+            "kind": "evidence",
+            "fact": "Nina plays the queen, and she was heard wishing the play would be cancelled. Everyone is now whispering about Nina.",
+            "from": "The School Hall"
+          },
+          {
             "id": "clue_gold_on_steps",
             "kind": "evidence",
-            "fact": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it. Someone sat down right here, on something gold that is now gone, and got gold glitter on the seat of their trousers.",
+            "fact": "Gold glitter is smeared across the middle stage step. The velvet cushion lies on the step with a big bottom-shaped dent in it.",
             "from": "The School Hall: the stage steps"
           },
           {
             "id": "clue_glue_out",
             "kind": "evidence",
-            "fact": "The tube of super-strong glue on the paint shelf has no lid, and sticky gold glitter fingerprints are on it. Someone has been gluing something gold.",
+            "fact": "The tube of super-strong glue on the paint shelf has no lid, and sticky gold glitter fingerprints are on it.",
             "from": "The Art Room: the paint shelf"
           },
           {
             "id": "clue_crown_behind_dragon",
             "kind": "evidence",
-            "fact": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend. Someone tried to mend it and hid it.",
+            "fact": "The golden crown is wedged behind the big paper dragon. It is bent flat in the middle, with a line of glue squeezed along the bend.",
             "from": "The Art Room: behind the big paper dragon"
           },
           {
@@ -90,7 +104,7 @@
           {
             "id": "clue_script_cards",
             "kind": "evidence",
-            "fact": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top in Nina's writing. The grass there is trampled flat, as if somebody stood on that spot for ages.",
+            "fact": "A pile of script cards lies behind the bike shed, crossed out and rewritten, with 'SPEAK UP!' scribbled on top in Nina's writing. The grass there is trampled flat.",
             "from": "The Playground: behind the bike shed"
           },
           {
@@ -139,7 +153,7 @@
           {
             "id": "leo_drops_nina",
             "kind": "statement",
-            "fact": "Leo says that if Nina was only practising, then maybe it was not Nina. He only thought she looked cross.",
+            "fact": "Leo says that if Nina was only practising, then maybe it was not Nina.",
             "from": "Leo",
             "true": true
           },
@@ -237,6 +251,10 @@
             "resolves": "red herring: Nina's bundle and her wish"
           },
           {
+            "id": "leo_hid_crown",
+            "text": "Leo hid the bent crown behind the big paper dragon: Mr. Pike saw him tuck a bundle wrapped in his apron there at a quarter past twelve, and that is where the crown is."
+          },
+          {
             "id": "culprit_leo",
             "text": "Leo squashed the crown by accident and hid it, then pointed at Nina.",
             "culprit": "leo"
@@ -253,10 +271,9 @@
           ],
           [
             "clue_gold_on_steps",
-            "react_leo_seat",
+            "leo_admits_hall",
             "clue_glue_out",
-            "clue_pike_saw_nina",
-            "clue_script_cards"
+            "clue_pike_saw_nina"
           ],
           [
             "leo_confession"

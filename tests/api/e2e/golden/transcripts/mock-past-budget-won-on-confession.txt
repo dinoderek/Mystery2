@@ -7,13 +7,13 @@ steps
   2  "go to living room"  mode=explore actions=1
   3  "search"  mode=explore actions=2 clues=clue_score_sheet
   4  "go to kitchen"  mode=explore actions=3
-  5  "search the pantry shelf"  mode=explore actions=4 clues=clue_jar
-  6  "talk to alice"  mode=talk actions=5 clues=alice_blames_bob,alice_flour
-  7  "Where were you?"  mode=talk actions=5
-  8  "Look at this: clue_score_sheet"  mode=talk actions=5 clues=alice_takes_back
-  9  "And this jar: clue_jar"  mode=talk actions=5 clues=alice_confession
-  10  "see you"  mode=explore actions=5
-  11  "search"  mode=explore actions=6 clues=clue_crumbs
+  5  "search"  mode=explore actions=4 clues=clue_crumbs
+  6  "search the pantry shelf"  mode=explore actions=5 clues=clue_jar
+  7  "talk to alice"  mode=talk actions=6 clues=alice_blames_bob,alice_flour
+  8  "Where were you?"  mode=talk actions=6
+  9  "Look at this: clue_score_sheet"  mode=talk actions=6 clues=alice_takes_back
+  10  "And this jar: clue_jar"  mode=talk actions=6 clues=alice_confession
+  11  "see you"  mode=explore actions=6
   12  "search under the kitchen sink"  mode=explore actions=7
   13  "move to living room"  mode=explore actions=8
   14  "look behind the bookshelf"  mode=explore actions=9 clues=clue_bookshelf_toy
@@ -43,23 +43,23 @@ pages
   page 3 location "Kitchen"
     step 4 | You (investigator): "go to kitchen"
     step 4 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
-    step 5 | You (investigator): "search the pantry shelf"
-    step 5 | Narrator (narrator): "[Mock] You search the pantry shelf in Kitchen and uncover a clue: The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints."
+    step 5 | You (investigator): "search"
+    step 5 | Narrator (narrator): "[Mock] You search Kitchen and uncover a clue: A trail of cookie crumbs runs from the pantry to the back of the kitchen, not towards the living room. (That points to the pantry shelf in Kitchen.) A small brown moth flutters past you in Kitchen."
+    step 5 | System (system): "You could search the pantry shelf or under the kitchen sink."
+    step 6 | You (investigator): "search the pantry shelf"
+    step 6 | Narrator (narrator): "[Mock] You search the pantry shelf in Kitchen and uncover a clue: The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints."
   page 4 conversation "Alice"
-    step 6 | You (investigator): "talk to alice"
-    step 6 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
-    step 7 | You (investigator): "Where were you?"
-    step 7 | Alice (character): "[Mock] Alice says: \"I don't know.\""
-    step 8 | You (investigator): "Look at this: clue_score_sheet"
-    step 8 | Alice (character): "[Mock] Alice says: Alice admits she never really saw Bob in the kitchen."
-    step 9 | You (investigator): "And this jar: clue_jar"
-    step 9 | Alice (character): "[Mock] Alice says: Alice admits she ate all the cookies herself and hid her crumby apron in the laundry basket."
+    step 7 | You (investigator): "talk to alice"
+    step 7 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
+    step 8 | You (investigator): "Where were you?"
+    step 8 | Alice (character): "[Mock] Alice says: \"I don't know.\""
+    step 9 | You (investigator): "Look at this: clue_score_sheet"
+    step 9 | Alice (character): "[Mock] Alice says: Alice admits she never really saw Bob in the kitchen."
+    step 10 | You (investigator): "And this jar: clue_jar"
+    step 10 | Alice (character): "[Mock] Alice says: Alice admits she ate all the cookies herself and hid her crumby apron in the laundry basket."
   page 5 location "Kitchen"
-    step 10 | You (investigator): "see you"
-    step 10 | Narrator (narrator): "[Mock] You say goodbye to Alice and look around again."
-    step 11 | You (investigator): "search"
-    step 11 | Narrator (narrator): "[Mock] You search Kitchen and uncover a clue: A trail of cookie crumbs runs from the pantry to the back of the kitchen, not towards the living room. A small brown moth flutters past you in Kitchen."
-    step 11 | System (system): "You could search the pantry shelf or under the kitchen sink."
+    step 11 | You (investigator): "see you"
+    step 11 | Narrator (narrator): "[Mock] You say goodbye to Alice and look around again."
     step 12 | You (investigator): "search under the kitchen sink"
     step 12 | Narrator (narrator): "[Mock] You search under the kitchen sink in Kitchen, but find nothing new."
   page 6 location "Living Room"

@@ -15,7 +15,7 @@
         "revealed_clue_ids": [
           "clue_glass_outside"
         ],
-        "narration": "The broken glass from the side window lies outside on the brick path, not inside. The window was knocked out from inside the greenhouse, so nobody climbed in through it.",
+        "narration": "The broken glass from the side window lies outside on the brick path, not inside.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": []
       },
@@ -30,7 +30,7 @@
         "revealed_clue_ids": [
           "clue_welly_prints"
         ],
-        "narration": "Small welly prints with a leaf pattern are squished into the pumpkin mush. Only the club's two pupils, Toby and Mia, have leaf-pattern wellies.",
+        "narration": "Small welly prints with a leaf pattern are squished into the pumpkin mush.",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
           "clue_glass_outside"
@@ -101,6 +101,12 @@
         "search_query": null,
         "revealed_clue_ids": [
           "clue_dobbs_crash_time"
+        ],
+        "opened": [
+          {
+            "id": "clue_dobbs_crash_time",
+            "cited": []
+          }
         ],
         "narration": "Mr. Dobbs scratches his head. \"At about ten to nine I heard a big thud from the garden, then smashing glass. I thought it was the fox at my bins again.\"",
         "is_accusation_phase": false,

@@ -129,7 +129,11 @@ function writeBlueprintJudge(): string {
      const message = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
      const graph = message.case;
      const answer = { findings: [], verdict: "pass", reasoning: "Sound." };
-     if (message.dimension_id === "cg_soundness") answer.conclusions = Object.keys(graph.conclusions).map((conclusion_id) => ({ conclusion_id, follows: "yes", note: "Follows." }));
+     if (message.dimension_id === "cg_soundness") {
+       answer.conclusions = Object.keys(graph.conclusions).map((conclusion_id) => ({ conclusion_id, follows: "yes", note: "Follows." }));
+       answer.routes = message.routes.map(({ route }) => ({ route, skippable: [], decisive_right: true, note: "Needed." }));
+     }
+     if (message.dimension_id === "cg_free_surface") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, clean: true, note: "Clean." }));
      if (message.dimension_id === "cg_character_grounding") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, fits: true, note: "Fits." }));
      if (message.dimension_id === "cg_character_knowledge") answer.characters = Object.keys(graph.characters).map((character_id) => ({ character_id, enough: true, note: "Enough." }));
      if (message.dimension_id === "cg_step_sense") answer.steps = message.player_view.steps.map((step) => ({ clue_id: step.clue_id, leads: "yes", note: "Leads." }));

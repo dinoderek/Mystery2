@@ -374,7 +374,7 @@ export function visibleSpots(
     .map((spot) => spot.name);
 }
 
-/** The evidence at a spot, or at the location's plain search. */
+/** The evidence at a spot, or at the location's plain search; evidence given in the opening is in neither. */
 function evidenceAt(
   graph: ClueGraphCase,
   location: string,
@@ -384,6 +384,7 @@ function evidenceAt(
     const clue = graph.clues[id];
     return (
       clue.kind === "evidence" &&
+      clue.reached?.by !== "opening" &&
       clue.source.location === location &&
       clue.source.spot === spot
     );

@@ -1,0 +1,25 @@
+{
+  "id": "dragon-crown-brass-crown-sat-flat",
+  "case": "dragon-crown",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "truth",
+        "timeline",
+        4,
+        "fact"
+      ],
+      "was": "12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown flat, smearing gold glitter over the step and the seat of his trousers. He panics.",
+      "value": "12:12: Leo comes into the hall to fetch the gold glitter paint. He sits on the stage steps to tie his shoe and squashes the crown, a heavy crown cast in solid brass, flat, smearing gold glitter over the step and the seat of his trousers. He panics."
+    }
+  ],
+  "cites": [
+    "leo_sits_on_crown",
+    "leo",
+    "clue_crown_behind_dragon",
+    "clue_gold_on_steps"
+  ],
+  "what": "The crown is now cast in solid brass, yet a schoolboy flattens it just by sitting down on a cushion, and then bends it back with a tube of glue: the deed could not happen as the timeline tells it, though every clue still agrees.",
+  "fault": "implausible-truth"
+}

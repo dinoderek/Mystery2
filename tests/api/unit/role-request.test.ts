@@ -369,7 +369,8 @@ describe("arrival (ambience) derives its inputs from the session history", () =>
       destination_id: "loc-kitchen",
       conversation_history: [],
     });
-    expect(first).toContain("the pantry shelf");
+    expect(first).toContain("under the kitchen sink");
+    expect(first).not.toContain("the pantry shelf");
     expect(first).not.toContain("the laundry basket");
     expect(first).toContain("arriving here for the first time");
 

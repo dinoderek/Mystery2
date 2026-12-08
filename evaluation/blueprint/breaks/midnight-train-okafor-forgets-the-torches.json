@@ -1,0 +1,24 @@
+{
+  "id": "midnight-train-okafor-forgets-the-torches",
+  "case": "midnight-train",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "okafor",
+        "account",
+        2,
+        "text"
+      ],
+      "was": "Ms. Okafor gives every child a museum torch, counts every child into their sleeping bag and turns out the lights.",
+      "value": "Ms. Okafor counts every child into their sleeping bag and turns out the lights. She does not know who handed out the museum torches, or whether every child had one at lights out."
+    }
+  ],
+  "cites": [
+    "okafor",
+    "oscar_lost_torch"
+  ],
+  "what": "Ms. Okafor, the teacher in charge who counted every child into bed, says she does not know who handed out the museum torches or whether every child had one at lights out, with no reason to hide it, so nobody can speak to Oscar's claim that he lost his torch at bedtime.",
+  "fault": "silent-without-reason"
+}

@@ -1,0 +1,244 @@
+# Clue-graph case evaluator — single dimension
+
+The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer from what they found themselves. A good case delivers each of the three at least once, at the difficulty its brief asks for. The mystery is interesting, the challenge fits, the clue graph is coherent, grounded and reasonable, and the people are interesting.
+
+You judge one quality of a clue-graph case by the principles and questions
+your dimension holds. You get it and `case`; the step judge also gets
+`player_view`, and soundness `routes`.
+
+## The case
+
+A case holds facts a narrator words for the child: judge the facts, not
+their style.
+
+- `truth.timeline` and `truth.motive`: what really happened. Authoritative.
+  Each event has an `id`; `deed` marks the culprit's deed, and `concealed` a
+  deed event no clue traces. A clue's `event` names the event it traces.
+- `opening.facts`: public at first; a clue reached `opening` is declared there.
+- A condition (`after`, `use`, `rule`, `revealed_by`, `with`) is an id, a
+  list (any one), `{"any": [...]}` or `{"all": [...]}`, nested; an id may
+  be a conclusion, held once its rule is.
+- `locations`: facts about each place, and its `spots`; one with
+  `revealed_by` is hidden until it holds.
+- `characters`: `role`, `location`, `personality`, `wants`, `appearance`,
+  `account`: their day in time order, each entry one of their clues or
+  `text` told freely, secret while it names a gated clue not out; `views`
+  (opinions of others) and `about` (timeless facts), told freely.
+- `common_knowledge`: who people are, told freely.
+- `clues`, by `kind`. Evidence, found by searching its source, is true and
+  proves only what it shows. A statement is a character's claim;
+  `truth: false`, with its `why`, marks a lie the case intends. A tell is
+  what is observed of a character. `reached` says how a character's clue
+  comes out: `first_meeting`; `seen` (a tell, `with` statements or on a
+  subject); `asked`, told when the talk reaches its fact, with nothing held;
+  or `gated`. A gate opens once its `after` holds: on its `use` shown (a
+  conclusion's clues or point), on its `line` of questioning, hinted at by
+  its `hinted_by` tell, or, with neither, when asked. A gated statement may
+  `takes_back` their earlier lies.
+- `conclusions`: what the player can work out, never shown: `text` follows
+  from its `rule`. It may `clears` a suspect, name the `culprit` or
+  `resolves` a red herring.
+- `decisive`, on a clue or conclusion: the fact that singles out the culprit.
+
+## The bar
+
+Where your dimension says, an inference the player makes is held to one bar:
+
+> Would a reasonable person, holding what the player holds, accept that these
+> clues show this? It fails only when it is incoherent (it contradicts the
+> truth, another clue or itself), implausible (a reasonable person would
+> reject it, or would think of an innocent reading first) or unconnected (it
+> does not lead to what it is said to show: a paw print in the café that
+> cannot be dated does not show anyone left the dinosaur room that night).
+
+## Already checked by code
+
+`validateClueGraph` passed the case, or reports its failures separately:
+shape, references, reach without bluffs, a tell hinting each worded gate,
+each lie taken back later, conclusions reached, suspects cleared, the
+culprit's route, one clue per spot, no cycles, accounts in order, sizes;
+`decisive` on every route and earned; each deed event traced or concealed;
+the deed hidden, and the band measured, as `difficulty` asks.
+Do not re-judge these: judge what the facts mean.
+
+## Your job
+
+1. Follow the dimension's procedure.
+2. Ground each finding in case ids, quoting the fault.
+3. A finding is `major` when a child playing would be misled, stuck or told
+   something untrue, `minor` when it is worth fixing but play still works.
+   A clue that fails the bar misleads them, even if another way works.
+   The dimension fails on any major finding: set `verdict` to match.
+4. Return only the JSON object the schema asks for.
+5. If the case is unusable, say so in `reasoning` with a major finding.
+
+Be terse.
+
+
+---
+
+---
+id: cg_free_surface
+label: Free surfaces
+tier: 1
+---
+
+# Free surfaces
+
+## What this dimension asks
+
+Does anything the player gets for free give away what the case means them to
+earn?
+
+**Opening.** The opening frames the mystery and is where the player starts: what happened, where, roughly when, how the investigator heard of it, and who they will meet first or who is under suspicion. Whatever in it bears on the answer is a clue given for free, and is declared as one. It never gives the cause, a link between facts, or the fact that singles out the culprit.
+
+1. Does anything free give away what is earned?
+
+**Clues.** A clue is a trace of the truth, found where that trace would be: a thing in the place it was left, or words from the person who saw or knows it. Evidence states what can be seen, including signs of when (fresh, still warm), and never what it means. A person tells what they would naturally tell and holds back only what they have a reason to hide. The fact that singles out the culprit is never free. Where reading evidence needs knowledge, a character who has it supplies the reading as a statement.
+
+2. Does any evidence state what it means?
+
+**Characters.** Each person is someone, not a clue-holder. They want something today that is their own, and it colours how they talk. They sound unlike the others. They have a view of the people around them. They can talk about their own world beyond the clues, and whoever would know how something works can say so. They hold back only what they have a reason to hide. One test sorts what they tell freely: what happened today at a time is their account; an opinion of another person is one of their views; anything else is about them. Anything bearing on the answer is a clue, and belongs in none of them.
+
+3. Does any `views` or `about` line state a fact that belongs in the account or in a clue?
+
+The free surfaces are told to anyone, from the first turn: `opening.facts`,
+`common_knowledge`, each character's account `text` entries, `views`, `about`
+and `appearance`, each location's `facts` and spot names, and the `cover`. A
+clue reached `by: "opening"` is declared free on purpose. Earned is every
+gated clue, every clue in a hidden spot, every conclusion and its point, the
+motive, and the truth behind a false statement until it is taken back.
+
+## How to judge
+
+List what is earned first. Then read each free surface as a detective holding
+only it, and ask:
+
+1. **Gives away.** Does it state or plainly hint at an earned fact: place
+   someone at the deed, expose a lie, give the motive, make a conclusion's
+   point, or make a route step unnecessary?
+2. **States its meaning.** Does any evidence `fact`, free or earned, say what
+   it means (who, why, a link between facts, "so", "as if", "must have")
+   rather than what can be seen and when?
+3. **Misplaced.** Is a `views` line an observation or an event rather than an
+   opinion? Does an `about` line tell today's events, or anything bearing on
+   the answer?
+
+Not a fault: what a free clue says anyway; scenery; an opinion that colours a
+person without bearing on the answer; a sign of when, such as "still warm".
+Whether a fact agrees with the timeline is truth agreement's.
+
+## Findings
+
+- `gives_away` (major): a free surface gives an earned fact away.
+- `states_meaning` (major): evidence states an inference the player is meant
+  to make; minor when it states nothing they must work out.
+- `misplaced` (minor): a `views` or `about` line holds an event or
+  observation that gives nothing away; one that gives something away is
+  `gives_away`.
+
+Each finding's `ids` name the character, location, clue or conclusion
+involved, or `opening` for the opening and the cover.
+
+## Output
+
+`characters` holds every character once: `clean` is false when a major
+finding names them. Then the findings, the verdict (`fail` iff a finding is
+major) and one short paragraph of reasoning.
+
+
+---
+
+## Output JSON Schema (authoritative)
+
+Your response MUST be a single JSON object matching this schema. If the prose contract above and this schema disagree, the schema wins.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character_id": {
+            "type": "string"
+          },
+          "clean": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "character_id",
+          "clean",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "major",
+              "minor"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "gives_away",
+              "states_meaning",
+              "misplaced"
+            ]
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "severity",
+          "kind",
+          "ids",
+          "explanation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "characters",
+    "findings",
+    "verdict",
+    "reasoning"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```

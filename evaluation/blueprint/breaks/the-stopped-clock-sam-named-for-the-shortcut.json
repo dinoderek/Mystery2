@@ -13,8 +13,7 @@
       ],
       "was": {
         "all": [
-          "star_prints",
-          "sam_trainers",
+          "sam_climbed_tower",
           "pike_sam_late",
           "hobbs_cleared"
         ]
@@ -22,18 +21,51 @@
       "value": {
         "all": [
           "sam_trainers",
+          "sam_route",
           "order_book",
           "pike_sam_late",
           "hobbs_cleared"
         ]
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "sam_route"
+      ],
+      "was": {
+        "kind": "statement",
+        "fact": "Sam says he carried the band's rolls to the bandstand along the river path at six o'clock and came straight back the same way. He says he never went into the town square or near the clock tower.",
+        "source": {
+          "character": "sam"
+        },
+        "truth": false,
+        "why": "He went across the square and into the clock tower to stop the clock, and he does not want anyone to know.",
+        "reached": {
+          "by": "first_meeting"
+        }
+      },
+      "value": {
+        "kind": "statement",
+        "fact": "Sam says he carried the band's rolls to the bandstand along the river path at six o'clock and came straight back the same way. He says he never went into the town square or near the clock tower.",
+        "source": {
+          "character": "sam"
+        },
+        "truth": false,
+        "why": "He went across the square and into the clock tower to stop the clock, and he does not want anyone to know.",
+        "reached": {
+          "by": "first_meeting"
+        },
+        "decisive": true
       }
     }
   ],
   "cites": [
     "culprit_sam",
     "pike_sam_late",
-    "sam_trainers"
+    "sam_trainers",
+    "sam_route"
   ],
-  "what": "Sam is named because his trainers are floury and he ran down late from the town square with the rolls, but a baker's boy late with the rolls cutting across the square is never ruled out, and nothing in the branch puts him in the tower.",
+  "what": "Sam is named because he said he took the river path, his trainers are floury and he ran down late from the town square with the rolls, with his river-path lie marked decisive; but a baker's boy late with the rolls cutting across the square is never ruled out, and nothing in the branch puts him in the tower.",
   "fault": "innocent-explanation-open"
 }

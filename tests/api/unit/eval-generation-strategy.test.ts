@@ -35,7 +35,7 @@ const stage = message.generation_stage?.role;
 let value = good;
 if (stage === 'truth-architect') value = ${JSON.stringify(seed)};
 if (stage === 'character-dramaturg') value = {characters:[{id:Object.keys(good.characters)[0],personality:'curious',want:'a happy fete',fear:'blame',truthful_account:['Was at the fete.'],secret_or_misunderstanding:'A small mistake.',lie_and_retraction:[]}],notes:[]};
-if (stage === 'character-dramaturg' && message.instructions.includes('trace_ledger')) value.trace_ledger = [{event_ref:message.story_brief.hiddenTruth.truth.timeline[0],observation:'A trace',source:'A witness',proves:'An observation',does_not_prove:'Identity',alternative_explanations:[]}];
+if (stage === 'character-dramaturg' && message.instructions.includes('trace_ledger')) value.trace_ledger = [{event_ref:[message.story_brief.hiddenTruth.truth.timeline[0]].map(e=>typeof e==='string'?e:e.fact)[0],observation:'A trace',source:'A witness',proves:'An observation',does_not_prove:'Identity',alternative_explanations:[]}];
 if (stage === 'route-designer') value = {routes:[1,2].map(n=>({id:'route-'+n,approach:'Evidence route '+n,steps:[{action:'Ask a witness',discovery:'An observation',inference:'Opportunity'}],independent_of_confession:true})),innocent_clearings:[],red_herrings:[],risks:[]};
 if (stage === 'story-editor') value = {issues:[],strengths:['Two evidence routes.']};
 if (${changeTruth} && (!stage || stage === 'case-assembler') && !message.repair) value = {...good,truth:{...good.truth,motive:'A changed and forbidden motive.'}};

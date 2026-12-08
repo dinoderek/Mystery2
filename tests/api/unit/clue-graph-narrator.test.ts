@@ -16,6 +16,7 @@ import {
   resolveGraphSearchWords,
   searchOutcome,
 } from "../../../packages/game-engine/src/clue-graph/narrator-context.ts";
+import type { OpenerShow } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
 import { buildRoleRequest } from "../../../packages/game-engine/src/role-request.ts";
 
 function greenhouse(): ClueGraphCase {
@@ -50,7 +51,7 @@ describe("the clue-graph world view", () => {
       ["Mr. Thorne", "male", false],
     ]);
     const greenhouseRoom = world.world.locations.find((place) => place.id === "greenhouse")!;
-    expect(greenhouseRoom.clues.map((clue) => clue.id)).toEqual(["clue_boot_prints"]);
+    expect(greenhouseRoom.clues.map((clue) => clue.id)).toEqual(["opening_window_broken", "opening_key_missing", "clue_boot_prints"]);
     expect(greenhouseRoom.sub_locations.map((spot) => [spot.id, spot.clues.map((clue) => clue.id)])).toEqual([
       ["the-broken-side-window", ["clue_glass_outside"]],
       ["the-smashed-pumpkin", ["clue_welly_prints"]],
@@ -104,10 +105,10 @@ describe("the clue-graph talk contract and mock", () => {
     expect(parseGraphTalkOutput(mockGraphTalk(unheld, "Look: clue_boot_prints!")).opened).toEqual([]);
     expect(parseGraphTalkOutput(mockGraphTalk(context, "Nice day.")).opened).toEqual([]);
 
-    const atDobbs = replay(graph, [{ type: "move", location: "workshop" }, { type: "talk", character: "dobbs" }]);
-    const dobbs = buildGraphTalkContext(graph, atDobbs, "dobbs", false);
-    expect(parseGraphTalkOutput(mockGraphTalk(dobbs, "Tell me about the noise last night")).answered).toEqual([
-      "clue_dobbs_crash_time",
+    const atMia = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "mia" }]);
+    const mia = buildGraphTalkContext(graph, atMia, "mia", false);
+    expect(parseGraphTalkOutput(mockGraphTalk(mia, "Tell me about the barbecue last night")).answered).toEqual([
+      "clue_mia_thorne_barbecue",
     ]);
   });
 
@@ -393,6 +394,15 @@ describe("what a clue-graph narrator is handed", () => {
     const plays: ClueGraphEvent[][] = [[]];
     for (const [character, person] of Object.entries(graph.characters))
       plays.push([...plays.at(-1)!, { type: "move", location: person.location }, { type: "talk", character }]);
+    // A show names clues directly, in a group, or as the parts of a named inference.
+    const unnamed = (show: OpenerShow): OpenerShow => ({
+      ...show,
+      clues: show.clues.map((clue) => {
+        if ("inference" in clue) return { ...clue, from: unnamed(clue.from) };
+        if ("match" in clue) return unnamed(clue);
+        return gated.includes(clue.id) ? { ...clue, text: "" } : clue;
+      }),
+    });
     for (const events of plays) {
       const play = replay(graph, events);
       const contexts = [
@@ -405,7 +415,7 @@ describe("what a clue-graph narrator is handed", () => {
             // A gated clue another secret names to show is the one other place its fact may be.
             const secrets = context.state.secrets.map((secret) => {
               const { show } = secret.plainly_opens_on;
-              const shown = show ? { show: { ...show, clues: show.clues.map((clue) => ("id" in clue && gated.includes(clue.id) ? { ...clue, text: "" } : clue)) } } : {};
+              const shown = show ? { show: unnamed(show) } : {};
               return { ...secret, says: "", brings_out: [], takes_back: [], plainly_opens_on: { ...secret.plainly_opens_on, ...shown } };
             });
             return { ...context, character: { ...context.character, account: [] }, state: { ...context.state, secrets } };

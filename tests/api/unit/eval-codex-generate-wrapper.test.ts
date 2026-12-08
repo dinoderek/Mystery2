@@ -33,6 +33,7 @@ afterEach(async () => {
 });
 
 interface WrapperOptions {
+  effort?: string;
   userMessage?: unknown;
   events?: unknown[];
   rawOutput?: string;
@@ -60,7 +61,7 @@ async function runWrapper(options: WrapperOptions = {}) {
     await fs.writeFile(path.join(runDir, "generator", "prior-attempt.txt"), "Keep this attempt");
   }
   const streamFile = path.join(runDir, "logs", "generate.stream.jsonl");
-  const result = spawnSync("bash", [WRAPPER, promptFile, userFile], {
+  const result = spawnSync("bash", [WRAPPER, promptFile, userFile, ...(options.effort ? [options.effort] : [])], {
     encoding: "utf8",
     env: {
       ...process.env,
@@ -115,8 +116,10 @@ describe("codex-generate.sh wrapper", () => {
       { type: "turn.completed", usage: { input_tokens: 100, cached_input_tokens: 30, cache_write_input_tokens: 10, output_tokens: 20 } },
       { type: "turn.completed", usage: { input_tokens: 50, cached_input_tokens: 5, output_tokens: 7 } },
     ];
-    const { result, streamFile } = await runWrapper({ events });
+    const { result, streamFile, workspace } = await runWrapper({ events, effort: "medium" });
     expect(result.status, result.stderr).toBe(0);
+    const args = await readJson(path.join(workspace, "codex-args.json")) as string[];
+    expect(flagValues(args, "-c")).toContain('model_reasoning_effort="medium"');
     const usage = { input_tokens: 105, output_tokens: 27, cache_read_input_tokens: 35, cache_creation_input_tokens: 10 };
     expect(JSON.parse(result.stdout)).toMatchObject({ total_cost_usd: null, usage });
     const stream = (await fs.readFile(streamFile, "utf8")).trim().split("\n").filter(Boolean).map((line) => JSON.parse(line));

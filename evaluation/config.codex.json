@@ -1,48 +1,48 @@
 {
   "generator-agent": {
     "cmd": "evaluation/config/wrappers/codex-generate.sh",
-    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}", "high"],
     "extract_path": "result",
-    "model": "gpt-6-luna",
+    "model": "gpt-6.2-sol",
     "timeout_ms": 1800000,
     "retries": 1
   },
   "blueprint-judge": {
     "cmd": "evaluation/config/wrappers/codex-exec.sh",
-    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}", "high"],
     "extract_path": "result",
-    "model": "gpt-6-luna",
+    "model": "gpt-6.2-sol",
     "timeout_ms": 1800000,
     "retries": 1
   },
   "investigator": {
     "cmd": "evaluation/config/wrappers/codex-exec.sh",
-    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
-    "model": "gpt-6-luna",
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}", "low"],
+    "model": "gpt-6.1-terra",
     "timeout_ms": 120000,
     "retries": 2
   },
   "narrator-codex": {
     "cmd": "evaluation/config/wrappers/codex-exec.sh",
-    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}", "medium"],
     "extract_path": "result",
-    "model": "gpt-6-luna",
+    "model": "gpt-6.2-sol",
     "timeout_ms": 120000,
     "retries": 1
   },
   "turn-judge": {
     "cmd": "evaluation/config/wrappers/codex-exec.sh",
-    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}", "medium"],
     "extract_path": "result",
-    "model": "gpt-6-luna",
+    "model": "gpt-6.2-sol",
     "timeout_ms": 120000,
     "retries": 1
   },
   "game-judge": {
     "cmd": "evaluation/config/wrappers/codex-exec.sh",
-    "args": ["{{system_prompt_file}}", "{{user_message_file}}"],
+    "args": ["{{system_prompt_file}}", "{{user_message_file}}", "high"],
     "extract_path": "result",
-    "model": "gpt-6-luna",
+    "model": "gpt-6.2-sol",
     "timeout_ms": 120000,
     "retries": 1
   }

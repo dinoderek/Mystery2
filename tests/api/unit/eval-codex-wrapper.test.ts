@@ -14,6 +14,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const args = process.argv.slice(2);
 assert.equal(args[0], "exec");
+assert.equal(args[args.indexOf("--model") + 1], process.env.EVAL_MODEL);
+assert.equal(args.find((arg) => arg.startsWith("model_reasoning_effort=")), process.env.STUB_CODEX_EFFORT);
 assert.equal(args[args.indexOf("--sandbox") + 1], "read-only");
 assert(args.includes("--ephemeral") && args.includes("--ignore-user-config"));
 assert(args.some((arg, index) => arg === "--disable" && args[index + 1] === "shell_tool"));
@@ -36,6 +38,19 @@ console.log(JSON.stringify({ type: "turn.completed", usage: {
 } }));
 `;
 
+it("pins the Codex models and reasoning effort by role", () => {
+  const root = repoRoot();
+  const { bindings } = loadConfig({ root, configPath: path.join(root, "evaluation/config.codex.json") });
+  expect(Object.fromEntries(Object.entries(bindings).map(([name, binding]) => [name, [binding.model, binding.args[2]]]))).toEqual({
+    "generator-agent": ["gpt-6.2-sol", "high"],
+    "blueprint-judge": ["gpt-6.2-sol", "high"],
+    "game-judge": ["gpt-6.2-sol", "high"],
+    "turn-judge": ["gpt-6.2-sol", "medium"],
+    "narrator-codex": ["gpt-6.2-sol", "medium"],
+    investigator: ["gpt-6.1-terra", "low"],
+  });
+});
+
 it("runs both Codex binding contracts through the evaluation runner and reports failures", async () => {
   const root = repoRoot();
   const config = loadConfig({ root, configPath: path.join(root, "evaluation/config.codex.json") });
@@ -52,6 +67,7 @@ it("runs both Codex binding contracts through the evaluation runner and reports 
       ...common,
       binding: investigator,
       step: "investigator",
+      env: { ...common.env, STUB_CODEX_EFFORT: 'model_reasoning_effort="low"' },
       userMessage: '```json\n{"input":"search","plan":"Look around"}\n```',
       answerSchema: { type: "object" },
       parse: parseReply,
@@ -64,15 +80,17 @@ it("runs both Codex binding contracts through the evaluation runner and reports 
       ...common,
       binding: narrator,
       step: "narration",
-      env: { ...common.env, EVAL_OUTPUT_FORMAT: "text" },
+      env: { ...common.env, EVAL_OUTPUT_FORMAT: "text", STUB_CODEX_EFFORT: 'model_reasoning_effort="medium"' },
       userMessage: "You step into the kitchen.",
     });
     expect(narration.ok && narration.value).toBe("You step into the kitchen.");
 
+    const judge = resolveBinding(config, "blueprint-judge", { root });
     const failure = await runModel({
       ...common,
-      binding: { ...narrator, retries: 0 },
+      binding: { ...judge, retries: 0 },
       step: "failure",
+      env: { ...common.env, STUB_CODEX_EFFORT: 'model_reasoning_effort="high"' },
       userMessage: "failure",
     });
     expect(failure.ok).toBe(false);

@@ -6,6 +6,7 @@ umask 077
 SYSTEM_FILE="${1:?missing system prompt file}"
 USER_FILE="${2:?missing user message file}"
 MODEL="${EVAL_MODEL:?EVAL_MODEL is not set: give the binding a model}"
+EFFORT="${3:-}"
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/mystery-codex.XXXXXX")"
 trap 'rm -rf -- "$WORK_DIR"' EXIT
 STREAM="${EVAL_STREAM_FILE:-$WORK_DIR/events.jsonl}"
@@ -20,11 +21,15 @@ fi
 STATUS=0
 (
   cd "$WORK_DIR"
+  set --
+  if [[ -n "$EFFORT" ]]; then
+    set -- -c "model_reasoning_effort=\"$EFFORT\""
+  fi
   exec codex exec --model "$MODEL" --ephemeral --skip-git-repo-check --sandbox read-only \
     --ignore-user-config --ignore-rules --disable shell_tool --disable apps --disable plugins --disable hooks \
     -c 'approval_policy="never"' -c 'web_search="disabled"' -c 'project_doc_max_bytes=0' \
     -c "model_instructions_file=$WORK_DIR/instructions" -c "sqlite_home=$WORK_DIR" \
-    --json --output-last-message "$WORK_DIR/answer" -
+    "$@" --json --output-last-message "$WORK_DIR/answer" -
 ) < "$USER_FILE" > "$STREAM" || STATUS=$?
 
 node --input-type=module - "$WORK_DIR/answer" "$STREAM" "$STATUS" <<'NODE'

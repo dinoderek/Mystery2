@@ -58,7 +58,7 @@ name, time, place and object. Beyond the schema:
 ## Validation
 
 `npm run validate:clue-graph -- <file>` names each fault's field;
-`print-clue-graph-trails.mjs` prints routes. References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
+`node scripts/print-clue-graph-trails.mjs <file>` prints routes. References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
 the cover names what the case holds;
 `clears` names a suspect; one culprit, named by one conclusion. From the opening, without bluffs, it rejects:
 

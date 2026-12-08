@@ -2,8 +2,8 @@
 
 A one-shot workspace created by the evaluation pipeline to run a Claude agent
 as a single judge of a clue-graph case. Each judge call produces a workspace
-under `~/mysteryevals/<run-date>/<run-stamp>/evaluators-<case>/<judge>/`.
-Every run gets its own `<run-stamp>` subtree, never overwritten.
+under `~/mysteryevals/<run-date>/<run-stamp>/evaluators-<case>/<judge>/`,
+never overwritten.
 
 ## Layout
 
@@ -15,6 +15,7 @@ Every run gets its own `<run-stamp>` subtree, never overwritten.
 ├── dimension.md                       Written: the judge's brief, assembled
 ├── case.json                          Copied: the case
 ├── player_view.json                   Copied: for cg_step_sense only
+├── routes.json                        Copied: for cg_soundness only
 ├── context.json                       Copied: per-judge context ({} if none)
 ├── verdict.json                       Written by the agent
 ├── prompts/
@@ -32,7 +33,7 @@ Every run gets its own `<run-stamp>` subtree, never overwritten.
   run.
 - **Written**, assembled (`scripts/assemble-prompt.mjs`): `dimension.md` and
   `prompts/judge-system.md`.
-- **Copies** of per-run inputs: `case.json`, `player_view.json`, `context.json`.
+- **Copies** of per-run inputs: `case.json`, `player_view.json`, `routes.json`, `context.json`.
 - **Copies** of harness static files: `CLAUDE.md`, `README.md`.
 
 ## Pruning

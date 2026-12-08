@@ -82,6 +82,11 @@ describe("the fields an authored case carries", () => {
       (graph) => delete graph.characters["char-alice"].about,
       'characters.char-alice.about: Character "char-alice" has no about: timeless facts about themselves and their world',
     ],
+    [
+      "a character with empty about, which the schema refuses",
+      (graph) => (graph.characters["char-alice"].about = []),
+      "characters.char-alice.about: Array must contain at least 1 element(s)",
+    ],
   ])("are required: %s fails", (_name, breakIt, issue) => {
     const graph = mock();
     breakIt(graph);

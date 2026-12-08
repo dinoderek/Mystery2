@@ -65,19 +65,13 @@ Nothing merged between 29 October and 9 November.
 
 *blueprints, judges, evals*
 
-- **Problem:** The generator and each judge held their own idea of a good
-  case, and nothing judged what a player is told for free: the greenhouse's
-  bench evidence said "its heavy clay pots crashed down onto Bertha".
-- **Detected:** The operator's story-principles issue, with rulings naming
-  one owner for each question.
-- **Solution:** One principles file, put word for word into the generator and
-  each judge; a sixth judge for free surfaces; soundness confirms a skippable
-  clue with the game's judge; authored cases carry events, decisive facts,
-  views and about. Small case repairs kept every band.
-- **Result:** At three samples, 51 of 54 entries caught every time, three
-  made known misses; greenhouse and dragon-crown clean on all six judges.
-  Still open, as the operator ruled: midnight-train, the rosette and the
-  stopped clock fail clean controls on older weaknesses, for regeneration.
+- **Problem:** Each prompt held its own idea of a good case, and nothing judged
+  free text: "its heavy clay pots crashed down onto Bertha".
+- **Detected:** The operator's story-principles issue, ruling one owner per question.
+- **Solution:** One principles file in every prompt; a free-surface judge; skippable
+  clues confirmed by the game's judge; cases carry events, decisive facts, views.
+- **Result:** 51 of 54 entries caught in all three samples. Dragon-crown now bands
+  easy; other bands held. Still open: three older cases fail clean controls.
 
 ### No turn budget, and the case format stated once
 

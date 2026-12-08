@@ -22,8 +22,8 @@ stream to `$EVAL_STREAM_FILE`. Turn judge schemas arrive in `$EVAL_JSON_SCHEMA_F
 
 ### Codex
 
-Use `evaluation/config.codex.json` for generation, investigators, replay narration
-and judges. Self-play selects its server narrator via `--ai-profile`.
+`evaluation/config.codex.json` pins model and effort by binding. Self-play
+selects its server narrator with `--ai-profile`.
 
 ```bash
 ./dev eval judge turn <case> --config evaluation/config.codex.json --narrator narrator-codex --judges gm_clue_discipline

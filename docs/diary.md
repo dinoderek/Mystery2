@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 8 Dec | [Codex models by eval role](#codex-models-by-eval-role) | evals |
 | 8 Dec | [Shared story principles, checked on main](#shared-story-principles-checked-on-main) | blueprints, judges, narrator, evals |
 | 8 Dec | [People beyond their clues](#people-beyond-their-clues) | narrator, judges, evals |
 | 8 Dec | [Eight steps from the brief to a case](#eight-steps-from-the-brief-to-a-case) | blueprints, evals |
@@ -63,6 +64,19 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 6-8 Dec
+
+### Codex models by eval role
+
+*evals*
+
+- **Problem** The case generator used the same model as the self-play
+  investigator even though it had to write and validate a whole case.
+- **Detected** Comparing the Claude and Codex settings showed Luna in all
+  six Codex bindings.
+- **Solution** Pin Sol high for generation, blueprint and game judging,
+  Sol medium for turn judging and replay narration, and Terra low for investigation.
+- **Result** Stub calls verified the model and effort flags. Live calibration
+  against the break libraries remains open.
 
 ### Shared story principles, checked on main
 

@@ -86,6 +86,14 @@ it("runs both Codex binding contracts through the evaluation runner and reports 
     expect(narration.ok && narration.value).toBe("You step into the kitchen.");
 
     const judge = resolveBinding(config, "blueprint-judge", { root });
+    const unpinned = await runModel({
+      ...common,
+      binding: { ...judge, args: judge.args.slice(0, 2) },
+      step: "default-effort",
+      userMessage: '{"findings":[]}',
+    });
+    expect(unpinned.ok && unpinned.value).toBe('{"findings":[]}');
+
     const failure = await runModel({
       ...common,
       binding: { ...judge, retries: 0 },

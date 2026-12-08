@@ -8,6 +8,8 @@ import type { ResolvedBinding } from "../../../evaluation/core/config.ts";
 import type { ModelCall } from "../../../evaluation/core/result.ts";
 import { runMultiAgentGeneration } from "../../../evaluation/generate/multi-agent.ts";
 import type { ClueGraphBrief } from "../../../packages/blueprint-generator/src/clue-graph-brief.ts";
+import { principleText } from "../../../packages/shared/src/story-principles.ts";
+import { buildStoryAgentInput } from "../../../packages/blueprint-generator/src/multi-agent-prompts.ts";
 import {
   HiddenTruthSeedSchema,
   hiddenTruthIssues,
@@ -28,6 +30,7 @@ const truth = projectHiddenTruth(caseFixture);
 const brief: ClueGraphBrief = {
   brief: "Find the missing cake at a village fete.",
   size: "small",
+  difficulty: "easy",
 };
 const characterPlan = {
   characters: Object.keys(truth.characters).map((id) => ({
@@ -255,6 +258,16 @@ describe("shared hidden truth", () => {
 });
 
 describe("cooperating story writers", () => {
+  it("takes deed, motive, innocent secrets and causal traces from the shared truth principle", async () => {
+    for (const sequential of [false, true]) {
+      const input = await buildStoryAgentInput("truth-architect", brief, {}, sequential);
+      expect(input.systemPrompt).toContain(principleText("truth"));
+      expect(input.systemPrompt).toContain("Use timeline ids, deed markers and concealed markers");
+      expect(input.systemPrompt).not.toMatch(/concrete harmless deed|sympathetic but consequential motive|enough innocent secrets|culprit's actions, obstacles and causal traces/);
+      expect(JSON.parse(input.userMessage).story_brief.difficulty).toBe(brief.difficulty);
+    }
+  });
+
   it("makes separate calls with explicit handoffs and an independent editor", async () => {
     const result = await generate();
     expect(Object.keys(result.artifacts).sort()).toEqual([

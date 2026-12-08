@@ -5,6 +5,9 @@ run gets a fresh one under
 `~/mysteryevals/<run-date>/<run-stamp>/generator-<brief>/`, never overwriting
 an earlier run.
 
+Briefs require story, size and difficulty; the validator checks metadata and
+the case's measured band.
+
 ## Layout
 
 ```

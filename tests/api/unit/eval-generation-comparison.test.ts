@@ -15,7 +15,7 @@ import { writeGenerationComparison } from "../../../evaluation/generate/comparis
 import type { ComparisonArmInput } from "../../../evaluation/generate/comparison.ts";
 import { floors, sizedCase } from "./fixtures/clue-graph-sized.ts";
 
-const brief = ClueGraphBriefSchema.parse({ brief: "Something is missing from the village fete.", size: "small" });
+const brief = ClueGraphBriefSchema.parse({ brief: "Something is missing from the village fete.", size: "small", difficulty: "easy" });
 const good = validateClueGraph(sizedCase(floors("small"), "small"));
 const seed = projectHiddenTruth(good);
 const binding = { cmd: "fixture-model", args: ["--json"], extract_path: null, model: "same-model", timeout_ms: 60_000, retries: 1 };

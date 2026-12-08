@@ -1,5 +1,5 @@
 // The generated stories in `blueprints/clue-graph/`: each has the size and
-// reading age of the brief it was written from, passes the validator at that
+// difficulty of the brief it was written from, passes the validator at that
 // size, and is won on the mock
 // narrator through the real turn, by the shortest route to the culprit without
 // the confession and an accusation that cites one of its clues.
@@ -52,11 +52,11 @@ describe.each(STORIES)("the generated story $file", ({ file, brief }) => {
     fs.rmSync(scratch, { recursive: true, force: true });
   });
 
-  it("has its brief's size, and passes the validator at that size", () => {
+  it("has its brief's size and difficulty, and passes the validator at that size", () => {
     const asked = ClueGraphBriefSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, brief), "utf8")));
     // The size's counts, none set apart, as the brief sets it:
     // `validateClueGraph` (in `load`) has already held the case to them.
-    expect(graph.metadata).toMatchObject({ size: asked.size });
+    expect(graph.metadata).toMatchObject({ size: asked.size, difficulty: asked.difficulty });
     expect(asked.sizeOverrides).toBeUndefined();
     expect(graph.metadata.size_overrides).toBeUndefined();
   });

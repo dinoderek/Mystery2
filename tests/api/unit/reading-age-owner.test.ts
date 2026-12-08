@@ -55,7 +55,10 @@ function refusals(parse: () => unknown): string[] {
 
 describe("a case and a brief carry no reading age", () => {
   const cases = jsonIn(CASES, ".json");
-  const briefs = jsonIn(BRIEFS, ".brief.json");
+  const briefs = [
+    ...jsonIn(BRIEFS, ".brief.json"),
+    "evaluation/experiments/luigino-rum-baba/input.brief.json",
+  ];
 
   it("finds the committed cases and briefs to check", () => {
     expect(cases).toContain(`${CASES}/mock-case.json`);

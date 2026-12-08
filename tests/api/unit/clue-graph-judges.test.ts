@@ -143,11 +143,14 @@ describe("each judge's prompt and answer", () => {
 });
 
 describe("the case check and the step-sense judge, with no case age", () => {
-  const brief = { brief: "A missing crown.", size: dragon.metadata.size ?? "small" };
+  const brief = { brief: "A missing crown.", size: dragon.metadata.size ?? "small", difficulty: dragon.metadata.difficulty };
 
-  it("holds a case to its brief's size alone, and passes a case with no age", () => {
+  it("holds a case to its brief's size and difficulty, and passes a case with no age", () => {
     expect(dragon.metadata).not.toHaveProperty("target_age");
     expect(briefIssues(brief, dragon).filter((issue) => issue.startsWith("metadata.target_age"))).toEqual([]);
+    expect(briefIssues({ ...brief, difficulty: "hard" }, dragon)).toContain(
+      'metadata.difficulty: the brief\'s difficulty is "hard", the case has "easy"',
+    );
     expect(briefIssues({ ...brief, targetAge: 8 }, dragon)).toEqual([expect.stringContaining("targetAge")]);
   });
 

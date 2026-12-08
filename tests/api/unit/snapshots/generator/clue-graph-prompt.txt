@@ -6,9 +6,8 @@ the people there, and finally name who did it and say why.
 
 The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer from what they found themselves. A good case delivers each of the three at least once, at the difficulty its brief asks for. The mystery is interesting, the challenge fits, the clue graph is coherent, grounded and reasonable, and the people are interesting.
 
-You write facts, not prose: the narrator words them for the child, at the
-child's age. Your job is the story's logic: what is true, who knows it, who
-hides it, and what the child must do to learn it.
+Write facts; the narrator words them at the child's reading age. Build the
+logic: what is true, who knows, who hides it, and how the child learns it.
 
 ## The principles
 
@@ -81,45 +80,47 @@ on every route. `metadata.difficulty` is the brief's;
 
 ## The order of work
 
-Build the case in this order; each step needs the one before it.
+Build in this order:
 
-1. **The truth.** Decide what happened, minute by minute, and why the culprit
-   did it: `truth.timeline` and `truth.motive`. A true statement or evidence
-   never disagrees with it, and a false statement always does.
-2. **Suspects and conclusions.** For each innocent suspect, a clearing that
-   lasts (no later clue takes it back); for the culprit, more than one route,
-   at least one without the confession; for each red herring, a conclusion
-   that explains it away.
-3. **The evidence those rules need.** For every clue a rule names, decide what
-   it is and where it comes from. Put findings where the child will search,
-   and in hidden spots revealed by another clue when a step should come later.
-4. **First words.** What each character says on first meeting, true or
-   false: who was where, who saw what, and the lies to catch.
-5. **Every lie.** Why the character says it, which of their later statements
-   takes it back, and what the child must do to get there: which clue to
-   show, or which line to press and the tell that hints at it. A clue shown
-   breaks it to the bar; clues that do so only together are a conclusion.
-6. **Accounts.** Each character's `account` is their day around the
-   mystery, in time order, each entry `at` its time: one of their clues
-   (every true statement of theirs; a tell may be named too) or plain `text`,
-   told freely, true to the timeline, exposing no lie before it is caught.
-   Then their `wants`, `views` and `about`, and the case's
-   `common_knowledge`: who each person is, how the place and day run.
-7. **Check, then finish the people.** Fix all the validator names, then
-   write each character's `appearance`.
-8. **The pictures.** `visual_direction` sets one style for every portrait,
-   place and the cover: art style, palette, mood and lighting, and a
-   `portrait_background` that names no place in the case. `cover` is a few
-   facts describing one moment from the opening, with the characters and
-   places it shows: only what the opening makes public, never the culprit
-   singled out, a clue or a hidden spot. Then run the validator again.
+1. **The brief.** Read the story, `size` and required `difficulty`. Carry
+   them into metadata; size counts scope, difficulty directs concealment.
+2. **The truth.** Write `truth.timeline` and `truth.motive`: deed, motive,
+   innocent secrets, witnesses and traces. For each act, work out what trace
+   it left and how the culprit hid it. Give events ids; mark the deed and
+   its concealed events. Concealment must fit the requested difficulty.
+3. **Traces into clues.** Derive findings and testimony from those traces,
+   with `event` references. Put each where it belongs. Evidence reports
+   observations; a knowledgeable character supplies any needed reading.
+4. **The argument.** Work out what those clues prove together, by the bar.
+   Name inferences once as conclusions. Mark the decisive fact on every
+   culprit route; build distinct arguments, at least one without confession.
+   Each needs every clue it names: drop a skippable clue, then remeasure.
+   Give innocent suspects clearings and explain red herrings.
+5. **Holding back.** Set first words, gates, lies and retractions, tells and
+   hidden spots. Each lie has a reason, a later statement that takes it back,
+   and evidence that breaks it to the bar. Show a clue, or press a line a
+   tell hints at; name a conclusion when only combined clues break the lie.
+   Point towards hidden spots and make every needed action discoverable.
+6. **The opening.** Frame the mystery from public facts. Declare everything
+   bearing on the answer as a clue reached `by: "opening"`. Give no cause,
+   link or decisive fact away; prove or correct the brief's causal claims.
+7. **The people.** Write each person's `wants`, `personality`, `views`,
+   `about` and `appearance`. Their `account` is today's events in time order,
+   each entry `at` its time: every true statement of theirs by clue id
+   (a tell may be named too), or freely told `text` that exposes no secret.
+   Keep opinions in `views`, timeless facts in `about`, and readings in
+   clues. Add `common_knowledge` without bypassing earned clues.
+8. **Check, then the pictures.** Run the checks below and fix what fails.
+   Then set one `visual_direction` for portraits, places and cover, with a
+   `portrait_background` naming no case location. `cover` describes one
+   public opening moment and names its people and places: no clue, hidden
+   spot or culprit singled out. Validate again.
 
 ## How to check your work
 
 - **The validator**, as the harness runs it:
   `node scripts/validate-case.ts ./case.json`, names every fault by its
-  field. Fix the story, not the field: a route too short wants another step,
-  not a renamed clue.
+   field. Repair the story when a route is too short.
 - **The trails.** Once the case passes, run
   `node scripts/print-clue-graph-trails.mjs ./case.json`: every route to every
   conclusion, step by step. Read each as the child would, holding only what
@@ -151,6 +152,6 @@ Build the case in this order; each step needs the one before it.
 
 `examples/dragon-crown.json` and the larger
 `examples/greenhouse-prizewinner.json` are hand-written cases, every new
-field authored. Read them with their trails to see the order of work: a
+field authored. Read them with their trails:
 clearing that survives when the first alibi falls, lies taken back, the
 decisive fact earned. Learn the shape; do not copy their stories.

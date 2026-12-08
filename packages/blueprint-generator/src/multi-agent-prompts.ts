@@ -1,6 +1,7 @@
 import { zodToJsonSchema } from "zod-to-json-schema";
 
 import { CLUE_GRAPH_FORMAT } from "../../shared/src/clue-graph-schema.ts";
+import { principleText } from "../../shared/src/story-principles.ts";
 import { sizeBounds } from "../../shared/src/clue-graph-sizes.ts";
 import type { ClueGraphBrief } from "./clue-graph-brief.ts";
 import { CORE_TRUTH_INSTRUCTIONS, HIDDEN_TRUTH_INSTRUCTIONS } from "./hidden-truth.ts";
@@ -17,7 +18,8 @@ Read the supplied case-format docs and schema where available. Your output must 
 
 const ROLE_INSTRUCTIONS: Record<StoryAgentRole, string> = {
   "truth-architect": `Establish the hidden truth before anyone designs its delivery. Return ONLY truth (timeline and motive), characters keyed by stable ID (name and culprit/suspect/witness role), and locations keyed by stable ID (name).
-Give exactly one culprit, a coherent chronological account of everyone's relevant actions and observations, a concrete harmless deed, a sympathetic but consequential motive, and enough innocent secrets to support misdirection. Match size_requirements: suspects counts innocent suspects, with the culprit additional; witnesses and locations have their own counts. Fix names, places, times and the object's journey. Include no clues, gates, conclusions, narrator prose or investigative route. This artifact becomes immutable input to every later writer.`,
+${principleText("truth")}
+Give exactly one culprit. Use timeline ids, deed markers and concealed markers as the case schema specifies. Match size_requirements: suspects counts innocent suspects, with the culprit additional; witnesses and locations have their own counts. Fix names, places, times and the object's journey. Include no clues, gates, conclusions, narrator prose or investigative route. This artifact becomes immutable input to every later writer.`,
   "character-dramaturg": `Develop the existing cast's motivations and behavior around the fixed events. For each locked character, use its exact id; describe personality, want, fear, truthful_account, secret_or_misunderstanding, and lie_and_retraction. Use notes for cross-character tensions or potential conflicts.
 Make each innocent person's suspicious behavior understandable and independently clearable. Establish what each person personally saw, did and could know. Specify which sensitive facts must become gated clues rather than freely told account text; a tell should make the relevant line of questioning discoverable. Every lie needs a believable reason and an evidence-led way to retract it. Do not change fixed events, identities or roles. Do not manufacture decisive facts outside the timeline. You design possibilities; the human chooses whom to question.`,
   "route-designer": `Design several genuinely different ways for a HUMAN player to establish the fixed culprit. Return routes (id, approach, steps with action/discovery/inference, independent_of_confession), innocent_clearings, red_herrings and risks.
@@ -32,10 +34,10 @@ Return a complete ${CLUE_GRAPH_FORMAT} case, not a patch or review. Keep the exa
 };
 
 const SEQUENTIAL_GUIDANCE: Record<StoryAgentRole, string> = {
-  "truth-architect": "Develop the mystery and motive first, then the culprit's actions, obstacles and causal traces, then the people around the deed and their observations. Complete all three layers before freezing the truth. Do not design proof routes yet.",
+  "truth-architect": "Complete the truth before freezing it. Do not design proof routes yet.",
   "character-dramaturg": "First derive a trace_ledger from the locked timeline: for each observation, copy the exact timeline event's fact in event_ref, identify the source, what it proves, what it does not prove, and plausible innocent explanations. Then derive each character's knowledge, lies and retractions from these traces and the timeline. Never add a decisive observation or event not supported by the lock. Return the ledger and character plan together; do not design culprit proof routes.",
   "route-designer": "Use collaboration.characters.trace_ledger and the character knowledge plan as your starting material. Build routes from traces, not desired conclusions. Identify shared mandatory evidence and gate prerequisites, including a shared witness or location. Seek alternatives that survive missing a clue or source and prefer two non-confession routes where the truth permits. Record limitations in risks rather than inventing facts.",
-  "case-assembler": `Preserve the ledger's limits on what each observation proves. Use named ${CLUE_GRAPH_FORMAT} inferences where justified; do not count equivalent rules as independent routes. Follow the sequential plans rather than the generic prompt's instruction to decide conclusions before evidence. Output the case, not the ledger itself.`,
+  "case-assembler": `Preserve the ledger's limits on what each observation proves. Use named ${CLUE_GRAPH_FORMAT} inferences where justified; do not count equivalent rules as independent routes. Follow the sequential plans, deriving proof routes from traces. Output the case, not the ledger itself.`,
   "story-editor": "Check the actual case for indispensable clues, including transitive gate prerequisites and shared sources. Flag avoidable bottlenecks; do not require alternatives that the fixed truth cannot support.",
   "case-revision": "Repair avoidable bottlenecks with existing supported observations, without altering the locked truth or weakening proof requirements.",
 };

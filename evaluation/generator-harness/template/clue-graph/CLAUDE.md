@@ -37,8 +37,8 @@ this workspace, and do not commit or run tests.
 
 - `"format": "clue-graph/5"`, where a list of ids means any of them.
   `metadata.id` is kebab-case and names this story.
-- `metadata.size` and `metadata.size_overrides` are the brief's `size` and
-  `sizeOverrides`; leave `size_overrides` out when the brief has none. A case
+- `metadata.size`, `metadata.difficulty` and `metadata.size_overrides` are the
+  brief's `size`, `difficulty` and `sizeOverrides`; omit absent overrides. A case
   has no reading age: the reader's age is not yours to set.
 - Every `mustInclude` item appears meaningfully in the case.
 - No image IDs. `visual_direction` and `cover` are optional.

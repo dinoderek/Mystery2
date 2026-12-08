@@ -41,9 +41,11 @@ describe("assembling a prompt", () => {
 });
 
 describe("a brief", () => {
-  it("takes a difficulty, or none, and only a band there is", () => {
+  it("requires a difficulty, and only takes a band there is", () => {
     const brief = { brief: "A missing cake at a village fete.", size: "small" };
-    expect(ClueGraphBriefSchema.safeParse(brief).success).toBe(true);
+    expect(ClueGraphBriefSchema.safeParse(brief).error?.issues).toEqual([
+      expect.objectContaining({ path: ["difficulty"], message: "Required" }),
+    ]);
     for (const difficulty of ["easy", "medium", "hard"]) expect(ClueGraphBriefSchema.parse({ ...brief, difficulty })).toMatchObject({ difficulty });
     expect(ClueGraphBriefSchema.safeParse({ ...brief, difficulty: "fiendish" }).success).toBe(false);
   });
@@ -56,7 +58,7 @@ describe("the shared fragments", () => {
   });
 
   it("reach the generator and every blueprint judge assembled", async () => {
-    const { systemPrompt, userMessageContent } = await buildClueGraphGenerationChatInput({ brief: "A missing cake at a village fete.", size: "small" });
+    const { systemPrompt, userMessageContent } = await buildClueGraphGenerationChatInput({ brief: "A missing cake at a village fete.", size: "small", difficulty: "easy" });
     expect(systemPrompt).toContain(fragment("case-format"));
     expect(systemPrompt).not.toContain("{{");
     expect(JSON.parse(userMessageContent).instructions).toBe(CLUE_GRAPH_GENERATION_INSTRUCTIONS);

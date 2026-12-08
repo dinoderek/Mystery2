@@ -141,6 +141,7 @@ Nothing merged between 29 October and 9 November.
 
 [#490](https://github.com/dinoderek/Mystery2/pull/490),
 [#496](https://github.com/dinoderek/Mystery2/pull/496),
+[#497](https://github.com/dinoderek/Mystery2/pull/497),
 [#495](https://github.com/dinoderek/Mystery2/issues/495)
 
 ## 3-6 Dec

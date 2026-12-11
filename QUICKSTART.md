@@ -68,15 +68,12 @@ your AIs by name:
 ```json
 { "ais": {
     "haiku":  { "backend": "openrouter", "model": "anthropic/claude-haiku-5.5", "key": "<key>" },
-    "claude": { "backend": "claude-cli", "model": "sonnet" },
-    "api":    { "backend": "anthropic", "model": "claude-sonnet-5-5" } },
+    "claude": { "backend": "claude-cli", "model": "sonnet" } },
   "default": "haiku" }
 ```
 
-Add a `"key"`, or leave it out and put `OPENROUTER_API_KEY` in `.env.local`.
-An `anthropic` AI calls Anthropic directly with an API key from the Claude
-Console, its `"key"` or `MYSTERY_ANTHROPIC_KEY` in `.env.local`; it thinks at
-`"effort": "low"` unless its entry says otherwise.
+Add a `"key"`, or put `OPENROUTER_API_KEY` (for an `anthropic` AI, a Console
+key as `MYSTERY_ANTHROPIC_KEY`) in `.env.local`.
 `"default"` narrates wherever nothing is chosen; the example's is `haiku`, Claude
 Haiku over OpenRouter, so a playtest needs only the key.
 

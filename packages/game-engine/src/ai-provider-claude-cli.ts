@@ -335,8 +335,8 @@ function runClaudeCli(run: ClaudeCliRun): Promise<ClaudeCliReply> {
  * would make it bill an API key instead of its own login.
  */
 export function cliEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  const { ANTHROPIC_API_KEY: _key, ANTHROPIC_AUTH_TOKEN: _token, ...rest } = env;
-  return rest;
+  const dropped = new Set(["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"]);
+  return Object.fromEntries(Object.entries(env).filter(([name]) => !dropped.has(name)));
 }
 
 /**

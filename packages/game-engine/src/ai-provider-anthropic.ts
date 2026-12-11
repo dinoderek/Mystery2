@@ -22,7 +22,7 @@ import type {
   AIRequestMetadata,
   AIRoleOutputRequest,
   AIRuntimeProfile,
-} from "./ai-provider.ts";
+} from "./ai-provider-types.ts";
 import { RetriableAIError } from "./errors.ts";
 
 export const ANTHROPIC_DEFAULT_URL = "https://api.anthropic.com";

@@ -43,6 +43,7 @@ beforeEach(async () => {
 
 afterEach(async () => {
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
   await new Promise<void>((resolve) => server.close(() => resolve()));
 });
 
@@ -191,7 +192,6 @@ describe("anthropic provider", () => {
 
     expect(await provider().generateNarration("Hi")).toBe("Still here.");
     expect(received[0].headers.authorization).toBe("Bearer sk-ant-test");
-    vi.unstubAllEnvs();
   });
 
   it("requires a key", () => {

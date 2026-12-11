@@ -40,8 +40,9 @@ const MAX_TOKENS = 16_000;
 
 /**
  * US dollars per million tokens (input, output, cache read) for the models the
- * game is likely to name; a model not listed reports no cost. Only models that
- * take an effort are listed. Cache writes cost 1.25x input; the game sets no
+ * game is likely to name, at the base tier (Haiku 5.5 costs more above 100K
+ * input tokens, far beyond a narrator prompt); a model not listed reports no
+ * cost. Only models that take an effort are listed. Cache writes cost 1.25x input; the game sets no
  * cache breakpoints, so cache tokens are rare.
  */
 const PRICES: Record<string, readonly [number, number, number]> = {

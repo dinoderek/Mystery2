@@ -51,6 +51,6 @@ export interface AIProvider {
     metadata?: AIRequestMetadata,
   ): Promise<string>;
   generateRoleOutput<T>(request: AIRoleOutputRequest<T>): Promise<T>;
-  /** Usage of the most recent call; the claude CLI and OpenRouter report it, the mock does not. */
+  /** Usage of the most recent call; the claude CLI, Anthropic and OpenRouter report it, the mock does not. */
   readonly lastUsage?: AICallUsage | null;
 }

@@ -205,7 +205,7 @@ describe("anthropic usage", () => {
     expect(summarizeUsage({ model: "claude-haiku-5-5", usage } as never)).toEqual({
       input_tokens: 11_100,
       output_tokens: 10,
-      cost_usd: ((100 + 1000 * 1.25 + 10_000 * 0.1) * 0.1 + 10 * 0.5) / 1_000_000,
+      cost_usd: ((100 + 1000 * 1.25) * 0.1 + 10_000 * 0.01 + 10 * 0.5) / 1_000_000,
     });
     expect(summarizeUsage({ model: "claude-unknown", usage } as never).cost_usd).toBeNull();
   });

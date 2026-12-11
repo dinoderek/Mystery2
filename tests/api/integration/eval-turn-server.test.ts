@@ -28,6 +28,7 @@ const EXPECT_CASES = "evaluation/runtime/cases/clue-graph/mock-case/expect.ts";
 /** What the suite's own runner points its server at, so this one cannot reach a real model either. */
 const MOCK_ONLY_ENV = {
   OPENROUTER_URL: "http://127.0.0.1:9/unreachable",
+  MYSTERY_ANTHROPIC_URL: "http://127.0.0.1:9",
   CLAUDE_CLI_PATH: "/nonexistent/claude-cli-disabled-in-mock-tests",
   AI_CALL_LOG: "",
 };

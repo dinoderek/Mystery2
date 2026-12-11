@@ -102,7 +102,8 @@ export default defineConfig({
       // milliseconds instead of calling openrouter.ai with a throwaway key.
       // `scripts/run-mock-tests.mjs` has the full reasoning.
       OPENROUTER_URL: 'http://127.0.0.1:9/unreachable',
-      // The same for the claude-cli provider.
+      // The same for the anthropic and claude-cli providers.
+      MYSTERY_ANTHROPIC_URL: 'http://127.0.0.1:9',
       CLAUDE_CLI_PATH: '/nonexistent/claude-cli-disabled-in-mock-tests',
       // No run override, whatever the shell exported; the config root has no
       // ai.json, so mock is the only AI.

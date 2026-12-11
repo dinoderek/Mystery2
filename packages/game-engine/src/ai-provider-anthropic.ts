@@ -39,18 +39,18 @@ export interface AnthropicRuntimeConfig {
 const MAX_TOKENS = 16_000;
 
 /**
- * US dollars per million tokens, input then output, for the models the game is
- * likely to name. A model not listed reports no cost. Cache writes and reads
- * are priced at 1.25x and 0.1x input; the game sets no cache breakpoints.
+ * US dollars per million tokens (input, output, cache read) for the models the
+ * game is likely to name; a model not listed reports no cost. Only models that
+ * take an effort are listed. Cache writes cost 1.25x input; the game sets no
+ * cache breakpoints, so cache tokens are rare.
  */
-const PRICES: Record<string, readonly [number, number]> = {
-  "claude-haiku-5-5": [0.1, 0.5],
-  "claude-sonnet-5-5": [2, 10],
-  "claude-sonnet-5": [2, 10],
-  "claude-opus-5-5": [4, 20],
-  "claude-opus-5": [5, 25],
-  "claude-fable-5-2": [8, 40],
-  "claude-haiku-4-5": [1, 5],
+const PRICES: Record<string, readonly [number, number, number]> = {
+  "claude-haiku-5-5": [0.1, 0.5, 0.01],
+  "claude-sonnet-5-5": [2, 10, 0.1],
+  "claude-sonnet-5": [2, 10, 0.2],
+  "claude-opus-5-5": [4, 20, 0.2],
+  "claude-opus-5": [5, 25, 0.5],
+  "claude-fable-5-2": [8, 40, 0.2],
 };
 
 interface Call {
@@ -241,7 +241,7 @@ export function summarizeUsage(message: Pick<Anthropic.Message, "model" | "usage
   const output = usage.output_tokens ?? 0;
   const price = PRICES[message.model];
   const cost = price
-    ? ((plain + written * 1.25 + read * 0.1) * price[0] + output * price[1]) / 1_000_000
+    ? ((plain + written * 1.25) * price[0] + read * price[2] + output * price[1]) / 1_000_000
     : null;
   return { input_tokens: plain + written + read, output_tokens: output, cost_usd: cost };
 }

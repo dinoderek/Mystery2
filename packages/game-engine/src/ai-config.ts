@@ -4,7 +4,8 @@
 // `ai.json` in the config root lists them by name:
 //
 //   { "ais": { "free": { "backend": "openrouter", "model": "<id>", "key": "..." },
-//              "claude": { "backend": "claude-cli", "model": "sonnet" } },
+//              "claude": { "backend": "claude-cli", "model": "sonnet" },
+//              "api": { "backend": "anthropic", "model": "claude-sonnet-5-5" } },
 //     "default": "free" }
 //
 // `mock` is built in and needs no entry. The file is read once, when the server
@@ -46,14 +47,29 @@ const RESERVED_NAMES: readonly string[] = [MOCK_AI_PROFILE_ID, DEFAULT_AI_PROFIL
 /** Names are typed on a command line and sent in requests, so they stay plain. */
 const AI_NAME = /^[A-Za-z0-9._-]+$/;
 
+/** How hard an `anthropic` AI thinks; low keeps turns quick. */
+export const AI_EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
+export type AIEffort = (typeof AI_EFFORTS)[number];
+
 const AIEntrySchema = z
   .object({
-    backend: z.enum(["openrouter", "claude-cli"]),
+    backend: z.enum(["openrouter", "claude-cli", "anthropic"]),
     model: z.string().trim().min(1),
-    /** An OpenRouter key, in clear. Without one, the environment's is used. */
+    /** An OpenRouter or Anthropic key, in clear. Without one, the environment's is used. */
     key: z.string().trim().min(1).optional(),
+    /** An `anthropic` AI's effort; `low` when absent. */
+    effort: z.enum(AI_EFFORTS).optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((entry, ctx) => {
+    if (entry.backend !== "anthropic" && entry.effort !== undefined) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["effort"],
+        message: "is only read by the anthropic backend",
+      });
+    }
+  });
 
 export const AIConfigSchema = z
   .object({
@@ -162,7 +178,7 @@ export function readAIConfig(file: string): AIConfig {
   return parseAIConfig(value, file);
 }
 
-/** Where an OpenRouter entry without a key of its own finds one. */
+/** Where an entry without a key of its own finds one. */
 export interface AIKeySources {
   /** The process environment. */
   env: EnvRecord;
@@ -170,23 +186,52 @@ export interface AIKeySources {
   baseEnv: EnvRecord;
 }
 
-export type AIKeySource = "ai.json" | "OPENROUTER_API_KEY" | ".env.local";
+/**
+ * The variable each keyed backend reads. The Anthropic one is the game's own,
+ * not `ANTHROPIC_API_KEY`: that name would also reach the claude CLI, which
+ * would then bill the API instead of its login.
+ */
+export const KEY_ENV = {
+  openrouter: "OPENROUTER_API_KEY",
+  anthropic: "MYSTERY_ANTHROPIC_KEY",
+} as const;
 
-/** The key an OpenRouter entry would use, and where it comes from, or null. */
-export function findOpenRouterKey(
-  entry: AIEntry,
+export type KeyedBackend = keyof typeof KEY_ENV;
+export type AIKeySource = "ai.json" | (typeof KEY_ENV)[KeyedBackend] | ".env.local";
+
+/** Where a keyed backend looks, for messages that name the places. */
+export function keyPlaces(backend: KeyedBackend): string {
+  return `ai.json, ${KEY_ENV[backend]} or .env.local`;
+}
+
+/**
+ * The key a keyed entry would use, and where it comes from, or null: the
+ * entry's own, then the backend's variable in the environment, then in
+ * `.env.local`.
+ */
+export function findKey(
+  entry: Pick<AIEntry, "key"> & { backend: KeyedBackend },
   sources: AIKeySources,
 ): { key: string; source: AIKeySource } | null {
   if (entry.key) return { key: entry.key, source: "ai.json" };
-  const fromEnv = sources.env.OPENROUTER_API_KEY?.trim();
-  if (fromEnv) return { key: fromEnv, source: "OPENROUTER_API_KEY" };
-  const fromFile = sources.baseEnv.OPENROUTER_API_KEY?.trim();
+  const variable = KEY_ENV[entry.backend];
+  const fromEnv = sources.env[variable]?.trim();
+  if (fromEnv) return { key: fromEnv, source: variable };
+  const fromFile = sources.baseEnv[variable]?.trim();
   if (fromFile) return { key: fromFile, source: ".env.local" };
   return null;
 }
 
+/** The error for a keyed entry with no key anywhere, naming where to put one. */
+export function missingKeyMessage(name: string, backend: KeyedBackend, file = "ai.json"): string {
+  return (
+    `AI "${name}" uses ${backend} but has no key: give its entry in ${file} a "key", ` +
+    `or set ${KEY_ENV[backend]} in the environment or in .env.local.`
+  );
+}
+
 function mockProfile(id: string): EngineAIProfile {
-  return { id, provider: "mock", model: MOCK_MODEL, openrouter_api_key: null };
+  return { id, provider: "mock", model: MOCK_MODEL, api_key: null };
 }
 
 /**
@@ -209,7 +254,7 @@ export function availableAINames(config: AIConfig): string[] {
  * name that is neither, which `game-start` answers with `400 Invalid
  * ai_profile`. `default` is not a name here; `resolveAIProfile` handles it.
  *
- * @throws AIConfigError for an OpenRouter entry with no key anywhere
+ * @throws AIConfigError for a keyed entry with no key anywhere
  */
 export function resolveNamedAI(
   name: string,
@@ -222,17 +267,16 @@ export function resolveNamedAI(
   const entry = config.ais[name];
   // The claude CLI brings the machine's own Claude Code login.
   if (entry.backend === "claude-cli") {
-    return { id: name, provider: "claude-cli", model: entry.model, openrouter_api_key: null };
+    return { id: name, provider: "claude-cli", model: entry.model, api_key: null };
   }
 
-  const found = findOpenRouterKey(entry, sources);
-  if (!found) {
-    throw new AIConfigError(
-      `AI "${name}" uses openrouter but has no key: give its entry in ai.json a "key", ` +
-        "or set OPENROUTER_API_KEY in the environment or in .env.local.",
-    );
+  const backend = entry.backend;
+  const found = findKey({ ...entry, backend }, sources);
+  if (!found) throw new AIConfigError(missingKeyMessage(name, backend));
+  if (backend === "anthropic") {
+    return { id: name, provider: "anthropic", model: entry.model, api_key: found.key, effort: entry.effort ?? "low" };
   }
-  return { id: name, provider: "openrouter", model: entry.model, openrouter_api_key: found.key };
+  return { id: name, provider: "openrouter", model: entry.model, api_key: found.key };
 }
 
 /** The AI a run was started with, which `default` resolves to while it is set. */

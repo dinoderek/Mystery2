@@ -641,6 +641,18 @@ describe("./dev doctor's AIs", () => {
     expect(fromEnv).toContain("key from OPENROUTER_API_KEY");
   });
 
+  it("checks an anthropic AI's own key, never the claude CLI's", () => {
+    const ais = { api: { backend: "anthropic", model: "claude-sonnet-5-5" } };
+    const missing = describeAIs({ root: clone, env: { ...aiRoot(ais, undefined, "api"), ANTHROPIC_API_KEY: "sk-ant-cli" } });
+    expect(missing.ok).toBe(false);
+    expect(missing.lines).toContain('warn AI "api": anthropic claude-sonnet-5-5, no key in ai.json, MYSTERY_ANTHROPIC_KEY or .env.local');
+    expect(missing.lines).toContain('FAIL default "api" cannot narrate: no key in ai.json, MYSTERY_ANTHROPIC_KEY or .env.local');
+    const found = describeAIs({ root: clone, env: aiRoot(ais, "MYSTERY_ANTHROPIC_KEY=sk-ant-local\n", "api") });
+    expect(found.ok).toBe(true);
+    expect(found.lines).toContain('ok   AI "api": anthropic claude-sonnet-5-5, key from .env.local');
+    expect(found.lines.join("\n")).not.toContain("sk-ant-local");
+  });
+
   it("says a database with nothing chosen narrates with mock when there is no default", () => {
     const text = describeAIs({ root: clone, env: aiRoot(AIS), claudeRuns: claudeRuns(true) }).lines.join("\n");
     expect(text).toContain("ok   no default in ai.json: a database with nothing chosen narrates with mock");

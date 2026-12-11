@@ -37,13 +37,15 @@ if (suite !== "integration" && suite !== "e2e") {
  * Live-AI runs use `run-live-ai.mjs`, which passes its own env and is not
  * affected.
  *
- * `CLAUDE_CLI_PATH` does the same for the claude-cli provider, should a claude
+ * `MYSTERY_ANTHROPIC_URL` does the same for the anthropic provider, and
+ * `CLAUDE_CLI_PATH` for the claude-cli provider, should a claude
  * entry ever reach a suite's server. `AI_PROFILE` is cleared, here and in
  * `startTestServer`, so a run override exported in the shell never does.
  */
 const MOCK_ONLY_ENV = {
   AI_PROFILE: "",
   OPENROUTER_URL: "http://127.0.0.1:9/unreachable",
+  MYSTERY_ANTHROPIC_URL: "http://127.0.0.1:9",
   CLAUDE_CLI_PATH: "/nonexistent/claude-cli-disabled-in-mock-tests",
   // Nor append the suite's calls to a developer's exported call log.
   AI_CALL_LOG: "",

@@ -6,8 +6,9 @@
  * starts its server on a temporary root, so it writes that root's `ai.json`
  * with exactly the AIs it was asked for and names one on each request. The AIs
  * are read from the config root the harness is pointed at (`MYSTERY_CONFIG_ROOT`,
- * else the repo), with the key an entry lacks taken from `OPENROUTER_API_KEY`
- * or that root's `.env.local`, as the server itself would. Nothing else in
+ * else the repo), with the key an entry lacks taken from its backend's variable
+ * (`OPENROUTER_API_KEY`, `MYSTERY_ANTHROPIC_KEY`) or that root's `.env.local`,
+ * as the server itself would. Nothing else in
  * the environment names a model.
  *
  * The temporary root, and the key in clear inside it, go when the server stops.
@@ -22,8 +23,9 @@ import {
   AIConfigError,
   RUN_OVERRIDE_ENV,
   availableAINames,
-  findOpenRouterKey,
+  findKey,
   loadAIConfig,
+  missingKeyMessage,
   parseAIConfig,
 } from "../../packages/game-engine/src/ai-config.ts";
 import { getAIConfigPath } from "../local-config.mjs";
@@ -33,12 +35,12 @@ const BUILT_IN = new Set(["mock", "default"]);
 
 /**
  * The entries of the named AIs, as a configuration a server can start on, each
- * OpenRouter entry carrying the key it will use.
+ * keyed entry carrying the key it will use.
  *
  * `mock` and `default` need no entry and are skipped.
  *
  * @param {{ repoRoot: string, env: Record<string, string | undefined>, names: string[] }} options
- * @returns {{ ais: Record<string, { backend: string, model: string, key?: string }> }}
+ * @returns {{ ais: Record<string, { backend: string, model: string, key?: string, effort?: string }> }}
  * @throws AIConfigError naming the AI that is missing from `ai.json` or has no key
  */
 export function pickAIs({ repoRoot, env, names }) {
@@ -60,14 +62,9 @@ export function pickAIs({ repoRoot, env, names }) {
       ais[name] = { backend: entry.backend, model: entry.model };
       continue;
     }
-    const found = findOpenRouterKey(entry, sources);
-    if (!found) {
-      throw new AIConfigError(
-        `AI "${name}" uses openrouter but has no key: give its entry in ${file} a "key", ` +
-          "or set OPENROUTER_API_KEY in the environment or in .env.local.",
-      );
-    }
-    ais[name] = { backend: entry.backend, model: entry.model, key: found.key };
+    const found = findKey(entry, sources);
+    if (!found) throw new AIConfigError(missingKeyMessage(name, entry.backend, file));
+    ais[name] = { ...entry, key: found.key };
   }
   return { ais };
 }

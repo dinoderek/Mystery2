@@ -79,6 +79,14 @@ describe("pickAIs", () => {
     expect(ask).toThrow(/AI "luna" is not in .*ai\.json. Name one of: mock, free, paid, claude/);
   });
 
+  it("carries an anthropic entry's effort and the key it will use", () => {
+    writeAIs({ api: { backend: "anthropic", model: "claude-sonnet-5-5", effort: "high" } });
+    expect(pickAIs({ repoRoot: root, env: { ...env(), MYSTERY_ANTHROPIC_KEY: "sk-ant-env" }, names: ["api"] })).toEqual({
+      ais: { api: { backend: "anthropic", model: "claude-sonnet-5-5", effort: "high", key: "sk-ant-env" } },
+    });
+    expect(() => pickAIs({ repoRoot: root, env: env(), names: ["api"] })).toThrow(/AI "api" uses anthropic but has no key/);
+  });
+
   it("names an OpenRouter AI with no key anywhere", () => {
     writeAIs(FILE);
     expect(() => pickAIs({ repoRoot: root, env: env(), names: ["paid"] })).toThrow(/AI "paid" uses openrouter but has no key/);

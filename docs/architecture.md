@@ -14,7 +14,7 @@ The game runs as **one Node process** on the player's machine or a
   (`docs/local-infrastructure.md`). Tests never touch any of them.
 - **Content**: blueprints, scene recipes and images, read off disk.
 - **Identity**: local profiles, a name and an id. No passwords.
-- **Model provider**: OpenRouter, or the local `claude` CLI, called from the
+- **Model provider**: OpenRouter, Anthropic's API, or the local `claude` CLI, called from the
   server. A key never reaches the browser (`docs/ai-configuration.md`).
 
 Goals: **one command** (`npm run dev` starts everything; nothing else is

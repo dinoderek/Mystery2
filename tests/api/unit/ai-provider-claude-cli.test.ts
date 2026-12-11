@@ -19,6 +19,7 @@ import {
   type AIProvider,
   createAIProviderFromProfile,
 } from "../../../packages/game-engine/src/ai-provider.ts";
+import { cliEnv } from "../../../packages/game-engine/src/ai-provider-claude-cli.ts";
 import { RetriableAIError } from "../../../packages/game-engine/src/errors.ts";
 
 const FAKE_CLAUDE = fileURLToPath(new URL("./fixtures/fake-claude-cli.mjs", import.meta.url));
@@ -273,5 +274,14 @@ describe("claude-cli provider failures", () => {
       provider({ CLAUDE_CLI_PATH: path.join(scratch, "no-such-claude") })
         .generateNarration("Hi"),
     ).rejects.toThrow("Could not run the claude CLI");
+  });
+});
+
+describe("the CLI's environment", () => {
+  it("drops the API credentials, so the CLI narrates on its own login", () => {
+    expect(cliEnv({ PATH: "/bin", ANTHROPIC_API_KEY: "sk-ant", ANTHROPIC_AUTH_TOKEN: "tok", MYSTERY_ANTHROPIC_KEY: "sk-game" })).toEqual({
+      PATH: "/bin",
+      MYSTERY_ANTHROPIC_KEY: "sk-game",
+    });
   });
 });

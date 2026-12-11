@@ -63,7 +63,7 @@ describe("ai-provider runtime configuration", () => {
         provider: "openrouter",
         model: "test/openrouter-model",
       })
-    ).toThrow("openrouter_api_key");
+    ).toThrow("api_key");
   });
 });
 
@@ -93,7 +93,7 @@ describe("ai-provider openrouter retry behavior", () => {
     const provider = createAIProviderFromProfile(
       { provider: "openrouter", model: "test/openrouter-model" },
       {
-        openrouterApiKey: "test-key",
+        apiKey: "test-key",
         env: {
           AI_OPENROUTER_MAX_ATTEMPTS: "3",
           AI_OPENROUTER_BASE_BACKOFF_MS: "1",
@@ -122,7 +122,7 @@ describe("ai-provider openrouter retry behavior", () => {
     const provider = createAIProviderFromProfile(
       { provider: "openrouter", model: "test/openrouter-model" },
       {
-        openrouterApiKey: "test-key",
+        apiKey: "test-key",
         env: {
           AI_OPENROUTER_MAX_ATTEMPTS: "1",
           AI_OPENROUTER_TIMEOUT_MS: "1000",
@@ -166,7 +166,7 @@ describe("ai-provider resolved model", () => {
 
     const provider = createAIProviderFromProfile(
       { provider: "openrouter", model: "anthropic/claude-requested" },
-      { openrouterApiKey: "test-key", env: { AI_OPENROUTER_MAX_ATTEMPTS: "1" } },
+      { apiKey: "test-key", env: { AI_OPENROUTER_MAX_ATTEMPTS: "1" } },
     );
 
     // Before any call, falls back to the configured model.
@@ -189,7 +189,7 @@ describe("ai-provider resolved model", () => {
 
     const provider = createAIProviderFromProfile(
       { provider: "openrouter", model: "anthropic/claude-requested" },
-      { openrouterApiKey: "test-key", env: { AI_OPENROUTER_MAX_ATTEMPTS: "1" } },
+      { apiKey: "test-key", env: { AI_OPENROUTER_MAX_ATTEMPTS: "1" } },
     );
 
     await provider.generateNarration("Hello narrator");
@@ -364,7 +364,7 @@ describe("ai-provider openrouter usage", () => {
     });
   const provider = (env: Record<string, string> = {}) =>
     createAIProviderFromProfile(profile, {
-      openrouterApiKey: "test-key",
+      apiKey: "test-key",
       env: { AI_OPENROUTER_MAX_ATTEMPTS: "2", AI_OPENROUTER_BASE_BACKOFF_MS: "1", ...env },
     });
 

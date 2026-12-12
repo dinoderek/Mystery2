@@ -10,6 +10,7 @@ import os from "node:os";
 import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { DEFAULT_PROFILE_DISPLAY } from "@my2/shared";
 
 import {
   DatabaseTooOldError,
@@ -89,7 +90,7 @@ describe("local database client", () => {
   });
 
   it("creates a fresh database at the current version, holding the AI choice as one value", () => {
-    expect(SCHEMA_VERSION).toBe(9);
+    expect(SCHEMA_VERSION).toBe(10);
     expect(db.prepare("pragma user_version").get()).toEqual({ user_version: SCHEMA_VERSION });
     expect(
       db.prepare("pragma table_info(app_settings)").all().map((column) => column.name),
@@ -111,12 +112,12 @@ describe("local database client", () => {
     expect(createPlayerStore(db).list().map((p) => p.name)).toEqual(["Ada"]);
   });
 
-  it("keeps no MSF snapshot and no time left on a session, and two migrations to run", () => {
+  it("keeps the action count on a session and the migration chain from version 7", () => {
     const columns = db.prepare("pragma table_info(game_sessions)").all().map((column) => column.name);
     expect(columns).not.toContain("msf_snapshot");
     expect(columns).not.toContain("time_remaining");
     expect(columns).toContain("action_count");
-    expect(MIGRATIONS.map((migration) => migration.to)).toEqual([8, 9]);
+    expect(MIGRATIONS.map((migration) => migration.to)).toEqual([8, 9, 10]);
   });
 
   it("applies the connection pragmas the schema depends on", () => {
@@ -301,12 +302,13 @@ function shapeOf(database: Db): unknown {
 const TIME_LEFT_COLUMN = `
   alter table game_sessions drop column action_count;
   alter table game_sessions add column time_remaining integer not null default 0;`;
+const BEFORE_DISPLAY = "alter table players drop column display_preferences;";
 
 /** A database as version 8 left it: the current one with the time left in place of the action count. */
 function versionEight(dir: string): string {
   const file = path.join(tempDir, dir, "game.db");
   const earlier = openDatabase({ path: file });
-  earlier.exec(`${TIME_LEFT_COLUMN} pragma user_version = 8;`);
+  earlier.exec(`${BEFORE_DISPLAY} ${TIME_LEFT_COLUMN} pragma user_version = 8;`);
   earlier.close();
   return file;
 }
@@ -316,7 +318,7 @@ describe("the step to schema version 8", () => {
   function versionSeven(): string {
     const file = path.join(tempDir, "v7", "game.db");
     const earlier = openDatabase({ path: file });
-    earlier.exec(`alter table game_events drop column request_id; ${TIME_LEFT_COLUMN} pragma user_version = 7;`);
+    earlier.exec(`${BEFORE_DISPLAY} alter table game_events drop column request_id; ${TIME_LEFT_COLUMN} pragma user_version = 7;`);
     earlier.close();
     return file;
   }
@@ -349,6 +351,28 @@ describe("the step to schema version 8", () => {
       upgraded.close();
     }
   });
+});
+
+it("gives an existing profile the default display while preserving its age and saves", async () => {
+  const file = path.join(tempDir, "v9.db");
+  const earlier = openDatabase({ path: file });
+  const player = createPlayerStore(earlier).create("Ada", 9);
+  const sessions = createSessionStore(earlier, player.id);
+  const gameId = await sessions.create(newSession(player.id));
+  const session = await sessions.getById(gameId);
+  earlier.exec(`${BEFORE_DISPLAY} pragma user_version = 9;`);
+  earlier.close();
+
+  const upgraded = openDatabase({ path: file });
+  try {
+    const profile = createProfileStore(upgraded, player.id);
+    expect(shapeOf(upgraded)).toEqual(shapeOf(db));
+    await expect(profile.getReadingAge()).resolves.toBe(9);
+    await expect(profile.getDisplay()).resolves.toEqual(DEFAULT_PROFILE_DISPLAY);
+    await expect(createSessionStore(upgraded, player.id).getById(gameId)).resolves.toEqual(session);
+  } finally {
+    upgraded.close();
+  }
 });
 
 describe("the step to schema version 9", () => {

@@ -1,13 +1,3 @@
-<!--
-	Settings: which AI narrates, chosen among mock and the AIs in ai.json, and,
-	once a profile is chosen, the reading age its games are written at.
-
-	Reachable without a profile — it sits in front of the picker, and a machine
-	whose chosen AI is missing or broken is exactly the one that cannot get past
-	it. It edits nothing in the file and shows no key: adding or changing an AI is
-	editing ai.json and restarting. The reading age belongs to a profile, so it
-	is shown, and its endpoint called, only when one is signed in.
--->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -16,6 +6,7 @@
 	import { playerStore } from '$lib/domain/player-store.svelte';
 	import { profileSettingsStore } from '$lib/domain/profile-settings-store.svelte';
 	import AgePicker from '$lib/components/AgePicker.svelte';
+	import ReadingDisplaySettings from '$lib/components/ReadingDisplaySettings.svelte';
 	import TerminalSpinner from '$lib/components/TerminalSpinner.svelte';
 
 	const settings = $derived(aiSettingsStore.state);
@@ -28,7 +19,9 @@
 	});
 
 	function handleKeydown(event: KeyboardEvent) {
-		if (event.key === 'b' || event.key === 'B') goto('/login');
+		if (event.defaultPrevented || (event.key !== 'b' && event.key !== 'B')) return;
+		if (event.target instanceof HTMLElement && event.target.matches('input, select, textarea')) return;
+		goto('/login');
 	}
 </script>
 
@@ -104,6 +97,9 @@
 	{/if}
 
 	{#if profile}
+		{#key profile.id}
+			<ReadingDisplaySettings name={profile.name} />
+		{/key}
 		<section class="mt-8" data-testid="reading-age">
 			<p class="text-t-muted text-sm mb-1">&gt; READING AGE FOR {profile.name.toUpperCase()}</p>
 			<p class="text-t-dim text-xs mb-2">

@@ -32,6 +32,8 @@ import {
   GameGetResponseSchema,
   RevealedClueSchema,
   NotebookLeadSchema,
+  DEFAULT_PROFILE_DISPLAY,
+  ProfileDisplaySchema,
   ProfileSettingsSchema,
   type Speaker,
   type NarrationPart,
@@ -51,6 +53,7 @@ import {
   type GameGetResponse,
   type RevealedClue,
   type NotebookLead,
+  type ProfileDisplay,
   type ProfileSettings,
 } from "@my2/shared";
 
@@ -324,6 +327,10 @@ export const MOCK_BLUEPRINT: BlueprintSummary = createBlueprintSummary();
 /** The answer to `profile-settings`: a profile reading at 8, unless overridden. */
 export function createProfileSettings(overrides?: Partial<ProfileSettings>): ProfileSettings {
   return validate(ProfileSettingsSchema, { reading_age: 8, ...overrides });
+}
+
+export function createProfileDisplay(overrides?: Partial<ProfileDisplay>): ProfileDisplay {
+  return validate(ProfileDisplaySchema, { ...DEFAULT_PROFILE_DISPLAY, ...overrides });
 }
 
 export function createBlueprintsListResponse(

@@ -67,6 +67,8 @@ describe("requests without a profile", () => {
       ["game-sessions-list", "GET"],
       ["game-start", "POST"],
       ["game-turn", "POST"],
+      ["profile-display", "GET"],
+      ["profile-display", "POST"],
       ["profile-settings", "GET"],
       ["profile-settings", "POST"],
     ];

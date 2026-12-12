@@ -6,9 +6,11 @@ import {
   GameGetResponseSchema,
   GameStartResponseSchema,
   GameTurnResponseSchema,
+  ProfileDisplaySchema,
   ProfileSettingsSchema,
   SessionCatalogResponseSchema,
 } from "@my2/shared";
+import { createProfileDisplay } from "../../testkit/src/fixtures.ts";
 import { API_URL, MOCK_BLUEPRINT_ID, setupApiTestAuth, type ApiAuthContext } from "./helpers";
 
 // The browser reads every one of these answers through the shared schema. Each
@@ -46,6 +48,24 @@ describe("responses the browser reads", () => {
   it("profile-settings, read and changed", async () => {
     expect(ProfileSettingsSchema.parse(await get("profile-settings"))).toEqual({ reading_age: 8 });
     expect(ProfileSettingsSchema.parse(await post("profile-settings", { reading_age: 9 }))).toEqual({ reading_age: 9 });
+  });
+
+  it("profile-display saves each field for the signed-in profile only", async () => {
+    const changed = createProfileDisplay({
+      font_size: 22, font_family: "serif", font_style: "italic", text_color: "#e3f2aa", text_width: 64,
+    });
+    expect(ProfileDisplaySchema.parse(await get("profile-display"))).toEqual(createProfileDisplay());
+    expect(ProfileDisplaySchema.parse(await post("profile-display", changed))).toEqual(changed);
+    const resized = { ...changed, text_width: 70 };
+    expect(ProfileDisplaySchema.parse(await post("profile-display", { text_width: 70 }))).toEqual(resized);
+    expect(ProfileDisplaySchema.parse(await get("profile-display"))).toEqual(resized);
+
+    const other = await setupApiTestAuth("other-display");
+    const otherDisplay = await fetch(`${API_URL}/profile-display`, { headers: other.headers });
+    expect(otherDisplay.status).toBe(200);
+    expect(ProfileDisplaySchema.parse(await otherDisplay.json())).toEqual(createProfileDisplay());
+    expect(ProfileDisplaySchema.parse(await post("profile-display", { text_color: null })))
+      .toEqual({ ...resized, text_color: null });
   });
 
   it("game-start, game-enter, game-turn, game-get and game-sessions-list", async () => {

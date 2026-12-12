@@ -372,6 +372,31 @@ export const ProfileSettingsSchema = z.object({
 /** Setting the profile's reading age: the whole settings state. */
 export const ProfileSettingsUpdateSchema = ProfileSettingsSchema;
 
+export const READING_FONT_SIZE = { min: 12, max: 32 } as const;
+export const READING_TEXT_WIDTH = { min: 25, max: 75 } as const;
+
+export const ProfileDisplaySchema = z.object({
+  font_size: z.number().int().min(READING_FONT_SIZE.min).max(READING_FONT_SIZE.max),
+  font_family: z.enum(["mono", "sans", "serif"]),
+  font_style: z.enum(["regular", "bold", "italic", "bold-italic"]),
+  text_color: z.string().regex(/^#[0-9a-f]{6}$/i, "Choose a six-digit hex colour").nullable(),
+  text_width: z.number().int().min(READING_TEXT_WIDTH.min).max(READING_TEXT_WIDTH.max),
+});
+
+export const ProfileDisplayUpdateSchema = ProfileDisplaySchema.partial().strict()
+  .refine((update) => Object.keys(update).length > 0, "Choose at least one display setting");
+
+export type ProfileDisplay = z.infer<typeof ProfileDisplaySchema>;
+export type ProfileDisplayUpdate = z.infer<typeof ProfileDisplayUpdateSchema>;
+
+export const DEFAULT_PROFILE_DISPLAY: Readonly<ProfileDisplay> = {
+  font_size: 14,
+  font_family: "mono",
+  font_style: "regular",
+  text_color: null,
+  text_width: 50,
+};
+
 /** The `details.code` of a 400 for a profile that has no reading age yet. */
 export const READING_AGE_REQUIRED = "READING_AGE_REQUIRED";
 

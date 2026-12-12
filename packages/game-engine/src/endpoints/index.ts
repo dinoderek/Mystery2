@@ -36,6 +36,7 @@ import * as gameSessionsList from "./game-sessions-list.ts";
 import * as gameStart from "./game-start.ts";
 import * as gameTurn from "./game-turn.ts";
 import * as profileSettings from "./profile-settings.ts";
+import * as profileDisplay from "./profile-display.ts";
 
 export type EndpointMethod = "GET" | "POST";
 
@@ -74,6 +75,7 @@ export const ENDPOINTS: readonly EndpointDefinition[] = [
   { name: "game-sessions-list", access: "profile", methods: GET_OR_POST, handle: gameSessionsList.handle },
   { name: "game-start", access: "profile", methods: POST_ONLY, handle: gameStart.handle },
   { name: "game-turn", access: "profile", methods: POST_ONLY, handle: gameTurn.handle },
+  { name: "profile-display", access: "profile", methods: GET_OR_POST, handle: profileDisplay.handle },
   { name: "profile-settings", access: "profile", methods: GET_OR_POST, handle: profileSettings.handle },
 ];
 

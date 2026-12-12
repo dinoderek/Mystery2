@@ -1,22 +1,18 @@
 # UI
 
-The terminal UI takes typed commands and shows text and scene art. Only the
-profile picker, settings and game input are forms; prefer commands to widgets.
-
 ## Menus
 
 Landing rows, case cards and session rows are numbered buttons. `[ BACK ]` is
 tappable wherever `b` goes back. Taps call the same actions as keys.
 
-Cards show titles at once, then lines narrated at the profile's age (asked each visit;
-none on failure).
+Cards show titles at once, then lines narrated at the profile's age each visit.
 
 ## Shape
 
 - A SPA (`ssr = false`); `web/`'s only server code is `src/routes/api/`
   (`docs/architecture.md`).
-- Pages call the engine through `callApi` (`src/lib/api/client.ts`); the store
-  parses answers with the shared schemas, logging and showing a mismatch, unretried.
+- Stores call the engine through `callApi` (`src/lib/api/client.ts`). Shared
+  schemas validate answers and mismatches surface without retry.
 - Logic goes in plain `.ts` in `src/lib/domain/`.
 
 ## The profile gate
@@ -46,6 +42,9 @@ and end prompts are buttons taking any key, once (after a win, only
 From 360 px wide, either way up, nothing scrolls sideways; every
 control is at least 44 px on its shorter side. Full-height
 screens use `dvh`, never `h-screen` or `vh`. Below `lg:` art stacks above text.
+Side by side, text and art start at equal widths. Drag the divider to save its
+position. In Settings → Reading display, profiles can preview and save
+transcript size, font, style, colour and text width.
 The session screen follows the visual viewport (`domain/viewport.ts`), keeping
 input and narration visible under the keyboard: art shrinks then vanishes
 under 96 px; below 480 px the title goes. Status (`ACTIONS`) is one line; tap wraps

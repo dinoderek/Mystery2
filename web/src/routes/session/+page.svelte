@@ -3,11 +3,13 @@
   import { artPaneHeight, followVisualViewport, isCompact, type ViewportBox } from '$lib/domain/viewport';
   import { goto } from '$app/navigation';
   import { gameSessionStore } from '$lib/domain/store.svelte';
+  import { ProfileDisplayStore } from '$lib/domain/profile-display-store.svelte';
   import Header from '$lib/components/Header.svelte';
   import StatusBar from '$lib/components/StatusBar.svelte';
   import PageNavigator from '$lib/components/PageNavigator.svelte';
   import PageNarration from '$lib/components/PageNarration.svelte';
   import ScenePane from '$lib/components/ScenePane.svelte';
+  import SessionSplit from '$lib/components/SessionSplit.svelte';
   import InputBox from '$lib/components/InputBox.svelte';
   import CommandChoices from '$lib/components/CommandChoices.svelte';
   import HelpModal from '$lib/components/HelpModal.svelte';
@@ -20,10 +22,13 @@
   // measured `dvh` stands in.
   let visible = $state<ViewportBox | null>(null);
   const compact = $derived(visible !== null && isCompact(visible.height));
+  const display = new ProfileDisplayStore();
 
   onMount(() => {
     if (gameSessionStore.status !== 'active' || !gameSessionStore.game_id) {
       goto('/');
+    } else {
+      void display.load();
     }
     return followVisualViewport(window, (box) => (visible = box));
   });
@@ -108,18 +113,26 @@
 >
   <Header />
 
-  <div class="flex min-h-0 flex-1 flex-col lg:flex-row">
-    <section class="order-2 flex min-h-0 min-w-0 flex-1 flex-col px-2 pb-2 sm:px-4 lg:order-1 lg:h-full lg:basis-1/3 lg:pt-2">
+  {#if display.error}
+    <p class="shrink-0 px-3 py-1 text-xs text-t-error" role="alert">Display settings: {display.error}</p>
+  {/if}
+
+  <SessionSplit
+    textWidth={display.state.text_width}
+    busy={display.loading || display.saving}
+    onresize={(text_width) => display.save({ text_width })}
+  >
+    {#snippet text()}
       <PageNavigator />
-      <PageNarration />
+      <PageNarration display={display.state} />
       <StatusBar />
       <InputBox />
-    </section>
+    {/snippet}
 
-    <aside class="order-1 h-[var(--art-height)] shrink-0 overflow-hidden lg:order-2 lg:h-full lg:basis-2/3">
+    {#snippet art()}
       <ScenePane />
-    </aside>
-  </div>
+    {/snippet}
+  </SessionSplit>
 
   <HelpModal />
   <NotebookPanel />

@@ -25,6 +25,7 @@ describe("endpoint access", () => {
       "game-sessions-list",
       "game-start",
       "game-turn",
+      "profile-display",
       "profile-settings",
     ]);
   });

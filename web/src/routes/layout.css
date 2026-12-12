@@ -62,6 +62,23 @@
   );
 }
 
+.reading-text {
+  font-family: var(--font-mono);
+  font-size: var(--reading-size);
+  overflow-wrap: anywhere;
+}
+
+.reading-text[data-reading-font="sans"] { font-family: system-ui, sans-serif; }
+.reading-text[data-reading-font="serif"] { font-family: Georgia, serif; }
+.reading-text[data-reading-style^="bold"] { font-weight: 700; }
+.reading-text[data-reading-style$="italic"] { font-style: italic; }
+
+.reading-text[data-custom-color="true"] .terminal-message,
+.reading-text[data-custom-color="true"] .speaker-label {
+  color: var(--reading-color);
+  text-shadow: none;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }

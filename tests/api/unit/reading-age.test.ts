@@ -39,8 +39,8 @@ function graphGreeting(blueprint: ClueGraphWorld, readingAge: number) {
   });
 }
 
-function profileAt(age: number | null): ProfileStore {
-  return { getReadingAge: async () => age, setReadingAge: async () => {} };
+function profileAt(age: number | null): Pick<ProfileStore, "getReadingAge"> {
+  return { getReadingAge: async () => age };
 }
 
 describe("the reading ages", () => {

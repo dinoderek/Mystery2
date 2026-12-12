@@ -14,6 +14,7 @@
 // therefore map a thrown error to 500 and a null to 404/400.
 
 import type { ClueGraphCase } from "../../shared/src/clue-graph-schema.ts";
+import type { ProfileDisplay, ProfileDisplayUpdate } from "../../shared/src/mystery-api-contracts.ts";
 import type { PlayableCase } from "../../shared/src/playable-case.ts";
 import type { SceneManifest } from "../../shared/src/scene-schema.ts";
 import type { LogWriter } from "./logging.ts";
@@ -148,6 +149,8 @@ export interface ProfileStore {
   getReadingAge(): Promise<number | null>;
   /** Sets the age. Throws on an age outside the allowed range. */
   setReadingAge(age: number): Promise<void>;
+  getDisplay(): Promise<ProfileDisplay | null>;
+  updateDisplay(update: ProfileDisplayUpdate): Promise<ProfileDisplay | null>;
 }
 
 export interface EventStore {

@@ -19,7 +19,7 @@
       },
       "clues": {
         "min": 12,
-        "max": 19
+        "max": 20
       },
       "gated_clues": {
         "min": 2
@@ -57,7 +57,7 @@
       },
       {
         "id": "hall_watch",
-        "fact": "From 15:20 to 15:35, Nonna watches the living-room door from her chair in the hall. It is the only way into the room. She sees Luigino go in; nobody else, including the dog, goes in. She doesn't watch who goes through the kitchen door. The dog stays on his lead beside her while his muddy paws dry, and he can see through both open doors from the hall."
+        "fact": "From 15:20 to 15:35, Nonna watches the living room's only doorway and the front door, the house's only entrance, from her chair in the hall. Only Luigino goes into the living room. Nella does not enter the house during that time. Nonna doesn't watch the kitchen doorway. The dog stays on his lead beside her while his muddy paws dry, and he can see through both open room doors from the hall."
       },
       {
         "id": "baba_taken",
@@ -96,7 +96,7 @@
       },
       {
         "id": "investigation",
-        "fact": "When the investigation begins, Luigino has recovered and is well. The dog waits in the living room and looks up when someone speaks to him. Nobody has accused anyone of taking the baba or making the mess."
+        "fact": "When the investigation begins, Luigino has recovered and is well. The dog waits in the living room with his lead still clipped to his collar. He looks up when someone speaks to him and can point the detective towards his lead and Nonna. Nobody has accused anyone of taking the baba or making the mess."
       }
     ],
     "motive": "Luigino wanted to eat the tempting rum baba without asking permission. After being sick on the dog's bed, he kept quiet because he was afraid of being scolded."
@@ -201,6 +201,10 @@
         {
           "at": "16:00",
           "text": "He waits in the living room and looks up when someone speaks to him."
+        },
+        {
+          "at": "16:00",
+          "clue": "dog_lead_tell"
         }
       ],
       "wants": {
@@ -337,7 +341,7 @@
         },
         {
           "at": "15:30",
-          "text": "She brought back a borrowed bag of clothes pegs and waited by the front door for Nonna."
+          "text": "She brought back a borrowed bag of clothes pegs and waited by the front door for Nonna. From there she could see the living-room doorway. She could not see what happened inside."
         },
         {
           "at": "15:30",
@@ -398,7 +402,7 @@
     },
     "nonna_view": {
       "kind": "statement",
-      "fact": "From 15:20 to 15:35 Nonna sat facing the living room's only doorway. Luigino went in. Nobody else went in, and she could see the dog stay in the hall. She wasn't watching the kitchen doorway.",
+      "fact": "Nonna watched the living room's only doorway from 15:20 until she found the mess on the dog's bed at 15:35. Luigino was the only one to go in. She wasn't watching the kitchen doorway.",
       "source": {
         "character": "nonna"
       },
@@ -410,7 +414,7 @@
     },
     "nonna_found_mess": {
       "kind": "statement",
-      "fact": "At 3:35 pm, three thirty-five in the afternoon, Nonna checked the fridge and found the baba was already gone.",
+      "fact": "At 3:35 pm, three thirty-five in the afternoon, Nonna checked the fridge and found the baba already gone. She had been watching the house's only entrance from her chair since 15:20. Nella hadn't come in during that time.",
       "source": {
         "character": "nonna"
       },
@@ -594,7 +598,7 @@
     },
     "bed_mess": {
       "kind": "evidence",
-      "fact": "At 15:35, Nonna found vomit on the dog's bed in the living room.",
+      "fact": "There is vomit on the dog's bed in the living room.",
       "source": {
         "location": "living_room"
       },
@@ -602,6 +606,18 @@
         "by": "opening"
       },
       "event": "dog_bed_mess"
+    },
+    "dog_lead_tell": {
+      "kind": "tell",
+      "fact": "The dog noses the lead clipped to his collar and turns his head towards Nonna.",
+      "source": {
+        "character": "dog"
+      },
+      "reached": {
+        "by": "seen",
+        "subject": "his lead or where he was"
+      },
+      "colour": true
     }
   },
   "conclusions": {
@@ -616,12 +632,14 @@
       }
     },
     "nella_cleared": {
-      "text": "Nonna had already found the baba gone and the mess on the dog's bed at 15:35. The suspicious visit Rosa saw began when Nella came over from her own house ten minutes later.",
+      "text": "Nonna saw the baba and changed the dog's bed cover at 15:20, then watched the house's only entrance. Nella did not enter before the missing baba and the mess were found at 15:35. Rosa saw her arrive ten minutes later with the tin.",
       "rule": {
         "all": [
+          "nonna_saw_baba",
+          "nonna_clean_bed",
           "nonna_found_mess",
-          "rosa_saw_nella",
-          "bed_mess"
+          "nonna_view",
+          "rosa_saw_nella"
         ]
       },
       "clears": "nella"
@@ -640,7 +658,7 @@
       "clears": "dog"
     },
     "luigino_culprit": {
-      "text": "Luigino took the baba and was sick on the dog's bed. The marked tab still caught under the empty serving dish completes the torn liner in his pocket, linking him to the missing baba. Nonna put a clean cover on the bed at 15:20, watched the only door until she found the mess at 15:35, and saw that only Luigino went in. On the other route, Luigino admits both acts once challenged with the evidence from the living room.",
+      "text": "Luigino took the rum baba and was sick on the dog's bed.",
       "rule": {
         "any": [
           {

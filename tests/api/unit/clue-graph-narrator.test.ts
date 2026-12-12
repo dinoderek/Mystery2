@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { buildClueGraphWorld, clueGraphCaseId, validateClueGraph, type ClueGraphCase } from "@my2/shared";
 import { parseGraphSearchOutput, parseGraphTalkOutput } from "../../../packages/game-engine/src/ai-contracts.ts";
 import { createAIProviderFromProfile, mockGraphSearch, mockGraphTalk } from "../../../packages/game-engine/src/ai-provider.ts";
-import { applyEvent, replay, type ClueGraphEvent } from "../../../packages/game-engine/src/clue-graph/play.ts";
+import { applyEvent, openRefusal, replay, type ClueGraphEvent } from "../../../packages/game-engine/src/clue-graph/play.ts";
 import {
   buildGraphSearchContext,
   buildGraphTalkContext,
@@ -214,6 +214,42 @@ describe("the clue-graph talk contract and mock", () => {
       parse: parseGraphTalkOutput,
     });
     expect(output.narration).toContain("Mr. Thorne is here");
+  });
+});
+
+describe("the Rum Baba interviews", () => {
+  const graph = validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/missing-rum-baba.json", "utf8")));
+
+  it("withholds Nella's admission until the investigator can use the required evidence", () => {
+    const met = replay(graph, [
+      { type: "move", location: "kitchen" },
+      { type: "talk", character: "nella" },
+      { type: "line", character: "nella", asked: ["nella_dodges"] },
+    ]);
+    const secret = "nella_intent";
+    const blind = buildGraphTalkContext(graph, met, "nella", false);
+    expect(blind.state.secrets).toEqual([]);
+    expect(blind.character.account.map((entry) => entry.clue)).not.toContain(secret);
+    expect(openRefusal(graph, met, "nella", secret, ["nella_dodges"])).toMatch(/required by the gate/);
+
+    const evidence = ["rosa_saw_nella", "rosa_promise", "nonna_refused_baba"];
+    const armed = { ...met, held: [...met.held, ...evidence] };
+    const context = buildGraphTalkContext(graph, armed, "nella", false);
+    expect(context.state.secrets[0]).toMatchObject({ id: secret, required_evidence: { match: "all" } });
+    expect(openRefusal(graph, armed, "nella", secret, evidence.slice(0, 2))).toMatch(/required by the gate/);
+    expect(openRefusal(graph, armed, "nella", secret, evidence)).toBeNull();
+    expect(parseGraphTalkOutput(mockGraphTalk(context, "You came for the baba!")).opened).toEqual([]);
+    expect(parseGraphTalkOutput(mockGraphTalk(context, evidence.join(" "))).opened).toEqual([{ id: secret, by: evidence }]);
+  });
+
+  it("shows the dog's bed tell without making him speak", () => {
+    const play = replay(graph, [{ type: "talk", character: "dog" }]);
+    const context = buildGraphTalkContext(graph, play, "dog", false);
+    expect(context.character.nonverbal).toBe(true);
+    const reply = parseGraphTalkOutput(mockGraphTalk(context, "What about the bed?"));
+    expect(reply.narration).toContain("**look**");
+    expect(reply.narration).not.toMatch(/\bsays\b/);
+    expect(reply.answered).toEqual(["dog_bed_tell"]);
   });
 });
 

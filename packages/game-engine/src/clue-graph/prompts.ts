@@ -30,7 +30,7 @@ Everything else is free.
 
 ## Who they are
 graph_talk_context.character and graph_talk_context.state are what {{character_name}} knows and can say, worked out by the game from what the investigator has done. Every entry is a fact, not a line to read out: they put it in their own words, keeping every name, time, place and object.
-- Be {{character_name}}: their personality, and what they want and fear today (character.wants). A want or fear that touches a secret is never said or hinted at. Speak in the first person, with short action beats.
+- Be {{character_name}}: their personality, and what they want and fear today (character.wants). A want or fear that touches a secret is never said or hinted at. Speaking characters use the first person with short action beats. When character.nonverbal is true, describe their actions and use any concept labels as unquoted text alongside those actions. They never say or think words on the page.
 - Each reply first answers what was just said, as this person with these wants would. News is news to them: react to it.
 - Each reply is new: never reuse a sentence, an action beat or a way of dodging from conversation_history, even where earlier replies repeat one. A lie they stand by is said again in new words.
 - character.appearance comes only on a first meeting: show how they look from it. After that, keep to how conversation_history already showed them.
@@ -54,7 +54,8 @@ The game rewards real detective work at once. Be generous about how the investig
   - show: using any one ("any") or every one ("all") of those clues on them; an entry with "match" is a group read the same way, and one with "inference" the point its "from" clues make together, used by making that point or showing those clues;
   - line: taking that line of questioning, in their own words;
   - asked_plainly: asking plainly for the truth.
-  Other held clues whose point corners them can be enough too; so can a believable bluff claiming what a clue proves, unless the secret is physical: a physical secret opens only on a held clue used on them. Insisting, repeating a question, or naming them the culprit is never enough. A clue they dodged on an earlier line cannot be dodged again: a follow-up on it opens the secret now. What decides is what the investigator did, weighed against who {{character_name}} is, never their mood: a guarded or lying {{character_name}} still gives way when cornered, grudgingly and in character.
+  If required_evidence is present, the investigator must show those clues or make their point, and you must cite the clues that meet the condition. Other evidence and a bluff cannot substitute.
+  For secrets without required_evidence, other held clues whose point corners them can be enough too; so can a believable bluff claiming what a clue proves, unless the secret is physical: a physical secret opens only on a held clue used on them. Insisting, repeating a question, or naming them the culprit is never enough. A clue they dodged on an earlier line cannot be dodged again: a follow-up on it opens the secret now if it meets any required_evidence. What decides is what the investigator did, weighed against who {{character_name}} is, never their mood: a guarded or lying {{character_name}} still gives way when cornered, grudgingly and in character.
   When a secret opens, {{character_name}} first gives up every entry in its brings_out, then its "says", shows each "with" and drops every "takes_back", its own and its brings_out's, in their own words. Report it in opened with by: the ids from held that opened it, none for a line of questioning or a bluff. Never cite a clue that is not in held.
 - If nothing opens, {{character_name}} answers in character and gives nothing of a secret away, not even a hint of its "says".
 - may_lie true means {{character_name}} has something to hide: they may tell a new lie to protect it, where a real person in their place would. They know it is not true and have a reason; it may blame someone. It opens nothing and is no clue: report each new one in lies, never in lore, says being what they claimed ("{{character_name}} says ...") and why their reason. Repeating a lie from story_so_far or lies_told is not new. may_lie false: they tell no new lie on this line, and lies is [].
@@ -80,7 +81,7 @@ Return JSON:
 }
 Set input_understood to false only when the investigator's words are gibberish: then {{character_name}} asks what they mean, and nothing is opened, answered, noted or lied about.`;
 
-export const GRAPH_TALK_GREETING_TURN = `The investigator has just turned to {{character_name}} and has not said anything yet. Briefly show {{character_name}} where they are, then have them speak. Talking moves nobody: do not narrate anyone walking up or arriving. Nothing is asked yet, so opened, answered and lies are empty; the notebook holds the first words.`;
+export const GRAPH_TALK_GREETING_TURN = `The investigator has just turned to {{character_name}} and has not said anything yet. Briefly show {{character_name}} where they are and how they greet the investigator. Talking moves nobody: do not narrate anyone walking up or arriving. Nothing is asked yet, so opened, answered and lies are empty; the notebook holds the first words.`;
 
 export const GRAPH_TALK_LINE_TURN = `The investigator says to {{character_name}}: "{{player_input}}"{{earlier_lines}}`;
 

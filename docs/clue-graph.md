@@ -1,25 +1,22 @@
 # Clue Graph
 
-The one case format. Checks:
-`packages/shared/src/clue-graph-schema.ts`; world view (`ClueGraphWorld`):
-`packages/shared/src/clue-graph-case.ts`; play:
-`packages/game-engine/src/clue-graph/`; cases: `blueprints/clue-graph/`,
-briefs: `blueprints/clue-graph/briefs/`.
+Schema `packages/shared/src/clue-graph-schema.ts`, world view
+`clue-graph-case.ts`, play `packages/game-engine/src/clue-graph/`.
+Cases and briefs live under `blueprints/clue-graph/`.
 
 ## The model
 
-Everything a player can learn is a clue; what holds one back is a gate. The
-opening, evidence, statements, tells and conclusions (named inferences, never
-shown): `packages/shared/prompts/case-format.md`. An ID in a condition may be a conclusion, used by showing its clues
-or making its point.
+The [case format](../packages/shared/prompts/case-format.md) defines the
+opening, evidence, statements, tells and conclusions. A conclusion is a
+named inference the player can use by showing its clues or making its point.
 
 A clue is reached (`reached.by`): `opening`; `first_meeting`; `seen` (tells
 only), `with` their statements (a line later if together) or on a `subject`;
 `asked`, with nothing held, when talk reaches it; or `gated`, when its `gate`
 opens: once `after` (their clues) holds, on `use` (clues shown) or `line`
 (questioning a tell hints at, `hinted_by`); `after` alone, when asked (a
-confession). `physical: true` cannot be bluffed. A gated statement may
-`takes_back` earlier false ones.
+confession). `physical: true` prevents bluffs. Add `require_use: true` for
+exact `use` evidence and omit `line`. A gated statement can take back lies.
 
 ## The bar
 
@@ -43,6 +40,7 @@ name, time, place and object. Beyond the schema:
 
 - A spot with `revealed_by` is hidden until it holds.
 - `personality` and `wants` (`want`, `fear`) direct the narrator.
+- `nonverbal: true` uses actions and short concept labels. Author reveals as tells.
 - `account`, required: their day in time order, each entry one of their
   clues, worded only by its `fact`, or `text`. Every true statement once,
   tells optionally, lies never. Anything hidden is a clue; an entry is secret

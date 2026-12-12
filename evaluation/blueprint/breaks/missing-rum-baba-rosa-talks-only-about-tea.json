@@ -1,0 +1,45 @@
+{
+  "id": "missing-rum-baba-rosa-talks-only-about-tea",
+  "case": "missing-rum-baba",
+  "judge": "cg_character_knowledge",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "rosa",
+        "account",
+        0,
+        "text"
+      ],
+      "was": "She was at her own house for the first part of the afternoon.",
+      "value": "Rosa likes her tea with a little milk."
+    },
+    {
+      "at": [
+        "characters",
+        "rosa",
+        "account",
+        2,
+        "text"
+      ],
+      "was": "She brought back a borrowed bag of clothes pegs and waited by the front door for Nonna. From there she could see the living-room doorway. She could not see what happened inside.",
+      "value": "Rosa thinks a big teapot pours better."
+    },
+    {
+      "at": [
+        "characters",
+        "rosa",
+        "account",
+        4,
+        "text"
+      ],
+      "was": "She stayed in the hall to fold the last of the washing with Nonna.",
+      "value": "Rosa prefers round teacups."
+    }
+  ],
+  "cites": [
+    "rosa"
+  ],
+  "what": "Rosa has no freely told account of what she did or where she was. Her plain account entries are all timeless remarks about tea.",
+  "fault": "thin-character"
+}

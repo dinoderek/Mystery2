@@ -88,6 +88,8 @@ describe("the difficulty levers", () => {
       "missing-blue-rosette: easy; fewest on any route: barriers 0, lies 0, depth 1",
       "  easy   barriers 0, lies 0, depth 1, 4 turns: clue_paw_print, okafor_saw_blue, clue_rosette_in_bag",
       "  easy   barriers 0, lies 0, depth 2, 6 turns: clue_paw_print, clue_puddle, okafor_biscuit_mud, dove_rosette_at_tea, dove_oliver_helped",
+      "missing-rum-baba: easy; fewest on any route: barriers 0, lies 0, depth 2",
+      "  easy   barriers 0, lies 0, depth 2, 5 turns: nonna_saw_baba, liner_in_coat, fridge_liner_fragment, nonna_clean_bed, nonna_view, bed_mess",
       "mock-case: easy; fewest on any route: barriers 0, lies 0, depth 1",
       "  easy   barriers 0, lies 0, depth 2, 4 turns: clue_jar, clue_score_sheet",
       "  easy   barriers 0, lies 0, depth 1, 5 turns: clue_apron, clue_crumbs",

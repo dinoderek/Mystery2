@@ -6,11 +6,11 @@
 ./dev eval off-case-probes --spent 5
 ```
 
-Both commands select the five committed cases by default, excluding the mock.
+Both commands select the committed cases by default, excluding the mock.
 Each prints its planned calls before starting; `--dry-run` spends none.
 Bindings, output folders and exit codes: `evaluation/README.md`.
 
-Blind guesses use three samples per case and at most 15 calls. The solver
+Blind guesses default to up to three samples per case within the 15-call cap. The solver
 receives only the opening, common knowledge, names, appearance, views, about
 and suspect identities. Results report hits and chance, one divided by the
 suspect count. Above-chance cases exit 2; repair only views or about, then rerun

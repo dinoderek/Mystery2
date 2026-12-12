@@ -1,9 +1,8 @@
 # AI Runtime
 
-Narrator contracts and validation before saving. The case format is the
-[clue graph](clue-graph.md), whose talk, search and accusation rules are its
-own. Profiles and providers are `docs/ai-configuration.md`; which case fields
-reach which output is `docs/blueprint-generation-flows.md`.
+Narrator contracts for the [clue graph](clue-graph.md). See
+[profiles and providers](ai-configuration.md) and
+[case fields by role](blueprint-generation-flows.md).
 
 ## How a request is assembled
 
@@ -25,10 +24,9 @@ tells the closing scene, `graph_case_question` answers questions after a win
 and `talk_end` closes a conversation, moving nobody; `gm_fabrication`
 reports invented movement.
 
-`one_liner`, outside a game, words every listed case's line in one call, from
-the mystery framed by its opening, at the profile's age and `lineBudget`. A case without
-exactly one line fails the call; the endpoint logs it once and answers the
-titles alone. Nothing caches a line.
+`one_liner` uses each case's opening and the profile's age and `lineBudget`.
+It returns one uncached line per case in one call. On failure the endpoint
+logs once and returns the titles.
 
 ## Narration style
 
@@ -125,7 +123,9 @@ culprit or their mood never opens one. A dodged clue opens on a follow-up.
 
 The reply cites the held clues that opened each secret; the engine accepts it
 only if the character still holds it and every cited clue is held, or none is
-cited and it is not `physical`. It brings out its `after` chain.
+cited and it is not `physical`. It brings out its `after` chain. A
+`require_use` secret enters context once its evidence is held. Citations
+must meet each required use in the chain.
 
 The turn judges' preamble states it: `gm_roleplay` judges from the
 player's words whether enough was put, `gm_clue_discipline` whether cited

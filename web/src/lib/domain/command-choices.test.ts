@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { createGameState, createNarrationEvent } from '../../../../tests/testkit/src/fixtures';
-import { moveChoices } from './command-choices';
+import { CHARACTERS, createGameState, createNarrationEvent } from '../../../../tests/testkit/src/fixtures';
+import { moveChoices, talkChoices } from './command-choices';
 import { toGameState } from './game-state';
 
 it('counts only arrivals after the latest visit in a resumed game', () => {
@@ -18,4 +18,21 @@ it('counts only arrivals after the latest visit in a resumed game', () => {
     ['loc-garden', 1],
     ['loc-barn', 0],
   ]);
+});
+
+it('uses exact IDs when a place name matches another place’s ID', () => {
+  const state = toGameState(createGameState({
+    location: 'library',
+    locations: [{ id: 'atrium', name: 'Library' }, { id: 'library', name: 'Reading Room' }],
+    characters: [
+      { ...CHARACTERS[0], location_id: 'atrium' },
+      { ...CHARACTERS[2], location_id: 'library' },
+    ],
+  }), []);
+
+  expect(moveChoices(state)).toMatchObject([
+    { id: 'atrium', isCurrent: false, people: ['Rosie'] },
+    { id: 'library', isCurrent: true, people: ['Bob'] },
+  ]);
+  expect(talkChoices(state).map(({ first_name }) => first_name)).toEqual(['Bob']);
 });

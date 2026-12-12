@@ -106,8 +106,7 @@ function turnEntries(body: TurnPlayedResponse): TranscriptEntry[] {
  * What the investigator is told for a line that played nothing, in the words
  * the browser would answer it with, or a screen it opens: the investigator's
  * view already carries the notebook, so a view is said in a line.
- * `echo` is true only for `help`: the browser opens the notebook for `notebook`
- * and the list commands before it echoes anything into the transcript.
+ * Help adds a transcript line. Notebook and picker views only open a screen.
  */
 function feedbackFor(body: TurnRefusedResponse | TurnViewResponse | TurnAgeResponse): { echo: boolean; text: string } {
   if (body.kind === "refused") return { echo: true, text: body.hint };
@@ -115,6 +114,12 @@ function feedbackFor(body: TurnRefusedResponse | TurnViewResponse | TurnAgeRespo
     return { echo: true, text: body.event?.narration_parts[0]?.text ?? ageUnchangedNote(body.reading_age) };
   }
   if (body.view === "help") return { echo: true, text: body.note ?? "" };
+  if (body.view === "move") {
+    return { echo: false, text: "(The move picker opens. Type `move to <place>` with a place from PLACES.)" };
+  }
+  if (body.view === "talk") {
+    return { echo: false, text: "(The talk picker opens. Type `talk to <name>` with someone listed under People here.)" };
+  }
   return {
     echo: false,
     text: body.section
@@ -224,7 +229,7 @@ async function playLine(run: Run, step: Step): Promise<void> {
   const played = body?.kind === "turn";
   const feedback = body && (body.kind === "refused" || body.kind === "view" || body.kind === "age") ? feedbackFor(body) : null;
 
-  // The store echoes what was typed, except the lines that open the notebook.
+  // The store echoes what was typed, except the lines that open a picker or notebook.
   if (feedback?.echo ?? true) run.transcript.push({ kind: "input", text: step.input, plan: step.plan });
 
   if (feedback) {

@@ -1,6 +1,5 @@
 import type { TurnChoice } from '@my2/shared';
 import type { GameState, NarrationEvent } from '../types/game';
-import { buildPlacesView } from './notebook';
 
 /** Count arrivals, including the starting scene, up to each place's latest visit. */
 function visitsAgo(history: NarrationEvent[]): Map<string, number> {
@@ -18,7 +17,17 @@ function visitsAgo(history: NarrationEvent[]): Map<string, number> {
 
 export function moveChoices(state: GameState) {
   const visits = visitsAgo(state.history);
-  return buildPlacesView(state).map((place) => ({ ...place, visitsAgo: visits.get(place.id) }));
+  return state.locations.map(({ id, name }) => ({
+    id,
+    name,
+    isCurrent: id === state.location,
+    people: state.characters.filter((person) => person.location_name === id).map((person) => person.first_name),
+    visitsAgo: visits.get(id),
+  }));
+}
+
+export function talkChoices(state: GameState) {
+  return state.characters.filter((person) => person.location_name === state.location);
 }
 
 export function choiceLine(state: GameState, choice: TurnChoice): string | null {

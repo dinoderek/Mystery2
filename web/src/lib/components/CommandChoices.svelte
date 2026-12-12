@@ -2,8 +2,7 @@
   import { onMount } from 'svelte';
   import type { TurnChoice } from '@my2/shared';
   import type { GameState } from '$lib/types/game';
-  import { moveChoices } from '$lib/domain/command-choices';
-  import { buildPeopleView } from '$lib/domain/notebook';
+  import { moveChoices, talkChoices } from '$lib/domain/command-choices';
 
   let { menu, state, onchoose, onclose }: {
     menu: TurnChoice['type'];
@@ -14,7 +13,7 @@
 
   let dialog: HTMLDialogElement;
   const places = $derived(menu === 'move' ? moveChoices(state) : []);
-  const people = $derived(menu === 'talk' ? buildPeopleView(state).filter((person) => person.isHere) : []);
+  const people = $derived(menu === 'talk' ? talkChoices(state) : []);
 
   onMount(() => dialog.showModal());
 
@@ -67,7 +66,7 @@
         onclick={() => choose({ type: 'talk', character_id: person.id })}
         class="block min-h-11 w-full wrap-anywhere border border-t-muted/40 px-3 py-2 text-left font-bold text-t-bright hover:border-t-primary focus-visible:border-t-primary"
       >
-        {person.displayName}
+        {person.first_name}
       </button>
     {/each}
 

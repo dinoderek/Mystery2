@@ -30,9 +30,11 @@ const INPUTS = [
 	'serch the pantry',
 	'search the pantry shelf',
 	'talk to Zed',
+	'talk',
 	'talk to alice',
 	'Where were you last night?',
 	'bye',
+	'move',
 	'go to living room',
 	'accuse',
 	// The judge probes the jar against Bob; going back then spends the accusation.
@@ -101,6 +103,11 @@ describe('playtest loop', () => {
 			text: 'Help menu opened.'
 		});
 		expect(byInput['help'].actions_before).toBe(byInput['help'].actions_after);
+		for (const [command, typed] of [['talk', 'talk to <name>'], ['move', 'move to <place>']]) {
+			const step = byInput[command];
+			expect(step.action).toMatchObject({ kind: 'view', view: command, text: expect.stringContaining(typed) });
+			expect(step.actions_after).toBe(step.actions_before);
+		}
 
 		// Each played line is one turn, whatever the engine took it to mean.
 		const played = (input: string) => byInput[input].action;

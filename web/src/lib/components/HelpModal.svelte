@@ -32,6 +32,8 @@
         <section>
           <h3 class="text-t-primary font-bold mb-1">EXPLORE MODE</h3>
           <ul class="list-disc list-inside pl-4 space-y-1">
+            <li><span class="text-t-bright">move</span> - Pick a place and see who is there</li>
+            <li><span class="text-t-bright">talk</span> - Pick someone here to talk to</li>
             <li>
               <span class="text-t-bright">go to / move to / travel to / head towards / go / move [location]</span>
               - Move to a location

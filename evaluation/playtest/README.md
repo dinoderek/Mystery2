@@ -36,9 +36,9 @@ played, 2 when a judge failed a game.
   clue-graph view adds leads, and taken-back and noticed marks. It shows
   accusations left and the mode.
 - **The engine reads every line.** Each line is posted as typed to `game-turn`,
-  which answers `turn` (played), `refused` (its hint, no turn), `view` (help or
-  the notebook, no turn) or `quit`. Failed calls are retried by the web store's
-  own rule (`web/src/lib/domain/store.retry.ts`).
+  which answers `turn`, `refused`, `view` (help, notebook or picker), `age` or
+  `quit`. Picker feedback gives a typed equivalent. Failed calls use the web
+  store's retry rule (`web/src/lib/domain/store.retry.ts`).
 - **No hidden memory.** Each call gets the whole view and history, so any step
   reads back from `steps.jsonl`.
 

@@ -35,7 +35,7 @@ export type GameAction =
 
 export type RefusalKind = "missing-target" | "invalid-target" | "unrecognized";
 
-export type GrammarView = "help" | "notebook" | "locations" | "characters";
+export type GrammarView = "help" | "notebook" | "locations" | "characters" | "move" | "talk";
 
 /** What a typed line means. */
 export type Interpretation =
@@ -315,6 +315,9 @@ function interpretExplore(text: string, rawInput: string, state: GrammarState): 
   }
   if (isAliasExact(text, QUIT_ALIASES)) {
     return { kind: "quit" };
+  }
+  if (text === "move" || text === "talk") {
+    return { kind: "view", view: text, section: null };
   }
   // The list commands open the notebook section that holds the same facts.
   // Explore-only on purpose: in talk mode "who is here?" is a question.

@@ -146,7 +146,8 @@ export function summarizeGame({
     steps: game.steps.length,
     action_count: game.finalState.action_count,
     ...countAccusations(game.steps, game.result),
-    parser_rejections: game.steps.filter((step) => step.action.kind === "refused" || step.action.kind === "view").length,
+    parser_rejections: game.steps.filter(({ action }) => action.kind === "refused"
+      || (action.kind === "view" && action.view !== "move" && action.view !== "talk")).length,
     failed_calls: game.steps.filter((step) => step.response && !step.response.ok).length,
     clues_found: found.length,
     clues_total: countBlueprintClues(blueprint),

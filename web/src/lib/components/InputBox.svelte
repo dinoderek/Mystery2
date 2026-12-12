@@ -40,6 +40,12 @@
   );
 
   $effect(() => {
+    if (gameSessionStore.choiceMenu) {
+      hasFocusedInput = false;
+      focusWhenReady = false;
+      return;
+    }
+
     if (!inputElement || disabled) {
       hasFocusedInput = false;
       return;

@@ -6,6 +6,7 @@ import {
   GameTurnResponseSchema,
   NO_TURN_EVENT_TYPE,
   SessionTranscriptResponseSchema,
+  type GameTurnRequest,
   type GameTurnResponse,
 } from "@my2/shared";
 import {
@@ -50,9 +51,9 @@ describe("game-turn endpoint", () => {
     });
   }
 
-  async function turn(gameId: string, input: string): Promise<GameTurnResponse> {
+  async function turn(gameId: string, input: GameTurnRequest["input"]): Promise<GameTurnResponse> {
     const res = await send({ game_id: gameId, input });
-    expect(res.status, `${input}: ${res.status}`).toBe(200);
+    expect(res.status, `${JSON.stringify(input)}: ${res.status}`).toBe(200);
     return GameTurnResponseSchema.parse(await res.json());
   }
 
@@ -263,17 +264,34 @@ describe("game-turn endpoint", () => {
     expect(readStoredSession(gameId)).toEqual(before);
   });
 
-  it("saves nothing for the notebook, the lists and quit", async () => {
+  it("saves nothing for the pickers, notebook, lists and quit", async () => {
     const gameId = await startGame();
     const before = readStoredSession(gameId);
 
     expect(await turn(gameId, "notebook")).toEqual({ kind: "view", view: "notebook", section: null, note: null });
     expect(await turn(gameId, "locations")).toEqual({ kind: "view", view: "locations", section: "places", note: null });
     expect(await turn(gameId, "characters")).toEqual({ kind: "view", view: "characters", section: "people", note: null });
+    expect(await turn(gameId, "move")).toEqual({ kind: "view", view: "move", section: null, note: null });
+    expect(await turn(gameId, "talk")).toEqual({ kind: "view", view: "talk", section: null, note: null });
     expect(await turn(gameId, "quit")).toEqual({ kind: "quit" });
 
     expect(readStoredSession(gameId)).toEqual(before);
     expect(readStoredEvents(gameId)).toHaveLength(1);
+  });
+
+  it("plays picker selections by id and validates them against the current scene and mode", async () => {
+    const gameId = await startGame();
+    const move = { type: "move", destination: "loc-living-room" } as const;
+    const talk = { type: "talk", character_id: "char-bob" } as const;
+    expect((await send({ game_id: gameId, input: talk })).status).toBe(400);
+
+    expect(await turn(gameId, move)).toMatchObject({ kind: "turn", state: { action_count: 1, location: "loc-living-room" } });
+    expect(await turn(gameId, talk)).toMatchObject({ kind: "turn", state: { action_count: 2, current_talk_character: "char-bob" } });
+    expect((await send({ game_id: gameId, input: { type: "move", destination: "loc-kitchen" } })).status).toBe(400);
+
+    expect(readStoredEvents(gameId).map((event) => event.payload?.input).slice(1)).toEqual([
+      "move to Living Room", "talk to Bob",
+    ]);
   });
 
   it("returns those lines from game-get in order, among the turns", async () => {

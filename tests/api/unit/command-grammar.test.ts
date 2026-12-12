@@ -138,6 +138,12 @@ describe("interpretLine - aliases and modes", () => {
 });
 
 describe("interpretLine - target validation and views", () => {
+  it.each(["move", "talk"])("opens the %s picker only while exploring", (command) => {
+    expect(interpret(` ${command.toUpperCase()}! `)).toEqual({ kind: "view", view: command, section: null });
+    expect(interpret(command, "talk")).toEqual(action({ type: "ask", question: command }));
+    expect(interpret(command, "accuse")).toEqual(action({ type: "ask", question: command }));
+  });
+
   it("refuses a bare movement command with the places and people to try", () => {
     expect(interpret("go")).toEqual({
       kind: "refused",

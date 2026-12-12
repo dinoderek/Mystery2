@@ -150,6 +150,11 @@ describe("TurnDriver", () => {
     expect(await d.submit("quit")).toEqual({ kind: "quit" });
   });
 
+  it.each(["move", "talk"])("records the %s picker without echoing its command", async (view) => {
+    answering({ kind: "view", view, section: null, note: null });
+    expect(await driver().submit(view)).toEqual({ kind: "view", overlay: view, section: null, echo: false, note: null });
+  });
+
   it("shows the saved events and names a page after the place the game is in", async () => {
     answering({
       kind: "turn",

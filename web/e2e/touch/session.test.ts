@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { GameTurnRequest } from '@my2/shared';
 import { listOnlyMockCase } from '../session-helpers';
 import { openNewProfileForm } from '../test-profile';
 
@@ -20,9 +21,9 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
     window.addEventListener('keydown', (event) => keys.push(event.key), true);
   });
   await listOnlyMockCase(page);
-  const lines: string[] = [];
+  const lines: GameTurnRequest['input'][] = [];
   page.on('request', (request) => {
-    if (request.method() === 'POST' && request.url().includes('/api/game-turn')) lines.push((request.postDataJSON() as { input: string }).input);
+    if (request.method() === 'POST' && request.url().includes('/api/game-turn')) lines.push((request.postDataJSON() as GameTurnRequest).input);
   });
 
   // Sign in through the picker, and start the case.
@@ -66,9 +67,12 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   await expect(narration.getByText(/The cookie jar on the pantry shelf is empty/)).toBeVisible();
   await expect(input).toBeFocused();
 
-  // And by the form's submit event, as the keyboard's action key does: no Enter keydown.
-  await input.fill('go to the living room');
+  // Open the destination picker via the keyboard's action key, then tap a place.
+  await input.fill('move');
   await form.evaluate((element: HTMLFormElement) => element.requestSubmit());
+  const move = page.getByRole('dialog', { name: 'Where do you want to go?' });
+  await expect(move.getByRole('button', { name: /Kitchen Alice You are here/ })).toBeDisabled();
+  await move.getByRole('button', { name: /Living Room Bob Unvisited/ }).tap();
   await expect(narration.getByText(/You arrive at Living Room/)).toBeVisible();
   await input.fill('search');
   await page.getByTestId('send-button').tap();
@@ -81,6 +85,21 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   await expect(label).toHaveText('Kitchen');
   await page.getByTestId('page-latest').tap();
   await expect(label).toHaveText('Living Room');
+
+  await input.fill('move');
+  await page.getByTestId('send-button').tap();
+  await expect(move.getByRole('button', { name: /Kitchen Alice Visited 1 location ago/ })).toBeVisible();
+  await move.getByRole('button', { name: '[ CLOSE ]' }).tap();
+
+  await input.fill('talk');
+  await page.getByTestId('send-button').tap();
+  const talk = page.getByRole('dialog', { name: 'Who do you want to talk to?' });
+  await expect(talk.getByRole('button', { name: 'Alice' })).toHaveCount(0);
+  await talk.getByRole('button', { name: 'Bob' }).tap();
+  await expect(input).toHaveAttribute('placeholder', '> Talk mode...');
+  await input.fill('bye');
+  await page.getByTestId('send-button').tap();
+  await expect(input).toHaveAttribute('placeholder', '> Explore mode...');
 
   // The status is one line until tapped, then wraps to show all of it.
   const status = page.getByTestId('status-line');
@@ -142,12 +161,17 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId('menu-row-1')).toBeVisible();
 
-  // Each line went to the engine as typed.
+  // Typed lines and tapped choices reached the same turn endpoint.
   expect(lines).toEqual([
     'search',
     'search the pantry shelf',
-    'go to the living room',
+    'move',
+    { type: 'move', destination: 'loc-living-room' },
     'search',
+    'move',
+    'talk',
+    { type: 'talk', character_id: 'char-bob' },
+    'bye',
     'help',
     'accuse',
     'Alice did it: the cookie jar is empty, and the score sheet shows Bob was playing the board game.',

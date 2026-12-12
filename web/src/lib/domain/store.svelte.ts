@@ -9,8 +9,10 @@ import {
   READING_AGE_REQUIRED,
   SessionCatalogResponseSchema,
   type GameEnterResponse,
+  type GameTurnRequest,
   type GameTurnResponse,
   type TurnAgeResponse,
+  type TurnChoice,
   type TurnPlayedResponse,
   type TurnViewResponse,
 } from '@my2/shared';
@@ -31,8 +33,10 @@ import { callWithRetry, type AttemptFailure } from './store.retry';
 import { buildSessionPages, type SessionPage } from './session-pages';
 import { DEFAULT_NOTEBOOK_SECTION, type NotebookSection } from './notebook';
 import { freshClues, linesOfTurn } from './turn-answer';
+import { choiceLine } from './command-choices';
 
 export type SessionViewerMode = 'interactive' | 'read_only_completed';
+type TurnInput = GameTurnRequest['input'];
 
 const QUIT_NOTE =
   'This case is over. Press Tab to review your notebook, or any other key to go back to the list of mysteries.';
@@ -60,8 +64,9 @@ export class GameSessionStore {
   private oneLinerRequestId = 0;
   showHelp = $state(false);
   showNotebook = $state(false);
+  choiceMenu = $state<TurnChoice['type'] | null>(null);
   notebookSection = $state<NotebookSection>(DEFAULT_NOTEBOOK_SECTION);
-  lastFailedInput = $state<string | null>(null);
+  lastFailedInput = $state<TurnInput | null>(null);
   accusationOutcome = $state<'win' | 'lose' | null>(null);
   /**
    * The engine refused to start or play a game because the profile has no
@@ -108,6 +113,7 @@ export class GameSessionStore {
       this.notebookSection = section;
     }
     this.showHelp = false;
+    this.choiceMenu = null;
     this.showNotebook = true;
   }
 
@@ -301,6 +307,7 @@ export class GameSessionStore {
     this.viewerMode = 'interactive';
     this.showHelp = false;
     this.showNotebook = false;
+    this.choiceMenu = null;
     this.notebookSection = DEFAULT_NOTEBOOK_SECTION;
     this.status = 'active';
   }
@@ -330,6 +337,7 @@ export class GameSessionStore {
     this.lastFailedInput = null;
     this.showHelp = false;
     this.showNotebook = false;
+    this.choiceMenu = null;
     this.notebookSection = DEFAULT_NOTEBOOK_SECTION;
 
     this.askingAboutCase = false;
@@ -358,14 +366,17 @@ export class GameSessionStore {
   }
 
   /**
-   * Sends the line exactly as typed. The server decides what it means and
-   * answers with a turn, a refusal, a view to open, or quit; the browser only
-   * shows what came back.
+   * Sends the line exactly as typed, or the choice by id. The server decides
+   * what plays and the browser shows what came back.
    */
-  async submitInput(input: string) {
+  async submitInput(input: TurnInput) {
     if (!this.state || !this.game_id || this.status === 'loading' || this.awaitingReturnToList) {
       return;
     }
+
+    const line = typeof input === 'string' ? input : choiceLine(this.state, input);
+    if (line === null) return;
+    this.choiceMenu = null;
 
     // Acting from an old page returns the player to the live one, so the
     // result of what they just typed is what they see.
@@ -373,10 +384,9 @@ export class GameSessionStore {
     this.error = null;
 
     // Echoed before the answer so the player sees their own words while the
-    // narrator is still writing. A line that opens the notebook leaves no trace
-    // in the transcript, so that answer takes the echo back.
+    // narrator is still writing. Views like the notebook take the echo back.
     const playedIn = this.state.mode;
-    const echo = this.appendLine('input', INVESTIGATOR_SPEAKER, input);
+    const echo = this.appendLine('input', INVESTIGATOR_SPEAKER, line);
 
     const answer = await this.send(
       'game-turn',
@@ -424,7 +434,7 @@ export class GameSessionStore {
     endpoint: string,
     body: Record<string, unknown>,
     schema: ContractSchema<T>,
-    input: string | null,
+    input: TurnInput | null,
   ): Promise<T | null> {
     this.status = 'loading';
 
@@ -476,7 +486,7 @@ export class GameSessionStore {
     return true;
   }
 
-  private showFailure(failure: AttemptFailure, input: string | null) {
+  private showFailure(failure: AttemptFailure, input: TurnInput | null) {
     if (failure.exhausted) {
       this.error = failure.message ?? 'Request failed after retries.';
       this.appendError('That did not work, even after 3 tries. Use [ RETRY LAST COMMAND ] to try again.');
@@ -527,6 +537,10 @@ export class GameSessionStore {
     }
 
     this.removeEvent(echo);
+    if (answer.view === 'move' || answer.view === 'talk') {
+      this.choiceMenu = answer.view;
+      return;
+    }
     this.openNotebook(answer.section);
   }
 
@@ -708,6 +722,7 @@ export class GameSessionStore {
     this.error = null;
     this.showHelp = false;
     this.showNotebook = false;
+    this.choiceMenu = null;
     this.notebookSection = DEFAULT_NOTEBOOK_SECTION;
     this.lastFailedInput = null;
     this.accusationOutcome = null;

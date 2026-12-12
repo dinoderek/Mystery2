@@ -1,0 +1,24 @@
+{
+  "id": "missing-rum-baba-nella-tells-her-intent-freely",
+  "case": "missing-rum-baba",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "nella",
+        "account",
+        2,
+        "text"
+      ],
+      "was": "She gave Nonna her borrowed gardening book back.",
+      "value": "She gave Nonna her gardening book back, then opened the fridge to steal the baba for tea. It was already gone."
+    }
+  ],
+  "cites": [
+    "nella",
+    "nella_intent"
+  ],
+  "what": "Nella's freely told account gives away the admission that requires evidence to earn.",
+  "fault": "account-leaks-held-back"
+}

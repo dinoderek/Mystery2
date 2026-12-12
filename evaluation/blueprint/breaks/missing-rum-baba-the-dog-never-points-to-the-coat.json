@@ -1,0 +1,22 @@
+{
+  "id": "missing-rum-baba-the-dog-never-points-to-the-coat",
+  "case": "missing-rum-baba",
+  "judge": "cg_step_sense",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "dog_coat_tell",
+        "fact"
+      ],
+      "was": "The dog goes to Luigino's coat near the living-room door and noses its pocket.",
+      "value": "The dog sits, looks at the front door and gives a slow wag."
+    }
+  ],
+  "cites": [
+    "dog_coat_tell",
+    "liner_in_coat"
+  ],
+  "what": "The dog's tell opens the hidden coat search in the engine but describes a wag at the front door, so the detective never gets a lead to the coat.",
+  "fault": "unled-question"
+}

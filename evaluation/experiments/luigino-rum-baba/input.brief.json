@@ -1,15 +1,14 @@
 {
-  "brief": "A short domestic mystery: a rum baba disappears from Nonna's fridge and someone has been sick in a corner of her living room. Nonna blames the dog. The human detective must find out what happened. Creatively expand the core with one to three additional characters, plausible innocent secrets, indirect observations, traces and secondary events. Each added character must contribute to the mystery, not merely fill a quota. Do not introduce any other direct eyewitness to the taking, eating or sickness. The dog is the sole direct witness and communicates through ordinary dog behaviour, never speech or human-like testimony. Luigino is now well. Write the complete case and all authoring artifacts in British English. Keep the story short, fair and suitable for children. Keep the name Luigino and the dessert rum baba. Preserve the core facts and develop the expanded timeline before designing evidence. Aim for at least two meaningful investigative routes, including one without a confession.",
+  "brief": "Write a short, child-friendly domestic mystery in British English. Use The Case of the Missing Rum Baba as the title and missing-rum-baba as the case ID. Open with Nonna's rum baba missing from the fridge and vomit on the dog's bed in the living room. Nonna asks the detective to find out what happened. Nobody has accused anyone. The dog is a plausible suspect because of the bed. Keep Luigino's recovery out of the opening. The investigator can interview the dog through the normal talk command. Set the dog's nonverbal flag. In the dog's personality, direct the narrator to reply with short, simple concepts between literal pairs of asterisks, for example **bed**, alongside believable actions such as wagging his tail, barking, running a little way within the room or showing an object. Use behavioural tells as clue leads and keep the labels to things that behaviour can indicate. The dog does not speak, narrate events or give human-like testimony. Nella, Nonna's neighbour, gives a plausible reason for visiting that conceals that she meant to take the baba. Her admission requires a confrontation in conversation using real evidence. Give her a physical gate with require_use set and a named inference that combines evidence of her concealed fridge visit and what she meant to take. Her late arrival is independently discoverable. Give any additional character a meaningful role in the case. Develop a precise timeline and record each character's vantage point and what each trace can establish before designing the evidence routes. Give the detective two distinct and corroborated routes to identify Luigino as the person who took the baba and made the mess, including one without his confession. Give both innocent suspects reachable clearings. On the route without a confession, give the investigator an observable match between the paper liner in Luigino's pocket and something still in the fridge, so they can trace it to this particular baba. Being ill after eating does not by itself establish what caused the illness or who made the mess. Avoid claims of medical cause. Keep the case short and fair throughout.",
   "size": "small",
-  "difficulty": "easy",
-  "titleHint": "Luigino and the Missing Rum Baba",
+  "titleHint": "The Case of the Missing Rum Baba",
   "sizeOverrides": {
     "locations": {
       "min": 2,
       "max": 4
     },
     "suspects": {
-      "min": 1,
+      "min": 2,
       "max": 2
     },
     "witnesses": {
@@ -18,7 +17,7 @@
     },
     "clues": {
       "min": 12,
-      "max": 18
+      "max": 20
     },
     "gated_clues": {
       "min": 2
@@ -27,13 +26,16 @@
   "coreTruth": {
     "truth": {
       "timeline": [
-        "Nonna's rum baba is in the fridge in her kitchen.",
-        "Luigino takes the rum baba from the fridge and eats it secretly. The dog sees him.",
-        "Luigino feels sick and vomits in a corner of Nonna's living room. The dog sees this too. No other person witnesses the taking, eating or vomiting.",
-        "Nonna discovers the mess and blames the dog. The dog did not eat the baba or make the mess. Luigino stays silent for fear of being scolded.",
-        "At the start of the investigation Luigino has recovered and is well."
+        "At 15:00, Nella asks Nonna for the rum baba. Nonna says she is saving it for after dinner. Later, Rosa hears Nella promise to bring Nonna's baba to tea.",
+        "At 15:20, Nonna sees the baba in its dish in the kitchen fridge and puts a clean cover on the dog's bed in the living room. She then sits in the hall to sort the washing.",
+        "From 15:20 until she finds the mess, Nonna can see the only doorway into each room from her chair. Luigino is the only person who goes into either room during that time. The dog stays beside Nonna on his lead while his muddy paws dry.",
+        "At 15:25, Luigino secretly takes the baba from the fridge, eats it and stuffs its distinctive paper liner into his coat pocket. The dog sees this through the open kitchen door.",
+        "At 15:30, Luigino feels sick and vomits on the dog's bed, behind a low chair in the living room. He wipes his mouth with a napkin and drops it behind the bed. The dog sees this from the hall. Rosa is at the front door and sees Luigino come out pale, covering his mouth. No person other than Luigino witnesses the taking, eating or vomiting.",
+        "At 15:35, Nonna discovers the baba is gone and finds the vomit on the dog's bed. The dog did not eat the baba or make the mess.",
+        "At 15:45, Nella arrives with an empty cake tin and says she came to return a book. Rosa sees Nella open the fridge with the tin ready. Nella secretly meant to take the baba and finds it already gone.",
+        "When the investigation begins, Luigino has recovered and is well. Nobody has accused anyone of taking the baba or making the mess."
       ],
-      "motive": "Luigino wanted to eat the tempting rum baba without asking permission. After being sick, he was afraid of being scolded and let the dog take the blame."
+      "motive": "Luigino wanted to eat the tempting rum baba without asking permission. After being sick on the dog's bed, he kept quiet because he was afraid of being scolded."
     },
     "characters": {
       "luigino": {
@@ -47,6 +49,14 @@
       "nonna": {
         "name": "Nonna",
         "role": "witness"
+      },
+      "nella": {
+        "name": "Nella",
+        "role": "suspect"
+      },
+      "rosa": {
+        "name": "Rosa",
+        "role": "witness"
       }
     },
     "locations": {
@@ -57,5 +67,6 @@
         "name": "Nonna's living room"
       }
     }
-  }
+  },
+  "difficulty": "easy"
 }

@@ -5,7 +5,7 @@
 import { spotMatchScore } from "../search-target.ts";
 import { conditionMet } from "../../../shared/src/clue-graph-reach.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
-import { gateOf, holds, lineOf, visibleSpots, type ClueGraphPlay } from "./play.ts";
+import { gateOf, holds, lineOf, requiredGateUses, visibleSpots, type ClueGraphPlay } from "./play.ts";
 import { namedSpotOf, talkState, type ClueGraphTalkState, type NamedSpot } from "./talk-state.ts";
 import type { TalkLie, ToldLore } from "./lore.ts";
 
@@ -27,6 +27,7 @@ export interface GraphTalkContext {
     id: string;
     name: string;
     sex: "male" | "female";
+    nonverbal?: true;
     personality: string;
     /** On the first meeting only: how they look. Later turns keep to what was said. */
     appearance?: string[];
@@ -69,7 +70,10 @@ function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: strin
       !conditionMet(graph, clue.reached.with, (other) => !hidden(other))
     );
   };
-  return graph.characters[characterId].account.map((entry) => {
+  const account = graph.characters[characterId].account.filter(({ clue }) =>
+    clue === undefined || requiredGateUses(graph, play, clue).every((use) => conditionMet(graph, use, held)),
+  );
+  return account.map((entry) => {
     if (entry.clue === undefined) return { at: entry.at, text: entry.text! };
     const secret = hidden(entry.clue);
     return {
@@ -107,6 +111,7 @@ export function buildGraphTalkContext(
       id: characterId,
       name: person.name,
       sex: person.sex,
+      ...(person.nonverbal ? { nonverbal: true } : {}),
       personality: person.personality,
       ...(firstMeeting ? { appearance: person.appearance } : {}),
       wants: person.wants,

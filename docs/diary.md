@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 12 Dec | [The Case of the Missing Rum Baba](#the-case-of-the-missing-rum-baba) | blueprints, narrator, judges |
 | 8 Dec | [Codex models by eval role](#codex-models-by-eval-role) | evals |
 | 8 Dec | [Shared story principles, checked on main](#shared-story-principles-checked-on-main) | blueprints, judges, narrator, evals |
 | 8 Dec | [People beyond their clues](#people-beyond-their-clues) | narrator, judges, evals |
@@ -62,6 +63,23 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 Nothing merged between 29 October and 9 November.
 
 ---
+
+## 12 Dec
+
+### The Case of the Missing Rum Baba
+
+*blueprints, narrator, judges*
+
+- **Problem** The old brief started with Nonna blaming the dog. The operator
+  wanted the detective to work out why there was vomit on the dog’s bed.
+- **Detected** A live replay also let the neighbour admit what she had meant
+  to do when the detective had cited only her denial.
+- **Solution** The sequential story pipeline kept the dog a suspect. He
+  responds through actions. Nella’s admission requires evidence of her plan.
+- **Result** A live playtest solved the case without Luigino’s confession.
+  The picker includes the case and two illustrated rooms.
+
+[PR #503](https://github.com/dinoderek/Mystery2/pull/503)
 
 ## 6-8 Dec
 

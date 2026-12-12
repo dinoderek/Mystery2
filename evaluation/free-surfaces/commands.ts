@@ -71,11 +71,11 @@ function cases(root: string, files: string[]): ClueGraphCase[] {
 function help(mode: Mode): string {
   return formatHelp({
     usage: `${mode} [<case.json>...]`,
-    summary: `Runs ${mode} on the five committed cases by default. Prints planned calls before spending. No retries. Exits 2 for skew or probe findings, 1 for a broken run.`,
+    summary: `Runs ${mode} on the committed cases by default. Prints planned calls before spending. No retries. Exits 2 for skew or probe findings, 1 for a broken run.`,
     options: [
       [
         "--samples <n>",
-        "blind guess samples per case (default 3); probes use 1",
+        "blind guess samples per case (up to 3 by default, within the cap); probes use 1",
       ],
       [
         "--spent <n>",
@@ -116,9 +116,10 @@ export function surfaceCommand(
       }
       const graphs = cases(context.root, parsed.positionals);
       if (!graphs.length) throw new InputError("no cases selected");
+      const cap = mode === "blind-guess" ? 15 : 150;
       const samples = integer(
         parsed.values.samples,
-        mode === "blind-guess" ? 3 : 1,
+        mode === "blind-guess" ? Math.max(1, Math.min(3, Math.floor(cap / graphs.length))) : 1,
       );
       if (samples < 1 || (mode === "off-case-probes" && samples !== 1))
         throw new UsageError(
@@ -131,7 +132,6 @@ export function surfaceCommand(
               (n, graph) => n + Object.keys(graph.characters).length + 1,
               0,
             );
-      const cap = mode === "blind-guess" ? 15 : 150;
       const spent = integer(parsed.values.spent, 0);
       context.out(
         `Planned calls: ${planned}; already spent: ${spent}; cap: ${cap}; retries: 0`,

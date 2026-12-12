@@ -262,12 +262,21 @@ export function needsEvidence(graph: ClueGraphCase, play: ClueGraphPlay, id: str
   return chainOf(graph, play, id).some((clue) => gateOf(graph.clues[clue])?.physical === true);
 }
 
+/** Evidence required by this secret and any earlier secrets it brings out. */
+export function requiredGateUses(graph: ClueGraphCase, play: ClueGraphPlay, id: string): ClueGraphCondition[] {
+  return chainOf(graph, play, id).flatMap((clue) => {
+    const gate = gateOf(graph.clues[clue]);
+    return gate?.require_use && gate.use !== undefined ? [gate.use] : [];
+  });
+}
+
 /**
  * Why the engine refuses a secret the narrator says a line opened, citing
  * `cited`, or null when it accepts it: the secret must be one this character
  * still holds, every cited clue held, and a physical secret, or one that
  * brings a physical secret out with its chain, needs at least one cited.
- * Nothing cited, on any other secret, is a judged line or a bluff.
+ * Every required use in the chain must hold on the cited clues. Nothing
+ * cited on a nonphysical secret is a judged line or a bluff.
  */
 export function openRefusal(
   graph: ClueGraphCase,
@@ -280,6 +289,9 @@ export function openRefusal(
   const unheld = cited.filter((clue) => !play.held.includes(clue));
   if (unheld.length > 0) return `cites clues not held: ${unheld.join(", ")}`;
   if (needsEvidence(graph, play, id) && cited.length === 0) return "a physical secret opened with no held clue cited";
+  const used = new Set(cited);
+  if (!requiredGateUses(graph, play, id).every((use) => conditionMet(graph, use, (clue) => used.has(clue))))
+    return "does not cite the evidence required by the gate";
   return null;
 }
 

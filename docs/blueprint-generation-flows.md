@@ -37,20 +37,19 @@ Three phases keep images consistent:
 | 2 | Location scene | `visual_direction`, the location's `name` and `description` | portraits of characters there | `location_image_id` |
 | 3 | Cover | the case's `cover` facts, `visual_direction`, `metadata.title` | portraits and scenes for the `cover`'s characters and locations | `metadata.image_id` |
 
-A missing `cover` field defaults to the opening's facts, every character and
-the opening location. References not made this run are read from disk.
+Without `cover`, use opening facts, all characters and the opening location.
+Reuse existing references from disk.
 
 - A portrait's backdrop is `visual_direction.portrait_background` when set,
   otherwise a built-in bokeh wash, and never depicts a mystery location.
 - References use `input_references[]` in the prompt legend’s order; past the default model's limit of 10, the first 10 go, with a warning.
 - `--chat-packets` writes the prompts and references for pasting into a
   chat.
-- A case committed under `blueprints/` is never patched, so tracked file and
-  untracked images cannot disagree: its images get fixed names
+- A case committed under `blueprints/` is never patched. Its images get fixed names
   (`packages/shared/src/image-ids.ts`), replacing the last ones, and the engine
   fills in any id the case does not name.
 
-Artwork is optional.
+Bundled art is optional. Store its WebPs under `blueprint-images/`.
 
 ## 3D scenes
 

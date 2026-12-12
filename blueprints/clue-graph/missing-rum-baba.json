@@ -1,0 +1,724 @@
+{
+  "format": "clue-graph/5",
+  "metadata": {
+    "id": "missing-rum-baba",
+    "title": "The Case of the Missing Rum Baba",
+    "size": "small",
+    "size_overrides": {
+      "locations": {
+        "min": 2,
+        "max": 4
+      },
+      "suspects": {
+        "min": 2,
+        "max": 2
+      },
+      "witnesses": {
+        "min": 2,
+        "max": 3
+      },
+      "clues": {
+        "min": 12,
+        "max": 20
+      },
+      "gated_clues": {
+        "min": 2
+      }
+    },
+    "difficulty": "easy"
+  },
+  "opening": {
+    "location": "living_room",
+    "facts": [
+      "Nonna's rum baba is missing from the kitchen fridge.",
+      "At 15:35, Nonna found vomit on the dog's bed in the living room.",
+      "Nonna asks the detective to find out what happened.",
+      "Nobody has accused anyone yet.",
+      "The investigation begins in Nonna's living room."
+    ]
+  },
+  "truth": {
+    "timeline": [
+      {
+        "id": "baba_refused",
+        "fact": "At 15:00, Nella asks Nonna for the rum baba. Nonna says she is saving it for after dinner. Later, Rosa hears Nella promise to bring Nonna's baba to tea."
+      },
+      {
+        "id": "getting_ready",
+        "fact": "At about 15:10, Luigino folded some tea towels in the hall, then sat on the front step until Nonna began sorting her washing. Nella was getting ready for tea at home next door. Rosa spent the first part of the afternoon at her own house."
+      },
+      {
+        "id": "last_seen",
+        "fact": "At 15:20, Nonna sees the baba in its dish in the kitchen fridge and puts a clean cover on the dog's bed in the living room. She then sits in the hall to sort the washing."
+      },
+      {
+        "id": "marked_liner",
+        "fact": "When Nonna checked the baba at 15:20, she drew a small red star on the folded triangular tab of its fluted gold liner, where she could lift it. That afternoon she used the same kind of gold liner for several pastries, but she only drew a star on the baba's liner."
+      },
+      {
+        "id": "hall_watch",
+        "fact": "From 15:20 to 15:35, Nonna watches the living room's only doorway and the front door, the house's only entrance, from her chair in the hall. Only Luigino goes into the living room. Nella does not enter the house during that time. Nonna doesn't watch the kitchen doorway. At the start of the washing, the dog settles by her chair and watches her fold a towel. He stays on his lead beside her while his muddy paws dry, and he can see through both open room doors from the hall."
+      },
+      {
+        "id": "baba_taken",
+        "fact": "At 15:25, Luigino takes the rum baba and its liner from the fridge. The folded tab tears through the star, leaving most of the star on the small triangle of paper caught under the serving dish's rim. Two short red lines from the star run off the other side of the zigzag tear. Luigino puts the rest of the liner in his coat pocket. The dog sees him through the open kitchen door.",
+        "deed": true
+      },
+      {
+        "id": "baba_eaten",
+        "fact": "After taking the baba, Luigino eats it in the kitchen where the dog can see him.",
+        "deed": true
+      },
+      {
+        "id": "dog_bed_mess",
+        "fact": "At 15:30, Luigino feels sick and vomits on the dog's bed, behind a low chair in the living room. He wipes his mouth with a napkin and drops it behind the bed. The dog sees this from the hall. Rosa is at the front door and sees Luigino come out pale, covering his mouth. No person other than Luigino witnesses the taking, eating or vomiting.",
+        "deed": true
+      },
+      {
+        "id": "rosa_arrived",
+        "fact": "Rosa came to the front door to return a bag of clothes pegs. She waited there for Nonna to finish the washing. Luigino stopped on the front step for some air after he came out of the living room."
+      },
+      {
+        "id": "discovery",
+        "fact": "At 15:35, Nonna discovers the baba is gone and finds the vomit on the dog's bed. The dog did not eat the baba or make the mess."
+      },
+      {
+        "id": "washing_finished",
+        "fact": "After Nonna found the mess, Rosa stayed in the hall to help fold the last of the washing. Nella finished getting ready at home, took her cake tin and the gardening book and walked next door."
+      },
+      {
+        "id": "nella_visit",
+        "fact": "At 15:45, Rosa sees Nella come across from her own house and arrive at Nonna's for the first time since their 15:00 conversation. Nella has an empty cake tin and says she came to return a book. Rosa sees her open the fridge with the tin ready. Nella meant to take the baba and finds it already gone."
+      },
+      {
+        "id": "gardening_book",
+        "fact": "The book Nella returns is Nonna's gardening book, which Nella had borrowed earlier in the week; returning it is a genuine, harmless part of her visit."
+      },
+      {
+        "id": "investigation",
+        "fact": "When the investigation begins, Luigino has recovered and is well. The dog waits in the living room with his lead still clipped to his collar. He looks up when someone speaks to him and can point the detective towards his lead and Nonna. Nobody has accused anyone of taking the baba or making the mess."
+      }
+    ],
+    "motive": "Luigino wanted to eat the tempting rum baba without asking permission. After being sick on the dog's bed, he kept quiet because he was afraid of being scolded."
+  },
+  "common_knowledge": [
+    "Nonna lives with Luigino and the dog.",
+    "Nella is Nonna's neighbour.",
+    "Rosa is a family friend who was visiting Nonna's house that afternoon.",
+    "The kitchen and living room both open onto the hall."
+  ],
+  "locations": {
+    "kitchen": {
+      "name": "Nonna's kitchen",
+      "facts": [
+        "The kitchen is tidy and has a fridge.",
+        "The fridge is easy to reach from the doorway.",
+        "The kitchen doorway opens onto the hall."
+      ],
+      "spots": [
+        {
+          "name": "inside the fridge"
+        },
+        {
+          "name": "the kitchen doorway"
+        }
+      ],
+      "location_image_id": "missing-rum-baba.location-kitchen.png"
+    },
+    "living_room": {
+      "name": "Nonna's living room",
+      "facts": [
+        "A low chair stands beside the dog's bed.",
+        "The dog's bed is near the doorway to the hall."
+      ],
+      "spots": [
+        {
+          "name": "the dog's bed"
+        },
+        {
+          "name": "behind the dog's bed",
+          "revealed_by": "dog_bed_tell"
+        },
+        {
+          "name": "Luigino's coat",
+          "revealed_by": "dog_coat_tell"
+        }
+      ],
+      "location_image_id": "missing-rum-baba.location-living_room.png"
+    }
+  },
+  "characters": {
+    "luigino": {
+      "name": "Luigino",
+      "location": "living_room",
+      "role": "culprit",
+      "sex": "male",
+      "personality": "Usually cheerful, but becomes quiet and avoids eye contact when worried.",
+      "account": [
+        {
+          "at": "15:10",
+          "text": "He folded some tea towels in the hall and sat on the front step for a while."
+        },
+        {
+          "at": "15:30",
+          "clue": "luigino_confession"
+        },
+        {
+          "at": "15:31",
+          "text": "He sat on the front step to get some fresh air."
+        },
+        {
+          "at": "16:00",
+          "text": "He feels well now."
+        }
+      ],
+      "wants": {
+        "want": "He wants to avoid being scolded.",
+        "fear": "He fears being told off for taking the baba and for the mess on the dog's bed."
+      },
+      "appearance": [
+        "Luigino is a child with tousled dark hair.",
+        "He wears a bright jumper and dark trousers."
+      ],
+      "views": {
+        "dog": "He thinks the dog is good company.",
+        "nonna": "He thinks Nonna has a lovely laugh.",
+        "rosa": "He thinks Rosa is easy to talk to.",
+        "nella": "He thinks Nella knows a lot about gardens."
+      },
+      "about": [
+        "Luigino likes helping Nonna in the kitchen.",
+        "He finds folding big towels awkward."
+      ]
+    },
+    "dog": {
+      "name": "The dog",
+      "location": "living_room",
+      "role": "suspect",
+      "sex": "male",
+      "nonverbal": true,
+      "personality": "A friendly, curious dog. In conversation use only short, simple concept labels with literal double asterisks such as **bed** or **coat**, accompanied by a natural dog action. He can wag his tail, bark, hurry a little way within his room or show a discoverable object by sniffing or nosing it. He never speaks or gives an account in sentences. Concept labels point to observable things in his current surroundings. Follow the given tells when their subjects come up.",
+      "account": [
+        {
+          "at": "15:20",
+          "text": "When Nonna began the washing, he settled by her chair in the hall and watched her fold a towel. He can point the investigator towards Nonna with a glance."
+        },
+        {
+          "at": "16:00",
+          "text": "He waits in the living room and looks up when someone speaks to him."
+        },
+        {
+          "at": "16:00",
+          "clue": "dog_lead_tell"
+        }
+      ],
+      "wants": {
+        "want": "To stay near Nonna and have his bed left comfortable and clean.",
+        "fear": "Being blamed or kept away from his bed because of the mess there."
+      },
+      "appearance": [
+        "The dog has a soft brown coat and floppy ears.",
+        "His lead is clipped to his collar."
+      ],
+      "views": {
+        "nonna": "He is fond of Nonna and settles readily near her.",
+        "luigino": "He is relaxed around Luigino."
+      },
+      "about": [
+        "He likes company.",
+        "He notices objects by sniffing them."
+      ]
+    },
+    "nonna": {
+      "name": "Nonna",
+      "location": "kitchen",
+      "role": "witness",
+      "sex": "female",
+      "personality": "A practical, loving grandmother who is careful about the house and gives children a fair chance to explain. She gives exact clock times in plain digits when she remembers them.",
+      "account": [
+        {
+          "at": "15:00",
+          "clue": "nonna_refused_baba"
+        },
+        {
+          "at": "15:20",
+          "clue": "nonna_saw_baba"
+        },
+        {
+          "at": "15:20",
+          "text": "She sorted the washing in the hall after checking the kitchen and the living room. From her chair she could not see inside either room. She did not see anyone take the baba or get sick."
+        },
+        {
+          "at": "15:20",
+          "clue": "nonna_view"
+        },
+        {
+          "at": "15:20",
+          "clue": "nonna_clean_bed"
+        },
+        {
+          "at": "15:20",
+          "clue": "nonna_saw_dog_on_lead"
+        },
+        {
+          "at": "15:35",
+          "clue": "nonna_found_mess"
+        },
+        {
+          "at": "15:45",
+          "text": "She took back the gardening book that Nella had borrowed."
+        }
+      ],
+      "wants": {
+        "want": "To learn what happened to her baba and have the dog's bed cleaned without unfairly blaming anyone.",
+        "fear": "That someone will be blamed without good evidence, or that the children will hide the truth from her."
+      },
+      "appearance": [
+        "Nonna has silver hair tied in a neat bun.",
+        "She wears a soft cardigan and carries a basket of washing."
+      ],
+      "views": {
+        "dog": "She thinks he is a dear companion.",
+        "luigino": "She likes how eager he is to help.",
+        "nella": "She likes swapping gardening tips with Nella.",
+        "rosa": "She finds Rosa good company."
+      },
+      "about": [
+        "Nonna likes gardening.",
+        "She prefers to finish the washing before sitting down to tea."
+      ]
+    },
+    "nella": {
+      "name": "Nella",
+      "location": "kitchen",
+      "role": "suspect",
+      "sex": "female",
+      "personality": "A polite, guarded neighbour. She may hold her cake tin tighter when pressed. In conversation before her authored admission, she sticks to her story about the book when pressed about the dessert or the fridge. She never offers a softened admission. She can calmly repeat her account or ask what the detective actually saw. When properly confronted with evidence, she admits what she meant to do plainly.",
+      "account": [
+        {
+          "at": "15:00",
+          "text": "She asked Nonna about her rum baba earlier in the afternoon."
+        },
+        {
+          "at": "15:10",
+          "text": "She had tea to get ready for at her house next door."
+        },
+        {
+          "at": "15:45",
+          "text": "She gave Nonna her borrowed gardening book back."
+        },
+        {
+          "at": "15:45",
+          "clue": "nella_intent"
+        }
+      ],
+      "wants": {
+        "want": "She wants to get home in time for tea without a fuss.",
+        "fear": "She worries that Nonna might lose trust in her."
+      },
+      "appearance": [
+        "Nella wears a neat coat and a bright scarf.",
+        "She has a cake tin tucked under one arm."
+      ],
+      "views": {
+        "nonna": "She admires how well Nonna looks after her plants.",
+        "rosa": "She thinks Rosa has a good memory.",
+        "luigino": "She thinks Luigino is usually cheerful."
+      },
+      "about": [
+        "Nella enjoys looking through gardening books.",
+        "She likes having people round for tea."
+      ]
+    },
+    "rosa": {
+      "name": "Rosa",
+      "location": "living_room",
+      "role": "witness",
+      "sex": "female",
+      "personality": "A friendly visitor who remembers times and small practical details. She answers plainly about what she saw or heard, and gives no opinion about anyone's intentions.",
+      "account": [
+        {
+          "at": "15:10",
+          "text": "She was at her own house for the first part of the afternoon."
+        },
+        {
+          "at": "15:15",
+          "clue": "rosa_promise"
+        },
+        {
+          "at": "15:30",
+          "text": "She brought back a borrowed bag of clothes pegs and waited by the front door for Nonna. From there she could see the living-room doorway. She could not see what happened inside."
+        },
+        {
+          "at": "15:30",
+          "clue": "rosa_saw_luigino"
+        },
+        {
+          "at": "15:40",
+          "text": "She stayed in the hall to fold the last of the washing with Nonna."
+        },
+        {
+          "at": "15:45",
+          "clue": "rosa_saw_nella"
+        }
+      ],
+      "wants": {
+        "want": "To return Nonna's clothes pegs and help with the washing.",
+        "fear": "Getting a time wrong."
+      },
+      "appearance": [
+        "Rosa has a calm face and curly hair.",
+        "She stands near the front door with a careful, observant manner."
+      ],
+      "views": {
+        "nonna": "She likes helping Nonna.",
+        "nella": "She usually finds Nella polite.",
+        "luigino": "She finds Luigino cheerful."
+      },
+      "about": [
+        "Rosa likes doing small jobs with company.",
+        "She prefers tea with a little milk."
+      ]
+    }
+  },
+  "clues": {
+    "nonna_refused_baba": {
+      "kind": "statement",
+      "fact": "At 15:00, Nella asked Nonna for the rum baba, and Nonna said she was saving it for after dinner.",
+      "source": {
+        "character": "nonna"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "baba_refused"
+    },
+    "nonna_saw_baba": {
+      "kind": "statement",
+      "fact": "At 15:20, Nonna saw the baba in the fridge and drew a small red star on the folded triangular tab of its gold liner. She had used the same kind of liner for several pastries and only marked this one.",
+      "source": {
+        "character": "nonna"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "marked_liner"
+    },
+    "nonna_view": {
+      "kind": "statement",
+      "fact": "Nonna watched the living room's only doorway from 15:20 until she found the mess on the dog's bed at 15:35. Luigino was the only one to go in. She wasn't watching the kitchen doorway.",
+      "source": {
+        "character": "nonna"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "hall_watch"
+    },
+    "nonna_found_mess": {
+      "kind": "statement",
+      "fact": "At 3:35 pm, three thirty-five in the afternoon, Nonna checked the fridge and found the baba already gone. She had been watching the house's only entrance from her chair since 15:20. Nella hadn't come in during that time.",
+      "source": {
+        "character": "nonna"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "discovery"
+    },
+    "luigino_denial": {
+      "kind": "statement",
+      "fact": "Luigino says he stayed outside while Nonna sorted the washing and did not go into the living room.",
+      "source": {
+        "character": "luigino"
+      },
+      "truth": false,
+      "why": "He hopes nobody noticed him go into the living room, so nobody will ask him how the bed got messy.",
+      "reached": {
+        "by": "first_meeting"
+      }
+    },
+    "luigino_confession": {
+      "kind": "statement",
+      "fact": "Luigino admits taking and eating the rum baba, then being sick on the dog's bed and dropping his napkin behind it.",
+      "source": {
+        "character": "luigino"
+      },
+      "truth": true,
+      "reached": {
+        "by": "gated",
+        "gate": {
+          "use": "luigino_at_the_bed"
+        }
+      },
+      "takes_back": [
+        "luigino_denial"
+      ],
+      "event": "baba_eaten",
+      "decisive": true
+    },
+    "rosa_promise": {
+      "kind": "statement",
+      "fact": "Rosa heard Nella promise to bring Nonna's rum baba to tea.",
+      "source": {
+        "character": "rosa"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "baba_refused"
+    },
+    "rosa_saw_nella": {
+      "kind": "statement",
+      "fact": "At 15:45, Rosa saw Nella come across from her own house with an empty cake tin and heard her say she was returning a book. Rosa then saw Nella open the fridge, holding the tin ready in her hands.",
+      "source": {
+        "character": "rosa"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "nella_visit"
+    },
+    "nella_intent": {
+      "kind": "statement",
+      "fact": "Nella admits she opened the fridge intending to take the baba for tea, but it was gone when she arrived.",
+      "source": {
+        "character": "nella"
+      },
+      "truth": true,
+      "reached": {
+        "by": "gated",
+        "gate": {
+          "use": "nella_concealed_visit",
+          "physical": true,
+          "require_use": true
+        }
+      },
+      "takes_back": [
+        "nella_dodges"
+      ],
+      "event": "nella_visit"
+    },
+    "liner_in_coat": {
+      "kind": "evidence",
+      "fact": "A torn, syrupy gold liner is tucked into Luigino's coat pocket. The folded tab is mostly gone. Two short red strokes run right up to a zigzag in the torn edge.",
+      "source": {
+        "location": "living_room",
+        "spot": "Luigino's coat"
+      },
+      "event": "baba_taken"
+    },
+    "napkin_behind_bed": {
+      "kind": "evidence",
+      "fact": "There is a crumpled, damp paper napkin just behind the dog's bed.",
+      "source": {
+        "location": "living_room",
+        "spot": "behind the dog's bed"
+      },
+      "event": "dog_bed_mess"
+    },
+    "dog_bed_tell": {
+      "kind": "tell",
+      "fact": "The dog sniffs behind his bed and gives a small bark.",
+      "source": {
+        "character": "dog"
+      },
+      "reached": {
+        "by": "seen",
+        "subject": "the bed"
+      }
+    },
+    "nonna_saw_dog_on_lead": {
+      "kind": "statement",
+      "fact": "Nonna kept the dog beside her on his lead from 15:20 to 15:35 while his muddy paws dried. He did not go into either room in that time.",
+      "source": {
+        "character": "nonna"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "hall_watch"
+    },
+    "nonna_clean_bed": {
+      "kind": "statement",
+      "fact": "At 15:20, Nonna put a clean cover on the dog's bed just before she sat down in the hall.",
+      "source": {
+        "character": "nonna"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "last_seen"
+    },
+    "rosa_saw_luigino": {
+      "kind": "statement",
+      "fact": "At 15:30, Rosa was at the front door and saw Luigino come out of the living room looking pale with his hand over his mouth.",
+      "source": {
+        "character": "rosa"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "dog_bed_mess"
+    },
+    "nella_dodges": {
+      "kind": "statement",
+      "fact": "Nella says she did not open Nonna's fridge on this visit.",
+      "source": {
+        "character": "nella"
+      },
+      "truth": false,
+      "reached": {
+        "by": "asked"
+      },
+      "why": "She fears losing Nonna's trust if she admits why she opened the fridge."
+    },
+    "dog_coat_tell": {
+      "kind": "tell",
+      "fact": "The dog goes to Luigino's coat near the living-room door and noses its pocket.",
+      "source": {
+        "character": "dog"
+      },
+      "reached": {
+        "by": "seen",
+        "subject": "the missing rum baba or the kitchen fridge"
+      }
+    },
+    "fridge_liner_fragment": {
+      "kind": "evidence",
+      "fact": "Nonna's empty serving dish is on the fridge shelf. A small gold triangle is caught under its rim. It bears a hand-drawn red star with two strokes cut off at a zigzag tear.",
+      "source": {
+        "location": "kitchen",
+        "spot": "inside the fridge"
+      },
+      "event": "baba_taken"
+    },
+    "bed_mess": {
+      "kind": "evidence",
+      "fact": "There is vomit on the dog's bed in the living room.",
+      "source": {
+        "location": "living_room"
+      },
+      "reached": {
+        "by": "opening"
+      },
+      "event": "dog_bed_mess"
+    },
+    "dog_lead_tell": {
+      "kind": "tell",
+      "fact": "The dog noses the lead clipped to his collar and turns his head towards Nonna.",
+      "source": {
+        "character": "dog"
+      },
+      "reached": {
+        "by": "seen",
+        "subject": "his lead or where he was"
+      },
+      "colour": true
+    }
+  },
+  "conclusions": {
+    "nella_concealed_visit": {
+      "text": "There is a reason to ask Nella if she meant to take the baba: she promised it for tea after Nonna said she was saving it, then opened the fridge with an empty cake tin ready.",
+      "rule": {
+        "all": [
+          "rosa_saw_nella",
+          "rosa_promise",
+          "nonna_refused_baba"
+        ]
+      }
+    },
+    "nella_cleared": {
+      "text": "Nonna saw the baba and changed the dog's bed cover at 15:20, then watched the house's only entrance. Nella did not enter before the missing baba and the mess were found at 15:35. Rosa saw her arrive ten minutes later with the tin.",
+      "rule": {
+        "all": [
+          "nonna_saw_baba",
+          "nonna_clean_bed",
+          "nonna_found_mess",
+          "nonna_view",
+          "rosa_saw_nella"
+        ]
+      },
+      "clears": "nella"
+    },
+    "dog_cleared": {
+      "text": "Nonna had the dog beside her on his lead from the time she saw the baba and put a clean cover on his bed until she discovered the baba missing and the bed dirty. He could not reach either room.",
+      "rule": {
+        "all": [
+          "nonna_saw_dog_on_lead",
+          "nonna_saw_baba",
+          "nonna_clean_bed",
+          "nonna_found_mess",
+          "bed_mess"
+        ]
+      },
+      "clears": "dog"
+    },
+    "luigino_culprit": {
+      "text": "Luigino took the rum baba and was sick on the dog's bed.",
+      "rule": {
+        "any": [
+          {
+            "all": [
+              "liner_match",
+              "nonna_clean_bed",
+              "nonna_view",
+              "bed_mess"
+            ]
+          },
+          "luigino_confession"
+        ]
+      },
+      "culprit": "luigino"
+    },
+    "nella_guilt_basis": {
+      "text": "Nella's admission explains the tin and the visit to the fridge. Nonna had found the baba missing before Nella arrived.",
+      "rule": {
+        "all": [
+          "nella_concealed_visit",
+          "nella_intent",
+          "nella_cleared"
+        ]
+      },
+      "resolves": "Nella's misleading appearance"
+    },
+    "luigino_at_the_bed": {
+      "text": "Nonna saw Luigino enter the living room and Rosa saw him leave looking pale and covering his mouth. There is a damp napkin behind the bed where Nonna had just put a clean cover before finding the mess.",
+      "rule": {
+        "all": [
+          "nonna_clean_bed",
+          "nonna_view",
+          "bed_mess",
+          "rosa_saw_luigino",
+          "napkin_behind_bed"
+        ]
+      }
+    },
+    "liner_match": {
+      "text": "The little gold triangle under the dish belongs to the liner in Luigino's pocket: its zigzag tear joins the liner and the two red strokes complete the star Nonna drew on this baba's liner.",
+      "rule": {
+        "all": [
+          "nonna_saw_baba",
+          "liner_in_coat",
+          "fridge_liner_fragment"
+        ]
+      },
+      "decisive": true
+    }
+  },
+  "visual_direction": {
+    "art_style": "Warm, hand-painted children’s mystery storybook illustrations with soft edges.",
+    "color_palette": "Warm cream, honey wood, muted terracotta and soft greens.",
+    "mood": "A cosy family home with a small afternoon mystery.",
+    "lighting": "Gentle afternoon daylight."
+  }
+}

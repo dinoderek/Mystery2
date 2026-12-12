@@ -1,21 +1,22 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import type { TurnChoice } from '@my2/shared';
+  import type { GameTurnRequest } from '@my2/shared';
   import type { GameState } from '$lib/types/game';
   import { MENU_TABS, moveChoices, searchChoices, talkChoices, type MenuTab } from '$lib/domain/command-choices';
 
   let { menu, game, onchoose, onclose }: {
     menu: MenuTab;
     game: GameState;
-    onchoose: (choice: TurnChoice) => void;
+    onchoose: (input: GameTurnRequest['input']) => void;
     onclose: () => void;
   } = $props();
 
-  const LABELS: Record<MenuTab, string> = { talk: 'Talk', search: 'Search', move: 'Go' };
+  const LABELS: Record<MenuTab, string> = { talk: 'Talk', search: 'Search', move: 'Go', accuse: 'Accuse' };
   const QUESTIONS: Record<MenuTab, string> = {
     talk: 'Who do you want to talk to?',
     search: 'Where do you want to search?',
     move: 'Where do you want to go?',
+    accuse: 'Tell the judge who did it and why.',
   };
 
   let dialog: HTMLDialogElement;
@@ -60,9 +61,9 @@
     onclose();
   }
 
-  function choose(choice: TurnChoice) {
+  function choose(input: GameTurnRequest['input']) {
     dialog.close();
-    onchoose(choice);
+    onchoose(input);
   }
 </script>
 
@@ -75,7 +76,7 @@
 >
   <h2 id="command-choices-title" class="shrink-0 text-lg font-bold">What do you want to do?</h2>
 
-  <div role="tablist" aria-label="Actions" class="flex shrink-0 gap-2">
+  <div role="tablist" aria-label="Actions" class="grid shrink-0 grid-cols-4 gap-2">
     {#each MENU_TABS as name (name)}
       <button
         type="button"
@@ -86,7 +87,7 @@
         tabindex={tab === name ? 0 : -1}
         bind:this={tabButtons[name]}
         onclick={() => select(name)}
-        class="min-h-11 flex-1 border px-2 text-t-bright hover:border-t-primary focus-visible:border-t-primary aria-selected:border-t-primary aria-selected:bg-t-primary/10 aria-selected:text-t-primary {tab === name ? '' : 'border-t-muted/40'}"
+        class="min-h-11 border px-1 text-sm text-t-bright hover:border-t-primary focus-visible:border-t-primary aria-selected:border-t-primary aria-selected:bg-t-primary/10 aria-selected:text-t-primary {tab === name ? '' : 'border-t-muted/40'}"
       >
         {LABELS[name]}
       </button>
@@ -151,6 +152,16 @@
 
       {#if tab === 'search'}
         <p class="text-sm text-t-muted">Or type <span class="text-t-bright">search</span> and anything else you want to look at.</p>
+      {/if}
+
+      {#if tab === 'accuse'}
+        <button
+          type="button"
+          onclick={() => choose('accuse')}
+          class="block min-h-11 w-full border border-t-muted/40 px-3 py-2 text-left font-bold text-t-bright hover:border-t-primary focus-visible:border-t-primary"
+        >
+          Start accusation
+        </button>
       {/if}
     </div>
   </div>

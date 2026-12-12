@@ -3,22 +3,30 @@
   import { gameSessionStore } from "$lib/domain/store.svelte";
   import { isCoarsePointer, shouldFocusInput } from "$lib/domain/input-focus";
   import { beginInvestigation, returnToMysteryList } from "$lib/domain/session-prompts";
+  import TerminalSpinner from "./TerminalSpinner.svelte";
 
   let inputValue = $state("");
   let inputElement = $state<HTMLInputElement | null>(null);
   let hasFocusedInput = $state(false);
-  // Set by a sent line; the input is disabled while the turn runs, so the focus
-  // is given back once it is enabled again.
+  // Give focus back to the input when it returns after a sent line.
   let focusWhenReady = $state(false);
 
+  const mode = $derived(gameSessionStore.state?.mode);
+  const loading = $derived(gameSessionStore.status === "loading");
+  const endAction = $derived(
+    mode === "talk" ? { label: "END TALK", command: "bye" }
+      : mode === "accuse" ? { label: "BACK", command: "back" }
+        : null,
+  );
+
   let placeholder = $derived(
-    gameSessionStore.state?.mode === "talk"
+    mode === "talk"
       ? "> Talk mode..."
-      : gameSessionStore.state?.mode === "accuse"
+      : mode === "accuse"
         ? "> Accuse mode..."
         : gameSessionStore.askingAboutCase
           ? "> Ask about the case, or type done..."
-          : gameSessionStore.state?.mode === "ended"
+          : mode === "ended"
           ? "> Case is over..."
           : "> Explore mode...",
   );
@@ -33,8 +41,8 @@
   );
 
   let disabled = $derived(
-    gameSessionStore.status === "loading" ||
-      (gameSessionStore.state?.mode === "ended" && !gameSessionStore.askingAboutCase) ||
+    loading ||
+      (mode === "ended" && !gameSessionStore.askingAboutCase) ||
       showReadOnlyPrompt ||
       showBeginPrompt,
   );
@@ -129,9 +137,11 @@
   </div>
 {/snippet}
 
-<div class="mt-2 pt-2">
+<div class="mt-2 pt-2" data-testid="game-input-area">
   {#if showReadOnlyPrompt}
     {@render endState()}
+  {:else if loading}
+    <TerminalSpinner class="flex min-h-11 items-center justify-center" text="Narrator is thinking..." />
   {:else if showBeginPrompt}
     <button
       type="button"
@@ -161,7 +171,7 @@
         spellcheck="false"
         enterkeyhint="send"
       />
-      {#if gameSessionStore.state?.mode === "explore"}
+      {#if mode === "explore"}
         <button
           type="button"
           data-testid="act-button"
@@ -170,6 +180,14 @@
           class="min-h-11 shrink-0 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary disabled:opacity-50"
         >
           [ ACT ]
+        </button>
+      {:else if endAction}
+        <button
+          type="button"
+          onclick={() => gameSessionStore.submitInput(endAction.command)}
+          class="min-h-11 shrink-0 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary"
+        >
+          [ {endAction.label} ]
         </button>
       {/if}
       <button

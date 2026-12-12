@@ -66,7 +66,7 @@ test.describe('Case notebook', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
     await expect(page.getByText('Crumbs on the floor.')).toBeVisible();
 

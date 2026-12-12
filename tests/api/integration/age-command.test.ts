@@ -59,7 +59,7 @@ describe("changing the reading age mid-game", () => {
   describe("the age command", () => {
     it("sets the profile's age, saves one age_change, and is not counted", async () => {
       const gameId = await startMockGame(auth);
-      await playLine(auth, gameId, "search");
+      await playLine(auth, gameId, "look around");
       const before = readStoredSession(gameId);
 
       const answer = await send(gameId, "age 9");
@@ -79,7 +79,7 @@ describe("changing the reading age mid-game", () => {
     it("writes the next narrated event at the new age", async () => {
       const gameId = await startMockGame(auth);
       await send(gameId, "age 9");
-      await playLine(auth, gameId, "search");
+      await playLine(auth, gameId, "look around");
 
       expect(trail(gameId)).toEqual([["start", 8], ["age_change", { from: 8, to: 9 }], ["search", 9]]);
     });
@@ -131,7 +131,7 @@ describe("changing the reading age mid-game", () => {
       await send(first, "age 10");
       expect(trail(second)).toEqual([["start", 8]]);
 
-      await playLine(auth, second, "search");
+      await playLine(auth, second, "look around");
       expect(trail(second)).toEqual([["start", 8], ["age_change", { from: 8, to: 10 }], ["search", 10]]);
     });
 
@@ -141,7 +141,7 @@ describe("changing the reading age mid-game", () => {
       await send(first, "age 9");
       await send(first, "age 10");
 
-      await playLine(auth, second, "search");
+      await playLine(auth, second, "look around");
 
       expect(trail(second)).toEqual([["start", 8], ["age_change", { from: 8, to: 10 }], ["search", 10]]);
     });
@@ -150,7 +150,7 @@ describe("changing the reading age mid-game", () => {
   describe("a change made in settings", () => {
     it("is recorded before the next narration, and leads that turn's answer", async () => {
       const gameId = await startMockGame(auth);
-      await playLine(auth, gameId, "search");
+      await playLine(auth, gameId, "look around");
       await setAgeInSettings(6);
 
       const turn = await playLine(auth, gameId, "go to the Living Room");
@@ -163,7 +163,7 @@ describe("changing the reading age mid-game", () => {
 
     it("is recorded when the game is resumed, once, and not again on the next turn", async () => {
       const gameId = await startMockGame(auth);
-      await playLine(auth, gameId, "search");
+      await playLine(auth, gameId, "look around");
       await setAgeInSettings(7);
 
       const resumed = await resume(gameId);
@@ -219,8 +219,8 @@ describe("changing the reading age mid-game", () => {
       await send(changed, "age 9");
       await send(changed, "age 8");
 
-      const a = await playLine(auth, plain, "search");
-      const b = await playLine(auth, changed, "search");
+      const a = await playLine(auth, plain, "look around");
+      const b = await playLine(auth, changed, "look around");
 
       expect(b.events.at(-1)?.narration_parts).toEqual(a.events.at(-1)?.narration_parts);
     });

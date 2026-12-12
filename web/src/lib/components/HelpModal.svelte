@@ -32,8 +32,8 @@
         <section>
           <h3 class="text-t-primary font-bold mb-1">EXPLORE MODE</h3>
           <ul class="list-disc list-inside pl-4 space-y-1">
-            <li><span class="text-t-bright">move</span> - Pick a place and see who is there</li>
-            <li><span class="text-t-bright">talk</span> - Pick someone here to talk to</li>
+            <li><span class="text-t-bright">act / a</span> - Open the action menu: talk, search or go</li>
+            <li><span class="text-t-bright">talk / search / go</span> - Open the action menu at that tab</li>
             <li>
               <span class="text-t-bright">go to / move to / travel to / head towards / go / move [location]</span>
               - Move to a location
@@ -43,8 +43,12 @@
               - Start a conversation
             </li>
             <li>
-              <span class="text-t-bright">search / look around / inspect / look</span>
+              <span class="text-t-bright">look around / look</span>
               - Search the current location
+            </li>
+            <li>
+              <span class="text-t-bright">search / inspect / look [spot]</span>
+              - Search a particular spot
             </li>
             <li>
               <span class="text-t-bright">accuse [statement]</span>

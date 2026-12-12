@@ -310,7 +310,7 @@ describe("a mock-AI playtest on prod", () => {
     const ada = await Player.create(first.url, "Ada", 8);
     const ben = await Player.create(first.url, "Ben", 10);
     const won = await ada.startGame();
-    const wonEnd = await ada.play(won, ["search", "inspect the pantry shelf", "go to the Living Room", "search", "accuse", "I think it was Alice, because of the empty cookie jar.", "Alice did it: the score sheet shows Bob was playing the board game all through noon."]);
+    const wonEnd = await ada.play(won, ["look around", "inspect the pantry shelf", "go to the Living Room", "look around", "accuse", "I think it was Alice, because of the empty cookie jar.", "Alice did it: the score sheet shows Bob was playing the board game all through noon."]);
     expect(wonEnd.result, "Ada's game is won").toBe("win");
     const lost = await ben.startGame();
     await ben.play(lost, ["dance", "accuse Bob took the cookies", "It was Bob"]);

@@ -190,12 +190,14 @@ function startResponse(
   readingAge: number,
   opened: { gameId: string; narration: string; narrationParts: ReturnType<typeof createNarrationPart>[] },
 ): Response {
+  const marks = notebookMarks(blueprint.clue_graph, []);
   const state = buildGameState(blueprint, opened.narration, {
     discovered_clues: markClues(blueprint.clue_graph,
       buildDiscoveryRecords(blueprint, [{ event_type: "start", payload: startPayload(blueprint) }]),
-      notebookMarks(blueprint.clue_graph, [])),
+      marks),
     // Before anything is played, every lead is new.
-    leads: notebookMarks(blueprint.clue_graph, []).leads,
+    leads: marks.leads,
+    search_spots: marks.search_spots,
     action_count: 0,
     accusations_left: ACCUSATIONS,
     location: blueprint.world.starting_location_id,

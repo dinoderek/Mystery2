@@ -180,10 +180,10 @@ test.describe('Command Input', () => {
     await expect(notebook.getByText('At the Garden')).toBeVisible();
   });
 
-  test('lets the keyboard select a destination and close an empty talk picker', async ({ page }) => {
+  test('drives the action menu from the keyboard: each verb opens its tab, arrows switch tabs', async ({ page }) => {
     const requests = await stubTurns(page, ({ input }) => {
-      if (input === 'move') return createTurnViewResponse({ view: 'move' });
-      if (input === 'talk') return createTurnViewResponse({ view: 'talk' });
+      if (typeof input === 'string') return createTurnViewResponse({ view: input === 'a' ? 'act' : (input as 'move' | 'talk') });
+      if (input.type === 'search') return playedTurn('search', 'Crumbs line the jar.', { state: { location: 'loc-barn', action_count: 2 } });
       return playedTurn('move', 'You move to the barn.', {
         payload: { location_id: 'loc-barn', location_name: 'Barn' },
         state: { location: 'loc-barn', action_count: 1 },
@@ -192,25 +192,48 @@ test.describe('Command Input', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
+    const menu = page.getByRole('dialog', { name: 'What do you want to do?' });
     await input.fill('move');
     await input.press('Enter');
-    const move = page.getByRole('dialog', { name: 'Where do you want to go?' });
-    await expect(move.getByRole('button', { name: /Garden Bob/ })).toBeFocused();
+    await expect(menu.getByRole('tab', { name: 'Go' })).toHaveAttribute('aria-selected', 'true');
+    await expect(menu.getByRole('button', { name: /Garden Bob/ })).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(move.getByRole('button', { name: /Barn Nobody here/ })).toBeFocused();
+    await expect(menu.getByRole('button', { name: /Barn Nobody here/ })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.getByText('You move to the barn.')).toBeVisible();
 
     await input.fill('talk');
     await input.press('Enter');
-    const talk = page.getByRole('dialog', { name: 'Who do you want to talk to?' });
-    await expect(talk.getByText('Nobody is here to talk to.')).toBeVisible();
+    await expect(menu.getByRole('tab', { name: 'Talk' })).toHaveAttribute('aria-selected', 'true');
+    await expect(menu.getByText('Nobody is here to talk to.')).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
+    await expect(menu.getByRole('tab', { name: 'Go' })).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect(menu.getByRole('tab', { name: 'Search' })).toHaveAttribute('aria-selected', 'true');
+    await expect(menu.getByRole('button', { name: /Look around the room Not searched yet/ })).toBeFocused();
+    await expect(menu.getByText('Or type search and anything else you want to look at.')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(menu.getByRole('button', { name: /the cookie jar Not searched yet/ })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('Crumbs line the jar.')).toBeVisible();
+    await expect(page.getByText('search the cookie jar', { exact: true })).toBeVisible();
+
+    // With nobody here, `a` and [ ACT ] open at Search; Escape closes and gives the input back.
+    await input.fill('a');
+    await input.press('Enter');
+    await expect(menu.getByRole('tab', { name: 'Search' })).toHaveAttribute('aria-selected', 'true');
     await page.keyboard.press('Escape');
-    await expect(talk).toBeHidden();
+    await expect(menu).toBeHidden();
     await expect(input).toBeFocused();
-    await expect(page.locator('[data-speaker-kind="investigator"]')).toHaveCount(1);
-    await expect(page.getByText('move to Barn', { exact: true })).toBeVisible();
-    expect(requests.map(({ input }) => input)).toEqual(['move', { type: 'move', destination: 'loc-barn' }, 'talk']);
+    await page.getByTestId('act-button').click();
+    await expect(menu.getByRole('tab', { name: 'Search' })).toHaveAttribute('aria-selected', 'true');
+    await menu.getByRole('button', { name: '[ CLOSE ]' }).click();
+
+    await expect(page.locator('[data-speaker-kind="investigator"]')).toHaveCount(2);
+    expect(requests.map(({ input }) => input)).toEqual([
+      'move', { type: 'move', destination: 'loc-barn' }, 'talk', { type: 'search', spot: 'the cookie jar' }, 'a',
+    ]);
   });
 
   test('shows inline guidance for unrecognized commands', async ({ page }) => {
@@ -307,11 +330,11 @@ test.describe('Command Input', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
     await expect(page.getByText('You search the kitchen carefully.')).toBeVisible();
 
-    expect(requests).toEqual([{ game_id: GAME_ID, input: 'search' }]);
+    expect(requests).toEqual([{ game_id: GAME_ID, input: 'look around' }]);
   });
 
   test('sends the end-of-conversation line as typed', async ({ page }) => {
@@ -520,7 +543,7 @@ test.describe('Command Input', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
 
     await expect(page.getByTestId('terminal-spinner')).toBeVisible();
@@ -539,7 +562,7 @@ test.describe('Command Input', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
 
     // While it retries, the player sees only the narrator thinking.
@@ -558,7 +581,7 @@ test.describe('Command Input', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
 
     await expect(page.getByText(/That did not work, even after 3 tries/)).toBeVisible();
@@ -574,7 +597,7 @@ test.describe('Command Input', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
 
     await expect(page.getByText(/Request failed:/)).toBeVisible();
@@ -590,7 +613,7 @@ test.describe('Command Input', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
 
     await expect(page.getByText('Request failed: Another turn for this game was saved first')).toBeVisible();
@@ -609,7 +632,7 @@ test.describe('Command Input', () => {
     await bootstrapSession(page);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
 
     await expect(page.getByText(/not in the shape this page expects/)).toBeVisible();

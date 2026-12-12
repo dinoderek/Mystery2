@@ -34,7 +34,7 @@ test('the input and the latest narration stay visible as the viewport shrinks', 
   await page.getByTestId('case-card-1').tap();
   await page.getByTestId('begin-investigation-prompt').tap();
   const input = page.locator('input[type="text"]');
-  await input.fill('search');
+  await input.fill('look around');
   await page.getByTestId('send-button').tap();
   const latest = page.getByText('LAST LINE OF THE STORY');
   await expect(latest).toBeVisible();

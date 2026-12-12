@@ -102,6 +102,14 @@ function turnEntries(body: TurnPlayedResponse): TranscriptEntry[] {
   return entries.length > 0 ? entries : [ACTION_COMPLETED];
 }
 
+/** What opening the action menu says, by the tab a line opened it at. */
+const MENU_FEEDBACK: Record<string, string> = {
+  act: "(The action menu opens. Type `move to <place>`, `talk to <name>`, `look around` or `search <spot>`.)",
+  move: "(The action menu opens at Go. Type `move to <place>` with a place from PLACES.)",
+  talk: "(The action menu opens at Talk. Type `talk to <name>` with someone listed under People here.)",
+  search: "(The action menu opens at Search. Type `look around`, or `search <spot>` with a spot named here.)",
+};
+
 /**
  * What the investigator is told for a line that played nothing, in the words
  * the browser would answer it with, or a screen it opens: the investigator's
@@ -114,12 +122,7 @@ function feedbackFor(body: TurnRefusedResponse | TurnViewResponse | TurnAgeRespo
     return { echo: true, text: body.event?.narration_parts[0]?.text ?? ageUnchangedNote(body.reading_age) };
   }
   if (body.view === "help") return { echo: true, text: body.note ?? "" };
-  if (body.view === "move") {
-    return { echo: false, text: "(The move picker opens. Type `move to <place>` with a place from PLACES.)" };
-  }
-  if (body.view === "talk") {
-    return { echo: false, text: "(The talk picker opens. Type `talk to <name>` with someone listed under People here.)" };
-  }
+  if (body.view in MENU_FEEDBACK) return { echo: false, text: MENU_FEEDBACK[body.view] };
   return {
     echo: false,
     text: body.section

@@ -44,7 +44,7 @@ test('the notebook shows a new lead, then a statement taken back', async ({ page
   await expect(leads.getByText('[ NEW ]').first()).toBeVisible();
   await page.keyboard.press('Escape');
 
-  await play('search');
+  await play('look around');
   await play('go to the garden');
   await play('talk to Mr. Thorne');
   await openClues();

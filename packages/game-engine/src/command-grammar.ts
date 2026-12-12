@@ -35,7 +35,7 @@ export type GameAction =
 
 export type RefusalKind = "missing-target" | "invalid-target" | "unrecognized";
 
-export type GrammarView = "help" | "notebook" | "locations" | "characters" | "move" | "talk";
+export type GrammarView = "help" | "notebook" | "locations" | "characters" | "act" | "move" | "talk" | "search";
 
 /** What a typed line means. */
 export type Interpretation =
@@ -53,6 +53,11 @@ const LOCATION_LIST_ALIASES = ["where can i go", "locations"] as const;
 const CHARACTER_LIST_ALIASES = ["who is here", "characters"] as const;
 const HELP_ALIASES = ["help"] as const;
 const QUIT_ALIASES = ["quit", "exit"] as const;
+// Each bare verb opens the action menu at its tab; `a` and `act` open it at the
+// game's choice of tab.
+const MENU_ALIASES: Record<string, "act" | "move" | "talk" | "search"> = {
+  a: "act", act: "act", move: "move", go: "move", talk: "talk", search: "search",
+};
 const END_TALK_ALIASES = ["goodbye", "see you", "leave", "bye", "end"] as const;
 const NOTEBOOK_ALIASES = ["notebook", "n"] as const;
 const AGE_ALIAS = "age";
@@ -64,7 +69,7 @@ const DONE_ALIASES = ["done", ...QUIT_ALIASES, ...END_TALK_ALIASES] as const;
 
 const MODE_HINTS: Record<GameMode, string> = {
   explore:
-    "Commands: move to/go to <location>, talk to <character>, search, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details.",
+    "Commands: act, move to/go to <location>, talk to <character>, look around, search <spot>, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details.",
   talk: "Commands: <question>, bye, notebook, age <number>, help, quit. Type 'help' for details.",
   accuse: "Commands: <who did it and why>, back, notebook, age <number>, help, quit. Type 'help' for details.",
   ended: "Commands: notebook, age <number>, help, quit. Type 'help' for details.",
@@ -316,8 +321,8 @@ function interpretExplore(text: string, rawInput: string, state: GrammarState): 
   if (isAliasExact(text, QUIT_ALIASES)) {
     return { kind: "quit" };
   }
-  if (text === "move" || text === "talk") {
-    return { kind: "view", view: text, section: null };
+  if (Object.hasOwn(MENU_ALIASES, text)) {
+    return { kind: "view", view: MENU_ALIASES[text], section: null };
   }
   // The list commands open the notebook section that holds the same facts.
   // Explore-only on purpose: in talk mode "who is here?" is a question.

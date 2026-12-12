@@ -140,7 +140,7 @@
   {#if gameSessionStore.choiceMenu && gameSessionStore.state}
     <CommandChoices
       menu={gameSessionStore.choiceMenu}
-      state={gameSessionStore.state}
+      game={gameSessionStore.state}
       onchoose={(choice) => gameSessionStore.submitInput(choice)}
       onclose={() => (gameSessionStore.choiceMenu = null)}
     />

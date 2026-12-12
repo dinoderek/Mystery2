@@ -72,7 +72,7 @@ test.describe('Session prompts and the input, with a keyboard', () => {
     const input = page.locator('input[type="text"]');
     await expect(input).toBeFocused();
 
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
     await expect(page.getByText('Search 1.')).toBeVisible();
     await expect(input).toBeFocused();
@@ -82,7 +82,7 @@ test.describe('Session prompts and the input, with a keyboard', () => {
     await expect(page.getByText('Search 2.')).toBeVisible();
     await expect(input).toBeFocused();
 
-    expect(requests.map((request) => request.input)).toEqual(['search', 'search the shelf']);
+    expect(requests.map((request) => request.input)).toEqual(['look around', 'search the shelf']);
   });
 
   test('Tab and Escape work the notebook from the end state, and any other key leaves', async ({ page }) => {

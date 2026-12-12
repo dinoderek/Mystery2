@@ -5,9 +5,9 @@ steps
   0  (start)  mode=explore actions=0
   1  (enter)  mode=explore actions=0
   2  "go to living room"  mode=explore actions=1
-  3  "search"  mode=explore actions=2 clues=clue_score_sheet
+  3  "look around"  mode=explore actions=2 clues=clue_score_sheet
   4  "go to kitchen"  mode=explore actions=3
-  5  "search"  mode=explore actions=4 clues=clue_crumbs
+  5  "look around"  mode=explore actions=4 clues=clue_crumbs
   6  "search the pantry shelf"  mode=explore actions=5 clues=clue_jar
   7  "talk to alice"  mode=talk actions=6 clues=alice_blames_bob,alice_flour
   8  "Where were you?"  mode=talk actions=6
@@ -37,13 +37,13 @@ pages
   page 2 location "Living Room"
     step 2 | You (investigator): "go to living room"
     step 2 | Narrator (narrator): "[Mock] You arrive at Living Room. The living room is cosy, with a sofa and a tall bookshelf. A board game is laid out on the low table. Bob is here."
-    step 3 | You (investigator): "search"
+    step 3 | You (investigator): "look around"
     step 3 | Narrator (narrator): "[Mock] You search Living Room and uncover a clue: The board game's score sheet shows a move written in Bob's handwriting every five minutes from half past eleven to half past twelve. A small brown moth flutters past you in Living Room."
     step 3 | System (system): "You could search behind the bookshelf."
   page 3 location "Kitchen"
     step 4 | You (investigator): "go to kitchen"
     step 4 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
-    step 5 | You (investigator): "search"
+    step 5 | You (investigator): "look around"
     step 5 | Narrator (narrator): "[Mock] You search Kitchen and uncover a clue: A trail of cookie crumbs runs from the pantry to the back of the kitchen, not towards the living room. (That points to the pantry shelf in Kitchen.) A small brown moth flutters past you in Kitchen."
     step 5 | System (system): "You could search the pantry shelf or under the kitchen sink."
     step 6 | You (investigator): "search the pantry shelf"

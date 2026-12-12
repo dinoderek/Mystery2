@@ -13,6 +13,7 @@ const CASE = readMockCase();
 const STANDING = {
   discovered_clues: [],
   leads: [],
+  search_spots: [],
   action_count: 7,
   accusations_left: 3,
   location: "loc-kitchen",

@@ -19,6 +19,9 @@ import type { PlayedGame } from "./game.ts";
 import type { Divergence } from "./investigator.ts";
 import { renderEntry } from "./view.ts";
 
+/** Views that open the action menu: asked for, so never a parser rejection. */
+const MENU_VIEWS = new Set(["act", "move", "talk", "search"]);
+
 /** The parts of a clue-graph case's world view a game's folder reads. */
 export interface PlaytestBlueprint {
   clue_graph: ClueGraphCase;
@@ -147,7 +150,7 @@ export function summarizeGame({
     action_count: game.finalState.action_count,
     ...countAccusations(game.steps, game.result),
     parser_rejections: game.steps.filter(({ action }) => action.kind === "refused"
-      || (action.kind === "view" && action.view !== "move" && action.view !== "talk")).length,
+      || (action.kind === "view" && !MENU_VIEWS.has(action.view))).length,
     failed_calls: game.steps.filter((step) => step.response && !step.response.ok).length,
     clues_found: found.length,
     clues_total: countBlueprintClues(blueprint),

@@ -11,6 +11,7 @@ import {
   GameGetResponseSchema,
   GameStartResponseSchema,
   GameTurnResponseSchema,
+  type GameTurnRequest,
   clueGraphCaseId,
   validateClueGraph,
   type ClueGraphCase,
@@ -172,7 +173,7 @@ describe("clue-graph sessions and turns", () => {
     return GameStartResponseSchema.parse(await response.json());
   }
 
-  async function play(gameId: string, input: string, createProvider?: (profile: Profile) => AIProvider) {
+  async function play(gameId: string, input: GameTurnRequest["input"], createProvider?: (profile: Profile) => AIProvider) {
     const result = GameTurnResponseSchema.parse(
       await playTurn(ctx, { game_id: gameId, input }, {
         req: new Request("http://test/api/game-turn"),
@@ -252,7 +253,7 @@ describe("clue-graph sessions and turns", () => {
 
   it("gives first words with the greeting, records an opened gate's clue that turn and applies its retraction", async () => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
-    await play(opened.game_id, "search");
+    await play(opened.game_id, "look around");
     await play(opened.game_id, "go to the garden");
     const greeting = await play(opened.game_id, "talk to Mr. Thorne");
     expect(greeting.revealed_clues.map((clue) => clue.id)).toEqual([
@@ -283,7 +284,7 @@ describe("clue-graph sessions and turns", () => {
     expect(keys(opened.state.leads)).toContain("meet:thorne");
     expect(opened.state.leads?.every((lead) => lead.new)).toBe(true);
 
-    const searched = await play(opened.game_id, "search");
+    const searched = await play(opened.game_id, "look around");
     expect(searched.leads?.every((lead) => !lead.new)).toBe(true);
     const moved = await play(opened.game_id, "go to the garden");
     expect(moved.leads?.find((lead) => lead.key === "meet:thorne")?.new).toBe(false);
@@ -537,7 +538,7 @@ describe("clue-graph sessions and turns", () => {
 
   it("files an offered id by what it is, whichever list the narrator put it in", async () => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
-    await play(opened.game_id, "search");
+    await play(opened.game_id, "look around");
     await play(opened.game_id, "go to the garden");
     await play(opened.game_id, "talk to Mr. Thorne");
     const line = await play(opened.game_id, "Look at these prints", reporting([], ["clue_thorne_measured"]));
@@ -614,9 +615,18 @@ describe("clue-graph sessions and turns", () => {
     const graph = fixture();
     installed(graph);
     const opened = await start(clueGraphCaseId(graph.metadata.id));
-    const plain = await play(opened.game_id, "search");
+    const plain = await play(opened.game_id, "look around");
     expect(plain.revealed_clues.map((clue) => clue.id)).toEqual(["clue_boot_prints"]);
-    const again = await play(opened.game_id, "search");
+    // The menu lists the room and the visible spots; the hidden water butt is neither listed nor choosable.
+    expect(plain.search_spots).toEqual([
+      { spot: null, searched: true },
+      { spot: "the broken side window", searched: false },
+      { spot: "the smashed pumpkin", searched: false },
+      { spot: "the toppled bench", searched: false },
+    ]);
+    const butt = { type: "search", spot: "the water butt by the door" } as const;
+    await expect(play(opened.game_id, butt)).rejects.toMatchObject({ status: 400, reason: "invalid_spot" });
+    const again = await play(opened.game_id, "look around");
     expect(again.revealed_clues).toEqual([]);
 
     const early = await play(opened.game_id, "search the water butt");
@@ -629,8 +639,10 @@ describe("clue-graph sessions and turns", () => {
     expect(pointer.revealed_clues.map((clue) => clue.id)).toContain("react_toby_pocket");
     await play(opened.game_id, "bye");
     await play(opened.game_id, "go to the greenhouse");
-    const found = await play(opened.game_id, "search the water butt");
+    const found = await play(opened.game_id, butt);
     expect(found.revealed_clues.map((clue) => clue.id)).toEqual(["clue_key_in_water_butt"]);
+    expect(found.search_spots.at(-1)).toEqual({ spot: "the water butt by the door", searched: true });
+    expect((await ctx.events.listBySession(opened.game_id)).at(-1)?.payload?.input).toBe("search the water butt by the door");
   });
 
   it("fails a search that reports another clue than its spot holds", async () => {
@@ -638,7 +650,7 @@ describe("clue-graph sessions and turns", () => {
     const events = await ctx.events.listBySession(opened.game_id);
     const wrong = answering(() => ({ narration: "Found!", revealed_clue_id: "clue_glass_outside", costs_turn: true, input_understood: true }));
     await expect(play(opened.game_id, "search the smashed pumpkin", wrong)).rejects.toBeInstanceOf(RetriableAIError);
-    await expect(play(opened.game_id, "search", wrong)).rejects.toBeInstanceOf(RetriableAIError);
+    await expect(play(opened.game_id, "look around", wrong)).rejects.toBeInstanceOf(RetriableAIError);
     expect(await ctx.events.listBySession(opened.game_id)).toEqual(events);
   });
 
@@ -827,7 +839,7 @@ describe("clue-graph sessions and turns", () => {
       const seen = new Map<string, Record<string, unknown>>();
       const noting = notingAll(seen);
       const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
-      await play(opened.game_id, "search", noting);
+      await play(opened.game_id, "look around", noting);
       await play(opened.game_id, "go to the garden", noting);
       const greeting = await play(opened.game_id, "talk to Mr. Thorne", noting);
       expect(greeting.revealed_clues.map((clue) => [clue.id, clue.text])).toContainEqual(["react_thorne_boot", noted("react_thorne_boot")]);

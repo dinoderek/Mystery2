@@ -134,7 +134,7 @@ describe("ACTIONS registry", () => {
     });
     expect(ACTIONS.search.endpoint.body(given, { type: "search" }, "g1")).toEqual({
       game_id: "g1",
-      input: "search",
+      input: "look around",
     });
   });
 

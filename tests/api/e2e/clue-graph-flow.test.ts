@@ -106,7 +106,7 @@ describe("the greenhouse clue-graph case", () => {
   it("through a long game, keeps the way back and returns to exploring when an accusation is heard out", async () => {
     const { answers } = await playThrough(
       "clue-graph-past-budget",
-      ["search", "accuse", "back", ...HEARD_OUT("Mia").map((line, index) => (index === 0 ? `accuse ${line}` : line))],
+      ["look around", "accuse", "back", ...HEARD_OUT("Mia").map((line, index) => (index === 0 ? `accuse ${line}` : line))],
       "greenhouse-prizewinner",
       (gameId) => setStoredActionCount(gameId, 40),
     );
@@ -141,7 +141,7 @@ describe("the greenhouse clue-graph case", () => {
       // His crash time is gated on asking what he heard: the mock presses a worded line by its id.
       "What did you hear from your window last night? clue_dobbs_crash_time",
       "bye",
-      "search",
+      "look around",
       "go to the garden",
       "talk to Mr. Thorne",
       "bye",

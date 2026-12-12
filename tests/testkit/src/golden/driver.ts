@@ -37,7 +37,7 @@ export type LineOutcome =
   /** A line the game did not act on: the player reads the hint. */
   | { kind: "refused"; hint: string }
   /** An overlay opens. `note` is the transcript line that goes with it, if any. */
-  | { kind: "view"; overlay: "help" | "notebook" | "move" | "talk"; section: string | null; echo: boolean; note: string | null }
+  | { kind: "view"; overlay: "help" | "notebook" | "act" | "move" | "talk" | "search"; section: string | null; echo: boolean; note: string | null }
   /** The player left the case. */
   | { kind: "quit" }
   /** `age <n>` was answered: the line the game saved, or null when it saved nothing. */
@@ -95,7 +95,7 @@ function presentedType(eventType: string, playedIn: GameMode): string {
 }
 
 function viewOutcome(answer: Extract<GameTurnResponse, { kind: "view" }>): LineOutcome {
-  if (answer.view === "move" || answer.view === "talk") {
+  if (answer.view === "act" || answer.view === "move" || answer.view === "talk" || answer.view === "search") {
     return { kind: "view", overlay: answer.view, section: null, echo: false, note: null };
   }
   return answer.view === "help"

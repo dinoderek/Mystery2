@@ -6,7 +6,7 @@ steps
   1  (enter)  mode=explore actions=0
   2  "accuse Bob took the cookies"  mode=accuse actions=0
   3  "back"  mode=explore actions=0
-  4  "search"  mode=explore actions=1 clues=clue_crumbs
+  4  "look around"  mode=explore actions=1 clues=clue_crumbs
   5  "search the pantry shelf"  mode=explore actions=2 clues=clue_jar
   6  "accuse Bob took the cookies: the cookie jar is empty"  mode=accuse actions=2
   7  "He was hungry"  mode=accuse actions=2
@@ -30,7 +30,7 @@ pages
     step 3 | You (investigator): "back"
     step 3 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
   page 3 location "Location"
-    step 4 | You (investigator): "search"
+    step 4 | You (investigator): "look around"
     step 4 | Narrator (narrator): "[Mock] You search Kitchen and uncover a clue: A trail of cookie crumbs runs from the pantry to the back of the kitchen, not towards the living room. (That points to the pantry shelf in Kitchen.) A small brown moth flutters past you in Kitchen."
     step 4 | System (system): "You could search the pantry shelf or under the kitchen sink."
     step 5 | You (investigator): "search the pantry shelf"

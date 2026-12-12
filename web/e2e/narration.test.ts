@@ -88,10 +88,10 @@ test.describe('US2/US3 - Narration Rendering', () => {
 
     // A plain arrow must stay with the caret, not turn the page.
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('ArrowLeft');
     await expect(arrival).toBeVisible();
-    await expect(input).toHaveValue('search');
+    await expect(input).toHaveValue('look around');
   });
 
   test('renders narration history and auto-scrolls down', async ({ page }) => {

@@ -14,13 +14,13 @@ import fs from "node:fs";
 import process from "node:process";
 
 const INPUTS = [
-  "search",
+  "look around",
   "search the pantry shelf",
   "talk to alice",
   "Where were you last night?",
   "bye",
   "go to living room",
-  "search",
+  "look around",
   "accuse",
   "Bob did it, I just know it.",
   "accuse Alice took the cookies: the empty cookie jar, and the score sheet shows Bob was playing the board game.",

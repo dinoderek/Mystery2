@@ -9,7 +9,7 @@ import type { GameMode } from "../../../packages/game-engine/src/state-machine.t
 import { BASE_GAME_STATE } from "../../testkit/src/fixtures.ts";
 
 const EXPLORE_HINT =
-  "Commands: move to/go to <location>, talk to <character>, search, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details.";
+  "Commands: act, move to/go to <location>, talk to <character>, look around, search <spot>, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details.";
 const TALK_HINT = "Commands: <question>, bye, notebook, age <number>, help, quit. Type 'help' for details.";
 const ACCUSE_HINT = "Commands: <who did it and why>, back, notebook, age <number>, help, quit. Type 'help' for details.";
 const ENDED_HINT = "Commands: notebook, age <number>, help, quit. Type 'help' for details.";
@@ -61,7 +61,7 @@ describe("interpretLine - aliases and modes", () => {
 
   it("matches search aliases in explore mode", () => {
     expect(interpret("look around")).toEqual(action({ type: "search", query: null }));
-    expect(interpret("search")).toEqual(action({ type: "search", query: null }));
+    expect(interpret("look")).toEqual(action({ type: "search", query: null }));
   });
 
   it("captures freeform text after search aliases", () => {
@@ -138,14 +138,16 @@ describe("interpretLine - aliases and modes", () => {
 });
 
 describe("interpretLine - target validation and views", () => {
-  it.each(["move", "talk"])("opens the %s picker only while exploring", (command) => {
-    expect(interpret(` ${command.toUpperCase()}! `)).toEqual({ kind: "view", view: command, section: null });
+  it.each([
+    ["a", "act"], ["act", "act"], ["move", "move"], ["go", "move"], ["talk", "talk"], ["search", "search"],
+  ])("opens the action menu for %s only while exploring", (command, view) => {
+    expect(interpret(` ${command.toUpperCase()}! `)).toEqual({ kind: "view", view, section: null });
     expect(interpret(command, "talk")).toEqual(action({ type: "ask", question: command }));
     expect(interpret(command, "accuse")).toEqual(action({ type: "ask", question: command }));
   });
 
   it("refuses a bare movement command with the places and people to try", () => {
-    expect(interpret("go")).toEqual({
+    expect(interpret("go to")).toEqual({
       kind: "refused",
       reason: "missing-target",
       hint: "Where to? Try: Kitchen, Garden, Barn, Rosie, Mayor Fox.",

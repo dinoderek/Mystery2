@@ -76,7 +76,7 @@ describe("responses the browser reads", () => {
     const entered = GameEnterResponseSchema.parse(await post("game-enter", { game_id: gameId }));
     expect(entered.current_location).toBe(started.state.location);
 
-    for (const input of ["go to the Living Room", "search"]) {
+    for (const input of ["go to the Living Room", "look around"]) {
       const answer = GameTurnResponseSchema.parse(await post("game-turn", { game_id: gameId, input }));
       expect(answer.kind).toBe("turn");
     }

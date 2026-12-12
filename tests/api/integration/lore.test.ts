@@ -47,7 +47,7 @@ describe("lore in a played game", () => {
       fetch(`${server.apiUrl}/${endpoint}`, { method: "POST", headers: auth.headers, body: JSON.stringify(body) });
     const started = GameStartResponseSchema.parse(await (await post("game-start", { blueprint_id: MOCK_BLUEPRINT_ID })).json());
     const gameId = started.game_id;
-    for (const input of ["search", "talk to Alice", "What is that tune you hum?"]) {
+    for (const input of ["look around", "talk to Alice", "What is that tune you hum?"]) {
       expect((await post("game-turn", { game_id: gameId, input })).status).toBe(200);
     }
 

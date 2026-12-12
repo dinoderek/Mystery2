@@ -72,7 +72,7 @@ describe("session ownership", () => {
 
     // Every kind of line is refused, including the ones that play nothing: the
     // game is not B's to read.
-    for (const input of ["go to the Living Room", "accuse", "search", "help"]) {
+    for (const input of ["go to the Living Room", "accuse", "look around", "help"]) {
       const turn = await fetch(`${API_URL}/game-turn`, {
         method: "POST",
         headers: playerB.headers,

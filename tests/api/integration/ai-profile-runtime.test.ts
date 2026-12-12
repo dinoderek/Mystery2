@@ -55,7 +55,7 @@ describe("the suite's server", () => {
   it("plays a game that names mock", async () => {
     const res = await startGame(API_URL, auth, "mock");
     expect(res.status).toBe(200);
-    expect((await sendLine(auth, (await res.json()).game_id, "search")).status).toBe(200);
+    expect((await sendLine(auth, (await res.json()).game_id, "look around")).status).toBe(200);
   });
 });
 

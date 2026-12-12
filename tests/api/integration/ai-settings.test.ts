@@ -215,14 +215,14 @@ describe("a server with AIs of its own", () => {
     expect(started.status).toBe(200);
     const { game_id: gameId } = await started.json();
 
-    expect((await turn(own, auth, gameId, "search")).status).toBe(200);
+    expect((await turn(own, auth, gameId, "look around")).status).toBe(200);
     const narrated = readStoredEvents(gameId, own.database()).length;
 
     expect((await choose("cli", own.apiUrl)).status).toBe(200);
 
     // The claude CLI is a missing file here, so the second turn fails: it was
     // narrated by the new choice, and mock did not stand in for it.
-    expect((await turn(own, auth, gameId, "search")).status).not.toBe(200);
+    expect((await turn(own, auth, gameId, "look around")).status).not.toBe(200);
     expect(readStoredEvents(gameId, own.database())).toHaveLength(narrated);
   });
 
@@ -287,7 +287,7 @@ describe("a server with AIs of its own", () => {
     const before = readStoredEvents(gameId, own.database());
 
     storeChoiceDirectly(own, "luna6");
-    const response = await turn(own, auth, gameId, "search");
+    const response = await turn(own, auth, gameId, "look around");
 
     expect(response.status).toBe(500);
     expect((await response.json()).error).toMatch(/"luna6", is not in ai\.json/);

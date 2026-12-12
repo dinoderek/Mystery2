@@ -27,7 +27,7 @@ export const investigatorScript: InvestigatorScriptCase = {
   steps: [
     { input: "search the pantry shelf", expect_mode: "explore" },
     { input: "go to living room", expect_mode: "explore" },
-    { input: "search", expect_mode: "explore" },
+    { input: "look around", expect_mode: "explore" },
     { input: "talk to bob", expect_mode: "talk" },
     { input: "What did you see of Alice?", expect_mode: "talk" },
     { input: "bye", expect_mode: "explore" },

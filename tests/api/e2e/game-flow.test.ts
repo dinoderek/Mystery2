@@ -95,10 +95,10 @@ describe("Full E2E API Investigation Flow", () => {
 
     // One route to the culprit: the score sheet that clears Bob, and the empty jar.
     expect(speakers(await line(headers, game_id, "go to the Living Room"))).toEqual(["narrator"]);
-    expect(speakers(await line(headers, game_id, "search"))).toEqual(["narrator"]);
+    expect(speakers(await line(headers, game_id, "look around"))).toEqual(["narrator"]);
     expect(speakers(await line(headers, game_id, "go to the Kitchen"))).toEqual(["narrator"]);
     // The crumbs on the kitchen floor lead to the pantry shelf.
-    expect(speakers(await line(headers, game_id, "search"))).toEqual(["narrator"]);
+    expect(speakers(await line(headers, game_id, "look around"))).toEqual(["narrator"]);
     expect(speakers(await line(headers, game_id, "search the pantry shelf"))).toEqual(["narrator"]);
     expect(speakers(await line(headers, game_id, "talk to Alice"))).toEqual(["narrator"]);
 
@@ -147,7 +147,7 @@ describe("Full E2E API Investigation Flow", () => {
 
   const countedCases = [
     { action: "move", input: "go to the Kitchen", events: ["move"] },
-    { action: "search", input: "search", events: ["search"] },
+    { action: "search", input: "look around", events: ["search"] },
     { action: "conversation start", input: "talk to Alice", events: ["talk"] },
   ];
 

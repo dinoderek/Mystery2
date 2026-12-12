@@ -34,10 +34,10 @@ describe("game-turn actions", () => {
   /** Gathers one route to the culprit: the empty jar, and the score sheet that clears Bob. */
   async function gatherCase(gameId: string) {
     // The crumbs on the kitchen floor lead to the pantry shelf.
-    await play(gameId, "search");
+    await play(gameId, "look around");
     await play(gameId, "search the pantry shelf");
     await play(gameId, "go to the Living Room");
-    await play(gameId, "search");
+    await play(gameId, "look around");
   }
 
   describe("moving", () => {
@@ -74,7 +74,7 @@ describe("game-turn actions", () => {
       const gameId = await startMockGame(auth);
       await play(gameId, "go to the Living Room");
 
-      const first = await play(gameId, "search");
+      const first = await play(gameId, "look around");
       expect(first.state).toMatchObject({ mode: "explore", action_count: 2 });
       expect(first.events[0].narration_parts[0].text).toContain(SCORE_SHEET);
       expect(first.events[0].narration_parts[0].speaker).toMatchObject(NARRATOR_SPEAKER);
@@ -93,7 +93,7 @@ describe("game-turn actions", () => {
       expect(second.state.action_count).toBe(3);
       expect(second.events[0].narration_parts[0].text).toContain(TOY_MOUSE);
 
-      const third = await play(gameId, "search");
+      const third = await play(gameId, "look around");
       expect(third.state.action_count).toBe(4);
       expect(third.events[0].narration_parts[0].text).toContain("find nothing new");
       expect(third.revealed_clues).toEqual([]);
@@ -125,7 +125,7 @@ describe("game-turn actions", () => {
       expect(empty.revealed_clues).toEqual([]);
 
       // So the next search reveals the room's clue, and only that one.
-      const next = await play(gameId, "search");
+      const next = await play(gameId, "look around");
       expect(next.revealed_clues.map((clue) => clue.id)).toEqual(["clue_crumbs"]);
 
       // The crumbs lead to the pantry shelf, which holds the jar.
@@ -291,10 +291,10 @@ describe("game-turn actions", () => {
 
     it("keeps the way back open past the case's budget, the turn cap making the judge rule", async () => {
       const gameId = await startMockGame(auth);
-      await play(gameId, "search");
+      await play(gameId, "look around");
       await play(gameId, "search the pantry shelf");
       for (let turn = 0; turn < 12; turn += 1) {
-        expect((await play(gameId, "search")).state.mode).toBe("explore");
+        expect((await play(gameId, "look around")).state.mode).toBe("explore");
       }
       expect(readStoredSession(gameId)).toMatchObject({ mode: "explore", action_count: 14 });
 
@@ -311,7 +311,7 @@ describe("game-turn actions", () => {
 
     it("plays a whole accusation: who and why, a probe, a ruling that spends it, back that spends one, and a loss on the third", async () => {
       const gameId = await startMockGame(auth);
-      await play(gameId, "search");
+      await play(gameId, "look around");
       await play(gameId, "search the pantry shelf");
 
       // The first: the judge asks why, probes, doubts, and rules it not proven.

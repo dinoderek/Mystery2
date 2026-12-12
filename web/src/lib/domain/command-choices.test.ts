@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { CHARACTERS, createGameState, createNarrationEvent } from '../../../../tests/testkit/src/fixtures';
-import { moveChoices, talkChoices } from './command-choices';
+import { choiceLine, menuTab, moveChoices, searchChoices, talkChoices } from './command-choices';
 import { toGameState } from './game-state';
 
 it('counts only arrivals after the latest visit in a resumed game', () => {
@@ -35,4 +35,19 @@ it('uses exact IDs when a place name matches another place’s ID', () => {
     { id: 'library', isCurrent: true, people: ['Bob'] },
   ]);
   expect(talkChoices(state).map(({ first_name }) => first_name)).toEqual(['Bob']);
+});
+
+it('opens `act` at Talk when someone is here, else at Search; a named tab opens as named', () => {
+  const kitchen = toGameState(createGameState({ location: 'loc-kitchen' }), []);
+  const barn = toGameState(createGameState({ location: 'loc-barn' }), []);
+  expect(menuTab(kitchen, 'act')).toBe('talk');
+  expect(menuTab(barn, 'act')).toBe('search');
+  expect(menuTab(kitchen, 'move')).toBe('move');
+});
+
+it('lists the room before the spots, and writes a search choice as the line it stands for', () => {
+  const state = toGameState(createGameState(), []);
+  expect(searchChoices(state).map(({ spot }) => spot)).toEqual([null, 'the cookie jar']);
+  expect(choiceLine(state, { type: 'search', spot: null })).toBe('look around');
+  expect(choiceLine(state, { type: 'search', spot: 'the cookie jar' })).toBe('search the cookie jar');
 });

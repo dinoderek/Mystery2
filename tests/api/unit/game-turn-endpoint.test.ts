@@ -90,7 +90,7 @@ describe("game-turn", () => {
     };
 
     const responses = await Promise.all([
-      handle(turnRequest({ game_id: gameId, input: "search" }), held),
+      handle(turnRequest({ game_id: gameId, input: "look around" }), held),
       handle(turnRequest({ game_id: gameId, input: "go to the living room" }), held),
     ]);
 
@@ -118,7 +118,7 @@ describe("game-turn", () => {
       },
     };
 
-    const slow = handle(turnRequest({ game_id: gameId, input: "search" }), held);
+    const slow = handle(turnRequest({ game_id: gameId, input: "look around" }), held);
     await read;
     const fast = await handle(turnRequest({ game_id: gameId, input: "go to the living room" }), ctx);
     release();
@@ -131,7 +131,7 @@ describe("game-turn", () => {
   });
 
   it("answers 404 for a game the player does not have", async () => {
-    const res = await handle(turnRequest({ game_id: crypto.randomUUID(), input: "search" }), ctx);
+    const res = await handle(turnRequest({ game_id: crypto.randomUUID(), input: "look around" }), ctx);
     expect(res.status).toBe(404);
   });
 

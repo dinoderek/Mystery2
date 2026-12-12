@@ -49,7 +49,7 @@ runLive(getLiveSuiteTitle("live-ai integration: talk + search"), () => {
         endpoint: "game-turn",
         headers,
         stepLabel: "game-turn (search)",
-        body: { game_id, input: "search" },
+        body: { game_id, input: "look around" },
       });
       expect(searchData.kind).toBe("turn");
       if (searchData.kind !== "turn") return;

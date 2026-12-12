@@ -127,10 +127,10 @@ describe('session list resume/view API flows', () => {
     expect(investigatorParts[0].text).toBe('search check under the sink');
   });
 
-  it('preserves bare search as "search" in the transcript on resume', async () => {
+  it('preserves a look around as typed in the transcript on resume', async () => {
     const gameId = await startSession(auth);
 
-    await playLine(auth, gameId, 'search');
+    await playLine(auth, gameId, 'look around');
 
     const resumed = await loadSessionTranscript(auth, gameId);
     const searchEvent = resumed.narration_events.find(
@@ -142,14 +142,14 @@ describe('session list resume/view API flows', () => {
       (p: { speaker: { kind: string } }) => p.speaker.kind === 'investigator',
     );
     expect(investigatorParts.length).toBeGreaterThanOrEqual(1);
-    expect(investigatorParts[0].text).toBe('search');
+    expect(investigatorParts[0].text).toBe('look around');
   });
 
   it('opens a completed session in ended mode with persisted history', async () => {
     const gameId = await startSession(auth);
     // One route to the culprit: the empty jar, found once the crumbs lead to the
     // pantry shelf, and the score sheet that clears Bob.
-    for (const line of ['search', 'search the pantry shelf', 'go to the Living Room', 'search']) await playLine(auth, gameId, line);
+    for (const line of ['look around', 'search the pantry shelf', 'go to the Living Room', 'look around']) await playLine(auth, gameId, line);
 
     // The judge probes the whole argument once, then rules it proven.
     await playLine(auth, gameId, 'accuse Alice: the cookie jar is empty, and the score sheet shows Bob was playing the board game.');
@@ -208,10 +208,10 @@ describe('three accusations, each a conversation with the judge', () => {
     expect(asked.state).toMatchObject({ mode: 'accuse', accusations_left: 3 });
     expect((await playLine(auth, gameId, 'back')).state).toMatchObject({ mode: 'explore', accusations_left: 3 });
 
-    const searched = await playLine(auth, gameId, 'search');
+    const searched = await playLine(auth, gameId, 'look around');
     expect(searched.state).toMatchObject({ mode: 'explore', action_count: 1, accusations_left: 3 });
 
-    for (const line of ['search the pantry shelf', 'go to the Living Room', 'search']) await playLine(auth, gameId, line);
+    for (const line of ['search the pantry shelf', 'go to the Living Room', 'look around']) await playLine(auth, gameId, line);
     await playLine(auth, gameId, 'accuse');
     await playLine(auth, gameId, 'Alice took them: the cookie jar is empty, and the score sheet shows Bob was playing the board game.');
     const won = await playLine(auth, gameId, 'Nobody else could have.');
@@ -240,7 +240,7 @@ describe('three accusations, each a conversation with the judge', () => {
     const gameId = await startSession(auth);
     setStoredActionCount(gameId, 40);
 
-    expect((await playLine(auth, gameId, 'search')).state).toMatchObject({ mode: 'explore', action_count: 41, accusations_left: 3 });
+    expect((await playLine(auth, gameId, 'look around')).state).toMatchObject({ mode: 'explore', action_count: 41, accusations_left: 3 });
     expect((await playLine(auth, gameId, 'accuse')).state).toMatchObject({ mode: 'accuse' });
     expect((await playLine(auth, gameId, 'back')).state).toMatchObject({ mode: 'explore', action_count: 41, accusations_left: 3 });
 

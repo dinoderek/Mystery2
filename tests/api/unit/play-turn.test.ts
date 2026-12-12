@@ -209,7 +209,7 @@ describe("playTurn, for each action", () => {
   });
 
   it("searches: the clue found is recorded and the search counted", async () => {
-    const answer = await playAction("search");
+    const answer = await playAction("look around");
 
     expect(answer.state.action_count).toBe(1);
     expect(answer.revealed_clues).toEqual([
@@ -255,7 +255,7 @@ describe("playTurn, for each action", () => {
 
     // One route to the culprit: the empty jar, and the score sheet that clears Bob.
     // The crumbs on the kitchen floor lead to the pantry shelf.
-    await playAction("search");
+    await playAction("look around");
     await playAction("search the pantry shelf");
     // A line typed with `accuse` is the conversation's first; a name and a reason earn a probing question.
     const argued = await playAction("accuse Bob, because of the empty cookie jar.");
@@ -270,7 +270,7 @@ describe("playTurn, for each action", () => {
     expect(spentBack.state).toMatchObject({ mode: "explore", accusations_left: 2 });
 
     await playAction("go to the Living Room");
-    await playAction("search");
+    await playAction("look around");
     expect((await playAction("accuse Alice, because of the empty cookie jar.")).events[0].payload)
       .toMatchObject({ clue_graph_accusation: { accused: "char-alice", move: "probe" } });
     // A whole argument leaves the judge nothing to doubt: it rules.
@@ -297,7 +297,7 @@ describe("playTurn, for each action", () => {
   });
 
   it("spends an accusation on each ruling of not proven, and ends the case lost when the last closes unproven", async () => {
-    await playAction("search");
+    await playAction("look around");
     await playAction("search the pantry shelf");
     for (const left of [2, 1]) {
       expect((await playAction("accuse Bob because of the empty cookie jar")).state).toMatchObject({ mode: "accuse", accusations_left: left + 1 });
@@ -331,7 +331,7 @@ describe("playTurn, for each action", () => {
   });
 
   it("never forces the accusation: however many actions, back works, and the turn cap makes the judge rule", async () => {
-    await playAction("search");
+    await playAction("look around");
     await playAction("search the pantry shelf");
     await ctx.sessions.update(gameId, { action_count: 40 });
     const judged: Array<Record<string, unknown>> = [];
@@ -393,7 +393,7 @@ describe("playTurn, when it cannot finish", () => {
     const createProvider = vi.fn();
     local.aiSettings.setChoice("luna6");
 
-    await expect(play("search", { createProvider })).rejects.toMatchObject({
+    await expect(play("look around", { createProvider })).rejects.toMatchObject({
       name: "RequestRejectedError",
       status: 500,
       reason: "ai_unavailable",
@@ -412,7 +412,7 @@ describe("playTurn, when it cannot finish", () => {
       },
     });
 
-    await expect(play("search", { createProvider: failing })).rejects.toMatchObject({
+    await expect(play("look around", { createProvider: failing })).rejects.toMatchObject({
       name: "RetriableAIError",
       details: { code: "AI_INVALID_OUTPUT" },
     });
@@ -439,7 +439,7 @@ describe("playTurn, when it cannot finish", () => {
       };
     };
 
-    await expect(play("search", { createProvider: terse, logger: { log, logError: vi.fn() } })).rejects.toMatchObject({
+    await expect(play("look around", { createProvider: terse, logger: { log, logError: vi.fn() } })).rejects.toMatchObject({
       name: "RetriableAIError",
       details: { code: "AI_INVALID_OUTPUT" },
     });
@@ -479,7 +479,7 @@ describe("playTurn, when it cannot finish", () => {
 
   it("refuses a game the player cannot see", async () => {
     const grace = local.contextFor({ id: local.players.ensure("Grace", 8).id });
-    await expect(playTurn(grace, { game_id: gameId, input: "search" }, options())).rejects.toMatchObject({
+    await expect(playTurn(grace, { game_id: gameId, input: "look around" }, options())).rejects.toMatchObject({
       name: "RequestRejectedError",
       status: 404,
     });
@@ -528,7 +528,7 @@ describe("playTurn, keeping lore", () => {
     const moth = "A small brown moth flutters past you in Kitchen.";
     const tune = "Alice hums the same little tune when thinking.";
 
-    await playAction("search", { createProvider });
+    await playAction("look around", { createProvider });
     expect(storedEvents().at(-1)?.payload.lore).toEqual([{ about: { location: "loc-kitchen" }, fact: moth }]);
 
     await playAction("talk to Alice", { createProvider });
@@ -558,7 +558,7 @@ describe("playTurn, keeping lore", () => {
     await playAction("go to the Kitchen", { createProvider });
     expect(seen.at(-1)).toContain(`- Kitchen: ${moth}`);
     // The room is described already, so a second look tells nothing new of it.
-    await playAction("search", { createProvider });
+    await playAction("look around", { createProvider });
     expect(storedEvents().at(-1)?.payload.lore).toBeUndefined();
   });
 
@@ -585,7 +585,7 @@ describe("playTurn, keeping lore", () => {
         : output,
     );
 
-    await playAction("search", { createProvider, logger });
+    await playAction("look around", { createProvider, logger });
 
     expect(storedEvents().at(-1)?.payload.lore).toEqual([
       { about: { character: "char-alice" }, fact: "Alice hums." },
@@ -703,10 +703,10 @@ describe("playTurn, keeping a character's own lies", () => {
   it("keeps a lie told on the line that gives up the last secret: whether they may lie is read before the line", async () => {
     const contexts: Array<Record<string, unknown>> = [];
     const createProvider = talking(contexts);
-    await playAction("search", { createProvider });
+    await playAction("look around", { createProvider });
     await playAction("search the pantry shelf", { createProvider });
     await playAction("go to the Living Room", { createProvider });
-    await playAction("search", { createProvider });
+    await playAction("look around", { createProvider });
     await playAction("go to the Kitchen", { createProvider });
     await playAction("talk to Alice", { createProvider });
     const lie = { says: "Alice says she only meant to eat one cookie.", why: "She hopes to seem less greedy." };

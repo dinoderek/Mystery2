@@ -82,7 +82,7 @@ const talkLine: LineBuilder = (g, a, bp) => `talk to ${characterName(bp, a.chara
 const askLine: LineBuilder = (g, a) => a.player_input ?? "";
 const endTalkLine: LineBuilder = () => "bye";
 const moveLine: LineBuilder = (g, a) => `move to ${a.destination}`;
-const searchLine: LineBuilder = (g, a) => (a.search_query ? `search ${a.search_query}` : "search");
+const searchLine: LineBuilder = (g, a) => (a.search_query ? `search ${a.search_query}` : "look around");
 
 /** The POST /api/game-turn call for a line, in the server narrator's shape. */
 const turnEndpoint = (line: LineBuilder): ActionSpec["endpoint"] => ({

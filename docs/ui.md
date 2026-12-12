@@ -58,8 +58,8 @@ Fragile:
 - `HelpModal` and `NotebookPanel` share `z-50`; `openNotebook()` closing help
   keeps the notebook on top. Over help, the page takes only Escape.
 
-`game-turn` receives typed lines or picker selections by id. In the `move`
-and `talk` pickers, Tab moves focus and Escape closes.
+`game-turn` receives typed lines or action-menu choices (`CommandChoices`, `[ ACT ]`).
+Its tabs: arrows switch, Tab moves focus, Escape closes.
 
 CLUES lists leads first, each `[ NEW ]` on its turn, then clues; a retracted
 statement is struck through, a noticed tell labelled.

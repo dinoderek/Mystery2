@@ -59,7 +59,7 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   // Send a line with [ SEND ]; the input takes focus back once the turn is done.
   await input.tap();
   await expect(input).toBeFocused();
-  await input.fill('search');
+  await input.fill('look around');
   await page.getByTestId('send-button').tap();
   await expect(narration.getByText(/A trail of cookie crumbs runs from the pantry/)).toBeVisible();
   await input.fill('search the pantry shelf');
@@ -67,15 +67,18 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   await expect(narration.getByText(/The cookie jar on the pantry shelf is empty/)).toBeVisible();
   await expect(input).toBeFocused();
 
-  // Open the destination picker via the keyboard's action key, then tap a place.
+  // Open the action menu at Go via the keyboard's action key, then tap a place.
   await input.fill('move');
   await form.evaluate((element: HTMLFormElement) => element.requestSubmit());
-  const move = page.getByRole('dialog', { name: 'Where do you want to go?' });
+  const move = page.getByRole('dialog', { name: 'What do you want to do?' });
   await expect(move.getByRole('button', { name: /Kitchen Alice You are here/ })).toBeDisabled();
   await move.getByRole('button', { name: /Living Room Bob Unvisited/ }).tap();
   await expect(narration.getByText(/You arrive at Living Room/)).toBeVisible();
-  await input.fill('search');
-  await page.getByTestId('send-button').tap();
+  // [ ACT ] opens at Talk with Bob here; the Search tab looks around the room.
+  await page.getByTestId('act-button').tap();
+  await expect(move.getByRole('tab', { name: 'Talk' })).toHaveAttribute('aria-selected', 'true');
+  await move.getByRole('tab', { name: 'Search' }).tap();
+  await move.getByRole('button', { name: /Look around the room/ }).tap();
   await expect(narration.getByText(/score sheet shows a move written in Bob's handwriting/)).toBeVisible();
 
   // Page back through the transcript, and return to the live page.
@@ -93,7 +96,8 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
 
   await input.fill('talk');
   await page.getByTestId('send-button').tap();
-  const talk = page.getByRole('dialog', { name: 'Who do you want to talk to?' });
+  const talk = page.getByRole('dialog', { name: 'What do you want to do?' });
+  await expect(talk.getByRole('tab', { name: 'Talk' })).toHaveAttribute('aria-selected', 'true');
   await expect(talk.getByRole('button', { name: 'Alice' })).toHaveCount(0);
   await talk.getByRole('button', { name: 'Bob' }).tap();
   await expect(input).toHaveAttribute('placeholder', '> Talk mode...');
@@ -163,11 +167,11 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
 
   // Typed lines and tapped choices reached the same turn endpoint.
   expect(lines).toEqual([
-    'search',
+    'look around',
     'search the pantry shelf',
     'move',
     { type: 'move', destination: 'loc-living-room' },
-    'search',
+    { type: 'search', spot: null },
     'move',
     'talk',
     { type: 'talk', character_id: 'char-bob' },

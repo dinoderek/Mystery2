@@ -25,9 +25,9 @@ narrated arrival.
 
 | Command | Effect | Actions |
 |---|---|---|
-| `move`, `talk` | Pick a destination or someone here | 0 to open |
+| `a`, `act`, bare `talk`/`search`/`move`/`go` | Open the action menu (at that tab) | 0 |
 | `move to <place>`, `go <place>` | Arrive somewhere; see who is there | 1 |
-| `search` | Search the place itself | 1 |
+| `look around` | Search the place itself | 1 |
 | `search <anything>` | Search a particular spot | 1, or 0 if nonsensical |
 | `talk to <name>` | Start a conversation | 1 |
 | any line while talking | Ask the character | 0 |
@@ -71,17 +71,18 @@ it ([clue graph](clue-graph.md)).
 Each location has clues in the place itself and in two to four named spots
 ("under the desk"), some holding none.
 
-- `search` searches the place itself; `search <anything>` the spot it names,
-  judged leniently. Each gives at most one clue; nonsense is not counted.
-- Arrival names the visible spots. A search landing on no visible spot ends
-  with a game line naming each as `search <spot>` takes it, hinting nothing.
+- `look around` searches the place itself; `search <anything>` the spot it
+  names, judged leniently. Each gives at most one clue; nonsense costs nothing.
+- Arrival and the Search tab name the visible spots. A search landing on no
+  visible spot ends with a game line naming each as `search <spot>` takes it,
+  hinting nothing.
 - A hidden spot is invisible, and finds nothing, until its pointer is held.
 - Once everything is found, searches reveal nothing new.
 
 ## Moving
 
-Arrival describes who is there and acknowledges a return. The `move` picker
-shows who is at each place and how many arrivals ago you last visited.
+Arrival describes who is there and acknowledges a return. The Go tab shows
+who is where and how many arrivals ago you last visited.
 
 ## The notebook
 

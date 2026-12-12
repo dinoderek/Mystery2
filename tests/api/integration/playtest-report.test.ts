@@ -25,7 +25,7 @@ import { BASE_URL, MOCK_BLUEPRINT_ID, TEST_CONFIG_ROOT } from './helpers';
 const MOCK_BLUEPRINT = readMockCase();
 
 const INPUTS = [
-	'search',
+	'look around',
 	'help',
 	'serch the pantry',
 	'search the pantry shelf',
@@ -34,7 +34,7 @@ const INPUTS = [
 	'accuse Alice because of the crumbs',
 	'bye',
 	'go to living room',
-	'search',
+	'look around',
 	'accuse',
 	'Bob did it: the cookie jar is empty.',
 	'back',
@@ -121,7 +121,7 @@ describe('playtest report', () => {
 		expect(turns.map((turn) => turn.type)).not.toContain('no_turn_line');
 		const rejected = turns.find((turn) => turn.input === 'serch the pantry');
 		expect(rejected).toMatchObject({ seq: null, type: 'feedback', note: { kind: 'feedback' } });
-		expect(turns.indexOf(rejected!)).toBeGreaterThan(turns.findIndex((turn) => turn.input === 'search'));
+		expect(turns.indexOf(rejected!)).toBeGreaterThan(turns.findIndex((turn) => turn.input === 'look around'));
 		expect(turns.find((turn) => turn.input === 'help')).toMatchObject({
 			seq: null,
 			type: 'feedback',

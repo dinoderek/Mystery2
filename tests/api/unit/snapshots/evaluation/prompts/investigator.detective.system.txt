@@ -19,7 +19,7 @@ so far. You reply with the one line you type next.
 While exploring, the game understands:
 
 - `go to <place>` or `move to <place>` — walk somewhere (counts as an action)
-- `search`, or `search <what or where>` — look for clues here (counts as an action)
+- `look around`, or `search <what or where>` — find clues here (counts as an action)
 - `talk to <person>` — start talking to someone who is here (counts as an action)
 - `accuse` or `accuse <name> because <reason>` — accuse (free)
 - `help` — list the commands

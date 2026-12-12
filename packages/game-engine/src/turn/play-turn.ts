@@ -22,7 +22,9 @@ import { requestReadingAge } from "../reading-age.ts";
 import type { GameTurnRequest, GameTurnResponse, TurnAgeResponse, TurnChoice, TurnPlayedResponse } from "../../../shared/src/mystery-api-contracts.ts";
 import { AIConfigError } from "../ai-config.ts";
 import { createAIProviderFromProfile, type AIProvider } from "../ai-provider.ts";
-import { HELP_NOTE, interpretLine, type GrammarState, type Interpretation } from "../command-grammar.ts";
+import { HELP_NOTE, interpretLine, type GameAction, type GrammarState, type Interpretation } from "../command-grammar.ts";
+import { playOf } from "../clue-graph/history.ts";
+import { visibleSpots } from "../clue-graph/play.ts";
 import type { EngineAIProfile, EngineContext, GameSessionRow, SaveEvent } from "../context.ts";
 import { RequestRejectedError, SaveConflictError } from "../errors.ts";
 import type { LogWriter } from "../logging.ts";
@@ -64,16 +66,26 @@ export function grammarStateOf(session: GameSessionRow, blueprint: PlayableCase)
   };
 }
 
-/** Check the selected id against the live scene and give the turn a transcript line. */
-function choiceInput(choice: TurnChoice, state: GrammarState): string {
+/**
+ * Check a selection against the live scene, and give the turn the line it
+ * stands for: what the transcript shows, and the action it plays. `spots` are
+ * the spots the player can see here.
+ */
+function choiceLine(choice: TurnChoice, state: GrammarState, spots: string[]): { input: string; meaning: Interpretation } {
+  const chosen = (input: string, action: GameAction) => ({ input, meaning: { kind: "action" as const, action } });
   if (choice.type === "move") {
     const place = state.locations.find(({ id }) => id === choice.destination && id !== state.location);
-    if (place) return `move to ${place.name}`;
+    if (place) return chosen(`move to ${place.name}`, choice);
     throw new RequestRejectedError(400, "That destination is no longer available.", "invalid_destination");
+  }
+  if (choice.type === "search") {
+    if (choice.spot === null) return chosen("look around", { type: "search", query: null });
+    if (spots.includes(choice.spot)) return chosen(`search ${choice.spot}`, { type: "search", query: choice.spot });
+    throw new RequestRejectedError(400, "That spot cannot be searched here.", "invalid_spot");
   }
 
   const person = state.characters.find(({ id, location_name }) => id === choice.character_id && location_name === state.location);
-  if (person) return `talk to ${person.first_name}`;
+  if (person) return chosen(`talk to ${person.first_name}`, choice);
   throw new RequestRejectedError(400, "That person is no longer here.", "invalid_character");
 }
 
@@ -272,6 +284,7 @@ function answerFromSave(
     state: effect.state,
     revealed_clues: markClues(graph, outcome.revealed_clues, marks),
     leads: marks.leads,
+    search_spots: marks.search_spots,
     taken_back: marks.taken_back,
     result: outcome.result,
   };
@@ -294,9 +307,10 @@ export async function playTurn(
   const { session } = game;
 
   const state = grammarStateOf(session, game.blueprint);
-  const choice = typeof request.input === "string" ? null : request.input;
-  const input = typeof request.input === "string" ? request.input.trim() : choiceInput(request.input, state);
-  const meaning = choice ? { kind: "action" as const, action: choice } : interpretLine(input, state);
+  const graph = game.blueprint.clue_graph;
+  const { input, meaning } = typeof request.input === "string"
+    ? { input: request.input.trim(), meaning: interpretLine(request.input.trim(), state) }
+    : choiceLine(request.input, state, visibleSpots(graph, playOf(graph, game.history), state.location));
   if (meaning.kind === "set_age") return setReadingAge(ctx, game, meaning.age, options);
   if (meaning.kind !== "action") return answerAndKeep(ctx, game, input, answerWithoutPlaying(meaning)!, options);
 

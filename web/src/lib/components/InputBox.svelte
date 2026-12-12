@@ -161,6 +161,17 @@
         spellcheck="false"
         enterkeyhint="send"
       />
+      {#if gameSessionStore.state?.mode === "explore"}
+        <button
+          type="button"
+          data-testid="act-button"
+          {disabled}
+          onclick={() => gameSessionStore.openActionMenu()}
+          class="min-h-11 shrink-0 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary disabled:opacity-50"
+        >
+          [ ACT ]
+        </button>
+      {/if}
       <button
         type="submit"
         data-testid="send-button"

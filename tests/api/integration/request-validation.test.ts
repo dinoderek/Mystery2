@@ -78,8 +78,8 @@ describe("request validation", () => {
   });
 
   it("names the field game-turn finds missing or wrong", async () => {
-    await expectBadField(await post("game-turn", { input: "search" }), "game_id");
-    await expectBadField(await post("game-turn", { game_id: "not-a-uuid", input: "search" }), "game_id");
+    await expectBadField(await post("game-turn", { input: "look around" }), "game_id");
+    await expectBadField(await post("game-turn", { game_id: "not-a-uuid", input: "look around" }), "game_id");
     await expectBadField(await post("game-turn", { game_id: gameId }), "input");
     await expectBadField(await post("game-turn", { game_id: gameId, input: 7 }), "input");
     await expectBadField(await post("game-turn", "not json"), null);

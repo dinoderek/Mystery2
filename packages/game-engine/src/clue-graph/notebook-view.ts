@@ -1,14 +1,14 @@
 // What a clue-graph game sends the notebook beyond its clues: each clue's saved
-// line, the leads, which clues were taken back, and what kind each clue is. All
-// of it is derived from the saved events, so a resumed game shows what the live
-// game showed. Nothing here says whether a statement was true, or carries a
-// rule or a gate's words.
+// line, the leads, where the player can search, which clues were taken back,
+// and what kind each clue is. All of it is derived from the saved events, so a
+// resumed game shows what the live game showed. Nothing here says whether a
+// statement was true, or carries a rule or a gate's words.
 
-import type { NotebookLead } from "../../../shared/src/mystery-api-contracts.ts";
+import type { NotebookLead, SearchSpot } from "../../../shared/src/mystery-api-contracts.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import { clueGraphEvents } from "./history.ts";
 import { currentLeads } from "./leads.ts";
-import { lineOf, replay } from "./play.ts";
+import { lineOf, replay, searchKey, visibleSpots } from "./play.ts";
 
 interface HistoryRow {
   payload?: Record<string, unknown> | null;
@@ -16,6 +16,8 @@ interface HistoryRow {
 
 export interface NotebookMarks {
   leads: NotebookLead[];
+  /** Where the player can search now, and whether each was searched. */
+  search_spots: SearchSpot[];
   /** Every clue the player holds that was taken back; a statement not yet heard is never named. */
   taken_back: string[];
   /** Each held clue's notebook line, as the narrator wrote it when it came out. */
@@ -40,6 +42,10 @@ export function notebookMarks(graph: ClueGraphCase, history: HistoryRow[]): Note
   );
   return {
     leads: leads.map((lead) => ({ ...lead, new: !known.has(lead.key) })),
+    search_spots: [null, ...visibleSpots(graph, play, play.at)].map((spot) => ({
+      spot,
+      searched: play.searched.includes(searchKey(play.at, spot ?? undefined)),
+    })),
     taken_back: play.retracted.filter((id) => play.held.includes(id)),
     lines: Object.fromEntries(play.held.map((id) => [id, lineOf(graph, play, id)])),
   };

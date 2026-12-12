@@ -275,7 +275,7 @@ test.describe('Sessions navigation', () => {
     await expect(page).toHaveURL(/\/session$/);
 
     const input = page.locator('input[type="text"]');
-    await input.fill('search');
+    await input.fill('look around');
     await input.press('Enter');
     await expect(page.getByText('You inspect the room and spot fresh crumbs.')).toBeVisible();
   });

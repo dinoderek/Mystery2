@@ -112,7 +112,7 @@ describe("selectable clue-graph case", () => {
       if (answer.kind !== "turn") throw new Error(`Not a turn: ${line}`);
       return answer;
     };
-    await play("search");
+    await play("look around");
     await play("go to the garden");
     const greeting = await play("talk to Mr. Thorne");
     expect(greeting.leads?.filter((lead) => lead.new).map((lead) => lead.key)).toEqual(["talk:thorne"]);
@@ -138,7 +138,7 @@ describe("selectable clue-graph case", () => {
       JSON.parse(fs.readFileSync(path.join(process.cwd(), "blueprints/clue-graph/greenhouse-prizewinner.json"), "utf8")),
     );
     const lines = [
-      "search",
+      "look around",
       "search the smashed pumpkin",
       "go to the workshop",
       "talk to Mr. Dobbs",
@@ -188,6 +188,6 @@ describe("selectable clue-graph case", () => {
     const other = await setupApiTestAuth("clue-graph-other");
     const started = await start(owner, GREENHOUSE);
     expect((await fetch(`${API_URL}/game-get?game_id=${started.game_id}`, { headers: other.headers })).status).toBe(404);
-    expect((await sendLine(other, started.game_id, "search")).status).toBe(404);
+    expect((await sendLine(other, started.game_id, "look around")).status).toBe(404);
   });
 });

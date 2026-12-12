@@ -4,18 +4,18 @@ blueprint: mock-case
 steps
   0  (start)  mode=explore actions=0
   1  (enter)  mode=explore actions=0
-  2  "search"  mode=explore actions=1 clues=clue_crumbs
-  3  "search"  mode=explore actions=2
-  4  "search"  mode=explore actions=3
-  5  "search"  mode=explore actions=4
-  6  "search"  mode=explore actions=5
-  7  "search"  mode=explore actions=6
-  8  "search"  mode=explore actions=7
-  9  "search"  mode=explore actions=8
+  2  "look around"  mode=explore actions=1 clues=clue_crumbs
+  3  "look around"  mode=explore actions=2
+  4  "look around"  mode=explore actions=3
+  5  "look around"  mode=explore actions=4
+  6  "look around"  mode=explore actions=5
+  7  "look around"  mode=explore actions=6
+  8  "look around"  mode=explore actions=7
+  9  "look around"  mode=explore actions=8
   10  "search the pantry shelf"  mode=explore actions=9 clues=clue_jar
-  11  "search"  mode=explore actions=10
-  12  "search"  mode=explore actions=11
-  13  "search"  mode=explore actions=12
+  11  "look around"  mode=explore actions=10
+  12  "look around"  mode=explore actions=11
+  13  "look around"  mode=explore actions=12
   14  "accuse"  mode=accuse actions=12
   15  "quit"  mode=ended actions=12
 
@@ -25,39 +25,39 @@ pages
     step 0 | Narrator (narrator): "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge asks how it was done, and it is free. Type \"help\" to see what else you can do."
   page 1 location "Kitchen"
     step 1 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
-    step 2 | You (investigator): "search"
+    step 2 | You (investigator): "look around"
     step 2 | Narrator (narrator): "[Mock] You search Kitchen and uncover a clue: A trail of cookie crumbs runs from the pantry to the back of the kitchen, not towards the living room. (That points to the pantry shelf in Kitchen.) A small brown moth flutters past you in Kitchen."
     step 2 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 3 | You (investigator): "search"
+    step 3 | You (investigator): "look around"
     step 3 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 3 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 4 | You (investigator): "search"
+    step 4 | You (investigator): "look around"
     step 4 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 4 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 5 | You (investigator): "search"
+    step 5 | You (investigator): "look around"
     step 5 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 5 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 6 | You (investigator): "search"
+    step 6 | You (investigator): "look around"
     step 6 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 6 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 7 | You (investigator): "search"
+    step 7 | You (investigator): "look around"
     step 7 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 7 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 8 | You (investigator): "search"
+    step 8 | You (investigator): "look around"
     step 8 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 8 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 9 | You (investigator): "search"
+    step 9 | You (investigator): "look around"
     step 9 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 9 | System (system): "You could search the pantry shelf or under the kitchen sink."
     step 10 | You (investigator): "search the pantry shelf"
     step 10 | Narrator (narrator): "[Mock] You search the pantry shelf in Kitchen and uncover a clue: The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints."
-    step 11 | You (investigator): "search"
+    step 11 | You (investigator): "look around"
     step 11 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 11 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 12 | You (investigator): "search"
+    step 12 | You (investigator): "look around"
     step 12 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 12 | System (system): "You could search the pantry shelf or under the kitchen sink."
-    step 13 | You (investigator): "search"
+    step 13 | You (investigator): "look around"
     step 13 | Narrator (narrator): "[Mock] You search Kitchen, but find nothing new."
     step 13 | System (system): "You could search the pantry shelf or under the kitchen sink."
   page 2 accusation "The accusation"

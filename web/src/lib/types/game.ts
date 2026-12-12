@@ -59,6 +59,8 @@ export interface GameState {
   }[];
   discovered_clues: DiscoveredClue[];
   leads: NotebookLead[];
+  /** Clue-graph cases only: the room itself (`spot` null), then each visible spot. */
+  search_spots: { spot: string | null; searched: boolean }[];
   action_count: number;
   accusations_left: number;
   location: string;

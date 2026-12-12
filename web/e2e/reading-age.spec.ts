@@ -71,7 +71,7 @@ test.describe('Reading age', () => {
 		await expect(line).toBeVisible();
 
 		const played = page.waitForResponse('**/api/game-turn');
-		await input.fill('search');
+		await input.fill('look around');
 		await input.press('Enter');
 		const turn = await (await played).json();
 

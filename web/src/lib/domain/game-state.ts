@@ -32,6 +32,7 @@ export function toGameState(state: WireGameState, history: WireNarrationEvent[])
     })),
     discovered_clues: state.discovered_clues ?? [],
     leads: state.leads,
+    search_spots: state.search_spots,
     action_count: state.action_count,
     accusations_left: state.accusations_left,
     location: state.location,

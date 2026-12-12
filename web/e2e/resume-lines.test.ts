@@ -27,7 +27,7 @@ test.describe('Lines the game does not count', () => {
 
     await input.fill('dance a little');
     await input.press('Enter');
-    await expect(transcript.getByText(/Commands: move to\/go to <location>/)).toBeVisible();
+    await expect(transcript.getByText(/Commands: act, move to\/go to <location>/)).toBeVisible();
 
     await input.fill('help');
     await input.press('Enter');

@@ -10,17 +10,17 @@ steps
   5  "locations"  mode=explore actions=0 opens=notebook/places
   6  "characters"  mode=explore actions=0 opens=notebook/people
   7  "dance"  mode=explore actions=0
-  8  "go"  mode=explore actions=0
+  8  "go to"  mode=explore actions=0
   9  "move to the moon"  mode=explore actions=0
   10  "talk to"  mode=explore actions=0
   11  "talk to Bob"  mode=explore actions=0
   12  "search xzqv"  mode=explore actions=0
-  13  "search"  mode=explore actions=1 clues=clue_crumbs
+  13  "look around"  mode=explore actions=1 clues=clue_crumbs
   14  "inspect the pantry shelf"  mode=explore actions=2 clues=clue_jar
   15  "look around"  mode=explore actions=3
   16  "search the laundry basket"  mode=explore actions=4
   17  "go to the Living Room"  mode=explore actions=5
-  18  "search"  mode=explore actions=6 clues=clue_score_sheet
+  18  "look around"  mode=explore actions=6 clues=clue_score_sheet
   19  "talk to bob"  mode=talk actions=7 clues=bob_alibi
   20  "What did you see of Alice?!"  mode=talk actions=7 clues=bob_saw_apron
   21  "tell me more"  mode=talk actions=7
@@ -64,8 +64,8 @@ pages
     step 2 | You (investigator): "help"
     step 2 | System (system): "Help menu opened."
     step 7 | You (investigator): "dance"
-    step 7 | System (system): "Commands: move to/go to <location>, talk to <character>, search, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details."
-    step 8 | You (investigator): "go"
+    step 7 | System (system): "Commands: act, move to/go to <location>, talk to <character>, look around, search <spot>, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details."
+    step 8 | You (investigator): "go to"
     step 8 | System (system): "Where to? Try: Kitchen, Living Room, Alice."
     step 9 | You (investigator): "move to the moon"
     step 9 | System (system): "\"the moon\" is not a valid destination. Try: Kitchen, Living Room, Alice."
@@ -76,7 +76,7 @@ pages
     step 12 | You (investigator): "search xzqv"
     step 12 | Narrator (narrator): "[Mock] You poke around Kitchen, but you're not sure what you're even looking for."
     step 12 | System (system): "You could search under the kitchen sink."
-    step 13 | You (investigator): "search"
+    step 13 | You (investigator): "look around"
     step 13 | Narrator (narrator): "[Mock] You search Kitchen and uncover a clue: A trail of cookie crumbs runs from the pantry to the back of the kitchen, not towards the living room. (That points to the pantry shelf in Kitchen.) A small brown moth flutters past you in Kitchen."
     step 13 | System (system): "You could search the pantry shelf or under the kitchen sink."
     step 14 | You (investigator): "inspect the pantry shelf"
@@ -90,7 +90,7 @@ pages
   page 2 location "Living Room"
     step 17 | You (investigator): "go to the Living Room"
     step 17 | Narrator (narrator): "[Mock] You arrive at Living Room. The living room is cosy, with a sofa and a tall bookshelf. A board game is laid out on the low table. Bob is here."
-    step 18 | You (investigator): "search"
+    step 18 | You (investigator): "look around"
     step 18 | Narrator (narrator): "[Mock] You search Living Room and uncover a clue: The board game's score sheet shows a move written in Bob's handwriting every five minutes from half past eleven to half past twelve. A small brown moth flutters past you in Living Room."
     step 18 | System (system): "You could search behind the bookshelf."
   page 3 conversation "Bob"
@@ -151,7 +151,7 @@ pages
     step 42 | You (investigator): "nevermind"
     step 42 | System (system): "You put the accusation aside and go back to investigating. Nothing is spent."
     step 43 | You (investigator): "back"
-    step 43 | System (system): "Commands: move to/go to <location>, talk to <character>, search, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details."
+    step 43 | System (system): "Commands: act, move to/go to <location>, talk to <character>, look around, search <spot>, accuse [statement], locations, characters, notebook, age <number>, help, quit. Type 'help' for details."
   page 12 accusation "The accusation"
     step 44 | You (investigator): "accuse"
     step 44 | Narrator (narrator): "[Mock] The final accusation begins. Who did it, and how do you know?"

@@ -157,6 +157,12 @@ CHARACTERS.forEach((c) => {
 // Game state
 // ---------------------------------------------------------------------------
 
+/** Where the kitchen can be searched: the room itself, and one spot. */
+export const KITCHEN_SEARCH_SPOTS = [
+  { spot: null, searched: false },
+  { spot: "the cookie jar", searched: false },
+];
+
 export const BASE_GAME_STATE = createGameState();
 
 export function createGameState(
@@ -173,6 +179,7 @@ export function createGameState(
       sex: c.sex,
     })),
     leads: [],
+    search_spots: KITCHEN_SEARCH_SPOTS,
     action_count: 10,
     accusations_left: 3,
     location: "Kitchen",
@@ -359,6 +366,7 @@ export function createTurnPlayedResponse(
     state: { mode: "explore", action_count: 9, accusations_left: 3, location: "loc-kitchen", current_talk_character: null },
     revealed_clues: [],
     leads: [],
+    search_spots: KITCHEN_SEARCH_SPOTS,
     taken_back: [],
     result: null,
     ...overrides,

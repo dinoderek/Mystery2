@@ -70,7 +70,7 @@ describe("game-turn endpoint", () => {
     expect(move.state).toMatchObject({ mode: "explore", action_count: 1, location: "loc-living-room" });
     expect(move.events[0]).toMatchObject({ event_type: "move", payload: { input: "go to the Living Room" } });
 
-    const search = await played(gameId, "search");
+    const search = await played(gameId, "look around");
     expect(search.state.action_count).toBe(2);
     expect(search.revealed_clues.map((clue) => clue.id)).toEqual(["clue_score_sheet"]);
 
@@ -105,7 +105,7 @@ describe("game-turn endpoint", () => {
     ]);
     expect(stored.slice(1).map((event) => event.payload?.input)).toEqual([
       "go to the Living Room",
-      "search",
+      "look around",
       "talk to Bob",
       "What did you see?",
       "goodbye",
@@ -119,7 +119,7 @@ describe("game-turn endpoint", () => {
   /** Spends one accusation on the mock case: a reasoned line the judge probes, then `back`. */
   async function spendOne(gameId: string) {
     // The crumbs on the kitchen floor lead to the pantry shelf, which holds the jar.
-    await played(gameId, "search");
+    await played(gameId, "look around");
     await played(gameId, "search the pantry shelf");
     expect((await played(gameId, "accuse Bob because of the empty cookie jar")).state.mode).toBe("accuse");
     await played(gameId, "back");
@@ -226,7 +226,7 @@ describe("game-turn endpoint", () => {
     const gameId = await startGame();
     setStoredActionCount(gameId, 40);
 
-    const answer = await played(gameId, "search");
+    const answer = await played(gameId, "look around");
 
     expect(answer.state).toMatchObject({ mode: "explore", action_count: 41 });
     expect(answer.events.map((event) => event.event_type)).toEqual(["search"]);
@@ -244,7 +244,7 @@ describe("game-turn endpoint", () => {
     const before = readStoredSession(gameId);
 
     expect(await turn(gameId, "dance")).toMatchObject({ kind: "refused", reason: "unrecognized" });
-    expect(await turn(gameId, "go")).toMatchObject({ kind: "refused", reason: "missing-target" });
+    expect(await turn(gameId, "go to")).toMatchObject({ kind: "refused", reason: "missing-target" });
     expect(await turn(gameId, "move to the moon")).toMatchObject({ kind: "refused", reason: "invalid-target" });
     expect(await turn(gameId, "talk to")).toMatchObject({ kind: "refused", reason: "missing-target" });
     expect(await turn(gameId, "talk to Bob")).toMatchObject({ kind: "refused", reason: "invalid-target" });
@@ -254,7 +254,7 @@ describe("game-turn endpoint", () => {
     expect(stored.map((event) => event.event_type)).toEqual(["start", ...Array(6).fill(NO_TURN_EVENT_TYPE)]);
     expect(stored.slice(1).map((event) => event.payload)).toEqual([
       { input: "dance", answered: "refused", reason: "unrecognized" },
-      { input: "go", answered: "refused", reason: "missing-target" },
+      { input: "go to", answered: "refused", reason: "missing-target" },
       { input: "move to the moon", answered: "refused", reason: "invalid-target" },
       { input: "talk to", answered: "refused", reason: "missing-target" },
       { input: "talk to Bob", answered: "refused", reason: "invalid-target" },
@@ -264,7 +264,7 @@ describe("game-turn endpoint", () => {
     expect(readStoredSession(gameId)).toEqual(before);
   });
 
-  it("saves nothing for the pickers, notebook, lists and quit", async () => {
+  it("saves nothing for the action menu, notebook, lists and quit", async () => {
     const gameId = await startGame();
     const before = readStoredSession(gameId);
 
@@ -273,24 +273,30 @@ describe("game-turn endpoint", () => {
     expect(await turn(gameId, "characters")).toEqual({ kind: "view", view: "characters", section: "people", note: null });
     expect(await turn(gameId, "move")).toEqual({ kind: "view", view: "move", section: null, note: null });
     expect(await turn(gameId, "talk")).toEqual({ kind: "view", view: "talk", section: null, note: null });
+    expect(await turn(gameId, "search")).toEqual({ kind: "view", view: "search", section: null, note: null });
+    expect(await turn(gameId, "a")).toEqual({ kind: "view", view: "act", section: null, note: null });
     expect(await turn(gameId, "quit")).toEqual({ kind: "quit" });
 
     expect(readStoredSession(gameId)).toEqual(before);
     expect(readStoredEvents(gameId)).toHaveLength(1);
   });
 
-  it("plays picker selections by id and validates them against the current scene and mode", async () => {
+  it("plays action-menu selections and validates them against the current scene and mode", async () => {
     const gameId = await startGame();
     const move = { type: "move", destination: "loc-living-room" } as const;
     const talk = { type: "talk", character_id: "char-bob" } as const;
     expect((await send({ game_id: gameId, input: talk })).status).toBe(400);
 
     expect(await turn(gameId, move)).toMatchObject({ kind: "turn", state: { action_count: 1, location: "loc-living-room" } });
-    expect(await turn(gameId, talk)).toMatchObject({ kind: "turn", state: { action_count: 2, current_talk_character: "char-bob" } });
+    expect((await send({ game_id: gameId, input: { type: "search", spot: "the moon" } })).status).toBe(400);
+    const searched = await turn(gameId, { type: "search", spot: null });
+    expect(searched).toMatchObject({ kind: "turn", state: { action_count: 2 } });
+    expect(searched.kind === "turn" && searched.search_spots[0]).toEqual({ spot: null, searched: true });
+    expect(await turn(gameId, talk)).toMatchObject({ kind: "turn", state: { action_count: 3, current_talk_character: "char-bob" } });
     expect((await send({ game_id: gameId, input: { type: "move", destination: "loc-kitchen" } })).status).toBe(400);
 
     expect(readStoredEvents(gameId).map((event) => event.payload?.input).slice(1)).toEqual([
-      "move to Living Room", "talk to Bob",
+      "move to Living Room", "look around", "talk to Bob",
     ]);
   });
 
@@ -300,7 +306,7 @@ describe("game-turn endpoint", () => {
     await turn(gameId, "dance");
     await played(gameId, "go to the Living Room");
     await turn(gameId, "help");
-    await played(gameId, "search");
+    await played(gameId, "look around");
 
     const game = await getGame(gameId);
     expect(game.narration_events.map((event) => [event.sequence, event.event_type])).toEqual([
@@ -341,8 +347,8 @@ describe("game-turn endpoint", () => {
     const gameId = await startGame();
 
     const cases: Array<[unknown, string | null]> = [
-      [{ input: "search" }, "game_id"],
-      [{ game_id: "not-a-uuid", input: "search" }, "game_id"],
+      [{ input: "look around" }, "game_id"],
+      [{ game_id: "not-a-uuid", input: "look around" }, "game_id"],
       [{ game_id: gameId }, "input"],
       [{ game_id: gameId, input: 7 }, "input"],
       ["not json", null],
@@ -365,7 +371,7 @@ describe("game-turn endpoint", () => {
     const gameId = await startGame();
 
     const responses = await Promise.all([
-      send({ game_id: gameId, input: "search" }),
+      send({ game_id: gameId, input: "look around" }),
       send({ game_id: gameId, input: "go to the living room" }),
     ]);
 

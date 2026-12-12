@@ -95,7 +95,7 @@ describe("the reading age", () => {
   it("writes a game at the profile's age, and records it on each narrated event", async () => {
     await setAge(ada, 8);
     const game = await start(ada);
-    await play(ada, game.gameId, "search");
+    await play(ada, game.gameId, "look around");
 
     expect(game.readingAge).toBe(8);
     expect(game.startPayload.reading_age).toBe(8);
@@ -113,7 +113,7 @@ describe("the reading age", () => {
   it("writes the next turn at a changed age, and leaves earlier events at theirs", async () => {
     await setAge(ada, 8);
     const game = await start(ada);
-    await play(ada, game.gameId, "search");
+    await play(ada, game.gameId, "look around");
 
     await setAge(ada, 6);
     expect(await resumedAge(ada, game.gameId)).toBe(6);
@@ -147,7 +147,7 @@ describe("the reading age", () => {
     expect(await (await request(reader, "profile-settings")).json()).toEqual({ reading_age: 11 });
 
     const game = await start(reader);
-    await play(reader, game.gameId, "search");
+    await play(reader, game.gameId, "look around");
 
     expect(game.readingAge).toBe(11);
     expect(game.startPayload.reading_age).toBe(11);
@@ -186,12 +186,12 @@ describe("the reading age", () => {
       clearAge(ada);
 
       await expectRequired(await request(ada, "game-enter", { game_id: gameId }));
-      await expectRequired(await request(ada, "game-turn", { game_id: gameId, input: "search" }));
+      await expectRequired(await request(ada, "game-turn", { game_id: gameId, input: "look around" }));
       expect(eventAges(gameId)).toEqual([["start", 8]]);
 
       await setAge(ada, 9);
       expect((await request(ada, "game-enter", { game_id: gameId })).status).toBe(200);
-      await play(ada, gameId, "search");
+      await play(ada, gameId, "look around");
       expect(eventAges(gameId)).toEqual([
         ["start", 8],
         ["age_change", null], // the opening was written at 8, the arrival at 9
@@ -275,11 +275,11 @@ describe("a played game, read back for evaluation", () => {
     const reader = await server.createPlayer("evaluation-ages");
     expect((await request(reader, "profile-settings", { reading_age: 8 })).status).toBe(200);
     const game = await start(reader);
-    await play(reader, game.gameId, "search");
+    await play(reader, game.gameId, "look around");
     expect((await request(reader, "profile-settings", { reading_age: 6 })).status).toBe(200);
     await play(reader, game.gameId, "go to the living room");
     await play(reader, game.gameId, "age 10");
-    await play(reader, game.gameId, "search");
+    await play(reader, game.gameId, "look around");
 
     const source = createLocalTraceSource({ databasePath: server.databaseFile, repoRoot: process.cwd(), env: {} });
     const trace = await extractSessionTrace(source, game.gameId).finally(() => source.close?.());
@@ -309,7 +309,7 @@ describe("the lines the engine writes", () => {
   // The opening tip, help, errors, the accusation's rule and the way back, three
   // accusations closed unproven to a loss, and a line once the case has ended.
   const argued = ["accuse Bob because of the empty cookie jar.", "back"];
-  const SCRIPT = ["help", "dance", "age 12", "search", "search the pantry shelf", "accuse", "back", ...argued, ...argued, ...argued, "search"];
+  const SCRIPT = ["help", "dance", "age 12", "look around", "search the pantry shelf", "accuse", "back", ...argued, ...argued, ...argued, "look around"];
 
   /** Every line the engine wrote, and every lead, that a player at `age` reads through SCRIPT. */
   async function engineLines(age: number) {

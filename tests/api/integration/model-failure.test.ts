@@ -75,7 +75,7 @@ describe("a failed model call", () => {
     const res = await fetch(`${server.apiUrl}/game-turn`, {
       method: "POST",
       headers: auth.headers,
-      body: JSON.stringify({ game_id: gameId, input: "search" }),
+      body: JSON.stringify({ game_id: gameId, input: "look around" }),
     });
 
     expect(res.status).toBe(503);

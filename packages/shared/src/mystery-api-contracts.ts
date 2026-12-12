@@ -123,10 +123,12 @@ export const GameEnterResponseSchema = TurnResponseBaseSchema.extend({
 const TurnChoiceSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("move"), destination: z.string().min(1) }),
   z.object({ type: z.literal("talk"), character_id: z.string().min(1) }),
+  /** A visible spot by name, or null for a look around the room. */
+  z.object({ type: z.literal("search"), spot: z.string().min(1).nullable() }),
 ]);
 
 export const GameTurnRequestSchema = GameSessionRequestSchema.extend({
-  /** The line as typed, or the place or person selected by id. */
+  /** The line as typed, or the place, person or spot selected. */
   input: z.union([z.string(), TurnChoiceSchema]),
 });
 
@@ -170,6 +172,15 @@ export const NotebookLeadSchema = z.object({
   new: z.boolean(),
 });
 
+/**
+ * Where the player can search now: the room itself (`spot` null) first, then
+ * each visible spot in the case's order. A hidden spot is never listed.
+ */
+export const SearchSpotSchema = z.object({
+  spot: z.string().min(1).nullable(),
+  searched: z.boolean(),
+});
+
 /** Where the game stands once a turn is saved. */
 export const TurnStateSchema = z.object({
   mode: ModeSchema,
@@ -188,6 +199,7 @@ export const TurnPlayedResponseSchema = z.object({
   revealed_clues: z.array(RevealedClueSchema),
   /** The leads as they stand after this turn. */
   leads: z.array(NotebookLeadSchema),
+  search_spots: z.array(SearchSpotSchema),
   /** Every clue in the notebook taken back so far, not only this turn's. */
   taken_back: z.array(z.string().min(1)),
   /** Set when this turn ended the case. */
@@ -207,7 +219,7 @@ export const NotebookSectionSchema = z.enum(["story", "places", "people", "clues
 
 export const TurnViewResponseSchema = z.object({
   kind: z.literal("view"),
-  view: z.enum(["help", "notebook", "locations", "characters", "move", "talk"]),
+  view: z.enum(["help", "notebook", "locations", "characters", "act", "move", "talk", "search"]),
   /** The notebook section to open at, if the line named one. */
   section: NotebookSectionSchema.nullable(),
   /** The line the game adds to the transcript when the view opens; null when it adds none. */
@@ -296,6 +308,7 @@ export const GameStateSchema = z.object({
   discovered_clues: z.array(RevealedClueSchema).optional(),
   // What to do next.
   leads: z.array(NotebookLeadSchema),
+  search_spots: z.array(SearchSpotSchema),
   action_count: z.number().int().nonnegative(),
   /** The accusations the game has left, derived from its events. */
   accusations_left: z.number().int().nonnegative(),
@@ -474,6 +487,7 @@ export type GameTurnRequest = z.infer<typeof GameTurnRequestSchema>;
 export type ClueOrigin = z.infer<typeof ClueOriginSchema>;
 export type RevealedClue = z.infer<typeof RevealedClueSchema>;
 export type NotebookLead = z.infer<typeof NotebookLeadSchema>;
+export type SearchSpot = z.infer<typeof SearchSpotSchema>;
 export type TurnState = z.infer<typeof TurnStateSchema>;
 export type TurnPlayedResponse = z.infer<typeof TurnPlayedResponseSchema>;
 export type NoTurnLinePayload = z.infer<typeof NoTurnLinePayloadSchema>;

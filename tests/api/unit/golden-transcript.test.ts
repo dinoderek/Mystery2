@@ -150,7 +150,7 @@ describe("TurnDriver", () => {
     expect(await d.submit("quit")).toEqual({ kind: "quit" });
   });
 
-  it.each(["move", "talk"])("records the %s picker without echoing its command", async (view) => {
+  it.each(["act", "move", "talk", "search"])("records the %s action menu without echoing its command", async (view) => {
     answering({ kind: "view", view, section: null, note: null });
     expect(await driver().submit(view)).toEqual({ kind: "view", overlay: view, section: null, echo: false, note: null });
   });
@@ -165,6 +165,7 @@ describe("TurnDriver", () => {
       state: state({ mode: "explore", action_count: 5, location: "loc-b" }),
       revealed_clues: [],
       leads: [],
+      search_spots: [],
       taken_back: [],
       result: null,
     });
@@ -189,6 +190,7 @@ describe("TurnDriver", () => {
       state: state({ mode }),
       revealed_clues: [],
       leads: [],
+      search_spots: [],
       taken_back: [],
       result: null,
     });
@@ -205,6 +207,7 @@ describe("TurnDriver", () => {
       state: state({ mode: "ended" }),
       revealed_clues: [],
       leads: [],
+      search_spots: [],
       taken_back: [],
       result: "win",
     });

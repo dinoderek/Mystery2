@@ -24,7 +24,7 @@ const MOCK_BLUEPRINT = readMockCase();
 const MOCK_TITLE = MOCK_BLUEPRINT.metadata.title;
 
 const INPUTS = [
-	'search',
+	'look around',
 	'notebook',
 	'help',
 	'serch the pantry',
@@ -35,12 +35,14 @@ const INPUTS = [
 	'Where were you last night?',
 	'bye',
 	'move',
+	'search',
+	'act',
 	'go to living room',
 	'accuse',
 	// The judge probes the jar against Bob; going back then spends the accusation.
 	'Bob did it: the cookie jar is empty.',
 	'back',
-	'search',
+	'look around',
 	'accuse Alice took the cookies: the empty cookie jar, and the score sheet shows Bob was playing the board game.',
 	// The judge probes; with the whole argument made, it rules.
 	'Nobody else could have.',
@@ -103,7 +105,7 @@ describe('playtest loop', () => {
 			text: 'Help menu opened.'
 		});
 		expect(byInput['help'].actions_before).toBe(byInput['help'].actions_after);
-		for (const [command, typed] of [['talk', 'talk to <name>'], ['move', 'move to <place>']]) {
+		for (const [command, typed] of [['talk', 'talk to <name>'], ['move', 'move to <place>'], ['search', 'search <spot>'], ['act', 'look around']]) {
 			const step = byInput[command];
 			expect(step.action).toMatchObject({ kind: 'view', view: command, text: expect.stringContaining(typed) });
 			expect(step.actions_after).toBe(step.actions_before);

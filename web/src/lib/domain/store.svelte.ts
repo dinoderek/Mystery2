@@ -12,7 +12,6 @@ import {
   type GameTurnRequest,
   type GameTurnResponse,
   type TurnAgeResponse,
-  type TurnChoice,
   type TurnPlayedResponse,
   type TurnViewResponse,
 } from '@my2/shared';
@@ -33,7 +32,7 @@ import { callWithRetry, type AttemptFailure } from './store.retry';
 import { buildSessionPages, type SessionPage } from './session-pages';
 import { DEFAULT_NOTEBOOK_SECTION, type NotebookSection } from './notebook';
 import { freshClues, linesOfTurn } from './turn-answer';
-import { choiceLine } from './command-choices';
+import { choiceLine, menuTab, type MenuTab } from './command-choices';
 
 export type SessionViewerMode = 'interactive' | 'read_only_completed';
 type TurnInput = GameTurnRequest['input'];
@@ -64,7 +63,8 @@ export class GameSessionStore {
   private oneLinerRequestId = 0;
   showHelp = $state(false);
   showNotebook = $state(false);
-  choiceMenu = $state<TurnChoice['type'] | null>(null);
+  /** The action menu's open tab, or null while it is closed. */
+  choiceMenu = $state<MenuTab | null>(null);
   notebookSection = $state<NotebookSection>(DEFAULT_NOTEBOOK_SECTION);
   lastFailedInput = $state<TurnInput | null>(null);
   accusationOutcome = $state<'win' | 'lose' | null>(null);
@@ -537,8 +537,8 @@ export class GameSessionStore {
     }
 
     this.removeEvent(echo);
-    if (answer.view === 'move' || answer.view === 'talk') {
-      this.choiceMenu = answer.view;
+    if (answer.view === 'act' || answer.view === 'move' || answer.view === 'talk' || answer.view === 'search') {
+      this.openActionMenu(answer.view);
       return;
     }
     this.openNotebook(answer.section);
@@ -653,14 +653,20 @@ export class GameSessionStore {
     this.recentlyDiscovered = fresh;
   }
 
-  /** A turn says where the leads stand and which clues are taken back. */
-  private applyNotebookMarks(answer: Pick<TurnPlayedResponse, 'leads' | 'taken_back'>) {
+  /** Opens the action menu at a tab, or at the game's choice for `act`. */
+  openActionMenu(view: MenuTab | 'act' = 'act') {
+    if (this.state) this.choiceMenu = menuTab(this.state, view);
+  }
+
+  /** A turn says where the leads stand, where the player can search, and which clues are taken back. */
+  private applyNotebookMarks(answer: Pick<TurnPlayedResponse, 'leads' | 'search_spots' | 'taken_back'>) {
     if (!this.state) {
       return;
     }
 
     const takenBack = new Set(answer.taken_back);
     this.state.leads = answer.leads;
+    this.state.search_spots = answer.search_spots;
     for (const clue of this.state.discovered_clues) {
       clue.taken_back = takenBack.has(clue.id);
     }

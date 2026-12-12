@@ -172,6 +172,8 @@ const CharacterSchema = z
     role: z.enum(["culprit", "suspect", "witness"]),
     /** Picks the narrator's pronouns, which are never guessed from a name. */
     sex: z.enum(["male", "female"]),
+    /** This character responds through actions and unquoted concept labels. */
+    nonverbal: z.literal(true).optional(),
     /** Direction for the narrator, a range of manner: not text for the child. */
     personality: text,
     /** Their day around the mystery, in time order; checked in `clue-graph-account.ts`. */
@@ -206,11 +208,17 @@ const GateSchema = z
       .optional(),
     /** True when the gate cannot be bluffed. */
     physical: z.literal(true).optional(),
+    /** The physical gate requires the evidence named by use. */
+    require_use: z.literal(true).optional(),
   })
   .strict()
   .refine(
     (gate) => gate.after ?? gate.use ?? gate.line,
     "A gate needs after, use or line",
+  )
+  .refine(
+    (gate) => !gate.require_use || (gate.physical && gate.use !== undefined && gate.line === undefined),
+    { path: ["require_use"], message: "Requires a physical gate opened by use evidence alone" },
   );
 
 const FirstMeeting = z.object({ by: z.literal("first_meeting") }).strict();

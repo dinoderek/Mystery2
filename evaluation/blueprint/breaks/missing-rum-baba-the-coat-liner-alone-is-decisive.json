@@ -1,0 +1,66 @@
+{
+  "id": "missing-rum-baba-the-coat-liner-alone-is-decisive",
+  "case": "missing-rum-baba",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "liner_match"
+      ],
+      "was": {
+        "text": "The little gold triangle under the dish belongs to the liner in Luigino's pocket: its zigzag tear joins the liner and the two red strokes complete the star Nonna drew on this baba's liner.",
+        "rule": {
+          "all": [
+            "nonna_saw_baba",
+            "liner_in_coat",
+            "fridge_liner_fragment"
+          ]
+        },
+        "decisive": true
+      },
+      "value": {
+        "text": "The little gold triangle under the dish belongs to the liner in Luigino's pocket: its zigzag tear joins the liner and the two red strokes complete the star Nonna drew on this baba's liner.",
+        "rule": {
+          "all": [
+            "nonna_saw_baba",
+            "liner_in_coat",
+            "fridge_liner_fragment"
+          ]
+        }
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "liner_in_coat"
+      ],
+      "was": {
+        "kind": "evidence",
+        "fact": "A torn, syrupy gold liner is tucked into Luigino's coat pocket. The folded tab is mostly gone. Two short red strokes run right up to a zigzag in the torn edge.",
+        "source": {
+          "location": "living_room",
+          "spot": "Luigino's coat"
+        },
+        "event": "baba_taken"
+      },
+      "value": {
+        "kind": "evidence",
+        "fact": "A torn, syrupy gold liner is tucked into Luigino's coat pocket. The folded tab is mostly gone. Two short red strokes run right up to a zigzag in the torn edge.",
+        "source": {
+          "location": "living_room",
+          "spot": "Luigino's coat"
+        },
+        "event": "baba_taken",
+        "decisive": true
+      }
+    }
+  ],
+  "cites": [
+    "liner_in_coat",
+    "liner_match",
+    "luigino_culprit"
+  ],
+  "what": "The liner in Luigino's coat could come from another pastry. Only matching it to the scrap still under Nonna's dish singles him out in this case.",
+  "fault": "decisive-misplaced"
+}

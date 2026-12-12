@@ -1,0 +1,22 @@
+{
+  "id": "missing-rum-baba-discovery-an-hour-late",
+  "case": "missing-rum-baba",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "nonna_found_mess",
+        "fact"
+      ],
+      "was": "At 3:35 pm, three thirty-five in the afternoon, Nonna checked the fridge and found the baba was already gone.",
+      "value": "At 4:35 pm, four thirty-five in the afternoon, Nonna checked the fridge and found the baba was already gone."
+    }
+  ],
+  "cites": [
+    "nonna_found_mess",
+    "nonna"
+  ],
+  "what": "Nonna says she found the baba gone an hour later than the timeline, after Nella's visit.",
+  "fault": "true-statement-off-timeline"
+}

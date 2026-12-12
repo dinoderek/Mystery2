@@ -12,6 +12,7 @@ import {
   lineOf,
   needsEvidence,
   nextFirstWords,
+  requiredGateUses,
   ridersOf,
   secretsOf,
   subjectTells,
@@ -92,6 +93,8 @@ export interface TalkSecret {
   plainly_opens_on: GateOpener;
   /** Only real evidence, a held clue cited, opens it, as its gate or one in its chain is physical: never a bluff or words alone. */
   physical: boolean;
+  /** Evidence the investigator must use and the narrator must cite. */
+  required_evidence?: OpenerShow;
   /** Earlier secrets it comes after, not yet out: they come out with it, first. */
   brings_out: ChainEntry[];
 }
@@ -221,6 +224,7 @@ function secretOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): TalkSe
   const chain = inBatch(graph, play, chainOf(graph, play, id));
   const earlier = chain.slice(0, -1).map((entry) => entry.id);
   const own = chain[chain.length - 1].before;
+  const required = requiredGateUses(graph, play, id);
   return {
     id,
     says: text(graph, play, id),
@@ -230,6 +234,7 @@ function secretOf(graph: ClueGraphCase, play: ClueGraphPlay, id: string): TalkSe
     ...hiddenBecause(graph, id),
     plainly_opens_on: openerOf(graph, play, gate, earlier.length === 0),
     physical: needsEvidence(graph, play, id),
+    ...(required.length > 0 ? { required_evidence: showOf(graph, play, { all: required }) } : {}),
     brings_out: chain.slice(0, -1).map(({ id: entry, before }) => ({
       id: entry,
       says: text(graph, play, entry),
@@ -268,6 +273,7 @@ export function talkState(
   character: string,
 ): ClueGraphTalkState {
   const mine = new Set(cluesOf(graph, character));
+  const held = holds(play);
   const said = play.held.filter((id) => mine.has(id));
   const first = nextFirstWords(graph, play, character);
   const due = (id: string) => {
@@ -293,7 +299,9 @@ export function talkState(
       ...spotField(graph, play, id),
       with: riders(graph, play, id),
     })),
-    secrets: secretsOf(graph, play, character).map((id) => secretOf(graph, play, id)),
+    secrets: secretsOf(graph, play, character)
+      .filter((id) => requiredGateUses(graph, play, id).every((use) => conditionMet(graph, use, held)))
+      .map((id) => secretOf(graph, play, id)),
     shows_when: subjectTells(graph, play, character).map((id) => {
       const clue = graph.clues[id];
       const subject = clue.kind === "tell" && clue.reached.by === "seen" ? clue.reached.subject : "";

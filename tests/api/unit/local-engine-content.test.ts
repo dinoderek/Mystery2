@@ -183,6 +183,7 @@ describe("listBlueprints", () => {
     expect(listed.map((entry) => entry.blueprint.clue_graph.metadata.id).sort()).toEqual([
       "midnight-train",
       "missing-blue-rosette",
+      "missing-rum-baba",
       "the-stopped-clock",
     ]);
     expect(await committed.loadBlueprint(clueGraphCaseId("dragon-crown"), recordingLogger())).not.toBeNull();

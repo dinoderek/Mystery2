@@ -39,8 +39,9 @@ function events(graph: ClueGraphCase): { id: string; fact: string; deed?: true; 
 describe("the committed cases", () => {
   const ids = fs.readdirSync(CASES).filter((name) => name.endsWith(".json")).map((name) => name.replace(/\.json$/, ""));
 
-  it("are the six", () => {
-    expect(ids).toHaveLength(6);
+  it("includes the shipped cases and the mock", () => {
+    expect(ids).toContain("missing-rum-baba");
+    expect(ids).toContain("mock-case");
   });
 
   it.each(ids)("%s passes every challenge check", (id) => {

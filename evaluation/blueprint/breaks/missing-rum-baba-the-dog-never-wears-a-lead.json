@@ -1,0 +1,23 @@
+{
+  "id": "missing-rum-baba-the-dog-never-wears-a-lead",
+  "case": "missing-rum-baba",
+  "judge": "cg_character_grounding",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "dog",
+        "appearance",
+        1
+      ],
+      "was": "His lead is clipped to his collar.",
+      "value": "He has never worn a collar or a lead, and always roams the house freely."
+    }
+  ],
+  "cites": [
+    "dog",
+    "nonna_saw_dog_on_lead"
+  ],
+  "what": "The dog's appearance says he has never worn a lead, contradicting his account and Nonna's alibi for him.",
+  "fault": "persona-contradicts-facts"
+}

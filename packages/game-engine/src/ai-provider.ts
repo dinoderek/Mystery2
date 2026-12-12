@@ -218,6 +218,7 @@ function mockShown(show: OpenerShow, physical: boolean, names: (text: string) =>
  * does not open it: it names what would plainly open it.
  */
 function mockOpens(secret: TalkSecret, line: string, names: (text: string) => boolean): string[] | null {
+  if (secret.required_evidence) return mockShown(secret.required_evidence, true, names);
   const { show, line: worded, asked_plainly } = secret.plainly_opens_on;
   if (show) {
     const cited = mockShown(show, secret.physical, names);
@@ -254,9 +255,13 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   if (playerInput === null) {
     const { said, notebook } = mockSaid(firstWords);
     const looks = character.appearance ? ` ${character.appearance.join(" ")}` : "";
-    const lore = character.appearance ? [{ about: { character: character.id }, fact: `${character.name} hums the same little tune when thinking.` }] : [];
+    const lore = character.appearance && !character.nonverbal
+      ? [{ about: { character: character.id }, fact: `${character.name} hums the same little tune when thinking.` }]
+      : [];
     const detail = lore.map((entry) => ` ${entry.fact}`).join("");
-    const greeting = said.length > 0 ? ` ${character.name} says: ${said.join(" ")}` : "";
+    const greeting = character.nonverbal
+      ? ` ${character.name} looks up. **hello** ${said.join(" ")}`.trimEnd()
+      : said.length > 0 ? ` ${character.name} says: ${said.join(" ")}` : "";
     return {
       narration: `[Mock] ${character.name} is here in ${context.location_name}.${looks}${detail}${greeting}`,
       opened: [],
@@ -268,7 +273,8 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
     };
   }
   if (looksUnintelligible(playerInput)) {
-    return { narration: `[Mock] ${character.name} blinked. "Sorry — what?"`, opened: [], answered: [], notebook: [], input_understood: false, lore: [], lies: [] };
+    const reaction = character.nonverbal ? "tilts their head. **what**" : 'blinked. "Sorry — what?"';
+    return { narration: `[Mock] ${character.name} ${reaction}`, opened: [], answered: [], notebook: [], input_understood: false, lore: [], lies: [] };
   }
   const line = playerInput.toLowerCase();
   const names = (text: string) => line.includes(text.toLowerCase());
@@ -296,13 +302,14 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   ]);
   const plain = character.account.flatMap((entry) => (entry.clue === undefined ? [entry.text] : []));
   const shared = /\bknow\b/.test(line) ? [...plain, ...context.common_knowledge] : [];
-  const lies = mockLies(context, line, opened.length > 0);
-  const personal = mockPersonalAnswer(context, line);
+  const lies = character.nonverbal ? [] : mockLies(context, line, opened.length > 0);
+  const personal = character.nonverbal ? null : mockPersonalAnswer(context, line);
   const spoken = [...spokenClues, ...shared, ...(personal ? [personal] : []), ...lies.map((lie) => `"${lie.claim}"`)];
+  const narration = character.nonverbal
+    ? `[Mock] ${spokenClues.length > 0 ? `**look** ${spokenClues.join(" ")}` : `${character.name} watches you. **listen**`}`
+    : spoken.length > 0 ? `[Mock] ${character.name} says: ${spoken.join(" ")}` : `[Mock] ${character.name} says: "I don't know."`;
   return {
-    narration: spoken.length > 0
-      ? `[Mock] ${character.name} says: ${spoken.join(" ")}`
-      : `[Mock] ${character.name} says: "I don't know."`,
+    narration,
     opened: opened.filter(({ secret }) => !chained.has(secret.id)).map(({ secret, by }) => ({ id: secret.id, by })),
     answered: [...answers, ...tells].map((entry) => entry.id),
     notebook,

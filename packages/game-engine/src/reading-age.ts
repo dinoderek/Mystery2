@@ -12,7 +12,7 @@ import { RequestRejectedError } from "./errors.ts";
  * before the age was required) is refused with `READING_AGE_REQUIRED`, which
  * the browser answers with the age picker; nothing is narrated or saved.
  */
-export async function requestReadingAge(profile: ProfileStore): Promise<number> {
+export async function requestReadingAge(profile: Pick<ProfileStore, "getReadingAge">): Promise<number> {
   const age = await profile.getReadingAge();
   if (age === null) {
     throw new RequestRejectedError(

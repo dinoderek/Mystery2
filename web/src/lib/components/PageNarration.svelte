@@ -1,9 +1,12 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import type { ProfileDisplay } from '@my2/shared';
   import { isNearEnd } from '$lib/domain/viewport';
   import { gameSessionStore } from '$lib/domain/store.svelte';
   import TerminalMessage from './TerminalMessage.svelte';
   import TerminalSpinner from './TerminalSpinner.svelte';
+
+  let { display }: { display: ProfileDisplay } = $props();
 
   let scrollContainer = $state<HTMLDivElement | null>(null);
 
@@ -50,6 +53,7 @@
       }
     });
     resize.observe(scrollContainer);
+    if (scrollContainer.firstElementChild) resize.observe(scrollContainer.firstElementChild);
     return () => resize.disconnect();
   });
 </script>
@@ -63,8 +67,13 @@
     else if (top < lastTop) atEnd = false;
     lastTop = top;
   }}
-  class="min-h-0 flex-1 overflow-y-auto px-1 py-2 font-mono sm:border sm:border-t-muted/30 sm:p-4"
+  class="reading-text min-h-0 flex-1 overflow-y-auto px-1 py-2 sm:border sm:border-t-muted/30 sm:p-4"
   data-testid="page-narration"
+  data-reading-font={display.font_family}
+  data-reading-style={display.font_style}
+  data-custom-color={display.text_color !== null}
+  style:--reading-size={`${display.font_size / 16}rem`}
+  style:--reading-color={display.text_color}
 >
   <div class="space-y-4">
     {#each lines as line}

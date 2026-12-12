@@ -15,11 +15,11 @@
 </script>
 
 <div
-  class={`terminal-message mb-6 pl-2 text-sm leading-relaxed text-shadow-glow-soft ${classes.body}`}
+  class={`terminal-message mb-6 pl-2 leading-relaxed text-shadow-glow-soft ${classes.body}`}
   data-speaker-kind={speaker.kind}
   data-speaker-key={speaker.key}
 >
-  <span class={`mr-2 text-sm font-bold uppercase tracking-wide text-shadow-glow ${classes.label}`}
+  <span class={`speaker-label mr-2 font-bold uppercase tracking-wide text-shadow-glow ${classes.label}`}
     >{speaker.label}:</span
   >
   <span class="whitespace-pre-line">{text}</span>

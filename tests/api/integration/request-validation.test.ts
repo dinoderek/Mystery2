@@ -119,4 +119,14 @@ describe("request validation", () => {
     const res = await post("game-start", { blueprint_id: MOCK_BLUEPRINT_ID, ai_profile: " mock " });
     expect(res.status).toBe(200);
   });
+
+  it("rejects invalid display preferences before saving any field", async () => {
+    await expectBadField(await post("profile-display", { text_width: 76 }), "text_width");
+    await expectBadField(await post("profile-display", { font_size: 11 }), "font_size");
+    await expectBadField(await post("profile-display", { font_family: "fantasy" }), "font_family");
+    await expectBadField(await post("profile-display", { font_style: "oblique" }), "font_style");
+    await expectBadField(await post("profile-display", { font_size: 22, text_color: "red" }), "text_color");
+    const kept = await fetch(`${API_URL}/profile-display`, { headers: auth.headers });
+    expect(await kept.json()).toMatchObject({ font_size: 14, text_color: null });
+  });
 });

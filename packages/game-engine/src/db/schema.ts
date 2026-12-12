@@ -41,7 +41,8 @@ create table players (
     -- request. Written only through the profile's own store. A new profile
     -- always has one; null is a profile from before the age was required,
     -- which the engine will not play until one is chosen.
-    reading_age integer
+    reading_age integer,
+    display_preferences text not null default '{}'
 );
 
 create table game_sessions (

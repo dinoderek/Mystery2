@@ -67,7 +67,7 @@ export interface Db {
  * always the current end state, and the steps below only exist to carry files
  * that already exist up to it.
  */
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 /**
  * The oldest schema a database is brought forward from. Nothing reads or
@@ -104,6 +104,7 @@ export const MIGRATIONS: ReadonlyArray<Migration> = [
         set action_count = max(0, coalesce(json_extract(clue_graph_snapshot, '$.metadata.time_budget'), time_remaining) - time_remaining);
       alter table game_sessions drop column time_remaining;`,
   },
+  { to: 10, sql: "alter table players add column display_preferences text not null default '{}'" },
 ];
 
 /** A database older than `OLDEST_UPGRADABLE_VERSION`: it is deleted and started again. */

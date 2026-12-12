@@ -122,7 +122,7 @@ export async function handle(
       return internalError("AI profile not found");
     }
     const aiProvider = createAIProviderFromProfile(aiProfile, {
-      openrouterApiKey: aiProfile.openrouter_api_key,
+      apiKey: aiProfile.api_key,
     });
 
     const blueprint = await sessionCase(ctx.content, session, narrationLogger);

@@ -34,7 +34,7 @@ describe("captured live and replay messages", () => {
       return new Response(JSON.stringify({ model: "test", choices: [{ message: { content: '{"narration":"A reply."}' } }] }));
     }));
     const providers = [
-      createAIProviderFromProfile({ provider: "openrouter", model: "test" }, { openrouterApiKey: "test" }),
+      createAIProviderFromProfile({ provider: "openrouter", model: "test" }, { apiKey: "test" }),
       createAIProviderFromProfile({ provider: "claude-cli", model: "test" }, { env: { CLAUDE_CLI_PATH: path.resolve("tests/api/unit/fixtures/fake-claude-cli.mjs") } }),
     ];
     const mock = createAIProviderFromProfile({ provider: "mock", model: "mock" });

@@ -71,6 +71,7 @@ function commandEnv(extra: Record<string, string> = {}): Record<string, string> 
     TZ: TIME_ZONE,
     MYSTERY_CONFIG_ROOT: configRoot,
     OPENROUTER_URL: "http://127.0.0.1:9/unreachable",
+    MYSTERY_ANTHROPIC_URL: "http://127.0.0.1:9",
     CLAUDE_CLI_PATH: "/nonexistent/claude-cli-disabled-in-tests",
     ...extra,
   };

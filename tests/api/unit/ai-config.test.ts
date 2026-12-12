@@ -92,8 +92,17 @@ describe("the ai.json schema", () => {
   });
 
   it("rejects an unknown backend, naming the AI and the field", () => {
-    expect(rejection({ ais: { free: { backend: "anthropic", model: "m" } } })).toMatch(
-      /AI "free", field "backend" must be "openrouter" or "claude-cli", not "anthropic"/,
+    expect(rejection({ ais: { free: { backend: "gemini", model: "m" } } })).toMatch(
+      /AI "free", field "backend" must be "openrouter" or "claude-cli" or "anthropic", not "gemini"/,
+    );
+  });
+
+  it("accepts an effort on an anthropic entry, and only there", () => {
+    const config = parseAIConfig({ ais: { api: { backend: "anthropic", model: "claude-sonnet-5-5", effort: "high" } } });
+    expect(config.ais.api.effort).toBe("high");
+    expect(rejection({ ais: { api: { backend: "anthropic", model: "m", effort: "extreme" } } })).toMatch(/AI "api", field "effort" must be "low" or "medium"/);
+    expect(rejection({ ais: { free: { backend: "openrouter", model: "m", effort: "low" } } })).toMatch(
+      /AI "free", field "effort" is only read by the anthropic backend/,
     );
   });
 
@@ -174,7 +183,7 @@ describe("resolving a named AI", () => {
       id: "mock",
       provider: "mock",
       model: "mock/runtime-default",
-      openrouter_api_key: null,
+      api_key: null,
     });
   });
 
@@ -183,24 +192,61 @@ describe("resolving a named AI", () => {
       id: "claude",
       provider: "claude-cli",
       model: "haiku",
-      openrouter_api_key: null,
+      api_key: null,
     });
   });
 
   it("takes the entry's key over OPENROUTER_API_KEY", () => {
     const sources = { env: { OPENROUTER_API_KEY: "sk-env" }, baseEnv: { OPENROUTER_API_KEY: "sk-file" } };
-    expect(resolveNamedAI("own", config, sources)?.openrouter_api_key).toBe("sk-own");
+    expect(resolveNamedAI("own", config, sources)?.api_key).toBe("sk-own");
   });
 
   it("takes OPENROUTER_API_KEY from the environment over .env.local", () => {
     const sources = { env: { OPENROUTER_API_KEY: "sk-env" }, baseEnv: { OPENROUTER_API_KEY: "sk-file" } };
-    expect(resolveNamedAI("shared", config, sources)).toMatchObject({ model: "vendor/shared", openrouter_api_key: "sk-env" });
+    expect(resolveNamedAI("shared", config, sources)).toMatchObject({ model: "vendor/shared", api_key: "sk-env" });
   });
 
   it("falls back to .env.local in the config root", () => {
     fs.writeFileSync(path.join(root, ".env.local"), "OPENROUTER_API_KEY=sk-file\n");
     writeConfig({ ais: { shared: { backend: "openrouter", model: "vendor/shared" } } });
-    expect(resolveAIProfile("shared", load())?.openrouter_api_key).toBe("sk-file");
+    expect(resolveAIProfile("shared", load())?.api_key).toBe("sk-file");
+  });
+
+  describe("an anthropic entry", () => {
+    const anthropic: AIConfig = parseAIConfig({
+      ais: {
+        api: { backend: "anthropic", model: "claude-sonnet-5-5" },
+        own: { backend: "anthropic", model: "claude-opus-5-5", key: "sk-ant-own", effort: "medium" },
+      },
+    });
+
+    it("resolves at low effort, with its key from MYSTERY_ANTHROPIC_KEY", () => {
+      expect(resolveNamedAI("api", anthropic, { env: { MYSTERY_ANTHROPIC_KEY: "sk-ant-env" }, baseEnv: {} })).toEqual({
+        id: "api",
+        provider: "anthropic",
+        model: "claude-sonnet-5-5",
+        api_key: "sk-ant-env",
+        effort: "low",
+      });
+    });
+
+    it("takes the entry's key and effort first", () => {
+      expect(resolveNamedAI("own", anthropic, { env: { MYSTERY_ANTHROPIC_KEY: "sk-ant-env" }, baseEnv: {} })).toMatchObject({
+        api_key: "sk-ant-own",
+        effort: "medium",
+      });
+    });
+
+    it("falls back to .env.local", () => {
+      expect(resolveNamedAI("api", anthropic, { env: {}, baseEnv: { MYSTERY_ANTHROPIC_KEY: "sk-ant-file" } })?.api_key).toBe("sk-ant-file");
+    });
+
+    it("never reads ANTHROPIC_API_KEY or the OpenRouter key", () => {
+      const sources = { env: { ANTHROPIC_API_KEY: "sk-ant-cli", OPENROUTER_API_KEY: "sk-or" }, baseEnv: { ANTHROPIC_API_KEY: "sk-ant-cli" } };
+      expect(() => resolveNamedAI("api", anthropic, sources)).toThrow(
+        /AI "api" uses anthropic but has no key: give its entry in ai.json a "key", or set MYSTERY_ANTHROPIC_KEY/,
+      );
+    });
   });
 
   it("errors naming the AI when an openrouter entry has no key anywhere", () => {
@@ -224,7 +270,7 @@ describe("how default resolves", () => {
       id: "default",
       provider: "claude-cli",
       model: "sonnet",
-      openrouter_api_key: null,
+      api_key: null,
     });
   });
 
@@ -239,7 +285,7 @@ describe("how default resolves", () => {
       id: "default",
       provider: "openrouter",
       model: "stored/model",
-      openrouter_api_key: "sk-stored",
+      api_key: "sk-stored",
     });
   });
 
@@ -255,7 +301,7 @@ describe("how default resolves", () => {
 
   it("follows the file's default when nothing is chosen, a fresh database included", () => {
     writeConfig({ ais: { ...STORED.ais }, default: "stored" });
-    const expected = { id: "default", provider: "openrouter", model: "stored/model", openrouter_api_key: "sk-stored" };
+    const expected = { id: "default", provider: "openrouter", model: "stored/model", api_key: "sk-stored" };
     expect(resolveAIProfile("default", load())).toEqual(expected);
     expect(resolveAIProfile("default", load(), nothingChosen())).toEqual(expected);
   });
@@ -347,7 +393,7 @@ describe("opening the engine", () => {
     try {
       expect(engine.aiConfig.runOverride).toEqual({
         name: "claude",
-        profile: { id: "claude", provider: "claude-cli", model: "sonnet", openrouter_api_key: null },
+        profile: { id: "claude", provider: "claude-cli", model: "sonnet", api_key: null },
       });
     } finally {
       engine.close();

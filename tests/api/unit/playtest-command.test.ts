@@ -169,6 +169,7 @@ describe('play refuses what it cannot run, before it starts a server', () => {
 		expect(options.env).toMatchObject({
 			AI_PROFILE: 'mock',
 			OPENROUTER_URL: 'http://127.0.0.1:9/unreachable',
+			MYSTERY_ANTHROPIC_URL: 'http://127.0.0.1:9',
 			CLAUDE_CLI_PATH: '/nonexistent/claude-cli-disabled-for-mock-narrator'
 		});
 		expect(options.env).not.toHaveProperty('AI_PROVIDER');

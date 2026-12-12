@@ -72,7 +72,8 @@ your AIs by name:
   "default": "haiku" }
 ```
 
-Add a `"key"`, or leave it out and put `OPENROUTER_API_KEY` in `.env.local`.
+Add a `"key"`, or put `OPENROUTER_API_KEY` (for an `anthropic` AI, a Console
+key as `MYSTERY_ANTHROPIC_KEY`) in `.env.local`.
 `"default"` narrates wherever nothing is chosen; the example's is `haiku`, Claude
 Haiku over OpenRouter, so a playtest needs only the key.
 

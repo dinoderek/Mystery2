@@ -217,11 +217,12 @@ const NARRATOR_AI = "narrator";
 
 /** The environment the server narrates under. */
 function narratorEnv(options: PlayOptions): Record<string, string> {
-  if (options.aiProfile) return { AI_PROFILE: options.aiProfile, AI_OPENROUTER_TIMEOUT_MS: "90000", AI_CLAUDE_CLI_TIMEOUT_MS: "90000" };
+  if (options.aiProfile) return { AI_PROFILE: options.aiProfile, AI_OPENROUTER_TIMEOUT_MS: "90000", AI_ANTHROPIC_TIMEOUT_MS: "90000", AI_CLAUDE_CLI_TIMEOUT_MS: "90000" };
   if (options.narrator === "mock") {
     return {
       AI_PROFILE: "mock",
       OPENROUTER_URL: "http://127.0.0.1:9/unreachable",
+      MYSTERY_ANTHROPIC_URL: "http://127.0.0.1:9",
       CLAUDE_CLI_PATH: "/nonexistent/claude-cli-disabled-for-mock-narrator",
     };
   }

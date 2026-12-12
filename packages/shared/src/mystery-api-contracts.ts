@@ -384,7 +384,7 @@ export const PlayerSignInSchema = z.object({
 // chooses among the AIs in `ai.json` and has no use for one.
 
 /** How an AI narrates. `mock` is built in; the others are `ai.json` entries. */
-export const AIBackendSchema = z.enum(["mock", "openrouter", "claude-cli"]);
+export const AIBackendSchema = z.enum(["mock", "openrouter", "claude-cli", "anthropic"]);
 
 /** An AI, as the page names it: no key, and nothing that would reveal one. */
 export const AISummarySchema = z.object({

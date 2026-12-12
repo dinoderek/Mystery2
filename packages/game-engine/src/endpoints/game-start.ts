@@ -126,7 +126,7 @@ async function openCase(
   const gameId = crypto.randomUUID();
 
   const provider = createAIProviderFromProfile(profile, {
-    openrouterApiKey: profile.openrouter_api_key,
+    apiKey: profile.api_key,
   });
   const narration = checkNarration(await provider.generateNarration(
     buildNarrationPrompt({ role: "intro", game_id: gameId, blueprint, reading_age: readingAge }),

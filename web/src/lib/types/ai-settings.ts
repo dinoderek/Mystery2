@@ -8,7 +8,7 @@
 //
 // No field carries a key: the page only chooses among the AIs in `ai.json`.
 
-export type AIBackend = 'mock' | 'openrouter' | 'claude-cli';
+export type AIBackend = 'mock' | 'openrouter' | 'claude-cli' | 'anthropic';
 
 export interface AISummary {
 	name: string;

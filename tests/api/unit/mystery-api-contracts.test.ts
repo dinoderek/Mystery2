@@ -341,7 +341,7 @@ describe("AI settings", () => {
 
   it("rejects a backend it does not know", () => {
     expect(() =>
-      AISettingsStateSchema.parse({ ...state, ais: [{ ...state.ais[0], backend: "anthropic" }] }),
+      AISettingsStateSchema.parse({ ...state, ais: [{ ...state.ais[0], backend: "gemini" }] }),
     ).toThrow();
   });
 

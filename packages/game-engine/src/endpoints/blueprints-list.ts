@@ -86,7 +86,7 @@ async function narrateOneLiners(
   try {
     const profile = await ctx.aiProfiles.getById(DEFAULT_AI_PROFILE_ID);
     if (!profile) throw new Error("No default AI profile configured");
-    const provider = createAIProviderFromProfile(profile, { openrouterApiKey: profile.openrouter_api_key });
+    const provider = createAIProviderFromProfile(profile, { apiKey: profile.api_key });
     const { role, prompt, context } = await buildOneLinerRequest({ role: "one_liner", blueprints, reading_age: readingAge });
     return await provider.generateRoleOutput({
       role,

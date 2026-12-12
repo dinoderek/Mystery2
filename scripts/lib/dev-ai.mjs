@@ -13,7 +13,8 @@ import fs from "node:fs";
 import {
   AIConfigError,
   RUN_OVERRIDE_ENV,
-  findOpenRouterKey,
+  findKey,
+  keyPlaces,
   loadAIConfig,
 } from "../../packages/game-engine/src/ai-config.ts";
 import { isValidDatabaseName } from "../../lib/database-target.mjs";
@@ -131,9 +132,9 @@ export function describeAIs({ root, env, claudeRuns = claudeCliRuns }) {
   const cliRuns = () => (cliResult ??= claudeRuns(env));
   for (const [name, entry] of Object.entries(loaded.config.ais)) {
     const what = `AI "${name}": ${entry.backend} ${entry.model}`;
-    if (entry.backend === "openrouter") {
-      const found = findOpenRouterKey(entry, loaded.sources);
-      lines.push(found ? `ok   ${what}, key from ${found.source}` : `warn ${what}, no key in ai.json, OPENROUTER_API_KEY or .env.local`);
+    if (entry.backend !== "claude-cli") {
+      const found = findKey(entry, loaded.sources);
+      lines.push(found ? `ok   ${what}, key from ${found.source}` : `warn ${what}, no key in ${keyPlaces(entry.backend)}`);
     } else {
       const { ok, cli } = cliRuns();
       lines.push(ok ? `ok   ${what}, "${cli}" runs` : `warn ${what}, "${cli}" did not run: install Claude Code or set CLAUDE_CLI_PATH`);
@@ -153,10 +154,10 @@ function describeDefault({ loaded, cliRuns, lines }) {
   const what = `default "${name}"`;
   const entry = loaded.config.ais[name];
   if (!entry) return { ok: true, lines: [...lines, `ok   ${what}: built in, no real AI`] };
-  if (entry.backend === "openrouter") {
-    return findOpenRouterKey(entry, loaded.sources)
+  if (entry.backend !== "claude-cli") {
+    return findKey(entry, loaded.sources)
       ? { ok: true, lines: [...lines, `ok   ${what} can narrate`] }
-      : { ok: false, lines: [...lines, `FAIL ${what} cannot narrate: no key in ai.json, OPENROUTER_API_KEY or .env.local`] };
+      : { ok: false, lines: [...lines, `FAIL ${what} cannot narrate: no key in ${keyPlaces(entry.backend)}`] };
   }
   const { ok, cli } = cliRuns();
   return ok

@@ -51,7 +51,7 @@ export interface TurnOptions {
 }
 
 function defaultProvider(profile: EngineAIProfile): AIProvider {
-  return createAIProviderFromProfile(profile, { openrouterApiKey: profile.openrouter_api_key });
+  return createAIProviderFromProfile(profile, { apiKey: profile.api_key });
 }
 
 /** What the line means here: the places, and everyone with where they stand. */

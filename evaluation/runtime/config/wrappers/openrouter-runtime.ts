@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { findOpenRouterKey, loadAIConfig } from "../../../../packages/game-engine/src/ai-config.ts";
+import { findKey, loadAIConfig } from "../../../../packages/game-engine/src/ai-config.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const { sources } = loadAIConfig({ repoRoot: root, env: process.env });
-const key = findOpenRouterKey({ backend: "openrouter", model: process.env.EVAL_MODEL ?? "" }, sources)?.key;
+const key = findKey({ backend: "openrouter" }, sources)?.key;
 if (!key || !process.env.EVAL_MODEL) throw new Error("OpenRouter binding needs a key and EVAL_MODEL");
 const system = fs.readFileSync(process.argv[2], "utf8");
 const user = fs.readFileSync(process.argv[3], "utf8");

@@ -1,3 +1,10 @@
+import type {
+  AICallUsage,
+  AIProvider,
+  AIRequestMetadata,
+  AIRoleOutputRequest,
+  AIRuntimeProfile,
+} from "./ai-provider-types.ts";
 import type { AIRoleName } from "./ai-contracts.ts";
 import { withCallLog } from "./ai-call-log.ts";
 import { buildNarrationMessages, buildRoleMessages } from "./role-request.ts";
@@ -6,21 +13,17 @@ import {
   ClaudeCliProvider,
   type ClaudeCliRuntimeConfig,
 } from "./ai-provider-claude-cli.ts";
+import {
+  ANTHROPIC_DEFAULT_URL,
+  AnthropicProvider,
+  type AnthropicRuntimeConfig,
+} from "./ai-provider-anthropic.ts";
 import { RetriableAIError } from "./errors.ts";
 import { isProbing } from "./accusations.ts";
 import type { GraphSearchContext, GraphTalkContext } from "./clue-graph/narrator-context.ts";
 import type { GraphCaseFile, GraphEndingContext, GraphJudgeContext } from "./clue-graph/accusation.ts";
 import type { NamedSpot, OpenerShow, Rider, TalkSecret } from "./clue-graph/talk-state.ts";
 import type { OneLinerContext } from "./role-request.ts";
-
-export type AIProviderName = "mock" | "openrouter" | "claude-cli";
-
-export interface AIRequestMetadata {
-  request_id: string;
-  endpoint: string;
-  action: string;
-  game_id?: string;
-}
 
 export function createAIRequestMetadata(
   req: Request,
@@ -40,49 +43,18 @@ export function createAIRequestMetadata(
   };
 }
 
-export interface AIRuntimeProfile {
-  provider: AIProviderName;
-  model: string;
-}
+export type {
+  AICallUsage,
+  AIProvider,
+  AIProviderName,
+  AIRequestMetadata,
+  AIRoleOutputRequest,
+  AIRuntimeProfile,
+} from "./ai-provider-types.ts";
 
 export interface AIProviderFactoryOptions {
   env?: Record<string, string | undefined>;
-  openrouterApiKey?: string | null;
-}
-
-export interface AIRoleOutputRequest<T> {
-  role: AIRoleName;
-  prompt: string;
-  context: Record<string, unknown>;
-  parse: (payload: unknown) => T;
-  metadata?: AIRequestMetadata;
-}
-
-/** What the most recent call cost, where the provider reports it. */
-export interface AICallUsage {
-  input_tokens: number;
-  output_tokens: number;
-  cost_usd: number | null;
-  attempts: number;
-}
-
-export interface AIProvider {
-  profile: AIRuntimeProfile;
-  /**
-   * Model id that produced the most recent response. For OpenRouter this is the
-   * model the API reports serving the request, which can differ from the
-   * requested `profile.model` under routing or fallback; for the mock provider
-   * it is the configured `profile.model`. Reads the configured model until the
-   * first successful call updates it.
-   */
-  readonly resolvedModel: string;
-  generateNarration(
-    prompt: string,
-    metadata?: AIRequestMetadata,
-  ): Promise<string>;
-  generateRoleOutput<T>(request: AIRoleOutputRequest<T>): Promise<T>;
-  /** Usage of the most recent call; the claude CLI and OpenRouter report it, the mock does not. */
-  readonly lastUsage?: AICallUsage | null;
+  apiKey?: string | null;
 }
 
 function getRuntimeEnv(): Record<string, string | undefined> {
@@ -468,6 +440,19 @@ function resolveOpenRouterRuntimeConfig(
   };
 }
 
+const DEFAULT_ANTHROPIC_TIMEOUT_MS = 120_000;
+
+function resolveAnthropicRuntimeConfig(
+  env: Record<string, string | undefined>,
+): AnthropicRuntimeConfig {
+  return {
+    base_url: env.MYSTERY_ANTHROPIC_URL?.trim() || ANTHROPIC_DEFAULT_URL,
+    timeout_ms: parsePositiveInt(env, "AI_ANTHROPIC_TIMEOUT_MS", DEFAULT_ANTHROPIC_TIMEOUT_MS),
+    max_attempts: parsePositiveInt(env, "AI_ANTHROPIC_MAX_ATTEMPTS", 3),
+    base_backoff_ms: parsePositiveInt(env, "AI_ANTHROPIC_BASE_BACKOFF_MS", 750),
+  };
+}
+
 const DEFAULT_CLAUDE_CLI_TIMEOUT_MS = 120_000;
 
 function resolveClaudeCliRuntimeConfig(
@@ -603,7 +588,7 @@ class OpenRouterProvider implements AIProvider {
     baseUrl?: string,
   ) {
     if (!apiKey) {
-      throw new Error("Missing openrouter_api_key for provider=openrouter profile");
+      throw new Error("Missing api_key for provider=openrouter profile");
     }
 
     this.profile = profile;
@@ -857,19 +842,27 @@ function createProvider(
   env: Record<string, string | undefined>,
 ): AIProvider {
   if (profile.provider === "openrouter") {
-    const openrouterApiKey = options.openrouterApiKey?.trim();
-    if (!openrouterApiKey) {
+    const apiKey = options.apiKey?.trim();
+    if (!apiKey) {
       throw new Error(
-        "Missing openrouter_api_key for provider=openrouter profile",
+        "Missing api_key for provider=openrouter profile",
       );
     }
     const runtimeConfig = resolveOpenRouterRuntimeConfig(env);
     return new OpenRouterProvider(
       profile,
-      openrouterApiKey,
+      apiKey,
       runtimeConfig,
       env.OPENROUTER_URL,
     );
+  }
+
+  if (profile.provider === "anthropic") {
+    const apiKey = options.apiKey?.trim();
+    if (!apiKey) {
+      throw new Error("Missing api_key for provider=anthropic profile");
+    }
+    return new AnthropicProvider(profile, apiKey, resolveAnthropicRuntimeConfig(env));
   }
 
   if (profile.provider === "claude-cli") {

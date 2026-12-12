@@ -181,9 +181,11 @@ export interface ContentStore {
 /** Resolved AI runtime profile, including the provider secret. */
 export interface EngineAIProfile {
   id: string;
-  provider: "mock" | "openrouter" | "claude-cli";
+  provider: "mock" | "openrouter" | "claude-cli" | "anthropic";
   model: string;
-  openrouter_api_key: string | null;
+  api_key: string | null;
+  /** An `anthropic` AI's effort; absent for every other backend. */
+  effort?: "low" | "medium" | "high" | "xhigh" | "max";
 }
 
 /** Canonical profile a session uses when the request names none. */

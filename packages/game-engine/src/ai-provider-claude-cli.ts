@@ -6,6 +6,9 @@
 // the production prompt. Role outputs are constrained with `--json-schema`,
 // generated from the same Zod schema the role's parser uses.
 //
+// It runs without ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, so it always
+// narrates on the CLI's own login and never silently bills an API key.
+//
 // The flags keep Claude Code's own system prompt, tools, MCP servers and
 // settings (which include this repo's CLAUDE.md) out of the model's context,
 // and the process runs outside the repo. The evaluation wrappers
@@ -242,7 +245,7 @@ function runClaudeCli(run: ClaudeCliRun): Promise<ClaudeCliReply> {
     // CLAUDE_CLI_PATH may name a wrapper script rather than the binary.
     const child = spawn(run.binary, args, {
       cwd: os.tmpdir(),
-      env: process.env,
+      env: cliEnv(process.env),
       stdio: ["pipe", "pipe", "pipe"],
       detached: true,
     });
@@ -325,6 +328,15 @@ function runClaudeCli(run: ClaudeCliRun): Promise<ClaudeCliReply> {
 
     child.stdin.end(run.user);
   });
+}
+
+/**
+ * The environment the CLI runs in: the server's, without the variables that
+ * would make it bill an API key instead of its own login.
+ */
+export function cliEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const dropped = new Set(["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"]);
+  return Object.fromEntries(Object.entries(env).filter(([name]) => !dropped.has(name)));
 }
 
 /**

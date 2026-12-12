@@ -30,7 +30,7 @@ function context(readingAge: number | null = 7): EngineContext {
     profile: { getReadingAge: async () => readingAge },
     aiProfiles: {
       getById: async (id: string) =>
-        id === "default" ? { id, provider: "openrouter", model: "test/model", openrouter_api_key: "test-key" } : null,
+        id === "default" ? { id, provider: "openrouter", model: "test/model", api_key: "test-key" } : null,
     },
   } as unknown as EngineContext;
 }

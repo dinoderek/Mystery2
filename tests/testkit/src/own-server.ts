@@ -19,6 +19,7 @@ const REPO_ROOT = path.resolve(__dirname, '../../..');
 
 const MOCK_ONLY_ENV = {
 	OPENROUTER_URL: 'http://127.0.0.1:9/unreachable',
+	MYSTERY_ANTHROPIC_URL: 'http://127.0.0.1:9',
 	CLAUDE_CLI_PATH: '/nonexistent/claude-cli-disabled-in-mock-tests',
 	AI_CALL_LOG: '',
 };

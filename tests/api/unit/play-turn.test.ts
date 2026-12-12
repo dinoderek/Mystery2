@@ -149,7 +149,7 @@ describe("playTurn, for a line that plays nothing", () => {
     await play("help");
     const seen: string[] = [];
     const watching = (profile: EngineAIProfile): AIProvider => {
-      const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
+      const inner = createAIProviderFromProfile(profile, { apiKey: null });
       return {
         profile: inner.profile,
         get resolvedModel() {
@@ -336,7 +336,7 @@ describe("playTurn, for each action", () => {
     await ctx.sessions.update(gameId, { action_count: 40 });
     const judged: Array<Record<string, unknown>> = [];
     const watching = (profile: EngineAIProfile): AIProvider => {
-      const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
+      const inner = createAIProviderFromProfile(profile, { apiKey: null });
       return {
         profile: inner.profile,
         get resolvedModel() {
@@ -376,7 +376,7 @@ describe("playTurn, when it cannot finish", () => {
   /** The mock narrator, with some of its calls replaced. */
   function steered(overrides: Partial<Pick<AIProvider, "generateNarration" | "generateRoleOutput">>) {
     return (profile: EngineAIProfile): AIProvider => {
-      const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
+      const inner = createAIProviderFromProfile(profile, { apiKey: null });
       return {
         profile: inner.profile,
         get resolvedModel() {
@@ -425,7 +425,7 @@ describe("playTurn, when it cannot finish", () => {
     const log = vi.fn();
     // The clue is found and noted, but the narration keeps to a few words and never says it.
     const terse = (profile: EngineAIProfile): AIProvider => {
-      const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
+      const inner = createAIProviderFromProfile(profile, { apiKey: null });
       return {
         profile: inner.profile,
         get resolvedModel() {
@@ -504,7 +504,7 @@ describe("playTurn, keeping lore", () => {
   /** The mock narrator, recording every prompt and context it is sent, with its role outputs optionally rewritten. */
   function recording(seen: string[], rewrite: (role: string, output: unknown) => unknown = (_role, output) => output) {
     return (profile: EngineAIProfile): AIProvider => {
-      const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
+      const inner = createAIProviderFromProfile(profile, { apiKey: null });
       return {
         profile: inner.profile,
         get resolvedModel() {
@@ -617,7 +617,7 @@ describe("playTurn, keeping a character's own lies", () => {
   /** The mock narrator, recording each talk context it is sent, with its talk reply optionally rewritten. */
   function talking(contexts: Array<Record<string, unknown>>, rewrite: (output: Record<string, unknown>) => unknown = (output) => output) {
     return (profile: EngineAIProfile): AIProvider => {
-      const inner = createAIProviderFromProfile(profile, { openrouterApiKey: null });
+      const inner = createAIProviderFromProfile(profile, { apiKey: null });
       return {
         profile: inner.profile,
         get resolvedModel() {

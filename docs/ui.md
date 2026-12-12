@@ -5,9 +5,8 @@ profile picker, settings and game input are forms; prefer commands to widgets.
 
 ## Menus
 
-Each landing-menu row, case card and session row (showing actions) is a numbered button,
-disabled where it cannot open; `[ BACK ]` is tappable wherever `b` goes back. A
-tap calls its key's function, not a key event.
+Landing rows, case cards and session rows are numbered buttons. `[ BACK ]` is
+tappable wherever `b` goes back. Taps call the same actions as keys.
 
 Cards show titles at once, then lines narrated at the profile's age (asked each visit;
 none on failure).
@@ -60,7 +59,8 @@ Fragile:
 - `HelpModal` and `NotebookPanel` share `z-50`; `openNotebook()` closing help
   keeps the notebook on top. Over help, the page takes only Escape.
 
-The browser sends each line to `game-turn` as typed.
+`game-turn` receives typed lines or picker selections by id. In the `move`
+and `talk` pickers, Tab moves focus and Escape closes.
 
 CLUES lists leads first, each `[ NEW ]` on its turn, then clues; a retracted
 statement is struck through, a noticed tell labelled.

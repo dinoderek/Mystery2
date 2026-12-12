@@ -18,14 +18,14 @@ contract; prompts: `docs/ai-runtime.md`; screens: `docs/ui.md`.
 
 ## Starting a case
 
-The player picks a mystery, each with a line at their age. The opening has its
-own page, pointing to the notebook, until a key or tap; then the narrator
-describes the arrival.
+The player picks a mystery. A key or tap advances from the opening to the
+narrated arrival.
 
 ## Commands and what they count
 
 | Command | Effect | Actions |
 |---|---|---|
+| `move`, `talk` | Pick a destination or someone here | 0 to open |
 | `move to <place>`, `go <place>` | Arrive somewhere; see who is there | 1 |
 | `search` | Search the place itself | 1 |
 | `search <anything>` | Search a particular spot | 1, or 0 if nonsensical |
@@ -41,10 +41,7 @@ describes the arrival.
 | `help` | Help | 0 |
 | `quit`, `exit` | Leave the case | — |
 
-Nothing forces the accusation, and no narration mentions a deadline.
-
-Parsing is strict: an unknown command gets the commands possible; `help`
-always works.
+There is no deadline. Unknown commands show the commands available.
 
 ## Changing the age
 
@@ -83,8 +80,8 @@ Each location has clues in the place itself and in two to four named spots
 
 ## Moving
 
-Arrival describes the place and who is there, consistently across visits, and
-acknowledges a return.
+Arrival describes who is there and acknowledges a return. The `move` picker
+shows who is at each place and how many arrivals ago you last visited.
 
 ## The notebook
 

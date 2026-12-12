@@ -58,6 +58,7 @@
    * One owner makes the toggle deterministic.
    */
   function handleKeydown(e: KeyboardEvent) {
+    if (gameSessionStore.choiceMenu) return;
     if (!gameSessionStore.showNotebook) {
       // Held Tab would otherwise flicker the panel open and shut.
       if (e.key === 'Tab' && !e.repeat && gameSessionStore.state) {

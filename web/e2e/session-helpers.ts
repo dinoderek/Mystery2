@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import type { GameTurnResponse, Speaker, TurnState } from '@my2/shared';
+import type { GameTurnRequest, GameTurnResponse, Speaker, TurnState } from '@my2/shared';
 import {
   NARRATOR_SPEAKER,
   createGameEnterResponse,
@@ -49,12 +49,6 @@ export async function confirmOpening(
   await expect(page.locator('input[type="text"]')).toBeVisible();
 }
 
-/** What the page sent to `game-turn`. */
-export interface TurnRequest {
-  game_id: string;
-  input: string;
-}
-
 /** A failed request: the status and the body the server would send. */
 export interface TurnFailure {
   status: number;
@@ -68,11 +62,11 @@ export interface TurnFailure {
  */
 export async function stubTurns(
   page: Page,
-  answer: (request: TurnRequest, count: number) => GameTurnResponse | TurnFailure | Promise<GameTurnResponse | TurnFailure>,
-): Promise<TurnRequest[]> {
-  const requests: TurnRequest[] = [];
+  answer: (request: GameTurnRequest, count: number) => GameTurnResponse | TurnFailure | Promise<GameTurnResponse | TurnFailure>,
+): Promise<GameTurnRequest[]> {
+  const requests: GameTurnRequest[] = [];
   await page.route('**/api/game-turn*', async (route) => {
-    const request = route.request().postDataJSON() as TurnRequest;
+    const request = route.request().postDataJSON() as GameTurnRequest;
     requests.push(request);
     const result = await answer(request, requests.length);
     if ('status' in result) {

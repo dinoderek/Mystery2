@@ -9,6 +9,7 @@
   import PageNarration from '$lib/components/PageNarration.svelte';
   import ScenePane from '$lib/components/ScenePane.svelte';
   import InputBox from '$lib/components/InputBox.svelte';
+  import CommandChoices from '$lib/components/CommandChoices.svelte';
   import HelpModal from '$lib/components/HelpModal.svelte';
   import NotebookPanel from '$lib/components/NotebookPanel.svelte';
   import ClueDiscoveredToast from '$lib/components/ClueDiscoveredToast.svelte';
@@ -33,7 +34,7 @@
     // it and page the transcript or start the case behind the overlay. If its
     // handler ran first, the notebook is already shut but the key is marked
     // handled: the Escape that closed it must not also leave a finished case.
-    if (gameSessionStore.showNotebook || event.defaultPrevented) {
+    if (gameSessionStore.showNotebook || gameSessionStore.choiceMenu || event.defaultPrevented) {
       return;
     }
 
@@ -123,4 +124,12 @@
   <HelpModal />
   <NotebookPanel />
   <ClueDiscoveredToast />
+  {#if gameSessionStore.choiceMenu && gameSessionStore.state}
+    <CommandChoices
+      menu={gameSessionStore.choiceMenu}
+      state={gameSessionStore.state}
+      onchoose={(choice) => gameSessionStore.submitInput(choice)}
+      onclose={() => (gameSessionStore.choiceMenu = null)}
+    />
+  {/if}
 </main>

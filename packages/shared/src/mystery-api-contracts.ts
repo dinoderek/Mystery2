@@ -120,10 +120,17 @@ export const GameEnterResponseSchema = TurnResponseBaseSchema.extend({
 // `age` may have saved the line recording a change of age. The other three
 // leave the game as it was.
 
+const TurnChoiceSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("move"), destination: z.string().min(1) }),
+  z.object({ type: z.literal("talk"), character_id: z.string().min(1) }),
+]);
+
 export const GameTurnRequestSchema = GameSessionRequestSchema.extend({
-  /** The line exactly as the player typed it. */
-  input: z.string(),
+  /** The line as typed, or the place or person selected by id. */
+  input: z.union([z.string(), TurnChoiceSchema]),
 });
+
+export type TurnChoice = z.infer<typeof TurnChoiceSchema>;
 
 export const ClueOriginSchema = z.discriminatedUnion("kind", [
   z.object({
@@ -200,7 +207,7 @@ export const NotebookSectionSchema = z.enum(["story", "places", "people", "clues
 
 export const TurnViewResponseSchema = z.object({
   kind: z.literal("view"),
-  view: z.enum(["help", "notebook", "locations", "characters"]),
+  view: z.enum(["help", "notebook", "locations", "characters", "move", "talk"]),
   /** The notebook section to open at, if the line named one. */
   section: NotebookSectionSchema.nullable(),
   /** The line the game adds to the transcript when the view opens; null when it adds none. */

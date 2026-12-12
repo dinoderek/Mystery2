@@ -19,7 +19,7 @@ import type { PlayableCase } from "../../../shared/src/playable-case.ts";
 import { markClues, notebookMarks } from "../clue-graph/notebook-view.ts";
 import { sessionCase } from "../session-case.ts";
 import { requestReadingAge } from "../reading-age.ts";
-import type { GameTurnResponse, TurnAgeResponse, TurnPlayedResponse } from "../../../shared/src/mystery-api-contracts.ts";
+import type { GameTurnRequest, GameTurnResponse, TurnAgeResponse, TurnChoice, TurnPlayedResponse } from "../../../shared/src/mystery-api-contracts.ts";
 import { AIConfigError } from "../ai-config.ts";
 import { createAIProviderFromProfile, type AIProvider } from "../ai-provider.ts";
 import { HELP_NOTE, interpretLine, type GrammarState, type Interpretation } from "../command-grammar.ts";
@@ -36,11 +36,6 @@ import { resolveMove } from "./resolve-move.ts";
 import { resolveGraphLine, resolveGraphSearch, resolveGraphTalk } from "./resolve-clue-graph.ts";
 import { resolveEndTalk } from "./resolve-talk.ts";
 import type { ActionOutcome, PlannedAction, TurnGame, TurnRuntime } from "./types.ts";
-
-export interface TurnRequest {
-  game_id: string;
-  input: string;
-}
 
 export interface TurnOptions {
   req: Request;
@@ -67,6 +62,19 @@ export function grammarStateOf(session: GameSessionRow, blueprint: PlayableCase)
       location_name: character.location_id,
     })),
   };
+}
+
+/** Check the selected id against the live scene and give the turn a transcript line. */
+function choiceInput(choice: TurnChoice, state: GrammarState): string {
+  if (choice.type === "move") {
+    const place = state.locations.find(({ id }) => id === choice.destination && id !== state.location);
+    if (place) return `move to ${place.name}`;
+    throw new RequestRejectedError(400, "That destination is no longer available.", "invalid_destination");
+  }
+
+  const person = state.characters.find(({ id, location_name }) => id === choice.character_id && location_name === state.location);
+  if (person) return `talk to ${person.first_name}`;
+  throw new RequestRejectedError(400, "That person is no longer here.", "invalid_character");
 }
 
 /** The answer to a line that plays nothing, or null for an action. */
@@ -279,14 +287,16 @@ function answerFromSave(
  */
 export async function playTurn(
   ctx: EngineContext,
-  request: TurnRequest,
+  request: GameTurnRequest,
   options: TurnOptions,
 ): Promise<GameTurnResponse> {
   const game = await loadGame(ctx, request.game_id, options.logger);
   const { session } = game;
 
-  const input = request.input.trim();
-  const meaning = interpretLine(input, grammarStateOf(session, game.blueprint));
+  const state = grammarStateOf(session, game.blueprint);
+  const choice = typeof request.input === "string" ? null : request.input;
+  const input = typeof request.input === "string" ? request.input.trim() : choiceInput(request.input, state);
+  const meaning = choice ? { kind: "action" as const, action: choice } : interpretLine(input, state);
   if (meaning.kind === "set_age") return setReadingAge(ctx, game, meaning.age, options);
   if (meaning.kind !== "action") return answerAndKeep(ctx, game, input, answerWithoutPlaying(meaning)!, options);
 

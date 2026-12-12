@@ -52,6 +52,7 @@ describe("the clue-graph/4 migration", () => {
       "greenhouse-prizewinner": [8, 6, 8],
       "midnight-train": [7, 6, 4, 5],
       "missing-blue-rosette": [4, 4, 6],
+      "missing-rum-baba": [7, 5],
       "mock-case": [6, 4, 5],
       "the-stopped-clock": [5, 8, 7, 9],
     };

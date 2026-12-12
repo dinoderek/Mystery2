@@ -104,13 +104,16 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   await page.getByRole('button', { name: '[ END TALK ]' }).tap();
   await expect(input).toHaveAttribute('placeholder', '> Explore mode...');
 
-  // The status is one line until tapped, then wraps to show all of it.
+  // Full status opens above the controls and closes when the player taps away.
   const status = page.getByTestId('status-line');
-  expect((await status.boundingBox())?.height).toBeLessThanOrEqual(48);
+  const details = page.locator('#session-status-details');
   await status.tap();
   await expect(status).toHaveAttribute('aria-expanded', 'true');
-  await status.tap();
+  await expect(details).toBeVisible();
+  await expect(details).toHaveText(/Living Room · Bob · ACTIONS: \d+ · ACCUSATIONS: 3/);
+  await input.tap();
   await expect(status).toHaveAttribute('aria-expanded', 'false');
+  await expect(details).toBeHidden();
 
   // The notebook, from the status bar, with no key hints and a tappable close.
   await page.getByRole('button', { name: /CLUES:/ }).tap();

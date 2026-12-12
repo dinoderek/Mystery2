@@ -5,7 +5,6 @@
   import { gameSessionStore } from '$lib/domain/store.svelte';
   import { ProfileDisplayStore } from '$lib/domain/profile-display-store.svelte';
   import Header from '$lib/components/Header.svelte';
-  import StatusBar from '$lib/components/StatusBar.svelte';
   import PageNavigator from '$lib/components/PageNavigator.svelte';
   import PageNarration from '$lib/components/PageNarration.svelte';
   import ScenePane from '$lib/components/ScenePane.svelte';
@@ -125,7 +124,6 @@
     {#snippet text()}
       <PageNavigator />
       <PageNarration display={display.state} />
-      <StatusBar />
       <InputBox />
     {/snippet}
 

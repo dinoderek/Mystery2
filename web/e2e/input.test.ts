@@ -555,7 +555,8 @@ test.describe('Command Input', () => {
     try {
       await expect(inputArea.getByRole('status')).toHaveText(/Narrator is thinking/);
       await expect(input).toBeHidden();
-      await expect(inputArea.getByRole('button')).toHaveCount(0);
+      await expect(inputArea.getByTestId('act-button')).toBeHidden();
+      await expect(inputArea.getByTestId('send-button')).toBeHidden();
     } finally {
       turn.resolve();
     }

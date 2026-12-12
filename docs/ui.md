@@ -43,10 +43,10 @@ screens use `dvh`, never `h-screen` or `vh`. Below `lg:` art stacks above text.
 Side by side, text and art start at equal widths. Drag the divider to save its
 position. In Settings → Reading display, profiles can preview and save
 transcript size, font, style, colour and text width.
-The session screen follows the visual viewport (`domain/viewport.ts`), keeping
-input and narration visible under the keyboard: art shrinks then vanishes
-under 96 px; below 480 px the title goes. Status (`ACTIONS`) is one line; tap wraps
-it.
+The session follows the visual viewport (`domain/viewport.ts`).
+Art shrinks then vanishes under 96 px; below 480 px the title goes.
+On touch, compact buttons share the status row above input. Tap status to
+open its details above the row.
 
 Fragile:
 

@@ -159,7 +159,7 @@ describe("narration event helpers", () => {
     expect(event.narration_parts[1].speaker).toEqual(NARRATOR_SPEAKER);
   });
 
-  it("synthesizes 'search' as investigator input for search events", () => {
+  it("synthesizes 'look around' as investigator input for search events", () => {
     const event = readNarrationEvent({
       sequence: 4,
       event_type: "search",
@@ -175,7 +175,7 @@ describe("narration event helpers", () => {
 
     expect(event.narration_parts.length).toBe(2);
     expect(event.narration_parts[0].speaker).toEqual(INVESTIGATOR_SPEAKER);
-    expect(event.narration_parts[0].text).toBe("search");
+    expect(event.narration_parts[0].text).toBe("look around");
     expect(event.narration_parts[1].speaker).toEqual(NARRATOR_SPEAKER);
   });
 

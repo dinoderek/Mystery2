@@ -1,8 +1,8 @@
 // What a clue-graph game sends the notebook beyond its clues: each clue's saved
 // line, the leads, where the player can search, which clues were taken back,
 // and what kind each clue is. All of it is derived from the saved events, so a
-// resumed game shows what the live game showed. Nothing here says whether a statement was true, or carries a
-// rule or a gate's words.
+// resumed game shows what the live game showed. Nothing here says whether a
+// statement was true, or carries a rule or a gate's words.
 
 import type { NotebookLead, SearchSpot } from "../../../shared/src/mystery-api-contracts.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";

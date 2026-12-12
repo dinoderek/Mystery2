@@ -114,7 +114,7 @@ const MENU_FEEDBACK: Record<string, string> = {
  * What the investigator is told for a line that played nothing, in the words
  * the browser would answer it with, or a screen it opens: the investigator's
  * view already carries the notebook, so a view is said in a line.
- * Help adds a transcript line. Notebook and picker views only open a screen.
+ * Help adds a transcript line. Notebook and action-menu views only open a screen.
  */
 function feedbackFor(body: TurnRefusedResponse | TurnViewResponse | TurnAgeResponse): { echo: boolean; text: string } {
   if (body.kind === "refused") return { echo: true, text: body.hint };
@@ -232,7 +232,7 @@ async function playLine(run: Run, step: Step): Promise<void> {
   const played = body?.kind === "turn";
   const feedback = body && (body.kind === "refused" || body.kind === "view" || body.kind === "age") ? feedbackFor(body) : null;
 
-  // The store echoes what was typed, except the lines that open a picker or notebook.
+  // The store echoes what was typed, except the lines that open the action menu or notebook.
   if (feedback?.echo ?? true) run.transcript.push({ kind: "input", text: step.input, plan: step.plan });
 
   if (feedback) {

@@ -200,7 +200,7 @@ function extractPlayerInput(row: EventRow): string | null {
   }
   if (eventType === "search") {
     const searchQuery = readString(row.payload.search_query);
-    return searchQuery ? `search ${searchQuery}` : "search";
+    return searchQuery ? `search ${searchQuery}` : "look around";
   }
 
   return null;

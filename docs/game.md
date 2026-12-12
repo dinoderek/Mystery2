@@ -71,10 +71,11 @@ it ([clue graph](clue-graph.md)).
 Each location has clues in the place itself and in two to four named spots
 ("under the desk"), some holding none.
 
-- `look around` searches the place itself; `search <anything>` the spot it names,
-  judged leniently. Each gives at most one clue; nonsense costs nothing.
-- Arrival and the Search tab name the visible spots. A search landing on no visible spot ends
-  with a game line naming each as `search <spot>` takes it, hinting nothing.
+- `look around` searches the place itself; `search <anything>` the spot it
+  names, judged leniently. Each gives at most one clue; nonsense costs nothing.
+- Arrival and the Search tab name the visible spots. A search landing on no
+  visible spot ends with a game line naming each as `search <spot>` takes it,
+  hinting nothing.
 - A hidden spot is invisible, and finds nothing, until its pointer is held.
 - Once everything is found, searches reveal nothing new.
 

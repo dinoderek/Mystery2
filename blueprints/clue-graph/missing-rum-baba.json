@@ -57,7 +57,7 @@
       },
       {
         "id": "hall_watch",
-        "fact": "From 15:20 to 15:35, Nonna watches the living room's only doorway and the front door, the house's only entrance, from her chair in the hall. Only Luigino goes into the living room. Nella does not enter the house during that time. Nonna doesn't watch the kitchen doorway. The dog stays on his lead beside her while his muddy paws dry, and he can see through both open room doors from the hall."
+        "fact": "From 15:20 to 15:35, Nonna watches the living room's only doorway and the front door, the house's only entrance, from her chair in the hall. Only Luigino goes into the living room. Nella does not enter the house during that time. Nonna doesn't watch the kitchen doorway. At the start of the washing, the dog settles by her chair and watches her fold a towel. He stays on his lead beside her while his muddy paws dry, and he can see through both open room doors from the hall."
       },
       {
         "id": "baba_taken",
@@ -183,7 +183,8 @@
       "views": {
         "dog": "He thinks the dog is good company.",
         "nonna": "He thinks Nonna has a lovely laugh.",
-        "rosa": "He thinks Rosa is easy to talk to."
+        "rosa": "He thinks Rosa is easy to talk to.",
+        "nella": "He thinks Nella knows a lot about gardens."
       },
       "about": [
         "Luigino likes helping Nonna in the kitchen.",
@@ -198,6 +199,10 @@
       "nonverbal": true,
       "personality": "A friendly, curious dog. In conversation use only short, simple concept labels with literal double asterisks such as **bed** or **coat**, accompanied by a natural dog action. He can wag his tail, bark, hurry a little way within his room or show a discoverable object by sniffing or nosing it. He never speaks or gives an account in sentences. Concept labels point to observable things in his current surroundings. Follow the given tells when their subjects come up.",
       "account": [
+        {
+          "at": "15:20",
+          "text": "When Nonna began the washing, he settled by her chair in the hall and watched her fold a towel. He can point the investigator towards Nonna with a glance."
+        },
         {
           "at": "16:00",
           "text": "He waits in the living room and looks up when someone speaks to him."
@@ -317,7 +322,8 @@
       ],
       "views": {
         "nonna": "She admires how well Nonna looks after her plants.",
-        "rosa": "She thinks Rosa has a good memory."
+        "rosa": "She thinks Rosa has a good memory.",
+        "luigino": "She thinks Luigino is usually cheerful."
       },
       "about": [
         "Nella enjoys looking through gardening books.",

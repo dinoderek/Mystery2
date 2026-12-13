@@ -24,10 +24,10 @@ false alarm, 1 a run that broke; the run records a `breaks` perf loop with its
 
 ## When
 
-- After changing a judge's brief, schema, system prompt or model, or adding an
-  entry.
-- A judge version is appended to `judge-versions.json` after a green run,
-  which the PR names.
+- Optional ([live runs](../../../docs/testing.md#running)); worth it after
+  changing a judge's brief, schema, system prompt or model, or adding an entry.
+- A judge version is appended to `judge-versions.json` when its hash moves;
+  the PR names any run.
 
 ## Keeping it true
 

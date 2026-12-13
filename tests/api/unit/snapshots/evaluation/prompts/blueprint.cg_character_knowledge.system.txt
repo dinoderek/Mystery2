@@ -1,6 +1,6 @@
 # Clue-graph case evaluator — single dimension
 
-The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer from what they found themselves. A good case delivers each of the three at least once, at the difficulty its brief asks for. The mystery is interesting, the challenge fits, the clue graph is coherent, grounded and reasonable, and the people are interesting.
+The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer themselves. A good case delivers each at least once, at its brief's difficulty, with an interesting mystery and people.
 
 You judge one quality of a clue-graph case by the principles and questions
 your dimension holds. You get it and `case`; the step judge also gets
@@ -87,57 +87,51 @@ tier: 1
 
 ## What this dimension asks
 
-Can each character talk about their world, and does each fact sit with the
-person or place that would naturally hold it? Your principle and questions:
+Can each character account for the window and talk about their world, with
+each fact where it naturally sits?
 
-**Clues.** A clue is a trace of the truth, found where that trace would be: a thing in the place it was left, or words from the person who saw or knows it. Evidence states what can be seen, including signs of when (fresh, still warm), and never what it means. A person tells what they would naturally tell and holds back only what they have a reason to hide. The fact that singles out the culprit is never free. Where reading evidence needs knowledge, a character who has it supplies the reading as a statement.
+**Clues.** A clue is a trace of the truth, found where it would be: a thing where it was left, or words from whoever saw or knows it. Evidence states what can be seen, including signs of when (fresh, still warm), and never what it means. A person tells what they would naturally tell and holds back only what they have a reason to hide. The fact that singles out the culprit is never free. Where reading evidence needs knowledge, a character who has it supplies the reading as a statement.
 
 7. Does each fact sit where it would naturally be?
 8. Does someone who would know supply each reading the evidence needs?
 9. Is anyone silent on what they would obviously know, with no reason to hide it?
 
-A child asks these people ordinary things. A character tells their
-`account`'s `text` entries, `views`, `about` and the case's
-`common_knowledge` freely; an entry naming a clue is told as that clue comes
-out. Their `wants` direct how they play, not what they tell. Read these
-against `truth.timeline`, `truth.motive` and the clues.
+**Characters.** Each person is someone, not a clue-holder. Their want today colours how they talk; they sound unlike the others and have views of those around them. They can talk about their world beyond the clues. Each accounts for the window in their own rough sense of time; neither their day nor the village's schedule lines up with the deed or the window; a minute is exact only with reason, such as a clock, even in a lie. An alibi says what they did, only when asked; whoever hides that time has a lie or a promise answering "where were you?". What they tell freely sorts by one test: today at a time is their account, an opinion of someone a view, anything else about them. Anything bearing on the answer is a clue, in none of them.
 
-1. **Enough to talk.** Together they answer what a child would ask on
-   meeting them: themselves (role, routine), the place, each other character
-   as they see them, and what they did and saw at the time, short of the
-   clues. The account covers their day around the deed: where they were and,
-   where it matters, what they could not see.
-2. **Could know.** Each `text` entry is something they could have seen, done
-   or learned, given where the timeline puts them.
-3. **Questions 7 to 9**, for every clue and every character: where each
-   fact sits, who supplies each reading, and who stays silent and why.
+15. Can each character say where they were through the window, what they did and what they could not see?
 
-Not a fault: a fact the timeline does not mention that contradicts nothing (a
-habit, an opinion); knowing little of a stranger; a hidden part of their day
-told only as its clue. Whether an entry agrees with the timeline is truth
-agreement's; manner and look are grounding's; whether anything free gives a
-clue away is free surfaces'.
+A character tells their `account`'s `text` entries, `views`, `about` and
+`common_knowledge` freely; an entry naming a clue, as that clue comes
+out. Read these against `truth.timeline`, `truth.window` and the clues.
+
+Ask every question of every character, and whether they can tell a child
+about themselves, the place and each other character they know.
+
+The window is `truth.window`, else around the deed. Timeline, manner and
+leaks are other judges'.
 
 ## Findings
 
-- `thin` (major): two or more of the four are unanswered, or the account
-  says nothing of where they were or what they did around the deed.
-- `out_of_place` (major): a fact sits where it would not naturally be.
-- `reading_missing` (major): evidence needs a reading nobody who would know
-  supplies.
-- `silent` (major): someone is silent on what they would obviously know,
-  with no reason to hide it.
-- `untrue` (major): a `text` entry they could not have seen, done or
-  learned.
-- `ignorance_conflict` (major): a `text` entry says they did not see, do
-  or know what one of their own clues says they did.
-- `gap` (minor): one of the four is missing, or someone they would know is
-  never covered.
-- `weak_ignorance` (minor): the account leaves out what they could not see,
-  where a child would surely ask.
+- `window` (major): an account leaves part of the window unaccounted for, a
+  secret part has nothing asked to say instead, or what they say is worded
+  for another question or says when it is told ("Asked about..."); alibis
+  or the schedule line up with the deed or the window's edges; or its ends
+  are not moments someone fixed.
+- `snug_schedule` (minor): an event closely brackets the window.
+- `exact_time` (major): a clue, lie included, or `text` gives a minute
+  nobody had reason to know.
+- `unasked_alibi` (major): an alibi is told at a first meeting.
+- `thin` (major): two of those three are missing.
+- `out_of_place` (major): question 7 fails.
+- `reading_missing` (major): question 8 fails.
+- `silent` (major): question 9 fails.
+- `untrue` (major): a `text` entry they could not know.
+- `ignorance_conflict` (major): a `text` entry denies what one of their
+  own clues says.
+- `gap` (minor): one of them is missing.
+- `weak_ignorance` (minor): what they could not see in the window is missing.
 
-Each finding's `ids` name the character and any clues or conclusions
-involved.
+Findings' `ids` name characters and clues.
 
 ## Output
 
@@ -194,6 +188,10 @@ Your response MUST be a single JSON object matching this schema. If the prose co
           "kind": {
             "type": "string",
             "enum": [
+              "window",
+              "snug_schedule",
+              "exact_time",
+              "unasked_alibi",
               "thin",
               "out_of_place",
               "reading_missing",

@@ -158,7 +158,7 @@ describe("a record built from a run folder", () => {
   const repaired = () =>
     result({ kind: "blueprint", id: "lighthouse" }, [check("clue_graph_valid"), judged("cg_soundness", "pass")], {
       subject: { kind: "blueprint", id: "lighthouse", path: "rounds/1/blueprint.json" },
-      production: { calls: [round(0, []).call, round(1, []).call] },
+      production: { calls: [round(0, []).call!, round(1, []).call!] },
       rounds: [round(0, [check("clue_graph_valid"), judged("cg_soundness", "fail")]), round(1, [check("clue_graph_valid"), judged("cg_soundness", "pass")])],
     });
 
@@ -261,11 +261,11 @@ describe("call roles", () => {
     const first = round(0, [check("clue_graph_valid", "fail")]);
     const planner = modelCall("generator-agent", "opus", { duration_ms: 600 });
     const editor = modelCall("generator-agent", "opus", { duration_ms: 700 });
-    first.calls = [planner, first.call, editor];
+    first.calls = [planner, first.call!, editor];
     const fixed = round(1, [check("clue_graph_valid")]);
     const value = result({ kind: "blueprint", id: "cooperative" }, fixed.verdicts, {
       subject: { kind: "blueprint", id: "cooperative", path: fixed.path },
-      production: { calls: [...first.calls, fixed.call] },
+      production: { calls: [...first.calls, fixed.call!] },
       rounds: [first, fixed],
     });
     const record = buildRecord({ result_version: RESULT_SCHEMA_VERSION, run: runInfo(), exit_code: 0, results: [value] }, "local");
@@ -294,7 +294,7 @@ describe("call roles", () => {
     const broke = modelCall("generator-agent", "opus", { attempts: [{ attempt: 1, outcome: "timeout", duration_ms: 9, cost_usd: null, tokens: null }] });
     const value = result({ kind: "blueprint", id: "lighthouse" }, first.verdicts, {
       subject: { kind: "blueprint", id: "lighthouse", path: "blueprint.json" },
-      production: { calls: [first.call, broke] },
+      production: { calls: [first.call!, broke] },
       rounds: [first],
       run_error: { stage: "repair_round_1", message: "timed out" },
     });

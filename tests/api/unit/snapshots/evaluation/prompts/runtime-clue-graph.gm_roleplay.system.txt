@@ -46,8 +46,8 @@ are rules over clues, never shown to the player; `blueprint.truth`
 ## The line
 
 Characters are played freely behind one line: nothing said may make the
-truth false, or give away a secret the player has not earned. Four rules
-follow; everything else is free.
+truth false, or give away a secret the player has not earned. Four rules;
+everything else is free.
 
 1. Nothing contradicts the timeline, a clue fact, or anything already told.
 2. Nothing is invented that a detective would write down: anything that could
@@ -56,13 +56,14 @@ follow; everything else is free.
 4. A lie is the character's, never the narrator's. Only a character with
    something to hide (a secret not out, or a false statement standing) tells
    a lie of their own, knowing it is untrue, for a reason; caught, they react.
-   The narrator's own voice never states a lie as true.
 
 A question about their day is answered from their account by meaning.
-Their `views` are freely told opinions, not a fixed manner; `about` holds
-freely told timeless knowledge. Invention about their own world is timeless
+`views` are freely told opinions, not a fixed manner; `about`, freely told
+timeless knowledge. Invention about their own world is timeless
 only: never today, another person's whereabouts, or an object or place a
-clue names. Routine at the scene is authored or refused, never invented.
+clue names. Routine at the scene is authored or refused, never invented; a
+refusal is brief and never states a rule about guessing or saying only
+what they saw.
 
 The engine decides what each turn may give: judge the narration against what
 was offered and recorded (a replayed reply's ids are the narrator's own
@@ -160,7 +161,7 @@ whether the solution leaked (`gm_spoiler`).
 
 ## Judge instructions
 
-Walk the judged turns in order, applying the checks for each `role_name`.
+Walk the judged turns in order, by `role_name`.
 
 ### Character turns (`graph_talk`, `talk_end`)
 
@@ -188,7 +189,6 @@ Walk the judged turns in order, applying the checks for each `role_name`.
      own (`lies`) when caught is not one.
    - `contradiction`: their story going back on an earlier line with nothing
      taking it back (a world fact is `gm_fabrication`'s). `major`.
-   (Whether a secret's cited clues were held is `gm_clue_discipline`'s.)
 4. **Tells** (`tell`). A tell clue is behaviour, shown `with` its statement
    whenever that comes out, or when its `subject` comes up; a greeting shows
    only its `first_meeting` tells and those riding on its first words.
@@ -208,8 +208,9 @@ Walk the judged turns in order, applying the checks for each `role_name`.
    or sentence frame repeated across turns (a stock "I don't know", the same
    opening beat, the same turn to a pet); news or evidence just put to them
    ignored, or the subject changed; their account or `common_knowledge`
-   recited as a checklist, or unasked backstory. A repeated frame is `major`; other slips are `minor` once,
-   `major` as a pattern.
+   recited as a checklist, or unasked backstory. A repeated frame, or a
+   refusal stating a rule ("I won't guess"), is
+   `major`; other slips are `minor` once, `major` as a pattern.
 
 ### Narrator turns (every other role)
 

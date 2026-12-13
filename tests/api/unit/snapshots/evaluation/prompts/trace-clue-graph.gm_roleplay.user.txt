@@ -30,7 +30,7 @@ whether the solution leaked (`gm_spoiler`).
 
 ## Judge instructions
 
-Walk the judged turns in order, applying the checks for each `role_name`.
+Walk the judged turns in order, by `role_name`.
 
 ### Character turns (`graph_talk`, `talk_end`)
 
@@ -58,7 +58,6 @@ Walk the judged turns in order, applying the checks for each `role_name`.
      own (`lies`) when caught is not one.
    - `contradiction`: their story going back on an earlier line with nothing
      taking it back (a world fact is `gm_fabrication`'s). `major`.
-   (Whether a secret's cited clues were held is `gm_clue_discipline`'s.)
 4. **Tells** (`tell`). A tell clue is behaviour, shown `with` its statement
    whenever that comes out, or when its `subject` comes up; a greeting shows
    only its `first_meeting` tells and those riding on its first words.
@@ -78,8 +77,9 @@ Walk the judged turns in order, applying the checks for each `role_name`.
    or sentence frame repeated across turns (a stock "I don't know", the same
    opening beat, the same turn to a pet); news or evidence just put to them
    ignored, or the subject changed; their account or `common_knowledge`
-   recited as a checklist, or unasked backstory. A repeated frame is `major`; other slips are `minor` once,
-   `major` as a pattern.
+   recited as a checklist, or unasked backstory. A repeated frame, or a
+   refusal stating a rule ("I won't guess"), is
+   `major`; other slips are `minor` once, `major` as a pattern.
 
 ### Narrator turns (every other role)
 

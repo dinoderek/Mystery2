@@ -1,20 +1,15 @@
 # Story principles
 
-What a good case is, stated once. The generator receives every principle and
-every question as its self-check; each case judge receives the purpose and the
-principles holding the questions it owns, with those questions only; code owns
-the rest. `packages/shared/src/story-principles.ts` reads this file, and
-`prompt-assembly.ts` puts it into the prompts word for word. A question line is
+What a good case is, stated once. The generator gets all of it as its
+self-check; each judge, the purpose and the sections holding its questions.
+`packages/shared/src/story-principles.ts` puts it into the prompts word for word. A question line is
 `<number>. <question> (owner: <judge id or code>[, advisory])`.
 
 ## Purpose
 
 The game is for a child to feel what a detective feels: noticing something
-odd, catching a person out, and working out the answer from what they found
-themselves. A good case delivers each of the three at least once, at the
-difficulty its brief asks for. The mystery is interesting, the challenge fits,
-the clue graph is coherent, grounded and reasonable, and the people are
-interesting.
+odd, catching a person out, and working out the answer themselves. A good case delivers each at least once, at its brief's
+difficulty, with an interesting mystery and people.
 
 ## Brief
 
@@ -33,12 +28,13 @@ between facts, or the fact that singles out the culprit.
 
 ## Truth
 
-The truth is what happened, complete enough to derive everything else: what
-each person did, saw and could know, and what trace each act left. The deed
+The truth is what happened, complete enough to derive the rest: what each
+person did, saw and could know, and what trace each act left. The deed
 could really happen as told, and each person acts as such a person would. The
 motive is one the player can follow and weigh. Each innocent suspect has a
-secret that makes them look guilty. The culprit hides the deed as well as the
-brief's difficulty asks.
+secret that makes them look guilty. The culprit hides the deed as the difficulty
+asks. The window, last known safe to found gone, is what a detective asks
+everyone about; both ends are moments someone could fix, as by a clock.
 
 4. Is the truth plausible in the real world, in mechanism and in behaviour? (owner: cg_truth_agreement)
 5. Did the culprit conceal the deed as the difficulty asks? (owner: code)
@@ -46,8 +42,8 @@ brief's difficulty asks.
 
 ## Clues
 
-A clue is a trace of the truth, found where that trace would be: a thing in the
-place it was left, or words from the person who saw or knows it. Evidence
+A clue is a trace of the truth, found where it would be: a thing where it was
+left, or words from whoever saw or knows it. Evidence
 states what can be seen, including signs of when (fresh, still warm), and never
 what it means. A person tells what they would naturally tell and holds back
 only what they have a reason to hide. The fact that singles out the culprit is
@@ -62,25 +58,28 @@ supplies the reading as a statement.
 
 ## Characters
 
-Each person is someone, not a clue-holder. They want something today that is
-their own, and it colours how they talk. They sound unlike the others. They
-have a view of the people around them. They can talk about their own world
-beyond the clues, and whoever would know how something works can say so. They
-hold back only what they have a reason to hide. One test sorts what they tell
-freely: what happened today at a time is their account; an opinion of another
-person is one of their views; anything else is about them. Anything bearing on
-the answer is a clue, and belongs in none of them.
+Each person is someone, not a clue-holder. Their want today colours how they
+talk; they sound unlike the others and have views of those around them. They
+can talk about their world beyond the clues. Each accounts for the window in
+their own rough sense of time; neither their day nor the village's schedule
+lines up with the deed or the window; a minute is exact only with reason,
+such as a clock, even in a lie.
+An alibi says what they did, only when asked; whoever hides that time has a
+lie or a promise answering "where were you?".
+What they tell freely sorts by one test: today at a time is their account, an
+opinion of someone a view, anything else about them. Anything bearing on the
+answer is a clue, in none of them.
 
 3. Does any `views` or `about` line state a fact that belongs in the account or in a clue? (owner: cg_free_surface)
 10. Is each character distinct, with a want and views of their own? (owner: cg_character_grounding, advisory)
+15. Can each character say where they were through the window, what they did and what they could not see? (owner: cg_character_knowledge)
 
 ## Conclusions and routes
 
 A conclusion is what the player works out, and it follows from the clues its
 rule names, by the bar. The routes to the culprit are the real ways to prove
 it: each is sound, each needs every clue it names, and no sound argument is
-cheaper than the cheapest of them. An accusation need not rule out the other
-suspects. The fact that singles out the culprit is marked decisive, and every
+cheaper than the cheapest of them. An accusation need not clear the others. The fact that singles out the culprit is marked decisive, and every
 route holds one.
 
 12. Can any clue on a route be skipped, logically or practically? (owner: cg_soundness)
@@ -94,9 +93,8 @@ each the fewest over the sound routes without the confession: barriers before
 the decisive fact (a gate or a hidden spot), lies that must be caught, and
 chained inferences. Easy needs no barrier; medium needs one barrier or one
 caught lie on every route; hard needs two on every route, and an inference
-three deep. As narrative direction, not a check: an easy case can be solved by
-an 8-year-old most times, a medium one by a 10-year-old, a hard one by a
-12-year-old. A move, a search and starting a talk cost one action each; lines
-within a talk cost nothing.
+three deep. As direction, not a check: an 8-year-old usually solves an easy
+case, a 10-year-old a medium one, a 12-year-old a hard one. A move, a search or starting a talk costs one action; lines in a
+talk are free.
 
 14. Does the case meet the brief's size and difficulty, measured over its sound routes? (owner: code)

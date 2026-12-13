@@ -140,12 +140,101 @@ describe("an account", () => {
   });
 });
 
+describe("the window", () => {
+  it("passes when every account has an entry in it", () => {
+    const graph = mock();
+    graph.truth.window = { from: "11:30", to: "12:30" };
+    expect(issues(graph)).toEqual([]);
+  });
+
+  it("names each account with nothing in it", () => {
+    const graph = mock();
+    graph.truth.window = { from: "12:35", to: "13:35" };
+    expect(issues(graph)).toEqual([
+      'characters.char-alice.account: The account has no entry in the window, 12:35 to 13:35: say where they were and what they did then, with "until" for an entry that lasts into it',
+      'characters.char-bob.account: The account has no entry in the window, 12:35 to 13:35: say where they were and what they did then, with "until" for an entry that lasts into it',
+    ]);
+  });
+
+  it("asks for something to say when everything in it is secret", () => {
+    const graph = mock();
+    graph.truth.window = { from: "12:01", to: "12:06" };
+    expect(issues(graph)).toEqual([]);
+    graph.clues.alice_noon.reached = { by: "first_meeting" };
+    expect(issues(graph)).toEqual([
+      'characters.char-alice.account: Everything in the window, 12:01 to 12:06, is secret: give them a statement reached "asked" that answers where they were then, such as a lie or a promise they keep',
+    ]);
+  });
+
+  it("counts an entry that lasts into it", () => {
+    const graph = mock();
+    graph.truth.window = { from: "12:35", to: "13:35" };
+    bob(graph).account[0].until = "12:40";
+    alice(graph).account[4].until = "12:35";
+    expect(issues(graph)).toEqual([]);
+  });
+
+  it("runs past midnight, as an entry's until does, unless a day is named", () => {
+    const graph = mock();
+    graph.truth.window = { from: "Friday 23:00", to: "00:30" };
+    alice(graph).account = [
+      { at: "Friday 11:00", text: "Alice bakes." },
+      { at: "Saturday 12:00", clue: "alice_noon" },
+      { at: "12:00", clue: "alice_takes_back" },
+      { at: "12:05", clue: "alice_confession" },
+    ];
+    bob(graph).account = [
+      { at: "Friday 22:00", until: "07:00", text: "Bob sleeps." },
+      { at: "Saturday 11:30", clue: "bob_alibi" },
+      { at: "12:05", clue: "bob_saw_apron" },
+    ];
+    expect(issues(graph)).toEqual([
+      'characters.char-alice.account: The account has no entry in the window, Friday 23:00 to 00:30: say where they were and what they did then, with "until" for an entry that lasts into it',
+    ]);
+    bob(graph).account[0].until = "Friday 22:30";
+    expect(issues(graph)).toContain(
+      'characters.char-bob.account: The account has no entry in the window, Friday 23:00 to 00:30: say where they were and what they did then, with "until" for an entry that lasts into it',
+    );
+  });
+
+  it("rejects an end before its start, named by day", () => {
+    const graph = mock();
+    graph.truth.window = { from: "Saturday 12:00", to: "Friday 12:30" };
+    bob(graph).account = [
+      { at: "Saturday 11:30", until: "Friday 12:00", clue: "bob_alibi" },
+      { at: "12:05", clue: "bob_saw_apron" },
+    ];
+    expect(issues(graph)).toEqual([
+      'truth.window.to: The window ends at "Friday 12:30", before it starts at "Saturday 12:00"',
+      'characters.char-bob.account.0.until: Entry at "Saturday 11:30" ends at "Friday 12:00", before it starts',
+    ]);
+  });
+
+  it("asks an account to name a day when the window does, and the reverse", () => {
+    const graph = mock();
+    graph.truth.window = { from: "Saturday 11:30", to: "12:30" };
+    bob(graph).account = [
+      { at: "Saturday 11:30", clue: "bob_alibi" },
+      { at: "12:05", clue: "bob_saw_apron" },
+    ];
+    expect(issues(graph)).toEqual([
+      "characters.char-alice.account.0.at: The window names a day, so the account names one on its first entry",
+    ]);
+    graph.truth.window = { from: "11:30", to: "12:30" };
+    expect(issues(graph)).toEqual([
+      "characters.char-bob.account.0.at: The account names a day, so the window names one too",
+    ]);
+  });
+});
+
 describe("the account, wants and common knowledge shapes", () => {
   it.each([
     ["a time in words", (graph: ClueGraphCase) => (bob(graph).account![0].at = "noon"), "characters.char-bob.account.0.at", 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"'],
     ["a twelve-hour time", (graph: ClueGraphCase) => (bob(graph).account![0].at = "7:30pm"), "characters.char-bob.account.0.at", 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"'],
     ["an entry with both a clue and text", (graph: ClueGraphCase) => (bob(graph).account![0].text = "Bob plays."), "characters.char-bob.account.0", "An account entry is a clue or text, exactly one"],
     ["an entry with neither", (graph: ClueGraphCase) => (bob(graph).account![0] = { at: "11:30" }), "characters.char-bob.account.0", "An account entry is a clue or text, exactly one"],
+    ["an until in words", (graph: ClueGraphCase) => (bob(graph).account![0].until = "late"), "characters.char-bob.account.0.until", 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"'],
+    ["a window in words", (graph: ClueGraphCase) => (graph.truth.window = { from: "noon", to: "12:30" }), "truth.window.from", 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"'],
     ["an empty account", (graph: ClueGraphCase) => (bob(graph).account = []), "characters.char-bob.account", "Array must contain at least 1 element(s)"],
     ["wants without a fear", (graph: ClueGraphCase) => (bob(graph).wants = { want: "Peace." } as never), "characters.char-bob.wants.fear", "Required"],
     ["empty common knowledge", (graph: ClueGraphCase) => (graph.common_knowledge = []), "common_knowledge", "Array must contain at least 1 element(s)"],

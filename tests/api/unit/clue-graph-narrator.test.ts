@@ -376,6 +376,15 @@ describe("what a clue-graph narrator is handed", () => {
     expect(later.common_knowledge).toEqual(graph.common_knowledge);
   });
 
+  it("carries an entry's until, for a clue or plain text", () => {
+    const lasting = structuredClone(graph);
+    lasting.characters.thorne.account[2].until = "19:00";
+    lasting.characters.thorne.account[3].until = "20:00";
+    const account = buildGraphTalkContext(lasting, replay(lasting, atThorne), "thorne", true).character.account;
+    expect(account[2]).toEqual({ at: "18:30", until: "19:00", text: "Mr. Thorne takes Goliath to the town fair for the weigh-in." });
+    expect(account[3]).toEqual({ at: "19:00", until: "20:00", clue: "thorne_alibi", text: graph.clues.thorne_alibi.fact });
+  });
+
   it("marks a tell in the account secret while the statement it is seen with is secret", () => {
     const told = structuredClone(graph);
     told.clues.react_thorne_ladder = {

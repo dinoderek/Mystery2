@@ -196,14 +196,14 @@ function writeRounds(subject: BlueprintSubject, rounds: Round[], runError: RunEr
  * and been judged without a run error.
  */
 export async function repairLoop(subject: BlueprintSubject, settings: RepairSettings, first: { blueprint: unknown; result: Result }): Promise<Result> {
+  // Round 0 made with no call was given (`generate --from`).
   const generation = subject.blueprintCall ?? subject.production?.[0];
-  if (!generation) throw new Error("round 0 has no generation call to record");
-  const generationCalls = subject.production ?? [generation];
+  const generationCalls = subject.production ?? (generation ? [generation] : []);
   const rounds: Round[] = [
     {
       round: 0,
       path: STORED_BLUEPRINT,
-      call: generation,
+      ...(generation ? { call: generation } : {}),
       ...(generationCalls.length > 1 ? { calls: [...generationCalls] } : {}),
       verdicts: first.result.verdicts,
       summary: summarize(first.result.verdicts),

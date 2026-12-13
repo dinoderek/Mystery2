@@ -1,6 +1,6 @@
 # Clue-graph case evaluator — single dimension
 
-The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer from what they found themselves. A good case delivers each of the three at least once, at the difficulty its brief asks for. The mystery is interesting, the challenge fits, the clue graph is coherent, grounded and reasonable, and the people are interesting.
+The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer themselves. A good case delivers each at least once, at its brief's difficulty, with an interesting mystery and people.
 
 You judge one quality of a clue-graph case by the principles and questions
 your dimension holds. You get it and `case`; the step judge also gets

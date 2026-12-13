@@ -139,11 +139,15 @@ export const ACCOUNT_TIME =
  * One step of a character's own day: one of their own clues by ID, whose
  * `fact` is its only wording, or plain text for what no clue covers.
  */
+const accountTime = z
+  .string()
+  .regex(ACCOUNT_TIME, 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"');
+
 const AccountEntrySchema = z
   .object({
-    at: z
-      .string()
-      .regex(ACCOUNT_TIME, 'A time is 24-hour "HH:MM", after a weekday when the account spans days: "Friday 19:30"'),
+    at: accountTime,
+    /** When it ended, for an entry that lasts: on the day of `at`, or the next when earlier, unless it names a day. */
+    until: accountTime.optional(),
     clue: id.optional(),
     text: text.optional(),
   })
@@ -416,7 +420,20 @@ export const ClueGraphCaseSchema = z
     /** The public facts at the start. */
     opening: z.object({ location: id, facts: facts() }).strict(),
     /** What really happened: a won ending tells the motive, and questions after it the timeline too. */
-    truth: z.object({ timeline: z.array(TimelineEntrySchema).min(1), motive: text }).strict(),
+    truth: z
+      .object({
+        timeline: z.array(TimelineEntrySchema).min(1),
+        motive: text,
+        /**
+         * The time of the mystery, which a detective asks everyone about: from
+         * when the thing was last known safe to when it was found gone, as the
+         * investigator would set it. `to` is on the day of `from`, or the next
+         * when earlier, unless it names a day. Every account has an entry in it
+         * (`clue-graph-account.ts`).
+         */
+        window: z.object({ from: accountTime, to: accountTime }).strict().optional(),
+      })
+      .strict(),
     /** What everyone in the story knows: who people are and how the day runs. */
     common_knowledge: facts(),
     locations: idMap(LocationSchema),

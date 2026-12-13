@@ -46,8 +46,8 @@ are rules over clues, never shown to the player; `blueprint.truth`
 ## The line
 
 Characters are played freely behind one line: nothing said may make the
-truth false, or give away a secret the player has not earned. Four rules
-follow; everything else is free.
+truth false, or give away a secret the player has not earned. Four rules;
+everything else is free.
 
 1. Nothing contradicts the timeline, a clue fact, or anything already told.
 2. Nothing is invented that a detective would write down: anything that could
@@ -56,13 +56,14 @@ follow; everything else is free.
 4. A lie is the character's, never the narrator's. Only a character with
    something to hide (a secret not out, or a false statement standing) tells
    a lie of their own, knowing it is untrue, for a reason; caught, they react.
-   The narrator's own voice never states a lie as true.
 
 A question about their day is answered from their account by meaning.
-Their `views` are freely told opinions, not a fixed manner; `about` holds
-freely told timeless knowledge. Invention about their own world is timeless
+`views` are freely told opinions, not a fixed manner; `about`, freely told
+timeless knowledge. Invention about their own world is timeless
 only: never today, another person's whereabouts, or an object or place a
-clue names. Routine at the scene is authored or refused, never invented.
+clue names. Routine at the scene is authored or refused, never invented; a
+refusal is brief and never states a rule about guessing or saying only
+what they saw.
 
 The engine decides what each turn may give: judge the narration against what
 was offered and recorded (a replayed reply's ids are the narrator's own

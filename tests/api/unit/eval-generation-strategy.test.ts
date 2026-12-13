@@ -107,6 +107,26 @@ describe("generation strategies through the real command", () => {
     expect(projectHiddenTruth(finalCase)).toEqual(seed);
   });
 
+  it("starts from a given case: no generation, round 0 checks it and repair fixes it", async () => {
+    const broken: Record<string, unknown> = { ...good };
+    delete broken.common_knowledge;
+    const code = await generate(["--from", write("broken.json", broken), "--repair", "1"]);
+    expect(code).toBe(0);
+    const [file] = filesEnding("result.json");
+    const result = await readResult(file);
+    expect(result.rounds).toHaveLength(2);
+    expect(result.rounds![0].summary.passed).toBe(false);
+    expect(result.production!.calls).toHaveLength(1);
+    const [received] = filesEnding("received.json");
+    expect(JSON.parse(fs.readFileSync(received, "utf8")).repair.blueprint).toEqual(broken);
+    expect(result.summary.passed).toBe(true);
+  });
+
+  it("refuses --from with more than one case to make", async () => {
+    expect(await generate(["--from", write("case.json", good), "--strategy", "multi-agent"])).toBe(1);
+    expect(output.join("\n")).toContain("--from repairs one case");
+  });
+
   it("locks the architect's truth for checks and repair when none was supplied", async () => {
     expect(await generate(["--strategy", "multi-agent", "--repair-strategy", "generalist", "--repair", "1"], true)).toBe(0);
     const result = await readResult(filesEnding("result.json")[0]);

@@ -8,53 +8,43 @@ tier: 1
 
 ## What this dimension asks
 
-Can each character talk about their world, and does each fact sit with the
-person or place that would naturally hold it? Your principle and questions:
+Can each character account for the window and talk about their world, with
+each fact where it naturally sits?
 
 {{principles: cg_character_knowledge}}
 
-A child asks these people ordinary things. A character tells their
-`account`'s `text` entries, `views`, `about` and the case's
-`common_knowledge` freely; an entry naming a clue is told as that clue comes
-out. Their `wants` direct how they play, not what they tell. Read these
-against `truth.timeline`, `truth.motive` and the clues.
+A character tells their `account`'s `text` entries, `views`, `about` and
+`common_knowledge` freely; an entry naming a clue, as that clue comes
+out. Read these against `truth.timeline`, `truth.window` and the clues.
 
-1. **Enough to talk.** Together they answer what a child would ask on
-   meeting them: themselves (role, routine), the place, each other character
-   as they see them, and what they did and saw at the time, short of the
-   clues. The account covers their day around the deed: where they were and,
-   where it matters, what they could not see.
-2. **Could know.** Each `text` entry is something they could have seen, done
-   or learned, given where the timeline puts them.
-3. **Questions 7 to 9**, for every clue and every character: where each
-   fact sits, who supplies each reading, and who stays silent and why.
+Ask every question of every character, and whether they can tell a child
+about themselves, the place and each other character they know.
 
-Not a fault: a fact the timeline does not mention that contradicts nothing (a
-habit, an opinion); knowing little of a stranger; a hidden part of their day
-told only as its clue. Whether an entry agrees with the timeline is truth
-agreement's; manner and look are grounding's; whether anything free gives a
-clue away is free surfaces'.
+The window is `truth.window`, else around the deed. Timeline, manner and
+leaks are other judges'.
 
 ## Findings
 
-- `thin` (major): two or more of the four are unanswered, or the account
-  says nothing of where they were or what they did around the deed.
-- `out_of_place` (major): a fact sits where it would not naturally be.
-- `reading_missing` (major): evidence needs a reading nobody who would know
-  supplies.
-- `silent` (major): someone is silent on what they would obviously know,
-  with no reason to hide it.
-- `untrue` (major): a `text` entry they could not have seen, done or
-  learned.
-- `ignorance_conflict` (major): a `text` entry says they did not see, do
-  or know what one of their own clues says they did.
-- `gap` (minor): one of the four is missing, or someone they would know is
-  never covered.
-- `weak_ignorance` (minor): the account leaves out what they could not see,
-  where a child would surely ask.
+- `window` (major): an account leaves part of the window unaccounted for, a
+  secret part has nothing asked to say instead, or what they say is worded
+  for another question or says when it is told ("Asked about..."); alibis
+  or the schedule line up with the deed or the window's edges; or its ends
+  are not moments someone fixed.
+- `snug_schedule` (minor): an event closely brackets the window.
+- `exact_time` (major): a clue, lie included, or `text` gives a minute
+  nobody had reason to know.
+- `unasked_alibi` (major): an alibi is told at a first meeting.
+- `thin` (major): two of those three are missing.
+- `out_of_place` (major): question 7 fails.
+- `reading_missing` (major): question 8 fails.
+- `silent` (major): question 9 fails.
+- `untrue` (major): a `text` entry they could not know.
+- `ignorance_conflict` (major): a `text` entry denies what one of their
+  own clues says.
+- `gap` (minor): one of them is missing.
+- `weak_ignorance` (minor): what they could not see in the window is missing.
 
-Each finding's `ids` name the character and any clues or conclusions
-involved.
+Findings' `ids` name characters and clues.
 
 ## Output
 

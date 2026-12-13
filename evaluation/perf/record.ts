@@ -190,7 +190,7 @@ function subjectRows(result: Result, subject: number, versionOf: (id: string) =>
     judged(result.verdicts, null);
   } else {
     for (const round of rounds) {
-      for (const call of round.calls ?? [round.call]) {
+      for (const call of round.calls ?? (round.call ? [round.call] : [])) {
         calls.push(callRow(call, { subject, round: round.round }, "generator", null));
       }
       judged(round.verdicts, round.round);

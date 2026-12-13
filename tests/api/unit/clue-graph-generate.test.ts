@@ -472,7 +472,7 @@ describe("the clue-graph generator prompt", () => {
   it("is at most 2,000 words and carries no reading-age guidance, only the solver's age as direction", async () => {
     const { systemPrompt } = await buildClueGraphGenerationChatInput(brief as never);
     expect(countWords(systemPrompt)).toBeLessThanOrEqual(2000);
-    expect(systemPrompt).toContain("an easy case can be solved by an 8-year-old most times");
+    expect(systemPrompt).toContain("an 8-year-old usually solves an easy case");
     for (let age = MIN_READING_AGE; age <= MAX_READING_AGE; age += 1) {
       for (const line of renderComplexityGuidance(age).split("\n").filter((each) => each.trim().length > 20)) {
         expect(systemPrompt).not.toContain(line.trim());

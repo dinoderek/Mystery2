@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
 
-  let { text = "Loading..." } = $props<{ text?: string }>();
+  let { text = "Loading...", class: layout = "my-4" } = $props<{ text?: string; class?: string }>();
 
   const frames = ["|", "/", "-", "\\"];
   let frameIndex = $state(0);
@@ -17,7 +17,7 @@
   });
 </script>
 
-<div class="text-t-primary/80 text-sm text-center my-4 animate-pulse" data-testid="terminal-spinner">
-  <span class="inline-block w-8">[{frames[frameIndex]}]</span>
+<div class="{layout} text-t-primary/80 text-sm text-center motion-safe:animate-pulse" role="status" data-testid="terminal-spinner">
+  <span class="inline-block w-8" aria-hidden="true">[{frames[frameIndex]}]</span>
   <span>{text}</span>
 </div>

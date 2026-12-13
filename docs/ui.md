@@ -2,8 +2,8 @@
 
 ## Menus
 
-Landing rows, case cards and session rows are numbered buttons. `[ BACK ]` is
-tappable wherever `b` goes back. Taps call the same actions as keys.
+Numbered buttons open menus, cases and sessions. `[ BACK ]` works wherever `b`
+does. Taps and keys share actions.
 
 Cards show titles at once, then lines narrated at the profile's age each visit.
 
@@ -26,16 +26,14 @@ a profile endpoint only once one is chosen.
 
 ## The session screen
 
-Case selection and opening pages preview the first scene; cards are
-stills. In play, scenes follow the viewed location, history included; talking
-prefers portraits. Scenes respect reduced motion (WebGL ones stay still) and
-fall back to illustrations on failure.
+Case cards and opening pages preview the first scene. Scene art follows the
+viewed page; conversations prefer portraits. Scenes respect reduced motion
+and fall back to illustrations on failure.
 
-Enter, the action key and `[ SEND ]` submit the form, never
-`keydown`; dictation arrives as plain input. The input is 16 px (iOS zooms
-below). On a coarse pointer it takes focus only after a tap or sent line. Begin
-and end prompts are buttons taking any key, once (after a win, only
-`Esc`). Key hints need `pointer: fine`.
+Enter, the action key and `[ SEND ]` submit the form; dictation fills it.
+The 16 px input avoids iOS zoom. On touch, focus follows a tap or sent line.
+The spinner replaces input and its buttons during a turn. Begin and end prompts
+take any key (after a win, only `Esc`). Key hints need `pointer: fine`.
 
 ## Layout
 
@@ -45,10 +43,10 @@ screens use `dvh`, never `h-screen` or `vh`. Below `lg:` art stacks above text.
 Side by side, text and art start at equal widths. Drag the divider to save its
 position. In Settings → Reading display, profiles can preview and save
 transcript size, font, style, colour and text width.
-The session screen follows the visual viewport (`domain/viewport.ts`), keeping
-input and narration visible under the keyboard: art shrinks then vanishes
-under 96 px; below 480 px the title goes. Status (`ACTIONS`) is one line; tap wraps
-it.
+The session follows the visual viewport (`domain/viewport.ts`).
+Art shrinks then vanishes under 96 px; below 480 px the title goes.
+On touch, compact buttons share the status row above input. Tap status to
+open its details above the row.
 
 Fragile:
 
@@ -58,8 +56,9 @@ Fragile:
 - `HelpModal` and `NotebookPanel` share `z-50`; `openNotebook()` closing help
   keeps the notebook on top. Over help, the page takes only Escape.
 
-`game-turn` receives typed lines or action-menu choices (`CommandChoices`, `[ ACT ]`).
-Its tabs: arrows switch, Tab moves focus, Escape closes.
+`[ ACT ]` offers Talk, Search, Go and Accuse. Arrows switch tabs, Tab moves focus
+and Escape closes. `[ END TALK ]` sends `bye` and `[ BACK ]` sends `back` during
+an accusation, with the usual [accusation rules](game.md#the-accusation).
 
 CLUES lists leads first, each `[ NEW ]` on its turn, then clues; a retracted
 statement is struck through, a noticed tell labelled.

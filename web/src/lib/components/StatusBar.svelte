@@ -2,9 +2,20 @@
   import { gameSessionStore } from "$lib/domain/store.svelte";
   import { accusationsLeftText } from "$lib/domain/accusations";
 
-  // One line on a phone: tapping it wraps the line to show all of it. Wide
-  // screens always show all of it.
+  let statusBar: HTMLDivElement;
   let expanded = $state(false);
+
+  function dismissOutside(event: MouseEvent) {
+    if (expanded && event.target instanceof Node && !statusBar.contains(event.target)) {
+      expanded = false;
+    }
+  }
+
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.key !== "Escape" || !expanded) return;
+    event.preventDefault();
+    expanded = false;
+  }
 
   const currentLocationName = $derived.by(() => {
     const state = gameSessionStore.state;
@@ -39,8 +50,11 @@
   );
 </script>
 
-<div class="mt-2 flex items-start gap-3 border-y border-t-muted/30 text-xs">
+<svelte:window onclick={dismissOutside} />
+
+<div bind:this={statusBar} class="flex min-w-0 items-center gap-2 text-xs">
   <button
+    type="button"
     class="min-h-11 shrink-0 whitespace-nowrap text-t-primary hover:text-t-bright transition-colors cursor-pointer"
     onclick={() => gameSessionStore.openNotebook()}
   >
@@ -49,13 +63,22 @@
   </button>
   <button
     type="button"
-    class="min-h-11 min-w-0 flex-1 py-3 text-left leading-5 lg:cursor-default
-      {expanded ? 'whitespace-normal' : 'truncate lg:whitespace-normal'}"
+    class="flex min-h-11 min-w-11 flex-1 items-center gap-1 text-left leading-5 hover:text-t-bright"
     aria-expanded={expanded}
+    aria-controls="session-status-details"
     data-testid="status-line"
     title={accusationsLeftText(gameSessionStore.state?.accusations_left ?? 0)}
     onclick={() => (expanded = !expanded)}
+    onkeydown={handleKeydown}
   >
-    {statusLine}
+    <span class="min-w-0 truncate">{statusLine}</span>
+    <span aria-hidden="true" class="text-t-muted">{expanded ? "▾" : "▴"}</span>
   </button>
+  <div
+    id="session-status-details"
+    hidden={!expanded}
+    class="absolute inset-x-0 bottom-full z-30 mb-1 max-h-32 overflow-y-auto wrap-anywhere border border-t-muted/60 bg-t-bg px-3 py-2 leading-5 shadow-lg"
+  >
+    {#if expanded}{statusLine}{/if}
+  </div>
 </div>

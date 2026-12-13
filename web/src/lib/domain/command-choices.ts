@@ -31,7 +31,7 @@ export function talkChoices(state: GameState) {
 }
 
 /** The action menu's tabs, in the order shown. */
-export const MENU_TABS = ['talk', 'search', 'move'] as const;
+export const MENU_TABS = ['talk', 'search', 'move', 'accuse'] as const;
 export type MenuTab = (typeof MENU_TABS)[number];
 
 /** The tab a menu opens at: `act` opens at talk when someone is here, else at search. */

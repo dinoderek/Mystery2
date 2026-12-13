@@ -3,22 +3,33 @@
   import { gameSessionStore } from "$lib/domain/store.svelte";
   import { isCoarsePointer, shouldFocusInput } from "$lib/domain/input-focus";
   import { beginInvestigation, returnToMysteryList } from "$lib/domain/session-prompts";
+  import StatusBar from "./StatusBar.svelte";
+  import TerminalSpinner from "./TerminalSpinner.svelte";
+
+  const actionButtonClass = "relative min-h-11 min-w-11 whitespace-nowrap px-3 text-t-bright hover:text-t-primary disabled:opacity-50 before:pointer-events-none before:absolute before:inset-0 before:border before:border-t-muted/40 hover:before:border-t-primary pointer-coarse:px-2 pointer-coarse:text-xs pointer-coarse:before:inset-y-1";
 
   let inputValue = $state("");
   let inputElement = $state<HTMLInputElement | null>(null);
   let hasFocusedInput = $state(false);
-  // Set by a sent line; the input is disabled while the turn runs, so the focus
-  // is given back once it is enabled again.
+  // Give focus back to the input when it returns after a sent line.
   let focusWhenReady = $state(false);
 
+  const mode = $derived(gameSessionStore.state?.mode);
+  const loading = $derived(gameSessionStore.status === "loading");
+  const endAction = $derived(
+    mode === "talk" ? { label: "END TALK", command: "bye" }
+      : mode === "accuse" ? { label: "BACK", command: "back" }
+        : null,
+  );
+
   let placeholder = $derived(
-    gameSessionStore.state?.mode === "talk"
+    mode === "talk"
       ? "> Talk mode..."
-      : gameSessionStore.state?.mode === "accuse"
+      : mode === "accuse"
         ? "> Accuse mode..."
         : gameSessionStore.askingAboutCase
           ? "> Ask about the case, or type done..."
-          : gameSessionStore.state?.mode === "ended"
+          : mode === "ended"
           ? "> Case is over..."
           : "> Explore mode...",
   );
@@ -31,10 +42,11 @@
   let showBeginPrompt = $derived(
     !showReadOnlyPrompt && gameSessionStore.awaitingOpeningConfirmation,
   );
+  const showInput = $derived(!showReadOnlyPrompt && !showBeginPrompt && !loading);
 
   let disabled = $derived(
-    gameSessionStore.status === "loading" ||
-      (gameSessionStore.state?.mode === "ended" && !gameSessionStore.askingAboutCase) ||
+    loading ||
+      (mode === "ended" && !gameSessionStore.askingAboutCase) ||
       showReadOnlyPrompt ||
       showBeginPrompt,
   );
@@ -129,57 +141,75 @@
   </div>
 {/snippet}
 
-<div class="mt-2 pt-2">
+<form
+  class="relative mt-2 grid shrink-0 grid-cols-[minmax(0,1fr)_auto] gap-x-1 border-t border-t-muted/30 pointer-fine:gap-x-2"
+  data-testid="game-input-area"
+  onsubmit={submit}
+>
+  <div class="col-span-full col-start-1 row-start-1 {showInput ? 'pointer-coarse:col-span-1' : ''}">
+    <StatusBar />
+  </div>
+
   {#if showReadOnlyPrompt}
-    {@render endState()}
+    <div class="col-span-full border-t border-t-muted/30 pt-2">{@render endState()}</div>
+  {:else if loading}
+    <TerminalSpinner class="col-span-full flex min-h-11 items-center justify-center border-t border-t-muted/30" text="Narrator is thinking..." />
   {:else if showBeginPrompt}
     <button
       type="button"
       data-testid="begin-investigation-prompt"
-      class="min-h-11 w-full animate-pulse border border-t-muted/40 px-3 text-sm text-t-bright hover:border-t-primary hover:text-t-primary"
+      class="col-span-full min-h-11 w-full animate-pulse border border-t-muted/40 px-3 text-sm text-t-bright hover:border-t-primary hover:text-t-primary"
       onclick={() => beginInvestigation(gameSessionStore)}
     >
       [ <span class="pointer-fine:hidden">TAP</span><span class="hidden pointer-fine:inline">PRESS ANY KEY</span> TO BEGIN ]
     </button>
   {:else}
     {#if gameSessionStore.askingAboutCase}
-      <div class="mb-2">{@render endState()}</div>
+      <div class="col-span-full row-start-2 mb-2 border-t border-t-muted/30 pt-2">{@render endState()}</div>
     {/if}
 
-    <form class="flex items-center gap-2" onsubmit={submit}>
-      <!-- text-base is 16px: below it iOS zooms the page on focus. -->
-      <input
-        type="text"
-        bind:this={inputElement}
-        bind:value={inputValue}
-        {placeholder}
-        {disabled}
-        class="min-h-11 min-w-0 flex-1 bg-transparent border-none outline-none text-base text-t-bright placeholder-t-muted/50 font-mono disabled:opacity-50"
-        autocomplete="off"
-        autocapitalize="off"
-        autocorrect="off"
-        spellcheck="false"
-        enterkeyhint="send"
-      />
-      {#if gameSessionStore.state?.mode === "explore"}
+    <!-- text-base is 16px: below it iOS zooms the page on focus. -->
+    <input
+      type="text"
+      bind:this={inputElement}
+      bind:value={inputValue}
+      {placeholder}
+      {disabled}
+      class="col-start-1 row-start-3 min-h-11 min-w-0 border-t border-t-muted/30 bg-transparent font-mono text-base text-t-bright outline-none placeholder-t-muted/50 disabled:opacity-50 pointer-coarse:col-span-full"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      enterkeyhint="send"
+    />
+    <div class="col-start-2 row-start-3 flex items-center gap-1 pointer-coarse:row-start-1 pointer-fine:gap-2">
+      {#if mode === "explore"}
         <button
           type="button"
           data-testid="act-button"
           {disabled}
           onclick={() => gameSessionStore.openActionMenu()}
-          class="min-h-11 shrink-0 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary disabled:opacity-50"
+          class={actionButtonClass}
         >
           [ ACT ]
+        </button>
+      {:else if endAction}
+        <button
+          type="button"
+          onclick={() => gameSessionStore.submitInput(endAction.command)}
+          class={actionButtonClass}
+        >
+          [ {endAction.label} ]
         </button>
       {/if}
       <button
         type="submit"
         data-testid="send-button"
         {disabled}
-        class="min-h-11 shrink-0 border border-t-muted/40 px-3 text-t-bright hover:border-t-primary hover:text-t-primary disabled:opacity-50"
+        class={actionButtonClass}
       >
         [ SEND ]
       </button>
-    </form>
+    </div>
   {/if}
-</div>
+</form>

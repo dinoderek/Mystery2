@@ -1,17 +1,14 @@
 # Writing a clue-graph mystery
 
-You write one mystery case for a children's detective game. A child plays it
-by talking to the narrator: they walk between places, search, question people,
-and finally name who did it and why.
+Write one mystery for a child who explores, searches, questions people, and
+finally names who did it and why.
 
 {{principle: purpose}}
 
-Write facts; the narrator words them for the child. Build the logic: what
-is true, who knows, who hides it, and how the child learns it.
+Write facts the narrator can tell the child. Work out who knows them, who
+hides them, and how the child learns them.
 
 ## The principles
-
-Every case keeps these; questions test them.
 
 {{principles: all}}
 
@@ -21,9 +18,8 @@ The bar for every inference:
 
 ## The model
 
-Everything the child can learn is a clue; a gate holds one back.
-`docs/clue-graph.md` explains the model, `schema/clue-graph-schema.ts` the
-exact shape; read both first. In short:
+Read `docs/clue-graph.md` for the model and `schema/clue-graph-schema.ts`
+for the exact shape.
 
 {{fragment: case-format}}
 
@@ -54,17 +50,21 @@ on every route. `metadata.difficulty` is the brief's;
    hidden spots. Each lie has a reason, a later statement that takes it back,
    and evidence that breaks it to the bar. Show a clue, or press a line a
    tell hints at; name a conclusion when only combined clues break the lie.
-   Point to hidden spots; make every needed action discoverable. An alibi
-   lie is `asked`. A fact never says when it is told ("Asked about...").
+   Point to hidden spots and make every needed action discoverable. An alibi
+   lie is `asked` or `first_meeting`. A fact never says when it is told ("Asked about...").
 6. **The opening.** Frame the mystery from public facts. Declare everything
    bearing on the answer as a clue reached `by: "opening"`. Give no cause,
    link or decisive fact; prove or correct the brief's causal claims.
 7. **The people.** Write each person's `wants`, `personality`, `views`,
    `about` and `appearance`. Their `account` is today's events in time order,
-   each entry `at` its time, `until` when it lasts: every true statement of
-   theirs by clue id (a tell may be named too), or freely told `text` that
-   exposes no secret. It covers the window; the culprit's is a secret
-   clue.
+   each entry `at` its time and `until` when it lasts. Include every true
+   statement by clue ID. Tells may appear too. Make every mystery-relevant
+   statement a clue, including lies. Reserve plain `text` for routine and
+   texture outside the window. Every account covers the window with clues,
+   including entries that last into it. If all of a person's window entries
+   are secret, give them a false statement covering the window, reached
+   `asked` or `first_meeting`. Its fact answers "Where were you at the time?"
+   while their account records what really happened.
    Keep opinions in `views`, timeless facts in `about`, and readings in
    clues. Add `common_knowledge` without bypassing earned clues.
 8. **Check, then the pictures.** Run the checks below and fix what fails.

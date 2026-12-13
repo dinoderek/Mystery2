@@ -58,21 +58,20 @@ supplies the reading as a statement.
 
 ## Characters
 
-Each person is someone, not a clue-holder. Their want today colours how they
-talk; they sound unlike the others and have views of those around them. They
-can talk about their world beyond the clues. Each accounts for the window in
-their own rough sense of time; neither their day nor the village's schedule
-lines up with the deed or the window; a minute is exact only with reason,
-such as a clock, even in a lie.
-An alibi says what they did, only when asked; whoever hides that time has a
-lie or a promise answering "where were you?".
-What they tell freely sorts by one test: today at a time is their account, an
-opinion of someone a view, anything else about them. Anything bearing on the
-answer is a clue, in none of them.
+Each person has a distinct voice, a want and views of others. They account
+for the window in rough time. Their schedules needn't line up with the deed.
+Exact minutes need a reason, even in a lie.
+Anything a character says that bears on the mystery is a clue, true or false
+alike. Plain `text` is only for routine and texture outside the window. Give
+honest alibis when asked. If that time is wholly secret, a lie answers
+"where were you?" when asked or on first meeting. The account holds today's
+events, `views` holds opinions and `about` holds timeless facts.
 
 3. Does any `views` or `about` line state a fact that belongs in the account or in a clue? (owner: cg_free_surface)
 10. Is each character distinct, with a want and views of their own? (owner: cg_character_grounding, advisory)
 15. Can each character say where they were through the window, what they did and what they could not see? (owner: cg_character_knowledge)
+16. Does every account entry overlapping the window name one of the character's clues? (owner: code)
+17. Does each wholly secret window have a covering lie when asked or on first meeting? (owner: code)
 
 ## Conclusions and routes
 

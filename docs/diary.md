@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 13 Dec | [Testimony gets a clue](#testimony-gets-a-clue) | blueprints, evals |
 | 12-13 Dec | [Characters account for the window](#characters-account-for-the-window) | blueprints, judges, narrator, evals |
 | 12 Dec | [The Case of the Missing Rum Baba](#the-case-of-the-missing-rum-baba) | blueprints, narrator, judges |
 | 8 Dec | [Codex models by eval role](#codex-models-by-eval-role) | evals |
@@ -66,6 +67,19 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 12-13 Dec
+
+### Testimony gets a clue
+
+*blueprints, evals*
+
+- **Problem** Sedge's plain account could stretch over the time she was
+  hiding. The old check also accepted any asked statement for a secret window.
+- **Detected** The playtest exposed the gap. Validator fixtures reproduced
+  it with a plain alibi and a secret account with only a true asked statement.
+- **Solution** Every account entry touching the window names a clue. A wholly
+  secret window requires a lie available when asked or on first meeting.
+- **Result** The generator receives both checks before drafting and at
+  self-check. Cases begin using them when they gain a window.
 
 ### Characters account for the window
 

@@ -6,9 +6,8 @@ Cases and briefs live under `blueprints/clue-graph/`.
 
 ## The model
 
-The [case format](../packages/shared/prompts/case-format.md) defines the
-opening, evidence, statements, tells and conclusions. A conclusion is a
-named inference the player can use by showing its clues or making its point.
+The [case format](../packages/shared/prompts/case-format.md) defines clues and
+conclusions. Players use conclusions by showing their clues or making their point.
 
 A clue is reached (`reached.by`): `opening`; `first_meeting`; `seen` (tells
 only), `with` their statements (a line later if together) or on a `subject`;
@@ -32,18 +31,18 @@ Clue-logic prompts state it verbatim
 
 ## The case file
 
-One JSON file, `"format": "clue-graph/5"`, maps keyed by ID; unknown or
-removed fields and other formats are rejected by name (`clue-graph/4`:
-`scripts/migrate-clue-graph-5.mjs`). Facts, not narration, stating every
-name, time, place and object. Beyond the schema:
+One JSON file with `"format": "clue-graph/5"` and maps keyed by ID. State
+facts with every name, time, place and object. Unknown fields and retired
+formats are rejected by name (`scripts/migrate-clue-graph-5.mjs`).
 
 - A spot with `revealed_by` is hidden until it holds.
 - `personality` and `wants` (`want`, `fear`) direct the narrator.
 - `nonverbal: true` uses actions and short concept labels. Author reveals as tells.
-- `account`, required: their day in time order, each entry one of their
-  clues, worded only by its `fact`, or `text`; `until` if it lasts. Every true statement once,
-  tells optionally, lies never. Anything hidden is a clue; an entry is secret
-  while it, or a tell's statement, is gated and not out.
+- `account` records their day in order, with `until` for lasting entries.
+  Include every true statement once and optionally tells. Each entry
+  overlapping `truth.window` names one of their clues. Use plain `text` for
+  routine outside it. A gated entry or a tell tied to gated statements stays
+  secret until its clues come out. Lies live separately as false statements.
 - `common_knowledge`, per case: who people are, how the day runs.
 - Optional artwork: `visual_direction`, `cover` and image IDs
   ([generation flows](blueprint-generation-flows.md)).
@@ -77,8 +76,9 @@ Story checks, authored cases:
 - over four clues in five free: only a gate, a hidden spot or a held
   statement holds one back;
 - a character with more first words than a greeting carries;
-- an account out of order, missing a true statement, outside the window, or
-  secret all through it with nothing asked;
+- an account out of order, missing a true statement, or failing to cover
+  the window with clue entries only. A wholly secret window requires a
+  covering lie reached `asked` or `first_meeting`;
 - a case outside its size;
 - the [principles'](../packages/shared/prompts/principles.md) checks
   (`clue-graph-challenge.ts`): a required field missing; a culprit route

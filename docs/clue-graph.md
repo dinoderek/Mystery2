@@ -76,9 +76,9 @@ Story checks, authored cases:
 - over four clues in five free: only a gate, a hidden spot or a held
   statement holds one back;
 - a character with more first words than a greeting carries;
-- an account out of order, missing a true statement, or failing to cover
-  the window with clue entries only. A wholly secret window requires a
-  covering lie reached `asked`;
+- an account out of order, missing a true statement, or lacking a clue
+  overlapping the window. Overlapping `text` fails. A wholly secret window
+  requires a covering lie reached `asked`;
 - a case outside its size;
 - the [principles'](../packages/shared/prompts/principles.md) checks
   (`clue-graph-challenge.ts`): a required field missing; a culprit route

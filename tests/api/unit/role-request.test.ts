@@ -182,7 +182,8 @@ describe("every assembled prompt carries the request's reading age", () => {
   // A case sets no voice of its own: every role uses the standard style alone.
   it.each(NARRATING)("%s narrates in the standard style", async (role) => {
     const prompt = await promptFor(role);
-    expect(prompt).toContain("## Narration style");
+    // Talk states its own style, after who the character is.
+    expect(prompt).toContain(role === "graph_talk" ? "## On the page" : "## Narration style");
     expect(prompt).not.toContain("This mystery's own voice");
   });
 

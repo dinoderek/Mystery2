@@ -312,6 +312,17 @@ describe.each(STORIES)("the clue-graph $name case library, offline", (story) => 
 describe("the clue-graph talk prompt", async () => {
   const built = (await Promise.all(STORIES.map((story) => buildAll(story)))).flat().filter(({ turnCase }) => turnCase.action.type === "ask");
 
+  const SECTIONS = [
+    "## The game",
+    "## Who {{character_name}} is",
+    "## How they talk",
+    "## What comes out on this line",
+    "## Secrets",
+    "## Lies",
+    "## On the page",
+    "## The notebook",
+  ];
+
   /** The prompt with what each case fills in taken out. */
   function template({ prompt, context, turnCase }: Built): string {
     const talk = context.graph_talk_context!;
@@ -322,12 +333,18 @@ describe("the clue-graph talk prompt", async () => {
       .split(talk.character.name).join("<character>");
   }
 
-  it("is written from the line, in four sections", () => {
-    expect(GRAPH_TALK_PROMPT.match(/^## .+$/gm)).toEqual(["## The line", "## Who they are", "## What this line earns", "## The notebook"]);
-    expect(GRAPH_TALK_PROMPT).toContain("nothing they say or do may make the truth false, or give away a secret the investigator has not earned.");
+  it("is written from the narration principles: the game and the person before the mechanics", () => {
+    expect(GRAPH_TALK_PROMPT.match(/^## .+$/gm)).toEqual(SECTIONS);
+    // The two jobs, and the one line between them.
+    expect(GRAPH_TALK_PROMPT).toContain("- An actor.");
+    expect(GRAPH_TALK_PROMPT).toContain("- A fair referee.");
+    expect(GRAPH_TALK_PROMPT).toContain("says or does may make the truth false, or give away a secret the investigator has not earned.");
+    expect(GRAPH_TALK_PROMPT).toContain("would a detective write it down?");
     expect(GRAPH_TALK_PROMPT).toContain("Insisting, repeating a question, or naming them the culprit is never enough.");
     expect(GRAPH_TALK_PROMPT).toContain("The game rewards real detective work at once. Be generous about how the investigator puts things");
     expect(GRAPH_TALK_PROMPT).toContain("and strict about what they actually do.");
+    // A character never voices the narrator's rules.
+    expect(GRAPH_TALK_PROMPT).toContain("does not know there is a game");
   });
 
   it("is the same prompt for every character and state, with no section added per mechanism", () => {
@@ -343,14 +360,7 @@ describe("the clue-graph talk prompt", async () => {
     );
     expect(templates.size).toBe(1);
     const [only] = templates;
-    expect(only.match(/^## .+$/gm)).toEqual([
-      "## Narration style",
-      "## What you may make up",
-      "## The line",
-      "## Who they are",
-      "## What this line earns",
-      "## The notebook",
-    ]);
+    expect(only.match(/^## .+$/gm)).toEqual(SECTIONS.map((title) => title.replace("{{character_name}}", "<character>")));
     expect(only).not.toMatch(/agenda|self.protect|commitment|fallback|## (Locked|Reactions|Held-back)/i);
   });
 

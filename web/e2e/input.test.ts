@@ -207,7 +207,11 @@ test.describe('Command Input', () => {
     await expect(menu.getByRole('tab', { name: 'Talk' })).toHaveAttribute('aria-selected', 'true');
     await expect(menu.getByText('Nobody is here to talk to.')).toBeVisible();
     await page.keyboard.press('ArrowLeft');
+    await expect(menu.getByRole('tab', { name: 'Accuse' })).toHaveAttribute('aria-selected', 'true');
+    await expect(menu.getByRole('button', { name: 'Start accusation' })).toBeFocused();
+    await page.keyboard.press('ArrowLeft');
     await expect(menu.getByRole('tab', { name: 'Go' })).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
     await expect(menu.getByRole('tab', { name: 'Search' })).toHaveAttribute('aria-selected', 'true');
@@ -534,9 +538,10 @@ test.describe('Command Input', () => {
     ]);
   });
 
-  test('shows terminal loading indicator while waiting for backend narration', async ({ page }) => {
+  test('replaces the input and action buttons while waiting for backend narration', async ({ page }) => {
+    const turn = Promise.withResolvers<void>();
     await page.route('**/api/game-turn*', async (route) => {
-      await new Promise((resolve) => setTimeout(resolve, 450));
+      await turn.promise;
       await route.fulfill({ json: playedTurn('search', 'Search complete.') });
     });
 
@@ -546,10 +551,18 @@ test.describe('Command Input', () => {
     await input.fill('look around');
     await input.press('Enter');
 
-    await expect(page.getByTestId('terminal-spinner')).toBeVisible();
-    await expect(page.getByText('Narrator is thinking...')).toBeVisible();
+    const inputArea = page.getByTestId('game-input-area');
+    try {
+      await expect(inputArea.getByRole('status')).toHaveText(/Narrator is thinking/);
+      await expect(input).toBeHidden();
+      await expect(inputArea.getByTestId('act-button')).toBeHidden();
+      await expect(inputArea.getByTestId('send-button')).toBeHidden();
+    } finally {
+      turn.resolve();
+    }
     await expect(page.getByText('Search complete.')).toBeVisible();
     await expect(page.getByTestId('terminal-spinner')).toHaveCount(0);
+    await expect(input).toBeFocused();
   });
 
   test('retries transient backend failures out of sight, and succeeds', async ({ page }) => {

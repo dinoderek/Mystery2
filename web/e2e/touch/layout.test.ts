@@ -100,6 +100,25 @@ test('every screen fits the viewport, in portrait and landscape', async ({ page 
     await expect(input).toBeVisible();
     await expectScreenFits(page, `session at ${at}`);
 
+    const status = page.getByTestId('status-line');
+    const send = page.getByTestId('send-button');
+    const act = page.getByTestId('act-button');
+    const inputBox = (await input.boundingBox())!;
+    const statusBox = (await status.boundingBox())!;
+    for (const button of [act, send]) {
+      const box = (await button.boundingBox())!;
+      expect(box.y).toBeCloseTo(statusBox.y, 0);
+      expect(box.y + box.height).toBeLessThanOrEqual(inputBox.y);
+    }
+    await status.tap();
+    const details = page.locator('#session-status-details');
+    await expect(details).toBeInViewport();
+    const detailsBox = (await details.boundingBox())!;
+    expect(detailsBox.y + detailsBox.height).toBeLessThan(statusBox.y);
+    expect(await input.boundingBox()).toEqual(inputBox);
+    await status.tap();
+    await expect(details).toBeHidden();
+
     // The notebook, on each of its sections.
     await page.getByRole('button', { name: /CLUES:/ }).tap();
     const notebook = page.getByRole('dialog', { name: 'CASE NOTEBOOK' });

@@ -101,17 +101,19 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   await expect(talk.getByRole('button', { name: 'Alice' })).toHaveCount(0);
   await talk.getByRole('button', { name: 'Bob' }).tap();
   await expect(input).toHaveAttribute('placeholder', '> Talk mode...');
-  await input.fill('bye');
-  await page.getByTestId('send-button').tap();
+  await page.getByRole('button', { name: '[ END TALK ]' }).tap();
   await expect(input).toHaveAttribute('placeholder', '> Explore mode...');
 
-  // The status is one line until tapped, then wraps to show all of it.
+  // Full status opens above the controls and closes when the player taps away.
   const status = page.getByTestId('status-line');
-  expect((await status.boundingBox())?.height).toBeLessThanOrEqual(48);
+  const details = page.locator('#session-status-details');
   await status.tap();
   await expect(status).toHaveAttribute('aria-expanded', 'true');
-  await status.tap();
+  await expect(details).toBeVisible();
+  await expect(details).toHaveText(/Living Room · Bob · ACTIONS: \d+ · ACCUSATIONS: 3/);
+  await input.tap();
   await expect(status).toHaveAttribute('aria-expanded', 'false');
+  await expect(details).toBeHidden();
 
   // The notebook, from the status bar, with no key hints and a tappable close.
   await page.getByRole('button', { name: /CLUES:/ }).tap();
@@ -132,9 +134,19 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
   await page.getByRole('button', { name: '[ CLOSE ]' }).tap();
   await expect(help).toBeHidden();
 
-  // Accuse, citing the jar.
-  await input.fill('accuse');
-  await page.getByTestId('send-button').tap();
+  // Back out of a new accusation, then start one from the action menu again.
+  const startAccusation = async () => {
+    await page.getByTestId('act-button').tap();
+    await move.getByRole('tab', { name: 'Accuse' }).tap();
+    await move.getByRole('button', { name: 'Start accusation' }).tap();
+    await expect(input).toHaveAttribute('placeholder', '> Accuse mode...');
+  };
+  await startAccusation();
+  await page.getByRole('button', { name: '[ BACK ]' }).tap();
+  await expect(input).toHaveAttribute('placeholder', '> Explore mode...');
+  await expect(status).toContainText('ACCUSATIONS: 3');
+
+  await startAccusation();
   await expect(narration.getByText(/Who did it, and how do you know\?/)).toBeVisible();
   await input.fill('Alice did it: the cookie jar is empty, and the score sheet shows Bob was playing the board game.');
   await form.evaluate((element: HTMLFormElement) => element.requestSubmit());
@@ -177,6 +189,8 @@ test('a player plays a whole case to its end by touch and text entry only', asyn
     { type: 'talk', character_id: 'char-bob' },
     'bye',
     'help',
+    'accuse',
+    'back',
     'accuse',
     'Alice did it: the cookie jar is empty, and the score sheet shows Bob was playing the board game.',
     'Nobody else could have.',

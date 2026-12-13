@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 13 Dec | [Testimony gets a clue](#testimony-gets-a-clue) | blueprints, evals |
 | 13 Dec | [A talk prompt written from the principles](#a-talk-prompt-written-from-the-principles) | narrator, evals |
 | 12-13 Dec | [Characters account for the window](#characters-account-for-the-window) | blueprints, judges, narrator, evals |
 | 12 Dec | [The Case of the Missing Rum Baba](#the-case-of-the-missing-rum-baba) | blueprints, narrator, judges |
@@ -68,6 +69,19 @@ Nothing merged between 29 October and 9 November.
 
 ## 12-13 Dec
 
+### Testimony gets a clue
+
+*blueprints, evals*
+
+- **Problem** Sedge's plain account could stretch over the time she was
+  hiding. The old check also accepted any asked statement for a secret window.
+- **Detected** The playtest exposed the gap. Validator fixtures reproduced
+  it with a plain alibi and a secret account with only a true asked statement.
+- **Solution** Every account entry touching the window names a clue. A wholly
+  secret window requires a lie available when asked.
+- **Result** The generator receives both checks before drafting and at
+  self-check. Cases begin using them when they gain a window.
+
 ### A talk prompt written from the principles
 
 *narrator, evals*
@@ -115,7 +129,7 @@ Nothing merged between 29 October and 9 November.
 - **Result** A live playtest solved the case without Luigino’s confession.
   The picker includes the case and two illustrated rooms.
 
-[Issue #504](https://github.com/dinoderek/Mystery2/issues/504) · [Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #512](https://github.com/dinoderek/Mystery2/pull/512) · [PR #503](https://github.com/dinoderek/Mystery2/pull/503)
+[Issue #504](https://github.com/dinoderek/Mystery2/issues/504) · [Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #515](https://github.com/dinoderek/Mystery2/pull/515) · [PR #512](https://github.com/dinoderek/Mystery2/pull/512) · [PR #503](https://github.com/dinoderek/Mystery2/pull/503)
 
 ## 6-8 Dec
 

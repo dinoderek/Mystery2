@@ -35,6 +35,8 @@ const OWNERS: Record<number, string> = {
   13: "cg_soundness",
   14: "code",
   15: "cg_character_knowledge",
+  16: "code",
+  17: "code",
 };
 
 const CASE_JUDGES = judgesFor("blueprint").map((entry) => entry.id);
@@ -43,7 +45,7 @@ const CASE_JUDGES = judgesFor("blueprint").map((entry) => entry.id);
 const flat = (text: string) => text.replace(/\s+/g, " ");
 
 describe("the story principles", () => {
-  it("number fifteen questions, each once, each with the owner agreed", () => {
+  it("number seventeen questions, each once, each with the owner agreed", () => {
     const questions = allQuestions();
     expect(questions.map((question) => question.number)).toEqual(Object.keys(OWNERS).map(Number));
     expect(Object.fromEntries(questions.map((question) => [question.number, question.owner]))).toEqual(OWNERS);
@@ -80,6 +82,16 @@ describe("the generator prompt", () => {
     const prompt = flat(systemPrompt);
     for (const principle of principles()) expect(prompt, principle.id).toContain(flat(principle.text));
     for (const question of allQuestions()) expect(prompt, `question ${question.number}`).toContain(flat(questionLine(question)));
+  });
+
+  it("teaches testimony parity and the covering lie in the method and self-check", async () => {
+    const { systemPrompt } = await buildClueGraphGenerationChatInput({ brief: "A missing cake at a village fete.", size: "small", difficulty: "easy" });
+    const prompt = flat(systemPrompt);
+    expect(prompt).toContain("Anything a character says that bears on the mystery is a clue, true or false alike.");
+    expect(prompt).toContain("Plain `text` is only for routine and texture outside the window.");
+    expect(prompt).toContain("give them a false statement covering the window, reached `asked`.");
+    expect(prompt).toContain("16. Does every account entry overlapping the window name one of the character's clues?");
+    expect(prompt).toContain("17. Does each wholly secret window have a covering lie reached `asked`?");
   });
 });
 

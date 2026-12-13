@@ -274,7 +274,8 @@ export function requiredGateUses(graph: ClueGraphCase, play: ClueGraphPlay, id: 
  * Why the engine refuses a secret the narrator says a line opened, citing
  * `cited`, or null when it accepts it: the secret must be one this character
  * still holds, every cited clue held, and a physical secret, or one that
- * brings a physical secret out with its chain, needs at least one cited.
+ * brings a physical secret out with its chain, needs at least one cited
+ * besides the character's own lies.
  * Every required use in the chain must hold on the cited clues. Nothing
  * cited on a nonphysical secret is a judged line or a bluff.
  */
@@ -292,6 +293,12 @@ export function openRefusal(
   const used = new Set(cited);
   if (!requiredGateUses(graph, play, id).every((use) => conditionMet(graph, use, (clue) => used.has(clue))))
     return "does not cite the evidence required by the gate";
+  // Their own lie is no evidence against them: a physical secret needs a clue besides it.
+  const ownLie = (clue: string) => {
+    const found = graph.clues[clue];
+    return found.kind === "statement" && found.source.character === character && found.truth === false;
+  };
+  if (needsEvidence(graph, play, id) && cited.every(ownLie)) return "a physical secret opened on the character's own lie alone";
   return null;
 }
 

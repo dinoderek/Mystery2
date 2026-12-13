@@ -20,9 +20,8 @@ exact `use` evidence and omit `line`. A gated statement can take back lies.
 
 ## The bar
 
-Every prompt judging clue logic states it verbatim
-(`packages/shared/src/clue-graph-bar.ts`; the judges' preamble and generator
-prompt as a fragment):
+Clue-logic prompts state it verbatim
+(`packages/shared/src/clue-graph-bar.ts`):
 
 > Would a reasonable person, holding what the player holds, accept that these
 > clues show this? It fails only when it is incoherent (it contradicts the
@@ -42,7 +41,7 @@ name, time, place and object. Beyond the schema:
 - `personality` and `wants` (`want`, `fear`) direct the narrator.
 - `nonverbal: true` uses actions and short concept labels. Author reveals as tells.
 - `account`, required: their day in time order, each entry one of their
-  clues, worded only by its `fact`, or `text`. Every true statement once,
+  clues, worded only by its `fact`, or `text`; `until` if it lasts. Every true statement once,
   tells optionally, lies never. Anything hidden is a clue; an entry is secret
   while it, or a tell's statement, is gated and not out.
 - `common_knowledge`, per case: who people are, how the day runs.
@@ -68,7 +67,7 @@ the cover names what the case holds;
 - a spot or plain search with two clues; an `after` cycle; a conclusion
   gating its own clue, or the culprit's conclusion outside a rule.
 
-Story checks (authored cases):
+Story checks, authored cases:
 
 - a gate the character's own clues open, lines aside;
 - a suspect cleared only on retracted statements;
@@ -78,7 +77,8 @@ Story checks (authored cases):
 - over four clues in five free: only a gate, a hidden spot or a held
   statement holds one back;
 - a character with more first words than a greeting carries;
-- an account out of order, or missing a true statement;
+- an account out of order, missing a true statement, outside the window, or
+  secret all through it with nothing asked;
 - a case outside its size;
 - the [principles'](../packages/shared/prompts/principles.md) checks
   (`clue-graph-challenge.ts`): a required field missing; a culprit route
@@ -94,8 +94,8 @@ A statement taken back counts as held. Routes use the game's costs
 
 `metadata.size` holds a case to these counts
 (`packages/shared/src/clue-graph-sizes.ts`), a brief's overrides to
-`size_overrides`. No size, no checks. The first row is exact, clues a range,
-the rest floors.
+`size_overrides`; no size, no checks. Row one is exact, clues a range, the
+rest floors.
 
 | | Small | Medium | Large |
 |---|---|---|---|
@@ -119,8 +119,8 @@ earned by a caught lie is medium.
 ## In play
 
 Starting saves `game_sessions.clue_graph_snapshot`, played without story
-checks; another format fails as retired. Each turn that
-counts saves its event in `payload.clue_graph`; all else derives from it.
+checks; another format fails as retired. Each turn that counts saves its event in `payload.clue_graph`; all
+else derives from it.
 
 - **Talk** (`graph_talk`) plays a character from `talkState`, reporting what
   it `answered` and `opened`
@@ -148,8 +148,8 @@ sixth line does not rule, or `proven` lacks the culprit or a standing clue.
 Talk plays a character freely behind one line: nothing said makes the truth
 false, gives away an unearned secret, contradicts the case or earlier
 narration, or invents what a detective would note. A secret comes out only as
-its clue, told whole. Only a character with something to hide (a secret not
-out, or a lie standing) tells a new lie, reported with its reason
+its clue, told whole. Only a character with something to hide (a secret or
+standing lie) lies anew, where nothing authored answers, reported with its reason
 ([kept](ai-runtime.md#narration-style)), never a clue. Asked what their own
 record shows, a character offers it. Other scenes add only scenery and manner;
 invented detail is lore. Cases:

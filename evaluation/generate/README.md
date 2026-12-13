@@ -75,6 +75,9 @@ mode. Use `--repair-strategy generalist` to opt out. Single-agent generation
 uses generalist repair. `--repair 0` skips repair and `--judge` selects the
 six blueprint judges.
 
+`--from <case.json>` starts from a given case, such as a known-bad one,
+instead of generating: round 0 checks it, then generalist repair runs.
+
 Targeted repair freezes the truth and promotes only improvements without a
 new major finding, lost pass or editor regression. `result.json` points to
 the selected case and `selected.json` records the attempt decisions.

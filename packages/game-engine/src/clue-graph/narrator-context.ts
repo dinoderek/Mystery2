@@ -17,6 +17,7 @@ import type { TalkLie, ToldLore } from "./lore.ts";
  */
 export interface AccountLine {
   at: string;
+  until?: string;
   clue?: string;
   text: string;
   secret?: true;
@@ -74,10 +75,11 @@ function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: strin
     clue === undefined || requiredGateUses(graph, play, clue).every((use) => conditionMet(graph, use, held)),
   );
   return account.map((entry) => {
-    if (entry.clue === undefined) return { at: entry.at, text: entry.text! };
+    const when = { at: entry.at, ...(entry.until === undefined ? {} : { until: entry.until }) };
+    if (entry.clue === undefined) return { ...when, text: entry.text! };
     const secret = hidden(entry.clue);
     return {
-      at: entry.at,
+      ...when,
       clue: entry.clue,
       text: lineOf(graph, play, entry.clue),
       ...(secret ? { secret: true as const } : {}),

@@ -18,7 +18,7 @@ import {
   questionLine,
 } from "../../../packages/shared/src/story-principles.ts";
 
-/** The agreed owners: questions 1 to 3 free surfaces, 4 and 6 truth, 7 to 9 knowledge, 10 grounding (advisory), 12 and 13 soundness, the rest code. */
+/** The agreed owners: questions 1 to 3 free surfaces, 4 and 6 truth, 7 to 9 and 15 knowledge, 10 grounding (advisory), 12 and 13 soundness, the rest code. */
 const OWNERS: Record<number, string> = {
   1: "cg_free_surface",
   2: "cg_free_surface",
@@ -34,6 +34,7 @@ const OWNERS: Record<number, string> = {
   12: "cg_soundness",
   13: "cg_soundness",
   14: "code",
+  15: "cg_character_knowledge",
 };
 
 const CASE_JUDGES = judgesFor("blueprint").map((entry) => entry.id);
@@ -42,7 +43,7 @@ const CASE_JUDGES = judgesFor("blueprint").map((entry) => entry.id);
 const flat = (text: string) => text.replace(/\s+/g, " ");
 
 describe("the story principles", () => {
-  it("number fourteen questions, each once, each with the owner agreed", () => {
+  it("number fifteen questions, each once, each with the owner agreed", () => {
     const questions = allQuestions();
     expect(questions.map((question) => question.number)).toEqual(Object.keys(OWNERS).map(Number));
     expect(Object.fromEntries(questions.map((question) => [question.number, question.owner]))).toEqual(OWNERS);

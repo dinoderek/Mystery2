@@ -241,8 +241,8 @@ export const RoundSchema = z
     round: z.number().int().min(0),
     /** The blueprint this round judged, relative to the folder `result.json` is in. */
     path: z.string().min(1),
-    /** The model call that made this round's blueprint. */
-    call: ModelCallSchema,
+    /** The model call that made this round's blueprint; absent for a round 0 given with `generate --from`. */
+    call: ModelCallSchema.optional(),
     /** All authoring calls in a cooperating round; absent for the original single-call format. */
     calls: z.array(ModelCallSchema).min(1).optional(),
     verdicts: z.array(VerdictSchema),
@@ -317,7 +317,7 @@ function checkRounds(result: Result, ctx: z.RefinementCtx): void {
 /** Targeted attempts without a judged case can occur between recorded rounds. */
 export function unjudgedRepairCalls(result: Result): ModelCall[] {
   const production = result.production?.calls ?? [];
-  const recorded = (result.rounds ?? []).flatMap((round) => round.calls ?? [round.call]);
+  const recorded = (result.rounds ?? []).flatMap((round) => round.calls ?? (round.call ? [round.call] : []));
   if (result.run?.attributes?.options.repair_strategy !== "targeted-multi-agent")
     return production.slice(recorded.length);
   const remaining = new Map<string, number>();

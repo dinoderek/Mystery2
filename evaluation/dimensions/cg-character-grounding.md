@@ -8,8 +8,7 @@ tier: 1
 
 ## What this dimension asks
 
-Does each character fit who they are and what they did? Your principle and
-question:
+Does each character fit who they are and what they did?
 
 {{principles: cg_character_grounding}}
 
@@ -32,9 +31,8 @@ Read each character's `role`, `location`, `personality`, `wants`, `views`,
 6. **Distinct** (question 10, advisory). Each sounds unlike the others, with
    a want and views of their own.
 
-Not a fault: a fact left out. Whether a statement or account entry agrees
-with the timeline is truth agreement's; what the account lets them tell is
-character knowledge's.
+Not a fault: a fact left out. Timeline agreement is truth agreement's; what
+the account lets them tell is character knowledge's.
 
 ## Findings
 

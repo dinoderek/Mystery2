@@ -70,6 +70,7 @@ const HELP = formatHelp({
     ["--judge", "judge each case straight after, as judge blueprint does"],
     ["--repair <n>", `up to n rounds in which the generator fixes the faults its failing checks and judges report, and every check and judge runs again (default: ${CLUE_GRAPH_REPAIR.default}, at most ${CLUE_GRAPH_REPAIR.max})`],
     ["--repair-strategy <name>", "generalist or targeted-multi-agent (default for a multi-agent generation outside --compare)"],
+    ["--from <case.json>", "start from this case instead of generating one: it is checked as round 0, then repaired (generalist; one brief)"],
     ["--install", "copy each selected case into blueprints/clue-graph/<metadata.id>.json if it passed every check and judge it ran"],
     ["--parallelism <n>", "how many cases to generate at once (default: 1)"],
     ["--quiet", "no live progress digest"],
@@ -164,6 +165,8 @@ interface RunSettings {
   run: RunFolder;
   quiet: boolean;
   write: (line: string) => void;
+  /** A case to start from instead of generating one. */
+  from?: unknown;
 }
 
 /**
@@ -174,6 +177,10 @@ async function produce(
   job: Job, subject: BlueprintSubject, settings: RunSettings,
 ): Promise<{ blueprint: unknown; artifacts?: Record<string, unknown> }> {
   const { timer, folder } = subject;
+  if (settings.from !== undefined) {
+    subject.production = [];
+    return { blueprint: settings.from };
+  }
   if (job.strategy !== "single-agent") {
     subject.production = [];
     const made = await timer.stage("generate_multi_agent", () => runMultiAgentGeneration({
@@ -350,6 +357,7 @@ export const generateCommand: EvalCommand = {
         compare: { type: "boolean" },
         judge: { type: "boolean" },
         repair: { type: "string" },
+        from: { type: "string" },
         "repair-strategy": { type: "string" },
         install: { type: "boolean" },
         parallelism: { type: "string" },
@@ -365,6 +373,9 @@ export const generateCommand: EvalCommand = {
     const chosenRepair = repairStrategy(values["repair-strategy"], strategies);
     const compare = values.compare === true;
     const briefs = await readBriefs(positionals, await readHiddenTruth(values.truth), compare);
+    const from = typeof values.from === "string" ? await readJsonFile(path.resolve(values.from), "case") : undefined;
+    if (from !== undefined && (briefs.length !== 1 || models.length > 1 || compare || strategies.length !== 1 || strategies[0] !== "single-agent"))
+      throw new UsageError("--from repairs one case: give one brief and one model, without --compare or a multi-agent --strategy");
 
     const config = loadConfig({ root: context.root, configPath: common.configPath, modelOverrides: common.modelOverrides });
     const binding = resolveBinding(config, GENERATOR_BINDING, { root: context.root });
@@ -383,7 +394,8 @@ export const generateCommand: EvalCommand = {
         // `--install` acts after the run, on what it made; `--judge` shows in the judges.
         options: { repair, ...(compare ? { strategy: "comparison" } : strategies[0] !== "single-agent"
           ? { strategy: strategies[0], repair_strategy: chosenRepair } : {}) },
-        inputs: briefs.map(({ slug, brief }) => ({ id: slug, hash: contentHash(brief) })),
+        inputs: [...briefs.map(({ slug, brief }) => ({ id: slug, hash: contentHash(brief) })),
+          ...(from === undefined ? [] : [{ id: "from", hash: contentHash(from) }])],
         judges: selectedJudgeIds(judge ? "all" : "none"),
         models: { generator: jobs.map((job) => bindingLabel(job.binding)), judge: judge ? [bindingLabel(judge)] : [] },
         samples: null,
@@ -391,7 +403,7 @@ export const generateCommand: EvalCommand = {
       },
     });
     context.out(`[eval] run=${run.dir}`);
-    const settings = { run, quiet, write: context.out, binding: judge, repair, repairStrategy: chosenRepair };
+    const settings = { run, quiet, write: context.out, binding: judge, repair, repairStrategy: chosenRepair, from };
     const done = await mapPool(jobs, parallelism, (job) => runJob(job, settings));
     const index = await run.finish();
     const comparable = compare ? await compareAll(done, settings) : true;

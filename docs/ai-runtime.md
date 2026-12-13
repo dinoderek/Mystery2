@@ -30,8 +30,7 @@ logs once and returns the titles.
 
 ## Narration style
 
-`buildStyleGuidance` gives the narrator a warm, cozy voice in second person
-and present tense. Characters speak in first person with brief action beats.
+`buildStyleGuidance` sets a warm voice in second person, present tense. Characters speak in first person with brief action beats.
 Only the narrator speaks as the judge, at the ending and after it, which may
 quote a character. No role mentions a deadline; `graph_ending` states the action
 count. A scene may add harmless scenery and manner
@@ -39,12 +38,11 @@ within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators
 Talk receives the opening, `views` (opinions, never a fixed manner) and
 `about`. Invention in their own world is timeless only: never today, another
 person’s whereabouts, or an object or place a clue names. Scene routine is
-authored or refused. Talk and search return inventions as `lore` (facts about a place or
-person), saved in `payload.lore` for later turns
-(`clue-graph/lore.ts`). A character's new lie and reason go in `payload.lies`
-if narrated, handed back only to their later lines, never the browser, as
-untrue. The reading
-level always wins.
+authored or refused, never voicing a rule. Talk and search
+return inventions as `lore` (facts about a place or person), saved in
+`payload.lore` for later turns (`clue-graph/lore.ts`). A character's new lie
+and reason go in `payload.lies` if narrated, handed back only to their later
+lines as untrue, never to the browser. The reading level always wins.
 
 **Content outranks length.** Each role's length guidance first names what its
 turn must say in full (`MUST_SAY` in `ai-prompts.ts`); the word budget

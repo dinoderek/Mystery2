@@ -8,8 +8,8 @@ tier: 1
 
 ## What this dimension asks
 
-Could what really happened (`truth.timeline` and `truth.motive`) happen, and
-do the facts the player hears agree with it? Your principle and questions:
+Could what really happened (`truth`) happen, and do the facts the player
+hears agree with it? Your principle and questions:
 
 {{principles: cg_truth_agreement}}
 
@@ -25,23 +25,23 @@ And check:
    gone; it need not prove what happened. Read each as the player does,
    with only what they must hold by then, without the timeline or the
    retraction itself. A conclusion in a branch stands for its text.
-4. Every `text` entry of a character's `account`, at its `at`, agrees with
-   the timeline and every clue fact on who, what, where and when.
+4. Every `text` entry of a character's `account`, from its `at` to any
+   `until`, agrees with the timeline and every clue fact on who, what, where
+   and when.
 
 ## How to judge
 
-Read the timeline first: who was where when, what happened to each object,
-and whether it could; then the clues, accounts and retraction gates.
+Read the timeline first: who was where when, and what happened to each
+object.
 
 Not a fault:
 
 - A fact the timeline does not mention, when it contradicts nothing: an
   opinion, a habit, scenery.
-- A rounded time ("about a quarter past twelve" for 12:12), or a witness
-  telling only the part they saw.
+- A rounded time, or a witness telling only the part they saw.
 - A true statement of a belief held ("he thought it was the fox").
 - A lie mixed with true detail.
-- Anything other judges own: conclusions, knowledge, manner and look.
+- What other judges own.
 
 ## Findings
 

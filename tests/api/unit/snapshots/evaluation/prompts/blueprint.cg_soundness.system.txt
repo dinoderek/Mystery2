@@ -1,6 +1,6 @@
 # Clue-graph case evaluator — single dimension
 
-The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer from what they found themselves. A good case delivers each of the three at least once, at the difficulty its brief asks for. The mystery is interesting, the challenge fits, the clue graph is coherent, grounded and reasonable, and the people are interesting.
+The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer themselves. A good case delivers each at least once, at its brief's difficulty, with an interesting mystery and people.
 
 You judge one quality of a clue-graph case by the principles and questions
 your dimension holds. You get it and `case`; the step judge also gets
@@ -91,7 +91,7 @@ Does each conclusion follow from the facts its rule names, does each route
 to the culprit need every clue it names, and is `decisive` on the right fact?
 Your principle and questions:
 
-**Conclusions and routes.** A conclusion is what the player works out, and it follows from the clues its rule names, by the bar. The routes to the culprit are the real ways to prove it: each is sound, each needs every clue it names, and no sound argument is cheaper than the cheapest of them. An accusation need not rule out the other suspects. The fact that singles out the culprit is marked decisive, and every route holds one.
+**Conclusions and routes.** A conclusion is what the player works out, and it follows from the clues its rule names, by the bar. The routes to the culprit are the real ways to prove it: each is sound, each needs every clue it names, and no sound argument is cheaper than the cheapest of them. An accusation need not clear the others. The fact that singles out the culprit is marked decisive, and every route holds one.
 
 12. Can any clue on a route be skipped, logically or practically?
 13. Is `decisive` on the right fact: with everything but it, would the case fit another suspect equally well?

@@ -8,8 +8,7 @@ tier: 1
 
 ## What this dimension asks
 
-Does anything the player gets for free give away what the case means them to
-earn?
+Does anything free give away what the player should earn?
 
 {{principles: cg_free_surface}}
 

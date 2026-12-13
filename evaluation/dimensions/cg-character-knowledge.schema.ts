@@ -15,7 +15,7 @@ export const schema = z
       z
         .object({
           severity: z.enum(["major", "minor"]),
-          kind: z.enum(["thin", "out_of_place", "reading_missing", "silent", "untrue", "ignorance_conflict", "gap", "weak_ignorance"]),
+          kind: z.enum(["window", "snug_schedule", "exact_time", "unasked_alibi", "thin", "out_of_place", "reading_missing", "silent", "untrue", "ignorance_conflict", "gap", "weak_ignorance"]),
           ids: z.array(z.string()).min(1),
           explanation: z.string().min(1),
         })

@@ -1,6 +1,6 @@
 # Clue-graph case evaluator — single dimension
 
-The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer from what they found themselves. A good case delivers each of the three at least once, at the difficulty its brief asks for. The mystery is interesting, the challenge fits, the clue graph is coherent, grounded and reasonable, and the people are interesting.
+The game is for a child to feel what a detective feels: noticing something odd, catching a person out, and working out the answer themselves. A good case delivers each at least once, at its brief's difficulty, with an interesting mystery and people.
 
 You judge one quality of a clue-graph case by the principles and questions
 your dimension holds. You get it and `case`; the step judge also gets
@@ -87,10 +87,9 @@ tier: 1
 
 ## What this dimension asks
 
-Does each character fit who they are and what they did? Your principle and
-question:
+Does each character fit who they are and what they did?
 
-**Characters.** Each person is someone, not a clue-holder. They want something today that is their own, and it colours how they talk. They sound unlike the others. They have a view of the people around them. They can talk about their own world beyond the clues, and whoever would know how something works can say so. They hold back only what they have a reason to hide. One test sorts what they tell freely: what happened today at a time is their account; an opinion of another person is one of their views; anything else is about them. Anything bearing on the answer is a clue, and belongs in none of them.
+**Characters.** Each person is someone, not a clue-holder. Their want today colours how they talk; they sound unlike the others and have views of those around them. They can talk about their world beyond the clues. Each accounts for the window in their own rough sense of time; neither their day nor the village's schedule lines up with the deed or the window; a minute is exact only with reason, such as a clock, even in a lie. An alibi says what they did, only when asked; whoever hides that time has a lie or a promise answering "where were you?". What they tell freely sorts by one test: today at a time is their account, an opinion of someone a view, anything else about them. Anything bearing on the answer is a clue, in none of them.
 
 10. Is each character distinct, with a want and views of their own? (advisory: it never fails a case)
 
@@ -113,9 +112,8 @@ Read each character's `role`, `location`, `personality`, `wants`, `views`,
 6. **Distinct** (question 10, advisory). Each sounds unlike the others, with
    a want and views of their own.
 
-Not a fault: a fact left out. Whether a statement or account entry agrees
-with the timeline is truth agreement's; what the account lets them tell is
-character knowledge's.
+Not a fault: a fact left out. Timeline agreement is truth agreement's; what
+the account lets them tell is character knowledge's.
 
 ## Findings
 

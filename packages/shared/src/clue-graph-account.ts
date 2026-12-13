@@ -5,7 +5,8 @@ import { ACCOUNT_TIME, type ClueGraphAccountEntry, type ClueGraphCase } from "./
  * The checks on a character's `account` (`docs/clue-graph.md`, "The case
  * file"): each entry references one of the character's own statements or
  * tells, never a false statement, never twice; every true statement of theirs
- * is in it; and it runs in time order.
+ * is in it; it runs in time order; and, when the case names its window, an
+ * entry falls in it or lasts into it.
  */
 
 type Report = (path: (string | number)[], message: string) => void;
@@ -33,7 +34,53 @@ function minutes(account: ClueGraphAccountEntry[], report: (index: number, messa
   });
 }
 
-function checkAccount(graph: ClueGraphCase, character: string, account: ClueGraphAccountEntry[], report: Report) {
+const namesDay = (time: string) => ACCOUNT_TIME.exec(time)![1] !== undefined;
+
+/** Minutes as `minutes` counts them, on `day` unless the time names its own. */
+function minutesOn(time: string, day: number): number {
+  const [, weekday, hours, mins] = ACCOUNT_TIME.exec(time)!;
+  const on = weekday === undefined ? day : WEEKDAYS.indexOf(weekday);
+  return on * MINUTES_A_DAY + Number(hours) * 60 + Number(mins);
+}
+
+/**
+ * When a lasting time ends: on the start's day, or the next when it is
+ * earlier, unless it names a day of its own.
+ */
+function endOf(start: number, end: string): number {
+  const minutesThatDay = minutesOn(end, Math.floor(start / MINUTES_A_DAY));
+  return !namesDay(end) && minutesThatDay < start ? minutesThatDay + MINUTES_A_DAY : minutesThatDay;
+}
+
+/** The case's window, in minutes as `minutes` counts them. */
+interface Window {
+  from: number;
+  to: number;
+  label: string;
+  namesDay: boolean;
+}
+
+/** The window, or null when the case names none or, reported, it ends before it starts. */
+function windowOf(graph: ClueGraphCase, report: Report): Window | null {
+  const window = graph.truth.window;
+  if (window === undefined) return null;
+  const from = minutesOn(window.from, 0);
+  const to = endOf(from, window.to);
+  if (to < from) {
+    report(["truth", "window", "to"], `The window ends at "${window.to}", before it starts at "${window.from}"`);
+    return null;
+  }
+
+  return { from, to, label: `${window.from} to ${window.to}`, namesDay: namesDay(window.from) };
+}
+
+function checkAccount(
+  graph: ClueGraphCase,
+  character: string,
+  account: ClueGraphAccountEntry[],
+  window: Window | null,
+  report: Report,
+) {
   const at = ["characters", character, "account"];
   const placed = new Map<string, number>();
   account.forEach((entry, index) => {
@@ -52,15 +99,45 @@ function checkAccount(graph: ClueGraphCase, character: string, account: ClueGrap
     if (clue.kind === "statement" && clue.truth && clue.source.character === character && !placed.has(id))
       report(at, `The account leaves out true statement "${id}"`);
   const times = minutes(account, (index, message) => report([...at, index, "at"], message));
-  times?.forEach((time, index) => {
+  if (!times) return;
+  times.forEach((time, index) => {
     if (index > 0 && time < times[index - 1])
       report(
         [...at, index, "at"],
         `Entry at "${account[index].at}" runs out of time order: it comes before "${account[index - 1].at}" above it`,
       );
   });
+  const ends = account.map((entry, index) => (entry.until === undefined ? times[index] : endOf(times[index], entry.until)));
+  ends.forEach((end, index) => {
+    if (end < times[index])
+      report([...at, index, "until"], `Entry at "${account[index].at}" ends at "${account[index].until}", before it starts`);
+  });
+  if (!window) return;
+  if (window.namesDay !== namesDay(account[0].at)) {
+    report(
+      [...at, 0, "at"],
+      window.namesDay
+        ? "The window names a day, so the account names one on its first entry"
+        : "The account names a day, so the window names one too",
+    );
+    return;
+  }
+  const inWindow = account.filter((_, index) => times[index] <= window.to && ends[index] >= window.from);
+  if (inWindow.length === 0)
+    report(
+      at,
+      `The account has no entry in the window, ${window.label}: say where they were and what they did then, with "until" for an entry that lasts into it`,
+    );
+  else if (inWindow.every((entry) => entry.clue !== undefined && graph.clues[entry.clue]?.reached?.by === "gated"))
+    if (!Object.values(graph.clues).some((clue) => clue.kind === "statement" && clue.source.character === character && clue.reached.by === "asked"))
+      report(
+        at,
+        `Everything in the window, ${window.label}, is secret: give them a statement reached "asked" that answers where they were then, such as a lie or a promise they keep`,
+      );
 }
 
 export function checkAccounts(graph: ClueGraphCase, report: Report) {
-  for (const [id, character] of Object.entries(graph.characters)) checkAccount(graph, id, character.account, report);
+  const window = windowOf(graph, report);
+  for (const [id, character] of Object.entries(graph.characters))
+    checkAccount(graph, id, character.account, window, report);
 }

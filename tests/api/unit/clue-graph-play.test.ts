@@ -482,6 +482,14 @@ describe("secrets", () => {
     expect(step.rejected).toEqual(["clue_thorne_measured"]);
   });
 
+  it("refuses a physical secret opened on the character's own lie alone: it is no evidence against them", () => {
+    const graph = physicalThorne();
+    const armed = replay(graph, [{ type: "search" }, GARDEN, { type: "talk", character: "thorne" }]);
+    expect(armed.held).toContain("thorne_never_set_foot");
+    expect(openRefusal(graph, armed, "thorne", "clue_thorne_measured", ["thorne_never_set_foot"])).toMatch(/own lie alone/);
+    expect(openRefusal(graph, armed, "thorne", "clue_thorne_measured", ["thorne_never_set_foot", "clue_boot_prints"])).toBeNull();
+  });
+
   it("refuses a physical secret with no clue cited, even with its clue held", () => {
     const graph = physicalThorne();
     const armed = replay(graph, [{ type: "search" }, GARDEN, { type: "talk", character: "thorne" }]);

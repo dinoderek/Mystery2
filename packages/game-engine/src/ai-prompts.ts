@@ -157,7 +157,8 @@ const INVENTION = [
   KEPT,
 ].join("\n");
 // Talk and search keep what they make up as lore (`clue-graph/lore.ts`), so
-// they alone may add harmless things; a role that keeps nothing could not tell
+// they alone may add harmless things (talk states its own limits, in
+// `clue-graph/prompts.ts`, and takes no style block); a role that keeps nothing could not tell
 // an invented object the same way again.
 const INVENTION_KEPT_AS_LORE = [
   "",

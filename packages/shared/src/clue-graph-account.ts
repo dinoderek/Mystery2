@@ -1,4 +1,4 @@
-import { has } from "./clue-graph-reach.ts";
+import { conditionMet, has } from "./clue-graph-reach.ts";
 import { ACCOUNT_TIME, type ClueGraphAccountEntry, type ClueGraphCase } from "./clue-graph-schema.ts";
 
 /**
@@ -6,7 +6,8 @@ import { ACCOUNT_TIME, type ClueGraphAccountEntry, type ClueGraphCase } from "./
  * file"): each entry references one of the character's own statements or
  * tells, never a false statement, never twice; every true statement of theirs
  * is in it; it runs in time order; and, when the case names its window, an
- * entry falls in it or lasts into it.
+ * entry falls in it or lasts into it. Each overlapping entry names a clue.
+ * A wholly secret window needs a lie available when asked.
  */
 
 type Report = (path: (string | number)[], message: string) => void;
@@ -74,6 +75,49 @@ function windowOf(graph: ClueGraphCase, report: Report): Window | null {
   return { from, to, label: `${window.from} to ${window.to}`, namesDay: namesDay(window.from) };
 }
 
+/** A gated statement, or a tell that can only come out with a gated statement. */
+function isSecret(graph: ClueGraphCase, id: string): boolean {
+  if (!has(graph.clues, id)) return false;
+  const clue = graph.clues[id];
+  if (clue.reached?.by === "gated") return true;
+  if (clue.kind !== "tell" || clue.reached.by !== "seen" || clue.reached.with === undefined) return false;
+  return !conditionMet(graph, clue.reached.with, (other) => graph.clues[other]?.reached?.by !== "gated");
+}
+
+function checkWindowEntries(
+  graph: ClueGraphCase,
+  character: string,
+  window: Window,
+  entries: { entry: ClueGraphAccountEntry; index: number }[],
+  report: Report,
+) {
+  const at = ["characters", character, "account"];
+  if (entries.length === 0) {
+    report(
+      at,
+      `The account has no entry in the window, ${window.label}: say where they were and what they did then, with "until" for an entry that lasts into it`,
+    );
+    return;
+  }
+  for (const { entry, index } of entries)
+    if (entry.text !== undefined)
+      report([...at, index], `An entry overlapping the window, ${window.label}, must reference one of the character's clues`);
+
+  if (!entries.every(({ entry }) => entry.clue !== undefined && isSecret(graph, entry.clue))) return;
+  const hasLie = Object.values(graph.clues).some(
+    (clue) =>
+      clue.kind === "statement" &&
+      !clue.truth &&
+      clue.source.character === character &&
+      clue.reached.by === "asked",
+  );
+  if (!hasLie)
+    report(
+      at,
+      `Everything in the window, ${window.label}, is secret: give them a false statement covering the window, reached "asked"`,
+    );
+}
+
 function checkAccount(
   graph: ClueGraphCase,
   character: string,
@@ -122,18 +166,10 @@ function checkAccount(
     );
     return;
   }
-  const inWindow = account.filter((_, index) => times[index] <= window.to && ends[index] >= window.from);
-  if (inWindow.length === 0)
-    report(
-      at,
-      `The account has no entry in the window, ${window.label}: say where they were and what they did then, with "until" for an entry that lasts into it`,
-    );
-  else if (inWindow.every((entry) => entry.clue !== undefined && graph.clues[entry.clue]?.reached?.by === "gated"))
-    if (!Object.values(graph.clues).some((clue) => clue.kind === "statement" && clue.source.character === character && clue.reached.by === "asked"))
-      report(
-        at,
-        `Everything in the window, ${window.label}, is secret: give them a statement reached "asked" that answers where they were then, such as a lie or a promise they keep`,
-      );
+  const inWindow = account
+    .map((entry, index) => ({ entry, index }))
+    .filter(({ index }) => times[index] <= window.to && ends[index] >= window.from);
+  checkWindowEntries(graph, character, window, inWindow, report);
 }
 
 export function checkAccounts(graph: ClueGraphCase, report: Report) {

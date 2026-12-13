@@ -141,10 +141,28 @@ describe("an account", () => {
 });
 
 describe("the window", () => {
-  it("passes when every account has an entry in it", () => {
+  const missingCoveringLie =
+    'characters.char-alice.account: Everything in the window, 12:01 to 12:06, is secret: give them a false statement covering the window, reached "asked"';
+
+  it("passes when every account has a clue in it and plain text is outside it", () => {
     const graph = mock();
-    graph.truth.window = { from: "11:30", to: "12:30" };
+    graph.truth.window = { from: "11:30", to: "12:06" };
     expect(issues(graph)).toEqual([]);
+  });
+
+  it.each([
+    { index: 2, entry: { at: "12:06", text: "Bob keeps playing his board game." } },
+    { index: 0, entry: { at: "11:00", until: "11:30", text: "Bob plays his board game." } },
+  ])("rejects a plain alibi overlapping the window at entry $index", ({ index, entry }) => {
+    const graph = mock();
+    bob(graph).account.splice(index, 0, entry);
+    expect(issues(graph)).toEqual([]);
+
+    graph.truth.window = { from: "11:30", to: "12:06" };
+    expect(issues(graph)).toEqual([
+      `characters.char-bob.account.${index}: An entry overlapping the window, 11:30 to 12:06, must reference one of the character's clues`,
+    ]);
+    expect(() => validateClueGraph(graph, { story: false })).not.toThrow();
   });
 
   it("names each account with nothing in it", () => {
@@ -156,21 +174,56 @@ describe("the window", () => {
     ]);
   });
 
-  it("asks for something to say when everything in it is secret", () => {
+  it("rejects a first-meeting covering lie and accepts the same lie when asked", () => {
     const graph = mock();
     graph.truth.window = { from: "12:01", to: "12:06" };
+    graph.clues.alice_blames_bob.fact = "Alice claims she was in the yard until well after noon.";
+    graph.clues.alice_blames_bob.reached = { by: "first_meeting" };
+    expect(issues(graph)).toEqual([missingCoveringLie]);
+
+    graph.clues.alice_blames_bob.reached = { by: "asked" };
     expect(issues(graph)).toEqual([]);
-    graph.clues.alice_noon.reached = { by: "first_meeting" };
-    expect(issues(graph)).toEqual([
-      'characters.char-alice.account: Everything in the window, 12:01 to 12:06, is secret: give them a statement reached "asked" that answers where they were then, such as a lie or a promise they keep',
-    ]);
+  });
+
+  it.each(["no lie or asked statement", "a gated lie", "only a true asked statement"] as const)(
+    "rejects a secret window with %s",
+    (variant) => {
+      const graph = mock();
+      graph.truth.window = { from: "12:01", to: "12:06" };
+      graph.clues.alice_noon.reached = { by: variant === "only a true asked statement" ? "asked" : "first_meeting" };
+      if (variant === "a gated lie") {
+        graph.clues.alice_blames_bob.reached = { by: "gated", gate: { use: "clue_jar" } };
+      } else {
+        // Keep the rest of the graph valid after removing Alice's original lie.
+        graph.clues.alice_flour.reached = { by: "seen", with: "alice_noon" };
+        delete graph.clues.alice_noon.colour;
+        const retraction = graph.clues.alice_takes_back;
+        if (retraction.kind !== "statement" || retraction.reached.by !== "gated") throw new Error("Expected a gated retraction");
+        delete retraction.takes_back;
+        delete retraction.reached.gate.after;
+        delete graph.clues.alice_blames_bob;
+      }
+      expect(issues(graph)).toEqual([missingCoveringLie]);
+      expect(() => validateClueGraph(graph, { story: false })).not.toThrow();
+    },
+  );
+
+  it("counts a tell seen only with a gated statement as secret", () => {
+    const graph = mock();
+    graph.truth.window = { from: "12:01", to: "12:06" };
+    graph.clues.alice_blames_bob.reached = { by: "gated", gate: { use: "clue_jar" } };
+    alice(graph).account.splice(3, 0, { at: "12:04", clue: "alice_flour" });
+    expect(issues(graph)).toEqual([missingCoveringLie]);
+    graph.clues.alice_flour.reached = { by: "seen", with: { any: ["alice_blames_bob", "alice_noon"] } };
+    delete graph.clues.alice_noon.colour;
+    expect(issues(graph)).toEqual([]);
   });
 
   it("counts an entry that lasts into it", () => {
     const graph = mock();
     graph.truth.window = { from: "12:35", to: "13:35" };
     bob(graph).account[0].until = "12:40";
-    alice(graph).account[4].until = "12:35";
+    alice(graph).account[1].until = "12:35";
     expect(issues(graph)).toEqual([]);
   });
 
@@ -184,8 +237,8 @@ describe("the window", () => {
       { at: "12:05", clue: "alice_confession" },
     ];
     bob(graph).account = [
-      { at: "Friday 22:00", until: "07:00", text: "Bob sleeps." },
-      { at: "Saturday 11:30", clue: "bob_alibi" },
+      { at: "Friday 22:00", until: "07:00", clue: "bob_alibi" },
+      { at: "Saturday 11:30", text: "Bob sets out the board game." },
       { at: "12:05", clue: "bob_saw_apron" },
     ];
     expect(issues(graph)).toEqual([
@@ -212,7 +265,7 @@ describe("the window", () => {
 
   it("asks an account to name a day when the window does, and the reverse", () => {
     const graph = mock();
-    graph.truth.window = { from: "Saturday 11:30", to: "12:30" };
+    graph.truth.window = { from: "Saturday 11:30", to: "12:06" };
     bob(graph).account = [
       { at: "Saturday 11:30", clue: "bob_alibi" },
       { at: "12:05", clue: "bob_saw_apron" },
@@ -220,7 +273,7 @@ describe("the window", () => {
     expect(issues(graph)).toEqual([
       "characters.char-alice.account.0.at: The window names a day, so the account names one on its first entry",
     ]);
-    graph.truth.window = { from: "11:30", to: "12:30" };
+    graph.truth.window = { from: "11:30", to: "12:06" };
     expect(issues(graph)).toEqual([
       "characters.char-bob.account.0.at: The account names a day, so the window names one too",
     ]);

@@ -35,10 +35,13 @@ Only the narrator speaks as the judge, at the ending and after it, which may
 quote a character. No role mentions a deadline; `graph_ending` states the action
 count. A scene may add harmless scenery and manner
 within its role's limits ([the narrator's judgement](clue-graph.md#the-narrators-judgement)).
-Talk receives the opening, `views` (opinions, never a fixed manner) and
-`about`. Invention in their own world is timeless only: never today, another
-person’s whereabouts, or an object or place a clue names. Scene routine is
-authored or refused, never voicing a rule. Talk and search
+Talk states its own, from the
+[narration principles](design-principles.md#the-narration). It receives the
+opening, `views` and `about`; a secret account entry carries `says_instead`,
+the standing lies its clue takes back. Invention in their own world is
+timeless only: never today, another person’s whereabouts, or an object or
+place a clue names. What nothing gives them they do not know, never voicing
+a rule. Talk and search
 return inventions as `lore` (facts about a place or person), saved in
 `payload.lore` for later turns (`clue-graph/lore.ts`). A character's new lie
 and reason go in `payload.lies` if narrated, handed back only to their later

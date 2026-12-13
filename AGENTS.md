@@ -14,20 +14,21 @@ subprocess wrappers, the evaluators' direction, and replay and self-play.
 One local Node process: SvelteKit serves the SPA and `/api` over SQLite and
 the filesystem. `packages/game-engine/` holds the game, `packages/shared/` the
 schemas both sides import, `evaluation/` the judges and pipelines. A case is a
-clue graph (`docs/clue-graph.md`). Detail: `docs/architecture.md`.
+clue graph (`docs/clue-graph.md`).
 
 ## Invariants
 
 - Secrets stay on the server.
 - Ownership is enforced in the engine's repositories.
 - The engine reaches its host only through `EngineContext`.
-- The narrator never contradicts the blueprint.
+- The narrator plays the blueprint freely, never contradicting it.
 - A failure is logged once, with enough context, and never swallowed.
 - Reintroducing a hosted backend, container or build step is agreed first.
 
 ## Load per task
 
-`docs/architecture.md` for any significant task; otherwise only:
+`docs/architecture.md` for any significant task,
+`docs/design-principles.md` for cases, narrator and judges; otherwise only:
 
 | Task | Load |
 |---|---|
@@ -52,15 +53,15 @@ clue graph (`docs/clue-graph.md`). Detail: `docs/architecture.md`.
 
 ## The gate
 
-Any non-documentation change finishes with `npm test`; rerun it after any later
+Any non-documentation change finishes with `npm test`; rerun it after any
 edit. It takes about 20 seconds. Run it in the background into a log named
-after the worktree, and read it on completion:
+after the worktree:
 
 ```bash
 ( npm test; echo "GATE_EXIT=$?" ) > "/tmp/gate-$(basename "$PWD").log" 2>&1
 ```
 
-Never block on `tail -f` or a `while sleep` loop. Two traps:
+Never block on `tail -f` or a `while sleep` loop. Traps:
 
 - **Check `GATE_EXIT`**, not the task's exit code. Piping into
   `tail` masks it too.

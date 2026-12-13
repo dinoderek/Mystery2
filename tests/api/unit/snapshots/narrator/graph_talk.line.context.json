@@ -43,7 +43,10 @@
           "at": "Friday 16:00",
           "clue": "clue_thorne_measured",
           "text": "Mr. Thorne admits he climbed over on Friday at four to measure Bertha through the window, and that the boot prints are his. He says Bertha was perfectly whole.",
-          "secret": true
+          "secret": true,
+          "says_instead": [
+            "Mr. Thorne says he has never set foot in the school garden."
+          ]
         },
         {
           "at": "18:30",

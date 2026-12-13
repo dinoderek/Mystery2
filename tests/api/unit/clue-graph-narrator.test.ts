@@ -354,7 +354,7 @@ describe("what a clue-graph narrator is handed", () => {
   const atThorne: ClueGraphEvent[] = [{ type: "move", location: "thorne_garden" }];
   const metThorne: ClueGraphEvent[] = [...atThorne, { type: "talk", character: "thorne" }];
 
-  it("carries the account, wants and common knowledge on every talk: a clue as its fact until held, a gated one marked secret until out", () => {
+  it("carries the account, wants and common knowledge on every talk: a clue as its fact until held, a gated one marked secret until out, with the cover story it takes back", () => {
     const thorne = graph.characters.thorne;
     const greeting = buildGraphTalkContext(graph, replay(graph, atThorne), "thorne", true);
     expect(greeting.character.wants).toEqual(thorne.wants);
@@ -368,6 +368,15 @@ describe("what a clue-graph narrator is handed", () => {
       { at: "23:00", text: "Mr. Thorne leaves the growers' barbecue and goes home." },
       { at: "Saturday 08:00", text: "Mr. Thorne hears that Bertha has been smashed, and that people are blaming him." },
     ]);
+    // The lie a secret takes back is the cover story for its time once he has said it: never before, as first words not yet said.
+    const cover = (events: ClueGraphEvent[]) => buildGraphTalkContext(graph, replay(graph, events), "thorne", false).character.account[1].says_instead;
+    expect(greeting.character.account[1].says_instead).toBeUndefined();
+    expect(cover(metThorne)).toHaveLength(1);
+    expect(cover(metThorne)![0]).toContain("never set foot in the school garden");
+    // A lie still gated is no cover story: it is a secret of its own.
+    const gated = structuredClone(graph);
+    (gated.clues.thorne_never_set_foot as { reached: unknown }).reached = { by: "gated", gate: { line: { text: "pressing him on the garden" } } };
+    expect(buildGraphTalkContext(gated, replay(gated, atThorne), "thorne", false).character.account[1].says_instead).toBeUndefined();
     // Once out, a clue reads as the notebook line it was saved with, and is no longer secret.
     const measured = replay(graph, [...metThorne, { type: "line", character: "thorne", opened: ["clue_thorne_measured"], notebook: { clue_thorne_measured: "Mr. Thorne says he measured Bertha." } }]);
     const later = buildGraphTalkContext(graph, measured, "thorne", false);

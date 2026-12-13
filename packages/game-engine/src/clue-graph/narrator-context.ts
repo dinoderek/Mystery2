@@ -5,7 +5,7 @@
 import { spotMatchScore } from "../search-target.ts";
 import { conditionMet } from "../../../shared/src/clue-graph-reach.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
-import { gateOf, holds, lineOf, requiredGateUses, visibleSpots, type ClueGraphPlay } from "./play.ts";
+import { askable, gateOf, holds, lineOf, requiredGateUses, visibleSpots, type ClueGraphPlay } from "./play.ts";
 import { namedSpotOf, talkState, type ClueGraphTalkState, type NamedSpot } from "./talk-state.ts";
 import type { TalkLie, ToldLore } from "./lore.ts";
 
@@ -13,7 +13,9 @@ import type { TalkLie, ToldLore } from "./lore.ts";
  * One step of a character's own day, as the narrator is given it: plain text,
  * or one of their clues by id, read as its notebook line once held and as its
  * fact before. It is marked secret while it is gated and not out, or is a tell
- * seen with a statement that is.
+ * seen with a statement that is. A secret entry carries the cover story for
+ * its time: the statements its clue takes back that still stand and are said
+ * already or told when asked.
  */
 export interface AccountLine {
   at: string;
@@ -21,6 +23,7 @@ export interface AccountLine {
   clue?: string;
   text: string;
   secret?: true;
+  says_instead?: string[];
 }
 
 export interface GraphTalkContext {
@@ -71,6 +74,9 @@ function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: strin
       !conditionMet(graph, clue.reached.with, (other) => !hidden(other))
     );
   };
+  // A cover story is a lie they have told or would tell when asked: never one
+  // still gated, and never first words not yet said.
+  const tellable = new Set([...play.held, ...askable(graph, play, characterId)]);
   const account = graph.characters[characterId].account.filter(({ clue }) =>
     clue === undefined || requiredGateUses(graph, play, clue).every((use) => conditionMet(graph, use, held)),
   );
@@ -78,11 +84,16 @@ function accountOf(graph: ClueGraphCase, play: ClueGraphPlay, characterId: strin
     const when = { at: entry.at, ...(entry.until === undefined ? {} : { until: entry.until }) };
     if (entry.clue === undefined) return { ...when, text: entry.text! };
     const secret = hidden(entry.clue);
+    const clue = graph.clues[entry.clue];
+    const cover = secret && clue.kind === "statement"
+      ? (clue.takes_back ?? []).filter((id) => !play.retracted.includes(id) && tellable.has(id)).map((id) => lineOf(graph, play, id))
+      : [];
     return {
       ...when,
       clue: entry.clue,
       text: lineOf(graph, play, entry.clue),
       ...(secret ? { secret: true as const } : {}),
+      ...(cover.length > 0 ? { says_instead: cover } : {}),
     };
   });
 }

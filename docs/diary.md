@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 13 Dec | [A talk prompt written from the principles](#a-talk-prompt-written-from-the-principles) | narrator, evals |
 | 12-13 Dec | [Characters account for the window](#characters-account-for-the-window) | blueprints, judges, narrator, evals |
 | 12 Dec | [The Case of the Missing Rum Baba](#the-case-of-the-missing-rum-baba) | blueprints, narrator, judges |
 | 8 Dec | [Codex models by eval role](#codex-models-by-eval-role) | evals |
@@ -67,6 +68,23 @@ Nothing merged between 29 October and 9 November.
 
 ## 12-13 Dec
 
+### A talk prompt written from the principles
+
+*narrator, evals*
+
+- **Problem** Each playtest fix had added a prohibition to the talk prompt.
+  Characters grew guarded and still broke the mechanics: Sedge never told
+  her authored lie and made up "at home getting ready for bed".
+- **Detected** The operator, naming the principles. Agents replayed the
+  seven-character probe: on the old prompt, Sonnet passed where Haiku failed.
+- **Solution** `docs/design-principles.md` states the principles for
+  builders. The talk prompt opens with the game and the narrator's two jobs,
+  actor and fair referee, before the mechanics. A secret account entry
+  carries `says_instead`, its cover story.
+- **Result** On Haiku, Sedge tells her lie in 2 of 2 games, from 0 of 2, and
+  nobody goes silent. The greenhouse secrets hold as before. Still open: a
+  hidden hour with no lie attached is dodged in half the games.
+
 ### Characters account for the window
 
 *blueprints, judges, narrator, evals*
@@ -97,7 +115,7 @@ Nothing merged between 29 October and 9 November.
 - **Result** A live playtest solved the case without Luigino’s confession.
   The picker includes the case and two illustrated rooms.
 
-[Issue #504](https://github.com/dinoderek/Mystery2/issues/504) · [PR #512](https://github.com/dinoderek/Mystery2/pull/512) · [PR #503](https://github.com/dinoderek/Mystery2/pull/503)
+[Issue #504](https://github.com/dinoderek/Mystery2/issues/504) · [Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #512](https://github.com/dinoderek/Mystery2/pull/512) · [PR #503](https://github.com/dinoderek/Mystery2/pull/503)
 
 ## 6-8 Dec
 

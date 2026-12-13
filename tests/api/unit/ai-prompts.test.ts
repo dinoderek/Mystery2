@@ -29,7 +29,8 @@ describe("ai-prompts", () => {
       const template = await loadPromptTemplate(role, 10);
       expect(template).toContain("10 years old");
       expect(template).toContain("Length never outranks it.");
-      expect(template).toContain("Narration style");
+      // Talk states its own style, after who the character is.
+      expect(template).toContain(role === "graph_talk" ? "## On the page" : "Narration style");
       expect(template).not.toContain("{{age_guidance}}");
       expect(template).not.toContain("{{style_guidance}}");
 
@@ -48,8 +49,13 @@ describe("ai-prompts", () => {
       const template = await loadPromptTemplate(role, 10);
       expect(template).toContain("Choose pronouns from each character's sex, never by guessing.");
       expect(template).toContain("What earlier narration established stays");
-      if (role === "graph_talk" || role === "graph_search") {
-        // Talk and search keep what they make up as lore, so they may add harmless things.
+      if (role === "graph_talk") {
+        // Talk draws the limit by one test, and plays everything else freely.
+        expect(template).toContain("would a detective write it down?");
+        expect(template).toContain("Keep it harmless and timeless.");
+        expect(template).toContain("never anything about a thing or place a clue names: those stay exactly as given.");
+      } else if (role === "graph_search") {
+        // Search keeps what it makes up as lore, so it may add harmless things.
         expect(template).toContain("Nothing you add contradicts what you are given, looks like evidence or plays a part in the mystery");
         expect(template).toContain("who, when and where are never made up");
         expect(template).toContain("harmless things");
@@ -86,11 +92,14 @@ describe("ai-prompts", () => {
     for (const role of ["graph_judge", "graph_ending"] as const) {
       expect(await loadPromptTemplate(role, 7)).not.toContain("What a character said");
     }
-    for (const role of ["graph_talk", "graph_search", "accusation_start", "talk_end"] as const) {
+    for (const role of ["graph_search", "accusation_start", "talk_end"] as const) {
       const template = await loadPromptTemplate(role, 7);
       expect(template).toContain(dialogue);
       expect(template).not.toContain(narratorOnly);
     }
+    const talk = await loadPromptTemplate("graph_talk", 7);
+    expect(talk).toContain("speaks in the first person, in quotation marks");
+    expect(talk).not.toContain(narratorOnly);
   });
 
   it("builds the style guidance with a role's own voice in place of the dialogue line", () => {

@@ -97,7 +97,7 @@ Nothing merged between 29 October and 9 November.
 - **Result** A live playtest solved the case without Luigino’s confession.
   The picker includes the case and two illustrated rooms.
 
-[Issue #504](https://github.com/dinoderek/Mystery2/issues/504) · [PR #503](https://github.com/dinoderek/Mystery2/pull/503)
+[Issue #504](https://github.com/dinoderek/Mystery2/issues/504) · [PR #512](https://github.com/dinoderek/Mystery2/pull/512) · [PR #503](https://github.com/dinoderek/Mystery2/pull/503)
 
 ## 6-8 Dec
 

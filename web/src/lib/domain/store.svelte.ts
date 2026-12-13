@@ -90,6 +90,8 @@ export class GameSessionStore {
   viewerMode = $state<SessionViewerMode>('interactive');
   // Clues discovered on the most recent turn — drives the discovery celebration.
   recentlyDiscovered = $state<DiscoveredClue[]>([]);
+  // The notebook's New status lasts for the turn, even after the toast is dismissed.
+  newClueIds = $state<string[]>([]);
   /**
    * Which page the player is reading. `null` means "follow the newest page", so
    * a fresh turn stays on screen without anyone having to advance the index.
@@ -300,6 +302,7 @@ export class GameSessionStore {
     this.blueprint_id = blueprintId;
     this.mysteryTitle = this.blueprints.find((candidate) => candidate.id === blueprintId)?.title || null;
     this.state = toGameState(state, narration_events);
+    this.newClueIds = [];
     this.lastFailedInput = null;
     this.accusationOutcome = null;
     this.awaitingReturnToList = false;
@@ -334,6 +337,7 @@ export class GameSessionStore {
     this.blueprint_id = blueprint_id;
     this.mysteryTitle = mystery_title;
     this.state = toGameState(state, narration_events);
+    this.newClueIds = [];
     this.lastFailedInput = null;
     this.showHelp = false;
     this.showNotebook = false;
@@ -645,6 +649,7 @@ export class GameSessionStore {
     }
 
     const fresh = freshClues(this.state.discovered_clues, found);
+    this.newClueIds = fresh.map((clue) => clue.id);
     if (fresh.length === 0) {
       return;
     }
@@ -658,8 +663,7 @@ export class GameSessionStore {
     if (this.state) this.choiceMenu = menuTab(this.state, view);
   }
 
-  /** A turn says where the leads stand, where the player can search, and which clues are taken back. */
-  private applyNotebookMarks(answer: Pick<TurnPlayedResponse, 'leads' | 'search_spots' | 'taken_back'>) {
+  private applyNotebookMarks(answer: Pick<TurnPlayedResponse, 'leads' | 'search_spots' | 'taken_back' | 'clue_links'>) {
     if (!this.state) {
       return;
     }
@@ -669,6 +673,7 @@ export class GameSessionStore {
     this.state.search_spots = answer.search_spots;
     for (const clue of this.state.discovered_clues) {
       clue.taken_back = takenBack.has(clue.id);
+      if (Object.hasOwn(answer.clue_links, clue.id)) clue.links = answer.clue_links[clue.id];
     }
   }
 

@@ -34,8 +34,7 @@ Clue-logic prompts state it verbatim
 
 One JSON file, `"format": "clue-graph/5"`, maps keyed by ID; unknown or
 removed fields and other formats are rejected by name (`clue-graph/4`:
-`scripts/migrate-clue-graph-5.mjs`). Facts, not narration, stating every
-name, time, place and object. Beyond the schema:
+`scripts/migrate-clue-graph-5.mjs`). Record each name, time, place and object as a fact.
 
 - A spot with `revealed_by` is hidden until it holds.
 - `personality` and `wants` (`want`, `fear`) direct the narrator.
@@ -129,10 +128,11 @@ else derives from it.
 - **Search** (`graph_search`) gives one clue: the spot's the engine names,
   else a visible spot's, the room's or none, as the narrator picks
   ([hidden spots](ai-runtime.md#what-each-role-sees)).
-- **Notebook**: each clue out saves a line in the event's `notebook`, which
-  every reader uses: held clues, marked if taken back, then leads, new on their turn
-  ([`leads.ts`](../packages/game-engine/src/clue-graph/leads.ts)). No conclusion, truth, rule or gate
-  wording reaches the browser.
+- **Notebook**. Events supply clue lines, leads and retractions.
+  Held statements link to their replacement and the clues its opening cited.
+  For a replacement riding a chain, use the opened secret's citations. Links
+  join held clues only. Truth and rules stay server-side
+  ([`leads.ts`](../packages/game-engine/src/clue-graph/leads.ts)).
 
 ## Accusation
 

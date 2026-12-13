@@ -3,23 +3,21 @@
 ## Menus
 
 Numbered buttons open menus, cases and sessions. `[ BACK ]` works wherever `b`
-does. Taps and keys share actions.
+does. Taps and keys share controls.
 
-Cards show titles at once, then lines narrated at the profile's age each visit.
+Cards show titles, then narration at the profile's age.
 
 ## Shape
 
-- A SPA (`ssr = false`); `web/`'s only server code is `src/routes/api/`
-  (`docs/architecture.md`).
-- Stores call the engine through `callApi` (`src/lib/api/client.ts`). Shared
-  schemas validate answers and mismatches surface without retry.
+- SPA (`ssr = false`). Server code lives in `src/routes/api/`.
+- Stores call the engine through `callApi` (`src/lib/api/client.ts`). Schemas
+  validate answers without retry.
 - Logic goes in plain `.ts` in `src/lib/domain/`.
 
 ## The profile gate
 
 `src/routes/+layout.svelte` sends every route except `PUBLIC_PATHS` (`/login`,
-`/settings`) to `/login` until a profile is chosen. A `PUBLIC_PATHS` route calls
-a profile endpoint only once one is chosen.
+`/settings`) to `/login` until a profile is chosen. Public routes call profile endpoints after sign-in.
 
 `/login` lists profiles; a new one picks a name and age.
 `AgePicker.svelte` asks the age on settings and on `READING_AGE_REQUIRED`.
@@ -60,8 +58,9 @@ Fragile:
 and Escape closes. `[ END TALK ]` sends `bye` and `[ BACK ]` sends `back` during
 an accusation, with the usual [accusation rules](game.md#the-accusation).
 
-CLUES lists leads first, each `[ NEW ]` on its turn, then clues; a retracted
-statement is struck through, a noticed tell labelled.
+CLUES lists leads first, marked `[ NEW ]` on their turn. Clues show Found or
+Said and their status. All, New and Taken back filter clues grouped by source.
+Tap a link to jump to its clue.
 
 ## Styling
 

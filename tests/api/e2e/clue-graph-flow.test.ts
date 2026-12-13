@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
-import { clueGraphCaseId, GameTurnResponseSchema, validateClueGraph } from "@my2/shared";
+import { clueGraphCaseId, GameGetResponseSchema, GameTurnResponseSchema, validateClueGraph } from "@my2/shared";
 import { API_URL, readStoredEvents, sendLine, setStoredActionCount, setupApiTestAuth } from "../integration/helpers";
 
 async function playThrough(
@@ -42,7 +42,7 @@ async function playThrough(
     }
   }
   const narration = last?.kind === "turn" ? last.events.flatMap((event) => event.narration_parts.map((part) => part.text)).join(" ") : "";
-  return { last, clues, takenBack, narration, gameId, answers };
+  return { last, clues, takenBack, narration, gameId, answers, auth };
 }
 
 /** Six lines naming `who` and citing nothing: the judge asks why until it must rule, and rules it not proven. */
@@ -50,6 +50,40 @@ const HEARD_OUT = (who: string) => [`It was ${who}`, "Because I say so", `${who}
 
 const greenhouse = () =>
   validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/greenhouse-prizewinner.json", "utf8")));
+
+it("publishes held notebook links on the retraction turn and after reopening the game", async () => {
+  const { answers, last, gameId, auth } = await playThrough("notebook-links", [
+    "go to living room",
+    "look around",
+    "go to kitchen",
+    "talk to Alice",
+    "Look at this: clue_score_sheet",
+  ], "mock-case");
+  const held = new Set(["cookies_gone"]);
+  for (const answer of answers.slice(0, -1)) {
+    if (answer.kind !== "turn") throw new Error("Expected a played turn");
+    for (const clue of answer.revealed_clues) held.add(clue.id);
+    expect(Object.keys(answer.clue_links).sort()).toEqual([...held].sort());
+    expect(Object.values(answer.clue_links).flat()).toEqual([]);
+  }
+  expect(held).toContain("alice_blames_bob");
+  expect(held).not.toContain("alice_takes_back");
+  const expected = [
+    { kind: "taken_back_by", to: ["alice_takes_back"] },
+    { kind: "broken_by", to: ["clue_score_sheet"] },
+  ];
+  if (last?.kind !== "turn") throw new Error("Expected a retraction turn");
+  expect(last.revealed_clues.map((clue) => clue.id)).toContain("alice_takes_back");
+  expect(last.clue_links.alice_blames_bob).toEqual(expected);
+
+  const response = await fetch(`${API_URL}/game-get?game_id=${gameId}`, { headers: auth.headers });
+  expect(response.status).toBe(200);
+  const resumed = GameGetResponseSchema.parse(await response.json());
+  expect(resumed.state.discovered_clues?.find((clue) => clue.id === "alice_blames_bob")).toMatchObject({
+    taken_back: true,
+    links: expected,
+  });
+});
 
 describe("the greenhouse clue-graph case", () => {
   it("is won on the welly prints with Mia cleared, after the judge asks what shows it, a free back, more exploring and a probe", async () => {

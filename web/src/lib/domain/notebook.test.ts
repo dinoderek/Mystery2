@@ -4,6 +4,7 @@ import {
   buildPeopleView,
   buildPlacesView,
   clueMark,
+  clueStatus,
   groupCluesByOrigin,
   matchesLocation,
   nextSection,
@@ -55,6 +56,7 @@ function locationClue(id: string, text: string, locationId: string, locationName
     origin: { kind: 'location', location_id: locationId, location_name: locationName },
     discovered_at: null,
     off_script: false,
+    links: [],
   };
 }
 
@@ -66,6 +68,7 @@ function characterClue(id: string, text: string, characterId: string, characterN
     origin: { kind: 'character', character_id: characterId, character_name: characterName },
     discovered_at: null,
     off_script: false,
+    links: [],
   };
 }
 
@@ -183,6 +186,7 @@ describe('clueMark', () => {
     origin: { kind: 'character', character_id: 'toby', character_name: 'Toby' },
     discovered_at: null,
     off_script: false,
+    links: [],
   };
 
   it('marks a statement taken back, and a tell the player noticed', () => {
@@ -194,6 +198,27 @@ describe('clueMark', () => {
     expect(clueMark(clue)).toBeNull();
     expect(clueMark({ ...clue, kind: 'statement', taken_back: false })).toBeNull();
     expect(clueMark({ ...clue, kind: 'evidence', taken_back: false })).toBeNull();
+  });
+});
+
+describe('clueStatus', () => {
+  const clue: DiscoveredClue = {
+    id: 'c1',
+    text: 'Toby was nowhere near.',
+    source: 'talk',
+    origin: { kind: 'character', character_id: 'toby', character_name: 'Toby' },
+    discovered_at: null,
+    off_script: false,
+    links: [],
+  };
+
+  it('marks a retracted statement taken back even if it was new that turn', () => {
+    expect(clueStatus({ ...clue, taken_back: true }, new Set([clue.id]))).toBe('Taken back');
+  });
+
+  it('marks a standing clue new on the turn it was found and held afterwards', () => {
+    expect(clueStatus(clue, new Set([clue.id]))).toBe('New this turn');
+    expect(clueStatus(clue, new Set())).toBe('Held');
   });
 });
 

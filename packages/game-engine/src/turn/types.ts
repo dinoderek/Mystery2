@@ -57,6 +57,8 @@ export interface ActionEvent {
   mode: GameMode;
 }
 
+export type UnmarkedClue = Omit<RevealedClue, "kind" | "taken_back" | "links">;
+
 /** What resolving one action produced: the narration and the action's own change. */
 export interface ActionOutcome {
   event: ActionEvent;
@@ -66,6 +68,6 @@ export interface ActionOutcome {
   resulting_mode: GameMode;
   /** The action's own change to the session; the turn adds the action count and the mode. */
   patch: GameSessionPatch;
-  revealed_clues: RevealedClue[];
+  revealed_clues: UnmarkedClue[];
   result: "win" | "lose" | null;
 }

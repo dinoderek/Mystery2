@@ -58,15 +58,15 @@ describe("the game-turn contract", () => {
   });
 
   it("keeps where a clue came from, for the notebook", () => {
-    const clue = {
+    const clue = createRevealedClue({
       id: "clue-1",
       text: "A crumb.",
       source: "talk",
       origin: { kind: "character", character_id: "char-alice", character_name: "Alice Smith" },
       discovered_at: "2026-11-14T10:00:00.000Z",
       off_script: true,
-    };
-    const answer = createTurnPlayedResponse({ revealed_clues: [clue as never] });
+    });
+    const answer = createTurnPlayedResponse({ revealed_clues: [clue] });
 
     expect(GameTurnResponseSchema.parse(answer)).toMatchObject({ revealed_clues: [clue] });
   });
@@ -96,11 +96,12 @@ describe("the notebook", () => {
     expect(GameStateSchema.parse(createGameState({ leads: [createNotebookLead()] })).leads).toHaveLength(1);
   });
 
-  it("refuses a game state without leads, and a played turn without leads or taken_back", () => {
+  it("requires the notebook marks on played turns", () => {
     const without = (value: object, key: string) => Object.fromEntries(Object.entries(value).filter(([field]) => field !== key));
     expect(GameStateSchema.safeParse(without(createGameState(), "leads")).success).toBe(false);
     expect(GameTurnResponseSchema.safeParse(without(createTurnPlayedResponse(), "leads")).success).toBe(false);
     expect(GameTurnResponseSchema.safeParse(without(createTurnPlayedResponse(), "taken_back")).success).toBe(false);
+    expect(GameTurnResponseSchema.safeParse(without(createTurnPlayedResponse(), "clue_links")).success).toBe(false);
   });
 
   it("accepts an arrival where someone has one name, as a clue-graph case writes them", () => {

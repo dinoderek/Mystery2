@@ -1,3 +1,5 @@
+import type { TurnState } from "@my2/shared";
+import { createTurnPlayedResponse } from "../../testkit/src/fixtures";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { describeTranscriptDiff, normalizeTranscript } from "../../testkit/src/golden/compare";
 import { TurnDriver, type GameDriver, type LineOutcome } from "../../testkit/src/golden/driver";
@@ -118,7 +120,7 @@ describe("TurnDriver", () => {
     return fetchMock;
   }
 
-  const state = (overrides: Record<string, unknown> = {}) => ({
+  const state = (overrides: Partial<TurnState> = {}): TurnState => ({
     mode: "explore",
     action_count: 4,
     accusations_left: 3,
@@ -156,19 +158,13 @@ describe("TurnDriver", () => {
   });
 
   it("shows the saved events and names a page after the place the game is in", async () => {
-    answering({
-      kind: "turn",
+    answering(createTurnPlayedResponse({
       events: [
         { sequence: 3, event_type: "age_change", payload: {}, narration_parts: [line("From now on, the story is written for age 9.")] },
         { sequence: 4, event_type: "move", payload: { location_name: "Barn" }, narration_parts: [line("You arrive.")] },
       ],
       state: state({ mode: "explore", action_count: 5, location: "loc-b" }),
-      revealed_clues: [],
-      leads: [],
-      search_spots: [],
-      taken_back: [],
-      result: null,
-    });
+    }));
 
     expect(await driver().submit("go to barn")).toEqual({
       kind: "turn",
@@ -184,14 +180,9 @@ describe("TurnDriver", () => {
   });
 
   it("opens the accusation for reasoning given with `accuse`, and not for one typed in the scene", async () => {
-    const failed = (mode: string) => ({
-      kind: "turn",
+    const failed = (mode: TurnState["mode"]) => createTurnPlayedResponse({
       events: [{ sequence: 5, event_type: "accuse_failed", payload: null, narration_parts: [line("Not yet.")] }],
       state: state({ mode }),
-      revealed_clues: [],
-      leads: [],
-      search_spots: [],
-      taken_back: [],
       result: null,
     });
     answering(failed("explore"), failed("explore"));
@@ -201,16 +192,11 @@ describe("TurnDriver", () => {
   });
 
   it("reports the clues found and the result", async () => {
-    answering({
-      kind: "turn",
+    answering(createTurnPlayedResponse({
       events: [{ sequence: 9, event_type: "accuse_resolved", payload: null, narration_parts: [line("Solved.")] }],
       state: state({ mode: "ended" }),
-      revealed_clues: [],
-      leads: [],
-      search_spots: [],
-      taken_back: [],
       result: "win",
-    });
+    }));
 
     expect(await driver("accuse").submit("it was Cleo")).toMatchObject({ mode: "ended", result: "win" });
   });

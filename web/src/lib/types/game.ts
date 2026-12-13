@@ -1,3 +1,5 @@
+import type { NotebookLink } from '@my2/shared';
+
 export type SpeakerKind = 'investigator' | 'narrator' | 'character' | 'system';
 
 export interface Speaker {
@@ -37,6 +39,7 @@ export interface DiscoveredClue {
   /** Clue-graph cases only: what the clue is, and whether a later clue took it back. */
   kind?: 'evidence' | 'statement' | 'tell';
   taken_back?: boolean;
+  links: NotebookLink[];
 }
 
 /** Clue-graph cases only: what to do next, new on the turn it appears. */

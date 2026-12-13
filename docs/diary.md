@@ -77,7 +77,7 @@ Nothing merged between 29 October and 9 November.
 - **Detected** The playtest exposed the gap. Validator fixtures reproduced
   it with a plain alibi and a secret account with only a true asked statement.
 - **Solution** Every account entry touching the window names a clue. A wholly
-  secret window requires a lie available when asked or on first meeting.
+  secret window requires a lie available when asked.
 - **Result** The generator receives both checks before drafting and at
   self-check. Cases begin using them when they gain a window.
 

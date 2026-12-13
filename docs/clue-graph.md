@@ -78,7 +78,7 @@ Story checks, authored cases:
 - a character with more first words than a greeting carries;
 - an account out of order, missing a true statement, or failing to cover
   the window with clue entries only. A wholly secret window requires a
-  covering lie reached `asked` or `first_meeting`;
+  covering lie reached `asked`;
 - a case outside its size;
 - the [principles'](../packages/shared/prompts/principles.md) checks
   (`clue-graph-challenge.ts`): a required field missing; a culprit route

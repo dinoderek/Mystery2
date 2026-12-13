@@ -51,7 +51,7 @@ on every route. `metadata.difficulty` is the brief's;
    and evidence that breaks it to the bar. Show a clue, or press a line a
    tell hints at; name a conclusion when only combined clues break the lie.
    Point to hidden spots and make every needed action discoverable. An alibi
-   lie is `asked` or `first_meeting`. A fact never says when it is told ("Asked about...").
+   lie is `asked`. A fact never says when it is told ("Asked about...").
 6. **The opening.** Frame the mystery from public facts. Declare everything
    bearing on the answer as a clue reached `by: "opening"`. Give no cause,
    link or decisive fact; prove or correct the brief's causal claims.
@@ -63,8 +63,8 @@ on every route. `metadata.difficulty` is the brief's;
    texture outside the window. Every account covers the window with clues,
    including entries that last into it. If all of a person's window entries
    are secret, give them a false statement covering the window, reached
-   `asked` or `first_meeting`. Its fact answers "Where were you at the time?"
-   while their account records what really happened.
+   `asked`. Its fact answers "Where were you at the time?" while their
+   account records what really happened.
    Keep opinions in `views`, timeless facts in `about`, and readings in
    clues. Add `common_knowledge` without bypassing earned clues.
 8. **Check, then the pictures.** Run the checks below and fix what fails.

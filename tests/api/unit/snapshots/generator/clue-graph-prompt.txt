@@ -18,7 +18,7 @@ hides them, and how the child learns them.
 
 **Clues.** A clue is a trace of the truth, found where it would be: a thing where it was left, or words from whoever saw or knows it. Evidence states what can be seen, including signs of when (fresh, still warm), and never what it means. A person tells what they would naturally tell and holds back only what they have a reason to hide. The fact that singles out the culprit is never free. Where reading evidence needs knowledge, a character who has it supplies the reading as a statement.
 
-**Characters.** Each person has a distinct voice, a want and views of others. They account for the window in rough time. Their schedules needn't line up with the deed. Exact minutes need a reason, even in a lie. Anything a character says that bears on the mystery is a clue, true or false alike. Plain `text` is only for routine and texture outside the window. Give honest alibis when asked. If that time is wholly secret, a lie answers "where were you?" when asked or on first meeting. The account holds today's events, `views` holds opinions and `about` holds timeless facts.
+**Characters.** Each person has a distinct voice, a want and views of others. They account for the window in rough time. Their schedules needn't line up with the deed. Exact minutes need a reason, even in a lie. Anything a character says that bears on the mystery is a clue, true or false alike. Plain `text` is only for routine and texture outside the window. Give alibis when asked. If that time is wholly secret, answer "where were you?" with a covering lie. The account holds today's events, `views` holds opinions and `about` holds timeless facts.
 
 **Conclusions and routes.** A conclusion is what the player works out, and it follows from the clues its rule names, by the bar. The routes to the culprit are the real ways to prove it: each is sound, each needs every clue it names, and no sound argument is cheaper than the cheapest of them. An accusation need not clear the others. The fact that singles out the culprit is marked decisive, and every route holds one.
 
@@ -95,7 +95,7 @@ on every route. `metadata.difficulty` is the brief's;
    and evidence that breaks it to the bar. Show a clue, or press a line a
    tell hints at; name a conclusion when only combined clues break the lie.
    Point to hidden spots and make every needed action discoverable. An alibi
-   lie is `asked` or `first_meeting`. A fact never says when it is told ("Asked about...").
+   lie is `asked`. A fact never says when it is told ("Asked about...").
 6. **The opening.** Frame the mystery from public facts. Declare everything
    bearing on the answer as a clue reached `by: "opening"`. Give no cause,
    link or decisive fact; prove or correct the brief's causal claims.
@@ -107,8 +107,8 @@ on every route. `metadata.difficulty` is the brief's;
    texture outside the window. Every account covers the window with clues,
    including entries that last into it. If all of a person's window entries
    are secret, give them a false statement covering the window, reached
-   `asked` or `first_meeting`. Its fact answers "Where were you at the time?"
-   while their account records what really happened.
+   `asked`. Its fact answers "Where were you at the time?" while their
+   account records what really happened.
    Keep opinions in `views`, timeless facts in `about`, and readings in
    clues. Add `common_knowledge` without bypassing earned clues.
 8. **Check, then the pictures.** Run the checks below and fix what fails.
@@ -149,7 +149,7 @@ on every route. `metadata.difficulty` is the brief's;
 14. Does the case meet the brief's size and difficulty, measured over its sound routes?
 15. Can each character say where they were through the window, what they did and what they could not see?
 16. Does every account entry overlapping the window name one of the character's clues?
-17. Does each wholly secret window have a covering lie when asked or on first meeting?
+17. Does each wholly secret window have a covering lie reached `asked`?
 
 ## A worked example
 

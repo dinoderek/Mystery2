@@ -89,9 +89,9 @@ describe("the generator prompt", () => {
     const prompt = flat(systemPrompt);
     expect(prompt).toContain("Anything a character says that bears on the mystery is a clue, true or false alike.");
     expect(prompt).toContain("Plain `text` is only for routine and texture outside the window.");
-    expect(prompt).toContain("give them a false statement covering the window, reached `asked` or `first_meeting`");
+    expect(prompt).toContain("give them a false statement covering the window, reached `asked`.");
     expect(prompt).toContain("16. Does every account entry overlapping the window name one of the character's clues?");
-    expect(prompt).toContain("17. Does each wholly secret window have a covering lie when asked or on first meeting?");
+    expect(prompt).toContain("17. Does each wholly secret window have a covering lie reached `asked`?");
   });
 });
 

@@ -7,7 +7,7 @@ import { ACCOUNT_TIME, type ClueGraphAccountEntry, type ClueGraphCase } from "./
  * tells, never a false statement, never twice; every true statement of theirs
  * is in it; it runs in time order; and, when the case names its window, an
  * entry falls in it or lasts into it. Each overlapping entry names a clue.
- * A wholly secret window needs a lie available without a gate.
+ * A wholly secret window needs a lie available when asked.
  */
 
 type Report = (path: (string | number)[], message: string) => void;
@@ -109,12 +109,12 @@ function checkWindowEntries(
       clue.kind === "statement" &&
       !clue.truth &&
       clue.source.character === character &&
-      (clue.reached.by === "asked" || clue.reached.by === "first_meeting"),
+      clue.reached.by === "asked",
   );
   if (!hasLie)
     report(
       at,
-      `Everything in the window, ${window.label}, is secret: give them a false statement covering the window, reached "asked" or "first_meeting"`,
+      `Everything in the window, ${window.label}, is secret: give them a false statement covering the window, reached "asked"`,
     );
 }
 

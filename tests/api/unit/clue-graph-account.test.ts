@@ -141,6 +141,9 @@ describe("an account", () => {
 });
 
 describe("the window", () => {
+  const missingCoveringLie =
+    'characters.char-alice.account: Everything in the window, 12:01 to 12:06, is secret: give them a false statement covering the window, reached "asked"';
+
   it("passes when every account has a clue in it and plain text is outside it", () => {
     const graph = mock();
     graph.truth.window = { from: "11:30", to: "12:06" };
@@ -171,11 +174,14 @@ describe("the window", () => {
     ]);
   });
 
-  it.each(["asked", "first_meeting"] as const)("allows a covering lie reached %s", (by) => {
+  it("rejects a first-meeting covering lie and accepts the same lie when asked", () => {
     const graph = mock();
     graph.truth.window = { from: "12:01", to: "12:06" };
-    graph.clues.alice_blames_bob.reached = { by };
     graph.clues.alice_blames_bob.fact = "Alice claims she was in the yard until well after noon.";
+    graph.clues.alice_blames_bob.reached = { by: "first_meeting" };
+    expect(issues(graph)).toEqual([missingCoveringLie]);
+
+    graph.clues.alice_blames_bob.reached = { by: "asked" };
     expect(issues(graph)).toEqual([]);
   });
 
@@ -197,9 +203,7 @@ describe("the window", () => {
         delete retraction.reached.gate.after;
         delete graph.clues.alice_blames_bob;
       }
-      expect(issues(graph)).toEqual([
-        'characters.char-alice.account: Everything in the window, 12:01 to 12:06, is secret: give them a false statement covering the window, reached "asked" or "first_meeting"',
-      ]);
+      expect(issues(graph)).toEqual([missingCoveringLie]);
       expect(() => validateClueGraph(graph, { story: false })).not.toThrow();
     },
   );
@@ -209,9 +213,7 @@ describe("the window", () => {
     graph.truth.window = { from: "12:01", to: "12:06" };
     graph.clues.alice_blames_bob.reached = { by: "gated", gate: { use: "clue_jar" } };
     alice(graph).account.splice(3, 0, { at: "12:04", clue: "alice_flour" });
-    expect(issues(graph)).toEqual([
-      expect.stringContaining("characters.char-alice.account: Everything in the window"),
-    ]);
+    expect(issues(graph)).toEqual([missingCoveringLie]);
     graph.clues.alice_flour.reached = { by: "seen", with: { any: ["alice_blames_bob", "alice_noon"] } };
     delete graph.clues.alice_noon.colour;
     expect(issues(graph)).toEqual([]);

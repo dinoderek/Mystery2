@@ -61,9 +61,11 @@ by hand; the code suites are optional locally.
 Integration and E2E suites share the worktree's port: run one at a
 time ([`docs/local-infrastructure.md`](local-infrastructure.md)).
 
-Live AI runs (the `test:*:live` scripts) are opt-in, never a gate substitute,
-and call only an AI they are named, from `ai.json`
-([`docs/ai-configuration.md`](ai-configuration.md)); they tolerate retriable `503`s.
+Live AI runs are optional: `test:*:live` scripts, judges, self-play,
+generation and the break libraries. The authors choose which, if any, a change
+earns; the PR says which ran and why. None replaces the gate; each calls only
+an AI named in `ai.json` ([`docs/ai-configuration.md`](ai-configuration.md)),
+and tolerates retriable `503`s.
 
 ## Reading results
 
@@ -95,17 +97,16 @@ read the diff; judge content is the operator's call.
 `tests/api/e2e/golden-transcripts.test.ts` plays fixed games over HTTP under
 the mock narrator, comparing what the player sees with
 `tests/api/e2e/golden/transcripts/`. Only `tests/testkit/src/golden/driver.ts`
-knows how a line becomes requests. The mock narrates from the case and its
-context, so changing either moves the transcripts. Re-record with
+knows how a line becomes requests. Changing the case or its context moves the
+transcripts. Re-record with
 `npm run test:golden:record` and review the diff.
 
 ## Writing tests
 
 - **Isolation.** Each API run gets a temporary config root and database,
   never your play database. Each test creates its own profile with
-  `setupApiTestAuth(tag)` and scopes assertions to its own identifiers, with no
-  unscoped global counts. Anything that opens a database gets an explicit path,
-  never `resolveDatabasePath()`, which names your play database.
+  `setupApiTestAuth(tag)` and scopes assertions to its own identifiers. Anything that opens a database gets an explicit path,
+  never `resolveDatabasePath()`.
 - **Fixtures.** A test that plays a case plays the mock case,
   `blueprints/clue-graph/mock-case.json` (`tests/testkit/src/mock-case.ts`).
   Its scenes (`tests/testkit/src/mock-case-scenes.json`) are written into each
@@ -117,8 +118,7 @@ context, so changing either moves the transcripts. Re-record with
   mock so `typecheck` catches drift.
 - **Boundaries that stay proven** (`session-ownership.test.ts`,
   `unauthenticated.test.ts`, `request-validation.test.ts`). Ownership lives in
-  the engine's repositories, with nothing beneath to catch a forgotten query, so
-  integration must prove:
+  the engine's repositories, with nothing beneath them, so integration must prove:
   - profile A reads and creates its own sessions; profile B can neither read nor
     mutate them through any endpoint taking a `game_id`;
   - every session endpoint rejects a missing cookie or unknown profile, and every

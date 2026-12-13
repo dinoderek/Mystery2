@@ -49,7 +49,7 @@ version N the Nth; runs record them. Changing a judge's registry files fails
 the gate until its new hash is appended; a change outside them is named in
 its entry (`openingPriors`), moving the hash.
 
-Iterate at one sample on affected games; run the required count on the final tree.
+Live runs are [optional](../docs/testing.md#running); iterate at one sample on affected games.
 
 ## Generation
 

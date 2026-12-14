@@ -15,6 +15,7 @@
     ]
   },
   "truth": {
+    "window": { "from": "11:00", "to": "12:00" },
     "timeline": [
       { "id": "alice_bakes", "fact": "11:00: Alice bakes a batch of cookies and puts them in the jar on the pantry shelf." },
       { "id": "bob_plays", "fact": "11:30: Bob starts a board game against himself in the living room and writes down every move." },
@@ -62,7 +63,7 @@
       "sex": "female",
       "personality": "Cheerful and chatty, but she talks too fast when she is nervous.",
       "account": [
-        { "at": "11:00", "text": "Alice bakes a batch of oat and raisin cookies and puts them in the jar on the pantry shelf." },
+        { "at": "11:00", "clue": "alice_bakes_batch" },
         { "at": "12:00", "clue": "alice_noon" },
         { "at": "12:00", "clue": "alice_takes_back" },
         { "at": "12:05", "clue": "alice_confession" },
@@ -87,7 +88,7 @@
       "sex": "male",
       "personality": "Quiet and careful, with a love of board games.",
       "account": [
-        { "at": "11:30", "clue": "bob_alibi" },
+        { "at": "11:30", "until": "12:30", "clue": "bob_alibi" },
         { "at": "12:05", "clue": "bob_saw_apron" },
         { "at": "12:30", "text": "Bob writes down his last move and leaves the game laid out on the low table." }
       ],
@@ -142,6 +143,15 @@
       "kind": "evidence",
       "fact": "A toy mouse is wedged behind the bookshelf, covered in dust.",
       "source": { "location": "loc-living-room", "spot": "behind the bookshelf" },
+      "colour": true
+    },
+    "alice_bakes_batch": {
+      "kind": "statement",
+      "fact": "Alice says she baked oat and raisin cookies at eleven and put them in the jar on the pantry shelf.",
+      "source": { "character": "char-alice" },
+      "truth": true,
+      "reached": { "by": "first_meeting" },
+      "event": "alice_bakes",
       "colour": true
     },
     "alice_blames_bob": {

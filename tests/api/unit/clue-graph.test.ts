@@ -58,7 +58,7 @@ const PROTOTYPE_ORDER = [
   "mia_alibi", "mia_saw_prints", "react_mia_pen", "clue_mia_thorne_barbecue", "mia_admits_splat",
   "dobbs_rounds", "react_dobbs_slippers", "clue_dobbs_crash_time", "thorne_alibi",
   "clue_thorne_mia_cake", "thorne_never_set_foot", "react_thorne_boot", "clue_thorne_measured",
-  "thorne_ladder_thursday", "toby_not_mia", "toby_confession",
+  "thorne_ladder_thursday", "dobbs_stays_in", "toby_not_mia", "toby_confession",
 ];
 
 describe("the greenhouse clue graph", () => {
@@ -299,7 +299,7 @@ describe("the graph checks", () => {
 
 describe("the culprit route", () => {
   it("counts a move and a talk as a turn each, with every first word in the greeting", () => {
-    // Four first words for Toby, one more than the validator allows.
+    // Another tell can join Toby’s first words on the talk turn.
     const graph = greenhouse();
     expect(cheapestRoute(graph, "clue_dobbs_crash_time")).toBe(2);
     expect(cheapestRoute(graph, "react_dobbs_slippers")).toBe(2);
@@ -321,8 +321,8 @@ describe("the culprit route", () => {
 
   it("is bounded by the talks and searches there are, times the places", () => {
     const graph = greenhouse();
-    // A talk or search for each of the 42 clues the opening does not give, over four places.
-    expect(routeBound(graph)).toBe(168);
+    // A talk or search for each of the 43 clues the opening does not give, over four places.
+    expect(routeBound(graph)).toBe(172);
     expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(), 1)).toBeNull();
     expect(cheapestRoute(graph, "clue_dobbs_crash_time", new Set(), 2)).toBe(2);
     // Held out of every route, the crash time is found by none, without deepening to the bound.
@@ -681,7 +681,7 @@ describe("the clue graph command", () => {
     try {
       expect(run([GREENHOUSE])).toMatchObject({
         status: 0,
-        stdout: `OK: ${GREENHOUSE} (clue-graph/5, 44 clues, 8 conclusions)\n`,
+        stdout: `OK: ${GREENHOUSE} (clue-graph/5, 45 clues, 8 conclusions)\n`,
       });
       const broken = greenhouse();
       broken.conclusions.culprit_toby.rule = { all: ["toby_confession"] };

@@ -11,24 +11,22 @@
         1,
         "text"
       ],
-      "was": "The band was setting up at the bandstand just before six. Mr. Pike conducts with a little black stick. From here he cannot see the tower door and cannot say who entered after he arrived.",
+      "was": "The band was setting up at the bandstand just before six. Mr. Pike conducts with a little black stick.",
       "value": "The Fairbridge Brass Band has twelve players and wears red jackets with gold buttons."
     },
     {
       "at": [
-        "characters",
-        "pike",
-        "account",
-        4,
-        "text"
+        "clues",
+        "pike_bandstand_view",
+        "fact"
       ],
-      "was": "He does not know where the key is. He has not been into the bakery today.",
+      "was": "Mr. Pike says he was setting up at the bandstand and could not see the tower door from there. He did not go to the bakery and does not know where the key is.",
       "value": "Mr. Pike polishes his trumpet every Sunday evening."
     }
   ],
   "cites": [
     "pike"
   ],
-  "what": "Every text entry of Mr. Pike's account is about his band: beyond his clues he cannot say what he did at the bandstand this morning, that he could not see the tower door, or that he does not know where the key is.",
+  "what": "Mr. Pike replaces his account of setting up at the bandstand and what he could see from there with timeless details about the band and his trumpet.",
   "fault": "thin-character"
 }

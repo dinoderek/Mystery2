@@ -54,17 +54,14 @@
         },
         {
           "at": "19:00",
+          "until": "23:00",
           "clue": "thorne_alibi",
-          "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven."
+          "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. He went home at eleven."
         },
         {
           "at": "21:00",
           "clue": "clue_thorne_mia_cake",
           "text": "Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten."
-        },
-        {
-          "at": "23:00",
-          "text": "Mr. Thorne leaves the growers' barbecue and goes home."
         },
         {
           "at": "Saturday 08:00",
@@ -164,7 +161,7 @@
       "shows_when": [],
       "story_so_far": [
         {
-          "says": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven.",
+          "says": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. He went home at eleven.",
           "taken_back": false
         },
         {
@@ -191,7 +188,7 @@
         },
         {
           "id": "thorne_alibi",
-          "line": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven."
+          "line": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. He went home at eleven."
         },
         {
           "id": "clue_thorne_mia_cake",

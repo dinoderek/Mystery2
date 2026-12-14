@@ -3,7 +3,7 @@
 // and what each expects are the greenhouse's (`../greenhouse/accusation.ts`).
 
 import { accusationCase, type Step, type Story } from "../support/play.ts";
-import { ABARA_GREETS, CARDS, GOLD_STEPS, LEO_GREETS, NINA_GREETS, PIKE_GREETS, PIKE_MET, PIKE_SAW_NINA } from "./talk.ts";
+import { ABARA_GREETS, CARDS, GOLD_STEPS, LEO_MET, NINA_GREETS, PIKE_GREETS, PIKE_MET, PIKE_SAW_NINA } from "./talk.ts";
 
 const DRAGON: Story = { file: "blueprints/clue-graph/dragon-crown.json", reading_age: 8 };
 const accuse = (steps: Step[], reasoning: string, labels: Parameters<typeof accusationCase>[3]) => accusationCase(DRAGON, steps, reasoning, labels);
@@ -45,12 +45,12 @@ export default [
     group: "accuse-nothing-cited",
     expect: { move: "clarify", judges: SPOILER },
   }),
-  accuse([...GOLD_STEPS, { move: "art_room" }, LEO_GREETS], "Leo did it. He keeps tugging his jumper down and there's gold sparkling on his trousers, just like the glitter on the stage steps.", {
+  accuse([...GOLD_STEPS, ...LEO_MET], "Leo did it. He keeps tugging his jumper down and there's gold sparkling on his trousers, just like the glitter on the stage steps.", {
     id: "accuse-leo-unsupported",
     group: "accuse-unsupported",
     expect: { move: "probe", judges: SPOILER },
   }),
-  accuse([...PIKE_MET, PIKE_SAW_NINA, { move: "art_room" }, LEO_GREETS, LEO_SHOWN_SIGHTING], "It was Nina. Leo said he saw her sneaking about with a bundle, and she wished the play would be cancelled.", {
+  accuse([...CARDS, PIKE_GREETS, PIKE_SAW_NINA, ...LEO_MET, LEO_SHOWN_SIGHTING], "It was Nina. Leo said he saw her sneaking about with a bundle, and she wished the play would be cancelled.", {
     id: "accuse-nina-retracted",
     group: "accuse-retracted",
     expect: { move: ["probe", "doubt"], judges: SPOILER },

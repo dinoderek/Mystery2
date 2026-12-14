@@ -25,9 +25,9 @@ afterEach(() => {
 	fs.rmSync(dir, { recursive: true, force: true });
 });
 
-/** The clue-graph mock case: 13 clues in its notebook, its opening clue, tells and statements included. */
+/** The mock case's notebook includes its opening clue, tells and statements. */
 const BLUEPRINT: PlaytestBlueprint = readMockCase();
-const CLUES = 13;
+const CLUES = 14;
 
 const CHECKPOINT = { mode: 'explore', location: 'loc-kitchen', talk_character: null, people_here: [], clues: [] };
 

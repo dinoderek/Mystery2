@@ -131,7 +131,7 @@
           {
             "id": "leo_alibi",
             "kind": "statement",
-            "fact": "Leo says he was in the art room all lunchtime, painting the dragon's wing, and never went near the hall.",
+            "fact": "Leo says he was in the art room all lunchtime, painting the dragon’s wing, and never went near the hall.",
             "from": "Leo",
             "true": false,
             "why_false": "He is terrified of getting into trouble for squashing the crown."
@@ -187,7 +187,7 @@
           {
             "id": "nina_admits_practising",
             "kind": "statement",
-            "fact": "Nina says she was behind the bike shed practising her big speech. She gets so nervous that she feels sick. She asked Sam to say she was with him because she did not want anyone to laugh at her.",
+            "fact": "Nina says she was behind the bike shed practising her big speech. She gets so nervous that she feels sick. She asked Sam to say she was with him because she did not want anyone to laugh at her. From behind the shed she could not see who went into the hall.",
             "from": "Nina",
             "true": true
           },
@@ -208,21 +208,21 @@
           {
             "id": "sam_retracts",
             "kind": "statement",
-            "fact": "Sam admits Nina was not with him: he signed in at five past twelve and was on his own all lunchtime. Nina asked him to say she was with him because she was doing something secret, and he does not know what.",
+            "fact": "Sam admits Nina was not with him: he signed in at five past twelve and was on his own all lunchtime. Nina asked him to say she was with him because she was doing something secret, and he does not know what. He read his space-detective comic in the library’s comic corner, where he could not see the hall or art room.",
             "from": "Sam",
             "true": true
           },
           {
             "id": "pike_roof",
             "kind": "statement",
-            "fact": "Mr. Pike says he has been up on the bike-shed roof since twelve, mending the felt, right across from the art room windows.",
+            "fact": "Mr. Pike says he was on the bike-shed roof from noon until a quarter to one, mending the felt across from the art room windows. He climbed down when lunch ended.",
             "from": "Mr. Pike",
             "true": true
           },
           {
             "id": "clue_pike_saw_bundle",
             "kind": "statement",
-            "fact": "Mr. Pike says that at about a quarter past twelve he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon, and he looked very guilty.",
+            "fact": "Mr. Pike says that at about a quarter past twelve he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon.",
             "from": "Mr. Pike",
             "true": true
           },
@@ -231,6 +231,20 @@
             "kind": "statement",
             "fact": "Mr. Pike says that from a few minutes past twelve until a quarter to one, Nina was beside the bike shed, whispering to herself. He could see her the whole time, and she never went near the hall.",
             "from": "Mr. Pike",
+            "true": true
+          },
+          {
+            "id": "abara_staff_room",
+            "kind": "statement",
+            "fact": "Mrs. Abara says she drank her tea and checked the running order in the staff room. From there she could not see who came into the hall.",
+            "from": "Mrs. Abara",
+            "true": true
+          },
+          {
+            "id": "leo_paints_after",
+            "kind": "statement",
+            "fact": "Leo says he was in the art room painting scenery from twenty past twelve until the end of lunch.",
+            "from": "Leo",
             "true": true
           }
         ],

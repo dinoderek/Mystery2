@@ -53,7 +53,7 @@
       {
         "id": "thorne_alibi",
         "kind": "statement",
-        "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven.",
+        "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. He went home at eleven.",
         "from": "Mr. Thorne",
         "taken_back": false
       },

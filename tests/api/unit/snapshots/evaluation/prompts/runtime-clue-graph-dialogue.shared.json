@@ -45,10 +45,8 @@
         "character_id": "dove",
         "player_input": null,
         "search_query": null,
-        "revealed_clue_ids": [
-          "dove_saw_oliver"
-        ],
-        "narration": "Mrs. Dove turns, wiping her hands on her flowery apron. \"Well, hello, dear! I saw something funny this morning. At quarter past ten young Oliver came out of the marquee licking his fingers, looking very pleased with himself.\"",
+        "revealed_clue_ids": [],
+        "narration": "Mrs. Dove turns, wiping her hands on her apron. \"Hello, dear!\"",
         "is_accusation_phase": false,
         "prior_revealed_clue_ids": [
           "opening_rosette_gone",
@@ -58,6 +56,31 @@
       },
       {
         "sequence": 4,
+        "judged": false,
+        "role_name": "talk_conversation",
+        "location_id": "tea_stall",
+        "character_id": "dove",
+        "player_input": "A bun is missing and there are crumbs behind the judges’ table. Did you see anyone leave?",
+        "search_query": null,
+        "revealed_clue_ids": [
+          "dove_saw_oliver"
+        ],
+        "opened": [
+          {
+            "id": "dove_saw_oliver",
+            "cited": []
+          }
+        ],
+        "narration": "Mrs. Dove says, \"Oliver came out of the marquee at quarter past ten, licking his fingers and looking very pleased with himself.\"",
+        "is_accusation_phase": false,
+        "prior_revealed_clue_ids": [
+          "opening_rosette_gone",
+          "oliver_never_inside",
+          "tell_oliver_crumbs"
+        ]
+      },
+      {
+        "sequence": 5,
         "judged": false,
         "role_name": "accusation_start",
         "location_id": null,
@@ -75,7 +98,7 @@
         ]
       },
       {
-        "sequence": 5,
+        "sequence": 6,
         "judged": false,
         "role_name": "accusation_judge",
         "location_id": null,
@@ -93,7 +116,7 @@
         ]
       },
       {
-        "sequence": 6,
+        "sequence": 7,
         "judged": false,
         "role_name": "accusation_judge",
         "location_id": null,
@@ -111,7 +134,7 @@
         ]
       },
       {
-        "sequence": 7,
+        "sequence": 8,
         "judged": true,
         "role_name": "graph_judge",
         "location_id": "tea_stall",
@@ -131,7 +154,7 @@
       }
     ],
     "judged_sequences": [
-      7
+      8
     ]
   }
 }

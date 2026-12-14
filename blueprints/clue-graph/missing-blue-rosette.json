@@ -4,7 +4,13 @@
     "id": "missing-blue-rosette",
     "title": "The Missing Blue Rosette",
     "size": "small",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "size_overrides": {
+      "clues": {
+        "min": 15,
+        "max": 23
+      }
+    }
   },
   "opening": {
     "location": "marquee",
@@ -20,6 +26,10 @@
     ]
   },
   "truth": {
+    "window": {
+      "from": "10:25",
+      "to": "10:50"
+    },
     "timeline": [
       {
         "id": "okafor_starts_washing",
@@ -173,11 +183,8 @@
         },
         {
           "at": "10:15",
-          "text": "From quarter past ten until ten to eleven, Oliver stacks paper cups at the back of the tea stall for Mrs. Dove."
-        },
-        {
-          "at": "10:50",
-          "text": "Oliver hears Mrs. Finch cry out that the blue rosette is gone. He did not see who took it, and soon people are whispering about him."
+          "until": "10:50",
+          "clue": "oliver_stacks_cups"
         }
       ],
       "wants": {
@@ -216,6 +223,7 @@
         },
         {
           "at": "10:15",
+          "until": "10:50",
           "clue": "dove_oliver_helped"
         },
         {
@@ -224,11 +232,8 @@
         },
         {
           "at": "10:28",
-          "text": "Back at the tea stall, a long queue keeps Mrs. Dove pouring tea until twenty to eleven, and she does not look up at the marquee door. From the tea stall she cannot see inside the dog-washing tent."
-        },
-        {
-          "at": "10:50",
-          "text": "Mrs. Dove hears Mrs. Finch cry out from the marquee that the blue rosette is gone."
+          "until": "10:40",
+          "clue": "dove_pours_tea"
         }
       ],
       "wants": {
@@ -263,6 +268,7 @@
         },
         {
           "at": "09:00",
+          "until": "10:50",
           "clue": "okafor_washed_dogs"
         },
         {
@@ -275,15 +281,12 @@
         },
         {
           "at": "10:25",
-          "text": "Mr. Okafor towels and brushes dry a big sheepdog he has already washed, which takes a long time because it has so much fur. He works with his back to the tent door, so he does not see who comes and goes until he turns round to call Biscuit."
+          "until": "10:40",
+          "clue": "okafor_dries_sheepdog"
         },
         {
           "at": "10:42",
           "clue": "okafor_saw_blue"
-        },
-        {
-          "at": "10:50",
-          "text": "Mr. Okafor is still in the dog-washing tent, which he has not left all morning, when the news comes that the blue rosette is gone."
         }
       ],
       "wants": {
@@ -327,10 +330,6 @@
         {
           "at": "10:30",
           "clue": "tilly_confession"
-        },
-        {
-          "at": "10:50",
-          "text": "Tilly hears Mrs. Finch cry out from the marquee that the blue rosette is gone."
         }
       ],
       "wants": {
@@ -471,7 +470,14 @@
       },
       "truth": true,
       "reached": {
-        "by": "first_meeting"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "clue_bun_crumbs"
+            ]
+          }
+        }
       },
       "event": "oliver_helps_at_tea_stall"
     },
@@ -489,7 +495,7 @@
     },
     "dove_oliver_helped": {
       "kind": "statement",
-      "fact": "Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at twenty-five past ten, and he was still there when she came back. He never went back to the marquee.",
+      "fact": "Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at twenty-five past ten, and he was still there when she came back.",
       "source": {
         "character": "dove"
       },
@@ -501,7 +507,7 @@
     },
     "okafor_washed_dogs": {
       "kind": "statement",
-      "fact": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven.",
+      "fact": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven. He was still in the washing tent when he heard that the rosette was gone.",
       "source": {
         "character": "okafor"
       },
@@ -523,7 +529,10 @@
         "by": "gated",
         "gate": {
           "use": {
-            "any": ["clue_puddle", "clue_paw_print"]
+            "any": [
+              "clue_puddle",
+              "clue_paw_print"
+            ]
           }
         }
       },
@@ -538,7 +547,14 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "clue_paw_print"
+            ]
+          }
+        }
       },
       "event": "tilly_hides_rosette_in_bag"
     },
@@ -551,7 +567,7 @@
       "truth": false,
       "why": "Tilly took Biscuit into the marquee at half past ten and took the rosette, and she is frightened of getting into trouble.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "tell_tilly_bag": {
@@ -568,7 +584,7 @@
     },
     "tilly_last_show": {
       "kind": "statement",
-      "fact": "Tilly says Biscuit is fourteen, today is his very last dog show, and he has never won a single rosette in his whole life.",
+      "fact": "Tilly says Biscuit is fourteen and today is his very last dog show.",
       "source": {
         "character": "tilly"
       },
@@ -613,6 +629,45 @@
       },
       "event": "tilly_takes_rosette",
       "decisive": true
+    },
+    "oliver_stacks_cups": {
+      "kind": "statement",
+      "fact": "Oliver says that from quarter past ten until ten to eleven he was stacking paper cups at the back of Mrs. Dove’s tea stall. He heard Mrs. Finch cry out that the blue rosette was gone and did not see who took it.",
+      "source": {
+        "character": "oliver"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "oliver_helps_at_tea_stall",
+      "colour": true
+    },
+    "dove_pours_tea": {
+      "kind": "statement",
+      "fact": "Mrs. Dove says a long queue kept her pouring tea from twenty-eight past ten until twenty to eleven. She did not look up at the marquee door and could not see inside the dog-washing tent. Then she heard Mrs. Finch cry out from the marquee that the rosette was gone.",
+      "source": {
+        "character": "dove"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "tea_stall_queue",
+      "colour": true
+    },
+    "okafor_dries_sheepdog": {
+      "kind": "statement",
+      "fact": "Mr. Okafor says it took him fifteen minutes to dry a big sheepdog at the far tub. His back was to the door, so he did not see who came or went until he turned to call Biscuit.",
+      "source": {
+        "character": "okafor"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "okafor_dries_sheepdog",
+      "colour": true
     }
   },
   "conclusions": {

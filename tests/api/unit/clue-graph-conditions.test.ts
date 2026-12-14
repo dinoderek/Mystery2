@@ -311,15 +311,16 @@ describe("a condition in play", () => {
 
   it("names a hidden spot on the entry that completes its condition, with what comes out before it", () => {
     const graph = greenhouse();
-    graph.locations.greenhouse.spots[2].revealed_by = { all: ["toby_alibi", "toby_blames_thorne"] };
+    graph.locations.greenhouse.spots[2].revealed_by = { all: ["toby_blames_thorne", "clue_toby_thorne_ladder"] };
     const shed = replay(graph, [{ type: "move", location: "potting_shed" }] as ClueGraphEvent[]);
     const named = talkState(graph, shed, "toby").says_first.map((entry) => [entry.id, entry.names_spot?.spot]);
-    expect(named).toEqual(expect.arrayContaining([["toby_alibi", undefined], ["toby_blames_thorne", "the toppled bench"]]));
+    expect(named).toEqual(expect.arrayContaining([["toby_blames_thorne", undefined], ["clue_toby_thorne_ladder", "the toppled bench"]]));
   });
 
   it("names a hidden spot on a due tell, after that line's first words", () => {
     const graph = greenhouse();
-    graph.clues.toby_no_key = { ...graph.clues.toby_no_key, reached: { by: "first_meeting" } } as ClueGraphCase["clues"][string];
+    graph.clues.toby_alibi.reached = { by: "first_meeting" };
+    graph.clues.toby_no_key.reached = { by: "first_meeting" };
     graph.clues.react_toby_sweeping = { ...graph.clues.react_toby_sweeping, reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } } } as ClueGraphCase["clues"][string];
     graph.locations.greenhouse.spots[2].revealed_by = { all: ["react_toby_sweeping", "toby_no_key"] };
     const met = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }] as ClueGraphEvent[]);
@@ -339,7 +340,7 @@ describe("a condition in play", () => {
 
   it("shows a hidden spot once its condition holds", () => {
     const graph = greenhouse();
-    graph.locations.greenhouse.spots[2].revealed_by = { all: ["hale_found_locked", "toby_alibi"] };
+    graph.locations.greenhouse.spots[2].revealed_by = { all: ["hale_found_locked", "toby_blames_thorne"] };
     const hale = replay(graph, [{ type: "talk", character: "hale" }] as ClueGraphEvent[]);
     expect(visibleSpots(graph, hale, "greenhouse")).not.toContain("the toppled bench");
     const both = replay(graph, [
@@ -352,7 +353,7 @@ describe("a condition in play", () => {
 
   it("shows a tell whose statements came out together on the next line, as the narrator is told", () => {
     const graph = greenhouse();
-    graph.clues.react_toby_sweeping = { ...graph.clues.react_toby_sweeping, reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } } } as ClueGraphCase["clues"][string];
+    graph.clues.react_toby_sweeping = { ...graph.clues.react_toby_sweeping, reached: { by: "seen", with: { all: ["toby_blames_thorne", "clue_toby_thorne_ladder"] } } } as ClueGraphCase["clues"][string];
     expect(issues(graph)).toEqual([]);
     const before = replay(graph, [{ type: "move", location: "potting_shed" }] as ClueGraphEvent[]);
     const greeting = talkState(graph, before, "toby").says_first;
@@ -372,7 +373,7 @@ describe("a condition in play", () => {
 
   it("never offers a tell already shown again as a rider", () => {
     const graph = greenhouse();
-    graph.clues.react_toby_pocket = { ...graph.clues.react_toby_pocket, reached: { by: "seen", with: ["toby_alibi", "toby_no_key"] } } as ClueGraphCase["clues"][string];
+    graph.clues.react_toby_pocket = { ...graph.clues.react_toby_pocket, reached: { by: "seen", with: ["toby_blames_thorne", "toby_no_key"] } } as ClueGraphCase["clues"][string];
     const met = replay(graph, [{ type: "move", location: "potting_shed" }, { type: "talk", character: "toby" }] as ClueGraphEvent[]);
     expect(met.held).toContain("react_toby_pocket");
     const noKey = talkState(graph, met, "toby").answers_if_asked.find((entry) => entry.id === "toby_no_key");

@@ -117,15 +117,12 @@
         },
         {
           "at": "19:00",
+          "until": "23:00",
           "clue": "thorne_alibi"
         },
         {
           "at": "21:00",
           "clue": "clue_thorne_mia_cake"
-        },
-        {
-          "at": "23:00",
-          "text": "Mr. Thorne leaves the growers' barbecue and goes home."
         },
         {
           "at": "Saturday 08:00",
@@ -151,15 +148,12 @@
         },
         {
           "at": "19:00",
+          "until": "23:00",
           "clue": "thorne_alibi"
         },
         {
           "at": "21:00",
           "clue": "clue_thorne_mia_cake"
-        },
-        {
-          "at": "23:00",
-          "text": "Mr. Thorne leaves the growers' barbecue and goes home."
         },
         {
           "at": "Saturday 08:00",

@@ -5,13 +5,11 @@
   "changes": [
     {
       "at": [
-        "characters",
-        "okafor",
-        "account",
-        4,
-        "text"
+        "clues",
+        "okafor_dries_sheepdog",
+        "fact"
       ],
-      "was": "Mr. Okafor towels and brushes dry a big sheepdog he has already washed, which takes a long time because it has so much fur. He works with his back to the tent door, so he does not see who comes and goes until he turns round to call Biscuit.",
+      "was": "Mr. Okafor says it took him fifteen minutes to dry a big sheepdog at the far tub. His back was to the door, so he did not see who came or went until he turned to call Biscuit.",
       "value": "Mr. Okafor leaves the dog-washing tent empty and goes to the tea stall for a cup of tea and a slice of cake. He is not back in the tent until twenty to eleven."
     }
   ],

@@ -27,9 +27,14 @@ export const SEARCHED: Step[] = [{ search: "the broken side window" }, { search:
 
 export const TOBY_GREETS: Step = {
   talk: "toby",
-  narration: "Toby is sweeping the potting shed in trainers, while Mia's leaf-pattern club wellies stand by the door. He tucks his feet out of sight. \"I was at home all Friday evening, finishing my thousand-piece jigsaw. I went to bed at nine,\" he says, sweeping the same patch over and over. \"It was Mr. Thorne! He must have climbed over the fence and smashed the window to get in. On Thursday he was up his ladder, staring at Bertha with a tape measure. He said, 'Enjoy her while she lasts!'\"",
+  narration: "Toby is sweeping the potting shed. \"It was Mr. Thorne! He must have climbed over the fence and smashed the window to get in. On Thursday he was up his ladder, staring at Bertha with a tape measure. He said, 'Enjoy her while she lasts!'\"",
 };
-const TOBY_MET: Step[] = [...SEARCHED, { move: "potting_shed" }, TOBY_GREETS];
+export const TOBY_ALIBI: Step = {
+  say: "Where were you on Friday evening?",
+  reply: "\"I was at home all Friday evening, finishing my thousand-piece jigsaw. I went to bed at nine.\" Toby goes pink, sweeps the same spot again, and tucks his trainers out of sight. Mia is wearing her leaf-pattern wellies.",
+  asked: ["toby_alibi"],
+};
+const TOBY_MET: Step[] = [...SEARCHED, { move: "potting_shed" }, TOBY_GREETS, TOBY_ALIBI];
 
 export const THORNE_GREETS: Step = {
   talk: "thorne",

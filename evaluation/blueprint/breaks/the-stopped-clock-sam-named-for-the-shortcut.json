@@ -42,7 +42,7 @@
         "truth": false,
         "why": "He went across the square and into the clock tower to stop the clock, and he does not want anyone to know.",
         "reached": {
-          "by": "first_meeting"
+          "by": "asked"
         }
       },
       "value": {
@@ -54,7 +54,7 @@
         "truth": false,
         "why": "He went across the square and into the clock tower to stop the clock, and he does not want anyone to know.",
         "reached": {
-          "by": "first_meeting"
+          "by": "asked"
         },
         "decisive": true
       }

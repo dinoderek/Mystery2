@@ -17,6 +17,10 @@
     ]
   },
   "truth": {
+    "window": {
+      "from": "Wednesday 12:10",
+      "to": "12:45"
+    },
     "timeline": [
       {
         "id": "nina_slips_off_to_practise",
@@ -165,7 +169,7 @@
         },
         {
           "at": "12:15",
-          "text": "Mrs. Abara drinks her tea in the staff room and goes over the running order for the play. From the staff room she cannot see who comes into the hall."
+          "clue": "abara_staff_room"
         },
         {
           "at": "12:45",
@@ -225,7 +229,8 @@
         },
         {
           "at": "12:20",
-          "text": "Leo stays in the art room, painting scenery, until the end of lunch."
+          "until": "12:45",
+          "clue": "leo_paints_after"
         }
       ],
       "wants": {
@@ -257,11 +262,8 @@
       "account": [
         {
           "at": "Wednesday 12:00",
+          "until": "12:45",
           "clue": "nina_admits_practising"
-        },
-        {
-          "at": "12:10",
-          "text": "From where she is, Nina cannot see the hall or who goes in or out."
         },
         {
           "at": "12:45",
@@ -300,12 +302,9 @@
       "personality": "Gentle and loyal, and happiest with a comic. Easy and chatty about comics and friends; bad at lying, so when he has to fib he gets flustered and answers too fast; quick to say sorry once he is caught.",
       "account": [
         {
-          "at": "Wednesday 12:00",
+          "at": "Wednesday 12:05",
+          "until": "12:45",
           "clue": "sam_retracts"
-        },
-        {
-          "at": "12:05",
-          "text": "Sam settles on a beanbag in the comic corner of the library with his space-detective comic. From the library he cannot see the hall or the art room."
         },
         {
           "at": "12:50",
@@ -341,6 +340,7 @@
       "account": [
         {
           "at": "Wednesday 12:00",
+          "until": "12:45",
           "clue": "pike_roof"
         },
         {
@@ -349,15 +349,12 @@
         },
         {
           "at": "12:06",
+          "until": "12:45",
           "clue": "clue_pike_saw_nina"
         },
         {
           "at": "12:15",
           "clue": "clue_pike_saw_bundle"
-        },
-        {
-          "at": "12:45",
-          "text": "Mr. Pike comes down from his ladder."
         }
       ],
       "wants": {
@@ -489,14 +486,14 @@
     },
     "leo_alibi": {
       "kind": "statement",
-      "fact": "Leo says he was in the art room all lunchtime, painting the dragon's wing, and never went near the hall.",
+      "fact": "Leo says he was in the art room all lunchtime, painting the dragon’s wing, and never went near the hall.",
       "source": {
         "character": "leo"
       },
       "truth": false,
       "why": "He is terrified of getting into trouble for squashing the crown.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "react_leo_seat": {
@@ -618,7 +615,7 @@
     },
     "nina_admits_practising": {
       "kind": "statement",
-      "fact": "Nina says she was behind the bike shed practising her big speech. She gets so nervous that she feels sick. She asked Sam to say she was with him because she did not want anyone to laugh at her.",
+      "fact": "Nina says she was behind the bike shed practising her big speech. She gets so nervous that she feels sick. She asked Sam to say she was with him because she did not want anyone to laugh at her. From behind the shed she could not see who went into the hall.",
       "source": {
         "character": "nina"
       },
@@ -649,7 +646,7 @@
       "truth": false,
       "why": "Nina begged him to cover for her, and he is loyal.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "react_sam_comic": {
@@ -666,7 +663,7 @@
     },
     "sam_retracts": {
       "kind": "statement",
-      "fact": "Sam admits Nina was not with him: he signed in at five past twelve and was on his own all lunchtime. Nina asked him to say she was with him because she was doing something secret, and he does not know what.",
+      "fact": "Sam admits Nina was not with him: he signed in at five past twelve and was on his own all lunchtime. Nina asked him to say she was with him because she was doing something secret, and he does not know what. He read his space-detective comic in the library’s comic corner, where he could not see the hall or art room.",
       "source": {
         "character": "sam"
       },
@@ -688,7 +685,7 @@
     },
     "pike_roof": {
       "kind": "statement",
-      "fact": "Mr. Pike says he has been up on the bike-shed roof since twelve, mending the felt, right across from the art room windows.",
+      "fact": "Mr. Pike says he was on the bike-shed roof from noon until a quarter to one, mending the felt across from the art room windows. He climbed down when lunch ended.",
       "source": {
         "character": "pike"
       },
@@ -701,7 +698,7 @@
     },
     "clue_pike_saw_bundle": {
       "kind": "statement",
-      "fact": "Mr. Pike says that at about a quarter past twelve he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon, and he looked very guilty.",
+      "fact": "Mr. Pike says that at about a quarter past twelve he saw young Leo through the art room window. Leo tucked a bundle wrapped in his apron behind the big paper dragon.",
       "source": {
         "character": "pike"
       },
@@ -720,8 +717,39 @@
       "event": "pike_mends_roof",
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "clue_script_cards"
+            ]
+          }
+        }
       }
+    },
+    "abara_staff_room": {
+      "kind": "statement",
+      "fact": "Mrs. Abara says she drank her tea and checked the running order in the staff room. From there she could not see who came into the hall.",
+      "source": {
+        "character": "abara"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "colour": true
+    },
+    "leo_paints_after": {
+      "kind": "statement",
+      "fact": "Leo says he was in the art room painting scenery from twenty past twelve until the end of lunch.",
+      "source": {
+        "character": "leo"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "colour": true
     }
   },
   "conclusions": {

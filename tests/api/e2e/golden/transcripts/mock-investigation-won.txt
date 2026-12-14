@@ -30,7 +30,7 @@ steps
   25  "who is here?"  mode=talk actions=7
   26  "bye"  mode=explore actions=7
   27  "move to kitchen"  mode=explore actions=8
-  28  "speak to Alice"  mode=talk actions=9 clues=alice_blames_bob,alice_flour
+  28  "speak to Alice"  mode=talk actions=9 clues=alice_bakes_batch,alice_blames_bob,alice_flour
   29  "Where were you at noon?"  mode=talk actions=9 clues=alice_noon
   30  "accuse Bob"  mode=talk actions=9
   31  "Look at this: clue_score_sheet"  mode=talk actions=9 clues=alice_takes_back
@@ -114,7 +114,7 @@ pages
     step 27 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
   page 6 conversation "Alice"
     step 28 | You (investigator): "speak to Alice"
-    step 28 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
+    step 28 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she baked oat and raisin cookies at eleven and put them in the jar on the pantry shelf. Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
     step 29 | You (investigator): "Where were you at noon?"
     step 29 | Alice (character): "[Mock] Alice says: Alice says she was in the pantry at noon."
     step 30 | You (investigator): "accuse Bob"

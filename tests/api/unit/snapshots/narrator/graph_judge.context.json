@@ -261,7 +261,7 @@
         {
           "id": "mia_alibi",
           "kind": "statement",
-          "fact": "Mia says she watered Bertha at five with Mr. Dobbs's spare key, locked up and gave the key back. Then she helped her mum at the fair's cake tent from six till ten.",
+          "fact": "Mia says she watered Bertha at five with Mr. Dobbs's spare key, locked up and gave the key back. Then she helped her mum at the fair's cake tent from six till ten. At ten she finished her shift and went home with her mum.",
           "from": "Mia",
           "true": true
         },
@@ -315,7 +315,7 @@
         {
           "id": "thorne_alibi",
           "kind": "statement",
-          "fact": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven.",
+          "fact": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. He went home at eleven.",
           "from": "Mr. Thorne",
           "true": true
         },
@@ -352,6 +352,13 @@
           "kind": "statement",
           "fact": "Mr. Thorne says he measured Bertha from his ladder on Thursday, and that 'Enjoy her while she lasts' meant his Goliath would beat her at the weigh-in.",
           "from": "Mr. Thorne",
+          "true": true
+        },
+        {
+          "id": "dobbs_stays_in",
+          "kind": "statement",
+          "fact": "Mr. Dobbs says he stayed in his workshop with his tea from nine o’clock and did not go out again that night.",
+          "from": "Mr. Dobbs",
           "true": true
         }
       ],
@@ -432,7 +439,7 @@
       {
         "id": "thorne_alibi",
         "kind": "statement",
-        "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven.",
+        "text": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. He went home at eleven.",
         "from": "Mr. Thorne",
         "taken_back": false
       },

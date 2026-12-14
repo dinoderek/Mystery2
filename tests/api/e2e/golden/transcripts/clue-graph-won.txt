@@ -11,7 +11,7 @@ steps
   6  "bye"  mode=explore actions=3
   7  "go to the workshop"  mode=explore actions=4
   8  "talk to Mr. Dobbs"  mode=talk actions=5 clues=dobbs_rounds,react_dobbs_slippers
-  9  "What did you hear from your window last night? clue_dobbs_crash_time"  mode=talk actions=5 clues=clue_dobbs_crash_time
+  9  "What did you hear from your window last night? clue_dobbs_crash_time"  mode=talk actions=5 clues=dobbs_stays_in,clue_dobbs_crash_time
   10  "bye"  mode=explore actions=5
   11  "go to the garden"  mode=explore actions=6
   12  "talk to Mr. Thorne"  mode=talk actions=7 clues=thorne_alibi,clue_thorne_mia_cake,thorne_never_set_foot,react_thorne_boot
@@ -49,7 +49,7 @@ pages
     step 8 | You (investigator): "talk to Mr. Dobbs"
     step 8 | Narrator (narrator): "[Mock] Mr. Dobbs is here in Mr. Dobbs's Workshop. Mr. Dobbs is an old man in brown overalls. He wears slippers indoors. Mr. Dobbs hums the same little tune when thinking. Mr. Dobbs says: Mr. Dobbs says that on his eight o'clock rounds he shone his torch into the greenhouse. Bertha was whole, and the door was locked. Mr. Dobbs rubs the back of his neck, glances at the garden window, and says he should have gone out last night, slippers or no slippers."
     step 9 | You (investigator): "What did you hear from your window last night? clue_dobbs_crash_time"
-    step 9 | Mr. Dobbs (character): "[Mock] Mr. Dobbs says: Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again."
+    step 9 | Mr. Dobbs (character): "[Mock] Mr. Dobbs says: Mr. Dobbs says he stayed in his workshop with his tea from nine o’clock and did not go out again that night. Mr. Dobbs says that at about ten to nine last night he heard a big thud from the garden, then smashing glass. He thought it was the fox at his bins again."
   page 6 location "Mr. Dobbs's Workshop"
     step 10 | You (investigator): "bye"
     step 10 | Narrator (narrator): "[Mock] You say goodbye to Mr. Dobbs and look around again."
@@ -58,7 +58,7 @@ pages
     step 11 | Narrator (narrator): "[Mock] You arrive at Mr. Thorne's Garden. Mr. Thorne's garden is neat, with rows of leeks. A shed in the garden is covered in blue prize ribbons. A muddy patch sits empty where Goliath grew. A tall fence runs along the school garden. Mr. Thorne is here."
   page 8 conversation "Mr. Thorne"
     step 12 | You (investigator): "talk to Mr. Thorne"
-    step 12 | Narrator (narrator): "[Mock] Mr. Thorne is here in Mr. Thorne's Garden. Mr. Thorne is a big man with a bushy grey beard. He wears huge muddy boots. Mr. Thorne hums the same little tune when thinking. Mr. Thorne says: Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten. Mr. Thorne says he has never set foot in the school garden. (Mr. Thorne's ears turn red and he scuffs one huge boot on the grass.)"
+    step 12 | Narrator (narrator): "[Mock] Mr. Thorne is here in Mr. Thorne's Garden. Mr. Thorne is a big man with a bushy grey beard. He wears huge muddy boots. Mr. Thorne hums the same little tune when thinking. Mr. Thorne says: Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. He went home at eleven. Mr. Thorne says that at nine o'clock he bought carrot cake from young Mia at the fair's cake tent, across town. She was serving there from six till ten. Mr. Thorne says he has never set foot in the school garden. (Mr. Thorne's ears turn red and he scuffs one huge boot on the grass.)"
     step 13 | You (investigator): "Look at these: clue_boot_prints"
     step 13 | Mr. Thorne (character): "[Mock] Mr. Thorne says: Mr. Thorne admits he climbed over on Friday at four to measure Bertha through the window, and that the boot prints are his. He says Bertha was perfectly whole."
   page 9 location "Mr. Thorne's Garden"

@@ -378,13 +378,13 @@ describe("clue-graph sessions and turns", () => {
     graph.metadata.id = "greenhouse-due-tell";
     graph.clues.react_toby_sweeping = {
       ...graph.clues.react_toby_sweeping,
-      reached: { by: "seen", with: { all: ["toby_alibi", "toby_blames_thorne"] } },
+      reached: { by: "seen", with: { all: ["toby_blames_thorne", "clue_toby_thorne_ladder"] } },
     } as ClueGraphCase["clues"][string];
     installed(validateClueGraph(graph));
     const opened = await start(clueGraphCaseId(graph.metadata.id));
     await play(opened.game_id, "go to the potting shed");
     const greeting = await play(opened.game_id, "talk to Toby");
-    expect(greeting.revealed_clues.map((clue) => clue.id)).toEqual(expect.arrayContaining(["toby_alibi", "toby_blames_thorne"]));
+    expect(greeting.revealed_clues.map((clue) => clue.id)).toEqual(expect.arrayContaining(["toby_blames_thorne", "clue_toby_thorne_ladder"]));
     expect(greeting.revealed_clues.map((clue) => clue.id)).not.toContain("react_toby_sweeping");
     const next = await play(opened.game_id, "Nice weather today.", narrator);
     expect(next.revealed_clues.map((clue) => clue.id)).toContain("react_toby_sweeping");
@@ -492,6 +492,7 @@ describe("clue-graph sessions and turns", () => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");
+    await play(opened.game_id, "Were you at home on Friday? toby_alibi");
     const chain = ["toby_drops_burglar", "toby_blames_mia", "toby_not_mia", "toby_confession"];
     const line = await play(opened.game_id, "Toby, please, what really happened?", reporting(["toby_confession"]));
     expect(line.revealed_clues.map((clue) => [clue.id, clue.text])).toEqual(chain.map((id) => [id, noted(id)]));
@@ -499,7 +500,7 @@ describe("clue-graph sessions and turns", () => {
     expect(after.events.at(-1)).toMatchObject({ type: "line", opened: ["toby_confession"], notebook: Object.fromEntries(chain.map((id) => [id, noted(id)])) });
     const state = deriveClueGraph(after.graph, after.events);
     expect(state.play.retracted).toEqual(["toby_blames_thorne", "toby_blames_mia", "toby_alibi", "toby_no_key"]);
-    expect(state.notebook.filter((entry) => entry.taken_back).map((entry) => entry.id)).toEqual(["toby_alibi", "toby_blames_thorne", "toby_blames_mia"]);
+    expect(state.notebook.filter((entry) => entry.taken_back).map((entry) => entry.id)).toEqual(["toby_blames_thorne", "toby_alibi", "toby_blames_mia"]);
     expect(graph.clues.toby_confession.kind).toBe("statement");
   });
 
@@ -559,6 +560,7 @@ describe("clue-graph sessions and turns", () => {
     const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
     await play(opened.game_id, "go to the potting shed");
     await play(opened.game_id, "talk to Toby");
+    await play(opened.game_id, "Were you at home on Friday? toby_alibi");
     let farewell = "";
     const keeping = (profile: Profile): AIProvider => {
       const inner = createAIProviderFromProfile(profile);
@@ -802,7 +804,7 @@ describe("clue-graph sessions and turns", () => {
       }));
       const greeting = await play(opened.game_id, "talk to Toby", confused);
       expect(greeting.revealed_clues.map((clue) => [clue.id, clue.text])).toEqual(
-        ["toby_alibi", "react_toby_sweeping", "react_toby_trainers", "toby_blames_thorne", "clue_toby_thorne_ladder"].map((id) => [
+        ["toby_blames_thorne", "clue_toby_thorne_ladder"].map((id) => [
           id,
           noted(id),
         ]),
@@ -871,6 +873,7 @@ describe("clue-graph sessions and turns", () => {
       const opened = await start(clueGraphCaseId("greenhouse-prizewinner"));
       await play(opened.game_id, "go to the potting shed", notingAll(seen));
       await play(opened.game_id, "talk to Toby", notingAll(seen));
+      await play(opened.game_id, "Were you at home on Friday? toby_alibi", notingAll(seen));
       await play(opened.game_id, "bye", notingAll(seen));
       const farewell = seen.get("talk_end") as { talk_context: { active_character: { clues: Array<{ id: string; text: string }> } } };
       const clues = farewell.talk_context.active_character.clues;

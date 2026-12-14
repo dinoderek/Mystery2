@@ -1,0 +1,34 @@
+{
+  "id": "dragon-crown-pike-gives-away-sams-lie",
+  "case": "dragon-crown",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "clue_pike_saw_nina",
+        "reached"
+      ],
+      "was": {
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "clue_script_cards"
+            ]
+          }
+        }
+      },
+      "value": {
+        "by": "first_meeting"
+      }
+    }
+  ],
+  "cites": [
+    "pike",
+    "clue_pike_saw_nina",
+    "sam_alibi_nina"
+  ],
+  "what": "Mr. Pike immediately volunteers that Nina was beside the bike shed all through the window. This gives away the truth behind Sam’s library lie without first finding her script cards or the library sign-in sheet.",
+  "fault": "free-surface-gives-away"
+}

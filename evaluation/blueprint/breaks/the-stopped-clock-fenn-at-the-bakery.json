@@ -5,13 +5,11 @@
   "changes": [
     {
       "at": [
-        "characters",
-        "fenn",
-        "account",
-        3,
-        "text"
+        "clues",
+        "fenn_holds_ladder",
+        "fact"
       ],
-      "was": "She helped Mayor Bramble hang bunting at the library front, holding the ladder beside her until half past six and facing the library wall. She does not know who stopped the clock. She has not visited the bakery or the bandstand today.",
+      "was": "Ms. Fenn says she held Mayor Bramble’s ladder beside the library from six until half past six while they put up bunting. She was facing the library wall and could not see who stopped the clock. She did not go to the bakery or bandstand.",
       "value": "Ms. Fenn walked over to Okafor's Bakery for a sticky bun, and was back at the library at half past six. She does not know who stopped the clock."
     }
   ],

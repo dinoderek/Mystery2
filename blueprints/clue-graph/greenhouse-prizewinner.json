@@ -18,6 +18,10 @@
     ]
   },
   "truth": {
+    "window": {
+      "from": "Friday 20:00",
+      "to": "Saturday 07:30"
+    },
     "timeline": [
       {
         "id": "toby_leaves_greenhouse_unlocked",
@@ -294,6 +298,7 @@
         },
         {
           "at": "Friday 17:00",
+          "until": "22:00",
           "clue": "mia_alibi"
         },
         {
@@ -303,10 +308,6 @@
         {
           "at": "21:00",
           "clue": "clue_mia_thorne_barbecue"
-        },
-        {
-          "at": "22:00",
-          "text": "Mia's shift at the cake tent ends, and she goes home with her mum."
         },
         {
           "at": "Saturday 08:00",
@@ -354,7 +355,7 @@
         },
         {
           "at": "21:00",
-          "text": "Mr. Dobbs stays in his workshop with his tea and does not go out again that night."
+          "clue": "dobbs_stays_in"
         }
       ],
       "wants": {
@@ -398,15 +399,12 @@
         },
         {
           "at": "19:00",
+          "until": "23:00",
           "clue": "thorne_alibi"
         },
         {
           "at": "21:00",
           "clue": "clue_thorne_mia_cake"
-        },
-        {
-          "at": "23:00",
-          "text": "Mr. Thorne leaves the growers' barbecue and goes home."
         },
         {
           "at": "Saturday 08:00",
@@ -663,7 +661,7 @@
       "truth": false,
       "why": "He is scared of getting into trouble.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "react_toby_sweeping": {
@@ -849,7 +847,7 @@
     },
     "mia_alibi": {
       "kind": "statement",
-      "fact": "Mia says she watered Bertha at five with Mr. Dobbs's spare key, locked up and gave the key back. Then she helped her mum at the fair's cake tent from six till ten.",
+      "fact": "Mia says she watered Bertha at five with Mr. Dobbs's spare key, locked up and gave the key back. Then she helped her mum at the fair's cake tent from six till ten. At ten she finished her shift and went home with her mum.",
       "source": {
         "character": "mia"
       },
@@ -966,7 +964,7 @@
     },
     "thorne_alibi": {
       "kind": "statement",
-      "fact": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven.",
+      "fact": "Mr. Thorne says he was at the fair all evening with Goliath, at the growers' barbecue from seven till eleven. He went home at eleven.",
       "source": {
         "character": "thorne"
       },
@@ -1058,6 +1056,18 @@
       },
       "colour": true,
       "event": "thursday_splat_wish_and_ladder"
+    },
+    "dobbs_stays_in": {
+      "kind": "statement",
+      "fact": "Mr. Dobbs says he stayed in his workshop with his tea from nine o’clock and did not go out again that night.",
+      "source": {
+        "character": "dobbs"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "colour": true
     }
   },
   "conclusions": {

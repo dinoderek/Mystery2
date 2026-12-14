@@ -56,9 +56,9 @@ clue graph (`docs/clue-graph.md`).
 ## The gate
 
 Any non-documentation change finishes with `npm test`; rerun it after any
-code edit, before review. It takes one to two minutes. A documentation-only
-edit reruns `./dev test word-budgets doc-refs`. Run it in the background into a log named
-after the worktree:
+code edit, before review. It takes about 80 seconds, up to two and a half
+minutes. A documentation-only edit reruns `./dev test word-budgets doc-refs`.
+Run it in the background into a log named after the worktree:
 
 ```bash
 ( npm test; echo "GATE_EXIT=$?" ) > "/tmp/gate-$(basename "$PWD").log" 2>&1

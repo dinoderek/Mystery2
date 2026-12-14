@@ -122,6 +122,8 @@ describe("nearBudget", () => {
 
   it("never warns for a prompt or judge a run reads, whose budget tracks its count", () => {
     expect(nearBudget([{ path: "evaluation/judges/gm-x.md", words: 100 }], registry)).toEqual([]);
+    const template = "evaluation/judge-harness/template/README.md";
+    expect(nearBudget([{ path: template, words: 100 }], new Map([[template, 100]]))).toEqual([]);
   });
 
   it("names the doc, its count and its share of the budget", () => {

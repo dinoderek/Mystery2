@@ -51,8 +51,8 @@ file or path, untracked included, names a retired case format.
   `docs/word-budgets.tsv`, has no row, or a row names a missing file. Every
   `.md` but `docs/diary.md` counts, by `wc -w`.
   Symlinks such as `CLAUDE.md` answer to their target's row. A doc agents
-  read (`AGENTS.md`, `QUICKSTART.md`, `docs/`, READMEs) gets about 115% of
-  its count, and the check warns from 90%: plan the split then, in a
+  read (`AGENTS.md`, `QUICKSTART.md`, `docs/`, READMEs) is raised to about
+  115% of its count when the operator agrees, and the check warns from 90%: plan the split then, in a
   docs-only change. A prompt, judge or template a run reads sits at its count
   rounded up to 50, since every run pays for its length. Raising a budget is
   the operator's decision.

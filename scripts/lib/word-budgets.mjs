@@ -8,7 +8,8 @@
  * `path<TAB>budget` row per doc. Budgets are multiples of BUDGET_STEP.
  *
  * Two kinds of file have rows. A doc agents read (`isCheckedDoc`: AGENTS.md,
- * QUICKSTART.md, `docs/`, READMEs) gets headroom (HEADROOM_SHARE) and a warning
+ * QUICKSTART.md, `docs/`, READMEs) gets about 115% of its words when the
+ * operator agrees to raise it, and a warning
  * from WARN_SHARE of its budget, so a split is planned before an edit is
  * blocked. A prompt, judge or template a run reads sits at its count rounded
  * up, with no warning: every run pays for its length.
@@ -41,9 +42,6 @@ export function countWords(text) {
 
 /** Percent of its budget at which a doc agents read draws a warning. */
 export const WARN_SHARE = 90;
-
-/** Percent of its words an agreed doc budget allows. */
-export const HEADROOM_SHARE = 115;
 
 /** The budget a doc of `words` words would get: up to the next BUDGET_STEP. */
 export function suggestBudget(words) {

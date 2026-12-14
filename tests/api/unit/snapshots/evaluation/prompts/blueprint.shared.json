@@ -663,7 +663,10 @@
         "why": "He is scared of getting into trouble.",
         "reached": {
           "by": "asked"
-        }
+        },
+        "contradicts": [
+          "toby_confession"
+        ]
       },
       "react_toby_sweeping": {
         "kind": "tell",
@@ -856,7 +859,10 @@
         "reached": {
           "by": "first_meeting"
         },
-        "event": "friday_prints_and_fair"
+        "event": "friday_prints_and_fair",
+        "confirms": [
+          "clue_thorne_mia_cake"
+        ]
       },
       "mia_saw_prints": {
         "kind": "statement",

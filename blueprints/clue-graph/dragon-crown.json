@@ -635,7 +635,10 @@
           }
         }
       },
-      "colour": true
+      "colour": true,
+      "confirms": [
+        "clue_pike_saw_nina"
+      ]
     },
     "sam_alibi_nina": {
       "kind": "statement",
@@ -647,7 +650,10 @@
       "why": "Nina begged him to cover for her, and he is loyal.",
       "reached": {
         "by": "asked"
-      }
+      },
+      "contradicts": [
+        "clue_pike_saw_nina"
+      ]
     },
     "react_sam_comic": {
       "kind": "tell",

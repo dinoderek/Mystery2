@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 14 Dec | [When the accounts meet](#when-the-accounts-meet) | blueprints |
 | 13-14 Dec | [The cases put alibis in the notebook](#the-cases-put-alibis-in-the-notebook) | blueprints, judges, evals |
 | 13 Dec | [Testimony gets a clue](#testimony-gets-a-clue) | blueprints, evals |
 | 13 Dec | [A talk prompt written from the principles](#a-talk-prompt-written-from-the-principles) | narrator, evals |
@@ -69,6 +70,19 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 12-14 Dec
+
+### When the accounts meet
+
+*blueprints*
+
+- **Problem** Alice says she saw Bob in the kitchen at noon, while Bob says
+  he was playing a game in the living room all morning. The notebook showed both lines in isolation.
+- **Detected** The case and notebook design called for a way for the child
+  to spot the clash before Alice takes back her claim.
+- **Solution** The six mysteries now link accounts that back each other up
+  or disagree. The mock mystery links Alice's claim, Bob's alibi and the score sheet.
+- **Result** Both clues show the relationship once found. The toast points
+  the child to the notebook, and Alice's retraction keeps the earlier clash visible.
 
 ### The cases put alibis in the notebook
 

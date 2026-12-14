@@ -65,6 +65,8 @@ on every route. `metadata.difficulty` is the brief's;
    are secret, give them a false statement covering the window, reached
    `asked`. Its fact answers "Where were you at the time?" while their
    account records what really happened.
+   Link matching window accounts with `confirms`, and incompatible accounts
+   with `contradicts`. Two lies may confirm each other, as with a shared alibi.
    Keep opinions in `views`, timeless facts in `about`, and readings in
    clues. Add `common_knowledge` without bypassing earned clues.
 8. **Check, then the pictures.** Run the checks below and fix what fails.

@@ -249,6 +249,11 @@ const decisive = z.literal(true).optional();
 /** The timeline entry, by its ID, that this clue is a trace of; a standing fact names none. */
 const event = id.optional();
 
+export const AUTHORED_LINK_FIELDS = ["confirms", "contradicts"] as const;
+
+/** Optional clue IDs for relationships authored once and read both ways. */
+const authoredLinks = { confirms: ids(1).optional(), contradicts: ids(1).optional() };
+
 const EvidenceSchema = z
   .object({
     kind: z.literal("evidence"),
@@ -260,6 +265,7 @@ const EvidenceSchema = z
     event,
     decisive,
     colour,
+    ...authoredLinks,
   })
   .strict();
 
@@ -278,6 +284,7 @@ const StatementSchema = z
     event,
     decisive,
     colour,
+    ...authoredLinks,
   })
   .strict();
 
@@ -291,6 +298,7 @@ const TellSchema = z
     event,
     decisive,
     colour,
+    ...authoredLinks,
   })
   .strict();
 

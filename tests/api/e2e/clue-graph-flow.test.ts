@@ -7,15 +7,10 @@
 
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
-import { clueGraphCaseId, GameGetResponseSchema, GameTurnResponseSchema, validateClueGraph } from "@my2/shared";
+import { clueGraphCaseId, GameGetResponseSchema, GameTurnResponseSchema, validateClueGraph, type NotebookLink } from "@my2/shared";
 import { API_URL, readStoredEvents, sendLine, setStoredActionCount, setupApiTestAuth } from "../integration/helpers";
 
-async function playThrough(
-  tag: string,
-  lines: string[],
-  caseId = "greenhouse-prizewinner",
-  prepare: (gameId: string) => void = () => {},
-) {
+async function startCase(tag: string, caseId: string) {
   const auth = await setupApiTestAuth(tag);
   const started = await fetch(`${API_URL}/game-start`, {
     method: "POST",
@@ -26,6 +21,16 @@ async function playThrough(
   const { game_id: gameId } = await started.json();
   const enter = await fetch(`${API_URL}/game-enter`, { method: "POST", headers: auth.headers, body: JSON.stringify({ game_id: gameId }) });
   expect(enter.status).toBe(200);
+  return { auth, gameId };
+}
+
+async function playThrough(
+  tag: string,
+  lines: string[],
+  caseId = "greenhouse-prizewinner",
+  prepare: (gameId: string) => void = () => {},
+) {
+  const { auth, gameId } = await startCase(tag, caseId);
   prepare(gameId);
   const clues: string[] = [];
   const takenBack: string[] = [];
@@ -51,38 +56,61 @@ const HEARD_OUT = (who: string) => [`It was ${who}`, "Because I say so", `${who}
 const greenhouse = () =>
   validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/greenhouse-prizewinner.json", "utf8")));
 
-it("publishes held notebook links on the retraction turn and after reopening the game", async () => {
-  const { answers, last, gameId, auth } = await playThrough("notebook-links", [
-    "go to living room",
-    "look around",
-    "go to kitchen",
-    "talk to Alice",
-    "Look at this: clue_score_sheet",
-  ], "mock-case");
+it("publishes only held notebook links with the same shape in turns and reopened games", async () => {
+  const { gameId, auth } = await startCase("notebook-links", "mock-case");
   const held = new Set(["cookies_gone"]);
-  for (const answer of answers.slice(0, -1)) {
-    if (answer.kind !== "turn") throw new Error("Expected a played turn");
-    for (const clue of answer.revealed_clues) held.add(clue.id);
-    expect(Object.keys(answer.clue_links).sort()).toEqual([...held].sort());
-    expect(Object.values(answer.clue_links).flat()).toEqual([]);
-  }
-  expect(held).toContain("alice_blames_bob");
-  expect(held).not.toContain("alice_takes_back");
-  const expected = [
-    { kind: "taken_back_by", to: ["alice_takes_back"] },
-    { kind: "broken_by", to: ["clue_score_sheet"] },
+  const authored: Record<string, NotebookLink[]> = {
+    alice_blames_bob: [{ kind: "doesnt_fit", to: ["bob_alibi"] }],
+    clue_score_sheet: [{ kind: "backed_up_by", to: ["bob_alibi"] }],
+    bob_alibi: [
+      { kind: "doesnt_fit", to: ["alice_blames_bob"] },
+      { kind: "backed_up_by", to: ["clue_score_sheet"] },
+    ],
+  };
+  const afterRetraction: Record<string, NotebookLink[]> = {
+    ...authored,
+    alice_blames_bob: [
+      { kind: "taken_back_by", to: ["alice_takes_back"] },
+      { kind: "broken_by", to: ["clue_score_sheet"] },
+      ...authored.alice_blames_bob,
+    ],
+  };
+  const steps = [
+    { line: "talk to Alice", found: "alice_blames_bob" },
+    { line: "bye" },
+    { line: "go to living room" },
+    { line: "look around", found: "clue_score_sheet" },
+    { line: "talk to Bob", found: "bob_alibi", links: authored, completesLink: true },
+    { line: "bye", links: authored },
+    { line: "search behind the bookshelf", found: "clue_bookshelf_toy", links: authored },
+    { line: "go to kitchen", links: authored },
+    { line: "talk to Alice", links: authored },
+    { line: "Look at this: clue_score_sheet", found: "alice_takes_back", links: afterRetraction, completesLink: true },
   ];
-  if (last?.kind !== "turn") throw new Error("Expected a retraction turn");
-  expect(last.revealed_clues.map((clue) => clue.id)).toContain("alice_takes_back");
-  expect(last.clue_links.alice_blames_bob).toEqual(expected);
 
-  const response = await fetch(`${API_URL}/game-get?game_id=${gameId}`, { headers: auth.headers });
-  expect(response.status).toBe(200);
-  const resumed = GameGetResponseSchema.parse(await response.json());
-  expect(resumed.state.discovered_clues?.find((clue) => clue.id === "alice_blames_bob")).toMatchObject({
-    taken_back: true,
-    links: expected,
-  });
+  for (const { line, found, links, completesLink } of steps) {
+    const response = await sendLine(auth, gameId, line);
+    expect(response.status, line).toBe(200);
+    const raw = await response.json();
+    const answer = GameTurnResponseSchema.parse(raw);
+    if (answer.kind !== "turn") throw new Error(`Expected a played turn for ${line}`);
+    for (const clue of answer.revealed_clues) held.add(clue.id);
+    if (found) expect(answer.revealed_clues.map(({ id }) => id)).toContain(found);
+    const expected = Object.fromEntries([...held].map((id) => [id, links?.[id] ?? []]));
+    expect(raw.clue_links, line).toEqual(expected);
+    expect(raw.clue_link_completed, line).toBe(completesLink ?? false);
+    expect(raw, line).toEqual(answer);
+    for (const clue of answer.revealed_clues) expect(clue.links).toEqual(expected[clue.id]);
+
+    const reopened = await fetch(`${API_URL}/game-get?game_id=${gameId}`, { headers: auth.headers });
+    expect(reopened.status).toBe(200);
+    const rawReopened = await reopened.json();
+    const resumed = GameGetResponseSchema.parse(rawReopened);
+    expect(rawReopened).toEqual(resumed);
+    const notebook = resumed.state.discovered_clues ?? [];
+    expect(Object.fromEntries(notebook.map(({ id, links }) => [id, links]))).toEqual(expected);
+    expect(notebook.find(({ id }) => id === "alice_blames_bob")?.taken_back).toBe(links === afterRetraction);
+  }
 });
 
 describe("the greenhouse clue-graph case", () => {

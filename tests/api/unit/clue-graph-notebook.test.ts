@@ -8,6 +8,8 @@ const ALICE = "char-alice";
 const LIE = "alice_blames_bob";
 const RETRACTION = "alice_takes_back";
 const SHEET = "clue_score_sheet";
+const BOB = "char-bob";
+const ALIBI = "bob_alibi";
 const BEFORE: ClueGraphEvent[] = [
   { type: "move", location: "loc-living-room" },
   { type: "search" },
@@ -83,5 +85,39 @@ describe("earned notebook links", () => {
       { kind: "taken_back_by", to: [RETRACTION] },
       { kind: "broken_by", to: ["clue_jar"] },
     ]);
+  });
+});
+
+describe("authored notebook links", () => {
+  it("shows both directions only after discovery and keeps them after retraction", () => {
+    const graph = readMockCaseGraph();
+    const before = deriveClueGraph(graph, BEFORE).notebook;
+    expect(before.find((clue) => clue.id === LIE)?.links).toEqual([]);
+    expect(before.find((clue) => clue.id === SHEET)?.links).toEqual([]);
+    expect(before.map((clue) => clue.id)).not.toContain(ALIBI);
+
+    const events: ClueGraphEvent[] = [
+      ...BEFORE.slice(0, 2),
+      { type: "talk", character: BOB },
+      ...BEFORE.slice(2),
+    ];
+    const authored = [
+      { id: LIE, taken_back: false, links: [{ kind: "doesnt_fit", to: [ALIBI] }] },
+      { id: ALIBI, taken_back: false, links: [
+        { kind: "backed_up_by", to: [SHEET] },
+        { kind: "doesnt_fit", to: [LIE] },
+      ] },
+      { id: SHEET, taken_back: false, links: [{ kind: "backed_up_by", to: [ALIBI] }] },
+    ];
+    expect(deriveClueGraph(graph, events).notebook).toEqual(expect.arrayContaining(
+      authored.map((entry) => expect.objectContaining(entry)),
+    ));
+
+    const after = deriveClueGraph(graph, [...events, retract([SHEET])]).notebook;
+    expect(after.find((clue) => clue.id === LIE)).toMatchObject({
+      taken_back: true,
+      links: expect.arrayContaining(authored[0].links),
+    });
+    expect(after.find((clue) => clue.id === ALIBI)).toMatchObject(authored[1]);
   });
 });

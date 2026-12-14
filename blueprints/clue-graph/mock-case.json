@@ -137,7 +137,10 @@
       "kind": "evidence",
       "fact": "The board game's score sheet shows a move written in Bob's handwriting every five minutes from half past eleven to half past twelve.",
       "source": { "location": "loc-living-room" },
-      "event": "bob_plays"
+      "event": "bob_plays",
+      "confirms": [
+        "bob_alibi"
+      ]
     },
     "clue_bookshelf_toy": {
       "kind": "evidence",
@@ -160,7 +163,10 @@
       "source": { "character": "char-alice" },
       "truth": false,
       "why": "She wants the blame off herself.",
-      "reached": { "by": "first_meeting" }
+      "reached": { "by": "first_meeting" },
+      "contradicts": [
+        "bob_alibi"
+      ]
     },
     "alice_flour": {
       "kind": "tell",

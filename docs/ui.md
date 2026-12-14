@@ -41,10 +41,9 @@ screens use `dvh`, never `h-screen` or `vh`. Below `lg:` art stacks above text.
 Side by side, text and art start at equal widths. Drag the divider to save its
 position. In Settings → Reading display, profiles can preview and save
 transcript size, font, style, colour and text width.
-The session follows the visual viewport (`domain/viewport.ts`).
-Art shrinks then vanishes under 96 px; below 480 px the title goes.
-On touch, compact buttons share the status row above input. Tap status to
-open its details above the row.
+The session follows the visual viewport (`domain/viewport.ts`). Art shrinks
+then vanishes under 96 px, the title below 480 px. On touch, compact buttons
+share the status row above input. Tap status for details.
 
 Fragile:
 
@@ -58,9 +57,9 @@ Fragile:
 and Escape closes. `[ END TALK ]` sends `bye` and `[ BACK ]` sends `back` during
 an accusation, with the usual [accusation rules](game.md#the-accusation).
 
-CLUES lists leads first, marked `[ NEW ]` on their turn. Clues show Found or
-Said and their status. All, New and Taken back filter clues grouped by source.
-Tap a link to jump to its clue.
+CLUES shows `[ NEW ]` leads first. Clues show Found or Said and their status.
+Filter by All, New, Taken back or Doesn't fit. Tap a link to jump to its clue.
+Completing a link shows “This connects to something in your notebook”.
 
 ## Styling
 

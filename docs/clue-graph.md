@@ -31,9 +31,8 @@ Clue-logic prompts state it verbatim
 
 ## The case file
 
-One JSON file with `"format": "clue-graph/5"` and maps keyed by ID. State
-facts with every name, time, place and object. Unknown fields and retired
-formats are rejected by name (`scripts/migrate-clue-graph-5.mjs`).
+One JSON file with `"format": "clue-graph/5"` and maps keyed by ID.
+Unknown fields and retired formats fail (`scripts/migrate-clue-graph-5.mjs`).
 
 - A spot with `revealed_by` is hidden until it holds.
 - `personality` and `wants` (`want`, `fear`) direct the narrator.
@@ -54,9 +53,11 @@ formats are rejected by name (`scripts/migrate-clue-graph-5.mjs`).
 ## Validation
 
 `npm run validate:clue-graph -- <file>` names each fault's field;
-`node scripts/print-clue-graph-trails.mjs <file>` prints routes. References must fit: `after`, `takes_back`, `hinted_by` and `seen.with` name the same character's clues, or conclusions on only those;
-the cover names what the case holds;
-`clears` names a suspect; one culprit, named by one conclusion. From the opening, without bluffs, it rejects:
+`node scripts/print-clue-graph-trails.mjs <file>` prints routes. `after`,
+`takes_back`, `hinted_by` and `seen.with` refer to the same character's clues
+or conclusions resting only on them.
+The cover references case content, `clears` references a suspect, and one
+conclusion names the sole culprit. From the opening, without bluffs, it rejects:
 
 - a clue never reached;
 - a worded gate no tell hints at;
@@ -129,11 +130,11 @@ else derives from it.
 - **Search** (`graph_search`) gives one clue: the spot's the engine names,
   else a visible spot's, the room's or none, as the narrator picks
   ([hidden spots](ai-runtime.md#what-each-role-sees)).
-- **Notebook**. Events supply clue lines, leads and retractions.
-  Retracted statements link to their replacement and its cited clues.
-  A replacement in a chain uses the opened secret's citations.
-  Links join held clues. Truth and rules stay server-side
-  ([`leads.ts`](../packages/game-engine/src/clue-graph/leads.ts)).
+- **Notebook**. A retraction links to its replacement and the opened gate's
+  citations, including through chains. `confirms` and `contradicts` join two
+  held clues in both directions, even after retraction. The validator checks
+  the [case format](../packages/shared/prompts/case-format.md) rules. Truth
+  and gates stay server-side.
 
 ## Accusation
 

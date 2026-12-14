@@ -3,7 +3,7 @@
 // the notebook never shows a conclusion.
 
 import { gateOpens } from "../../../shared/src/clue-graph-reach.ts";
-import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
+import { AUTHORED_LINK_FIELDS, type ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import type { NotebookLink } from "../../../shared/src/mystery-api-contracts.ts";
 import {
   applyEvent,
@@ -44,6 +44,8 @@ interface LinkedNotebookEntry extends NotebookEntry {
   links: NotebookLink[];
 }
 
+const authoredLinkKind = { confirms: "backed_up_by", contradicts: "doesnt_fit" } as const;
+
 function fromLabel(graph: ClueGraphCase, id: string): string {
   const clue = graph.clues[id];
   if (clue.kind !== "evidence") return graph.characters[clue.source.character].name;
@@ -77,6 +79,17 @@ export function notebook(
   const entries = heldClues(graph, play);
   if (!citedBy) return entries;
   const links = new Map(play.held.map((id) => [id, [] as NotebookLink[]]));
+  addRetractions(graph, play, citedBy, links);
+  addAuthoredLinks(graph, links);
+  return entries.map((clue) => ({ ...clue, links: links.get(clue.id) ?? [] }));
+}
+
+function addRetractions(
+  graph: ClueGraphCase,
+  play: ClueGraphPlay,
+  citedBy: ReadonlyMap<string, string[]>,
+  links: Map<string, NotebookLink[]>,
+) {
   const retracted = new Set(play.retracted);
   for (const id of play.held) {
     const clue = graph.clues[id];
@@ -88,7 +101,19 @@ export function notebook(
       addTargets(relations, "broken_by", (citedBy.get(id) ?? []).filter((cited) => links.has(cited)));
     }
   }
-  return entries.map((clue) => ({ ...clue, links: links.get(clue.id) ?? [] }));
+}
+
+function addAuthoredLinks(graph: ClueGraphCase, links: Map<string, NotebookLink[]>) {
+  for (const [id, from] of links) {
+    for (const field of AUTHORED_LINK_FIELDS) {
+      for (const target of graph.clues[id][field] ?? []) {
+        const to = links.get(target);
+        if (!to) continue;
+        addTargets(from, authoredLinkKind[field], [target]);
+        addTargets(to, authoredLinkKind[field], [id]);
+      }
+    }
+  }
 }
 
 function addTargets(links: NotebookLink[], kind: NotebookLink["kind"], targets: string[]) {

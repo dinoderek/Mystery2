@@ -115,10 +115,16 @@ export function clueMark(clue: DiscoveredClue): 'taken back' | 'noticed' | null 
   return clue.kind === 'tell' ? 'noticed' : null;
 }
 
-export type ClueStatus = 'New this turn' | 'Held' | 'Taken back';
+export type ClueStatus = 'New this turn' | 'Held' | 'Taken back' | "Doesn't fit" | 'Confirmed';
+
+export function doesntFit(clue: DiscoveredClue): boolean {
+  return clue.links.some(({ kind }) => kind === 'doesnt_fit');
+}
 
 export function clueStatus(clue: DiscoveredClue, newIds: ReadonlySet<string>): ClueStatus {
   if (clue.taken_back) return 'Taken back';
+  if (doesntFit(clue)) return "Doesn't fit";
+  if (clue.links.some(({ kind }) => kind === 'backed_up_by')) return 'Confirmed';
   return newIds.has(clue.id) ? 'New this turn' : 'Held';
 }
 

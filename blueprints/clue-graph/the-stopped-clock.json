@@ -750,7 +750,10 @@
       "why": "He left the tower door propped open while he went for breakfast, and he is afraid the council will retire him at once if they find out. He only glimpsed Ms. Fenn on the ladder as he left at one minute past six, and says he watched her the whole time to make his story sound solid.",
       "reached": {
         "by": "asked"
-      }
+      },
+      "contradicts": [
+        "bramble_door_brick"
+      ]
     },
     "hobbs_crumbs": {
       "kind": "tell",
@@ -1205,7 +1208,10 @@
         "by": "asked"
       },
       "event": "bramble_checks_clock",
-      "colour": true
+      "colour": true,
+      "confirms": [
+        "bramble_fenn_bunting"
+      ]
     },
     "pike_bandstand_view": {
       "kind": "statement",

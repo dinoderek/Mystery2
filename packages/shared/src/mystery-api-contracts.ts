@@ -151,7 +151,7 @@ export const ClueOriginSchema = z.discriminatedUnion("kind", [
  * A relationship between clues already in the player's notebook.
  */
 export const NotebookLinkSchema = z.object({
-  kind: z.enum(["taken_back_by", "broken_by"]),
+  kind: z.enum(["taken_back_by", "broken_by", "doesnt_fit", "backed_up_by"]),
   to: z.array(z.string().min(1)).min(1),
 });
 
@@ -212,6 +212,8 @@ export const TurnPlayedResponseSchema = z.object({
   taken_back: z.array(z.string().min(1)),
   /** Links for every held clue, including clues found before this turn. */
   clue_links: z.record(z.array(NotebookLinkSchema)),
+  /** A discovery on this turn completed a notebook link. */
+  clue_link_completed: z.boolean(),
   /** Set when this turn ended the case. */
   result: OutcomeSchema.nullable(),
 });

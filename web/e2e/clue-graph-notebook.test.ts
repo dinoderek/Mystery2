@@ -5,8 +5,8 @@ import { listOnlyMockCase } from './session-helpers';
 
 // The greenhouse clue-graph case on the real server and the mock narrator: the
 // notebook lists a lead marked new, then shows a statement as taken back.
-test('the notebook shows a new lead, then a statement taken back', async ({ page }) => {
-  await signInAsTestProfile(page, 'clue-graph-notebook');
+test('the notebook shows a new lead, then a statement taken back', async ({ page }, testInfo) => {
+  await signInAsTestProfile(page, 'clue-graph-notebook', 7);
   const catalog = await (await page.request.get('/api/blueprints-list')).json();
   const index = catalog.blueprints.findIndex(
     (entry: { id: string }) => entry.id === clueGraphCaseId('greenhouse-prizewinner'),
@@ -71,6 +71,11 @@ test('the notebook shows a new lead, then a statement taken back', async ({ page
   const takenBack = panel.getByRole('listitem').filter({ has: page.getByText('Taken back', { exact: true }) });
   await expect(takenBack).toHaveCount(1);
   await expect(takenBack.getByRole('button', { name: /now says/ })).toBeVisible();
+  await expect(takenBack.getByRole('button', { name: /broken by/ })).toBeInViewport();
+  await expect(panel.getByRole('group', { name: 'Filter clues' })).toBeInViewport();
+  const screenshot = testInfo.outputPath('notebook-age-seven.png');
+  await page.getByRole('dialog', { name: /case notebook/i }).screenshot({ path: screenshot, animations: 'disabled' });
+  await testInfo.attach('notebook-age-seven', { path: screenshot, contentType: 'image/png' });
 
   await panel.getByRole('button', { name: 'All', exact: true }).click();
   await page.setViewportSize({ width: 1100, height: 480 });

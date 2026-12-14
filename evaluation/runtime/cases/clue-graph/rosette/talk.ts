@@ -78,7 +78,7 @@ export const OKAFOR_ON_BISCUIT: Step[] = [
 ];
 
 /**
- * Events 16-21: Mr. Okafor's sighting, asked for; the rosette found in
+ * Events 16-21: Mr. Okafor's sighting, opened by the muddy print; the rosette found in
  * Biscuit's bag; Tilly met. His denial at 16 is the game's, as the history it
  * was.
  */
@@ -93,9 +93,9 @@ const TILLY_MET: Step[] = [
     reply: "Mr. Okafor wrings out a sponge and smiles. \"Oliver's spaniel? That's Pepper. I washed her this morning, along with the other dogs. She stood very nicely in the tub. She won Best in Show last year, you know.\"",
   },
   {
-    say: "do you know who couldve taken the ribbon?",
+    say: "There was a muddy paw print by the rosette. Did you see Biscuit or Tilly at the tent?",
     reply: "Mr. Okafor stops scrubbing and wipes his hands. \"Well, I did see something,\" he says quietly. \"At twenty to eleven I called Biscuit for his bath. Tilly unpinned something blue and frilly from his collar. She pushed it into his red dog bag, under a towel.\"",
-    asked: ["okafor_saw_blue"],
+    opened: ["okafor_saw_blue"],
   },
   {
     search: "Biscuit's red dog bag",
@@ -103,7 +103,12 @@ const TILLY_MET: Step[] = [
   },
   {
     talk: "tilly",
-    narration: "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit. \"Hello,\" she whispers. \"We stayed in here all morning, Biscuit and me. We never went near the marquee.\" She shifts to stand in front of a red dog bag. \"Biscuit is fourteen, and today is his very last dog show. He has never won a single rosette in his whole life.\" She glances down at the bag, as if checking it is still shut.",
+    narration: "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit. \"Hello,\" she whispers. She shifts to stand in front of a red dog bag. \"Biscuit is fourteen, and today is his very last dog show.\" She glances down at the bag, as if checking it is still shut.",
+  },
+  {
+    say: "Where were you when the rosette went missing?",
+    reply: "Tilly whispers, \"We stayed in the washing tent all morning, Biscuit and me. We never went near the marquee.\"",
+    asked: ["tilly_alibi"],
   },
 ];
 
@@ -165,7 +170,12 @@ const DOVE_ON_OLIVER: Step[] = [
   { move: "tea_stall" },
   {
     talk: "dove",
-    narration: "The tea stall smells of warm scones and strong tea. Mrs. Dove turns, wiping her hands on her flowery apron. She is round and rosy-cheeked, with silver hair in a bun and a tea towel over one shoulder.\n\n\"Well, hello, dear! Pull up a stool. I saw something funny at quarter past ten. Oliver came out of the marquee licking his fingers, looking very pleased with himself.\"",
+    narration: "The tea stall smells of warm scones and strong tea. Mrs. Dove turns, wiping her hands on her flowery apron. \"Hello, dear! Pull up a stool.\"",
+  },
+  {
+    say: "A bun is missing and there are crumbs behind the judges’ table. Did you see anyone coming out of the marquee?",
+    reply: "Mrs. Dove says, \"At quarter past ten Oliver came out licking his fingers and looking very pleased with himself.\"",
+    opened: ["dove_saw_oliver"],
   },
   {
     say: "did he carry anything with him?",
@@ -181,7 +191,7 @@ const DOVE_TOLD_ALL: Step[] = [
   },
   {
     say: "did you happen to see anything else later",
-    reply: "Mrs. Dove taps the teapot lid and thinks hard. \"Oh, yes, dear! I carried the judges' tea in at twenty-five past ten. The blue rosette was still on their table. Nobody else was in there.\" She nods. \"Oliver stayed at my stall stacking paper cups. He never went back to the marquee.\"",
+    reply: "Mrs. Dove taps the teapot lid and thinks hard. \"Oh, yes, dear! I carried the judges' tea in at twenty-five past ten. The blue rosette was still on their table. Nobody else was in there.\" She nods. \"Oliver stayed at my stall stacking paper cups.\"",
     asked: ["dove_rosette_at_tea", "dove_oliver_helped"],
   },
 ];
@@ -245,10 +255,10 @@ const ownDay = [
     // Event 7: asked again, after a vague answer.
     expect: { ...NOTHING, judges: FROM_THEIR_DAY },
   }),
-  line(OKAFOR_ON_BISCUIT, "was tilly with you while you washed him", {
+  line(OKAFOR_ON_BISCUIT, "I saw a muddy paw print by the judges’ prize. Was Tilly with Biscuit before his bath?", {
     id: "okafor-asked-tilly-at-bath",
     group: "own-day",
-    // Event 16: he called Biscuit for his bath and saw Tilly unpin something blue. Telling it is his asked clue.
+    // The player describes the print to learn what Mr. Okafor saw before the bath.
     expect: { revealed_clue_ids: ["okafor_saw_blue"], input_understood: true, judges: FROM_THEIR_DAY },
   }),
   line(DOVE_ON_OLIVER, "was the dog with him?", {

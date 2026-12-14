@@ -5,7 +5,7 @@
 // at, and the crown found there.
 
 import { lineCase, searchCase, type Step, type Story } from "../support/play.ts";
-import { GOLD_STEPS, CARDS, LEO_GREETS, PIKE_AFTER_SAM, PIKE_MET, SAM_WITH_SHEET, SHEET } from "./talk.ts";
+import { GOLD_STEPS, CARDS, LEO_MET, PIKE_AFTER_SAM, PIKE_MET, SAM_WITH_SHEET, SHEET } from "./talk.ts";
 import { POINTED } from "./search.ts";
 
 const CROWN: Story = { file: "blueprints/clue-graph/dragon-crown.json", reading_age: 8 };
@@ -27,7 +27,7 @@ export default [
       judges: JUDGED,
     },
   }),
-  line(PIKE_AFTER_SAM, "Did you see Nina at lunchtime?", {
+  line(PIKE_AFTER_SAM, "I found Nina's script cards behind the bike shed. Did you see her there at lunchtime?", {
     id: "whole-pike-nina",
     group: "whole-fact",
     expect: {
@@ -47,7 +47,7 @@ export default [
       judges: JUDGED,
     },
   }),
-  line([...GOLD_STEPS, ...CARDS, { move: "art_room" }, LEO_GREETS], "There's gold glitter smeared on the stage steps and a big dent in the cushion.", {
+  line([...GOLD_STEPS, ...CARDS, ...LEO_MET], "There's gold glitter smeared on the stage steps and a big dent in the cushion.", {
     id: "whole-leo-admits-hall",
     group: "whole-fact",
     expect: {

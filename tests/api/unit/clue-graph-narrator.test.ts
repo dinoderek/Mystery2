@@ -228,18 +228,18 @@ describe("the Rum Baba interviews", () => {
     ]);
     const secret = "nella_intent";
     const blind = buildGraphTalkContext(graph, met, "nella", false);
-    expect(blind.state.secrets).toEqual([]);
+    expect(blind.state.secrets.map((clue) => clue.id)).not.toContain(secret);
     expect(blind.character.account.map((entry) => entry.clue)).not.toContain(secret);
     expect(openRefusal(graph, met, "nella", secret, ["nella_dodges"])).toMatch(/required by the gate/);
 
     const evidence = ["rosa_saw_nella", "rosa_promise", "nonna_refused_baba"];
     const armed = { ...met, held: [...met.held, ...evidence] };
     const context = buildGraphTalkContext(graph, armed, "nella", false);
-    expect(context.state.secrets[0]).toMatchObject({ id: secret, required_evidence: { match: "all" } });
+    expect(context.state.secrets.find((clue) => clue.id === secret)).toMatchObject({ required_evidence: { match: "all" } });
     expect(openRefusal(graph, armed, "nella", secret, evidence.slice(0, 2))).toMatch(/required by the gate/);
     expect(openRefusal(graph, armed, "nella", secret, evidence)).toBeNull();
     expect(parseGraphTalkOutput(mockGraphTalk(context, "You came for the baba!")).opened).toEqual([]);
-    expect(parseGraphTalkOutput(mockGraphTalk(context, evidence.join(" "))).opened).toEqual([{ id: secret, by: evidence }]);
+    expect(parseGraphTalkOutput(mockGraphTalk(context, evidence.join(" "))).opened).toContainEqual({ id: secret, by: evidence });
   });
 
   it("shows the dog's bed tell without making him speak", () => {
@@ -363,9 +363,8 @@ describe("what a clue-graph narrator is handed", () => {
       { at: "Thursday 16:30", clue: "thorne_ladder_thursday", text: graph.clues.thorne_ladder_thursday.fact, secret: true },
       { at: "Friday 16:00", clue: "clue_thorne_measured", text: graph.clues.clue_thorne_measured.fact, secret: true },
       { at: "18:30", text: "Mr. Thorne takes Goliath to the town fair for the weigh-in." },
-      { at: "19:00", clue: "thorne_alibi", text: graph.clues.thorne_alibi.fact },
+      { at: "19:00", until: "23:00", clue: "thorne_alibi", text: graph.clues.thorne_alibi.fact },
       { at: "21:00", clue: "clue_thorne_mia_cake", text: graph.clues.clue_thorne_mia_cake.fact },
-      { at: "23:00", text: "Mr. Thorne leaves the growers' barbecue and goes home." },
       { at: "Saturday 08:00", text: "Mr. Thorne hears that Bertha has been smashed, and that people are blaming him." },
     ]);
     // The lie a secret takes back is the cover story for its time once he has said it: never before, as first words not yet said.

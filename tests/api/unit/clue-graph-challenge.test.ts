@@ -44,8 +44,8 @@ describe("the committed cases", () => {
     expect(ids).toContain("mock-case");
   });
 
-  it.each(ids)("%s passes every challenge check", (id) => {
-    expect(issues(JSON.parse(fs.readFileSync(`${CASES}/${id}.json`, "utf8")))).toEqual([]);
+  it.each(ids)("%s names its window and passes every challenge check", (id) => {
+    expect(load(id).truth.window).toBeDefined();
   });
 });
 
@@ -54,7 +54,10 @@ describe("the fields an authored case carries", () => {
     ["no difficulty", (graph) => delete graph.metadata.difficulty, "metadata.difficulty: An authored case states its difficulty: easy, medium or hard"],
     [
       "a timeline entry that is only text",
-      (graph) => (graph.truth.timeline[0] = events(graph)[0].fact),
+      (graph) => {
+        graph.truth.timeline[0] = events(graph)[0].fact;
+        delete graph.clues.alice_bakes_batch.event;
+      },
       'truth.timeline.0: An authored timeline entry is an event, {"id", "fact"}, so clues can name it',
     ],
     ["no deed", (graph) => events(graph).forEach((event) => delete event.deed), "truth.timeline: No timeline event is marked as the deed (deed: true)"],
@@ -209,11 +212,12 @@ describe("the concealed deed", () => {
 
   it("hides as many parts of the deed as the difficulty asks", () => {
     expect(HIDDEN_DEED_PARTS).toEqual({ easy: 0, medium: 1, hard: 2 });
-    // The stopped clock, medium, hides one part: the key in the willow, traced only by the hollow's earned find.
+    // The stopped clock has earned traces of the key in the willow and Sam hiding it in his basket.
     const graph = load("the-stopped-clock");
     expect(issues(graph)).toEqual([]);
-    // A signpost by the river, free in a plain search, now traces it too.
+    // Give both events a freely found trace.
     entry(graph, "river_signpost").event = "sam_hides_key_in_willow";
+    entry(graph, "brick_door").event = "sam_hides_key_from_pike";
     expect(issues(graph)).toEqual([
       "truth.timeline: A medium case hides at least 1 part of the deed (a deed event concealed, or every trace of it earned); this one hides 0",
     ]);

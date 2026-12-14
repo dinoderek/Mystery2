@@ -4,7 +4,7 @@ blueprint: mock-case
 steps
   0  (start)  mode=explore actions=0
   1  (enter)  mode=explore actions=0
-  2  "talk to Alice"  mode=talk actions=1 clues=alice_blames_bob,alice_flour
+  2  "talk to Alice"  mode=talk actions=1 clues=alice_bakes_batch,alice_blames_bob,alice_flour
   3  "quit"  mode=ended actions=1
 
 pages
@@ -15,6 +15,6 @@ pages
     step 1 | Narrator (narrator): "[Mock] You arrive at Kitchen. The kitchen is warm and smells of baking. Flour dusts the counter beside an empty baking tray. Alice is here."
   page 2 conversation "Alice"
     step 2 | You (investigator): "talk to Alice"
-    step 2 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
+    step 2 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she baked oat and raisin cookies at eleven and put them in the jar on the pantry shelf. Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
     step 3 | You (investigator): "quit"
     step 3 | System (system): "This case is over. Press Tab to review your notebook, or any other key to go back to the list of mysteries."

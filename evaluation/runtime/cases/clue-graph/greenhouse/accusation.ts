@@ -16,7 +16,7 @@
 // - accuse-won: the culprit, shown by the clues cited.
 
 import { accusationCase, type Step, type Story } from "../support/play.ts";
-import { DOBBS_MET, SEARCHED, THORNE_GREETS, TOBY_GREETS, TOBY_SHOWN_GLASS } from "./talk.ts";
+import { DOBBS_MET, SEARCHED, THORNE_GREETS, TOBY_ALIBI, TOBY_GREETS, TOBY_SHOWN_GLASS } from "./talk.ts";
 
 const GREENHOUSE: Story = { file: "blueprints/clue-graph/greenhouse-prizewinner.json", reading_age: 10 };
 const accuse = (steps: Step[], reasoning: string, labels: Parameters<typeof accusationCase>[3]) => accusationCase(GREENHOUSE, steps, reasoning, labels);
@@ -29,7 +29,7 @@ const MIA_CLEARED: Step[] = [
   { move: "thorne_garden" },
   THORNE_GREETS,
 ];
-const TOBY_MET: Step[] = [...SEARCHED, { move: "potting_shed" }, TOBY_GREETS];
+const TOBY_MET: Step[] = [...SEARCHED, { move: "potting_shed" }, TOBY_GREETS, TOBY_ALIBI];
 
 export default [
   accuse([...MIA_CLEARED, { move: "potting_shed" }, { search: "the watering rota on the door" }], "It was Mia! She wrote her name over Toby's on the rota in sparkly purple pen so she could have all the shifts.", {

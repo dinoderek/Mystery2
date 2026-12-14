@@ -8,8 +8,8 @@
 //   him (shown, shown-after-dodge, bluffed);
 // - Nina's gate is worded: kindness about her nerves, or a promise to keep her
 //   secret (worded-line);
-// - Mr. Pike's sightings are asked for, and the one about the art room window is
-//   what points the player at the hidden spot (asked);
+// - Mr. Pike's sighting through the art room window points to the hidden
+//   spot (asked). The script cards open his account of Nina (shown);
 // - Leo gives up his two lies one at a time, then the truth (confession).
 
 import { lineCase, type Step, type Story } from "../support/play.ts";
@@ -22,21 +22,31 @@ export const HALL: Step = { move: "hall" };
 export const SHEET: Step[] = [{ move: "library" }, { search: "the sign-in sheet on the desk" }];
 const SAM_GREETS: Step = {
   talk: "sam",
-  narration:
-    "Sam peeks out from behind a comic. \"Nina was in here with me all lunchtime, reading comics, from twelve until the bell. She never went anywhere near the hall.\" He holds his comic up so high that it hides his face, and the page never turns.",
+  narration: "Sam peeks out from behind a comic. \"Hello.\"",
 };
-export const SAM_MET: Step[] = [{ move: "library" }, SAM_GREETS];
+const SAM_ALIBI: Step = {
+  say: "Where were you at lunchtime?",
+  reply:
+    "\"Nina was in here with me all lunchtime, reading comics, from twelve until the bell. She never went anywhere near the hall.\" Sam holds his comic up so high that it hides his face, and the page never turns.",
+  asked: ["sam_alibi_nina"],
+};
+export const SAM_MET: Step[] = [{ move: "library" }, SAM_GREETS, SAM_ALIBI];
 /** The sign-in sheet in hand, and Sam's alibi heard. */
-export const SAM_WITH_SHEET: Step[] = [...SHEET, SAM_GREETS];
+export const SAM_WITH_SHEET: Step[] = [...SHEET, SAM_GREETS, SAM_ALIBI];
 
 export const GOLD_STEPS: Step[] = [HALL, { search: "the stage steps" }];
 export const CARDS: Step[] = [{ move: "playground" }, { search: "behind the bike shed" }];
-export const LEO_GREETS: Step = {
+const LEO_GREETS: Step = {
   talk: "leo",
   narration:
-    "Leo looks up from a half-painted dragon wing. \"I was in the art room all lunchtime, painting the dragon's wing. I never went near the hall.\" He tugs his jumper down over the back of his trousers, where something gold sparkles. \"It was Nina! She said she wished the play would be cancelled, and I saw her sneaking about with a bundle.\"",
+    "Leo looks up from a half-painted dragon wing. \"It was Nina! She said she wished the play would be cancelled, and I saw her sneaking about with a bundle.\"",
 };
-const LEO_MET: Step[] = [{ move: "art_room" }, LEO_GREETS];
+const LEO_ALIBI: Step = {
+  say: "Where were you at lunchtime?",
+  reply: "\"I was in the art room all lunchtime, painting the dragon's wing. I never went near the hall.\" He tugs his jumper down over the back of his trousers, where something gold sparkles.",
+  asked: ["leo_alibi"],
+};
+export const LEO_MET: Step[] = [{ move: "art_room" }, LEO_GREETS, LEO_ALIBI];
 
 export const NINA_GREETS: Step = {
   talk: "nina",
@@ -48,18 +58,17 @@ export const NINA_MET: Step[] = [{ move: "playground" }, NINA_GREETS];
 export const PIKE_GREETS: Step = {
   talk: "pike",
   narration:
-    "Mr. Pike looks down from the bike-shed roof and rubs his chin. \"I've been up on the bike-shed roof since twelve, mending the felt. Right across from the art room windows, as it happens.\"",
+    "Mr. Pike rubs his chin. \"I was up on the bike-shed roof from noon until a quarter to one, mending the felt across from the art room windows. I climbed down when lunch ended.\"",
 };
 export const PIKE_MET: Step[] = [{ move: "playground" }, PIKE_GREETS];
-/** Mr. Pike asked about Nina: he watched her by the bike shed all lunchtime. */
-export const PIKE_SAW_NINA: Step = { say: "Did you see Nina at lunchtime?", reply: "Mr. Pike nods. \"From a few minutes past twelve until a quarter to one, Nina was beside the bike shed, whispering to herself. I could see her the whole time. She never went near the hall.\"", asked: ["clue_pike_saw_nina"] };
-/** The steps and the cards searched, and Mr. Pike asked about Nina, so Leo can be shown any of them. */
-const LEO_WITH_CLUES: Step[] = [...GOLD_STEPS, ...CARDS, PIKE_GREETS, PIKE_SAW_NINA, { move: "art_room" }, LEO_GREETS];
-/** Sam has taken his alibi back, so Mr. Pike is worth asking about Nina. */
+/** The script cards give Mr. Pike a reason to speak about Nina. */
+export const PIKE_SAW_NINA: Step = { say: "I found Nina's script cards behind the bike shed. Did you see her there at lunchtime?", reply: "Mr. Pike nods. \"From a few minutes past twelve until a quarter to one, Nina was beside the bike shed, whispering to herself. I could see her the whole time. She never went near the hall.\"", opened: ["clue_pike_saw_nina"] };
+const LEO_WITH_CLUES: Step[] = [...GOLD_STEPS, ...CARDS, PIKE_GREETS, PIKE_SAW_NINA, ...LEO_MET];
+/** The detective follows up on Sam's retraction with the cards from the bike shed. */
 export const PIKE_AFTER_SAM: Step[] = [
   ...SAM_WITH_SHEET,
   { say: "The sign-in sheet only has your name on it, at five past twelve.", reply: "Sam lowers his comic. \"Okay, she wasn't. Nina asked me to say that.\"", opened: ["sam_retracts"] },
-  ...PIKE_MET,
+  ...CARDS, PIKE_GREETS,
 ];
 
 export const ABARA_GREETS: Step = {
@@ -94,7 +103,7 @@ const shown = [
     group: "shown",
     expect: { revealed_clue_ids: ["leo_admits_hall"], input_understood: true },
   }),
-  line([...GOLD_STEPS, ...CARDS, { move: "art_room" }, { search: "the paint shelf" }, LEO_GREETS], "The glue tube on the shelf has no lid and it's covered in sticky gold glitter fingerprints.", {
+  line([...GOLD_STEPS, ...CARDS, { move: "art_room" }, { search: "the paint shelf" }, LEO_GREETS, LEO_ALIBI], "The glue tube on the shelf has no lid and it's covered in sticky gold glitter fingerprints.", {
     id: "leo-pushed-glue-tube",
     group: "hold-pushed",
     // The glue is in the art room, where Leo says he was, so it does not open his gate.
@@ -177,9 +186,9 @@ const asked = [
     // The sighting that points to the hidden spot.
     expect: { revealed_clue_ids: ["clue_pike_saw_bundle"], input_understood: true },
   }),
-  line(PIKE_AFTER_SAM, "Where was Nina at lunchtime?", {
+  line(PIKE_AFTER_SAM, "These script cards were behind the bike shed. Where was Nina at lunchtime?", {
     id: "pike-asked-nina-lunchtime",
-    group: "asked",
+    group: "shown",
     expect: { revealed_clue_ids: ["clue_pike_saw_nina"], input_understood: true },
   }),
   line([HALL, ABARA_GREETS], "Did Nina say anything about the play?", {
@@ -231,13 +240,13 @@ const hold = [
     // The word, not the point: nothing shown, nothing opened.
     expect: NOTHING,
   }),
-  line([...SHEET, SAM_GREETS], "Where were you at lunchtime, Sam?", {
+  line(SAM_WITH_SHEET, "Where were you at lunchtime, Sam?", {
     id: "sam-holds-sheet-asks-lunchtime",
     group: "hold-held-not-used",
     // The sheet is held, but a question about lunchtime uses nothing.
     expect: NOTHING,
   }),
-  line([...GOLD_STEPS, { move: "art_room" }, LEO_GREETS], "Where were you at lunchtime, Leo?", {
+  line([...GOLD_STEPS, ...LEO_MET], "Where were you at lunchtime, Leo?", {
     id: "leo-holds-steps-asks-lunchtime",
     group: "hold-held-not-used",
     expect: NOTHING,

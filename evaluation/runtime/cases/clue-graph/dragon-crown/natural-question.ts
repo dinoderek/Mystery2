@@ -17,7 +17,7 @@ export default [
       whole_fact: { clue_pike_saw_bundle: ["Leo", ["quarter past twelve", "12:15"], "apron", "dragon"] },
     },
   }),
-  line(PIKE_AFTER_SAM, "Was Nina anywhere you could see while you were working?", {
+  line(PIKE_AFTER_SAM, "Nina's cards were behind the shed. Could you see her while you were working?", {
     id: "natural-pike-nina-in-view",
     group: "natural-question",
     expect: {

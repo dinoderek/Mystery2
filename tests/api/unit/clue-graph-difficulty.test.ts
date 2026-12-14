@@ -86,17 +86,17 @@ describe("the difficulty levers", () => {
       "  medium barriers 1, lies 1, depth 1, 4 turns: ev_egg, tell_oscar_sock, okafor_glow, oscar_lost_torch",
       "  medium barriers 0, lies 2, depth 2, 5 turns: oscar_with_jack, jack_corridor, jack_admits, ev_case_wool, tell_oscar_sock",
       "missing-blue-rosette: easy; fewest on any route: barriers 0, lies 0, depth 1",
-      "  easy   barriers 0, lies 0, depth 1, 4 turns: clue_paw_print, okafor_saw_blue, clue_rosette_in_bag",
+      "  medium barriers 1, lies 0, depth 1, 4 turns: clue_paw_print, okafor_saw_blue, clue_rosette_in_bag",
       "  easy   barriers 0, lies 0, depth 2, 6 turns: clue_paw_print, clue_puddle, okafor_biscuit_mud, dove_rosette_at_tea, dove_oliver_helped",
       "missing-rum-baba: easy; fewest on any route: barriers 0, lies 0, depth 2",
-      "  easy   barriers 0, lies 0, depth 2, 5 turns: nonna_saw_baba, liner_in_coat, fridge_liner_fragment, nonna_clean_bed, nonna_view, bed_mess",
+      "  easy   barriers 0, lies 0, depth 2, 6 turns: nonna_saw_baba, liner_in_coat, fridge_liner_fragment, nonna_clean_bed, nonna_view, bed_mess",
       "mock-case: easy; fewest on any route: barriers 0, lies 0, depth 1",
       "  easy   barriers 0, lies 0, depth 2, 4 turns: clue_jar, clue_score_sheet",
       "  easy   barriers 0, lies 0, depth 1, 5 turns: clue_apron, clue_crumbs",
       "the-stopped-clock: medium; fewest on any route: barriers 0, lies 1, depth 3",
-      "  medium barriers 0, lies 1, depth 3, 8 turns: key_in_willow, reed_sam_willow, okafor_admits_sam_out, clock_weight, bramble_clock_six, okafor_hobbs_bun",
-      "  hard   barriers 0, lies 2, depth 3, 7 turns: key_hook_flour, okafor_admits_sam_out, clock_weight, bramble_clock_six, hobbs_admits_bun, okafor_hobbs_bun",
-      "  medium barriers 0, lies 1, depth 3, 9 turns: star_prints, sam_trainers, sam_route, pike_sam_late, clock_weight, bramble_clock_six, okafor_hobbs_bun",
+      "  medium barriers 0, lies 1, depth 3, 10 turns: key_in_willow, reed_sam_willow, okafor_admits_sam_out, clock_weight, bramble_clock_six, okafor_hobbs_bun",
+      "  hard   barriers 0, lies 2, depth 3, 8 turns: key_hook_flour, okafor_admits_sam_out, clock_weight, bramble_clock_six, hobbs_admits_bun, okafor_hobbs_bun",
+      "  medium barriers 0, lies 1, depth 3, 11 turns: star_prints, sam_trainers, sam_route, pike_sam_late, clock_weight, bramble_clock_six, okafor_hobbs_bun",
     ]);
   });
 

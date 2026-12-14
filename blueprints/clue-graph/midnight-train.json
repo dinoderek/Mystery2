@@ -19,6 +19,10 @@
     ]
   },
   "truth": {
+    "window": {
+      "from": "Saturday 00:00",
+      "to": "07:00"
+    },
     "timeline": [
       {
         "id": "dunmore_says_train_going_away",
@@ -196,10 +200,6 @@
         },
         {
           "at": "Saturday 01:15",
-          "text": "Maisie wakes in the night and creeps out with her torch. She does not look at the other sleeping bags, so she does not know who else is awake."
-        },
-        {
-          "at": "01:15",
           "clue": "maisie_not_me"
         },
         {
@@ -208,7 +208,7 @@
         },
         {
           "at": "01:25",
-          "text": "Maisie is back in her sleeping bag, and soon falls asleep."
+          "clue": "maisie_back_to_bed"
         },
         {
           "at": "07:10",
@@ -252,6 +252,7 @@
         },
         {
           "at": "Saturday 01:00",
+          "until": "01:30",
           "clue": "jack_admits"
         },
         {
@@ -369,10 +370,6 @@
         {
           "at": "01:20",
           "clue": "dunmore_maisie_hands"
-        },
-        {
-          "at": "07:00",
-          "text": "Mr. Dunmore remembers finding Maisie by the train case in the night, and tells people so."
         }
       ],
       "wants": {
@@ -416,6 +413,7 @@
         },
         {
           "at": "21:00",
+          "until": "Saturday 06:30",
           "clue": "okafor_slept"
         },
         {
@@ -424,7 +422,7 @@
         },
         {
           "at": "07:00",
-          "text": "Mr. Dunmore tells Ms. Okafor that the Silver Lark's case is empty."
+          "clue": "okafor_hears_train_gone"
         },
         {
           "at": "07:00",
@@ -550,7 +548,7 @@
     },
     "maisie_not_me": {
       "kind": "statement",
-      "fact": "Maisie says she did not take the Silver Lark. She did go to the Railway Room in the night, but only to look for something of hers.",
+      "fact": "Maisie says she did not take the Silver Lark. She did go to the Railway Room in the night, but only to look for something of hers. She took her torch and did not look at the other children’s sleeping bags.",
       "source": {
         "character": "maisie"
       },
@@ -603,7 +601,7 @@
       "truth": false,
       "why": "Oscar asked him at breakfast to say they were together, and Jack agreed because he does not want anyone to find out he sneaked off to eat biscuits.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "tell_jack_crumbs": {
@@ -620,7 +618,7 @@
     },
     "jack_admits": {
       "kind": "statement",
-      "fact": "Jack admits he was not with Oscar all night. At about one o'clock he crept to the museum café and ate chocolate biscuits from the tin until half past one. Oscar's sleeping bag was already empty when Jack got up. At breakfast Oscar asked Jack to say they had been together, and Jack agreed so nobody would find out about the biscuits.",
+      "fact": "Jack admits he was not with Oscar all night. At about one o'clock he crept to the museum café and ate chocolate biscuits from the tin until half past one. Oscar's sleeping bag was already empty when Jack got up. At breakfast Oscar asked Jack to say they had been together, and Jack agreed so nobody would find out about the biscuits. He went back to his sleeping bag at half past one.",
       "source": {
         "character": "jack"
       },
@@ -670,7 +668,7 @@
       "truth": false,
       "why": "Oscar is hiding that he got up in the night and took the Silver Lark.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "oscar_lost_torch": {
@@ -682,7 +680,7 @@
       "truth": false,
       "why": "His torch is inside the big dinosaur egg with the Silver Lark, where he left it switched on.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "tell_oscar_sock": {
@@ -814,7 +812,14 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "ev_cafe_slipper"
+            ]
+          }
+        }
       },
       "event": "dunmore_opens_cafe"
     },
@@ -863,6 +868,31 @@
         }
       },
       "event": "okafor_sees_egg_glow"
+    },
+    "maisie_back_to_bed": {
+      "kind": "statement",
+      "fact": "Maisie says that after Mr. Dunmore walked her back to her sleeping bag, she soon fell asleep.",
+      "source": {
+        "character": "maisie"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "colour": true
+    },
+    "okafor_hears_train_gone": {
+      "kind": "statement",
+      "fact": "Ms. Okafor says Mr. Dunmore told her at seven that the Silver Lark’s case was empty.",
+      "source": {
+        "character": "okafor"
+      },
+      "truth": true,
+      "reached": {
+        "by": "first_meeting"
+      },
+      "event": "case_found_empty",
+      "colour": true
     }
   },
   "conclusions": {

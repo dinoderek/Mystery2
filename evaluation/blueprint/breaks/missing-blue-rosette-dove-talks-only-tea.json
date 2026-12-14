@@ -16,30 +16,17 @@
     },
     {
       "at": [
-        "characters",
-        "dove",
-        "account",
-        4,
-        "text"
+        "clues",
+        "dove_pours_tea",
+        "fact"
       ],
-      "was": "Back at the tea stall, a long queue keeps Mrs. Dove pouring tea until twenty to eleven, and she does not look up at the marquee door. From the tea stall she cannot see inside the dog-washing tent.",
-      "value": "Mrs. Dove keeps her tea urn polished until it shines."
-    },
-    {
-      "at": [
-        "characters",
-        "dove",
-        "account",
-        5,
-        "text"
-      ],
-      "was": "Mrs. Dove hears Mrs. Finch cry out from the marquee that the blue rosette is gone.",
-      "value": "Mrs. Dove's tea stall sells cups of tea for ten pence and slices of cake for twenty pence."
+      "was": "Mrs. Dove says a long queue kept her pouring tea from twenty-eight past ten until twenty to eleven. She did not look up at the marquee door and could not see inside the dog-washing tent. Then she heard Mrs. Finch cry out from the marquee that the rosette was gone.",
+      "value": "Mrs. Dove says she keeps her tea urn polished and sells cups of tea for ten pence."
     }
   ],
   "cites": [
     "dove"
   ],
-  "what": "Every text entry of Mrs. Dove's account is about her tea and cakes: beyond her clues she cannot say what she did this morning, that she never looked up at the marquee door or could see into the dog-washing tent, or when she heard the rosette was gone.",
+  "what": "Mrs. Dove has replaced her account of running the tea stall during the window with trivia about tea. She cannot say where she was after delivering the judges’ pot, what she could see, or when she heard the rosette was gone.",
   "fault": "thin-character"
 }

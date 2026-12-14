@@ -16,13 +16,11 @@
     },
     {
       "at": [
-        "characters",
-        "rosa",
-        "account",
-        2,
-        "text"
+        "clues",
+        "rosa_returns_pegs",
+        "fact"
       ],
-      "was": "She brought back a borrowed bag of clothes pegs and waited by the front door for Nonna. From there she could see the living-room doorway. She could not see what happened inside.",
+      "was": "Rosa says she came to return a bag of borrowed clothes pegs and waited by the front door for Nonna.",
       "value": "Rosa thinks a big teapot pours better."
     },
     {
@@ -40,6 +38,6 @@
   "cites": [
     "rosa"
   ],
-  "what": "Rosa has no freely told account of what she did or where she was. Her plain account entries are all timeless remarks about tea.",
+  "what": "Rosa retains her gated sighting of Luigino but replaces her account of where she came from, why she was at the door, and where she went afterward with remarks about tea.",
   "fault": "thin-character"
 }

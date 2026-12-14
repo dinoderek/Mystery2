@@ -104,6 +104,7 @@ describe("an account", () => {
 
   it("rejects an entry out of time order", () => {
     const graph = mock();
+    delete graph.truth.window;
     bob(graph).account![2].at = "11:45";
     expect(issues(graph)).toEqual([
       'characters.char-bob.account.2.at: Entry at "11:45" runs out of time order: it comes before "12:05" above it',
@@ -112,6 +113,7 @@ describe("an account", () => {
 
   it("orders entries across named days, each unnamed one on the day before it", () => {
     const graph = mock();
+    delete graph.truth.window;
     bob(graph).account = [
       { at: "Friday 19:00", text: "Bob arrives for the weekend." },
       { at: "Saturday 11:30", clue: "bob_alibi" },
@@ -155,6 +157,7 @@ describe("the window", () => {
     { index: 0, entry: { at: "11:00", until: "11:30", text: "Bob plays his board game." } },
   ])("rejects a plain alibi overlapping the window at entry $index", ({ index, entry }) => {
     const graph = mock();
+    delete graph.truth.window;
     bob(graph).account.splice(index, 0, entry);
     expect(issues(graph)).toEqual([]);
 
@@ -231,7 +234,7 @@ describe("the window", () => {
     const graph = mock();
     graph.truth.window = { from: "Friday 23:00", to: "00:30" };
     alice(graph).account = [
-      { at: "Friday 11:00", text: "Alice bakes." },
+      { at: "Friday 11:00", clue: "alice_bakes_batch" },
       { at: "Saturday 12:00", clue: "alice_noon" },
       { at: "12:00", clue: "alice_takes_back" },
       { at: "12:05", clue: "alice_confession" },

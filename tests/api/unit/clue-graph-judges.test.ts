@@ -192,7 +192,8 @@ describe("the player's view", () => {
   it("leaves out free clues: first words, answers to questions, tells and visible spots", () => {
     for (const id of ["pike_roof", "clue_pike_saw_bundle", "abara_nina_wish", "react_leo_seat", "clue_gold_on_steps"])
       expect(step(id), id).toBeUndefined();
-    expect(view.waves[0]).toEqual(expect.arrayContaining(["clue_pike_saw_bundle", "abara_nina_wish", "clue_pike_saw_nina"]));
+    expect(view.waves[0]).toEqual(expect.arrayContaining(["clue_pike_saw_bundle", "abara_nina_wish"]));
+    expect(step("clue_pike_saw_nina")?.leads).toEqual([expect.objectContaining({ id: "clue_script_cards", role: "show" })]);
   });
 
   it("counts a tell seen with a held statement as in hand", () => {

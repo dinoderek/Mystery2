@@ -17,7 +17,7 @@ const JUDGES = { judges: ["flesch", "age_appropriate_turn"], judgeConfig: { fles
 
 export const ALICE_GREETS: Step = {
   talk: "char-alice",
-  narration: "Alice looks up from the counter, flour on her nose. \"Oh, hello! Did you see who took my cookies? It was Bob, I'm sure of it. I saw him sneak in at noon.\"",
+  narration: "Alice looks up from the counter, flour on her nose. \"I baked oat and raisin cookies at eleven and put them in the jar on the pantry shelf. I saw Bob sneak in at noon.\"",
 };
 
 /** The kitchen and the living room searched: the crumbs, the jar and the score sheet that clears Bob. */

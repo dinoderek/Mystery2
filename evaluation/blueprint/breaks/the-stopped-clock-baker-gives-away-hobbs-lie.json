@@ -1,0 +1,59 @@
+{
+  "id": "the-stopped-clock-baker-gives-away-hobbs-lie",
+  "case": "the-stopped-clock",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "okafor_hobbs_bun",
+        "reached"
+      ],
+      "was": {
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "till_roll"
+            ]
+          }
+        }
+      },
+      "value": {
+        "by": "asked"
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "till_roll"
+      ],
+      "was": {
+        "kind": "evidence",
+        "fact": "The bakery till roll shows the first sale of the day at 6:06am, one currant bun and one cup of tea, and a second cup of tea at 6:20am.",
+        "source": {
+          "location": "bakery",
+          "spot": "the till"
+        },
+        "event": "hobbs_eats_at_bakery"
+      },
+      "value": {
+        "kind": "evidence",
+        "fact": "The bakery till roll shows the first sale of the day at 6:06am, one currant bun and one cup of tea, and a second cup of tea at 6:20am.",
+        "source": {
+          "location": "bakery",
+          "spot": "the till"
+        },
+        "event": "hobbs_eats_at_bakery",
+        "colour": true
+      }
+    }
+  ],
+  "cites": [
+    "okafor",
+    "okafor_hobbs_bun",
+    "hobbs_never_left"
+  ],
+  "what": "The baker gives away Mr. Hobbs’s tower lie on an ordinary question by saying he sat at her counter through the window. The detective can learn it without finding either the till roll or the brick by the tower door.",
+  "fault": "free-surface-gives-away"
+}

@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 13-14 Dec | [The cases put alibis in the notebook](#the-cases-put-alibis-in-the-notebook) | blueprints, judges, evals |
 | 13 Dec | [Testimony gets a clue](#testimony-gets-a-clue) | blueprints, evals |
 | 13 Dec | [A talk prompt written from the principles](#a-talk-prompt-written-from-the-principles) | narrator, evals |
 | 12-13 Dec | [Characters account for the window](#characters-account-for-the-window) | blueprints, judges, narrator, evals |
@@ -67,7 +68,22 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 12-13 Dec
+## 12-14 Dec
+
+### The cases put alibis in the notebook
+
+*blueprints, judges, evals*
+
+- **Problem** The cases had no defined mystery window. In The Stopped Clock,
+  the baker could give away Mr. Hobbs's lie before the detective found the till roll.
+- **Detected** Agents set each window from the case's timeline. The first
+  free-surface run missed a giveaway reachable on an ordinary question.
+- **Solution** Window accounts now point to clues. The judge checks both
+  greetings and ordinary questions, and witnesses hold back facts the detective has to earn.
+- **Result** All six stories passed and the judge caught all 13 breaks at one
+  sample on the final brief. Overall difficulty bands held. Rosette's bag route
+  moved from easy to medium. The clue ceilings rose by three in Rosette and two
+  in Rum Baba.
 
 ### Testimony gets a clue
 

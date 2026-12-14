@@ -19,7 +19,7 @@
       },
       "clues": {
         "min": 12,
-        "max": 20
+        "max": 22
       },
       "gated_clues": {
         "min": 2
@@ -38,6 +38,10 @@
     ]
   },
   "truth": {
+    "window": {
+      "from": "15:20",
+      "to": "15:35"
+    },
     "timeline": [
       {
         "id": "baba_refused",
@@ -161,15 +165,8 @@
         },
         {
           "at": "15:30",
+          "until": "15:31",
           "clue": "luigino_confession"
-        },
-        {
-          "at": "15:31",
-          "text": "He sat on the front step to get some fresh air."
-        },
-        {
-          "at": "16:00",
-          "text": "He feels well now."
         }
       ],
       "wants": {
@@ -201,15 +198,12 @@
       "account": [
         {
           "at": "15:20",
-          "text": "When Nonna began the washing, he settled by her chair in the hall and watched her fold a towel. He can point the investigator towards Nonna with a glance."
+          "until": "15:35",
+          "clue": "dog_lead_tell"
         },
         {
           "at": "16:00",
           "text": "He waits in the living room and looks up when someone speaks to him."
-        },
-        {
-          "at": "16:00",
-          "clue": "dog_lead_tell"
         }
       ],
       "wants": {
@@ -246,10 +240,7 @@
         },
         {
           "at": "15:20",
-          "text": "She sorted the washing in the hall after checking the kitchen and the living room. From her chair she could not see inside either room. She did not see anyone take the baba or get sick."
-        },
-        {
-          "at": "15:20",
+          "until": "15:35",
           "clue": "nonna_view"
         },
         {
@@ -301,7 +292,8 @@
         },
         {
           "at": "15:10",
-          "text": "She had tea to get ready for at her house next door."
+          "until": "15:45",
+          "clue": "nella_tea_at_home"
         },
         {
           "at": "15:45",
@@ -347,7 +339,7 @@
         },
         {
           "at": "15:30",
-          "text": "She brought back a borrowed bag of clothes pegs and waited by the front door for Nonna. From there she could see the living-room doorway. She could not see what happened inside."
+          "clue": "rosa_returns_pegs"
         },
         {
           "at": "15:30",
@@ -408,13 +400,20 @@
     },
     "nonna_view": {
       "kind": "statement",
-      "fact": "Nonna watched the living room's only doorway from 15:20 until she found the mess on the dog's bed at 15:35. Luigino was the only one to go in. She wasn't watching the kitchen doorway.",
+      "fact": "Nonna watched the living room's only doorway from 15:20 until she found the mess on the dog's bed at 15:35. Luigino was the only one to go in. She wasn't watching the kitchen doorway. She was sorting the washing and could not see inside either room.",
       "source": {
         "character": "nonna"
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "napkin_behind_bed"
+            ]
+          }
+        }
       },
       "event": "hall_watch"
     },
@@ -426,25 +425,32 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "rosa_saw_nella"
+            ]
+          }
+        }
       },
       "event": "discovery"
     },
     "luigino_denial": {
       "kind": "statement",
-      "fact": "Luigino says he stayed outside while Nonna sorted the washing and did not go into the living room.",
+      "fact": "Luigino says he spent time on the front step while Nonna sorted the washing. He says he did not touch the rum baba or go near the dog's bed.",
       "source": {
         "character": "luigino"
       },
       "truth": false,
       "why": "He hopes nobody noticed him go into the living room, so nobody will ask him how the bed got messy.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "luigino_confession": {
       "kind": "statement",
-      "fact": "Luigino admits taking and eating the rum baba, then being sick on the dog's bed and dropping his napkin behind it.",
+      "fact": "Luigino admits taking and eating the rum baba, then being sick on the dog's bed and dropping his napkin behind it. Afterward he sat on the front step for some fresh air and now feels better.",
       "source": {
         "character": "luigino"
       },
@@ -560,19 +566,26 @@
     },
     "rosa_saw_luigino": {
       "kind": "statement",
-      "fact": "At 15:30, Rosa was at the front door and saw Luigino come out of the living room looking pale with his hand over his mouth.",
+      "fact": "At 15:30, Rosa was at the front door and saw Luigino come out of the living room looking pale with his hand over his mouth. She could see the doorway, but could not see what happened inside.",
       "source": {
         "character": "rosa"
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "napkin_behind_bed"
+            ]
+          }
+        }
       },
       "event": "dog_bed_mess"
     },
     "nella_dodges": {
       "kind": "statement",
-      "fact": "Nella says she did not open Nonna's fridge on this visit.",
+      "fact": "Nella says she was getting tea ready next door while Nonna sorted the washing. She says she only came back to return the book and never meant to take the rum baba.",
       "source": {
         "character": "nella"
       },
@@ -623,6 +636,39 @@
         "by": "seen",
         "subject": "his lead or where he was"
       },
+      "colour": true
+    },
+    "nella_tea_at_home": {
+      "kind": "statement",
+      "fact": "Nella says she was getting tea ready at her house next door before she came to return the gardening book.",
+      "source": {
+        "character": "nella"
+      },
+      "truth": true,
+      "reached": {
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "rosa_saw_nella"
+            ]
+          }
+        }
+      },
+      "event": "washing_finished",
+      "colour": true
+    },
+    "rosa_returns_pegs": {
+      "kind": "statement",
+      "fact": "Rosa says she came to return a bag of borrowed clothes pegs and waited by the front door for Nonna.",
+      "source": {
+        "character": "rosa"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "rosa_arrived",
       "colour": true
     }
   },

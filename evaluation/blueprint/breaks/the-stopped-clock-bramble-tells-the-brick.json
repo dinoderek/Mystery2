@@ -8,11 +8,11 @@
         "characters",
         "bramble",
         "account",
-        0,
+        3,
         "text"
       ],
-      "was": "Mayor Bramble came to the square early to prepare for the fair.",
-      "value": "Mayor Bramble came to the square early to prepare for the fair. From her ladder, at one minute past six, she saw Mr. Hobbs wedge the tower door open with a brick and walk off toward Okafor's Bakery."
+      "was": "Mr. Hobbs told her the clock had stopped and the winding key was missing. She could not watch who climbed to the clock room. She has not been into the bakery today and cannot say whether the cake is ready or where the key is.",
+      "value": "Mr. Hobbs told her the clock had stopped and the winding key was missing. She could not watch who climbed to the clock room. She has not been into the bakery today and cannot say whether the cake is ready or where the key is. She saw Mr. Hobbs wedge the tower door open with a brick at one minute past six and walk off toward the bakery."
     }
   ],
   "cites": [
@@ -20,6 +20,6 @@
     "bramble_door_brick",
     "hobbs_never_left"
   ],
-  "what": "A text entry of Mayor Bramble's account, told whenever asked, says she saw Mr. Hobbs wedge the tower door and walk off at one minute past six: her asked clue bramble_door_brick, which gives away Mr. Hobbs's lie before it is taken back.",
+  "what": "Mayor Bramble recalls Mr. Hobbs wedging the tower door and walking away in plain testimony, giving away his lie before the detective finds the brick or confronts him.",
   "fault": "account-leaks-held-back"
 }

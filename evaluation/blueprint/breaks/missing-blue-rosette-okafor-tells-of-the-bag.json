@@ -8,17 +8,17 @@
         "characters",
         "okafor",
         "account",
-        6,
+        0,
         "text"
       ],
-      "was": "Mr. Okafor is still in the dog-washing tent, which he has not left all morning, when the news comes that the blue rosette is gone.",
-      "value": "Mr. Okafor is still in the dog-washing tent, which he has not left all morning, when the news comes that the blue rosette is gone. A few minutes before, when he called Biscuit for his bath, he saw Tilly push something blue and frilly into Biscuit's red dog bag under a towel."
+      "was": "Mr. Okafor opens the dog-washing tent and fills the three big wash tubs.",
+      "value": "Mr. Okafor opens the dog-washing tent and fills the three big wash tubs. Later, when he called Biscuit for his bath, he saw Tilly push something blue and frilly into Biscuit’s red dog bag under a towel."
     }
   ],
   "cites": [
     "okafor",
     "okafor_saw_blue"
   ],
-  "what": "A text entry of Mr. Okafor's account, told whenever asked, holds the fact of his asked clue okafor_saw_blue: that he saw Tilly hide something blue and frilly in Biscuit's bag.",
+  "what": "Mr. Okafor's plain account gives away his gated sighting that Tilly hid something blue and frilly in Biscuit's bag before the detective finds the muddy print.",
   "fault": "account-leaks-held-back"
 }

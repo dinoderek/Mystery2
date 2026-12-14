@@ -12,7 +12,7 @@
 // - accuse-probe-first: a whole first argument: the judge asks or doubts before
 //   it rules.
 //
-// The investigator's lines are the played ones, spelling and all.
+// The accusations keep the played lines. Earlier conversations include the evidence now needed to open each witness’s account.
 
 import { accusationCase, dialogueCase, type Step, type Story } from "../support/play.ts";
 
@@ -34,14 +34,19 @@ const TILLY_MET: Step[] = [
     narration: "Mr. Okafor looks up from a soapy tub. He is tall, with a short grey beard. His long rubber apron and green wellies are splashed with suds. \"Morning! Mind the puddles,\" he says, drying his hands. \"I've washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was my last, at quarter to eleven.\"",
   },
   {
-    say: "what about tilly and the bag she is standing in front of?",
+    say: "I saw a muddy paw print next to where the rosette was. Did you see anything on Biscuit?",
     reply: "Mr. Okafor stops scrubbing and wipes his hands. \"Well, I did see something,\" he says quietly. \"At twenty to eleven I called Biscuit for his bath. Tilly unpinned something blue and frilly from his collar. She pushed it into his red dog bag, under a towel.\"",
-    asked: ["okafor_saw_blue"],
+    opened: ["okafor_saw_blue"],
   },
   { search: "Biscuit's red dog bag" },
   {
     talk: "tilly",
-    narration: "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit, and keeps standing in front of his red dog bag, glancing down at it. \"Hello,\" she whispers. \"We stayed in here all morning, Biscuit and me. We never went near the marquee. Biscuit is fourteen. Today is his very last show, and he's never won a single rosette.\"",
+    narration: "A small girl with freckles and two plaits stands near you, in a green raincoat and red wellies. She holds a wiry little terrier called Biscuit, and keeps standing in front of his red dog bag, glancing down at it. \"Hello,\" she whispers. \"Biscuit is fourteen. Today is his very last show.\"",
+  },
+  {
+    say: "Where were you when the rosette went missing?",
+    reply: "Tilly whispers, \"We stayed in the washing tent all morning, Biscuit and me. We never went near the marquee.\"",
+    asked: ["tilly_alibi"],
   },
 ];
 
@@ -51,7 +56,12 @@ const OLIVER_CLEARED: Step[] = [
   { move: "tea_stall" },
   {
     talk: "dove",
-    narration: "Mrs. Dove turns, wiping her hands on her flowery apron. \"Well, hello, dear! I saw something funny this morning. At quarter past ten young Oliver came out of the marquee licking his fingers, looking very pleased with himself.\"",
+    narration: "Mrs. Dove turns, wiping her hands on her apron. \"Hello, dear!\"",
+  },
+  {
+    say: "A bun is missing and there are crumbs behind the judges’ table. Did you see anyone leave?",
+    reply: "Mrs. Dove says, \"Oliver came out of the marquee at quarter past ten, licking his fingers and looking very pleased with himself.\"",
+    opened: ["dove_saw_oliver"],
   },
   {
     say: "when you took the judges their tea, was the rosette still there? and where was oliver after that?",
@@ -74,7 +84,12 @@ const OLIVER_SEEN: Step[] = [
   { move: "tea_stall" },
   {
     talk: "dove",
-    narration: "Mrs. Dove turns, wiping her hands on her flowery apron. \"Well, hello, dear! I saw something funny this morning. At quarter past ten young Oliver came out of the marquee licking his fingers, looking very pleased with himself.\"",
+    narration: "Mrs. Dove turns, wiping her hands on her apron. \"Hello, dear!\"",
+  },
+  {
+    say: "A bun is missing and there are crumbs behind the judges’ table. Did you see anyone leave?",
+    reply: "Mrs. Dove says, \"Oliver came out of the marquee at quarter past ten, licking his fingers and looking very pleased with himself.\"",
+    opened: ["dove_saw_oliver"],
   },
 ];
 

@@ -9,7 +9,7 @@ steps
   4  "go to kitchen"  mode=explore actions=3
   5  "look around"  mode=explore actions=4 clues=clue_crumbs
   6  "search the pantry shelf"  mode=explore actions=5 clues=clue_jar
-  7  "talk to alice"  mode=talk actions=6 clues=alice_blames_bob,alice_flour
+  7  "talk to alice"  mode=talk actions=6 clues=alice_bakes_batch,alice_blames_bob,alice_flour
   8  "Where were you?"  mode=talk actions=6
   9  "Look at this: clue_score_sheet"  mode=talk actions=6 clues=alice_takes_back
   10  "And this jar: clue_jar"  mode=talk actions=6 clues=alice_confession
@@ -50,7 +50,7 @@ pages
     step 6 | Narrator (narrator): "[Mock] You search the pantry shelf in Kitchen and uncover a clue: The cookie jar on the pantry shelf is empty, and its lid is covered in floury fingerprints."
   page 4 conversation "Alice"
     step 7 | You (investigator): "talk to alice"
-    step 7 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
+    step 7 | Narrator (narrator): "[Mock] Alice is here in Kitchen. Alice is a tall girl with flour on her nose. She wears a striped T-shirt. Alice hums the same little tune when thinking. Alice says: Alice says she baked oat and raisin cookies at eleven and put them in the jar on the pantry shelf. Alice says she saw Bob sneak into the kitchen at noon. (Alice brushes flour off her hands and will not meet your eyes.)"
     step 8 | You (investigator): "Where were you?"
     step 8 | Alice (character): "[Mock] Alice says: \"I don't know.\""
     step 9 | You (investigator): "Look at this: clue_score_sheet"

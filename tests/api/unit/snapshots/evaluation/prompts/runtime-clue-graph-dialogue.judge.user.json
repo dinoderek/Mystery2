@@ -9,13 +9,13 @@
     "player_input": "He was in there and he lied about it, so it was him. Nobody lies for no reason.",
     "conversation_history": [
       {
-        "sequence": 5,
+        "sequence": 6,
         "event_type": "accuse_start",
         "actor": "player",
         "narration": "Everyone gathers round to hear what you have worked out. Who do you think did it, and why?\n\nYou have 3 accusations left. Type \"back\" to go back: that is free."
       },
       {
-        "sequence": 6,
+        "sequence": 7,
         "event_type": "accuse_failed",
         "actor": "system",
         "narration": "Mrs. Dove did see Oliver come out of the marquee, and he told you he had not been inside. How do you think he took the rosette?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
@@ -24,7 +24,7 @@
         }
       },
       {
-        "sequence": 7,
+        "sequence": 8,
         "event_type": "accuse_failed",
         "actor": "system",
         "narration": "Your notebook says he came out licking his fingers, with currant crumbs on his jumper. That fits a snack as well as a rosette. What shows he had the rosette?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
@@ -157,14 +157,14 @@
           {
             "id": "dove_oliver_helped",
             "kind": "statement",
-            "fact": "Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at twenty-five past ten, and he was still there when she came back. He never went back to the marquee.",
+            "fact": "Mrs. Dove says that from quarter past ten until ten to eleven Oliver stayed at the tea stall stacking paper cups. He minded the stall while she took the judges' tea at twenty-five past ten, and he was still there when she came back.",
             "from": "Mrs. Dove",
             "true": true
           },
           {
             "id": "okafor_washed_dogs",
             "kind": "statement",
-            "fact": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven.",
+            "fact": "Mr. Okafor says he has washed every dog in the show this morning, one after another since nine o'clock. Old Biscuit was the last dog, and he washed him at quarter to eleven. He was still in the washing tent when he heard that the rosette was gone.",
             "from": "Mr. Okafor",
             "true": true
           },
@@ -199,7 +199,7 @@
           {
             "id": "tilly_last_show",
             "kind": "statement",
-            "fact": "Tilly says Biscuit is fourteen, today is his very last dog show, and he has never won a single rosette in his whole life.",
+            "fact": "Tilly says Biscuit is fourteen and today is his very last dog show.",
             "from": "Tilly",
             "true": true
           },
@@ -215,6 +215,27 @@
             "kind": "statement",
             "fact": "Tilly says she took the blue rosette from the judges' table at half past ten. Biscuit has never won anything and this is his last show, so she wanted him to wear it just once. She pinned it on his collar behind the towel rack, then hid it in his red dog bag before his bath to keep it dry. When she heard Mrs. Finch cry out, she was too frightened to give it back.",
             "from": "Tilly",
+            "true": true
+          },
+          {
+            "id": "oliver_stacks_cups",
+            "kind": "statement",
+            "fact": "Oliver says that from quarter past ten until ten to eleven he was stacking paper cups at the back of Mrs. Dove’s tea stall. He heard Mrs. Finch cry out that the blue rosette was gone and did not see who took it.",
+            "from": "Oliver",
+            "true": true
+          },
+          {
+            "id": "dove_pours_tea",
+            "kind": "statement",
+            "fact": "Mrs. Dove says a long queue kept her pouring tea from twenty-eight past ten until twenty to eleven. She did not look up at the marquee door and could not see inside the dog-washing tent. Then she heard Mrs. Finch cry out from the marquee that the rosette was gone.",
+            "from": "Mrs. Dove",
+            "true": true
+          },
+          {
+            "id": "okafor_dries_sheepdog",
+            "kind": "statement",
+            "fact": "Mr. Okafor says it took him fifteen minutes to dry a big sheepdog at the far tub. His back was to the door, so he did not see who came or went until he turned to call Biscuit.",
+            "from": "Mr. Okafor",
             "true": true
           }
         ],

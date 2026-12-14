@@ -18,6 +18,10 @@
     ]
   },
   "truth": {
+    "window": {
+      "from": "Saturday 06:00",
+      "to": "06:25"
+    },
     "timeline": [
       {
         "id": "okafor_writes_order",
@@ -232,14 +236,11 @@
       "account": [
         {
           "at": "Saturday 06:00",
-          "text": "Mayor Bramble came to the square early to prepare for the fair."
-        },
-        {
-          "at": "06:00",
           "clue": "bramble_clock_six"
         },
         {
           "at": "06:00",
+          "until": "06:30",
           "clue": "bramble_fenn_bunting"
         },
         {
@@ -290,6 +291,7 @@
         },
         {
           "at": "06:01",
+          "until": "06:25",
           "clue": "hobbs_admits_bun"
         },
         {
@@ -344,6 +346,7 @@
         },
         {
           "at": "06:05",
+          "until": "06:25",
           "clue": "okafor_hobbs_bun"
         },
         {
@@ -385,7 +388,8 @@
           "text": "Sam was up early helping his mum in the bakery for the fair. He is eleven, goes to Fairbridge School and hopes to learn the trumpet. He does not know how the bakery till works, what is in the library display this week, or what the band will play after the birthday song."
         },
         {
-          "at": "05:45",
+          "at": "06:06",
+          "until": "06:20",
           "clue": "sam_confession"
         }
       ]
@@ -432,7 +436,8 @@
         },
         {
           "at": "06:00",
-          "text": "She helped Mayor Bramble hang bunting at the library front, holding the ladder beside her until half past six and facing the library wall. She does not know who stopped the clock. She has not visited the bakery or the bandstand today."
+          "until": "06:30",
+          "clue": "fenn_holds_ladder"
         }
       ]
     },
@@ -469,7 +474,7 @@
         },
         {
           "at": "05:55",
-          "text": "The band was setting up at the bandstand just before six. Mr. Pike conducts with a little black stick. From here he cannot see the tower door and cannot say who entered after he arrived."
+          "text": "The band was setting up at the bandstand just before six. Mr. Pike conducts with a little black stick."
         },
         {
           "at": "06:15",
@@ -481,7 +486,7 @@
         },
         {
           "at": "06:15",
-          "text": "He does not know where the key is. He has not been into the bakery today."
+          "clue": "pike_bandstand_view"
         }
       ]
     },
@@ -515,11 +520,8 @@
       "account": [
         {
           "at": "Saturday 05:45",
+          "until": "06:20",
           "clue": "reed_no_one"
-        },
-        {
-          "at": "05:45",
-          "text": "She was away from the square and could not see what happened in the clock tower. Her favourite duck is a brown one called Pudding."
         },
         {
           "at": "06:20",
@@ -527,7 +529,7 @@
         },
         {
           "at": "06:20",
-          "text": "She has not been to the bakery today or the library this week, so she does not know whether the cake is ready or what is in the display."
+          "clue": "reed_stays_by_river"
         }
       ]
     }
@@ -584,7 +586,7 @@
     },
     "star_prints": {
       "kind": "evidence",
-      "fact": "Small white floury footprints go up the stone stairs of the clock tower to the clock room and back down. They are child-sized, far too small for Mr. Hobbs's big boots or any grown-up's shoes, and every print has a star pattern on the sole.",
+      "fact": "Small white floury footprints go up the stone stairs of the clock tower to the clock room and back down. Each print has a star pattern on the sole.",
       "source": {
         "location": "clock_tower",
         "spot": "the stone stairs"
@@ -602,7 +604,7 @@
     },
     "clock_weight": {
       "kind": "evidence",
-      "fact": "In the clock room, the great iron weight has been let all the way down to the floor, and the pendulum hangs still. The weight only comes down like that if someone turns the brass key backwards in the winding hole, and the clock stopped the moment it reached the floor. So whoever stopped the clock was standing in the clock room with the key at ten past six.",
+      "fact": "In the clock room, the great iron weight rests all the way down on the floor. The pendulum hangs still and the hands point to ten past six.",
       "source": {
         "location": "clock_tower",
         "spot": "the clock works"
@@ -611,7 +613,7 @@
     },
     "key_hook_flour": {
       "kind": "evidence",
-      "fact": "On the empty brass key hook in the clock room there is a fresh smudge of white flour, as if floury fingers took the key.",
+      "fact": "On the empty brass key hook in the clock room there is a fresh smudge of white flour.",
       "source": {
         "location": "clock_tower",
         "spot": "the empty key hook"
@@ -633,8 +635,7 @@
         "location": "bakery",
         "spot": "the till"
       },
-      "event": "hobbs_eats_at_bakery",
-      "colour": true
+      "event": "hobbs_eats_at_bakery"
     },
     "smashed_tier": {
       "kind": "evidence",
@@ -669,8 +670,7 @@
         "location": "library",
         "spot": "the centenary display"
       },
-      "event": "fenn_returns_logbook",
-      "colour": true
+      "event": "fenn_returns_logbook"
     },
     "storytime_sign": {
       "kind": "evidence",
@@ -699,7 +699,7 @@
     },
     "bramble_clock_six": {
       "kind": "statement",
-      "fact": "Mayor Bramble says that at six o'clock this morning she checked her watch against the tower clock. Both said exactly six, and the clock was ticking.",
+      "fact": "Mayor Bramble says that at six o'clock this morning she checked her watch against the tower clock. Both said exactly six, and the clock was ticking. She was in the square getting ready for the fair.",
       "source": {
         "character": "bramble"
       },
@@ -729,7 +729,14 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "brick_door"
+            ]
+          }
+        }
       },
       "event": "hobbs_wedges_door"
     },
@@ -742,7 +749,7 @@
       "truth": false,
       "why": "He left the tower door propped open while he went for breakfast, and he is afraid the council will retire him at once if they find out. He only glimpsed Ms. Fenn on the ladder as he left at one minute past six, and says he watched her the whole time to make his story sound solid.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "hobbs_crumbs": {
@@ -833,7 +840,7 @@
       "truth": false,
       "why": "She knows Sam went out with the band's rolls from six until half past six, and she is scared he will be blamed for the clock.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "okafor_tell_sam": {
@@ -878,7 +885,14 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "till_roll"
+            ]
+          }
+        }
       },
       "event": "hobbs_eats_at_bakery"
     },
@@ -951,7 +965,7 @@
       "truth": false,
       "why": "He went across the square and into the clock tower to stop the clock, and he does not want anyone to know.",
       "reached": {
-        "by": "first_meeting"
+        "by": "asked"
       }
     },
     "sam_trainers": {
@@ -1091,7 +1105,15 @@
       },
       "truth": true,
       "reached": {
-        "by": "first_meeting"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "empty_display",
+              "logbook_landing"
+            ]
+          }
+        }
       },
       "event": "pike_sees_fenn_leave"
     },
@@ -1103,7 +1125,14 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "order_book"
+            ]
+          }
+        }
       },
       "event": "sam_delivers_rolls"
     },
@@ -1115,20 +1144,34 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "order_book"
+            ]
+          }
+        }
       },
       "event": "sam_hides_key_from_pike",
       "colour": true
     },
     "reed_no_one": {
       "kind": "statement",
-      "fact": "Mrs. Reed says she has been feeding the ducks on the river path since quarter to six, and nobody at all came along the path between quarter to six and twenty past six.",
+      "fact": "Mrs. Reed says she has been feeding the ducks on the river path since quarter to six, and nobody at all came along the path between quarter to six and twenty past six. She was out of sight of the tower. Her favourite duck is a brown one called Pudding.",
       "source": {
         "character": "reed"
       },
       "truth": true,
       "reached": {
-        "by": "first_meeting"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "order_book"
+            ]
+          }
+        }
       },
       "event": "reed_sees_sam_at_willow"
     },
@@ -1140,9 +1183,53 @@
       },
       "truth": true,
       "reached": {
-        "by": "asked"
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "order_book"
+            ]
+          }
+        }
       },
       "event": "reed_sees_sam_at_willow"
+    },
+    "fenn_holds_ladder": {
+      "kind": "statement",
+      "fact": "Ms. Fenn says she held Mayor Bramble’s ladder beside the library from six until half past six while they put up bunting. She was facing the library wall and could not see who stopped the clock. She did not go to the bakery or bandstand.",
+      "source": {
+        "character": "fenn"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "event": "bramble_checks_clock",
+      "colour": true
+    },
+    "pike_bandstand_view": {
+      "kind": "statement",
+      "fact": "Mr. Pike says he was setting up at the bandstand and could not see the tower door from there. He did not go to the bakery and does not know where the key is.",
+      "source": {
+        "character": "pike"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "colour": true
+    },
+    "reed_stays_by_river": {
+      "kind": "statement",
+      "fact": "Mrs. Reed says she has not been to the bakery today or the library this week, so she has not seen the cake or the display.",
+      "source": {
+        "character": "reed"
+      },
+      "truth": true,
+      "reached": {
+        "by": "asked"
+      },
+      "colour": true
     }
   },
   "conclusions": {
@@ -1349,6 +1436,7 @@
     "Today is Saturday, the hundredth birthday fair of Fairbridge. The fair opens when the tower clock strikes noon; Mayor Bramble then cuts the cake from Okafor's Bakery.",
     "Mayor Bramble has been mayor for six years and organised the birthday fair.",
     "Mr. Hobbs has cared for the tower clock for forty years. It strikes the hours on a great bell, twelve times at noon.",
+    "The tower clock's weight only comes down as far as the floor when someone turns the winding key backwards. The clock stops if the weight reaches the floor.",
     "Mrs. Okafor has run the bakery on the corner of the square for twelve years. It opens early for bread, rolls and sticky buns; her eleven-year-old son Sam helps on Saturdays.",
     "The bakery's back door leads to a lane and the river path, which runs to the bandstand in the park.",
     "Mr. Pike leads the Fairbridge Brass Band, booked by Mayor Bramble to play Happy Birthday Fairbridge when the clock strikes twelve.",

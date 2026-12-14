@@ -25,10 +25,10 @@ const line = (character: string, report: Partial<Omit<Extract<ClueGraphEvent, { 
 const move = (location: string): ClueGraphEvent => ({ type: "move", location });
 const search = (spot?: string): ClueGraphEvent => (spot === undefined ? { type: "search" } : { type: "search", spot });
 
-/** Sam's alibi for Nina, heard on first meeting. */
-const SAM_MET: ClueGraphEvent[] = [move("library"), { type: "talk", character: "sam" }];
+/** Sam's alibi for Nina, heard when asked. */
+const SAM_MET: ClueGraphEvent[] = [move("library"), { type: "talk", character: "sam" }, line("sam", { asked: ["sam_alibi_nina"] })];
 /** The sign-in sheet shown to Sam: he takes the alibi back. */
-const SAM_RETRACTS: ClueGraphEvent[] = [move("library"), search("the sign-in sheet on the desk"), { type: "talk", character: "sam" }, line("sam", { opened: ["sam_retracts"] })];
+const SAM_RETRACTS: ClueGraphEvent[] = [move("library"), search("the sign-in sheet on the desk"), ...SAM_MET.slice(1), line("sam", { opened: ["sam_retracts"] })];
 /** Mr. Pike, met with the script cards found. */
 const PIKE_MET: ClueGraphEvent[] = [move("playground"), search("behind the bike shed"), { type: "talk", character: "pike" }];
 
@@ -47,7 +47,7 @@ describe("the dragon-crown clue graph", () => {
     expect(alibi.truth).toBe(false);
     expect(alibi.source).toEqual({ character: "sam" });
     expect(alibi.fact).toContain("Nina");
-    expect(alibi.reached).toEqual({ by: "first_meeting" });
+    expect(alibi.reached).toEqual({ by: "asked" });
     // The one it covers is a suspect who never said it herself.
     expect(graph.characters.nina.role).toBe("suspect");
     expect(graph.characters.sam.role).toBe("witness");
@@ -72,7 +72,7 @@ describe("the dragon-crown clue graph", () => {
     const solid = [
       ...SAM_RETRACTS,
       ...PIKE_MET,
-      line("pike", { asked: ["clue_pike_saw_nina"] }),
+      line("pike", { opened: ["clue_pike_saw_nina"], cited: { clue_pike_saw_nina: ["clue_script_cards"] } }),
     ];
     const conclusions = conclusionsAfter(solid);
     expect(conclusions).toContain("nina_cleared");

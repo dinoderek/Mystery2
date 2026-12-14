@@ -195,6 +195,7 @@ describe("the story checks", () => {
 
   it("rejects a character with more first words than a greeting carries", () => {
     const graph = greenhouse();
+    clue(graph, "toby_alibi").reached = { by: "first_meeting" };
     clue(graph, "react_toby_trainers").reached = { by: "first_meeting" };
     expect(issues(graph)).toEqual(['characters.toby: Character "toby" has 4 first words; a greeting carries 3']);
   });

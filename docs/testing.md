@@ -50,8 +50,12 @@ file or path, untracked included, names a retired case format.
 - `check:word-budgets` fails when a Markdown file is over its row in
   `docs/word-budgets.tsv`, has no row, or a row names a missing file. Every
   `.md` but `docs/diary.md` counts, by `wc -w`.
-  Symlinks such as `CLAUDE.md` answer to their target's row. Budgets sit at
-  each count rounded up to 50; raising one is the operator's decision.
+  Symlinks such as `CLAUDE.md` answer to their target's row. A doc agents
+  read (`AGENTS.md`, `QUICKSTART.md`, `docs/`, READMEs) gets about 115% of
+  its count, and the check warns from 90%: plan the split then, in a
+  docs-only change. A prompt, judge or template a run reads sits at its count
+  rounded up to 50, since every run pays for its length. Raising a budget is
+  the operator's decision.
 
 A documentation-only change needs the doc checks green and its commands checked
 by hand; the code suites are optional locally.

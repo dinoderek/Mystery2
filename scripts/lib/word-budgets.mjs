@@ -6,6 +6,13 @@
  *
  * The registry is `docs/word-budgets.tsv`: a header line, then one
  * `path<TAB>budget` row per doc. Budgets are multiples of BUDGET_STEP.
+ *
+ * Two kinds of file have rows. A doc agents read (`isCheckedDoc`: AGENTS.md,
+ * QUICKSTART.md, `docs/`, READMEs) gets about 115% of its words when the
+ * operator agrees to raise it, and a warning
+ * from WARN_SHARE of its budget, so a split is planned before an edit is
+ * blocked. A prompt, judge or template a run reads sits at its count rounded
+ * up, with no warning: every run pays for its length.
  */
 
 import { execFileSync } from "node:child_process";
@@ -13,6 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { assemblePrompt } from "../../packages/shared/src/prompt-assembly.ts";
+import { isCheckedDoc } from "./doc-refs.mjs";
 
 export const REGISTRY_PATH = "docs/word-budgets.tsv";
 export const BUDGET_STEP = 50;
@@ -31,6 +39,9 @@ export const UNBUDGETED = new Set(["docs/diary.md"]);
 export function countWords(text) {
   return text.split(/\s+/).filter(Boolean).length;
 }
+
+/** Percent of its budget at which a doc agents read draws a warning. */
+export const WARN_SHARE = 90;
 
 /** The budget a doc of `words` words would get: up to the next BUDGET_STEP. */
 export function suggestBudget(words) {
@@ -97,6 +108,25 @@ export function checkWordBudgets(docs, registry) {
     }
   }
   return problems;
+}
+
+/**
+ * Docs agents read that sit at WARN_SHARE of their budget or above, without
+ * being over it, as `{ path, words, budget }`. A warning never fails the gate.
+ */
+export function nearBudget(docs, registry) {
+  return docs
+    .filter((doc) => isCheckedDoc(doc.path) && registry.has(doc.path))
+    .map((doc) => ({ ...doc, budget: registry.get(doc.path) }))
+    .filter((doc) => doc.words <= doc.budget && doc.words * 100 >= doc.budget * WARN_SHARE);
+}
+
+/** The gate log's warning lines for `nearBudget`'s result. */
+export function describeNear(near) {
+  return near.map(
+    (doc) =>
+      `WARN ${doc.path}: ${doc.words} words, ${Math.floor((doc.words * 100) / doc.budget)}% of budget ${doc.budget}; plan a split or cut in a docs-only change`,
+  );
 }
 
 /** The gate log's text for a non-empty list of problems. */

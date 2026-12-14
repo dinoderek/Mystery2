@@ -9,8 +9,10 @@ import {
   BUDGET_STEP,
   checkWordBudgets,
   countWords,
+  describeNear,
   describeProblems,
   listMarkdownDocs,
+  nearBudget,
   parseRegistry,
   suggestBudget,
 } from "../../../scripts/lib/word-budgets.mjs";
@@ -99,6 +101,36 @@ describe("checkWordBudgets", () => {
   it("says raising a budget is the operator's decision", () => {
     const text = describeProblems([{ kind: "over", path: "x.md", words: 60, budget: 50 }]);
     expect(text).toContain("operator's decision");
+  });
+});
+
+describe("nearBudget", () => {
+  const registry = new Map([
+    ["docs/a.md", 100],
+    ["README.md", 100],
+    ["evaluation/judges/gm-x.md", 100],
+  ]);
+
+  it("warns from exactly 90% for a doc agents read, not at 89% or over budget", () => {
+    expect(nearBudget([{ path: "docs/a.md", words: 90 }], registry)).toEqual([
+      { path: "docs/a.md", words: 90, budget: 100 },
+    ]);
+    expect(nearBudget([{ path: "docs/a.md", words: 100 }], registry)).toHaveLength(1);
+    expect(nearBudget([{ path: "docs/a.md", words: 89 }], registry)).toEqual([]);
+    expect(nearBudget([{ path: "docs/a.md", words: 101 }], registry)).toEqual([]);
+  });
+
+  it("never warns for a prompt or judge a run reads, whose budget tracks its count", () => {
+    expect(nearBudget([{ path: "evaluation/judges/gm-x.md", words: 100 }], registry)).toEqual([]);
+    const template = "evaluation/judge-harness/template/README.md";
+    expect(nearBudget([{ path: template, words: 100 }], new Map([[template, 100]]))).toEqual([]);
+  });
+
+  it("names the doc, its count and its share of the budget", () => {
+    const near = nearBudget([{ path: "README.md", words: 95 }], registry);
+    expect(describeNear(near)).toEqual([
+      "WARN README.md: 95 words, 95% of budget 100; plan a split or cut in a docs-only change",
+    ]);
   });
 });
 

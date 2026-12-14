@@ -35,7 +35,7 @@ describe("repo wiring", () => {
     expect(settings.extraKnownMarketplaces).toBeUndefined();
   });
 
-  it("has a pull request template with the four parts", () => {
+  it("has a pull request template with the five parts", () => {
     const template = read(".github/pull_request_template.md");
     const headings = template
       .split("\n")
@@ -44,16 +44,18 @@ describe("repo wiring", () => {
     expect(headings).toEqual([
       "Objective",
       "Tests",
+      "Independent review",
       "Reviewer focus",
       "Deviations from the task",
     ]);
   });
 
-  it("has a Workflow section in AGENTS.md and states the gate duration as about 20 seconds", () => {
+  it("has a Workflow section in AGENTS.md requiring an independent review, and states the measured gate duration", () => {
     const agents = read("AGENTS.md");
     expect(agents).toMatch(/^## Workflow$/m);
     expect(agents).not.toContain("about a minute");
-    expect(agents).toContain("about 20 seconds");
+    expect(agents).toContain("one independent review");
+    expect(agents).toContain("about 80 seconds, up to two and a half");
     expect(agents.split(/\s+/).filter(Boolean).length).toBeLessThan(1000);
   });
 

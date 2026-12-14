@@ -129,10 +129,11 @@ else derives from it.
 - **Search** (`graph_search`) gives one clue: the spot's the engine names,
   else a visible spot's, the room's or none, as the narrator picks
   ([hidden spots](ai-runtime.md#what-each-role-sees)).
-- **Notebook**: each clue out saves a line in the event's `notebook`, which
-  every reader uses: held clues, marked if taken back, then leads, new on their turn
-  ([`leads.ts`](../packages/game-engine/src/clue-graph/leads.ts)). No conclusion, truth, rule or gate
-  wording reaches the browser.
+- **Notebook**. Events supply clue lines, leads and retractions.
+  Retracted statements link to their replacement and its cited clues.
+  A replacement in a chain uses the opened secret's citations.
+  Links join held clues. Truth and rules stay server-side
+  ([`leads.ts`](../packages/game-engine/src/clue-graph/leads.ts)).
 
 ## Accusation
 

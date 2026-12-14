@@ -4,15 +4,19 @@
 
 import { gateOpens } from "../../../shared/src/clue-graph-reach.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
+import type { NotebookLink } from "../../../shared/src/mystery-api-contracts.ts";
 import {
+  applyEvent,
   askable,
   availableGates,
+  chainOf,
   gateOf,
   holds,
   lineOf,
   nextFirstWords,
-  replay,
+  openRefusal,
   searchKey,
+  startPlay,
   supportedConclusions,
   visibleSpots,
   type ClueGraphEvent,
@@ -36,6 +40,10 @@ export interface NotebookEntry {
   taken_back: boolean;
 }
 
+interface LinkedNotebookEntry extends NotebookEntry {
+  links: NotebookLink[];
+}
+
 function fromLabel(graph: ClueGraphCase, id: string): string {
   const clue = graph.clues[id];
   if (clue.kind !== "evidence") return graph.characters[clue.source.character].name;
@@ -44,7 +52,7 @@ function fromLabel(graph: ClueGraphCase, id: string): string {
 }
 
 /** Held clues in the order found, each as its saved line; a statement taken back says so. */
-export function notebook(graph: ClueGraphCase, play: ClueGraphPlay): NotebookEntry[] {
+function heldClues(graph: ClueGraphCase, play: ClueGraphPlay): NotebookEntry[] {
   return play.held
     .map((id) => ({
       id,
@@ -53,6 +61,63 @@ export function notebook(graph: ClueGraphCase, play: ClueGraphPlay): NotebookEnt
       from: fromLabel(graph, id),
       taken_back: play.retracted.includes(id),
     }));
+}
+
+export function notebook(graph: ClueGraphCase, play: ClueGraphPlay): NotebookEntry[];
+export function notebook(
+  graph: ClueGraphCase,
+  play: ClueGraphPlay,
+  citedBy: ReadonlyMap<string, string[]>,
+): LinkedNotebookEntry[];
+export function notebook(
+  graph: ClueGraphCase,
+  play: ClueGraphPlay,
+  citedBy?: ReadonlyMap<string, string[]>,
+): NotebookEntry[] {
+  const entries = heldClues(graph, play);
+  if (!citedBy) return entries;
+  const links = new Map(play.held.map((id) => [id, [] as NotebookLink[]]));
+  const retracted = new Set(play.retracted);
+  for (const id of play.held) {
+    const clue = graph.clues[id];
+    if (clue.kind !== "statement") continue;
+    for (const target of clue.takes_back ?? []) {
+      const relations = links.get(target);
+      if (!relations || !retracted.has(target)) continue;
+      addTargets(relations, "taken_back_by", [id]);
+      addTargets(relations, "broken_by", (citedBy.get(id) ?? []).filter((cited) => links.has(cited)));
+    }
+  }
+  return entries.map((clue) => ({ ...clue, links: links.get(clue.id) ?? [] }));
+}
+
+function addTargets(links: NotebookLink[], kind: NotebookLink["kind"], targets: string[]) {
+  if (targets.length === 0) return;
+  const link = links.find((entry) => entry.kind === kind);
+  if (link) link.to = [...new Set([...link.to, ...targets])];
+  else links.push({ kind, to: [...new Set(targets)] });
+}
+
+/** Replay the notebook with the citations of the root that first gave each chain clue. */
+export function replayNotebook(graph: ClueGraphCase, events: ClueGraphEvent[]) {
+  let play = startPlay(graph);
+  let before = play;
+  const citedBy = new Map<string, string[]>();
+  for (const event of events) {
+    before = play;
+    const step = applyEvent(graph, before, event);
+    play = step.play;
+    if (event.type !== "line" || step.revealed.length === 0) continue;
+    const revealed = new Set(step.revealed);
+    for (const root of new Set(event.opened)) {
+      const cited = event.cited?.[root] ?? [];
+      if (openRefusal(graph, before, event.character, root, cited) !== null) continue;
+      for (const id of chainOf(graph, before, root)) {
+        if (revealed.has(id) && !citedBy.has(id)) citedBy.set(id, cited);
+      }
+    }
+  }
+  return { play, before, entries: notebook(graph, play, citedBy) };
 }
 
 /**
@@ -97,7 +162,7 @@ export function currentLeads(graph: ClueGraphCase, play: ClueGraphPlay): Omit<Cl
 /** Everything the engine derives from a clue-graph case and its events. */
 export interface ClueGraphDerived {
   play: ClueGraphPlay;
-  notebook: NotebookEntry[];
+  notebook: LinkedNotebookEntry[];
   /** Marked new against the play before the last event. */
   leads: ClueGraphLead[];
   /** Never shown to the player. */
@@ -105,15 +170,15 @@ export interface ClueGraphDerived {
 }
 
 export function deriveClueGraph(graph: ClueGraphCase, events: ClueGraphEvent[]): ClueGraphDerived {
-  const play = replay(graph, events);
-  const before =
+  const { play, before, entries } = replayNotebook(graph, events);
+  const previousLeads =
     events.length === 0
       ? new Set<string>()
-      : new Set(currentLeads(graph, replay(graph, events.slice(0, -1))).map((lead) => lead.key));
+      : new Set(currentLeads(graph, before).map((lead) => lead.key));
   return {
     play,
-    notebook: notebook(graph, play),
-    leads: currentLeads(graph, play).map((lead) => ({ ...lead, new: !before.has(lead.key) })),
+    notebook: entries,
+    leads: currentLeads(graph, play).map((lead) => ({ ...lead, new: !previousLeads.has(lead.key) })),
     conclusions: supportedConclusions(graph, play),
   };
 }

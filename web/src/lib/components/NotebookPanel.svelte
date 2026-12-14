@@ -2,13 +2,12 @@
   import { fade, fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
+  import NotebookClues from './NotebookClues.svelte';
   import { gameSessionStore } from '$lib/domain/store.svelte';
   import {
     NOTEBOOK_SECTIONS,
     buildPeopleView,
     buildPlacesView,
-    clueMark,
-    groupCluesByOrigin,
     nextSection,
     sectionAtIndex,
     type NotebookSection,
@@ -28,7 +27,6 @@
   const people = $derived(buildPeopleView(gameState));
   const clues = $derived(gameState?.discovered_clues ?? []);
   const leads = $derived(gameState?.leads ?? []);
-  const clueBuckets = $derived(groupCluesByOrigin(clues));
 
   let bodyEl = $state<HTMLElement | null>(null);
 
@@ -233,32 +231,7 @@
                   </ul>
                 </div>
               {/if}
-              {#each clueBuckets as bucket (bucket.bucket)}
-                <div>
-                  <h3 class="text-t-primary font-bold text-xs uppercase mb-2">{bucket.label}</h3>
-                  <div class="space-y-3">
-                    {#each bucket.groups as group (group.key)}
-                      <div>
-                        <h4 class="text-t-muted/70 font-bold text-xs mb-1">
-                          {group.label} ({group.count})
-                        </h4>
-                        <ul class="list-disc list-inside pl-1 space-y-1">
-                          {#each group.clues as clue (clue.id)}
-                            <li class="text-t-muted/90">
-                              <span class:line-through={clue.taken_back}>{clue.text}</span
-                              >{#if clueMark(clue)}<span class="text-t-muted/60"
-                                  >&nbsp;({clueMark(clue)})</span
-                                >{/if}{#if clue.off_script}<span class="text-t-muted/60"
-                                  >&nbsp;(a lucky break!)</span
-                                >{/if}
-                            </li>
-                          {/each}
-                        </ul>
-                      </div>
-                    {/each}
-                  </div>
-                </div>
-              {/each}
+              <NotebookClues {clues} newIds={gameSessionStore.newClueIds} />
             </div>
           {:else}
             <p class="italic text-t-muted/60">

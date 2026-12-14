@@ -275,7 +275,7 @@ function answerFromSave(
   effect: TurnEffect,
   ageLine: SavedEvent | null,
 ): TurnPlayedResponse {
-  // The leads and every clue taken back; the clues the turn found say what they are.
+  // Revisit held clues too: a turn can retract or link an older clue.
   const graph = game.blueprint.clue_graph;
   const marks = notebookMarks(graph, [...game.history, ...effect.events.map(({ event }) => ({ payload: event.payload }))]);
   return {
@@ -286,6 +286,7 @@ function answerFromSave(
     leads: marks.leads,
     search_spots: marks.search_spots,
     taken_back: marks.taken_back,
+    clue_links: marks.clue_links,
     result: outcome.result,
   };
 }

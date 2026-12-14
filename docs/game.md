@@ -86,13 +86,11 @@ who is where and how many arrivals ago you last visited.
 
 ## The notebook
 
-A full-screen overlay, free in every mode:
-**Story** (the opening as narrated), **Places** (where everyone is),
-**People** (everyone met), and **Clues** (everything discovered, a statement
-taken back marked so), with leads on what to do next.
-
-Clues are grouped by where they came from, a place or a person, never by the
-line of reasoning they serve, which would tell the child which are dead ends.
+The full-screen notebook costs no actions and opens in every mode.
+**Story** shows the narrated opening, **Places** shows where everyone is,
+**People** lists everyone met, and **Clues** groups discoveries by source and
+lists leads. See the [notebook controls](ui.md#layout) for labels, statuses,
+filters and links.
 
 ## The accusation
 

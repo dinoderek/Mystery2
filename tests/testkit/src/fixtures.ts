@@ -368,6 +368,7 @@ export function createTurnPlayedResponse(
     leads: [],
     search_spots: KITCHEN_SEARCH_SPOTS,
     taken_back: [],
+    clue_links: {},
     result: null,
     ...overrides,
   };
@@ -415,6 +416,7 @@ export function createRevealedClue(overrides?: Partial<RevealedClue>): RevealedC
     origin: { kind: "location", location_id: "loc-kitchen", location_name: "Kitchen" },
     discovered_at: "2026-06-01T10:00:00.000Z",
     off_script: false,
+    links: [],
     ...overrides,
   };
   return validate(RevealedClueSchema, clue);

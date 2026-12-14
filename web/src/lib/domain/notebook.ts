@@ -109,12 +109,17 @@ export function buildPeopleView(state: GameState | null): PersonEntry[] {
   });
 }
 
-/** The word the notebook puts beside a clue, when there is one: a statement taken back, or a tell the player noticed. */
+/** Compact marks for the playtest transcript. */
 export function clueMark(clue: DiscoveredClue): 'taken back' | 'noticed' | null {
-  if (clue.taken_back) {
-    return 'taken back';
-  }
+  if (clue.taken_back) return 'taken back';
   return clue.kind === 'tell' ? 'noticed' : null;
+}
+
+export type ClueStatus = 'New this turn' | 'Held' | 'Taken back';
+
+export function clueStatus(clue: DiscoveredClue, newIds: ReadonlySet<string>): ClueStatus {
+  if (clue.taken_back) return 'Taken back';
+  return newIds.has(clue.id) ? 'New this turn' : 'Held';
 }
 
 export type ClueBucketKind = 'places' | 'people' | 'other';

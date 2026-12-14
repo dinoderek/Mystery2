@@ -7,7 +7,6 @@
 // Each turn that counts saves its `ClueGraphEvent`, lines included, in
 // `payload.clue_graph`, the record the play is folded from.
 
-import type { RevealedClue } from "../../../shared/src/mystery-api-contracts.ts";
 import type { ClueGraphCase } from "../../../shared/src/clue-graph-schema.ts";
 import { parseGraphSearchOutput, parseGraphTalkOutput, type NotebookLine, type OpenedSecret } from "../ai-contracts.ts";
 import { playOf } from "../clue-graph/history.ts";
@@ -33,14 +32,14 @@ import { createNarrationPart } from "../narration.ts";
 import { buildRoleRequest } from "../role-request.ts";
 import { createCharacterSpeaker, NARRATOR_SPEAKER, SYSTEM_SPEAKER } from "../speaker.ts";
 import { askRole, rejectOutput } from "./narrator.ts";
-import type { ActionOutcome, TurnGame, TurnRuntime } from "./types.ts";
+import type { ActionOutcome, TurnGame, TurnRuntime, UnmarkedClue } from "./types.ts";
 
 function graphOf(game: TurnGame): ClueGraphCase {
   return game.blueprint.clue_graph;
 }
 
 /** The notebook records of the clues a turn brought out, each as its saved line. */
-function recordsFor(game: TurnGame, step: ClueGraphStep): RevealedClue[] {
+function recordsFor(game: TurnGame, step: ClueGraphStep): UnmarkedClue[] {
   const graph = graphOf(game);
   const at = new Date().toISOString();
   return step.revealed.map((id) => {

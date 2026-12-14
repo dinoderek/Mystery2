@@ -148,9 +148,16 @@ export const ClueOriginSchema = z.discriminatedUnion("kind", [
 ]);
 
 /**
+ * A relationship between clues already in the player's notebook.
+ */
+export const NotebookLinkSchema = z.object({
+  kind: z.enum(["taken_back_by", "broken_by"]),
+  to: z.array(z.string().min(1)).min(1),
+});
+
+/**
  * A clue found this turn, as the notebook records it. A clue-graph case adds
- * what the notebook shows of it: its `kind`, and whether a later clue took it
- * back. Neither says whether a statement was true.
+ * its kind, retraction mark and links.
  */
 export const RevealedClueSchema = DiscoveredClueSchema.extend({
   source: z.enum(["search", "talk"]),
@@ -159,6 +166,7 @@ export const RevealedClueSchema = DiscoveredClueSchema.extend({
   off_script: z.boolean(),
   kind: z.enum(["evidence", "statement", "tell"]).optional(),
   taken_back: z.boolean().optional(),
+  links: z.array(NotebookLinkSchema),
 });
 
 /**
@@ -202,6 +210,8 @@ export const TurnPlayedResponseSchema = z.object({
   search_spots: z.array(SearchSpotSchema),
   /** Every clue in the notebook taken back so far, not only this turn's. */
   taken_back: z.array(z.string().min(1)),
+  /** Links for every held clue, including clues found before this turn. */
+  clue_links: z.record(z.array(NotebookLinkSchema)),
   /** Set when this turn ended the case. */
   result: OutcomeSchema.nullable(),
 });
@@ -486,6 +496,7 @@ export type NarrationEvent = z.infer<typeof NarrationEventSchema>;
 export type GameTurnRequest = z.infer<typeof GameTurnRequestSchema>;
 export type ClueOrigin = z.infer<typeof ClueOriginSchema>;
 export type RevealedClue = z.infer<typeof RevealedClueSchema>;
+export type NotebookLink = z.infer<typeof NotebookLinkSchema>;
 export type NotebookLead = z.infer<typeof NotebookLeadSchema>;
 export type SearchSpot = z.infer<typeof SearchSpotSchema>;
 export type TurnState = z.infer<typeof TurnStateSchema>;

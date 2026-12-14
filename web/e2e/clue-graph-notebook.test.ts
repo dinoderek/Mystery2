@@ -50,13 +50,36 @@ test('the notebook shows a new lead, then a statement taken back', async ({ page
   await openClues();
   await expect(leads.getByText('Mr. Thorne may know more.')).toBeVisible();
   await expect(leads.locator('li', { hasText: 'Mr. Thorne may know more.' }).getByText('[ NEW ]')).toBeVisible();
-  await expect(page.getByText('(taken back)')).toHaveCount(0);
+  const panel = page.getByRole('tabpanel', { name: 'CLUES' });
+  await expect(panel.getByText('Taken back', { exact: true })).toHaveCount(1); // the chip
+  await expect(panel.getByText('Said', { exact: true }).first()).toBeVisible();
+  await expect(panel.getByText('Found', { exact: true }).first()).toBeVisible();
+  await expect(panel.getByText('Held', { exact: true }).first()).toBeVisible();
+  await expect(panel.getByText('New this turn', { exact: true }).first()).toBeVisible();
   await page.keyboard.press('Escape');
 
   // Showing the boot prints makes him take back what he said; the lead is spent.
   await play('These are your boot prints: clue_boot_prints');
   await openClues();
-  await expect(page.getByText('(taken back)')).toBeVisible();
+  await panel.getByRole('button', { name: 'New', exact: true }).click();
+  await expect(panel.getByText('New this turn', { exact: true }).first()).toBeVisible();
+  await expect(panel.getByText('Held', { exact: true })).toHaveCount(0);
+  await expect(panel.getByRole('button', { name: /broken by/ })).toHaveCount(0);
+
+  await panel.getByRole('button', { name: 'Taken back', exact: true }).click();
+  const takenBack = panel.getByRole('listitem').filter({ has: page.getByText('Taken back', { exact: true }) });
+  await expect(takenBack).toHaveCount(1);
+  await expect(takenBack.getByRole('button', { name: /now says/ })).toBeVisible();
+
+  await panel.getByRole('button', { name: 'All', exact: true }).click();
+  await page.setViewportSize({ width: 1100, height: 480 });
+  const link = takenBack.getByRole('button', { name: /broken by/ });
+  const linkedEvidence = panel.locator('#notebook-clue-clue_boot_prints');
+  await link.scrollIntoViewIfNeeded();
+  await expect(linkedEvidence).not.toBeInViewport();
+  await link.click();
+  await expect(linkedEvidence).toBeFocused();
+  await expect(linkedEvidence).toBeInViewport();
   await expect(leads.getByText('Mr. Thorne may know more.')).toHaveCount(0);
   await expect(page.getByText('[ NEW ]')).toHaveCount(0);
   await expect(page.locator('#nb-panel')).not.toContainText(/clue_graph|"truth"/);

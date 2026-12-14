@@ -66,7 +66,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: test-results/
+          path: |
+            test-results/
+            web/test-results/**/notebook-age-seven.png
           retention-days: 14
 
       - name: Upload Playwright report

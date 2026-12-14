@@ -446,7 +446,10 @@
       "why": "He hopes nobody noticed him go into the living room, so nobody will ask him how the bed got messy.",
       "reached": {
         "by": "asked"
-      }
+      },
+      "contradicts": [
+        "luigino_confession"
+      ]
     },
     "luigino_confession": {
       "kind": "statement",
@@ -581,7 +584,10 @@
           }
         }
       },
-      "event": "dog_bed_mess"
+      "event": "dog_bed_mess",
+      "confirms": [
+        "nonna_view"
+      ]
     },
     "nella_dodges": {
       "kind": "statement",

@@ -90,6 +90,27 @@ describe("the greenhouse clue graph", () => {
   });
 });
 
+describe("authored clue links", () => {
+  it.each([
+    ["clue_boot_prints", "confirms", "missing", /must name another clue/],
+    ["clue_boot_prints", "confirms", "clue_boot_prints", /must name another clue/],
+    ["clue_thorne_mia_cake", "confirms", "mia_alibi", /stated in both directions/],
+    ["react_thorne_boot", "contradicts", "clue_boot_prints", /needs at least one false statement/],
+    ["clue_boot_prints", "confirms", "thorne_never_set_foot", /needs two true clues or two false statements/],
+  ] as const)("rejects %s %s %s at the reference field", (id, field, target, problem) => {
+    const graph = greenhouse();
+    graph.clues[id][field] = [target];
+    const issue = issues(graph).find((message) => message.startsWith(`clues.${id}.${field}.0: `));
+    expect(issue).toMatch(problem);
+  });
+
+  it("accepts two lies confirming each other", () => {
+    const graph = greenhouse();
+    graph.clues.toby_alibi.confirms = ["toby_no_key"];
+    expect(issues(graph)).toEqual([]);
+  });
+});
+
 describe("the graph checks", () => {
   it("rejects a clue never reached", () => {
     const graph = greenhouse();

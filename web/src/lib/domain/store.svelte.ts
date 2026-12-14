@@ -90,6 +90,7 @@ export class GameSessionStore {
   viewerMode = $state<SessionViewerMode>('interactive');
   // Clues discovered on the most recent turn — drives the discovery celebration.
   recentlyDiscovered = $state<DiscoveredClue[]>([]);
+  recentlyCompletedClueLink = $state(false);
   // The notebook's New status lasts for the turn, even after the toast is dismissed.
   newClueIds = $state<string[]>([]);
   /**
@@ -100,6 +101,7 @@ export class GameSessionStore {
 
   dismissRecentlyDiscovered() {
     this.recentlyDiscovered = [];
+    this.recentlyCompletedClueLink = false;
   }
 
   /**
@@ -302,6 +304,7 @@ export class GameSessionStore {
     this.blueprint_id = blueprintId;
     this.mysteryTitle = this.blueprints.find((candidate) => candidate.id === blueprintId)?.title || null;
     this.state = toGameState(state, narration_events);
+    this.dismissRecentlyDiscovered();
     this.newClueIds = [];
     this.lastFailedInput = null;
     this.accusationOutcome = null;
@@ -337,6 +340,7 @@ export class GameSessionStore {
     this.blueprint_id = blueprint_id;
     this.mysteryTitle = mystery_title;
     this.state = toGameState(state, narration_events);
+    this.dismissRecentlyDiscovered();
     this.newClueIds = [];
     this.lastFailedInput = null;
     this.showHelp = false;
@@ -571,7 +575,7 @@ export class GameSessionStore {
 
     this.applyPosition(answer.state);
     this.state.accusations_left = answer.state.accusations_left;
-    this.mergeDiscoveredClues(answer.revealed_clues);
+    this.mergeDiscoveredClues(answer.revealed_clues, answer.clue_link_completed);
     this.applyNotebookMarks(answer);
     this.settleCase(answer.state.mode, answer.result);
     for (const line of linesOfTurn(answer, playedIn)) {
@@ -643,7 +647,7 @@ export class GameSessionStore {
   }
 
   /** Merges the clues the notebook does not hold yet, and surfaces them for the discovery celebration. */
-  private mergeDiscoveredClues(found: DiscoveredClue[]) {
+  private mergeDiscoveredClues(found: DiscoveredClue[], completesLink: boolean) {
     if (!this.state) {
       return;
     }
@@ -656,6 +660,7 @@ export class GameSessionStore {
 
     this.state.discovered_clues.push(...fresh);
     this.recentlyDiscovered = fresh;
+    this.recentlyCompletedClueLink = completesLink;
   }
 
   /** Opens the action menu at a tab, or at the game's choice for `act`. */

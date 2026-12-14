@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { clueGraphCaseId } from '@my2/shared';
 import { signInAsTestProfile } from './test-profile';
+import { listOnlyMockCase } from './session-helpers';
 
 // The greenhouse clue-graph case on the real server and the mock narrator: the
 // notebook lists a lead marked new, then shows a statement as taken back.
@@ -83,4 +84,51 @@ test('the notebook shows a new lead, then a statement taken back', async ({ page
   await expect(leads.getByText('Mr. Thorne may know more.')).toHaveCount(0);
   await expect(page.getByText('[ NEW ]')).toHaveCount(0);
   await expect(page.locator('#nb-panel')).not.toContainText(/clue_graph|"truth"/);
+});
+
+test('the notebook shows both ends of a held link and the toast gives a neutral hint', async ({ page }) => {
+  await signInAsTestProfile(page, 'authored-notebook-links', 7);
+  await listOnlyMockCase(page);
+  await page.goto('/');
+  await page.getByTestId('menu-row-1').click();
+  await page.getByTestId('case-card-1').click();
+  await expect(page).toHaveURL(/\/session/);
+  await page.getByTestId('begin-investigation-prompt').click();
+
+  const input = page.locator('input[type="text"]');
+  async function play(line: string) {
+    const response = page.waitForResponse((answer) => answer.url().endsWith('/api/game-turn'));
+    await input.fill(line);
+    await input.press('Enter');
+    expect((await response).ok()).toBe(true);
+  }
+
+  const hint = page.getByText('This connects to something in your notebook', { exact: true });
+  await play('talk to Alice');
+  await expect(hint).toHaveCount(0);
+  await play('bye');
+  await play('go to living room');
+  await play('look around');
+  await expect(hint).toHaveCount(0);
+  await play('talk to Bob');
+  await expect(hint).toBeVisible();
+  await expect(hint.locator('..')).toHaveText(/^✦ NEW CLUES? DISCOVERED\s*This connects to something in your notebook\s*tap to open your notebook$/);
+  await hint.click();
+
+  const panel = page.getByRole('tabpanel', { name: 'CLUES' });
+  const alice = panel.locator('#notebook-clue-alice_blames_bob');
+  const bob = panel.locator('#notebook-clue-bob_alibi');
+  const scoreSheet = panel.locator('#notebook-clue-clue_score_sheet');
+  await expect(alice.getByRole('button', { name: /^doesn't fit/ })).toBeVisible();
+  await expect(bob.getByRole('button', { name: /^doesn't fit/ })).toBeVisible();
+  await expect(bob.getByRole('button', { name: /^backed up by/ })).toBeVisible();
+  await expect(scoreSheet.getByRole('button', { name: /^backed up by/ })).toBeVisible();
+  await expect(scoreSheet.getByText('Confirmed', { exact: true })).toBeVisible();
+
+  const conflictFilter = panel.getByRole('button', { name: "Doesn't fit", exact: true });
+  await conflictFilter.click();
+  await expect(conflictFilter).toHaveAttribute('aria-pressed', 'true');
+  await expect(alice.getByText("Doesn't fit", { exact: true })).toBeVisible();
+  await expect(bob.getByText("Doesn't fit", { exact: true })).toBeVisible();
+  await expect(scoreSheet).toHaveCount(0);
 });

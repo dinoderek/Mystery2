@@ -2,21 +2,33 @@
   import { tick } from 'svelte';
   import type { NotebookLink } from '@my2/shared';
   import type { DiscoveredClue } from '$lib/types/game';
-  import { clueStatus, groupCluesByOrigin, type ClueStatus } from '$lib/domain/notebook';
+  import { clueStatus, doesntFit, groupCluesByOrigin } from '$lib/domain/notebook';
 
-  const filters = ['All', 'New', 'Taken back'] as const;
-  const filterStatus = { New: 'New this turn', 'Taken back': 'Taken back' } satisfies Record<string, ClueStatus>;
+  const filters = ['All', 'New', 'Taken back', "Doesn't fit"] as const;
+  const emptyMessage = {
+    All: '',
+    New: 'No clues new this turn.',
+    'Taken back': 'No statements taken back yet.',
+    "Doesn't fit": 'No clues that disagree yet.',
+  };
   const linkLabels = {
     taken_back_by: '→ now says',
     broken_by: '✗ broken by',
+    doesnt_fit: "doesn't fit",
+    backed_up_by: 'backed up by',
   } satisfies Record<NotebookLink['kind'], string>;
 
   let { clues, newIds }: { clues: DiscoveredClue[]; newIds: string[] } = $props();
   let filter = $state<(typeof filters)[number]>('All');
   const fresh = $derived(new Set(newIds));
   const byId = $derived(new Map(clues.map((clue) => [clue.id, clue])));
-  const status = $derived(filter === 'All' ? null : filterStatus[filter]);
-  const visible = $derived(status === null ? clues : clues.filter((clue) => clueStatus(clue, fresh) === status));
+  const matching = {
+    All: () => true,
+    New: (clue: DiscoveredClue) => fresh.has(clue.id),
+    'Taken back': (clue: DiscoveredClue) => clue.taken_back,
+    "Doesn't fit": doesntFit,
+  };
+  const visible = $derived(clues.filter(matching[filter]));
   const buckets = $derived(groupCluesByOrigin(visible));
 
   async function showClue(id: string) {
@@ -46,7 +58,7 @@
 
   {#if buckets.length === 0}
     <p class="italic text-t-muted/80" role="status">
-      {filter === 'New' ? 'No clues new this turn.' : 'No statements taken back yet.'}
+      {emptyMessage[filter]}
     </p>
   {/if}
 

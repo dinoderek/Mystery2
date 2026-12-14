@@ -27,11 +27,15 @@
     <div class="text-t-primary font-bold mb-1">
       ✦ NEW CLUE{clues.length > 1 ? "S" : ""} DISCOVERED
     </div>
-    <ul class="space-y-1 text-t-bright">
-      {#each clues as clue (clue.id)}
-        <li>{clue.text}{#if clue.off_script} <span class="text-t-muted/60">(a lucky break!)</span>{/if}</li>
-      {/each}
-    </ul>
+    {#if gameSessionStore.recentlyCompletedClueLink}
+      <p class="text-t-bright">This connects to something in your notebook</p>
+    {:else}
+      <ul class="space-y-1 text-t-bright">
+        {#each clues as clue (clue.id)}
+          <li>{clue.text}{#if clue.off_script} <span class="text-t-muted/60">(a lucky break!)</span>{/if}</li>
+        {/each}
+      </ul>
+    {/if}
     <div class="text-t-muted/60 text-xs mt-2">tap to open your notebook</div>
   </div>
 {/if}

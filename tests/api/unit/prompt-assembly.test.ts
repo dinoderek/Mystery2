@@ -60,6 +60,8 @@ describe("the shared fragments", () => {
   it("reach the generator and every blueprint judge assembled", async () => {
     const { systemPrompt, userMessageContent } = await buildClueGraphGenerationChatInput({ brief: "A missing cake at a village fete.", size: "small", difficulty: "easy" });
     expect(systemPrompt).toContain(fragment("case-format"));
+    expect(systemPrompt).toContain("Write each link on one clue only");
+    expect(systemPrompt).toMatch(/Two lies may\s+confirm each other/);
     expect(systemPrompt).not.toContain("{{");
     expect(JSON.parse(userMessageContent).instructions).toBe(CLUE_GRAPH_GENERATION_INSTRUCTIONS);
     expect(CLUE_GRAPH_GENERATION_INSTRUCTIONS).toContain(`one ${CLUE_GRAPH_FORMAT} case`);

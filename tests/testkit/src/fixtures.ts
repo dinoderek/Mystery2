@@ -369,6 +369,7 @@ export function createTurnPlayedResponse(
     search_spots: KITCHEN_SEARCH_SPOTS,
     taken_back: [],
     clue_links: {},
+    clue_link_completed: false,
     result: null,
     ...overrides,
   };

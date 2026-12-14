@@ -71,3 +71,15 @@ export function markClues<T extends { id: string; text: string }>(
     links: Object.hasOwn(marks.clue_links, record.id) ? marks.clue_links[record.id] : [],
   }));
 }
+
+/** A link is new when this turn discovered either of its held ends. */
+export function completesNotebookLink(
+  revealed: ReadonlyArray<{ id: string }>,
+  links: NotebookMarks["clue_links"],
+): boolean {
+  if (revealed.length === 0) return false;
+  const fresh = new Set(revealed.map((clue) => clue.id));
+  return Object.entries(links).some(([id, relations]) =>
+    relations.some(({ to }) => fresh.has(id) || to.some((target) => fresh.has(target))),
+  );
+}

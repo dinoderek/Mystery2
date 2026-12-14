@@ -16,7 +16,7 @@
 // 8. Answer from what was saved.
 
 import type { PlayableCase } from "../../../shared/src/playable-case.ts";
-import { markClues, notebookMarks } from "../clue-graph/notebook-view.ts";
+import { completesNotebookLink, markClues, notebookMarks } from "../clue-graph/notebook-view.ts";
 import { sessionCase } from "../session-case.ts";
 import { requestReadingAge } from "../reading-age.ts";
 import type { GameTurnRequest, GameTurnResponse, TurnAgeResponse, TurnChoice, TurnPlayedResponse } from "../../../shared/src/mystery-api-contracts.ts";
@@ -287,6 +287,7 @@ function answerFromSave(
     search_spots: marks.search_spots,
     taken_back: marks.taken_back,
     clue_links: marks.clue_links,
+    clue_link_completed: completesNotebookLink(outcome.revealed_clues, marks.clue_links),
     result: outcome.result,
   };
 }

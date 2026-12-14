@@ -590,7 +590,10 @@
           }
         }
       },
-      "event": "maisie_finds_button_at_case"
+      "event": "maisie_finds_button_at_case",
+      "confirms": [
+        "dunmore_maisie_hands"
+      ]
     },
     "jack_together": {
       "kind": "statement",
@@ -602,7 +605,13 @@
       "why": "Oscar asked him at breakfast to say they were together, and Jack agreed because he does not want anyone to find out he sneaked off to eat biscuits.",
       "reached": {
         "by": "asked"
-      }
+      },
+      "confirms": [
+        "oscar_with_jack"
+      ],
+      "contradicts": [
+        "jack_admits"
+      ]
     },
     "tell_jack_crumbs": {
       "kind": "tell",

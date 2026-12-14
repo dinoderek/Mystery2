@@ -5,6 +5,7 @@ import { conditionLeaves, conditionMet, conditionParts, has, reachClues } from "
 import { cheapestRoute } from "./clue-graph-route.ts";
 import { checkStory } from "./clue-graph-story.ts";
 import {
+  AUTHORED_LINK_FIELDS,
   ClueGraphCaseSchema,
   type ClueGraphCase,
   type ClueGraphClue,
@@ -79,7 +80,9 @@ class References {
 
   /** A clue, optionally of one kind and from one character, never `self`. */
   clue(path: IssuePath, value: string, want: Want) {
-    if (!this.fits(value, want)) this.fail(path, `Reference "${value}" must name another ${References.needs(want)}`);
+    const fits = this.fits(value, want);
+    if (!fits) this.fail(path, `Reference "${value}" must name another ${References.needs(want)}`);
+    return fits;
   }
 
   /**
@@ -116,6 +119,26 @@ class References {
   }
 }
 
+function isTrue(clue: ClueGraphClue): boolean {
+  return clue.kind !== "statement" || clue.truth;
+}
+
+function checkAuthoredLinks(refs: References, graph: ClueGraphCase, id: string, clue: ClueGraphClue) {
+  for (const field of AUTHORED_LINK_FIELDS) {
+    clue[field]?.forEach((targetId, index) => {
+      const path = ["clues", id, field, index];
+      if (!refs.clue(path, targetId, { self: id })) return;
+      const target = graph.clues[targetId];
+      if (AUTHORED_LINK_FIELDS.some((key) => target[key]?.includes(id)))
+        refs.fail(path, `Link to "${targetId}" is stated in both directions`);
+      if (field === "contradicts" && isTrue(clue) && isTrue(target))
+        refs.fail(path, `A contradiction with "${targetId}" needs at least one false statement`);
+      if (field === "confirms" && isTrue(clue) !== isTrue(target))
+        refs.fail(path, `Confirmation with "${targetId}" needs two true clues or two false statements`);
+    });
+  }
+}
+
 function checkClueReferences(
   refs: References,
   id: string,
@@ -123,6 +146,7 @@ function checkClueReferences(
   graph: ClueGraphCase,
 ) {
   const path = ["clues", id];
+  checkAuthoredLinks(refs, graph, id, clue);
   if (clue.kind === "evidence") {
     const { location, spot } = clue.source;
     refs.location([...path, "source", "location"], location);

@@ -568,7 +568,10 @@
       "why": "Tilly took Biscuit into the marquee at half past ten and took the rosette, and she is frightened of getting into trouble.",
       "reached": {
         "by": "asked"
-      }
+      },
+      "contradicts": [
+        "tilly_admits_marquee"
+      ]
     },
     "tell_tilly_bag": {
       "kind": "tell",
@@ -641,7 +644,10 @@
         "by": "asked"
       },
       "event": "oliver_helps_at_tea_stall",
-      "colour": true
+      "colour": true,
+      "confirms": [
+        "dove_oliver_helped"
+      ]
     },
     "dove_pours_tea": {
       "kind": "statement",

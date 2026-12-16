@@ -43,8 +43,8 @@ timeless only: never today, another person’s whereabouts, or an object or
 place a clue names. What nothing gives them they do not know, never voicing
 a rule. Talk and search
 return inventions as `lore` (facts about a place or person), saved in
-`payload.lore` for later turns (`clue-graph/lore.ts`). A character's only
-lies about the mystery are the case's; where none answers, they deflect. The
+`payload.lore` for later turns (`clue-graph/lore.ts`). Lies are the case's
+([the narrator's judgement](clue-graph.md#the-narrators-judgement)). The
 reading level always wins.
 
 **Content outranks length.** Each role's length guidance first names what its
@@ -95,8 +95,8 @@ role, never by answer shape; parser acceptance does not imply engine admissibili
   (`turn/resolve-clue-graph.ts`): a report not offered, a secret on clues not
   held, notebook lines that
   are not exactly the clues that came out, narration using too few of a
-  clue's fact words to have said it (`clue-graph/spoken.ts`), or a lie from a
-  character with nothing to hide, fail the turn before anything is saved.
+  clue's fact words to have said it (`clue-graph/spoken.ts`), fail the turn
+  before anything is saved.
 - When the model reports `input_understood: false` (gibberish), the parser
   empties what the turn earned; nothing is counted.
 - Rules that span fields are the parser's, never asked of the model.

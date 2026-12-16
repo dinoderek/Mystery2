@@ -25,9 +25,8 @@ A good case:
    the deed, each innocent's around a secret that makes them look guilty.
 4. It is fair: solvable from its clues, at its difficulty.
 5. Every lie that bears on the mystery is in the case, and something the
-   player can find takes it back: a fact, or an approach a tell hints at. A
-   lie nothing takes back is not needed to solve the case, and one the
-   narrator made up could be neither noted nor caught.
+   player can find takes it back: a fact, or an approach a tell hints at. So
+   it can be noted and caught; one the narrator made up could be neither.
 
 ## The narration
 

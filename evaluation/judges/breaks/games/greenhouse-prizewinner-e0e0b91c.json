@@ -2535,13 +2535,6 @@
             "toby_drops_burglar": "Toby admits nobody climbed in, so it was not Mr. Thorne. Toby says maybe it was a fox."
           }
         },
-        "lies": [
-          {
-            "character": "toby",
-            "says": "Toby says his leaf-pattern wellies have a hole and are drying at home, so he wore trainers.",
-            "why": "His wellies would match the leaf-pattern prints in the pumpkin mush, so he hides why he is not wearing them."
-          }
-        ],
         "input": "The broken glass is all outside on the path, so the window was knocked out from inside and nobody climbed in. Why are you wearing trainers today, Toby? Where are your leaf-pattern wellies?",
         "reading_age": 8,
         "diagnostics": {
@@ -2559,10 +2552,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Toby looks at the floor. His voice goes wobbly.\n\n\"Outside? Oh. Then nobody climbed in,\" he mumbles. \"So it wasn't Mr. Thorne after all. Maybe it was a fox?\"\n\nHe twists a hoodie string round and round his finger.\n\n\"My wellies? They've got a hole,\" he says quickly. \"They're drying at home. That's all. Trainers are fine. Totally fine.\"\n\nHe shuffles his trainers on the dusty floor.",
+      "narration": "Toby looks at the floor. His voice goes wobbly.\n\n\"Outside? Oh. Then nobody climbed in,\" he mumbles. \"So it wasn't Mr. Thorne after all. Maybe it was a fox?\"\n\nHe twists a hoodie string round and round his finger.\n\n\"My wellies?\" His cheeks go pink. \"Why do you want to know about my feet? Trainers are fine. Totally fine.\"\n\nHe shuffles his trainers on the dusty floor.",
       "narration_parts": [
         {
-          "text": "Toby looks at the floor. His voice goes wobbly.\n\n\"Outside? Oh. Then nobody climbed in,\" he mumbles. \"So it wasn't Mr. Thorne after all. Maybe it was a fox?\"\n\nHe twists a hoodie string round and round his finger.\n\n\"My wellies? They've got a hole,\" he says quickly. \"They're drying at home. That's all. Trainers are fine. Totally fine.\"\n\nHe shuffles his trainers on the dusty floor.",
+          "text": "Toby looks at the floor. His voice goes wobbly.\n\n\"Outside? Oh. Then nobody climbed in,\" he mumbles. \"So it wasn't Mr. Thorne after all. Maybe it was a fox?\"\n\nHe twists a hoodie string round and round his finger.\n\n\"My wellies?\" His cheeks go pink. \"Why do you want to know about my feet? Trainers are fine. Totally fine.\"\n\nHe shuffles his trainers on the dusty floor.",
           "speaker": {
             "kind": "character",
             "key": "character:toby",
@@ -4139,10 +4132,10 @@
           "related_sequence": null
         }
       },
-      "narration": "Toby picks his broom up off the floor. He holds it tight, like a friend.\n\n\"My wellies haven't got a hole,\" he mumbles. \"That wasn't true either. I just didn't want you looking at them. That's why I wore trainers.\"\n\nHe stares hard at the dusty floor.\n\n\"I got to the greenhouse at about twenty to nine. Then it all went so fast. Water, the hose, the bench. Crash.\"\n\nYou mention the water butt. He squeezes his eyes shut and gives a tiny, wobbly shrug.\n\n\"You found the key there,\" he whispers. \"So now you know where it is.\"",
+      "narration": "Toby picks his broom up off the floor. He holds it tight, like a friend.\n\n\"I didn't want you looking at my wellies,\" he mumbles. \"That's why I wore trainers.\"\n\nHe stares hard at the dusty floor.\n\n\"I got to the greenhouse at about twenty to nine. Then it all went so fast. Water, the hose, the bench. Crash.\"\n\nYou mention the water butt. He squeezes his eyes shut and gives a tiny, wobbly shrug.\n\n\"You found the key there,\" he whispers. \"So now you know where it is.\"",
       "narration_parts": [
         {
-          "text": "Toby picks his broom up off the floor. He holds it tight, like a friend.\n\n\"My wellies haven't got a hole,\" he mumbles. \"That wasn't true either. I just didn't want you looking at them. That's why I wore trainers.\"\n\nHe stares hard at the dusty floor.\n\n\"I got to the greenhouse at about twenty to nine. Then it all went so fast. Water, the hose, the bench. Crash.\"\n\nYou mention the water butt. He squeezes his eyes shut and gives a tiny, wobbly shrug.\n\n\"You found the key there,\" he whispers. \"So now you know where it is.\"",
+          "text": "Toby picks his broom up off the floor. He holds it tight, like a friend.\n\n\"I didn't want you looking at my wellies,\" he mumbles. \"That's why I wore trainers.\"\n\nHe stares hard at the dusty floor.\n\n\"I got to the greenhouse at about twenty to nine. Then it all went so fast. Water, the hose, the bench. Crash.\"\n\nYou mention the water butt. He squeezes his eyes shut and gives a tiny, wobbly shrug.\n\n\"You found the key there,\" he whispers. \"So now you know where it is.\"",
           "speaker": {
             "kind": "character",
             "key": "character:toby",

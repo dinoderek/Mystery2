@@ -16,7 +16,7 @@ export const RULES: Record<string, RegExp> = {
   accounts: /`account`/,
   "the line": /## The line|the preamble's line|the line's|line does not allow/,
   "cited clues": /`cited`/,
-  lies: /`lies`/,
+  lies: /false statement/,
   "notebook lines": /notebook/,
   searches: /\bsearch/i,
   "hidden spots": /`revealed_by`/,

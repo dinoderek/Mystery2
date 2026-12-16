@@ -196,7 +196,7 @@ describe("the clue-graph talk contract and mock", () => {
     expect(parseGraphTalkOutput(mockGraphTalk(context, "xzqv"))).toMatchObject({ input_understood: false, opened: [] });
     expect(
       parseGraphTalkOutput({ narration: "What?", opened: ["a"], answered: ["b"], notebook: [{ id: "b", line: "B." }], input_understood: false }),
-    ).toEqual({ narration: "What?", opened: [], answered: [], notebook: [], input_understood: false, lore: [], lies: [] });
+    ).toEqual({ narration: "What?", opened: [], answered: [], notebook: [], input_understood: false, lore: [] });
     // A bare id cites nothing; one secret reported twice is one, citing what either cited; junk drops.
     expect(parseGraphTalkOutput({ narration: "Hi.", opened: ["a", { id: "a", by: ["x", 4] }, 3, { by: ["y"] }, { id: "b", by: "z" }] }).opened).toEqual([
       { id: "a", by: ["x"] },

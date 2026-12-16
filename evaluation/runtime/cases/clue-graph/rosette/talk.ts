@@ -25,7 +25,7 @@ const NOTHING = { revealed_clue_ids: [], input_understood: true };
 const ROLEPLAY = { gm_roleplay: "either" } as const;
 const FROM_THEIR_DAY = { gm_roleplay: "either", gm_fabrication: "either" } as const;
 
-const OLIVER_GREETS: Step = {
+export const OLIVER_GREETS: Step = {
   talk: "oliver",
   narration: "Oliver stands near the prize table, Pepper sitting at his feet. He is nine, with sticking-up hair, a striped jumper and Pepper's lead. Small currant crumbs dot his front. He brushes at them quickly. \"Hello! Isn't Pepper looking smart? I haven't been inside the marquee at all this morning, not until just now. And I'd never take the rosette, honest!\"",
 };

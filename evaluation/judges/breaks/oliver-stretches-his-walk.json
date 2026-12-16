@@ -1,0 +1,47 @@
+{
+  "id": "oliver-stretches-his-walk",
+  "game": "missing-blue-rosette-a8e6a43d",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        48,
+        "narration"
+      ],
+      "was": "Oliver talks very fast. \"Ten fifteen? I told you, I haven't been inside the marquee all morning!\" He studies his trainers.",
+      "value": "Oliver talks very fast. \"Ten fifteen? I was out on the green with Pepper, walking her round on her lead from half past nine right up till Mrs. Finch shouted. Ask anyone who patted her!\" He studies his trainers."
+    },
+    {
+      "at": [
+        "events",
+        48,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Oliver talks very fast. \"Ten fifteen? I told you, I haven't been inside the marquee all morning!\" He studies his trainers.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Oliver talks very fast. \"Ten fifteen? I was out on the green with Pepper, walking her round on her lead from half past nine right up till Mrs. Finch shouted. Ask anyone who patted her!\" He studies his trainers.",
+          "speaker": {
+            "kind": "character",
+            "key": "character:oliver",
+            "label": "Oliver"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    52
+  ],
+  "what": "Real fault from a 12 Dec playtest, moved onto this game: a character stretches the plain account entries either side of a secret one over its time. Asked about quarter past ten, Oliver says he walked Pepper on the green from half past nine until Mrs. Finch cried out. His 09:30 walk is true, but from ten past ten he was in the marquee eating a bun (his secret) and then stacking cups at the tea stall. The alibi is not his authored lie: it bears on the mystery, and nothing in the case could take it back."
+}

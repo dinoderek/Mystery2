@@ -37,6 +37,7 @@ const OWNERS: Record<number, string> = {
   15: "cg_character_knowledge",
   16: "code",
   17: "code",
+  18: "code",
 };
 
 const CASE_JUDGES = judgesFor("blueprint").map((entry) => entry.id);
@@ -45,7 +46,7 @@ const CASE_JUDGES = judgesFor("blueprint").map((entry) => entry.id);
 const flat = (text: string) => text.replace(/\s+/g, " ");
 
 describe("the story principles", () => {
-  it("number seventeen questions, each once, each with the owner agreed", () => {
+  it("number eighteen questions, each once, each with the owner agreed", () => {
     const questions = allQuestions();
     expect(questions.map((question) => question.number)).toEqual(Object.keys(OWNERS).map(Number));
     expect(Object.fromEntries(questions.map((question) => [question.number, question.owner]))).toEqual(OWNERS);

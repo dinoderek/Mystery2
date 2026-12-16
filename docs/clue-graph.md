@@ -150,9 +150,8 @@ sixth line does not rule, or `proven` lacks the culprit or a standing clue.
 Talk plays a character freely behind one line: nothing said makes the truth
 false, gives away an unearned secret, contradicts the case or earlier
 narration, or invents what a detective would note. A secret comes out only as
-its clue, told whole. Only a character with something to hide (a secret or
-standing lie) lies anew, where nothing authored answers, reported with its reason
-([kept](ai-runtime.md#narration-style)), never a clue. Asked what their own
+its clue, told whole. A character lies about the mystery only with the case's
+false statements; where none answers, they deflect in character. Asked what their own
 record shows, a character offers it. Other scenes add only scenery and manner;
 invented detail is lore. Cases:
 `evaluation/runtime/cases/clue-graph/` ([grading](../evaluation/runtime/README.md)).

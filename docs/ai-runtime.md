@@ -43,9 +43,9 @@ timeless only: never today, another person’s whereabouts, or an object or
 place a clue names. What nothing gives them they do not know, never voicing
 a rule. Talk and search
 return inventions as `lore` (facts about a place or person), saved in
-`payload.lore` for later turns (`clue-graph/lore.ts`). A character's new lie
-and reason go in `payload.lies` if narrated, handed back only to their later
-lines as untrue, never to the browser. The reading level always wins.
+`payload.lore` for later turns (`clue-graph/lore.ts`). A character's only
+lies about the mystery are the case's; where none answers, they deflect. The
+reading level always wins.
 
 **Content outranks length.** Each role's length guidance first names what its
 turn must say in full (`MUST_SAY` in `ai-prompts.ts`); the word budget

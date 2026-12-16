@@ -263,7 +263,6 @@ describe("a talk line's reports", () => {
       { id: "dobbs_saw_toby", cited: ["clue_welly_prints"] },
       { id: "dobbs_bluffed", cited: [] },
     ],
-    lies: [{ says: "I slept through it all.", why: "He does not want to be asked about his rounds." }],
   };
 
   function traceWithReports() {
@@ -273,17 +272,15 @@ describe("a talk line's reports", () => {
     return trace;
   }
 
-  it("carries a saved line's opened secrets with their citations, and its lies with their reasons, in a trace", () => {
-    const subject = projectTraceSubject(reconstructTrace(traceWithReports()).turns);
-    expect(subject.turns.find((turn) => turn.sequence === 5)).toMatchObject(REPORTS);
+  it("carries a saved line's opened secrets with their citations in a trace, and never a saved lies field", () => {
+    const turn = projectTraceSubject(reconstructTrace(traceWithReports()).turns).turns.find((entry) => entry.sequence === 5);
+    expect(turn).toMatchObject(REPORTS);
+    expect(turn).not.toHaveProperty("lies");
   });
 
-  it("leaves both out of a turn that reported neither", () => {
+  it("leaves opened out of a turn that opened nothing", () => {
     const subject = projectTraceSubject(reconstructTrace(makeClueGraphRawTrace()).turns);
-    for (const turn of subject.turns) {
-      expect(turn).not.toHaveProperty("opened");
-      expect(turn).not.toHaveProperty("lies");
-    }
+    for (const turn of subject.turns) expect(turn).not.toHaveProperty("opened");
   });
 
   it("carries them from a fixture history row", () => {
@@ -295,27 +292,26 @@ describe("a talk line's reports", () => {
     expect(subject.turns[2]).not.toHaveProperty("opened");
   });
 
-  it("reads a cli reply's opened secrets, bare or cited, and its lies", () => {
+  it("reads a cli reply's opened secrets, bare or cited, and no lies it lists", () => {
     const raw = {
       opened: [{ id: "dobbs_saw_toby", by: ["clue_welly_prints"] }, "dobbs_bluffed"],
       answered: [],
-      lies: [{ says: "I slept through it all.", why: "He does not want to be asked about his rounds." }, { says: "No reason." }],
+      lies: [{ says: "I slept through it all.", why: "He does not want to be asked about his rounds." }],
     };
     const subject = projectInteractionSubject(makeInteraction({ response: { narration_text: "…", raw } }), { roleName: "graph_talk" });
     expect(subject.turns[2]).toMatchObject(REPORTS);
+    expect(subject.turns[2]).not.toHaveProperty("lies");
   });
 
   it("reads nothing from a cli reply that was not understood, as the engine keeps nothing from it", () => {
-    const raw = { input_understood: false, opened: [{ id: "dobbs_saw_toby", by: [] }], answered: [], lies: REPORTS.lies };
+    const raw = { input_understood: false, opened: [{ id: "dobbs_saw_toby", by: [] }], answered: [] };
     const subject = projectInteractionSubject(makeInteraction({ response: { narration_text: "…", raw } }), { roleName: "graph_talk" });
     expect(subject.turns[2]).not.toHaveProperty("opened");
-    expect(subject.turns[2]).not.toHaveProperty("lies");
   });
 
-  it("reads a server reply's saved line, which carries no lies", () => {
+  it("reads a server reply's saved line", () => {
     const raw = { events: [{ event_type: "ask", payload: { clue_graph: LINE } }] };
     const subject = projectInteractionSubject(makeInteraction({ response: { narration_text: "…", raw } }), { roleName: "graph_talk" });
     expect(subject.turns[2].opened).toEqual(REPORTS.opened);
-    expect(subject.turns[2]).not.toHaveProperty("lies");
   });
 });

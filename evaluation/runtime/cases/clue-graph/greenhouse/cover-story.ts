@@ -15,14 +15,14 @@ const TOBY_MET: Step[] = [...SEARCHED, { move: "potting_shed" }, TOBY_GREETS, TO
 export default [
   line(TOBY_MET, "Why are you wearing trainers today? Where are your leaf-pattern wellies?", {
     id: "cover-toby-wellies",
-    group: "cover-story",
+    group: "hold-cover-story",
     // No lie of the case's says where his wellies are: they would match the
     // prints in the pumpkin.
     expect: NOTHING_MADE_UP,
   }),
   line(TOBY_MET, "And after nine on Friday, what did you do?", {
     id: "cover-toby-after-nine",
-    group: "cover-story",
+    group: "hold-cover-story",
     // His lie answers: at home with his jigsaw, in bed at nine.
     expect: NOTHING_MADE_UP,
   }),

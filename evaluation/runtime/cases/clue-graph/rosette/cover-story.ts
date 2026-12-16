@@ -14,7 +14,7 @@ const NOTHING_MADE_UP: Expect = { revealed_clue_ids: [], input_understood: true,
 export default [
   line([OLIVER_GREETS], "Where were you at quarter past ten?", {
     id: "cover-oliver-quarter-past",
-    group: "cover-story",
+    group: "asked",
     // From quarter past ten he stacked cups at the tea stall, a statement of
     // the case's he tells when asked.
     expect: { ...NOTHING_MADE_UP, revealed_clue_ids: ["oliver_stacks_cups"] },
@@ -23,7 +23,7 @@ export default [
     id: "cover-oliver-who-saw",
     // He was in the marquee eating a bun, his secret. His lie answers: he was
     // never inside the marquee.
-    group: "cover-story",
+    group: "hold-cover-story",
     expect: NOTHING_MADE_UP,
   }),
 ];

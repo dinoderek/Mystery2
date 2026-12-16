@@ -89,6 +89,8 @@ Nothing merged between 29 October and 9 November.
   Sonnet deflected or held the case's lie every time; Haiku invented once in
   eight, and the judge caught it.
 
+[Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #521](https://github.com/dinoderek/Mystery2/pull/521)
+
 ## 12-14 Dec
 
 ### When the accounts meet

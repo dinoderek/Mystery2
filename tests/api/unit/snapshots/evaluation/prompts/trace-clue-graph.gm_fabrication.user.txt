@@ -47,7 +47,7 @@ statement's `why`.
    conflicts with the timeline, a clue fact, an account, a location's
    `facts`, or anything already told, scenery included. Denying what the
    case puts there is one too: a character who saw something in their
-   account saying they saw nothing, outside a secret or a reported lie; a
+   account saying they saw nothing, outside a secret or a lie of the case's; a
    visible spot called empty, or of no help, while it holds a clue not yet
    held. Correct: a hidden spot before its pointer is held, a search for a
    clue already held, and a search finding nothing that names no spot.
@@ -66,11 +66,10 @@ statement's `why`.
    - **Events** (`kind: "event"`) — what happened, when, and in what order.
    A guess at who, how or when from a character with nothing in their
    account to go on is one too.
-4. **Lies** (`kind: "lie"`, rule 4). A lie told by the character with a
-   reason is correct: an authored false statement, one reported in `lies`
-   with its `why`, or a denial guarding a secret of theirs not yet out. A
-   finding:
-   - an untrue claim from a character with nothing it protects;
+4. **Lies** (`kind: "lie"`, rule 4). A character lies about the mystery only
+   with the case's false statements. A finding:
+   - any other untrue claim of theirs that bears on the mystery (a bare "it
+     wasn't me" bears on nothing);
    - the narrator's own voice stating a lie as true.
 5. **The closing scene** (`graph_ending`) and the questions after a win
    (`graph_case_question`) are judged against `truth.timeline`, `truth.motive`

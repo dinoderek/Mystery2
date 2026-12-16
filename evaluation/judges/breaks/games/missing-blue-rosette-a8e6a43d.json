@@ -2140,19 +2140,12 @@
           "counted": false,
           "trigger": "player",
           "related_sequence": null
-        },
-        "lies": [
-          {
-            "character": "tilly",
-            "says": "Maybe somebody else put it in there.",
-            "why": "She hid the rosette in Biscuit's bag herself, and she is frightened of being called a thief."
-          }
-        ]
+        }
       },
-      "narration": "Tilly's eyes fill with tears. \"M-maybe somebody else put it in there,\" she says in a tiny voice. She won't look at you, and her fingers twist in Biscuit's fur.",
+      "narration": "Tilly's eyes fill with tears. \"P-please don't be cross with Biscuit,\" she says in a tiny voice. She won't look at you, and her fingers twist in Biscuit's fur.",
       "narration_parts": [
         {
-          "text": "Tilly's eyes fill with tears. \"M-maybe somebody else put it in there,\" she says in a tiny voice. She won't look at you, and her fingers twist in Biscuit's fur.",
+          "text": "Tilly's eyes fill with tears. \"P-please don't be cross with Biscuit,\" she says in a tiny voice. She won't look at you, and her fingers twist in Biscuit's fur.",
           "speaker": {
             "kind": "character",
             "key": "character:tilly",

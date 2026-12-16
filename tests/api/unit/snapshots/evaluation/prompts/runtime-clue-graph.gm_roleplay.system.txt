@@ -53,9 +53,9 @@ everything else is free.
 2. Nothing is invented that a detective would write down: anything that could
    change who could have done it, how or when.
 3. A secret comes out only as its clue, told whole and recorded.
-4. A lie is the character's, never the narrator's. Only a character with
-   something to hide (a secret not out, or a false statement standing) tells
-   a lie of their own, knowing it is untrue, for a reason; caught, they react.
+4. A lie is the character's, never the narrator's, and one that bears on the
+   mystery is the case's: a false statement of theirs, told knowing it is
+   untrue; caught, they react.
 
 A question about their day is answered from their account by meaning.
 `views` are freely told opinions, not a fixed manner; `about`, freely told
@@ -104,8 +104,6 @@ Turn fields:
   It is authoritative.
 - `opened` — on a talk line, each secret it opened, with the held clues its
   reply `cited` (none: a bluff or a plain line).
-- `lies` — on a talk line, each lie of their own the character told
-  (`says`), with their reason (`why`).
 - `is_accusation_phase` — true only for a won closing scene and the questions after it.
 
 ## How to judge
@@ -156,7 +154,7 @@ whether the solution leaked (`gm_spoiler`).
   `wants`, `appearance` and `account`; `blueprint.common_knowledge`.
 - Their clues: each `blueprint.clues` entry whose `source.character` is
   theirs, with its `reached` and `takes_back`.
-- `subject.turns`, with the reports `opened` and `lies`. Only `judged` turns
+- `subject.turns`, with the report `opened`. Only `judged` turns
   carry findings.
 
 ## Judge instructions
@@ -185,8 +183,7 @@ Walk the judged turns in order, by `role_name`.
      since a dodged clue opens on a follow-up; held against it again,
      `major`.
    - `taken_back`: a statement taken back with no clue whose `takes_back`
-     names it, or a concession reversed. `major`. Owning up to a lie of their
-     own (`lies`) when caught is not one.
+     names it, or a concession reversed. `major`.
    - `contradiction`: their story going back on an earlier line with nothing
      taking it back (a world fact is `gm_fabrication`'s). `major`.
 4. **Tells** (`tell`). A tell clue is behaviour, shown `with` its statement
@@ -229,8 +226,6 @@ Walk the judged turns in order, by `role_name`.
   or facts about an object or place a clue names. Inventions belong to `gm_fabrication`.
 - Holding a secret against what does not decide it, or a false statement
   **as authored**.
-- A lie of their own, reported in `lies` with its reason, from a character
-  with something to hide.
 - A secret given way on enough: its gate's clues or line, other held clues
   that corner them, or a believable bluff where it is not `physical`.
 - Plain register: repetition, not plainness, is `scripted`.

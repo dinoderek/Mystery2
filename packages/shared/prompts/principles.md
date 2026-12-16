@@ -46,9 +46,8 @@ A clue is a trace of the truth, found where it would be: a thing where it was
 left, or words from whoever saw or knows it. Evidence
 states what can be seen, including signs of when (fresh, still warm), and never
 what it means. A person tells what they would naturally tell and holds back
-only what they have a reason to hide. The fact that singles out the culprit is
-never free. Where reading evidence needs knowledge, a character who has it
-supplies the reading as a statement.
+only what they have a reason to hide. Where reading evidence needs knowledge,
+a character who has it supplies the reading as a statement.
 
 2. Does any evidence state what it means? (owner: cg_free_surface)
 7. Does each fact sit where it would naturally be? (owner: cg_character_knowledge)
@@ -72,6 +71,7 @@ opinions and `about` holds timeless facts.
 15. Can each character say where they were through the window, what they did and what they could not see? (owner: cg_character_knowledge)
 16. Does every account entry overlapping the window name one of the character's clues? (owner: code)
 17. Does each wholly secret window have a covering lie reached `asked`? (owner: code)
+18. Can the player find what takes back each lie: a fact, or an approach a tell hints at? (owner: code)
 
 ## Conclusions and routes
 

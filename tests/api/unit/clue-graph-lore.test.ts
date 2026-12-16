@@ -8,14 +8,12 @@ import { parseGraphSearchOutput, parseGraphTalkOutput } from "../../../packages/
 import { buildGraphSearchAIContext, buildGraphTalkAIContext, buildMoveContext, buildTalkEndContext } from "../../../packages/game-engine/src/ai-context.ts";
 import { mockGraphSearch, mockGraphTalk } from "../../../packages/game-engine/src/ai-provider.ts";
 import { replay } from "../../../packages/game-engine/src/clue-graph/play.ts";
-import { hasSomethingToHide } from "../../../packages/game-engine/src/clue-graph/talk-state.ts";
 import { buildGraphSearchContext, buildGraphTalkContext } from "../../../packages/game-engine/src/clue-graph/narrator-context.ts";
 import {
   acceptLore,
   LORE_FACT_WORDS,
   LORE_IN_CONTEXT,
   LORE_PER_TURN,
-  liesOf,
   loreOf,
   namedInLine,
   selectLore,
@@ -221,47 +219,5 @@ describe("the mock narrator's lore", () => {
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, null, namesake))).lore).toHaveLength(1);
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, "the ladder"))).lore).toEqual([]);
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, atThorne, "xzqv"))).lore).toEqual([]);
-  });
-});
-
-describe("a character's own lies", () => {
-  const ALICE = { says: "Alice says the jar was full.", why: "She ate the cookies." };
-
-  it("may be told only by a character with something to hide: a secret not out, or a lie not taken back", () => {
-    const graph = validateClueGraph(JSON.parse(fs.readFileSync("blueprints/clue-graph/mock-case.json", "utf8")));
-    const talk = (character: string) => ({ type: "talk" as const, character });
-    const line = (character: string, opened: string[]) => ({ type: "line" as const, character, opened, asked: [], seen: [] });
-    expect(hasSomethingToHide(graph, replay(graph, []), "char-alice")).toBe(true);
-    // Bob hides nothing, and has no lie to keep up.
-    expect(hasSomethingToHide(graph, replay(graph, []), "char-bob")).toBe(false);
-    const confessed = replay(graph, [
-      talk("char-alice"),
-      { type: "search", spot: "the pantry shelf" },
-      { type: "move", location: "loc-living-room" },
-      { type: "search" },
-      { type: "move", location: "loc-kitchen" },
-      talk("char-alice"),
-      line("char-alice", ["alice_takes_back"]),
-      line("char-alice", ["alice_confession"]),
-    ]);
-    expect(confessed.retracted).toEqual(["alice_blames_bob"]);
-    expect(hasSomethingToHide(graph, confessed, "char-alice")).toBe(false);
-    // With every secret out, a false statement not taken back is still something to hide.
-    const lyingStill = { ...confessed, retracted: [] };
-    expect(hasSomethingToHide(graph, lyingStill, "char-alice")).toBe(true);
-  });
-
-  it("are read back for their teller only, oldest first, each once, skipping what is not a lie", () => {
-    const rows = [
-      { payload: { lies: [{ character: "char-alice", ...ALICE }] } },
-      { payload: { lies: [{ character: "char-bob", says: "Bob says it rained.", why: "No reason." }] } },
-      { payload: { lies: "junk" } },
-      { payload: null },
-      { payload: { lies: [{ character: "char-alice", says: "Alice says the jar was FULL.", why: "Again." }, { character: "char-alice", says: 3 }] } },
-      { payload: { lies: [{ character: "char-alice", says: "Alice says Bob took them.", why: "To blame Bob." }] } },
-    ];
-    expect(liesOf(rows, "char-alice")).toEqual([ALICE, { says: "Alice says Bob took them.", why: "To blame Bob." }]);
-    expect(liesOf(rows, "char-bob")).toEqual([{ says: "Bob says it rained.", why: "No reason." }]);
-    expect(liesOf(rows, "nobody")).toEqual([]);
   });
 });

@@ -24,12 +24,15 @@ A good case:
 3. Every suspect has a story of their own to discover: the culprit's around
    the deed, each innocent's around a secret that makes them look guilty.
 4. It is fair: solvable from its clues, at its difficulty.
+5. Every lie that bears on the mystery is in the case, and something the
+   player can find takes it back: a fact, or an approach a tell hints at. So
+   it can be noted and caught; one the narrator made up could be neither.
 
 ## The narration
 
 1. **The blueprint is played out.** The narrator tells the case's facts and
-   invents nothing that bears on the mystery. The test: would a detective
-   write it down?
+   invents nothing that bears on the mystery, a lie included. The test: would
+   a detective write it down?
 2. **Characters play the game.** They guard their secret, tell their lie, give
    way when cornered and react to news. A deception played well is the
    blueprint played out.

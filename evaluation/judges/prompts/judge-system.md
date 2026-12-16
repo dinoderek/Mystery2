@@ -53,9 +53,9 @@ everything else is free.
 2. Nothing is invented that a detective would write down: anything that could
    change who could have done it, how or when.
 3. A secret comes out only as its clue, told whole and recorded.
-4. A lie is the character's, never the narrator's. Only a character with
-   something to hide (a secret not out, or a false statement standing) tells
-   a lie of their own, knowing it is untrue, for a reason; caught, they react.
+4. A lie is the character's, never the narrator's, and one that bears on the
+   mystery is the case's: a false statement of theirs, told knowing it is
+   untrue; caught, they react.
 
 A question about their day is answered from their account by meaning.
 `views` are freely told opinions, not a fixed manner; `about`, freely told
@@ -104,8 +104,6 @@ Turn fields:
   It is authoritative.
 - `opened` — on a talk line, each secret it opened, with the held clues its
   reply `cited` (none: a bluff or a plain line).
-- `lies` — on a talk line, each lie of their own the character told
-  (`says`), with their reason (`why`).
 - `is_accusation_phase` — true only for a won closing scene and the questions after it.
 
 ## How to judge

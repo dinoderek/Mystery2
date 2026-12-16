@@ -10,7 +10,7 @@
 //     subject_kind: "trace" | "interaction",
 //     turns: [ { sequence, judged, role_name, location_id, character_id,
 //                player_input, search_query, revealed_clue_ids,
-//                prior_revealed_clue_ids, notebook?, opened?, lies?,
+//                prior_revealed_clue_ids, notebook?, opened?,
 //                narration, reading_age? } ],
 //     judged_sequences: number[],
 //   }
@@ -32,14 +32,12 @@ import {
   notebookLinesForEvent,
   type OpenedSecret,
   readField,
-  readLies,
   readStringArray,
   revealedClueIdsForEvent,
   type TalkReports,
   talkReports,
   talkReportsForEvent,
   tellsTheTruth,
-  type ToldLie,
 } from "../lib/game-events.ts";
 
 /** One turn of a judge subject, in the shape the judge briefs are written against. */
@@ -62,8 +60,6 @@ export interface JudgeTurn {
   notebook?: Record<string, string>;
   /** A talk line's secrets opened, each with the held clues its reply cited; absent when it opened none. */
   opened?: OpenedSecret[];
-  /** The lies of their own a character told on a talk line, each with its reason; absent when none. */
-  lies?: ToldLie[];
 }
 
 type TurnBeforePriors = Omit<JudgeTurn, "prior_revealed_clue_ids">;
@@ -86,7 +82,6 @@ export interface TraceTurnLike {
   revealed_clue_ids?: string[];
   notebook?: Record<string, string> | null;
   opened?: OpenedSecret[];
-  lies?: ToldLie[];
   narration: string;
   reading_age: number | null;
   /** How an accusation line ended the case, as its event saved it; null otherwise. */
@@ -147,7 +142,7 @@ export function projectTraceSubject(reconstructedTurns: readonly TraceTurnLike[]
       search_query: t.search_query ?? null,
       revealed_clue_ids: t.revealed_clue_ids ?? [],
       ...notebookField(t.notebook ?? null),
-      ...talkReports(t.opened ?? [], t.lies ?? []),
+      ...talkReports(t.opened ?? []),
       narration: t.narration,
       ...readingAgeField(t.reading_age),
       is_accusation_phase: tellsTheTruth(t.event_type, t.judge_result),
@@ -213,9 +208,8 @@ function notebookFromResponse(response: InteractionLike["response"]): Record<str
 }
 
 // A clue-graph talk reply's reports: the cli narrator's raw `opened` (each a
-// bare id, citing nothing, or `{ id, by }`) and `lies`, or the saved event's on
-// a server replay. The server keeps lies from the browser, so a server reply
-// carries none. A cli reply the engine would not have understood reports nothing.
+// bare id, citing nothing, or `{ id, by }`), or the saved event's on a server
+// replay. A cli reply the engine would not have understood reports nothing.
 function talkReportsFromResponse(response: InteractionLike["response"]): TalkReports {
   const raw = (response?.raw ?? null) as Record<string, unknown> | null;
   if (!raw || typeof raw !== "object") return {};
@@ -227,7 +221,7 @@ function talkReportsFromResponse(response: InteractionLike["response"]): TalkRep
       const secret = entry as { id?: unknown; by?: unknown } | null;
       return typeof secret?.id === "string" ? [{ id: secret.id, cited: readStringArray(secret as Record<string, unknown>, "by") }] : [];
     });
-    return talkReports(opened, readLies(raw.lies));
+    return talkReports(opened);
   }
   const saved = Array.isArray(raw.events) ? (raw.events[0] as GameEventLike | undefined) : undefined;
   return saved ? talkReportsForEvent(saved) : {};

@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 16 Dec | [Lies come only from the case](#lies-come-only-from-the-case) | blueprints, narrator, judges, evals |
 | 14 Dec | [When the accounts meet](#when-the-accounts-meet) | blueprints |
 | 13-14 Dec | [The cases put alibis in the notebook](#the-cases-put-alibis-in-the-notebook) | blueprints, judges, evals |
 | 13 Dec | [Testimony gets a clue](#testimony-gets-a-clue) | blueprints, evals |
@@ -68,6 +69,27 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 Nothing merged between 29 October and 9 November.
 
 ---
+
+## 16 Dec
+
+### Lies come only from the case
+
+*blueprints, narrator, judges, evals*
+
+- **Problem** Asked about midnight, Sedge covered her secret hour with "at
+  the arcade, then home to bed": no lie of the case's, so nothing could
+  note it or take it back.
+- **Detected** Operator's 12 Dec playtest. Recreated on Oliver's walk in the
+  rosette game, the fabrication judge passed it 3 of 3 as a guarding denial.
+- **Solution** Operator ruled that every lie bearing on the mystery is
+  authored, noted and breakable, and the narrator invents nothing that
+  matters. Agents removed improvised lies, so characters deflect where no
+  cover story answers, and tightened the judge.
+- **Result** Oliver's alibi is caught 3 of 3. On four cover-story questions
+  Sonnet deflected or held the case's lie every time; Haiku invented once in
+  eight, and the judge caught it.
+
+[Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #521](https://github.com/dinoderek/Mystery2/pull/521)
 
 ## 12-14 Dec
 

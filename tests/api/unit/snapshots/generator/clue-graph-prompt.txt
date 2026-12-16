@@ -16,7 +16,7 @@ hides them, and how the child learns them.
 
 **Truth.** The truth is what happened, complete enough to derive the rest: what each person did, saw and could know, and what trace each act left. The deed could really happen as told, and each person acts as such a person would. The motive is one the player can follow and weigh. Each innocent suspect has a secret that makes them look guilty. The culprit hides the deed as the difficulty asks. The window, last known safe to found gone, is what a detective asks everyone about; both ends are moments someone could fix, as by a clock.
 
-**Clues.** A clue is a trace of the truth, found where it would be: a thing where it was left, or words from whoever saw or knows it. Evidence states what can be seen, including signs of when (fresh, still warm), and never what it means. A person tells what they would naturally tell and holds back only what they have a reason to hide. The fact that singles out the culprit is never free. Where reading evidence needs knowledge, a character who has it supplies the reading as a statement.
+**Clues.** A clue is a trace of the truth, found where it would be: a thing where it was left, or words from whoever saw or knows it. Evidence states what can be seen, including signs of when (fresh, still warm), and never what it means. A person tells what they would naturally tell and holds back only what they have a reason to hide. Where reading evidence needs knowledge, a character who has it supplies the reading as a statement.
 
 **Characters.** Each person has a distinct voice, a want and views of others. They account for the window in rough time. Their schedules needn't line up with the deed. Exact minutes need a reason, even in a lie. Anything a character says that bears on the mystery is a clue, true or false alike. Plain `text` is only for routine and texture outside the window. Give alibis when asked. If that time is wholly secret, answer "where were you?" with a covering lie. The account holds today's events, `views` holds opinions and `about` holds timeless facts.
 
@@ -152,6 +152,7 @@ on every route. `metadata.difficulty` is the brief's;
 15. Can each character say where they were through the window, what they did and what they could not see?
 16. Does every account entry overlapping the window name one of the character's clues?
 17. Does each wholly secret window have a covering lie reached `asked`?
+18. Can the player find what takes back each lie: a fact, or an approach a tell hints at?
 
 ## A worked example
 

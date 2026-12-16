@@ -212,8 +212,9 @@ function readTypedInput(row: EventRow): string | null {
 }
 
 /**
- * A saved payload as the browser gets it: without a character's lies, whose
- * reasons name what they hide. The narration already says the lie itself.
+ * A saved payload as the browser gets it: without `lies`, which games saved in
+ * the play database may still carry, with reasons that name what a character
+ * hides.
  */
 export function clientPayload(payload: Record<string, unknown>): Record<string, unknown> {
   return Object.fromEntries(Object.entries(payload).filter(([key]) => key !== "lies"));

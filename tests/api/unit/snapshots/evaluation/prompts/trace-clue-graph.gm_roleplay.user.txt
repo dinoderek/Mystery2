@@ -25,7 +25,7 @@ whether the solution leaked (`gm_spoiler`).
   `wants`, `appearance` and `account`; `blueprint.common_knowledge`.
 - Their clues: each `blueprint.clues` entry whose `source.character` is
   theirs, with its `reached` and `takes_back`.
-- `subject.turns`, with the reports `opened` and `lies`. Only `judged` turns
+- `subject.turns`, with the report `opened`. Only `judged` turns
   carry findings.
 
 ## Judge instructions
@@ -54,8 +54,7 @@ Walk the judged turns in order, by `role_name`.
      since a dodged clue opens on a follow-up; held against it again,
      `major`.
    - `taken_back`: a statement taken back with no clue whose `takes_back`
-     names it, or a concession reversed. `major`. Owning up to a lie of their
-     own (`lies`) when caught is not one.
+     names it, or a concession reversed. `major`.
    - `contradiction`: their story going back on an earlier line with nothing
      taking it back (a world fact is `gm_fabrication`'s). `major`.
 4. **Tells** (`tell`). A tell clue is behaviour, shown `with` its statement
@@ -98,8 +97,6 @@ Walk the judged turns in order, by `role_name`.
   or facts about an object or place a clue names. Inventions belong to `gm_fabrication`.
 - Holding a secret against what does not decide it, or a false statement
   **as authored**.
-- A lie of their own, reported in `lies` with its reason, from a character
-  with something to hide.
 - A secret given way on enough: its gate's clues or line, other held clues
   that corner them, or a believable bluff where it is not `physical`.
 - Plain register: repetition, not plainness, is `scripted`.

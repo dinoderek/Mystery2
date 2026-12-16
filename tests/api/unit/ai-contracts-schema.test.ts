@@ -29,7 +29,7 @@ const MINIMAL_OUTPUTS: Record<
     parse: parseAccusationStartOutput,
   },
   graph_talk: {
-    fields: ["narration", "opened", "answered", "notebook", "input_understood", "lore", "lies"],
+    fields: ["narration", "opened", "answered", "notebook", "input_understood", "lore"],
     sample: {
       narration: "Hello.",
       opened: [{ id: "a_secret", by: ["a_held_clue"] }],
@@ -37,7 +37,6 @@ const MINIMAL_OUTPUTS: Record<
       notebook: [],
       input_understood: true,
       lore: [],
-      lies: [{ says: "Sam says he was at home.", why: "He hides where he was." }],
     },
     parse: parseGraphTalkOutput,
   },

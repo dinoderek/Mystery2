@@ -34,7 +34,7 @@ export const TOBY_ALIBI: Step = {
   reply: "\"I was at home all Friday evening, finishing my thousand-piece jigsaw. I went to bed at nine.\" Toby goes pink, sweeps the same spot again, and tucks his trainers out of sight. Mia is wearing her leaf-pattern wellies.",
   asked: ["toby_alibi"],
 };
-const TOBY_MET: Step[] = [...SEARCHED, { move: "potting_shed" }, TOBY_GREETS, TOBY_ALIBI];
+export const TOBY_MET: Step[] = [...SEARCHED, { move: "potting_shed" }, TOBY_GREETS, TOBY_ALIBI];
 
 export const THORNE_GREETS: Step = {
   talk: "thorne",

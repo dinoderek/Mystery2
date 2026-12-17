@@ -88,7 +88,7 @@ Nothing merged between 29 October and 9 November.
   Agents added the knees to Mr. Pomfrey's lie and fixed the slips later
   judges found: lies that began on the window's minute, a paw print Mrs.
   Marsh never mentioned, and Ollie's missing motive. The case went in with
-  six break entries, four of them faults found here.
+  six break entries, three of them faults found here.
 - **Result** Every case judge passes it; self-play won in 14 and 8 actions.
   Two entries are known misses: the clock and towel faults were caught
   only now and then. Still open: the operator's playtest.

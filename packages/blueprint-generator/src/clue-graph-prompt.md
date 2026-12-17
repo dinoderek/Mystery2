@@ -67,6 +67,7 @@ on every route. `metadata.difficulty` is the brief's;
    account records what really happened.
    Link matching window accounts with `confirms`, and incompatible accounts
    with `contradicts`. Two lies may confirm each other, as with a shared alibi.
+   An honest account that settles where a liar was breaks the lie: gate it.
    Keep opinions in `views`, timeless facts in `about`, and readings in
    clues. Add `common_knowledge` without bypassing earned clues.
 8. **Check, then the pictures.** Run the checks below and fix what fails.
@@ -86,8 +87,7 @@ on every route. `metadata.difficulty` is the brief's;
   they hold then: would they think to search there, ask that, or show that? If not, add the gate, tell or pointer that would lead them.
 - **A child's game.** Play it as a careful child would, with a wrong turn or
   two. They accuse as soon as they feel sure: evidence that would convince
-  them alone, such as the missing thing in someone's bag, completes a route,
-  or the facts show why it is not enough.
+  them alone completes a route, or the facts show why it is not enough.
 - **The timeline.** Every place, time and object agrees with it.
 - **The questions.** Ask each, and fix what fails:
 

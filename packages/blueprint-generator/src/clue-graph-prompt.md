@@ -67,8 +67,9 @@ on every route. `metadata.difficulty` is the brief's;
    really happened.
    Link matching window accounts with `confirms`, and incompatible accounts
    with `contradicts`. Two lies may confirm each other.
-   An account that settles what a liar denies breaks the lie: make that part
-   its own gated clue and leave the witness's whereabouts free.
+   An account that settles what a liar denies breaks the lie: gate that part,
+   as its own clue, on the evidence catching the liar; the witness's
+   whereabouts stay free.
    Keep opinions in `views`, timeless facts in `about`, and readings in
    clues. Add `common_knowledge` without bypassing earned clues.
 8. **Check, then the pictures.** Run the checks below and fix what fails.
@@ -85,7 +86,7 @@ on every route. `metadata.difficulty` is the brief's;
 - **The trails.** Once the case passes, run
   `node scripts/print-clue-graph-trails.mjs ./case.json`: every route to every
   conclusion, step by step. Read each as the child would, holding only what
-  they hold then: would they think to search there, ask that, or show that? If not, add the gate, tell or pointer that would lead them.
+  they hold then: would they think to search there, ask that, or show that? If not, add the gate, tell or pointer to lead them.
 - **A child's game.** Play it as a careful child would, with a wrong turn or
   two. They accuse as soon as they feel sure: evidence that would convince
   them alone completes a route, or the facts show why it is not enough.
@@ -97,5 +98,5 @@ on every route. `metadata.difficulty` is the brief's;
 ## A worked example
 
 `examples/dragon-crown.json` and the larger
-`examples/greenhouse-prizewinner.json` are hand-written cases. Read them with their trails: a clearing surviving
+`examples/greenhouse-prizewinner.json` are hand-written. Read them with their trails: a clearing surviving
 the first alibi's fall, lies taken back, the decisive fact earned. Learn the shape; do not copy their stories.

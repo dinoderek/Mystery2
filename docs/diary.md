@@ -79,7 +79,7 @@ Nothing merged between 29 October and 9 November.
 
 - **Problem** Free window testimony broke other people's lies. In a generated
   rosette case, asked freely, Priya put Mr. Pomfrey in the washing tent and
-  Marsh said he never came to the tea stall, so his tea-stall lie fell
+  Marsh said he never came to the tea stall, so Mr. Pomfrey's lie fell
   without the towel meant to catch it.
 - **Detected** Agents generated the three briefs, one strategy each, under
   the new rules. All three passed the validator, window parity and covering

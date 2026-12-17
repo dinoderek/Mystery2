@@ -1,0 +1,67 @@
+{
+  "id": "dog-show-rosette-priya-places-pomfrey-freely",
+  "case": "dog-show-rosette",
+  "judge": "cg_free_surface",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "priya_gerald_washing",
+        "reached"
+      ],
+      "was": {
+        "by": "gated",
+        "gate": {
+          "after": "priya_at_hose",
+          "use": {
+            "any": [
+              "ev_poodle_towel",
+              "gerald_admits_washing"
+            ]
+          }
+        }
+      },
+      "value": {
+        "by": "asked"
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "priya_at_hose"
+      ],
+      "was": {
+        "kind": "statement",
+        "fact": "Priya says that from about twenty-five past eleven until nearly twelve she held the hose for one dog that needed a very long scrub, with her back to the shady corner where the bags and baskets are, and with the hose roaring she could not see or hear who came and went behind her. She will not say whose dog it was: she promised its owner she would not tell.",
+        "source": {
+          "character": "priya"
+        },
+        "truth": true,
+        "reached": {
+          "by": "asked"
+        },
+        "event": "gerald_washes_duchess"
+      },
+      "value": {
+        "kind": "statement",
+        "fact": "Priya says that from about twenty-five past eleven until nearly twelve she held the hose for one dog that needed a very long scrub, with her back to the shady corner where the bags and baskets are, and with the hose roaring she could not see or hear who came and went behind her. She will not say whose dog it was: she promised its owner she would not tell.",
+        "source": {
+          "character": "priya"
+        },
+        "truth": true,
+        "reached": {
+          "by": "asked"
+        },
+        "event": "gerald_washes_duchess",
+        "colour": true
+      }
+    }
+  ],
+  "cites": [
+    "priya_gerald_washing",
+    "gerald_tea_lie",
+    "priya"
+  ],
+  "what": "Asked freely, Priya says the dog she washed was Duchess and that Mr. Pomfrey never left the tent, which breaks his tea-stall lie without the poodle towel meant to catch it. Origin: the case as generated on 17 Dec, before its repair or hand edits.",
+  "fault": "free-surface-gives-away"
+}

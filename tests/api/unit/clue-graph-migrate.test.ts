@@ -46,6 +46,7 @@ describe("the clue-graph/4 migration", () => {
     // turn more on two routes. Testimony gates add a turn when the
     // detective needs Nina's script cards or the bakery till roll.
     const routes: Record<string, number[]> = {
+      "dog-show-rosette": [3, 5, 4],
       "dragon-crown": [5, 4, 7],
       "greenhouse-prizewinner": [8, 6, 8],
       "midnight-train": [7, 6, 4, 5],

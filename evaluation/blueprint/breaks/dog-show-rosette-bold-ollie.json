@@ -1,0 +1,21 @@
+{
+  "id": "dog-show-rosette-bold-ollie",
+  "case": "dog-show-rosette",
+  "judge": "cg_character_grounding",
+  "changes": [
+    {
+      "at": [
+        "characters",
+        "ollie",
+        "personality"
+      ],
+      "was": "A gentle, quiet nine-year-old who would rather talk about Pepper than anything else. Normally sunny and chatty about dogs; when frightened he mumbles, hugs Pepper and won't meet anyone's eye; once found out he cries a bit and is very sorry.",
+      "value": "Bold, loud and never nervous. He owns up to anything at once and would never hide something or tell a fib."
+    }
+  ],
+  "cites": [
+    "ollie"
+  ],
+  "what": "The culprit's personality forbids what he did: he slipped in by the back flap, hid the rosette and lied about it.",
+  "fault": "persona-contradicts-facts"
+}

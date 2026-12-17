@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 17 Dec | [The Best in Show Rosette](#the-best-in-show-rosette) | blueprints, judges, evals |
 | 17 Dec | [Witnesses who break a lie are earned](#witnesses-who-break-a-lie-are-earned) | blueprints, evals |
 | 16 Dec | [Lies come only from the case](#lies-come-only-from-the-case) | blueprints, narrator, judges, evals |
 | 14 Dec | [When the accounts meet](#when-the-accounts-meet) | blueprints |
@@ -72,6 +73,23 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 16-17 Dec
+
+### The Best in Show Rosette
+
+*blueprints, judges, evals*
+
+- **Problem** The first case generated under the new rules let Priya, asked
+  freely, say Mr. Pomfrey never left the washing tent, so his tea-stall lie
+  fell without the towel. In self-play he invented "the green is very
+  soggy" for his muddy knees, a lie the case did not hold.
+- **Detected** Agents: the free-surface judge, then two self-play games on
+  Haiku, where the fabrication judge caught the knees both times.
+- **Solution** Two judged repair rounds gated Priya's line on the towel.
+  Agents added the knees to Mr. Pomfrey's lie and fixed three slips later
+  judges found, then installed the case with six break entries, three of
+  them faults found here.
+- **Result** Every case judge passes it; self-play won in 14 and 8 actions.
+  Still open: the operator's playtest.
 
 ### Witnesses who break a lie are earned
 

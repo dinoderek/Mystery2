@@ -1,0 +1,34 @@
+{
+  "id": "dog-show-rosette-towel-explains-the-knees",
+  "case": "dog-show-rosette",
+  "judge": "cg_soundness",
+  "changes": [
+    {
+      "at": [
+        "conclusions",
+        "gerald_knees_explained",
+        "rule",
+        "all",
+        1,
+        "any"
+      ],
+      "was": [
+        "priya_gerald_washing",
+        "gerald_admits_washing",
+        "ollie_confession"
+      ],
+      "value": [
+        "priya_gerald_washing",
+        "gerald_admits_washing",
+        "ollie_confession",
+        "ev_poodle_towel"
+      ]
+    }
+  ],
+  "cites": [
+    "gerald_knees_explained",
+    "ev_poodle_towel"
+  ],
+  "what": "A towel with curly white hair and cowpat in the washing-tent bin is enough to explain Mr. Pomfrey's muddy knees, though at a dog show it does not show the dog was Duchess or that he knelt at the hose. Origin: the case as generated on 17 Dec, before its repair or hand edits.",
+  "fault": "innocent-explanation-open"
+}

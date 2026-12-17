@@ -90,8 +90,8 @@ Nothing merged between 29 October and 9 November.
   Marsh never mentioned, and Ollie's missing motive. The case went in with
   six break entries, three of them faults found here.
 - **Result** Every case judge passes it; self-play won in 14 and 8 actions.
-  Two entries are known misses: the clock and towel faults were caught
-  only now and then. Still open: the operator's playtest.
+  The towel entry is a known miss, caught only now and then; the clock
+  entry was missed until the case's own timeline stopped agreeing with it. Still open: the operator's playtest.
 
 ### Witnesses who break a lie are earned
 

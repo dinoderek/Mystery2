@@ -18,6 +18,5 @@
     "marsh"
   ],
   "what": "Mrs. Marsh fixes the window's end by the church clock striking five to twelve, but that clock strikes only the quarters, so she cannot know the minute that way. Origin: the fault in the case as generated on 17 Dec, set into the current text.",
-  "fault": "fact-out-of-place",
-  "known_miss": "Before the case's own timeline was fixed to her wristwatch, on 17 Dec: caught 0 of 1, 1 of 2, 0 of 2, 0 of 2 in break runs, after 2 of 2 on the full case. Passes cited the quarter-hour clock."
+  "fault": "fact-out-of-place"
 }

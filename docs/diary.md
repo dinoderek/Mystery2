@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 17 Dec | [When the prompt supplied the dialogue](#when-the-prompt-supplied-the-dialogue) | narrator, evals |
 | 17 Dec | [The Best in Show Rosette](#the-best-in-show-rosette) | blueprints, judges, evals |
 | 17 Dec | [Witnesses who break a lie are earned](#witnesses-who-break-a-lie-are-earned) | blueprints, evals |
 | 16 Dec | [Lies come only from the case](#lies-come-only-from-the-case) | blueprints, narrator, judges, evals |
@@ -73,6 +74,21 @@ Nothing merged between 29 October and 9 November.
 ---
 
 ## 16-17 Dec
+
+### When the prompt supplied the dialogue
+
+*narrator, evals*
+
+- **Problem** Different witnesses said “I couldn't tell you, sorry.” Three
+  searches in the Railway Room repeated “Nothing here helps.”
+- **Detected** The roleplay judge flagged both habits in self-play and
+  replay. The talk prompt supplied the line and two search instructions
+  suggested the same verdict.
+- **Solution** Witnesses answer in their own
+  voice and the search itself can show the outcome. History stays local.
+- **Result** On 16 matched empty searches, explicit verdicts fell from 14
+  to five when the prompt ruled out a summary. Sonnet still closed three
+  searches in a row with “There is nothing new to find.”
 
 ### The Best in Show Rosette
 

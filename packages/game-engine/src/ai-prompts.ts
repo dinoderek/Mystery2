@@ -53,7 +53,7 @@ const MUST_SAY = {
   talk_greeting: 'how they look, on a first meeting, and every says_first entry with its "with", and shows_now, every name, time, place and object',
   talk_round: 'every says_first and shows_now entry and everything this line opens or answers, each with its "with", every name, time, place and object',
   search_find: "all of the found clue's fact, every name, time, place and object",
-  search_empty: "plainly, that nothing here helps",
+  search_empty: "the search itself, making its outcome clear through the action",
   search_judged: "a clue you reveal, all of its fact, every name, time, place and object",
   talk_end: "the farewell, and the investigator still here",
   accusation_start: "the closing question: who they accuse, and what evidence they have",

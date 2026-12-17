@@ -30,5 +30,6 @@
     "ev_poodle_towel"
   ],
   "what": "A towel with curly white hair and cowpat in the washing-tent bin is enough to explain Mr. Pomfrey's muddy knees, though at a dog show it does not show the dog was Duchess or that he knelt at the hose. Origin: the case as generated on 17 Dec, before its repair or hand edits.",
-  "fault": "innocent-explanation-open"
+  "fault": "innocent-explanation-open",
+  "known_miss": "On 17 Dec: caught 1 of 1, then 0 of 2. Passes read the towel as clearing Gerald alongside Priya, not as an innocent explanation of the knees left open."
 }

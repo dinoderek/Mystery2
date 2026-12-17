@@ -412,7 +412,7 @@
     },
     "marsh_laid_rosette": {
       "kind": "statement",
-      "fact": "Mrs. Marsh says that at half past eleven, as the church clock struck, she spread a fresh white cloth straight from its packet on the judges' table in the empty marquee, laid the Best in Show rosette in the middle of it, and went to the tea stall. At five to twelve by her wristwatch, she went back, and the rosette was gone.",
+      "fact": "Mrs. Marsh says that at half past eleven, as the church clock struck, she spread a fresh white cloth straight from its packet on the judges' table in the empty marquee, laid the Best in Show rosette in the middle of it, and went to the tea stall. At five to twelve by her wristwatch, she went back, and the rosette was gone: where it had lain there was only a small muddy paw print on the white cloth.",
       "source": {
         "character": "marsh"
       },
@@ -458,7 +458,7 @@
     },
     "gerald_tea_lie": {
       "kind": "statement",
-      "fact": "Mr. Pomfrey says that from half past eleven until the prize-giving he was at the tea stall having a cup of tea and a scone, and that he never went near the marquee. His muddy knees, he says, are only from the soggy green.",
+      "fact": "Mr. Pomfrey says that straight after the judging, at about twenty past eleven, he went to the tea stall and stayed there with a cup of tea and a scone until the prize-giving, and that he never went near the marquee. His muddy knees, he says, are only from the soggy green.",
       "source": {
         "character": "gerald"
       },
@@ -563,7 +563,7 @@
     },
     "ollie_alibi": {
       "kind": "statement",
-      "fact": "Ollie says he sat beside Pepper's basket in the dog-washing tent the whole time from half past eleven until the prize-giving, and that he and Pepper never went near the marquee.",
+      "fact": "Ollie says he sat beside Pepper's basket in the dog-washing tent from the end of the judging until the prize-giving, and that he and Pepper never went near the marquee.",
       "source": {
         "character": "ollie"
       },
@@ -610,7 +610,7 @@
     },
     "ollie_confession": {
       "kind": "statement",
-      "fact": "Ollie says he pinned the rosette on Pepper's collar and took a photo of her with his gran's instant camera, and he shows the photo. He meant to put it straight back, but the loudspeaker crackled and he panicked, carried Pepper out through the back flap with the rosette still on, and pushed it under her blanket in her basket in the dog-washing tent. He sat by the basket from about twenty to twelve until the prize-giving, too scared to take it back. All that time Mr. Pomfrey was kneeling in the puddle at the hose scrubbing Duchess, with Priya holding the hose, and neither of them once turned round.",
+      "fact": "Ollie says the vet has withdrawn Pepper from her last show, and in fourteen years she has never won a prize, so he wanted just one photo of her as a champion. He pinned the rosette on Pepper's collar and took a photo of her with his gran's instant camera, and he shows the photo. He meant to put it straight back, but the loudspeaker crackled and he panicked, carried Pepper out through the back flap with the rosette still on, and pushed it under her blanket in her basket in the dog-washing tent. He sat by the basket from about twenty to twelve until the prize-giving, too scared to take it back. All that time Mr. Pomfrey was kneeling in the puddle at the hose scrubbing Duchess, with Priya holding the hose, and neither of them once turned round.",
       "source": {
         "character": "ollie"
       },

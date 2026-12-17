@@ -9,8 +9,8 @@
         "marsh_laid_rosette",
         "fact"
       ],
-      "was": "Mrs. Marsh says that at half past eleven, as the church clock struck, she spread a fresh white cloth straight from its packet on the judges' table in the empty marquee, laid the Best in Show rosette in the middle of it, and went to the tea stall. At five to twelve by her wristwatch, she went back, and the rosette was gone.",
-      "value": "Mrs. Marsh says that at half past eleven, as the church clock struck, she spread a fresh white cloth straight from its packet on the judges' table in the empty marquee, laid the Best in Show rosette in the middle of it, and went to the tea stall. When the clock struck five to twelve she went back, and the rosette was gone."
+      "was": "Mrs. Marsh says that at half past eleven, as the church clock struck, she spread a fresh white cloth straight from its packet on the judges' table in the empty marquee, laid the Best in Show rosette in the middle of it, and went to the tea stall. At five to twelve by her wristwatch, she went back, and the rosette was gone: where it had lain there was only a small muddy paw print on the white cloth.",
+      "value": "Mrs. Marsh says that at half past eleven, as the church clock struck, she spread a fresh white cloth straight from its packet on the judges' table in the empty marquee, laid the Best in Show rosette in the middle of it, and went to the tea stall. When the clock struck five to twelve she went back, and the rosette was gone: where it had lain there was only a small muddy paw print on the white cloth."
     }
   ],
   "cites": [
@@ -18,5 +18,6 @@
     "marsh"
   ],
   "what": "Mrs. Marsh fixes the window's end by the church clock striking five to twelve, but that clock strikes only the quarters, so she cannot know the minute that way. Origin: the case as generated on 17 Dec, before its repair or hand edits.",
-  "fault": "fact-out-of-place"
+  "fault": "fact-out-of-place",
+  "known_miss": "At one sample, then two, on 17 Dec: caught 0 of 1, 1 of 2, 0 of 2, 0 of 2 in break runs, after 2 of 2 on the full case before the hand fix. Passes cite the quarter-hour clock and miss that five to twelve is not a quarter."
 }

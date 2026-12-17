@@ -85,11 +85,13 @@ Nothing merged between 29 October and 9 November.
 - **Detected** Agents: the free-surface judge, then two self-play games on
   Haiku, where the fabrication judge caught the knees both times.
 - **Solution** Two judged repair rounds gated Priya's line on the towel.
-  Agents added the knees to Mr. Pomfrey's lie and fixed three slips later
-  judges found, then installed the case with six break entries, three of
-  them faults found here.
+  Agents added the knees to Mr. Pomfrey's lie and fixed the slips later
+  judges found: lies that began on the window's minute, a paw print Mrs.
+  Marsh never mentioned, and Ollie's missing motive. The case went in with
+  six break entries, four of them faults found here.
 - **Result** Every case judge passes it; self-play won in 14 and 8 actions.
-  Still open: the operator's playtest.
+  Two entries are known misses: the clock and towel faults were caught
+  only now and then. Still open: the operator's playtest.
 
 ### Witnesses who break a lie are earned
 

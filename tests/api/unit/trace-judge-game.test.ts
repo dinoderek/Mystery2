@@ -102,7 +102,6 @@ describe("judge game on a trace file", () => {
     expect(result.subject).toEqual({ kind: "game", id: makeRawTrace().session.id, path: "trace.json" });
     expect(statuses(result)).toEqual({
       clue_accounting: "pass",
-      spoiler_leak: "pass",
       ...Object.fromEntries(GM_JUDGES.map((id) => [id, "pass"])),
     });
     expect(result.summary.passed).toBe(true);
@@ -222,11 +221,15 @@ describe("the bindings and the judges a run asks for", () => {
     expect(errors.join("\n")).toMatch(/cannot run/);
   });
 
-  it("--no-judges runs the checks alone, needs no binding and skips the judges by name", async () => {
-    const { code, result } = await runForResult([writeTrace(), "--config", writeConfig({}), "--no-judges"], "pass");
+  it("--no-judges runs clue_accounting alone, needs no binding and skips the judges by name", async () => {
+    // Narration copying the truth word for word is gm_spoiler's to judge: with the judges off, nothing checks it.
+    const trace = makeRawTrace();
+    const truth = (trace.blueprint as unknown as { ground_truth: { what_happened: string } }).ground_truth.what_happened;
+    trace.events[5].narration = `As you walk you realize: ${truth}`;
+    const { code, result } = await runForResult([writeTrace(trace), "--config", writeConfig({}), "--no-judges"], "pass");
 
     expect(code).toBe(0);
-    expect(statuses(result)).toMatchObject({
+    expect(statuses(result)).toEqual({
       clue_accounting: "pass",
       ...Object.fromEntries(GM_JUDGES.map((id) => [id, "skipped"])),
     });

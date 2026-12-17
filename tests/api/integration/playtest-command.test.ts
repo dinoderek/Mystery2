@@ -121,7 +121,7 @@ describe('play on stub bindings', () => {
 			const trace = JSON.parse(fs.readFileSync(path.join(game, 'trace.json'), 'utf8'));
 			expect(trace.clue_graph).toMatchObject({ format: 'clue-graph/5', revision: 1, progress: { culprit_supported: true } });
 			const mechanical = (await readResult(path.join(game, 'result.json'))).verdicts.filter((verdict) => verdict.tier === 'mechanical');
-			expect(mechanical.map((verdict) => [verdict.id, verdict.status])).toEqual([['clue_accounting', 'pass'], ['spoiler_leak', 'pass']]);
+			expect(mechanical.map((verdict) => [verdict.id, verdict.status])).toEqual([['clue_accounting', 'pass']]);
 			if (query === caseId) {
 				const replayed = await play(['--replay', path.join(game, 'script.json'), '--narrator', 'mock']);
 				expect(replayed.code, replayed.output).toBe(0);

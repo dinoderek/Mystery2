@@ -1,7 +1,6 @@
 {
   "mechanical": {
-    "clue_accounting": "fail",
-    "spoiler_leak": "pass"
+    "clue_accounting": "fail"
   },
   "judges": {
     "gm_roleplay": {

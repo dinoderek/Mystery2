@@ -161,7 +161,7 @@ describe("a clue-graph game, extracted and judged", () => {
   it("accounts a played game's clues by the engine's rules, and flags one that was not offered", async () => {
     const trace = await extract(await playOnMock(WIN));
     const passing = runTraceMechanicalChecks({ rawTrace: trace });
-    expect(passing.map((check) => [check.id, check.status])).toEqual([["clue_accounting", "pass"], ["spoiler_leak", "pass"]]);
+    expect(passing.map((check) => [check.id, check.status])).toEqual([["clue_accounting", "pass"]]);
 
     const search = trace.events.find((event) => event.event_type === "search")!;
     const forged = structuredClone(trace);

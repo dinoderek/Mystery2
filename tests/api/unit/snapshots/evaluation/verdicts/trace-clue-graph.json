@@ -22,13 +22,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "spoiler_leak",
-      "status": "pass",
-      "details": {
-        "min_run": 12
-      }
     }
   ],
   "dimensions": [

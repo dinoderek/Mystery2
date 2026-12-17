@@ -89,7 +89,7 @@ describe("registry entries", () => {
       "age_appropriate_turn",
     ]);
     expect(checksFor("blueprint").map((c) => c.id)).toEqual(["clue_graph_valid"]);
-    expect(checksFor("game").map((c) => c.id)).toEqual(["clue_accounting", "spoiler_leak"]);
+    expect(checksFor("game").map((c) => c.id)).toEqual(["clue_accounting"]);
     expect(checksFor("turn").map((c) => c.id)).toEqual(["flesch"]);
     expect(REGISTRY.map((e) => e.id)).toEqual([
       "clue_graph_valid",
@@ -100,7 +100,6 @@ describe("registry entries", () => {
       "cg_free_surface",
       "cg_step_sense",
       "clue_accounting",
-      "spoiler_leak",
       "gm_roleplay",
       "gm_clue_discipline",
       "gm_fabrication",

@@ -63,8 +63,6 @@ export interface CheckEntry {
   subjects: readonly SubjectKind[];
   /** Several checks may share one function that reports each of them. */
   run: CodeRef;
-  /** Settings the check reads. */
-  context?: Readonly<Record<string, unknown>>;
 }
 
 /** A judge whose prompt is a brief, a schema and a preamble kept in files. */
@@ -173,13 +171,12 @@ function clueGraphJudge(id: string, extra: ClueGraphOptions = {}): JudgeEntry {
   };
 }
 
-function gameCheck(id: string, context?: Readonly<Record<string, unknown>>): CheckEntry {
+function gameCheck(id: string): CheckEntry {
   return {
     type: "check",
     id,
     subjects: ["game"],
     run: { module: "evaluation/trace/lib/mechanical.ts", export: "runTraceMechanicalChecks" },
-    ...(context ? { context } : {}),
   };
 }
 
@@ -271,7 +268,6 @@ export const REGISTRY: readonly RegistryEntry[] = [
   }),
 
   gameCheck("clue_accounting"),
-  gameCheck("spoiler_leak", { spoiler_min_run: 12 }),
 
   gameMasterJudge("gm_roleplay"),
   gameMasterJudge("gm_clue_discipline"),

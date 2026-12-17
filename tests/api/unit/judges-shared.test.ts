@@ -152,12 +152,12 @@ describe("the refusal judge's schema", () => {
 describe("composeJudgeSystemPrompt", () => {
   it("layers the brief and the authoritative schema onto the preamble", async () => {
     const def = await loadJudge("gm_spoiler");
-    const composed = composeJudgeSystemPrompt(def, { spoiler_min_run: 12 });
+    const composed = composeJudgeSystemPrompt(def, { example_setting: 12 });
     expect(composed.startsWith(def.preamble!)).toBe(true);
     expect(composed).toContain("Spoiler discipline");
     expect(composed).toContain("Output JSON Schema (authoritative)");
     expect(composed).toContain("## Dimension context");
-    expect(composed).toContain("spoiler_min_run");
+    expect(composed).toContain("example_setting");
   });
 
   it("calls a case judge's context per spec", async () => {

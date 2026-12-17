@@ -224,12 +224,8 @@ async function acquire(
 /** The mechanical checks the registry lists for a game, run once through the function they share. */
 async function runMechanical(trace: RawTrace): Promise<Verdict[]> {
   const entries = checksFor("game");
-  const context: Record<string, unknown> = Object.assign({}, ...entries.map((entry) => entry.context ?? {}));
   const run = (await loadCheck(entries[0].id)) as typeof runTraceMechanicalChecks;
-  const results: TraceCheckResult[] = run({
-    rawTrace: trace,
-    context: Object.keys(context).length > 0 ? context : null,
-  });
+  const results: TraceCheckResult[] = run({ rawTrace: trace });
   return results.map((result) => ({ id: result.id, tier: "mechanical", status: result.status, details: result.details }));
 }
 

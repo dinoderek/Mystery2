@@ -27,8 +27,8 @@ describe("blueprint battery", () => {
 });
 
 describe("game battery", () => {
-  it("is the registry's game judges, plus the settings of the mechanical checks", () => {
-    const mechanical_context = Object.assign({}, ...checksFor("game").map((entry) => entry.context ?? {}));
+  it("is the registry's game judges, after the one mechanical check", () => {
+    expect(checksFor("game").map((entry) => entry.id)).toEqual(["clue_accounting"]);
     expect(judgesFor("game").map((entry) => entry.id)).toEqual([
       "gm_roleplay",
       "gm_clue_discipline",
@@ -36,7 +36,6 @@ describe("game battery", () => {
       "gm_spoiler",
       "gm_refusal",
     ]);
-    expect(mechanical_context).toEqual({ spoiler_min_run: 12 });
   });
 
   it("resolves every dimension to a brief and a loadable schema in the shared judge directory", async () => {

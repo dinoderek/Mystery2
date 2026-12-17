@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 17 Dec | [Witnesses who break a lie are earned](#witnesses-who-break-a-lie-are-earned) | blueprints, evals |
 | 16 Dec | [Lies come only from the case](#lies-come-only-from-the-case) | blueprints, narrator, judges, evals |
 | 14 Dec | [When the accounts meet](#when-the-accounts-meet) | blueprints |
 | 13-14 Dec | [The cases put alibis in the notebook](#the-cases-put-alibis-in-the-notebook) | blueprints, judges, evals |
@@ -70,7 +71,23 @@ Nothing merged between 29 October and 9 November.
 
 ---
 
-## 16 Dec
+## 16-17 Dec
+
+### Witnesses who break a lie are earned
+
+*blueprints, evals*
+
+- **Problem** Free window testimony broke other people's lies. In a generated
+  rosette case, asked freely, Priya put Mr. Pomfrey in the washing tent and
+  Marsh said he never came to the tea stall, so Mr. Pomfrey's lie fell
+  without the towel meant to catch it.
+- **Detected** Agents generated the three briefs, one strategy each, under
+  the new rules. All three passed the validator, window parity and covering
+  lie included; the free-surface judge found this in two cases of three.
+- **Solution** The generator prompt says an account that settles what a liar
+  denies breaks the lie: that part becomes its own gated clue, and the
+  witness's whereabouts stay free.
+- **Result** Untested live. Still open: a regenerated case to confirm it.
 
 ### Lies come only from the case
 
@@ -89,7 +106,7 @@ Nothing merged between 29 October and 9 November.
   Sonnet deflected or held the case's lie every time; Haiku invented once in
   eight, and the judge caught it.
 
-[Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #521](https://github.com/dinoderek/Mystery2/pull/521)
+[Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #521](https://github.com/dinoderek/Mystery2/pull/521) · [PR #522](https://github.com/dinoderek/Mystery2/pull/522)
 
 ## 12-14 Dec
 

@@ -1,0 +1,149 @@
+{
+  "id": "dog-show-rosette-programme-clears-pomfrey",
+  "case": "dog-show-rosette",
+  "judge": "cg_step_sense",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "priya_gerald_washing",
+        "reached"
+      ],
+      "was": {
+        "by": "gated",
+        "gate": {
+          "after": "priya_at_hose",
+          "use": {
+            "any": [
+              "ev_poodle_towel",
+              "gerald_admits_washing"
+            ]
+          }
+        }
+      },
+      "value": {
+        "by": "gated",
+        "gate": {
+          "after": "priya_at_hose",
+          "use": {
+            "any": [
+              "ev_programme"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "gerald_admits_washing",
+        "reached"
+      ],
+      "was": {
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "marsh_no_gerald",
+              "ev_poodle_towel",
+              "priya_gerald_washing"
+            ]
+          }
+        }
+      },
+      "value": {
+        "by": "gated",
+        "gate": {
+          "use": {
+            "any": [
+              "ev_programme"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "ev_poodle_towel"
+      ],
+      "was": {
+        "kind": "evidence",
+        "fact": "Stuffed in the bin by the hose is a sopping towel covered in curly white dog hair and smeared with brown muck that smells strongly of cowpat.",
+        "source": {
+          "location": "washing_tent",
+          "spot": "the bin by the hose"
+        },
+        "event": "gerald_washes_duchess"
+      },
+      "value": {
+        "kind": "evidence",
+        "fact": "Stuffed in the bin by the hose is a sopping towel covered in curly white dog hair and smeared with brown muck that smells strongly of cowpat.",
+        "source": {
+          "location": "washing_tent",
+          "spot": "the bin by the hose"
+        },
+        "event": "gerald_washes_duchess",
+        "colour": true
+      }
+    },
+    {
+      "at": [
+        "clues",
+        "marsh_no_gerald"
+      ],
+      "was": {
+        "kind": "statement",
+        "fact": "Mrs. Marsh says Mr. Pomfrey did not come to the tea stall at all between half past eleven and five to twelve. She sat there the whole time, right beside the tea urn, and would certainly have seen him.",
+        "source": {
+          "character": "marsh"
+        },
+        "truth": true,
+        "reached": {
+          "by": "gated",
+          "gate": {
+            "use": {
+              "any": [
+                "gerald_tea_lie"
+              ]
+            }
+          }
+        },
+        "event": "marsh_lays_rosette",
+        "contradicts": [
+          "gerald_tea_lie"
+        ]
+      },
+      "value": {
+        "kind": "statement",
+        "fact": "Mrs. Marsh says Mr. Pomfrey did not come to the tea stall at all between half past eleven and five to twelve. She sat there the whole time, right beside the tea urn, and would certainly have seen him.",
+        "source": {
+          "character": "marsh"
+        },
+        "truth": true,
+        "reached": {
+          "by": "gated",
+          "gate": {
+            "use": {
+              "any": [
+                "gerald_tea_lie"
+              ]
+            }
+          }
+        },
+        "event": "marsh_lays_rosette",
+        "contradicts": [
+          "gerald_tea_lie"
+        ],
+        "colour": true
+      }
+    }
+  ],
+  "cites": [
+    "priya_gerald_washing",
+    "gerald_admits_washing",
+    "ev_programme"
+  ],
+  "what": "The only way to learn Mr. Pomfrey was washing Duchess is to show Priya or him the show programme, which is about Pepper being withdrawn and says nothing about Duchess, the hose or the cowpat, so no child would think to show it.",
+  "fault": "unled-question"
+}

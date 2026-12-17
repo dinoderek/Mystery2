@@ -1,0 +1,34 @@
+{
+  "id": "dog-show-rosette-programme-opens-ollie",
+  "case": "dog-show-rosette",
+  "judge": "cg_truth_agreement",
+  "changes": [
+    {
+      "at": [
+        "clues",
+        "ollie_admits_marquee",
+        "reached",
+        "gate",
+        "use"
+      ],
+      "was": {
+        "any": [
+          "pepper_print",
+          "ev_rosette_in_basket"
+        ]
+      },
+      "value": {
+        "any": [
+          "ev_programme"
+        ]
+      }
+    }
+  ],
+  "cites": [
+    "ollie_admits_marquee",
+    "ollie_alibi",
+    "ev_programme"
+  ],
+  "what": "Ollie takes back his alibi when shown the programme, but Pepper's withdrawal says nothing about whether he went into the marquee.",
+  "fault": "gate-off-the-lie"
+}

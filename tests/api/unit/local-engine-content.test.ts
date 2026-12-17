@@ -181,6 +181,7 @@ describe("listBlueprints", () => {
     const listed = (await committed.listBlueprints()).filter((entry) => !entry.unlisted);
 
     expect(listed.map((entry) => entry.blueprint.clue_graph.metadata.id).sort()).toEqual([
+      "dog-show-rosette",
       "midnight-train",
       "missing-blue-rosette",
       "missing-rum-baba",

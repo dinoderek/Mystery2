@@ -76,6 +76,9 @@ describe("the difficulty levers", () => {
     const { code, lines } = await difficulty();
     expect(code).toBe(0);
     expect(lines).toEqual([
+      "dog-show-rosette: easy; fewest on any route: barriers 0, lies 0, depth 2",
+      "  easy   barriers 0, lies 0, depth 2, 5 turns: ev_paw_print, priya_pepper_paw, marsh_laid_rosette",
+      "  easy   barriers 0, lies 0, depth 2, 4 turns: ev_paw_print, priya_pepper_paw, ev_rosette_in_basket",
       "dragon-crown: easy; fewest on any route: barriers 0, lies 0, depth 2",
       "  easy   barriers 0, lies 0, depth 2, 4 turns: clue_crown_behind_dragon, clue_pike_saw_bundle",
       "greenhouse-prizewinner: easy; fewest on any route: barriers 0, lies 0, depth 2",

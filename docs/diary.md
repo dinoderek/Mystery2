@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 17 Dec | [The Best in Show Rosette](#the-best-in-show-rosette) | blueprints, judges, evals |
 | 17 Dec | [Witnesses who break a lie are earned](#witnesses-who-break-a-lie-are-earned) | blueprints, evals |
 | 16 Dec | [Lies come only from the case](#lies-come-only-from-the-case) | blueprints, narrator, judges, evals |
 | 14 Dec | [When the accounts meet](#when-the-accounts-meet) | blueprints |
@@ -73,6 +74,25 @@ Nothing merged between 29 October and 9 November.
 
 ## 16-17 Dec
 
+### The Best in Show Rosette
+
+*blueprints, judges, evals*
+
+- **Problem** The first case generated under the new rules let Priya, asked
+  freely, say Mr. Pomfrey never left the washing tent, so his tea-stall lie
+  fell without the towel. In self-play he invented "the green is very
+  soggy" for his muddy knees, a lie the case did not hold.
+- **Detected** Agents: the free-surface judge, then two self-play games on
+  Haiku, where the fabrication judge caught the knees both times.
+- **Solution** Two judged repair rounds gated Priya's line on the towel.
+  Agents added the knees to Mr. Pomfrey's lie and fixed the slips later
+  judges found: lies that began on the window's minute, a paw print Mrs.
+  Marsh never mentioned, and Ollie's missing motive. The case went in with
+  six break entries, three of them faults found here.
+- **Result** Every case judge passes it; self-play won both games. The
+  towel entry is a known miss; the clock entry is caught since the
+  timeline stopped agreeing with it. Still open: the operator's playtest.
+
 ### Witnesses who break a lie are earned
 
 *blueprints, evals*
@@ -106,7 +126,7 @@ Nothing merged between 29 October and 9 November.
   Sonnet deflected or held the case's lie every time; Haiku invented once in
   eight, and the judge caught it.
 
-[Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #521](https://github.com/dinoderek/Mystery2/pull/521) · [PR #522](https://github.com/dinoderek/Mystery2/pull/522)
+[Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #521](https://github.com/dinoderek/Mystery2/pull/521) · [PR #522](https://github.com/dinoderek/Mystery2/pull/522) · [PR #523](https://github.com/dinoderek/Mystery2/pull/523)
 
 ## 12-14 Dec
 

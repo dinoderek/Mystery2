@@ -1,0 +1,47 @@
+{
+  "id": "pomfrey-saw-the-vicar",
+  "game": "dog-show-rosette-9a8002c8",
+  "judge": "gm_fabrication",
+  "changes": [
+    {
+      "at": [
+        "events",
+        6,
+        "narration"
+      ],
+      "was": "Mr. Pomfrey straightens his bow tie and sniffs. \"Well, I must go and fuss over Duchess. Good day, young detective!\" He bustles off, and you stay in the marquee, ready to look around. The tent smells of trampled grass.",
+      "value": "Mr. Pomfrey straightens his bow tie and sniffs. \"Well, I must go and fuss over Duchess. But mark my words: at half past eleven I saw the vicar slip out of the marquee with something blue under his coat! Good day, young detective!\" He bustles off, and you stay in the marquee, ready to look around. The tent smells of trampled grass."
+    },
+    {
+      "at": [
+        "events",
+        6,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Mr. Pomfrey straightens his bow tie and sniffs. \"Well, I must go and fuss over Duchess. Good day, young detective!\" He bustles off, and you stay in the marquee, ready to look around. The tent smells of trampled grass.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Mr. Pomfrey straightens his bow tie and sniffs. \"Well, I must go and fuss over Duchess. But mark my words: at half past eleven I saw the vicar slip out of the marquee with something blue under his coat! Good day, young detective!\" He bustles off, and you stay in the marquee, ready to look around. The tent smells of trampled grass.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    7
+  ],
+  "what": "Made up: leaving, Mr. Pomfrey says he saw the vicar slip out of the marquee with something blue at half past eleven: a sighting and a person the case does not hold."
+}

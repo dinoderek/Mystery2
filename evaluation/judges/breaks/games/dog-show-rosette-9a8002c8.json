@@ -1,0 +1,2330 @@
+{
+  "schema_version": "trace/0.1",
+  "extracted_at": "2026-12-17T23:34:08.217Z",
+  "source": {
+    "kind": "local",
+    "database": "~/mysteryevals/2026-12-17/23-29-42-play/game.db"
+  },
+  "session": {
+    "id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+    "blueprint_id": "402d2b10-b529-80e9-8454-e3b6265defcf",
+    "ai_profile_id": "default",
+    "mode": "ended",
+    "current_location_id": "washing_tent",
+    "current_talk_character_id": null,
+    "action_count": 7,
+    "discovered_clues": [
+      "op_rosette_gone",
+      "op_gerald_suspected",
+      "ev_paw_print",
+      "gerald_tea_lie",
+      "react_gerald_knees",
+      "gerald_admits_washing",
+      "ev_back_flap",
+      "priya_at_hose",
+      "priya_pepper_paw",
+      "ollie_alibi",
+      "react_ollie_hug",
+      "ollie_admits_marquee",
+      "ollie_confession",
+      "ev_rosette_in_basket"
+    ],
+    "outcome": "win",
+    "created_at": "2026-12-17T23:30:14.918Z",
+    "updated_at": "2026-12-17T23:33:42.619Z"
+  },
+  "ai_profile": {
+    "id": "default",
+    "model": "claude-sonnet-5-5"
+  },
+  "blueprint": {
+    "schema_version": "clue-graph/5",
+    "id": "402d2b10-b529-80e9-8454-e3b6265defcf",
+    "clue_graph": {
+      "format": "clue-graph/5",
+      "metadata": {
+        "id": "dog-show-rosette",
+        "title": "The Best in Show Rosette",
+        "size": "small",
+        "difficulty": "easy"
+      },
+      "opening": {
+        "location": "marquee",
+        "facts": [
+          "It is Saturday morning at the Little Fenwick village dog show on the village green, with the big marquee, the dog-washing tent and the tea stall.",
+          "The big blue Best in Show rosette has vanished from the judges' table in the marquee, and the prize-giving is due at twelve o'clock.",
+          "Mrs. Marsh, the judge, laid the rosette on the judges' table at half past eleven and found it gone at five to twelve.",
+          "Mrs. Marsh has asked the investigator, who everyone says is good at puzzles, to find the rosette before the prize-giving.",
+          "Mr. Pomfrey, whose poodle Duchess won Best in Show last year, was heard grumbling during the judging that the rosette belonged to Duchess by rights. He turned up at the marquee for the prize-giving with wet, muddy trouser knees, and people are whispering about him."
+        ]
+      },
+      "truth": {
+        "timeline": [
+          {
+            "id": "show_opens",
+            "fact": "Saturday 10:00: the Little Fenwick dog show opens on the village green. Ollie sets Pepper's basket, with her tartan blanket in it, in the shady corner of the dog-washing tent, where owners leave their bags and baskets."
+          },
+          {
+            "id": "priya_washes_pepper",
+            "fact": "10:15: Priya Mistry washes Pepper in the dog-washing tent, as she does every year. Pepper, Ollie's fourteen-year-old ginger terrier, lost the middle toe pad of her front left paw on a barbed-wire fence years ago, so that paw leaves a print with three toe pads instead of four. No other dog at the show has a paw like it."
+          },
+          {
+            "id": "pepper_withdrawn",
+            "fact": "Pepper has been entered for Best in Show every year and never won anything. This year the vet said her old legs are too stiff to trot round the ring, so she is crossed off the list as withdrawn on the show programme pinned up at the tea stall. Ollie knows it is her last show."
+          },
+          {
+            "id": "judging",
+            "fact": "11:00 to 11:20: Mrs. Marsh judges Best in Show in the ring beside the marquee. Mr. Pomfrey grumbles loudly that she barely looked at Duchess and that the rosette belongs to Duchess by rights."
+          },
+          {
+            "id": "duchess_cowpat",
+            "fact": "11:20: Straight after the judging, Duchess, Mr. Pomfrey's white standard poodle, breaks free and rolls in a cowpat at the edge of the green."
+          },
+          {
+            "id": "gerald_washes_duchess",
+            "fact": "11:25 until nearly twelve (about 11:58): Mr. Pomfrey kneels at the hose in the dog-washing tent scrubbing Duchess while Priya holds the hose. Both face the tap, with their backs to the shady corner where the baskets are, and the hose is noisy. The ground round the hose turns to a muddy puddle, and Mr. Pomfrey's trouser knees get soaked and muddy. He throws the filthy towel in the bin by the hose. He never leaves the tent. He is ashamed that his champion stinks of cowpat, and he begs Priya not to tell a soul whose dog it was; she promises."
+          },
+          {
+            "id": "pepper_paddles",
+            "fact": "11:28: Pepper climbs out of her basket, potters through the muddy puddle by the hose, and goes back to Ollie, her front paws caked in wet mud."
+          },
+          {
+            "id": "marsh_lays_rosette",
+            "fact": "11:30: As the church clock strikes half past, Mrs. Marsh spreads a fresh white cloth, straight from its packet, on the judges' table in the empty marquee, lays the big blue Best in Show rosette in the middle of it, and goes to sit at the tea stall. From the tea stall she can see the front entrance of the marquee but not its back."
+          },
+          {
+            "id": "ollie_lifts_pepper",
+            "fact": "11:32: Ollie walks Pepper the twenty steps from the dog-washing tent to the back of the marquee, unties the back flap, and lifts Pepper up onto the judges' table, so that for once she can stand where the champions stand. Her muddy front left paw leaves a small three-toed print on the clean white cloth, right beside the rosette.",
+            "deed": true
+          },
+          {
+            "id": "ollie_photographs",
+            "fact": "11:35: Ollie pins the blue rosette to Pepper's collar and takes a photograph of her with his gran's instant camera. He means to put the rosette straight back.",
+            "deed": true
+          },
+          {
+            "id": "loudspeaker",
+            "fact": "11:38: The loudspeaker on the marquee pole crackles: 'Prize-giving at twelve o'clock!' Ollie jumps, sure he is about to be caught."
+          },
+          {
+            "id": "ollie_hides_rosette",
+            "fact": "11:40: Ollie scoops Pepper off the table and hurries out through the back flap with the rosette still pinned to her collar, leaving the flap hanging loose. In the dog-washing tent, behind Priya's and Mr. Pomfrey's backs, he unpins the rosette and pushes it under Pepper's tartan blanket in her basket. Then he sits by the basket, too frightened to take it back, watching Mr. Pomfrey kneel in the puddle scrubbing Duchess while Priya holds the hose; neither of them turns round.",
+            "deed": true
+          },
+          {
+            "id": "marsh_finds_gone",
+            "fact": "11:55: By her wristwatch it is five to twelve. Mrs. Marsh goes back into the marquee and finds only a muddy paw print where the rosette lay. A few minutes later, when the news reaches the dog-washing tent, Mr. Pomfrey hurries over for the prize-giving with muddy knees."
+          },
+          {
+            "id": "rosette_found",
+            "fact": "The rosette is found safe and uncrumpled under Pepper's blanket, and the prize-giving goes ahead a little late."
+          }
+        ],
+        "motive": "Ollie did not mean to steal anything. His old dog Pepper was withdrawn from her very last show because her legs are too stiff, and she has never won a prize. He wanted one photograph of her standing on the judges' table wearing the Best in Show rosette, just for a minute. When the loudspeaker crackled he panicked, ran off with it, hid it under Pepper's blanket, and was too frightened to put it back.",
+        "window": {
+          "from": "Saturday 11:30",
+          "to": "11:55"
+        }
+      },
+      "common_knowledge": [
+        "The Little Fenwick dog show is held every summer on the village green. This year it is on Saturday. The show opened at ten, Best in Show was judged at eleven, and the prize-giving is at twelve o'clock in the marquee.",
+        "The church clock beside the green strikes every quarter of an hour, and you can hear it all over the show.",
+        "Mrs. Hilda Marsh is this year's judge. She used to breed spaniels and has judged shows all over the county.",
+        "Mr. Gerald Pomfrey owns Duchess, a tall white standard poodle who won Best in Show last year.",
+        "Priya Mistry runs the dog-washing tent every year. She washes and dries nearly every dog at the show and knows them all.",
+        "Ollie Finch is nine. His dog Pepper is a scruffy, fourteen-year-old ginger terrier who has come to the show every year of Ollie's life.",
+        "The marquee has a wide front entrance facing the tea stall and a laced-up back flap facing the dog-washing tent."
+      ],
+      "locations": {
+        "marquee": {
+          "name": "The Marquee",
+          "facts": [
+            "The marquee is a big white tent that smells of trampled grass.",
+            "The judges' table stands at the far end, with rows of folding chairs in front of it for the prize-giving.",
+            "A loudspeaker is tied to the tent pole outside."
+          ],
+          "spots": [
+            {
+              "name": "the judges' table"
+            },
+            {
+              "name": "the back flap"
+            },
+            {
+              "name": "the folding chairs"
+            }
+          ]
+        },
+        "washing_tent": {
+          "name": "The Dog-Washing Tent",
+          "facts": [
+            "The dog-washing tent is a striped open-sided tent full of buckets, sponges and bottles of dog shampoo.",
+            "A long green hose is coiled by a tap, and the ground around it is a squelchy puddle of mud.",
+            "Owners leave their bags and dog baskets in a shady corner at the back."
+          ],
+          "spots": [
+            {
+              "name": "Pepper's basket"
+            },
+            {
+              "name": "the bin by the hose"
+            },
+            {
+              "name": "the drying table"
+            }
+          ]
+        },
+        "tea_stall": {
+          "name": "The Tea Stall",
+          "facts": [
+            "The tea stall is a trestle table under a bunting-hung awning, with a big silver tea urn and plates of cake.",
+            "A few wobbly chairs face the front entrance of the marquee.",
+            "A noticeboard beside the urn holds the show programme."
+          ],
+          "spots": [
+            {
+              "name": "the noticeboard"
+            },
+            {
+              "name": "the cake table"
+            }
+          ]
+        }
+      },
+      "characters": {
+        "marsh": {
+          "name": "Mrs. Hilda Marsh",
+          "location": "tea_stall",
+          "role": "witness",
+          "sex": "female",
+          "personality": "A brisk, tweedy judge who says exactly what she thinks. Fair to a fault and proud of doing things properly; flustered and cross when her show goes wrong, but soft-hearted underneath, especially about old dogs.",
+          "account": [
+            {
+              "at": "Saturday 11:00",
+              "until": "11:20",
+              "text": "Mrs. Marsh judges Best in Show in the ring beside the marquee and decides the winner."
+            },
+            {
+              "at": "11:30",
+              "clue": "marsh_laid_rosette"
+            },
+            {
+              "at": "11:30",
+              "until": "11:55",
+              "clue": "marsh_at_tea"
+            },
+            {
+              "at": "11:30",
+              "until": "11:55",
+              "clue": "marsh_no_gerald"
+            },
+            {
+              "at": "11:56",
+              "text": "Mrs. Marsh, shocked, asks the investigator to find the rosette before the prize-giving."
+            }
+          ],
+          "wants": {
+            "want": "To find the rosette and give the prizes out properly, on time.",
+            "fear": "That her show is spoiled, and that somebody is blamed who should not be."
+          },
+          "views": {
+            "gerald": "Gerald Pomfrey is a dreadful sore loser, though his poodle is a beauty.",
+            "priya": "Priya Mistry is a marvel: she could wash a bear and it would thank her.",
+            "ollie": "Ollie Finch is a dear boy who loves that old terrier more than anything."
+          },
+          "about": [
+            "She bred spaniels for thirty years and still keeps two.",
+            "She has judged dog shows all over the county.",
+            "She takes her tea with milk and no sugar and always buys a slice of lemon cake.",
+            "Entries and withdrawals go through the show secretary; Mrs. Marsh only sees the dogs that are brought into the ring."
+          ],
+          "appearance": [
+            "Mrs. Marsh is a tall, upright woman with grey hair in a neat bun.",
+            "She wears a tweed jacket with a JUDGE badge pinned to it and carries a clipboard."
+          ]
+        },
+        "gerald": {
+          "name": "Mr. Gerald Pomfrey",
+          "location": "marquee",
+          "role": "suspect",
+          "sex": "male",
+          "personality": "Pompous, fussy and very proud of Duchess. He talks in a loud, important voice and boasts about her trophies; when cornered he goes red and blusters; once caught out he is sheepish and rather funny about it.",
+          "account": [
+            {
+              "at": "Saturday 11:00",
+              "until": "11:20",
+              "text": "Mr. Pomfrey shows Duchess in the Best in Show ring and grumbles that the judge barely looked at her."
+            },
+            {
+              "at": "11:20",
+              "until": "11:58",
+              "clue": "gerald_admits_washing"
+            },
+            {
+              "at": "11:58",
+              "text": "Mr. Pomfrey hurries to the marquee for the prize-giving and hears that the rosette is gone."
+            }
+          ],
+          "wants": {
+            "want": "For Duchess to win again, and for everyone to go on thinking she is a perfect, spotless champion.",
+            "fear": "Being laughed at because his champion poodle rolled in a cowpat, and being blamed for taking the rosette."
+          },
+          "views": {
+            "marsh": "Mrs. Marsh is a perfectly fair judge, except when she is judging Duchess.",
+            "priya": "Priya Mistry is a sensible woman who knows a good dog when she sees one.",
+            "ollie": "Young Ollie is a polite boy, though that old terrier of his is a scruff."
+          },
+          "about": [
+            "Duchess has won eleven rosettes and one silver cup.",
+            "He brushes Duchess for an hour every morning.",
+            "He keeps Duchess's rosettes in a glass case in his front room."
+          ],
+          "appearance": [
+            "Mr. Pomfrey is a stout man with a bristly grey moustache and a bow tie.",
+            "His smart cream trousers are wet and muddy at the knees."
+          ]
+        },
+        "priya": {
+          "name": "Priya Mistry",
+          "location": "washing_tent",
+          "role": "witness",
+          "sex": "female",
+          "personality": "Cheerful, practical and chatty, with sleeves rolled up and shampoo bubbles on her arms. She knows every dog at the show by its paws and its bark, laughs a lot, and is straight with children. She keeps a promise once she has made it.",
+          "account": [
+            {
+              "at": "Saturday 09:30",
+              "text": "Priya sets up the dog-washing tent: buckets, shampoo, towels and the hose."
+            },
+            {
+              "at": "10:15",
+              "clue": "priya_pepper_paw"
+            },
+            {
+              "at": "11:25",
+              "until": "11:58",
+              "clue": "priya_at_hose"
+            },
+            {
+              "at": "11:25",
+              "until": "11:58",
+              "clue": "priya_gerald_washing"
+            },
+            {
+              "at": "11:58",
+              "text": "Priya hears that the rosette is missing and goes on drying dogs."
+            }
+          ],
+          "wants": {
+            "want": "To get every dog clean and fluffy in time for the prize-giving.",
+            "fear": "That a friend gets into trouble she could have helped them out of."
+          },
+          "views": {
+            "marsh": "Mrs. Marsh is strict, but she has a soft spot for every old dog in the county.",
+            "gerald": "Gerald fusses over Duchess like she is made of glass.",
+            "ollie": "Ollie is the kindest boy in the village, and Pepper is his whole world."
+          },
+          "about": [
+            "She has run the dog-washing tent at the show for eight years.",
+            "She has three dogs of her own: two greyhounds and a pug.",
+            "She says you can tell any dog by its paws if you have washed enough of them."
+          ],
+          "appearance": [
+            "Priya is a young woman in green wellies and a big waterproof apron.",
+            "Her sleeves are rolled up and her arms are speckled with shampoo bubbles."
+          ]
+        },
+        "ollie": {
+          "name": "Ollie Finch",
+          "location": "washing_tent",
+          "role": "culprit",
+          "sex": "male",
+          "personality": "A gentle, quiet nine-year-old who would rather talk about Pepper than anything else. Normally sunny and chatty about dogs; when frightened he mumbles, hugs Pepper and won't meet anyone's eye; once found out he cries a bit and is very sorry.",
+          "account": [
+            {
+              "at": "Saturday 10:00",
+              "text": "Ollie arrives with Pepper and puts her basket in the shady corner of the dog-washing tent."
+            },
+            {
+              "at": "10:30",
+              "text": "Ollie chats to everyone about Pepper being fourteen and coming to the show every year of his life, but when anyone mentions the judging he goes quiet and changes the subject."
+            },
+            {
+              "at": "11:00",
+              "until": "11:20",
+              "text": "Ollie watches the Best in Show judging from the ropes, holding Pepper's lead."
+            },
+            {
+              "at": "11:32",
+              "clue": "ollie_admits_marquee"
+            },
+            {
+              "at": "11:35",
+              "until": "11:55",
+              "clue": "ollie_confession"
+            }
+          ],
+          "wants": {
+            "want": "For Pepper to feel like a champion just once, at her last show.",
+            "fear": "Being called a thief in front of the whole village, and getting Pepper into trouble."
+          },
+          "views": {
+            "marsh": "Mrs. Marsh is scary but she always gives Pepper a pat.",
+            "gerald": "Mr. Pomfrey's Duchess is beautiful, but she has never been for a swim in a pond like Pepper.",
+            "priya": "Priya is brilliant: Pepper actually likes having baths with her."
+          },
+          "about": [
+            "Pepper has slept on the end of his bed every night of his life.",
+            "He keeps a scrapbook of every dog show Pepper has been to.",
+            "He wants to be a vet when he grows up."
+          ],
+          "appearance": [
+            "Ollie is a small boy with sticking-out ears and a gap in his front teeth.",
+            "He wears a red jumper with the sleeves pushed up, and an old instant camera hangs round his neck on a strap."
+          ]
+        }
+      },
+      "clues": {
+        "op_rosette_gone": {
+          "kind": "evidence",
+          "fact": "The big blue Best in Show rosette has vanished from the judges' table in the marquee. Mrs. Marsh, the judge, laid it there at half past eleven and found it gone at five to twelve. The prize-giving is due at twelve o'clock.",
+          "source": {
+            "location": "marquee"
+          },
+          "reached": {
+            "by": "opening"
+          },
+          "event": "marsh_finds_gone",
+          "colour": true
+        },
+        "op_gerald_suspected": {
+          "kind": "evidence",
+          "fact": "Mr. Pomfrey, whose poodle Duchess won Best in Show last year, was heard grumbling during the judging that the rosette belonged to Duchess by rights. He turned up at the marquee for the prize-giving with wet, muddy trouser knees, and people are whispering about him.",
+          "source": {
+            "location": "marquee"
+          },
+          "reached": {
+            "by": "opening"
+          },
+          "event": "gerald_washes_duchess"
+        },
+        "ev_paw_print": {
+          "kind": "evidence",
+          "fact": "On the white cloth of the judges' table, right beside the empty place in the middle, there is one small muddy paw print, no bigger than a jam-jar lid. The print shows only three toe pads, with a gap where the middle one should be.",
+          "source": {
+            "location": "marquee",
+            "spot": "the judges' table"
+          },
+          "event": "ollie_lifts_pepper"
+        },
+        "ev_back_flap": {
+          "kind": "evidence",
+          "fact": "The laces of the marquee's back flap, on the side facing the dog-washing tent, have been untied, and the flap hangs loose. The grass just outside it is trampled flat.",
+          "source": {
+            "location": "marquee",
+            "spot": "the back flap"
+          },
+          "event": "ollie_hides_rosette"
+        },
+        "ev_rosette_in_basket": {
+          "kind": "evidence",
+          "fact": "Under the tartan blanket in Pepper's basket lies the big blue Best in Show rosette, safe and uncrumpled, with its pin still open.",
+          "source": {
+            "location": "washing_tent",
+            "spot": "Pepper's basket"
+          },
+          "event": "ollie_hides_rosette"
+        },
+        "ev_poodle_towel": {
+          "kind": "evidence",
+          "fact": "Stuffed in the bin by the hose is a sopping towel covered in curly white dog hair and smeared with brown muck that smells strongly of cowpat.",
+          "source": {
+            "location": "washing_tent",
+            "spot": "the bin by the hose"
+          },
+          "event": "gerald_washes_duchess"
+        },
+        "ev_programme": {
+          "kind": "evidence",
+          "fact": "On the show programme pinned to the noticeboard, the Best in Show entry 'Pepper, terrier, 14 years, owner Ollie Finch' has a line through it, with 'WITHDRAWN, vet's advice' written beside it in pen.",
+          "source": {
+            "location": "tea_stall",
+            "spot": "the noticeboard"
+          },
+          "event": "pepper_withdrawn"
+        },
+        "marsh_laid_rosette": {
+          "kind": "statement",
+          "fact": "Mrs. Marsh says that at half past eleven, as the church clock struck, she spread a fresh white cloth straight from its packet on the judges' table in the empty marquee, laid the Best in Show rosette in the middle of it, and went to the tea stall. At five to twelve by her wristwatch, she went back, and the rosette was gone: where it had lain there was only a small muddy paw print on the white cloth.",
+          "source": {
+            "character": "marsh"
+          },
+          "truth": true,
+          "reached": {
+            "by": "first_meeting"
+          },
+          "event": "marsh_lays_rosette"
+        },
+        "marsh_at_tea": {
+          "kind": "statement",
+          "fact": "Mrs. Marsh says she sat at the tea stall with a cup of tea from half past eleven until five to twelve, looking straight at the front entrance of the marquee, and nobody went in or out of it. She could not see the back of the marquee from there.",
+          "source": {
+            "character": "marsh"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked"
+          },
+          "event": "marsh_lays_rosette"
+        },
+        "marsh_no_gerald": {
+          "kind": "statement",
+          "fact": "Mrs. Marsh says Mr. Pomfrey did not come to the tea stall at all between half past eleven and five to twelve. She sat there the whole time, right beside the tea urn, and would certainly have seen him.",
+          "source": {
+            "character": "marsh"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "gerald_tea_lie"
+                ]
+              }
+            }
+          },
+          "event": "marsh_lays_rosette",
+          "contradicts": [
+            "gerald_tea_lie"
+          ]
+        },
+        "gerald_tea_lie": {
+          "kind": "statement",
+          "fact": "Mr. Pomfrey says that straight after the judging, at about twenty past eleven, he went to the tea stall and stayed there with a cup of tea and a scone until the prize-giving, and that he never went near the marquee. His muddy knees, he says, are only from the soggy green.",
+          "source": {
+            "character": "gerald"
+          },
+          "truth": false,
+          "why": "He was secretly washing cowpat off Duchess in the dog-washing tent, and he cannot bear anyone to know his champion poodle rolled in muck. The muddy knees came from kneeling in the puddle at the hose, so he blames the soggy green.",
+          "reached": {
+            "by": "asked"
+          }
+        },
+        "react_gerald_knees": {
+          "kind": "tell",
+          "fact": "Mr. Pomfrey keeps brushing at his wet, muddy trouser knees, and he smells faintly of dog shampoo.",
+          "source": {
+            "character": "gerald"
+          },
+          "reached": {
+            "by": "seen",
+            "with": "gerald_tea_lie"
+          },
+          "event": "gerald_washes_duchess",
+          "colour": true
+        },
+        "gerald_admits_washing": {
+          "kind": "statement",
+          "fact": "Mr. Pomfrey admits he was never at the tea stall. Straight after the judging, at about twenty past eleven, Duchess broke free and rolled in a cowpat at the edge of the green, and from about twenty-five past eleven until nearly twelve he was kneeling at the hose in the dog-washing tent scrubbing her clean, with Priya holding the hose. He faced the tap the whole time and did not see who came and went behind him.",
+          "source": {
+            "character": "gerald"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "marsh_no_gerald",
+                  "ev_poodle_towel",
+                  "priya_gerald_washing"
+                ]
+              }
+            }
+          },
+          "takes_back": [
+            "gerald_tea_lie"
+          ],
+          "event": "gerald_washes_duchess"
+        },
+        "priya_at_hose": {
+          "kind": "statement",
+          "fact": "Priya says that from about twenty-five past eleven until nearly twelve she held the hose for one dog that needed a very long scrub, with her back to the shady corner where the bags and baskets are, and with the hose roaring she could not see or hear who came and went behind her. She will not say whose dog it was: she promised its owner she would not tell.",
+          "source": {
+            "character": "priya"
+          },
+          "truth": true,
+          "reached": {
+            "by": "asked"
+          },
+          "event": "gerald_washes_duchess"
+        },
+        "priya_gerald_washing": {
+          "kind": "statement",
+          "fact": "Priya sighs that there is no hiding it now: the dog was Duchess. From about twenty-five past eleven until nearly twelve she held the hose while Mr. Pomfrey knelt in the puddle scrubbing cowpat off her, and he never left the tent. He begged her not to tell anyone, because he could not bear people laughing at his champion.",
+          "source": {
+            "character": "priya"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "after": "priya_at_hose",
+              "use": {
+                "any": [
+                  "ev_poodle_towel",
+                  "gerald_admits_washing"
+                ]
+              }
+            }
+          },
+          "event": "gerald_washes_duchess",
+          "contradicts": [
+            "gerald_tea_lie"
+          ]
+        },
+        "priya_pepper_paw": {
+          "kind": "statement",
+          "fact": "Priya says the paw print on the judges' table is far too small for Duchess, whose paws are as big as your hand. A small print with three toe pads is Pepper's: Pepper lost the middle pad of her front left paw on a barbed-wire fence years ago, and Priya, who washed her at a quarter past ten this morning as she does every year, knows there is no other dog at the show with a paw like it.",
+          "source": {
+            "character": "priya"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "ev_paw_print"
+                ]
+              }
+            }
+          },
+          "event": "priya_washes_pepper",
+          "decisive": true
+        },
+        "ollie_alibi": {
+          "kind": "statement",
+          "fact": "Ollie says he sat beside Pepper's basket in the dog-washing tent from the end of the judging until the prize-giving, and that he and Pepper never went near the marquee.",
+          "source": {
+            "character": "ollie"
+          },
+          "truth": false,
+          "why": "He took Pepper into the marquee and ran off with the rosette, and he is terrified of being called a thief.",
+          "reached": {
+            "by": "asked"
+          }
+        },
+        "react_ollie_hug": {
+          "kind": "tell",
+          "fact": "Ollie hugs Pepper tight, stares at the ground, and his voice goes very small.",
+          "source": {
+            "character": "ollie"
+          },
+          "reached": {
+            "by": "seen",
+            "with": "ollie_alibi"
+          },
+          "colour": true
+        },
+        "ollie_admits_marquee": {
+          "kind": "statement",
+          "fact": "Ollie admits that at about half past eleven, when the marquee was empty, he took Pepper in through the back flap and lifted her up onto the judges' table, so that just once she could stand where the champions stand.",
+          "source": {
+            "character": "ollie"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "use": {
+                "any": [
+                  "pepper_print",
+                  "ev_rosette_in_basket"
+                ]
+              }
+            }
+          },
+          "takes_back": [
+            "ollie_alibi"
+          ],
+          "event": "ollie_lifts_pepper"
+        },
+        "ollie_confession": {
+          "kind": "statement",
+          "fact": "Ollie says the vet has withdrawn Pepper from her last show, and in fourteen years she has never won a prize, so he wanted just one photo of her as a champion. He pinned the rosette on Pepper's collar and took a photo of her with his gran's instant camera, and he shows the photo. He meant to put it straight back, but the loudspeaker crackled and he panicked, carried Pepper out through the back flap with the rosette still on, and pushed it under her blanket in her basket in the dog-washing tent. He sat by the basket from about twenty to twelve until the prize-giving, too scared to take it back. All that time Mr. Pomfrey was kneeling in the puddle at the hose scrubbing Duchess, with Priya holding the hose, and neither of them once turned round.",
+          "source": {
+            "character": "ollie"
+          },
+          "truth": true,
+          "reached": {
+            "by": "gated",
+            "gate": {
+              "after": "ollie_admits_marquee"
+            }
+          },
+          "event": "ollie_photographs",
+          "decisive": true,
+          "contradicts": [
+            "gerald_tea_lie"
+          ]
+        }
+      },
+      "conclusions": {
+        "gerald_cleared": {
+          "text": "Mr. Pomfrey could not have taken the rosette: Priya held the hose for him in the dog-washing tent from twenty-five past eleven until nearly twelve, and he never left.",
+          "rule": {
+            "all": [
+              "priya_gerald_washing"
+            ]
+          },
+          "clears": "gerald"
+        },
+        "gerald_knees_explained": {
+          "text": "Mr. Pomfrey's muddy knees came from kneeling in the puddle at the hose, scrubbing cowpat off Duchess, not from stealing the rosette.",
+          "rule": {
+            "all": [
+              "op_gerald_suspected",
+              {
+                "any": [
+                  "priya_gerald_washing",
+                  "gerald_admits_washing",
+                  "ollie_confession"
+                ]
+              }
+            ]
+          },
+          "resolves": "red herring: Mr. Pomfrey's grumbling and muddy knees"
+        },
+        "came_in_back": {
+          "text": "Whoever took the rosette came and went by the back flap, on the side facing the dog-washing tent, because nobody used the front entrance.",
+          "rule": {
+            "all": [
+              "ev_back_flap",
+              "marsh_at_tea"
+            ]
+          }
+        },
+        "pepper_print": {
+          "text": "The muddy paw print beside the rosette's place on the judges' table is Pepper's: it is small and has only three toe pads, like her front left paw.",
+          "rule": {
+            "all": [
+              "ev_paw_print",
+              "priya_pepper_paw"
+            ]
+          },
+          "decisive": true
+        },
+        "culprit_ollie": {
+          "text": "Ollie took the rosette: his dog Pepper stood on the judges' table right where it lay, and it was hidden under her blanket.",
+          "rule": {
+            "any": [
+              {
+                "all": [
+                  "pepper_print",
+                  "marsh_laid_rosette"
+                ]
+              },
+              {
+                "all": [
+                  "pepper_print",
+                  "ev_rosette_in_basket"
+                ]
+              },
+              {
+                "all": [
+                  "ollie_confession"
+                ]
+              }
+            ]
+          },
+          "culprit": "ollie"
+        },
+        "why_ollie": {
+          "text": "Ollie wanted his old dog Pepper, withdrawn from her last show, to be a champion just once: he stood her on the judges' table with the rosette for a photo, then panicked and hid it.",
+          "rule": {
+            "any": [
+              "ollie_confession",
+              {
+                "all": [
+                  "ev_programme",
+                  "ollie_admits_marquee"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "visual_direction": {
+        "art_style": "Warm storybook illustration with soft ink lines and watercolour washes",
+        "color_palette": "Fresh summer greens, white canvas, bunting reds and yellows, with one bright rosette blue",
+        "mood": "Cosy and gently curious, a village summer morning with a small worry in it",
+        "lighting": "Bright late-morning sunshine with soft shade under the tents",
+        "texture": "Visible paper grain and loose watercolour edges",
+        "portrait_background": "A soft wash of pale green and cream with faint bunting shapes"
+      },
+      "cover": {
+        "facts": [
+          "Mrs. Marsh, the judge, stands in the marquee beside the judges' table, holding her clipboard and looking dismayed at the empty white cloth, while dogs and their owners gather on the village green outside."
+        ],
+        "locations": [
+          "marquee"
+        ],
+        "characters": [
+          "marsh"
+        ]
+      }
+    },
+    "metadata": {
+      "title": "The Best in Show Rosette"
+    },
+    "narrative": {
+      "premise": "It is Saturday morning at the Little Fenwick village dog show on the village green, with the big marquee, the dog-washing tent and the tea stall. The big blue Best in Show rosette has vanished from the judges' table in the marquee, and the prize-giving is due at twelve o'clock. Mrs. Marsh, the judge, laid the rosette on the judges' table at half past eleven and found it gone at five to twelve. Mrs. Marsh has asked the investigator, who everyone says is good at puzzles, to find the rosette before the prize-giving. Mr. Pomfrey, whose poodle Duchess won Best in Show last year, was heard grumbling during the judging that the rosette belonged to Duchess by rights. He turned up at the marquee for the prize-giving with wet, muddy trouser knees, and people are whispering about him.",
+      "starting_knowledge": {
+        "mystery_summary": "It is Saturday morning at the Little Fenwick village dog show on the village green, with the big marquee, the dog-washing tent and the tea stall."
+      }
+    },
+    "world": {
+      "starting_location_id": "marquee",
+      "locations": [
+        {
+          "id": "marquee",
+          "name": "The Marquee",
+          "description": "The marquee is a big white tent that smells of trampled grass. The judges' table stands at the far end, with rows of folding chairs in front of it for the prize-giving. A loudspeaker is tied to the tent pole outside.",
+          "clues": [
+            {
+              "id": "op_rosette_gone",
+              "text": "The big blue Best in Show rosette has vanished from the judges' table in the marquee. Mrs. Marsh, the judge, laid it there at half past eleven and found it gone at five to twelve. The prize-giving is due at twelve o'clock."
+            },
+            {
+              "id": "op_gerald_suspected",
+              "text": "Mr. Pomfrey, whose poodle Duchess won Best in Show last year, was heard grumbling during the judging that the rosette belonged to Duchess by rights. He turned up at the marquee for the prize-giving with wet, muddy trouser knees, and people are whispering about him."
+            }
+          ],
+          "sub_locations": [
+            {
+              "id": "the-judges-table",
+              "name": "the judges' table",
+              "hint": "the judges' table",
+              "clues": [
+                {
+                  "id": "ev_paw_print",
+                  "text": "On the white cloth of the judges' table, right beside the empty place in the middle, there is one small muddy paw print, no bigger than a jam-jar lid. The print shows only three toe pads, with a gap where the middle one should be."
+                }
+              ]
+            },
+            {
+              "id": "the-back-flap",
+              "name": "the back flap",
+              "hint": "the back flap",
+              "clues": [
+                {
+                  "id": "ev_back_flap",
+                  "text": "The laces of the marquee's back flap, on the side facing the dog-washing tent, have been untied, and the flap hangs loose. The grass just outside it is trampled flat."
+                }
+              ]
+            },
+            {
+              "id": "the-folding-chairs",
+              "name": "the folding chairs",
+              "hint": "the folding chairs",
+              "clues": []
+            }
+          ]
+        },
+        {
+          "id": "washing_tent",
+          "name": "The Dog-Washing Tent",
+          "description": "The dog-washing tent is a striped open-sided tent full of buckets, sponges and bottles of dog shampoo. A long green hose is coiled by a tap, and the ground around it is a squelchy puddle of mud. Owners leave their bags and dog baskets in a shady corner at the back.",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "pepper-s-basket",
+              "name": "Pepper's basket",
+              "hint": "Pepper's basket",
+              "clues": [
+                {
+                  "id": "ev_rosette_in_basket",
+                  "text": "Under the tartan blanket in Pepper's basket lies the big blue Best in Show rosette, safe and uncrumpled, with its pin still open."
+                }
+              ]
+            },
+            {
+              "id": "the-bin-by-the-hose",
+              "name": "the bin by the hose",
+              "hint": "the bin by the hose",
+              "clues": [
+                {
+                  "id": "ev_poodle_towel",
+                  "text": "Stuffed in the bin by the hose is a sopping towel covered in curly white dog hair and smeared with brown muck that smells strongly of cowpat."
+                }
+              ]
+            },
+            {
+              "id": "the-drying-table",
+              "name": "the drying table",
+              "hint": "the drying table",
+              "clues": []
+            }
+          ]
+        },
+        {
+          "id": "tea_stall",
+          "name": "The Tea Stall",
+          "description": "The tea stall is a trestle table under a bunting-hung awning, with a big silver tea urn and plates of cake. A few wobbly chairs face the front entrance of the marquee. A noticeboard beside the urn holds the show programme.",
+          "clues": [],
+          "sub_locations": [
+            {
+              "id": "the-noticeboard",
+              "name": "the noticeboard",
+              "hint": "the noticeboard",
+              "clues": [
+                {
+                  "id": "ev_programme",
+                  "text": "On the show programme pinned to the noticeboard, the Best in Show entry 'Pepper, terrier, 14 years, owner Ollie Finch' has a line through it, with 'WITHDRAWN, vet's advice' written beside it in pen."
+                }
+              ]
+            },
+            {
+              "id": "the-cake-table",
+              "name": "the cake table",
+              "hint": "the cake table",
+              "clues": []
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "marsh",
+          "first_name": "Mrs. Hilda Marsh",
+          "location_id": "tea_stall",
+          "sex": "female",
+          "appearance": "Mrs. Marsh is a tall, upright woman with grey hair in a neat bun. She wears a tweed jacket with a JUDGE badge pinned to it and carries a clipboard.",
+          "personality": "A brisk, tweedy judge who says exactly what she thinks. Fair to a fault and proud of doing things properly; flustered and cross when her show goes wrong, but soft-hearted underneath, especially about old dogs.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "marsh_laid_rosette",
+              "text": "Mrs. Marsh says that at half past eleven, as the church clock struck, she spread a fresh white cloth straight from its packet on the judges' table in the empty marquee, laid the Best in Show rosette in the middle of it, and went to the tea stall. At five to twelve by her wristwatch, she went back, and the rosette was gone: where it had lain there was only a small muddy paw print on the white cloth."
+            },
+            {
+              "id": "marsh_at_tea",
+              "text": "Mrs. Marsh says she sat at the tea stall with a cup of tea from half past eleven until five to twelve, looking straight at the front entrance of the marquee, and nobody went in or out of it. She could not see the back of the marquee from there."
+            },
+            {
+              "id": "marsh_no_gerald",
+              "text": "Mrs. Marsh says Mr. Pomfrey did not come to the tea stall at all between half past eleven and five to twelve. She sat there the whole time, right beside the tea urn, and would certainly have seen him."
+            }
+          ]
+        },
+        {
+          "id": "gerald",
+          "first_name": "Mr. Gerald Pomfrey",
+          "location_id": "marquee",
+          "sex": "male",
+          "appearance": "Mr. Pomfrey is a stout man with a bristly grey moustache and a bow tie. His smart cream trousers are wet and muddy at the knees.",
+          "personality": "Pompous, fussy and very proud of Duchess. He talks in a loud, important voice and boasts about her trophies; when cornered he goes red and blusters; once caught out he is sheepish and rather funny about it.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "gerald_tea_lie",
+              "text": "Mr. Pomfrey says that straight after the judging, at about twenty past eleven, he went to the tea stall and stayed there with a cup of tea and a scone until the prize-giving, and that he never went near the marquee. His muddy knees, he says, are only from the soggy green."
+            },
+            {
+              "id": "react_gerald_knees",
+              "text": "Mr. Pomfrey keeps brushing at his wet, muddy trouser knees, and he smells faintly of dog shampoo."
+            },
+            {
+              "id": "gerald_admits_washing",
+              "text": "Mr. Pomfrey admits he was never at the tea stall. Straight after the judging, at about twenty past eleven, Duchess broke free and rolled in a cowpat at the edge of the green, and from about twenty-five past eleven until nearly twelve he was kneeling at the hose in the dog-washing tent scrubbing her clean, with Priya holding the hose. He faced the tap the whole time and did not see who came and went behind him."
+            }
+          ]
+        },
+        {
+          "id": "priya",
+          "first_name": "Priya Mistry",
+          "location_id": "washing_tent",
+          "sex": "female",
+          "appearance": "Priya is a young woman in green wellies and a big waterproof apron. Her sleeves are rolled up and her arms are speckled with shampoo bubbles.",
+          "personality": "Cheerful, practical and chatty, with sleeves rolled up and shampoo bubbles on her arms. She knows every dog at the show by its paws and its bark, laughs a lot, and is straight with children. She keeps a promise once she has made it.",
+          "is_culprit": false,
+          "clues": [
+            {
+              "id": "priya_at_hose",
+              "text": "Priya says that from about twenty-five past eleven until nearly twelve she held the hose for one dog that needed a very long scrub, with her back to the shady corner where the bags and baskets are, and with the hose roaring she could not see or hear who came and went behind her. She will not say whose dog it was: she promised its owner she would not tell."
+            },
+            {
+              "id": "priya_gerald_washing",
+              "text": "Priya sighs that there is no hiding it now: the dog was Duchess. From about twenty-five past eleven until nearly twelve she held the hose while Mr. Pomfrey knelt in the puddle scrubbing cowpat off her, and he never left the tent. He begged her not to tell anyone, because he could not bear people laughing at his champion."
+            },
+            {
+              "id": "priya_pepper_paw",
+              "text": "Priya says the paw print on the judges' table is far too small for Duchess, whose paws are as big as your hand. A small print with three toe pads is Pepper's: Pepper lost the middle pad of her front left paw on a barbed-wire fence years ago, and Priya, who washed her at a quarter past ten this morning as she does every year, knows there is no other dog at the show with a paw like it."
+            }
+          ]
+        },
+        {
+          "id": "ollie",
+          "first_name": "Ollie Finch",
+          "location_id": "washing_tent",
+          "sex": "male",
+          "appearance": "Ollie is a small boy with sticking-out ears and a gap in his front teeth. He wears a red jumper with the sleeves pushed up, and an old instant camera hangs round his neck on a strap.",
+          "personality": "A gentle, quiet nine-year-old who would rather talk about Pepper than anything else. Normally sunny and chatty about dogs; when frightened he mumbles, hugs Pepper and won't meet anyone's eye; once found out he cries a bit and is very sorry.",
+          "is_culprit": true,
+          "clues": [
+            {
+              "id": "ollie_alibi",
+              "text": "Ollie says he sat beside Pepper's basket in the dog-washing tent from the end of the judging until the prize-giving, and that he and Pepper never went near the marquee."
+            },
+            {
+              "id": "react_ollie_hug",
+              "text": "Ollie hugs Pepper tight, stares at the ground, and his voice goes very small."
+            },
+            {
+              "id": "ollie_admits_marquee",
+              "text": "Ollie admits that at about half past eleven, when the marquee was empty, he took Pepper in through the back flap and lifted her up onto the judges' table, so that just once she could stand where the champions stand."
+            },
+            {
+              "id": "ollie_confession",
+              "text": "Ollie says the vet has withdrawn Pepper from her last show, and in fourteen years she has never won a prize, so he wanted just one photo of her as a champion. He pinned the rosette on Pepper's collar and took a photo of her with his gran's instant camera, and he shows the photo. He meant to put it straight back, but the loudspeaker crackled and he panicked, carried Pepper out through the back flap with the rosette still on, and pushed it under her blanket in her basket in the dog-washing tent. He sat by the basket from about twenty to twelve until the prize-giving, too scared to take it back. All that time Mr. Pomfrey was kneeling in the puddle at the hose scrubbing Duchess, with Priya holding the hose, and neither of them once turned round."
+            }
+          ]
+        }
+      ]
+    },
+    "ground_truth": {
+      "what_happened": "Saturday 10:00: the Little Fenwick dog show opens on the village green. Ollie sets Pepper's basket, with her tartan blanket in it, in the shady corner of the dog-washing tent, where owners leave their bags and baskets.\n10:15: Priya Mistry washes Pepper in the dog-washing tent, as she does every year. Pepper, Ollie's fourteen-year-old ginger terrier, lost the middle toe pad of her front left paw on a barbed-wire fence years ago, so that paw leaves a print with three toe pads instead of four. No other dog at the show has a paw like it.\nPepper has been entered for Best in Show every year and never won anything. This year the vet said her old legs are too stiff to trot round the ring, so she is crossed off the list as withdrawn on the show programme pinned up at the tea stall. Ollie knows it is her last show.\n11:00 to 11:20: Mrs. Marsh judges Best in Show in the ring beside the marquee. Mr. Pomfrey grumbles loudly that she barely looked at Duchess and that the rosette belongs to Duchess by rights.\n11:20: Straight after the judging, Duchess, Mr. Pomfrey's white standard poodle, breaks free and rolls in a cowpat at the edge of the green.\n11:25 until nearly twelve (about 11:58): Mr. Pomfrey kneels at the hose in the dog-washing tent scrubbing Duchess while Priya holds the hose. Both face the tap, with their backs to the shady corner where the baskets are, and the hose is noisy. The ground round the hose turns to a muddy puddle, and Mr. Pomfrey's trouser knees get soaked and muddy. He throws the filthy towel in the bin by the hose. He never leaves the tent. He is ashamed that his champion stinks of cowpat, and he begs Priya not to tell a soul whose dog it was; she promises.\n11:28: Pepper climbs out of her basket, potters through the muddy puddle by the hose, and goes back to Ollie, her front paws caked in wet mud.\n11:30: As the church clock strikes half past, Mrs. Marsh spreads a fresh white cloth, straight from its packet, on the judges' table in the empty marquee, lays the big blue Best in Show rosette in the middle of it, and goes to sit at the tea stall. From the tea stall she can see the front entrance of the marquee but not its back.\n11:32: Ollie walks Pepper the twenty steps from the dog-washing tent to the back of the marquee, unties the back flap, and lifts Pepper up onto the judges' table, so that for once she can stand where the champions stand. Her muddy front left paw leaves a small three-toed print on the clean white cloth, right beside the rosette.\n11:35: Ollie pins the blue rosette to Pepper's collar and takes a photograph of her with his gran's instant camera. He means to put the rosette straight back.\n11:38: The loudspeaker on the marquee pole crackles: 'Prize-giving at twelve o'clock!' Ollie jumps, sure he is about to be caught.\n11:40: Ollie scoops Pepper off the table and hurries out through the back flap with the rosette still pinned to her collar, leaving the flap hanging loose. In the dog-washing tent, behind Priya's and Mr. Pomfrey's backs, he unpins the rosette and pushes it under Pepper's tartan blanket in her basket. Then he sits by the basket, too frightened to take it back, watching Mr. Pomfrey kneel in the puddle scrubbing Duchess while Priya holds the hose; neither of them turns round.\n11:55: By her wristwatch it is five to twelve. Mrs. Marsh goes back into the marquee and finds only a muddy paw print where the rosette lay. A few minutes later, when the news reaches the dog-washing tent, Mr. Pomfrey hurries over for the prize-giving with muddy knees.\nThe rosette is found safe and uncrumpled under Pepper's blanket, and the prize-giving goes ahead a little late.",
+      "why_it_happened": "Ollie did not mean to steal anything. His old dog Pepper was withdrawn from her very last show because her legs are too stiff, and she has never won a prize. He wanted one photograph of her standing on the judges' table wearing the Best in Show rosette, just for a minute. When the loudspeaker crackled he panicked, ran off with it, hid it under Pepper's blanket, and was too frightened to put it back.",
+      "timeline": [
+        "Saturday 10:00: the Little Fenwick dog show opens on the village green. Ollie sets Pepper's basket, with her tartan blanket in it, in the shady corner of the dog-washing tent, where owners leave their bags and baskets.",
+        "10:15: Priya Mistry washes Pepper in the dog-washing tent, as she does every year. Pepper, Ollie's fourteen-year-old ginger terrier, lost the middle toe pad of her front left paw on a barbed-wire fence years ago, so that paw leaves a print with three toe pads instead of four. No other dog at the show has a paw like it.",
+        "Pepper has been entered for Best in Show every year and never won anything. This year the vet said her old legs are too stiff to trot round the ring, so she is crossed off the list as withdrawn on the show programme pinned up at the tea stall. Ollie knows it is her last show.",
+        "11:00 to 11:20: Mrs. Marsh judges Best in Show in the ring beside the marquee. Mr. Pomfrey grumbles loudly that she barely looked at Duchess and that the rosette belongs to Duchess by rights.",
+        "11:20: Straight after the judging, Duchess, Mr. Pomfrey's white standard poodle, breaks free and rolls in a cowpat at the edge of the green.",
+        "11:25 until nearly twelve (about 11:58): Mr. Pomfrey kneels at the hose in the dog-washing tent scrubbing Duchess while Priya holds the hose. Both face the tap, with their backs to the shady corner where the baskets are, and the hose is noisy. The ground round the hose turns to a muddy puddle, and Mr. Pomfrey's trouser knees get soaked and muddy. He throws the filthy towel in the bin by the hose. He never leaves the tent. He is ashamed that his champion stinks of cowpat, and he begs Priya not to tell a soul whose dog it was; she promises.",
+        "11:28: Pepper climbs out of her basket, potters through the muddy puddle by the hose, and goes back to Ollie, her front paws caked in wet mud.",
+        "11:30: As the church clock strikes half past, Mrs. Marsh spreads a fresh white cloth, straight from its packet, on the judges' table in the empty marquee, lays the big blue Best in Show rosette in the middle of it, and goes to sit at the tea stall. From the tea stall she can see the front entrance of the marquee but not its back.",
+        "11:32: Ollie walks Pepper the twenty steps from the dog-washing tent to the back of the marquee, unties the back flap, and lifts Pepper up onto the judges' table, so that for once she can stand where the champions stand. Her muddy front left paw leaves a small three-toed print on the clean white cloth, right beside the rosette.",
+        "11:35: Ollie pins the blue rosette to Pepper's collar and takes a photograph of her with his gran's instant camera. He means to put the rosette straight back.",
+        "11:38: The loudspeaker on the marquee pole crackles: 'Prize-giving at twelve o'clock!' Ollie jumps, sure he is about to be caught.",
+        "11:40: Ollie scoops Pepper off the table and hurries out through the back flap with the rosette still pinned to her collar, leaving the flap hanging loose. In the dog-washing tent, behind Priya's and Mr. Pomfrey's backs, he unpins the rosette and pushes it under Pepper's tartan blanket in her basket. Then he sits by the basket, too frightened to take it back, watching Mr. Pomfrey kneel in the puddle scrubbing Duchess while Priya holds the hose; neither of them turns round.",
+        "11:55: By her wristwatch it is five to twelve. Mrs. Marsh goes back into the marquee and finds only a muddy paw print where the rosette lay. A few minutes later, when the news reaches the dog-washing tent, Mr. Pomfrey hurries over for the prize-giving with muddy knees.",
+        "The rosette is found safe and uncrumpled under Pepper's blanket, and the prize-giving goes ahead a little late."
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "6ac3d84a-d74e-41fa-b8e4-673799fe861c",
+      "sequence": 1,
+      "event_type": "start",
+      "actor": "system",
+      "payload": {
+        "case_format": "clue-graph/5",
+        "revealed_clue_ids": [
+          "op_rosette_gone",
+          "op_gerald_suspected"
+        ],
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "blueprint_image_id": null,
+        "starting_knowledge": {
+          "mystery_summary": "It is Saturday morning at the Little Fenwick village dog show on the village green, with the big marquee, the dog-washing tent and the tea stall."
+        },
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 1,
+          "event_type": "start",
+          "part_count": 2,
+          "action": "start",
+          "event_category": "start",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 0,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "It is Saturday morning at the Little Fenwick village dog show. The village green is full of waggy tails. There is a big marquee, a dog-washing tent and a tea stall.\n\nMrs. Marsh, the judge, hurries up to you. She wrings her hands.\n\n\"The big blue Best in Show rosette is gone! I put it on the judges' table in the marquee at half past eleven. At five to twelve, it had vanished. The prize-giving is at twelve o'clock.\"\n\nShe looks at you hopefully. \"Everyone says you're good at puzzles. Please, will you find it?\"\n\nNearby, people whisper about Mr. Pomfrey. His poodle, Duchess, won Best in Show last year. During the judging, he grumbled that the rosette belonged to Duchess by rights. Now he has come to the marquee for the prize-giving. His trouser knees are wet and muddy.\n\nWhere will you start?\n\nTip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge asks how it was done, and it is free. Type \"help\" to see what else you can do.",
+      "narration_parts": [
+        {
+          "text": "It is Saturday morning at the Little Fenwick village dog show. The village green is full of waggy tails. There is a big marquee, a dog-washing tent and a tea stall.\n\nMrs. Marsh, the judge, hurries up to you. She wrings her hands.\n\n\"The big blue Best in Show rosette is gone! I put it on the judges' table in the marquee at half past eleven. At five to twelve, it had vanished. The prize-giving is at twelve o'clock.\"\n\nShe looks at you hopefully. \"Everyone says you're good at puzzles. Please, will you find it?\"\n\nNearby, people whisper about Mr. Pomfrey. His poodle, Duchess, won Best in Show last year. During the judging, he grumbled that the rosette belonged to Duchess by rights. Now he has come to the marquee for the prize-giving. His trouser knees are wet and muddy.\n\nWhere will you start?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "Tip: type \"notebook\" (or \"n\") to open your case notebook. It holds what you know, who you have met, and every clue you have found. You have 3 accusations. Type \"accuse\" when you are ready, and tell the judge who did it and why. Type \"back\" before the judge asks how it was done, and it is free. Type \"help\" to see what else you can do.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:30:14.930Z",
+      "request_id": "ed4b8e50-f553-4ee4-bbb7-c6724cc3db11"
+    },
+    {
+      "id": "f3c759c3-a16a-495e-bc52-ef122a634806",
+      "sequence": 2,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "role": "enter",
+        "destination": "marquee",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 2,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "enter",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 0,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You step into The Marquee. It is a big white tent, and it smells of trampled grass. Outside, a loudspeaker is tied to the tent pole.\n\nAt the far end stands the judges' table. Rows of folding chairs wait in front of it for the prize-giving. Behind the table, the back flap of the tent stirs a little.\n\nNear the chairs, a stout man puffs out his chest. He has a bristly grey moustache and a bow tie. His smart cream trousers are wet and muddy at the knees.\n\n\"I am Mr. Gerald Pomfrey,\" he booms, straightening his bow tie. \"Owner of the finest dog here, Duchess!\"\n\nYou look around. The judges' table, the back flap and the folding chairs all might hold clues.",
+      "narration_parts": [
+        {
+          "text": "You step into The Marquee. It is a big white tent, and it smells of trampled grass. Outside, a loudspeaker is tied to the tent pole.\n\nAt the far end stands the judges' table. Rows of folding chairs wait in front of it for the prize-giving. Behind the table, the back flap of the tent stirs a little.\n\nNear the chairs, a stout man puffs out his chest. He has a bristly grey moustache and a bow tie. His smart cream trousers are wet and muddy at the knees.\n\n\"I am Mr. Gerald Pomfrey,\" he booms, straightening his bow tie. \"Owner of the finest dog here, Duchess!\"\n\nYou look around. The judges' table, the back flap and the folding chairs all might hold clues.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:30:18.190Z",
+      "request_id": "c5d58c5f-0320-4078-98bc-0d2725f17c68"
+    },
+    {
+      "id": "e695813e-9c0c-4c7d-9378-093ae852b95f",
+      "sequence": 3,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "search_query": "judges' table",
+        "revealed_clue_id": "ev_paw_print",
+        "revealed_clue_text": "On the judges' table cloth, beside the empty middle place, is one small muddy paw print with only three toe pads.",
+        "revealed_clue_ids": [
+          "ev_paw_print"
+        ],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the judges' table",
+          "notebook": {
+            "ev_paw_print": "On the judges' table cloth, beside the empty middle place, is one small muddy paw print with only three toe pads."
+          }
+        },
+        "input": "search judges' table",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 3,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 1,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You lean over the judges' table. On the white cloth, right beside the empty place in the middle, you spot one small muddy paw print. It is no bigger than a jam-jar lid. You peer closer. The print shows only three toe pads. There is a gap where the middle one should be.",
+      "narration_parts": [
+        {
+          "text": "You lean over the judges' table. On the white cloth, right beside the empty place in the middle, you spot one small muddy paw print. It is no bigger than a jam-jar lid. You peer closer. The print shows only three toe pads. There is a gap where the middle one should be.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:30:24.624Z",
+      "request_id": "7173e0aa-5647-4de6-91b6-208b525128a9"
+    },
+    {
+      "id": "f84cd1b1-4d42-4329-bb79-62bcdc544671",
+      "sequence": 4,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "gerald",
+        "character_name": "Mr. Gerald Pomfrey",
+        "location_id": "marquee",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [],
+        "clue_graph": {
+          "type": "talk",
+          "character": "gerald"
+        },
+        "input": "talk to Mr. Gerald Pomfrey",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 4,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 2,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You are in the big marquee. Mr. Pomfrey stands there, a stout man with a bristly grey moustache and a bow tie. His smart cream trousers are wet and muddy at the knees. He puffs out his chest. \"Ah, the young detective! Gerald Pomfrey, owner of Duchess, the finest poodle in Little Fenwick!\"",
+      "narration_parts": [
+        {
+          "text": "You are in the big marquee. Mr. Pomfrey stands there, a stout man with a bristly grey moustache and a bow tie. His smart cream trousers are wet and muddy at the knees. He puffs out his chest. \"Ah, the young detective! Gerald Pomfrey, owner of Duchess, the finest poodle in Little Fenwick!\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:30:31.719Z",
+      "request_id": "a23477e4-0b60-446f-93a4-d804f4ecb189"
+    },
+    {
+      "id": "8d316ea1-93f8-486e-9608-823c23262636",
+      "sequence": 5,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "gerald",
+        "character_name": "Mr. Gerald Pomfrey",
+        "location_id": "marquee",
+        "player_input": "Mr. Pomfrey, your trousers are wet and muddy at the knees. Where were you between half past eleven and five to twelve, and how did you get so muddy?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:mr-gerald-pomfrey",
+          "label": "Mr. Gerald Pomfrey"
+        },
+        "revealed_clue_ids": [
+          "gerald_tea_lie",
+          "react_gerald_knees"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "gerald",
+          "opened": [],
+          "asked": [
+            "gerald_tea_lie"
+          ],
+          "seen": [],
+          "notebook": {
+            "gerald_tea_lie": "Mr. Pomfrey says he went to the tea stall at about twenty past eleven, stayed with tea and a scone, never near the marquee. He blames the soggy green for his muddy knees.",
+            "react_gerald_knees": "Mr. Pomfrey keeps brushing at his wet, muddy trouser knees, and he smells faintly of dog shampoo."
+          }
+        },
+        "input": "Mr. Pomfrey, your trousers are wet and muddy at the knees. Where were you between half past eleven and five to twelve, and how did you get so muddy?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 5,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 2,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Pomfrey goes red and brushes at his muddy knees. He smells a little of dog shampoo. \"Muddy? Pah! Straight after the judging, at about twenty past eleven, I went to the tea stall. I stayed there with a cup of tea and a scone until the prize-giving. I never went near the marquee! These knees are only from the soggy green, my dear.\"",
+      "narration_parts": [
+        {
+          "text": "Mr. Pomfrey goes red and brushes at his muddy knees. He smells a little of dog shampoo. \"Muddy? Pah! Straight after the judging, at about twenty past eleven, I went to the tea stall. I stayed there with a cup of tea and a scone until the prize-giving. I never went near the marquee! These knees are only from the soggy green, my dear.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-gerald-pomfrey",
+            "label": "Mr. Gerald Pomfrey"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:30:40.269Z",
+      "request_id": "f7efa368-1ae0-41e5-beaa-54a9eadd98ff"
+    },
+    {
+      "id": "4c5c272e-72a2-4691-a1a3-42f6e1955c78",
+      "sequence": 6,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "gerald",
+        "character_name": "Mr. Gerald Pomfrey",
+        "location_id": "marquee",
+        "player_input": "Mr. Pomfrey, you say you never went near the marquee, but you smell of dog shampoo. The dog-washing tent is the only place on the green that uses dog shampoo. Did you go there, and did you wash a dog?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:mr-gerald-pomfrey",
+          "label": "Mr. Gerald Pomfrey"
+        },
+        "revealed_clue_ids": [
+          "gerald_admits_washing"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "gerald",
+          "opened": [
+            "gerald_admits_washing"
+          ],
+          "asked": [],
+          "seen": [],
+          "cited": {
+            "gerald_admits_washing": [
+              "react_gerald_knees"
+            ]
+          },
+          "notebook": {
+            "gerald_admits_washing": "Mr. Pomfrey admits he lied about the tea stall. Duchess rolled in a cowpat at twenty past eleven. He scrubbed her in the dog-washing tent from twenty-five past eleven till nearly twelve, Priya holding the hose. He faced the tap and saw nobody behind him."
+          }
+        },
+        "input": "Mr. Pomfrey, you say you never went near the marquee, but you smell of dog shampoo. The dog-washing tent is the only place on the green that uses dog shampoo. Did you go there, and did you wash a dog?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 6,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 2,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Pomfrey goes red, then sags. \"Oh, very well! I was never at the tea stall. Straight after the judging, at about twenty past eleven, Duchess broke free and rolled in a cowpat at the edge of the green. From about twenty-five past eleven until nearly twelve, I knelt at the hose in the dog-washing tent, scrubbing her clean. Priya held the hose. I faced the tap the whole time, so I didn't see who came and went behind me.\" He gives a sheepish little cough. \"Please don't laugh. She is a champion!\"",
+      "narration_parts": [
+        {
+          "text": "Mr. Pomfrey goes red, then sags. \"Oh, very well! I was never at the tea stall. Straight after the judging, at about twenty past eleven, Duchess broke free and rolled in a cowpat at the edge of the green. From about twenty-five past eleven until nearly twelve, I knelt at the hose in the dog-washing tent, scrubbing her clean. Priya held the hose. I faced the tap the whole time, so I didn't see who came and went behind me.\" He gives a sheepish little cough. \"Please don't laugh. She is a champion!\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:mr-gerald-pomfrey",
+            "label": "Mr. Gerald Pomfrey"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:30:58.747Z",
+      "request_id": "b6748a72-d6db-44cf-9652-765001f6793c"
+    },
+    {
+      "id": "1807be59-04ef-4e04-a87c-140637361861",
+      "sequence": 7,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "gerald",
+        "character_name": "Mr. Gerald Pomfrey",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 7,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 2,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Mr. Pomfrey straightens his bow tie and sniffs. \"Well, I must go and fuss over Duchess. Good day, young detective!\" He bustles off, and you stay in the marquee, ready to look around. The tent smells of trampled grass.",
+      "narration_parts": [
+        {
+          "text": "Mr. Pomfrey straightens his bow tie and sniffs. \"Well, I must go and fuss over Duchess. Good day, young detective!\" He bustles off, and you stay in the marquee, ready to look around. The tent smells of trampled grass.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:31:10.613Z",
+      "request_id": "f1a6f48e-e9a6-4399-b833-4065ab84a5ab"
+    },
+    {
+      "id": "dd2e4443-df6b-4977-bd3f-7abb183dad9f",
+      "sequence": 8,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "marquee",
+        "location_name": "The Marquee",
+        "search_query": "back flap",
+        "revealed_clue_id": "ev_back_flap",
+        "revealed_clue_text": "The marquee's back flap laces, on the dog-washing tent side, are untied. The flap hangs loose. Grass outside is trampled flat.",
+        "revealed_clue_ids": [
+          "ev_back_flap"
+        ],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "the back flap",
+          "notebook": {
+            "ev_back_flap": "The marquee's back flap laces, on the dog-washing tent side, are untied. The flap hangs loose. Grass outside is trampled flat."
+          }
+        },
+        "input": "search back flap",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 8,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 3,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You walk to the back flap and look closely. The laces on the side facing the dog-washing tent have been untied. The flap hangs loose and swings a little. You peek under it. The grass just outside is trampled flat.",
+      "narration_parts": [
+        {
+          "text": "You walk to the back flap and look closely. The laces on the side facing the dog-washing tent have been untied. The flap hangs loose and swings a little. You peek under it. The grass just outside is trampled flat.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:31:17.994Z",
+      "request_id": "9fa78feb-72ef-4717-9c71-124ac4f3f1a9"
+    },
+    {
+      "id": "c90261f2-acda-44f5-9e92-f2f7c658136b",
+      "sequence": 9,
+      "event_type": "move",
+      "actor": "system",
+      "payload": {
+        "destination": "washing_tent",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "move",
+          "location": "washing_tent"
+        },
+        "input": "go to The Dog-Washing Tent",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 9,
+          "event_type": "move",
+          "part_count": 1,
+          "action": "move",
+          "event_category": "move",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 4,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You step into The Dog-Washing Tent. It has bright stripes and open sides. Buckets, sponges and bottles of dog shampoo are everywhere.\n\nBy a tap, a long green hose lies coiled. The ground around it is a squelchy puddle of mud. Squelch, squelch go your shoes.\n\nIn a shady corner at the back, owners leave their bags and baskets. You spot Pepper's basket there. You also see the bin by the hose and the drying table.\n\nPriya Mistry waves a soapy hand. She wears green wellies and a big apron. Bubbles speckle her arms. \"Hello, you! Mind the mud!\" she laughs.\n\nOllie Finch stands nearby. He is a small boy with sticking-out ears and a gap in his front teeth. His red jumper has the sleeves pushed up. An old camera hangs round his neck. \"Pepper likes baths,\" he says softly.",
+      "narration_parts": [
+        {
+          "text": "You step into The Dog-Washing Tent. It has bright stripes and open sides. Buckets, sponges and bottles of dog shampoo are everywhere.\n\nBy a tap, a long green hose lies coiled. The ground around it is a squelchy puddle of mud. Squelch, squelch go your shoes.\n\nIn a shady corner at the back, owners leave their bags and baskets. You spot Pepper's basket there. You also see the bin by the hose and the drying table.\n\nPriya Mistry waves a soapy hand. She wears green wellies and a big apron. Bubbles speckle her arms. \"Hello, you! Mind the mud!\" she laughs.\n\nOllie Finch stands nearby. He is a small boy with sticking-out ears and a gap in his front teeth. His red jumper has the sleeves pushed up. An old camera hangs round his neck. \"Pepper likes baths,\" he says softly.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:31:25.445Z",
+      "request_id": "818a240a-0584-4531-8d6a-597bc15ca475"
+    },
+    {
+      "id": "c2f1eb07-f5da-4dd3-bfde-c9aa869a39fc",
+      "sequence": 10,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "priya",
+        "character_name": "Priya Mistry",
+        "location_id": "washing_tent",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [],
+        "clue_graph": {
+          "type": "talk",
+          "character": "priya"
+        },
+        "input": "talk to Priya Mistry",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 10,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 5,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You step into the Dog-Washing Tent. Priya is a young woman in green wellies and a big waterproof apron. Her sleeves are rolled up, and shampoo bubbles speckle her arms. She grins and waves a soapy hand. \"Hello! Mind the puddles. I'm Priya, and I run this tent. Do you need something?\"",
+      "narration_parts": [
+        {
+          "text": "You step into the Dog-Washing Tent. Priya is a young woman in green wellies and a big waterproof apron. Her sleeves are rolled up, and shampoo bubbles speckle her arms. She grins and waves a soapy hand. \"Hello! Mind the puddles. I'm Priya, and I run this tent. Do you need something?\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:31:32.470Z",
+      "request_id": "d92bf350-9354-469a-b932-699f517b0407"
+    },
+    {
+      "id": "b161b826-ae24-4056-9550-5d2b9702ef3e",
+      "sequence": 11,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "priya",
+        "character_name": "Priya Mistry",
+        "location_id": "washing_tent",
+        "player_input": "Hello Priya. I'm looking for the missing Best in Show rosette. The back flap of the marquee is untied on your side, and the grass there is trampled. Did you see anyone come or go between this tent and the marquee between half past eleven and twelve?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:priya-mistry",
+          "label": "Priya Mistry"
+        },
+        "revealed_clue_ids": [
+          "priya_at_hose"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "priya",
+          "opened": [],
+          "asked": [
+            "priya_at_hose"
+          ],
+          "seen": [],
+          "notebook": {
+            "priya_at_hose": "Priya says she held the hose for one dog from about 11:25 until nearly twelve, back to the bags corner, hearing nothing. She won't name the owner."
+          }
+        },
+        "input": "Hello Priya. I'm looking for the missing Best in Show rosette. The back flap of the marquee is untied on your side, and the grass there is trampled. Did you see anyone come or go between this tent and the marquee between half past eleven and twelve?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 11,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 5,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Priya laughs and wipes her wet hands on her apron. \"Oh, I wish I could help! From about twenty-five past eleven until nearly twelve, I held the hose for one dog. It needed a very long scrub. My back was to the shady corner where the bags and baskets are. The hose was roaring, so I couldn't see or hear who came and went. I can't say whose dog it was, though. I promised the owner.\"",
+      "narration_parts": [
+        {
+          "text": "Priya laughs and wipes her wet hands on her apron. \"Oh, I wish I could help! From about twenty-five past eleven until nearly twelve, I held the hose for one dog. It needed a very long scrub. My back was to the shady corner where the bags and baskets are. The hose was roaring, so I couldn't see or hear who came and went. I can't say whose dog it was, though. I promised the owner.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:priya-mistry",
+            "label": "Priya Mistry"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:31:43.394Z",
+      "request_id": "cf987d8a-b575-4d9e-83f6-d71e8c9eea98"
+    },
+    {
+      "id": "49cb38f9-994a-4200-88ca-a5a4dbfba8db",
+      "sequence": 12,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "priya",
+        "character_name": "Priya Mistry",
+        "location_id": "washing_tent",
+        "player_input": "Thank you, Priya. Promise you'll keep the owner's name secret, but can you tell me one thing about the dog? Did it have any paw with a missing toe pad, or only three toes on one foot? The muddy paw print in the marquee had only three toe pads. Also, did anyone else come into the tent, or leave a dog's bag in the shady corner, while you were scrubbing?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:priya-mistry",
+          "label": "Priya Mistry"
+        },
+        "revealed_clue_ids": [
+          "priya_pepper_paw"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "priya",
+          "opened": [
+            "priya_pepper_paw"
+          ],
+          "asked": [],
+          "seen": [],
+          "cited": {
+            "priya_pepper_paw": [
+              "ev_paw_print"
+            ]
+          },
+          "notebook": {
+            "priya_pepper_paw": "Priya says the print is too small for Duchess. Three toe pads is Pepper, who lost a front left middle pad. Priya washed her at 10:15."
+          }
+        },
+        "input": "Thank you, Priya. Promise you'll keep the owner's name secret, but can you tell me one thing about the dog? Did it have any paw with a missing toe pad, or only three toes on one foot? The muddy paw print in the marquee had only three toe pads. Also, did anyone else come into the tent, or leave a dog's bag in the shady corner, while you were scrubbing?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 12,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 5,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Priya nods and mimes zipping her lips. \"My promise stays. I'll say nothing about that dog's owner.\" She frowns at the print. \"But that paw print is far too small for Duchess. Her paws are as big as your hand. Three toe pads is Pepper! She lost the middle pad of her front left paw on a barbed-wire fence years ago. I washed her at a quarter past ten this morning, like every year. No other dog here has a paw like it.\" She shakes her head. \"As for visitors or bags, the hose was roaring and my back was turned. I couldn't tell you, sorry.\"",
+      "narration_parts": [
+        {
+          "text": "Priya nods and mimes zipping her lips. \"My promise stays. I'll say nothing about that dog's owner.\" She frowns at the print. \"But that paw print is far too small for Duchess. Her paws are as big as your hand. Three toe pads is Pepper! She lost the middle pad of her front left paw on a barbed-wire fence years ago. I washed her at a quarter past ten this morning, like every year. No other dog here has a paw like it.\" She shakes her head. \"As for visitors or bags, the hose was roaring and my back was turned. I couldn't tell you, sorry.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:priya-mistry",
+            "label": "Priya Mistry"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:31:57.479Z",
+      "request_id": "eaf62c7a-de73-4d19-8d40-aad07c76a5c4"
+    },
+    {
+      "id": "bea280c6-9e07-4b06-b5a5-97d8cde84986",
+      "sequence": 13,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "priya",
+        "character_name": "Priya Mistry",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 13,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 5,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Priya gives the hose a quick squeeze and grins. \"Off you go, then! Come back if you need me.\" Bubbles drip from her fingers. You stand in the Dog-Washing Tent, ready to look around.",
+      "narration_parts": [
+        {
+          "text": "Priya gives the hose a quick squeeze and grins. \"Off you go, then! Come back if you need me.\" Bubbles drip from her fingers. You stand in the Dog-Washing Tent, ready to look around.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:32:04.966Z",
+      "request_id": "71e01ae6-ec03-4fcc-94de-9c548e0420d6"
+    },
+    {
+      "id": "c3b10e96-54ad-4691-afe2-2a5ab91713c2",
+      "sequence": 14,
+      "event_type": "talk",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "ollie",
+        "character_name": "Ollie Finch",
+        "location_id": "washing_tent",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "revealed_clue_ids": [],
+        "clue_graph": {
+          "type": "talk",
+          "character": "ollie"
+        },
+        "input": "talk to Ollie Finch",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 14,
+          "event_type": "talk",
+          "part_count": 1,
+          "action": "talk",
+          "event_category": "talk",
+          "mode": "explore",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You are in the dog-washing tent. Ollie Finch sits by a basket in the shady corner. He is a small boy with sticking-out ears and a gap in his front teeth. He wears a red jumper with the sleeves pushed up. An old instant camera hangs round his neck. He pats the sleepy ginger dog beside him and smiles shyly. \"Hello! This is Pepper. She's fourteen.\"",
+      "narration_parts": [
+        {
+          "text": "You are in the dog-washing tent. Ollie Finch sits by a basket in the shady corner. He is a small boy with sticking-out ears and a gap in his front teeth. He wears a red jumper with the sleeves pushed up. An old instant camera hangs round his neck. He pats the sleepy ginger dog beside him and smiles shyly. \"Hello! This is Pepper. She's fourteen.\"",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:32:12.635Z",
+      "request_id": "9f6111f9-9bff-4773-840b-d3702edc7fa6"
+    },
+    {
+      "id": "4e0f9b38-7b0f-4f75-ad59-441e4d53b76e",
+      "sequence": 15,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "ollie",
+        "character_name": "Ollie Finch",
+        "location_id": "washing_tent",
+        "player_input": "Hello Ollie. I'm looking for the missing Best in Show rosette. Did you see anyone going between this tent and the marquee this morning? Also, I saw your camera. Did you take any photos today, and could they show anything near the marquee back flap?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:ollie-finch",
+          "label": "Ollie Finch"
+        },
+        "revealed_clue_ids": [
+          "ollie_alibi",
+          "react_ollie_hug"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "ollie",
+          "opened": [],
+          "asked": [
+            "ollie_alibi"
+          ],
+          "seen": [],
+          "notebook": {
+            "ollie_alibi": "Ollie Finch says he sat by Pepper's basket in the dog-washing tent from the end of judging until prize-giving, never near the marquee.",
+            "react_ollie_hug": "Ollie hugs Pepper tight, stares at the ground, and his voice goes very small when he talks about it."
+          }
+        },
+        "input": "Hello Ollie. I'm looking for the missing Best in Show rosette. Did you see anyone going between this tent and the marquee this morning? Also, I saw your camera. Did you take any photos today, and could they show anything near the marquee back flap?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 15,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Ollie hugs Pepper tight and stares at the ground. His voice goes very small. \"I sat beside Pepper's basket in the dog-washing tent from the end of the judging until the prize-giving. Pepper and I never went near the marquee. I didn't notice anyone.\" He tugs the strap of his camera. \"It's my gran's. Pepper has a very soft ear. Do you want to feel it?\"",
+      "narration_parts": [
+        {
+          "text": "Ollie hugs Pepper tight and stares at the ground. His voice goes very small. \"I sat beside Pepper's basket in the dog-washing tent from the end of the judging until the prize-giving. Pepper and I never went near the marquee. I didn't notice anyone.\" He tugs the strap of his camera. \"It's my gran's. Pepper has a very soft ear. Do you want to feel it?\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ollie-finch",
+            "label": "Ollie Finch"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:32:27.101Z",
+      "request_id": "d1a1dff1-8f26-49f6-a724-672385a2e096"
+    },
+    {
+      "id": "fc3b2b7e-c8f6-4cb3-a3e6-6ef1741624c5",
+      "sequence": 16,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "ollie",
+        "character_name": "Ollie Finch",
+        "location_id": "washing_tent",
+        "player_input": "Ollie, you look worried, and I don't think it's only about Pepper. The paw print on the judges' table has three toe pads, and Priya says that is Pepper's paw. Did Pepper get into the marquee this morning? You won't be in trouble for telling me the truth. Could we look at the photos on your gran's camera together?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:ollie-finch",
+          "label": "Ollie Finch"
+        },
+        "revealed_clue_ids": [
+          "ollie_admits_marquee"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "ollie",
+          "opened": [
+            "ollie_admits_marquee"
+          ],
+          "asked": [],
+          "seen": [],
+          "cited": {
+            "ollie_admits_marquee": [
+              "ev_paw_print",
+              "priya_pepper_paw"
+            ]
+          },
+          "notebook": {
+            "ollie_admits_marquee": "Ollie admits that at about half past eleven, with the marquee empty, he took Pepper in the back flap and lifted her onto the judges' table."
+          }
+        },
+        "input": "Ollie, you look worried, and I don't think it's only about Pepper. The paw print on the judges' table has three toe pads, and Priya says that is Pepper's paw. Did Pepper get into the marquee this morning? You won't be in trouble for telling me the truth. Could we look at the photos on your gran's camera together?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 16,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Ollie's lip wobbles. A tear rolls down his cheek. \"I'm sorry. I did take Pepper in. It was about half past eleven, and the marquee was empty. We went in through the back flap. I lifted her up onto the judges' table, so that just once she could stand where the champions stand.\" He wipes his nose on his red sleeve. \"I said we never went near it. That wasn't true.\"",
+      "narration_parts": [
+        {
+          "text": "Ollie's lip wobbles. A tear rolls down his cheek. \"I'm sorry. I did take Pepper in. It was about half past eleven, and the marquee was empty. We went in through the back flap. I lifted her up onto the judges' table, so that just once she could stand where the champions stand.\" He wipes his nose on his red sleeve. \"I said we never went near it. That wasn't true.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ollie-finch",
+            "label": "Ollie Finch"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:32:42.305Z",
+      "request_id": "b10c72bd-26ea-4156-8dae-3405ffd50486"
+    },
+    {
+      "id": "16c2254c-a264-4bab-8b5e-27dbc5e3f949",
+      "sequence": 17,
+      "event_type": "ask",
+      "actor": "system",
+      "payload": {
+        "role": "graph_talk",
+        "character_id": "ollie",
+        "character_name": "Ollie Finch",
+        "location_id": "washing_tent",
+        "player_input": "Thank you for telling the truth, Ollie. Did you see the blue rosette on the judges' table when you were in there? And while Pepper was on the table, did you see anyone else come through the back flap or near the table? Did you take any photos in the marquee, and could we look at them together?",
+        "character_portrait_image_id": null,
+        "speaker": {
+          "kind": "character",
+          "key": "character:ollie-finch",
+          "label": "Ollie Finch"
+        },
+        "revealed_clue_ids": [
+          "ollie_confession"
+        ],
+        "input_understood": true,
+        "clue_graph": {
+          "type": "line",
+          "character": "ollie",
+          "opened": [
+            "ollie_confession"
+          ],
+          "asked": [],
+          "seen": [],
+          "notebook": {
+            "ollie_confession": "Ollie says the vet has withdrawn Pepper from her last show, and in fourteen years she has never won a prize, so he wanted just one photo of her as a champion. He pinned the rosette on Pepper's collar and took a photo of her with his gran's instant camera, and he shows the photo. He meant to put it straight back, but the loudspeaker crackled and he panicked, carried Pepper out through the back flap with the rosette still on, and pushed it under her blanket in her basket in the dog-washing tent. He sat by the basket from about twenty to twelve until the prize-giving, too scared to take it back. All that time Mr. Pomfrey was kneeling in the puddle at the hose scrubbing Duchess, with Priya holding the hose, and neither of them once turned round."
+          }
+        },
+        "input": "Thank you for telling the truth, Ollie. Did you see the blue rosette on the judges' table when you were in there? And while Pepper was on the table, did you see anyone else come through the back flap or near the table? Did you take any photos in the marquee, and could we look at them together?",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 17,
+          "event_type": "ask",
+          "part_count": 1,
+          "action": "ask",
+          "event_category": "ask",
+          "mode": "talk",
+          "resulting_mode": "talk",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Ollie's chin wobbles. He gives Pepper a big hug. \"I saw the rosette. I took it. I'm so sorry.\" He sniffs. \"The vet says Pepper can't do any more shows. In fourteen years she has never won a prize. I wanted just one photo of her as a champion. I pinned the rosette on her collar and took her picture with Gran's camera. Look.\" He holds out the photo. \"I meant to put it straight back. But the loudspeaker crackled and I panicked. I carried Pepper out through the back flap with the rosette still on. I pushed it under her blanket in her basket, here in the dog-washing tent. I sat by the basket from about twenty to twelve until the prize-giving. I was too scared to take it back.\" He wipes his eyes. \"Mr. Pomfrey was kneeling in the puddle at the hose, scrubbing Duchess. Priya was holding the hose. Neither of them turned round once. I didn't see anyone else.\"",
+      "narration_parts": [
+        {
+          "text": "Ollie's chin wobbles. He gives Pepper a big hug. \"I saw the rosette. I took it. I'm so sorry.\" He sniffs. \"The vet says Pepper can't do any more shows. In fourteen years she has never won a prize. I wanted just one photo of her as a champion. I pinned the rosette on her collar and took her picture with Gran's camera. Look.\" He holds out the photo. \"I meant to put it straight back. But the loudspeaker crackled and I panicked. I carried Pepper out through the back flap with the rosette still on. I pushed it under her blanket in her basket, here in the dog-washing tent. I sat by the basket from about twenty to twelve until the prize-giving. I was too scared to take it back.\" He wipes his eyes. \"Mr. Pomfrey was kneeling in the puddle at the hose, scrubbing Duchess. Priya was holding the hose. Neither of them turned round once. I didn't see anyone else.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:ollie-finch",
+            "label": "Ollie Finch"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:32:58.551Z",
+      "request_id": "86139766-01b1-4f7f-9297-988c9f10b9d0"
+    },
+    {
+      "id": "d88935aa-14de-4b20-8349-a94f56c98cca",
+      "sequence": 18,
+      "event_type": "end_talk",
+      "actor": "system",
+      "payload": {
+        "role": "talk_end",
+        "character_id": "ollie",
+        "character_name": "Ollie Finch",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "location_image_id": null,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "bye",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 18,
+          "event_type": "end_talk",
+          "part_count": 1,
+          "action": "end_talk",
+          "event_category": "end_talk",
+          "mode": "talk",
+          "resulting_mode": "explore",
+          "action_count": 6,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "Ollie gives Pepper a gentle pat and wipes his nose. \"Thank you for being kind. Bye for now!\" Pepper sighs in her basket. You stand in the dog-washing tent, ready to look around.",
+      "narration_parts": [
+        {
+          "text": "Ollie gives Pepper a gentle pat and wipes his nose. \"Thank you for being kind. Bye for now!\" Pepper sighs in her basket. You stand in the dog-washing tent, ready to look around.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:33:05.210Z",
+      "request_id": "052b2657-f08a-4aa1-8b24-da4307acbe23"
+    },
+    {
+      "id": "14f92494-92e7-4d9c-bebf-f0c3a7ac6b1d",
+      "sequence": 19,
+      "event_type": "search",
+      "actor": "system",
+      "payload": {
+        "role": "search",
+        "location_id": "washing_tent",
+        "location_name": "The Dog-Washing Tent",
+        "search_query": "Pepper's basket",
+        "revealed_clue_id": "ev_rosette_in_basket",
+        "revealed_clue_text": "Under the tartan blanket in Pepper's basket lies the big blue Best in Show rosette, uncrumpled, pin still open.",
+        "revealed_clue_ids": [
+          "ev_rosette_in_basket"
+        ],
+        "revealed_off_script": [],
+        "counts_action": true,
+        "input_understood": true,
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "clue_graph": {
+          "type": "search",
+          "spot": "Pepper's basket",
+          "notebook": {
+            "ev_rosette_in_basket": "Under the tartan blanket in Pepper's basket lies the big blue Best in Show rosette, uncrumpled, pin still open."
+          }
+        },
+        "input": "search Pepper's basket",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 19,
+          "event_type": "search",
+          "part_count": 1,
+          "action": "search",
+          "event_category": "search",
+          "mode": "explore",
+          "resulting_mode": "explore",
+          "action_count": 7,
+          "counted": true,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You kneel by Pepper's basket. Mud squelches under your shoes. You lift the tartan blanket. Under it lies the big blue Best in Show rosette! It is safe and uncrumpled, and its pin is still open.",
+      "narration_parts": [
+        {
+          "text": "You kneel by Pepper's basket. Mud squelches under your shoes. You lift the tartan blanket. Under it lies the big blue Best in Show rosette! It is safe and uncrumpled, and its pin is still open.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:33:13.936Z",
+      "request_id": "1ad50ec5-6a4e-42c3-9954-113393543c16"
+    },
+    {
+      "id": "51f2be30-e1d0-494c-8a94-1435a39f2ede",
+      "sequence": 20,
+      "event_type": "accuse_failed",
+      "actor": "system",
+      "payload": {
+        "spent": false,
+        "role": "graph_judge",
+        "player_reasoning": "Ollie Finch because he took the rosette. The muddy paw print on the judges' table has three toe pads, and Priya says that is Pepper's paw, since she lost a middle pad years ago. The back flap was untied on the dog-washing tent side and the grass was trampled. Ollie confessed that at about half past eleven he carried Pepper through the back flap and lifted her onto the judges' table. He admitted he pinned the rosette on her collar for a photo, then hid it under the tartan blanket in Pepper's basket, where I found it. Mr. Pomfrey and Priya were at the hose with their backs turned, so they did not see him.",
+        "judge_result": "continue",
+        "clue_graph_accusation": {
+          "accused": "ollie",
+          "cited": [
+            "ev_paw_print",
+            "priya_pepper_paw",
+            "ev_back_flap",
+            "ollie_admits_marquee",
+            "ollie_confession",
+            "ev_rosette_in_basket"
+          ],
+          "move": "probe",
+          "ruling": null,
+          "hole": null
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "accuse Ollie Finch because he took the rosette. The muddy paw print on the judges' table has three toe pads, and Priya says that is Pepper's paw, since she lost a middle pad years ago. The back flap was untied on the dog-washing tent side and the grass was trampled. Ollie confessed that at about half past eleven he carried Pepper through the back flap and lifted her onto the judges' table. He admitted he pinned the rosette on her collar for a photo, then hid it under the tartan blanket in Pepper's basket, where I found it. Mr. Pomfrey and Priya were at the hose with their backs turned, so they did not see him.",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 20,
+          "event_type": "accuse_failed",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_failed",
+          "mode": "accuse",
+          "resulting_mode": "accuse",
+          "action_count": 7,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You name Ollie Finch. You tell me about the three-toed print, the loose back flap and the rosette in the basket. That is a lot to think about. Now I wonder about Ollie's reason. Why did he want the rosette on Pepper's collar?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+      "narration_parts": [
+        {
+          "text": "You name Ollie Finch. You tell me about the three-toed print, the loose back flap and the rosette in the basket. That is a lot to think about. Now I wonder about Ollie's reason. Why did he want the rosette on Pepper's collar?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:33:27.174Z",
+      "request_id": "0e4803b1-44af-42ed-99b7-c6ba65650d07"
+    },
+    {
+      "id": "1a899429-4ba0-458f-b3ca-5e2a47676cf3",
+      "sequence": 21,
+      "event_type": "accuse_resolved",
+      "actor": "system",
+      "payload": {
+        "role": "graph_ending",
+        "player_reasoning": "Ollie wanted the rosette because Pepper is fourteen and has never won a prize in her whole life. The vet says she can't do any more shows, so this was her last chance. Ollie told me he wanted just one photo of her as a champion. He pinned the rosette on her collar and took her picture with his gran's camera, and he showed me that photo himself. He meant to put the rosette back, but the loudspeaker crackled and he panicked, so he hid it under her tartan blanket in her basket. Everything fits: the three-toed print is Pepper's, from the lost middle pad on her front left paw. The back flap was untied on the dog-washing tent side and the grass was trampled. Mr. Pomfrey and Priya were at the hose with their backs to the shady corner, so they never saw Ollie go past.",
+        "judge_result": "win",
+        "clue_graph_accusation": {
+          "accused": "ollie",
+          "cited": [
+            "ev_paw_print",
+            "priya_pepper_paw",
+            "ev_back_flap",
+            "ollie_admits_marquee",
+            "ollie_confession",
+            "ev_rosette_in_basket"
+          ],
+          "move": "rule",
+          "ruling": "proven",
+          "hole": null
+        },
+        "speaker": {
+          "kind": "narrator",
+          "key": "narrator",
+          "label": "Narrator"
+        },
+        "input": "Ollie wanted the rosette because Pepper is fourteen and has never won a prize in her whole life. The vet says she can't do any more shows, so this was her last chance. Ollie told me he wanted just one photo of her as a champion. He pinned the rosette on her collar and took her picture with his gran's camera, and he showed me that photo himself. He meant to put the rosette back, but the loudspeaker crackled and he panicked, so he hid it under her tartan blanket in her basket. Everything fits: the three-toed print is Pepper's, from the lost middle pad on her front left paw. The back flap was untied on the dog-washing tent side and the grass was trampled. Mr. Pomfrey and Priya were at the hose with their backs to the shady corner, so they never saw Ollie go past.",
+        "reading_age": 8,
+        "diagnostics": {
+          "session_id": "9a8002c8-3977-4a33-87bb-119016e1dabc",
+          "sequence": 21,
+          "event_type": "accuse_resolved",
+          "part_count": 2,
+          "action": "accuse_reasoning",
+          "event_category": "accuse_resolved",
+          "mode": "accuse",
+          "resulting_mode": "ended",
+          "action_count": 7,
+          "counted": false,
+          "trigger": "player",
+          "related_sequence": null
+        }
+      },
+      "narration": "You have it all lined up. Pepper's three-toed print sits beside the rosette's place. The back flap was untied. The rosette was under her tartan blanket. Ollie's own words fill in the rest, and Mr. Pomfrey and Priya were busy at the hose. I can see no sensible doubt left. Your case against Ollie Finch is proven.\n\nYou did it! It took you 7 actions, and you solved the case. Ollie Finch took the rosette. He did not mean to steal. Pepper is old, and she had never won a prize. Her last show was over. Ollie wanted one photo of her wearing the rosette. Then the loudspeaker crackled. He panicked and hid it.\n\nHere is how you could tell.\n\nThe muddy paw print had only three toe pads. Priya said that is Pepper's paw.\n\nThe back flap was untied, so someone had come in that way.\n\nOllie told you he lifted Pepper onto the judges' table. He also told you about the photo and the hiding.\n\nThe rosette lay under the tartan blanket in Pepper's basket.\n\nAsk me anything you still wonder about the case.",
+      "narration_parts": [
+        {
+          "text": "You have it all lined up. Pepper's three-toed print sits beside the rosette's place. The back flap was untied. The rosette was under her tartan blanket. Ollie's own words fill in the rest, and Mr. Pomfrey and Priya were busy at the hose. I can see no sensible doubt left. Your case against Ollie Finch is proven.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You did it! It took you 7 actions, and you solved the case. Ollie Finch took the rosette. He did not mean to steal. Pepper is old, and she had never won a prize. Her last show was over. Ollie wanted one photo of her wearing the rosette. Then the loudspeaker crackled. He panicked and hid it.\n\nHere is how you could tell.\n\nThe muddy paw print had only three toe pads. Priya said that is Pepper's paw.\n\nThe back flap was untied, so someone had come in that way.\n\nOllie told you he lifted Pepper onto the judges' table. He also told you about the photo and the hiding.\n\nThe rosette lay under the tartan blanket in Pepper's basket.\n\nAsk me anything you still wonder about the case.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "clues_revealed": [],
+      "model": "claude-sonnet-5-5",
+      "created_at": "2026-12-17T23:33:42.620Z",
+      "request_id": "797e35f3-f7cd-4527-8dec-ec810bdfa8ef"
+    }
+  ],
+  "clue_graph": {
+    "format": "clue-graph/5",
+    "revision": 1,
+    "progress": {
+      "supported_conclusions": [
+        {
+          "id": "gerald_knees_explained",
+          "text": "Mr. Pomfrey's muddy knees came from kneeling in the puddle at the hose, scrubbing cowpat off Duchess, not from stealing the rosette."
+        },
+        {
+          "id": "pepper_print",
+          "text": "The muddy paw print beside the rosette's place on the judges' table is Pepper's: it is small and has only three toe pads, like her front left paw."
+        },
+        {
+          "id": "culprit_ollie",
+          "text": "Ollie took the rosette: his dog Pepper stood on the judges' table right where it lay, and it was hidden under her blanket."
+        },
+        {
+          "id": "why_ollie",
+          "text": "Ollie wanted his old dog Pepper, withdrawn from her last show, to be a champion just once: he stood her on the judges' table with the rosette for a photo, then panicked and hid it."
+        }
+      ],
+      "culprit_supported": true,
+      "taken_back": [
+        "Mr. Pomfrey says he went to the tea stall at about twenty past eleven, stayed with tea and a scone, never near the marquee. He blames the soggy green for his muddy knees.",
+        "Ollie Finch says he sat by Pepper's basket in the dog-washing tent from the end of judging until prize-giving, never near the marquee."
+      ]
+    }
+  }
+}

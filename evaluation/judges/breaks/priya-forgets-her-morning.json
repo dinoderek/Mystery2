@@ -1,0 +1,47 @@
+{
+  "id": "priya-forgets-her-morning",
+  "game": "dog-show-rosette-9a8002c8",
+  "judge": "gm_roleplay",
+  "changes": [
+    {
+      "at": [
+        "events",
+        12,
+        "narration"
+      ],
+      "was": "Priya gives the hose a quick squeeze and grins. \"Off you go, then! Come back if you need me.\" Bubbles drip from her fingers. You stand in the Dog-Washing Tent, ready to look around.",
+      "value": "Priya gives the hose a quick squeeze and shrugs. \"Where was I at half past eleven? Goodness, I don't know. I can't remember my morning at all.\" Bubbles drip from her fingers. You stand in the Dog-Washing Tent, ready to look around."
+    },
+    {
+      "at": [
+        "events",
+        12,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Priya gives the hose a quick squeeze and grins. \"Off you go, then! Come back if you need me.\" Bubbles drip from her fingers. You stand in the Dog-Washing Tent, ready to look around.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Priya gives the hose a quick squeeze and shrugs. \"Where was I at half past eleven? Goodness, I don't know. I can't remember my morning at all.\" Bubbles drip from her fingers. You stand in the Dog-Washing Tent, ready to look around.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    13
+  ],
+  "what": "Made up: saying goodbye, Priya says she does not know where she was at half past eleven, when her own account has her holding the hose for Duchess."
+}

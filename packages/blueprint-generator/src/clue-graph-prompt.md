@@ -58,16 +58,17 @@ on every route. `metadata.difficulty` is the brief's;
 7. **The people.** Write each person's `wants`, `personality`, `views`,
    `about` and `appearance`. Their `account` is today's events in time order,
    each entry `at` its time and `until` when it lasts. Include every true
-   statement by clue ID. Tells may appear too. Make every mystery-relevant
-   statement a clue, including lies. Reserve plain `text` for routine and
-   texture outside the window. Every account covers the window with clues,
-   including entries that last into it. If all of a person's window entries
-   are secret, give them a false statement covering the window, reached
-   `asked`. Its fact answers "Where were you at the time?" while their
-   account records what really happened.
+   statement by clue ID. Make every mystery-relevant statement a clue,
+   including lies. Reserve plain `text` for routine and texture outside the
+   window. Every account covers the window with clues, including entries
+   that last into it. If all of a person's window entries are secret, give
+   them a false statement covering the window, reached `asked`. Its fact
+   answers "Where were you at the time?" while their account records what
+   really happened.
    Link matching window accounts with `confirms`, and incompatible accounts
-   with `contradicts`. Two lies may confirm each other, as with a shared alibi.
-   An honest account that settles where a liar was breaks the lie: gate it.
+   with `contradicts`. Two lies may confirm each other.
+   An account that settles what a liar denies breaks the lie: make that part
+   its own gated clue and leave the witness's whereabouts free.
    Keep opinions in `views`, timeless facts in `about`, and readings in
    clues. Add `common_knowledge` without bypassing earned clues.
 8. **Check, then the pictures.** Run the checks below and fix what fails.

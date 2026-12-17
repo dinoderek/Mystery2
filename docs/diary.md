@@ -5,7 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
-| 17 Dec | [Witnesses who break a lie are earned](#witnesses-who-break-a-lie-are-earned) | blueprints, judges, evals |
+| 17 Dec | [Witnesses who break a lie are earned](#witnesses-who-break-a-lie-are-earned) | blueprints, evals |
 | 16 Dec | [Lies come only from the case](#lies-come-only-from-the-case) | blueprints, narrator, judges, evals |
 | 14 Dec | [When the accounts meet](#when-the-accounts-meet) | blueprints |
 | 13-14 Dec | [The cases put alibis in the notebook](#the-cases-put-alibis-in-the-notebook) | blueprints, judges, evals |
@@ -75,18 +75,19 @@ Nothing merged between 29 October and 9 November.
 
 ### Witnesses who break a lie are earned
 
-*blueprints, judges, evals*
+*blueprints, evals*
 
 - **Problem** Free window testimony broke other people's lies. In a generated
-  rosette case, Priya and Marsh, asked freely, both put Mr. Pomfrey in the
-  washing tent, so his tea-stall lie fell without the towel meant to catch it.
+  rosette case, asked freely, Priya put Mr. Pomfrey in the washing tent and
+  Marsh said he never came to the tea stall, so his tea-stall lie fell
+  without the towel meant to catch it.
 - **Detected** Agents generated the three briefs, one strategy each, under
-  the new rules; the free-surface judge found it in two cases of three.
-- **Solution** The generator prompt says an honest account that settles
-  where a liar was breaks the lie, so it is gated.
-- **Result** All three cases passed the validator with no repair round,
-  window parity and covering lie included. Still open: a regenerated case to
-  confirm it; lies broken by evidence that does not bear on them.
+  the new rules. All three passed the validator, window parity and covering
+  lie included; the free-surface judge found this in two cases of three.
+- **Solution** The generator prompt says an account that settles what a liar
+  denies breaks the lie: that part becomes its own gated clue, and the
+  witness's whereabouts stay free.
+- **Result** Untested live. Still open: a regenerated case to confirm it.
 
 ### Lies come only from the case
 

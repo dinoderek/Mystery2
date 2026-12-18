@@ -95,7 +95,7 @@ describe("game-turn actions", () => {
 
       const third = await play(gameId, "look around");
       expect(third.state.action_count).toBe(4);
-      expect(third.events[0].narration_parts[0].text).toContain("find nothing new");
+      expect(third.events[0].narration_parts[0].text).toContain("and step back.");
       expect(third.revealed_clues).toEqual([]);
 
       // Each search records what it found, and only that.

@@ -40,8 +40,9 @@ Talk states its own, from the
 opening, `views` and `about`; a secret account entry carries `says_instead`,
 the standing lies its clue takes back. Invention in their own world is
 timeless only: never today, another person’s whereabouts, or an object or
-place a clue names. What nothing gives them they do not know, never voicing
-a rule. Talk and search
+place a clue names. When they lack an answer, they say so briefly in their own
+voice. An empty search makes the outcome clear through what the investigator
+does or sees. It ends on that action or observation without a summary. Talk and search
 return inventions as `lore` (facts about a place or person), saved in
 `payload.lore` for later turns (`clue-graph/lore.ts`). Lies are the case's
 ([the narrator's judgement](clue-graph.md#the-narrators-judgement)). The

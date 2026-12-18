@@ -302,9 +302,10 @@ export function mockGraphTalk(context: GraphTalkContext, playerInput: string | n
   const shared = /\bknow\b/.test(line) ? [...plain, ...context.common_knowledge] : [];
   const personal = character.nonverbal ? null : mockPersonalAnswer(context, line);
   const spoken = [...spokenClues, ...shared, ...(personal ? [personal] : [])];
+  const questionWord = /^(who|what|when|where|why|how)\b/.exec(line.trim())?.[1];
   const narration = character.nonverbal
     ? `[Mock] ${spokenClues.length > 0 ? `**look** ${spokenClues.join(" ")}` : `${character.name} watches you. **listen**`}`
-    : spoken.length > 0 ? `[Mock] ${character.name} says: ${spoken.join(" ")}` : `[Mock] ${character.name} says: "I don't know."`;
+    : spoken.length > 0 ? `[Mock] ${character.name} says: ${spoken.join(" ")}` : `[Mock] ${character.name} says: "I don't know${questionWord ? ` ${questionWord}` : ""}."`;
   return {
     narration,
     opened: opened.filter(({ secret }) => !chained.has(secret.id)).map(({ secret, by }) => ({ id: secret.id, by })),
@@ -355,7 +356,7 @@ export function mockGraphSearch(context: GraphSearchContext): Record<string, unk
   return {
     narration: found
       ? `[Mock] You search ${where} and uncover a clue: ${mockWording(found.text, found.names_spot)}${detail}`
-      : `[Mock] You search ${where}, but find nothing new.${detail}`,
+      : `[Mock] You finish checking ${where} and step back.${detail}`,
     revealed_clue_id: found?.id ?? null,
     costs_turn: true,
     input_understood: true,

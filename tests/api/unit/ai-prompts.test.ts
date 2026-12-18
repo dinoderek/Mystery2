@@ -147,6 +147,7 @@ describe("ai-prompts", () => {
     expect(found).toContain("aim for about 35 words");
     expect(found).not.toContain("if you reveal nothing");
     const empty = await loadPromptTemplate("graph_search", 10, { interaction: "search_empty" });
+    expect(empty).toContain("making its outcome clear through the action");
     expect(wordTarget(found)).toBeGreaterThan(wordTarget(empty));
   });
 

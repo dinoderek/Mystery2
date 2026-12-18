@@ -176,7 +176,7 @@ describe("the clue-graph talk contract and mock", () => {
     expect(knows.narration).not.toContain(graph.clues.thorne_ladder_thursday.fact);
     expect(knows).toMatchObject({ opened: [], answered: [], notebook: [] });
     const unknown = parseGraphTalkOutput(mockGraphTalk(context, "Where were the swings?"));
-    expect(unknown.narration).toContain("I don't know.");
+    expect(unknown.narration).toContain("I don't know where.");
     expect(unknown).toMatchObject({ opened: [], answered: [], notebook: [] });
   });
 
@@ -308,7 +308,9 @@ describe("the clue-graph search outcome and mock", () => {
     const start = replay(graph, []);
     const known = parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, start, "the smashed pumpkin")));
     expect(known).toMatchObject({ revealed_clue_id: "clue_welly_prints", input_understood: true });
-    expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, start, "the busted glass"))).revealed_clue_id).toBeNull();
+    const empty = parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, start, "the busted glass")));
+    expect(empty).toMatchObject({ revealed_clue_id: null, notebook: [] });
+    expect(empty.narration).toContain("and step back.");
     expect(parseGraphSearchOutput(mockGraphSearch(buildGraphSearchContext(graph, start, "xzqv")))).toMatchObject({
       input_understood: false,
       costs_turn: false,

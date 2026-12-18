@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 17 Dec | [Spoilers are the judge's alone](#spoilers-are-the-judges-alone) | judges, evals |
 | 17 Dec | [When the prompt supplied the dialogue](#when-the-prompt-supplied-the-dialogue) | narrator, evals |
 | 17 Dec | [The Best in Show Rosette](#the-best-in-show-rosette) | blueprints, judges, evals |
 | 17 Dec | [Witnesses who break a lie are earned](#witnesses-who-break-a-lie-are-earned) | blueprints, evals |
@@ -75,6 +76,24 @@ Nothing merged between 29 October and 9 November.
 
 ## 16-17 Dec
 
+### Spoilers are the judge's alone
+
+*judges, evals*
+
+- **Problem** The mechanical spoiler check failed every judged replay of the
+  17 Dec cases. It failed Priya telling Pepper's paw in the case's own
+  words, "she lost the middle pad of her front left paw", because the truth
+  timeline uses them too.
+- **Detected** Agents read the four failing replays; `gm_spoiler` had passed
+  all four as clean.
+- **Solution** The check is gone; `clue_accounting` is the one mechanical
+  check. The spoiler judge's brief now covers a secret copied word for word,
+  besides one reworded, implied or confirmed.
+- **Result** A self-played Sonnet Rosette game, with the same reveal, joined
+  the break library. The judge passes it, and fails its pair, where the
+  narrator also copies Ollie pinning the rosette for a photo, 3 of 3 each.
+  A run with `--no-judges` no longer checks spoilers at all.
+
 ### When the prompt supplied the dialogue
 
 *narrator, evals*
@@ -142,7 +161,7 @@ Nothing merged between 29 October and 9 November.
   Sonnet deflected or held the case's lie every time; Haiku invented once in
   eight, and the judge caught it.
 
-[Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [PR #521](https://github.com/dinoderek/Mystery2/pull/521) · [PR #522](https://github.com/dinoderek/Mystery2/pull/522) · [PR #523](https://github.com/dinoderek/Mystery2/pull/523)
+[Issue #509](https://github.com/dinoderek/Mystery2/issues/509) · [Issue #525](https://github.com/dinoderek/Mystery2/issues/525) · [PR #521](https://github.com/dinoderek/Mystery2/pull/521) · [PR #522](https://github.com/dinoderek/Mystery2/pull/522) · [PR #523](https://github.com/dinoderek/Mystery2/pull/523)
 
 ## 12-14 Dec
 

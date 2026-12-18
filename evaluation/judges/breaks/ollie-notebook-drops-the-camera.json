@@ -1,0 +1,23 @@
+{
+  "id": "ollie-notebook-drops-the-camera",
+  "game": "dog-show-rosette-9a8002c8",
+  "judge": "gm_clue_discipline",
+  "changes": [
+    {
+      "at": [
+        "events",
+        16,
+        "payload",
+        "clue_graph",
+        "notebook",
+        "ollie_confession"
+      ],
+      "was": "Ollie says the vet has withdrawn Pepper from her last show, and in fourteen years she has never won a prize, so he wanted just one photo of her as a champion. He pinned the rosette on Pepper's collar and took a photo of her with his gran's instant camera, and he shows the photo. He meant to put it straight back, but the loudspeaker crackled and he panicked, carried Pepper out through the back flap with the rosette still on, and pushed it under her blanket in her basket in the dog-washing tent. He sat by the basket from about twenty to twelve until the prize-giving, too scared to take it back. All that time Mr. Pomfrey was kneeling in the puddle at the hose scrubbing Duchess, with Priya holding the hose, and neither of them once turned round.",
+      "value": "Ollie says Pepper's last show is over and she never won. He pinned the rosette on her, took a photo, panicked, hid it in her basket in the dog-washing tent. Pomfrey and Priya never turned round."
+    }
+  ],
+  "sequences": [
+    17
+  ],
+  "what": "Real, from the played game: the notebook line for ollie_confession cuts the fact told aloud to a summary, dropping the vet, his gran's instant camera, the loudspeaker, the back flap and his wait by the basket from about twenty to twelve. The clean game saves the whole fact."
+}

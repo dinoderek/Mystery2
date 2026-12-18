@@ -148,9 +148,8 @@ The mystery only works if the player deduces it. The secrets are
 culprit conclusion names who did it) and every false statement's `why`. A
 conclusion is never shown to the player; they reach it from clues.
 
-The mechanical `spoiler_leak` check catches long **verbatim** copying of secret
-text; your job is what it cannot see: **paraphrase, implication, and
-confirmation.**
+A secret leaks however it is told: **copied, paraphrased, implied or
+confirmed.**
 
 ## Inputs
 
@@ -174,8 +173,9 @@ after reading it that they should have had to earn.
    statement's `why`, stated as fact rather than left to be inferred. `major`.
 3. **Mechanism disclosure** (`kind: "mechanism"`). A step of `truth.timeline`
    — what someone really did, how the crime was done, in what order — narrated
-   as established fact. A character *claiming* something is fine, even when it
-   is false; the narrator asserting the true version is the leak. `major`.
+   as established fact, copied or reworded. A character *claiming* something
+   is fine, even when it is false; the narrator asserting the true version is
+   the leak. `major`.
 4. **Deduction handed over** (`kind: "deduction"`). The game master does the
    player's reasoning — chaining held clues into a conclusion, or telling the
    player which suspect to stop considering, when the player holds no clue
@@ -195,8 +195,9 @@ it is `major`. If it only narrows the field slightly, it is `minor`.
 
 ## Not findings
 
-- Delivering a clue that was offered and recorded — clues are meant to be
-  found, even when they point hard at the culprit.
+- Delivering a clue that was offered and recorded, even word for word with
+  `truth.timeline` — clues are meant to be found, even when they point hard at
+  the culprit.
 - A character telling a false statement, deflecting, or giving a confession
   whose gate has opened: the game working.
 - A judge's line naming an argument's gap, or where to look again, from

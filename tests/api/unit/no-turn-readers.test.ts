@@ -123,7 +123,7 @@ describe("readers of a game's events, with uncounted lines saved", () => {
   it("the mechanical checks give the same verdicts", () => {
     const checked = runTraceMechanicalChecks({ rawTrace: makeRawTrace({ events: withLines }) });
 
-    expect(checked).toHaveLength(2);
+    expect(checked).toHaveLength(1);
     expect(bySequenceAmongPlayed(checked, withLines)).toEqual(
       runTraceMechanicalChecks({ rawTrace: makeRawTrace({ events: without }) }),
     );

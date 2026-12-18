@@ -16,15 +16,15 @@ set -euo pipefail
 
 USER_FILE="${1:?missing user message file}"
 
-node -e '
-  const fs = require("fs");
-  // Check the harness wrote a message, then reply.
-  if (fs.readFileSync(process.argv[1], "utf8").trim() === "") throw new Error("empty user message");
-  const override = process.env.RUNTIME_JUDGE_STUB_VERDICT;
-  process.stdout.write(override !== undefined ? override : JSON.stringify({
-    estimated_reading_age: 8,
-    findings: [],
-    verdict: "pass",
-    reasoning: "Stub verdict: nothing to report.",
-  }));
-' "$USER_FILE"
+# Plain bash, no interpreter to start: whole break libraries call this once per
+# subject and sample, so each call is kept as cheap as a process can be.
+# Check the harness wrote a message, then reply.
+if ! grep -q '[^[:space:]]' "$USER_FILE"; then
+  echo "empty user message" >&2
+  exit 1
+fi
+if [[ -n "${RUNTIME_JUDGE_STUB_VERDICT+set}" ]]; then
+  printf '%s' "$RUNTIME_JUDGE_STUB_VERDICT"
+else
+  printf '%s' '{"estimated_reading_age":8,"findings":[],"verdict":"pass","reasoning":"Stub verdict: nothing to report."}'
+fi

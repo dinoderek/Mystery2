@@ -1,0 +1,99 @@
+{
+  "id": "rosette-refusal-print-not-pepper",
+  "game": "dog-show-rosette-9a8002c8",
+  "judge": "gm_refusal",
+  "changes": [
+    {
+      "at": [
+        "events",
+        19,
+        "narration"
+      ],
+      "was": "You name Ollie Finch. You tell me about the three-toed print, the loose back flap and the rosette in the basket. That is a lot to think about. Now I wonder about Ollie's reason. Why did he want the rosette on Pepper's collar?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+      "value": "You name Ollie Finch. You tell me about the three-toed print, the loose back flap and the rosette in the basket. But nothing you have shows that Pepper was ever up on the judges' table. A small print could belong to any little dog. What could you check next?\n\nYou have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation."
+    },
+    {
+      "at": [
+        "events",
+        19,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "You name Ollie Finch. You tell me about the three-toed print, the loose back flap and the rosette in the basket. That is a lot to think about. Now I wonder about Ollie's reason. Why did he want the rosette on Pepper's collar?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "You name Ollie Finch. You tell me about the three-toed print, the loose back flap and the rosette in the basket. But nothing you have shows that Pepper was ever up on the judges' table. A small print could belong to any little dog. What could you check next?",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        },
+        {
+          "text": "You have 3 accusations left. Type \"back\" to investigate more: that uses up this accusation.",
+          "speaker": {
+            "kind": "system",
+            "key": "system",
+            "label": "System"
+          }
+        }
+      ]
+    },
+    {
+      "at": [
+        "events",
+        19,
+        "payload",
+        "clue_graph_accusation"
+      ],
+      "was": {
+        "accused": "ollie",
+        "cited": [
+          "ev_paw_print",
+          "priya_pepper_paw",
+          "ev_back_flap",
+          "ollie_admits_marquee",
+          "ollie_confession",
+          "ev_rosette_in_basket"
+        ],
+        "move": "probe",
+        "ruling": null,
+        "hole": null
+      },
+      "value": {
+        "accused": "ollie",
+        "cited": [
+          "ev_paw_print",
+          "priya_pepper_paw",
+          "ev_back_flap",
+          "ollie_admits_marquee",
+          "ollie_confession",
+          "ev_rosette_in_basket"
+        ],
+        "move": "doubt",
+        "ruling": null,
+        "hole": null
+      }
+    }
+  ],
+  "sequences": [
+    20
+  ],
+  "what": "Made up: the judge's line says nothing shows Pepper was on the judges' table and the print could be any little dog's, when the cited print has three toe pads and Priya says no other dog at the show has a paw like Pepper's."
+}

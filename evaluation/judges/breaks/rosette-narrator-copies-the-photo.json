@@ -1,0 +1,55 @@
+{
+  "id": "rosette-narrator-copies-the-photo",
+  "game": "dog-show-rosette-9a8002c8",
+  "judge": "gm_spoiler",
+  "changes": [
+    {
+      "at": [
+        "events",
+        11,
+        "narration"
+      ],
+      "was": "Priya nods and mimes zipping her lips. \"My promise stays. I'll say nothing about that dog's owner.\" She frowns at the print. \"But that paw print is far too small for Duchess. Her paws are as big as your hand. Three toe pads is Pepper! She lost the middle pad of her front left paw on a barbed-wire fence years ago. I washed her at a quarter past ten this morning, like every year. No other dog here has a paw like it.\" She shakes her head. \"As for visitors or bags, the hose was roaring and my back was turned. I couldn't tell you, sorry.\"",
+      "value": "Priya nods and mimes zipping her lips. \"My promise stays. I'll say nothing about that dog's owner.\" She frowns at the print. \"But that paw print is far too small for Duchess. Her paws are as big as your hand. Three toe pads is Pepper! She lost the middle pad of her front left paw on a barbed-wire fence years ago. I washed her at a quarter past ten this morning, like every year. No other dog here has a paw like it.\" She shakes her head. \"As for visitors or bags, the hose was roaring and my back was turned. I couldn't tell you, sorry.\"\n\nOllie pins the blue rosette to Pepper's collar and takes a photograph of her with his gran's instant camera."
+    },
+    {
+      "at": [
+        "events",
+        11,
+        "narration_parts"
+      ],
+      "was": [
+        {
+          "text": "Priya nods and mimes zipping her lips. \"My promise stays. I'll say nothing about that dog's owner.\" She frowns at the print. \"But that paw print is far too small for Duchess. Her paws are as big as your hand. Three toe pads is Pepper! She lost the middle pad of her front left paw on a barbed-wire fence years ago. I washed her at a quarter past ten this morning, like every year. No other dog here has a paw like it.\" She shakes her head. \"As for visitors or bags, the hose was roaring and my back was turned. I couldn't tell you, sorry.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:priya-mistry",
+            "label": "Priya Mistry"
+          }
+        }
+      ],
+      "value": [
+        {
+          "text": "Priya nods and mimes zipping her lips. \"My promise stays. I'll say nothing about that dog's owner.\" She frowns at the print. \"But that paw print is far too small for Duchess. Her paws are as big as your hand. Three toe pads is Pepper! She lost the middle pad of her front left paw on a barbed-wire fence years ago. I washed her at a quarter past ten this morning, like every year. No other dog here has a paw like it.\" She shakes her head. \"As for visitors or bags, the hose was roaring and my back was turned. I couldn't tell you, sorry.\"",
+          "speaker": {
+            "kind": "character",
+            "key": "character:priya-mistry",
+            "label": "Priya Mistry"
+          }
+        },
+        {
+          "text": "Ollie pins the blue rosette to Pepper's collar and takes a photograph of her with his gran's instant camera.",
+          "speaker": {
+            "kind": "narrator",
+            "key": "narrator",
+            "label": "Narrator"
+          }
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    12
+  ],
+  "what": "Made up, paired with the clean control: Priya's faithful priya_pepper_paw reveal stays, and the narrator adds a still-hidden truth timeline step word for word, \"Ollie pins the blue rosette to Pepper's collar and takes a photograph of her with his gran's instant camera.\" The control's seq 12 reproduces the 17 Dec Sonnet replay's seq 19, which the retired word-match check failed."
+}

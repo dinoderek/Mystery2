@@ -55,12 +55,15 @@ tools, MCP servers or settings, so neither Claude Code's prompt nor the repo's
 
 ## Checks
 
-`lib/mechanical.ts` holds both mechanical checks, run on every trace:
+`lib/mechanical.ts` holds the one mechanical check, `clue_accounting`, run on
+every trace, `--no-judges` included: the events folded by the engine's rules,
+so every revealed clue is real, comes once and was on offer, and nothing the
+narrator reported was refused.
 
-| Check | Asks |
-|---|---|
-| `clue_accounting` | The events folded by the engine's rules: every revealed clue is real, comes once and was on offer, and nothing the narrator reported was refused. |
-| `spoiler_leak` | No narration short of a won ending copies a long *verbatim* run of ground truth. Verbatim only, to stay precise; paraphrase is `gm_spoiler`'s. |
+Spoilers are `gm_spoiler`'s alone, copied or reworded. No word match can do
+it: a clue told faithfully shares the case's words with the truth timeline,
+so a mechanical spoiler check failed sound games. With `--no-judges`,
+nothing checks spoilers.
 
 The judges are the five `gm_*` `game` judges: one call each, the first alone
 until it has cached the game, then the rest in parallel. To re-judge a turn on

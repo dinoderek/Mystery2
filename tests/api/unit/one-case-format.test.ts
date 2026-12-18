@@ -219,7 +219,6 @@ describe("evaluation", () => {
       "cg_free_surface",
       "cg_step_sense",
       "clue_accounting",
-      "spoiler_leak",
       "gm_roleplay",
       "gm_clue_discipline",
       "gm_fabrication",

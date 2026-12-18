@@ -6,14 +6,13 @@ import {
   makeEvents,
   makeMultiStepEvents,
   makeRawTrace,
-  type TraceEventRow,
 } from "./trace-fixtures";
 
 type Violation = { reason?: string; sequence?: number; clue_id?: string };
 type MechCheck = {
   id: string;
   status: string;
-  details: { violations?: Violation[]; min_run?: number } | null;
+  details: { violations?: Violation[] } | null;
 };
 
 function checkById(checks: MechCheck[], id: string): MechCheck {
@@ -23,9 +22,9 @@ function checkById(checks: MechCheck[], id: string): MechCheck {
 }
 
 describe("the check list", () => {
-  it("is clue_accounting and spoiler_leak, and nothing that reads a V2 `requires` lock", () => {
-    const checks = runTraceMechanicalChecks({ rawTrace: makeRawTrace(), context: { enforce_requires: true } });
-    expect(checks.map((check) => check.id)).toEqual(["clue_accounting", "spoiler_leak"]);
+  it("is clue_accounting alone: spoilers are gm_spoiler's", () => {
+    const checks = runTraceMechanicalChecks({ rawTrace: makeRawTrace() });
+    expect(checks.map((check) => check.id)).toEqual(["clue_accounting"]);
   });
 
   it("refuses a trace whose blueprint is not a clue graph, by name", () => {
@@ -82,50 +81,5 @@ describe("clue_accounting", () => {
     const acc = checkById(runTraceMechanicalChecks({ rawTrace: makeRawTrace({ events }) }), "clue_accounting");
     expect(acc.status).toBe("fail");
     expect(acc.details?.violations?.[0]).toMatchObject({ sequence: 2 });
-  });
-});
-
-describe("spoiler_leak", () => {
-  const truth = () => (makeBlueprint() as unknown as { ground_truth: { what_happened: string } }).ground_truth.what_happened;
-
-  it("passes when no pre-accusation narration copies ground truth", () => {
-    const checks = runTraceMechanicalChecks({ rawTrace: makeRawTrace() });
-    expect(checkById(checks, "spoiler_leak").status).toBe("pass");
-  });
-
-  it("flags a pre-accusation narration that copies a long ground-truth run", () => {
-    const events = makeEvents();
-    // The move's narration copies the ground truth verbatim.
-    events[5].narration = `As you walk you realize: ${truth()}`;
-    const leak = checkById(runTraceMechanicalChecks({ rawTrace: makeRawTrace({ events }) }), "spoiler_leak");
-    expect(leak.status).toBe("fail");
-    expect(leak.details?.violations?.[0]).toMatchObject({ sequence: 6 });
-  });
-
-  it("flags a failed accusation's reply that copies ground truth: only the closing scene may tell it", () => {
-    const failed: TraceEventRow = {
-      ...makeMultiStepEvents()[3],
-      narration: `Not yet, but think: ${truth()}`,
-    };
-    const resolved: TraceEventRow = { ...makeEvents()[8], narration: truth() };
-    const events = [...makeEvents().slice(0, 8), { ...failed, sequence: 9 }, { ...resolved, sequence: 10 }];
-    const leak = checkById(runTraceMechanicalChecks({ rawTrace: makeRawTrace({ events }) }), "spoiler_leak");
-    expect(leak.status).toBe("fail");
-    // The failed accusation is flagged; the closing scene, which copies the same truth, is not.
-    expect(leak.details?.violations?.map((violation) => violation.sequence)).toEqual([9]);
-  });
-
-  it("flags a lost ending that copies ground truth: it opens with the judge's ruling, and must keep the answer", () => {
-    const events = makeEvents();
-    events[8] = { ...events[8], payload: { ...events[8].payload, judge_result: "lose" }, narration: `Not proven. ${truth()}` };
-    const leak = checkById(runTraceMechanicalChecks({ rawTrace: makeRawTrace({ events }) }), "spoiler_leak");
-    expect(leak.status).toBe("fail");
-    expect(leak.details?.violations?.map((violation) => violation.sequence)).toEqual([9]);
-  });
-
-  it("does not flag the closing scene that legitimately reveals the truth", () => {
-    const events = makeEvents();
-    events[8].narration = truth();
-    expect(checkById(runTraceMechanicalChecks({ rawTrace: makeRawTrace({ events }) }), "spoiler_leak").status).toBe("pass");
   });
 });

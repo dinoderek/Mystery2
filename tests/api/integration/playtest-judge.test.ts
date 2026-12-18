@@ -93,7 +93,7 @@ describe('playtest grading', () => {
 		});
 
 		expect(grades).toMatchObject({
-			mechanical: { clue_accounting: 'pass', spoiler_leak: 'pass' },
+			mechanical: { clue_accounting: 'pass' },
 			judges: {
 				gm_roleplay: { status: 'pass', major: 0, minor: 0 },
 				gm_clue_discipline: { status: 'pass' },

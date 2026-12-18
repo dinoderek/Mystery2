@@ -15,6 +15,21 @@ import type { WarmFirst } from "../core/warm-first.ts";
 import { runErrorOf } from "../blueprint/subject.ts";
 import { judgeOne, prepareGameJudging } from "../trace/judge-game.ts";
 
+/**
+ * Each job's trace is one object every sample shares, and reconstructing it
+ * replays the game once per turn: do it once per trace, not once per sample.
+ */
+const prepared = new WeakMap<object, ReturnType<typeof prepareGameJudging>>();
+function prepareOnce(trace: unknown): ReturnType<typeof prepareGameJudging> {
+  if (trace === null || typeof trace !== "object") return prepareGameJudging(trace);
+  let ready = prepared.get(trace);
+  if (!ready) {
+    ready = prepareGameJudging(trace);
+    prepared.set(trace, ready);
+  }
+  return ready;
+}
+
 export async function runGameBreak(options: {
   id: string;
   trace: unknown;
@@ -40,14 +55,12 @@ export async function runGameBreak(options: {
       ),
     );
     stored = true;
-    const prepared = await timer.stage("reconstruct", () =>
-      prepareGameJudging(trace),
-    );
+    const ready = await timer.stage("reconstruct", () => prepareOnce(trace));
     verdicts = await timer.stage("judges", () =>
       Promise.all(
         selection.map(async (judge) => {
           const { verdict } = await judgeOne(getJudgeEntry(judge), {
-            ...prepared,
+            ...ready,
             binding,
             logDir: folder.logDir,
             warm,

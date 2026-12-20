@@ -1,0 +1,55 @@
+# Gate records: the native reports a captured gate run writes for each lane,
+# which `engine gate record --capture <id>` reads after the run
+# (docs/testing.md, "Capture"). Lanes not named here are recorded by result
+# and time from .test-ai-results/summary.md. Engine's default rules apply.
+#
+# The paths are scripts/lib/gate-capture.mjs's reportPaths, for the steps
+# whose `reports` in scripts/lib/gate-steps.mjs name each kind.
+
+[[gate.report]]
+lane = "unit-api"
+kind = "tests"
+format = "junit-xml"
+path = ".gate-reports/unit-api.junit.xml"
+
+[[gate.report]]
+lane = "unit-api"
+kind = "coverage"
+format = "lcov"
+path = ".gate-reports/unit-api.lcov"
+
+[[gate.report]]
+lane = "unit-web"
+kind = "tests"
+format = "junit-xml"
+path = ".gate-reports/unit-web.junit.xml"
+
+[[gate.report]]
+lane = "unit-web"
+kind = "coverage"
+format = "lcov"
+path = ".gate-reports/unit-web.lcov"
+
+[[gate.report]]
+lane = "integration"
+kind = "tests"
+format = "junit-xml"
+path = ".gate-reports/integration.junit.xml"
+
+[[gate.report]]
+lane = "e2e-api"
+kind = "tests"
+format = "junit-xml"
+path = ".gate-reports/e2e-api.junit.xml"
+
+[[gate.report]]
+lane = "e2e-launcher"
+kind = "tests"
+format = "junit-xml"
+path = ".gate-reports/e2e-launcher.junit.xml"
+
+[[gate.report]]
+lane = "e2e-browser"
+kind = "tests"
+format = "junit-xml"
+path = ".gate-reports/e2e-browser.junit.xml"

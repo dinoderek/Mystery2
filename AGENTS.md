@@ -73,6 +73,11 @@ Never block on `tail -f` or a `while sleep` loop. Traps:
 Every step runs everywhere, no suite is skipped, and coverage floors hold.
 Final summaries state which gates ran, and why anything was skipped.
 
+Engine's build skill records requested local gates (`docs/testing.md`,
+"Capture"); this line opts in:
+
+Engine capture: after gate
+
 ## Documentation
 
 Each topic has one owning doc: link to it, and update it with the behaviour.

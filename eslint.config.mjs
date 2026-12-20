@@ -11,6 +11,12 @@ export default tseslint.config(
     languageOptions: { globals: globals.node },
   },
   {
+    // Istanbul loads a custom report with `require`.
+    files: ["lib/**/*.cjs"],
+    languageOptions: { globals: globals.node, sourceType: "commonjs" },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  {
     ignores: [
       "**/dist/**",
       "**/node_modules/**",

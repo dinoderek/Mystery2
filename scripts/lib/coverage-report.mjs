@@ -95,6 +95,13 @@ export function clearCoverageReports(repoRoot) {
   }
 }
 
+/** Removes the reports `step` wrote, leaving it as unmeasured as a failed step that wrote none. */
+export function discardCoverageReports(repoRoot, step) {
+  for (const project of COVERAGE_PROJECTS.filter((p) => p.step === step)) {
+    fs.rmSync(path.join(repoRoot, project.dir), { recursive: true, force: true });
+  }
+}
+
 export function readSummary(repoRoot, project) {
   const file = path.join(repoRoot, project.dir, "coverage-summary.json");
   if (!fs.existsSync(file)) return null;

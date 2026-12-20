@@ -5,6 +5,7 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 
 | Dates | Topic | Threads |
 |---|---|---|
+| 20 Dec | [The accusation asked for the confession's answer](#the-accusation-asked-for-the-confessions-answer) | evals |
 | 17 Dec | [Spoilers are the judge's alone](#spoilers-are-the-judges-alone) | judges, evals |
 | 17 Dec | [When the prompt supplied the dialogue](#when-the-prompt-supplied-the-dialogue) | narrator, evals |
 | 17 Dec | [The Best in Show Rosette](#the-best-in-show-rosette) | blueprints, judges, evals |
@@ -73,6 +74,21 @@ the human; "agents" are the AI sessions. Guide: [diary-guide.md](diary-guide.md)
 Nothing merged between 29 October and 9 November.
 
 ---
+
+## 20 Dec
+
+### The accusation asked for the confession's answer
+
+*evals*
+
+- **Problem** After the player cited Ollie's confession, the judge asked where
+  the rosette ended up. Ollie had already said he hid it in Pepper's basket.
+- **Detected** The refusal judge flagged the follow-up in the operator's Mac
+  playtest of The Best in Show Rosette.
+- **Solution** Keep the basket discovery, confession and accusation in one
+  runtime case, graded by `gm_refusal`.
+- **Result** The accusation can be replayed independently of the rest of the
+  match. A fix to the accusation is pending.
 
 ## 16-17 Dec
 

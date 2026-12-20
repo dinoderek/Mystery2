@@ -88,8 +88,8 @@ CI included, is unchanged and never touches Engine.
 A capture first removes `.test-ai-results/summary.md` and empties
 `.gate-reports/`; the steps `engine.toml` declares add JUnit, the unit steps
 LCOV. After the verdict it publishes the steps that ran, the elapsed time and
-the verdict. An unwritable report only warns; a concurrent capture runs
-uncaptured.
+the verdict. An unwritable report only warns, and Engine then records nothing
+for that run; a concurrent capture runs uncaptured.
 
 ## Coverage
 

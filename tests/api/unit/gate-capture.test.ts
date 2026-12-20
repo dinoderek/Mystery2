@@ -278,9 +278,22 @@ describe("a capture it cannot have", () => {
   });
 
   it("reports a summary it cannot publish without changing the verdict", () => {
+    const capture = { repoRoot: checkout, owns: () => true };
     // A checkout whose summary folder is gone: the write fails.
-    expect(publishSummary({ repoRoot: checkout }, "Run started: x\n")).toMatch(/^Capture not published: /);
-    expect(publishSummary({ repoRoot: checkout }, null)).toBe("Capture not published: no step ran.");
+    expect(publishSummary(capture, "Run started: x\n")).toMatch(/^Capture not published: /);
+    expect(publishSummary(capture, null)).toBe("Capture not published: no step ran.");
+  });
+
+  it("does not publish once another run has taken its lock", () => {
+    const opened = openCapture(checkout, captured("lost"), { pid: 7, isAlive: () => false });
+    // A second run that read the same dead holder replaced the lock.
+    fs.writeFileSync(path.join(checkout, ".test-ai-results", "capture.lock"), "8");
+    expect(publishSummary(opened.capture, "Run started: x\n")).toBe(
+      "Capture not published: another run took the capture lock.",
+    );
+    expect(fs.existsSync(summaryPath())).toBe(false);
+    opened.capture.release();
+    expect(fs.readFileSync(path.join(checkout, ".test-ai-results", "capture.lock"), "utf8")).toBe("8");
   });
 });
 

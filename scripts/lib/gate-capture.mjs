@@ -127,12 +127,15 @@ export function openCapture(repoRoot, env, { pid = process.pid, isAlive = proces
     const who = held.holder ? `process ${held.holder}` : "another run";
     return { warning: `Capture not taken: ${who} is capturing in this checkout.` };
   }
-  const release = () => {
+  const owns = () => {
     try {
-      if (fs.readFileSync(lock, "utf8") === String(pid)) fs.rmSync(lock, { force: true });
+      return fs.readFileSync(lock, "utf8") === String(pid);
     } catch {
-      // Already gone.
+      return false;
     }
+  };
+  const release = () => {
+    if (owns()) fs.rmSync(lock, { force: true });
   };
   try {
     // The summary first: Engine reads nothing once it is gone.
@@ -143,7 +146,7 @@ export function openCapture(repoRoot, env, { pid = process.pid, isAlive = proces
     release();
     return { warning: `Capture not taken: cannot clear the last capture: ${error.message}` };
   }
-  return { capture: { id, repoRoot, release } };
+  return { capture: { id, repoRoot, owns, release } };
 }
 
 const seconds = (ms) => `${(ms / 1000).toFixed(1)}s`;
@@ -179,12 +182,15 @@ export function formatCaptureSummary({ id, startedAt, totalMs, passed, results, 
  * Publishes the summary whole or not at all. Returns a warning when it could
  * not, which never changes the verdict.
  *
- * @param {{ repoRoot: string }} capture
+ * @param {{ repoRoot: string, owns: () => boolean }} capture
  * @param {string | null} text
  * @returns {string | null}
  */
 export function publishSummary(capture, text) {
   if (text === null) return "Capture not published: no step ran.";
+  // Two runs that took over the same dead holder's lock can both believe they
+  // hold it; the one that lost it must not publish over reports it shared.
+  if (!capture.owns()) return "Capture not published: another run took the capture lock.";
   const file = path.join(capture.repoRoot, SUMMARY_FILE);
   const partial = `${file}.${process.pid}.partial`;
   try {

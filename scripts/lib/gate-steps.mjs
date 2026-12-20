@@ -31,7 +31,7 @@ const VITEST_FILES = /\.test\.ts$/;
 const PLAYWRIGHT_FILES = /\.(test|spec)\.[cm]?[jt]sx?$/;
 
 /** A step that runs Vitest over `roots`, built from them. */
-function vitestStep({ name, phase, roots, workspace }) {
+function vitestStep({ name, phase, roots, workspace, reports }) {
   const filters = roots.map((root) =>
     workspace ? path.posix.relative(workspace, root) : root,
   );
@@ -40,6 +40,7 @@ function vitestStep({ name, phase, roots, workspace }) {
     phase,
     roots,
     files: VITEST_FILES,
+    reports,
     args: [
       ...(workspace ? ["-w", workspace] : []),
       "exec",
@@ -51,6 +52,14 @@ function vitestStep({ name, phase, roots, workspace }) {
     ],
   };
 }
+
+/**
+ * The reports a step writes during a captured run (`gate-capture.mjs`), each
+ * declared for its lane in `engine.toml`: JUnit XML for its tests, and LCOV
+ * for a unit step's coverage. A step with none is recorded by result and time.
+ */
+const TEST_REPORTS = ["tests"];
+const UNIT_REPORTS = ["tests", "coverage"];
 
 const INTEGRATION_ROOTS = ["tests/api/integration"];
 const E2E_API_ROOTS = ["tests/api/e2e"];
@@ -68,12 +77,13 @@ export const GATE_STEPS = [
   { name: "check-web", phase: 1, args: ["-w", "web", "run", "check"] },
   { name: "quality", phase: 1, args: ["run", "check:quality"] },
   { name: "imports", phase: 1, args: ["run", "check:imports"] },
-  vitestStep({ name: "unit-api", phase: 1, roots: ["tests/api/unit"] }),
+  vitestStep({ name: "unit-api", phase: 1, roots: ["tests/api/unit"], reports: UNIT_REPORTS }),
   vitestStep({
     name: "unit-web",
     phase: 1,
     roots: ["web/src/lib/domain", "web/src/lib/api"],
     workspace: "web",
+    reports: UNIT_REPORTS,
   }),
   { name: "doc-refs", phase: 1, args: ["run", "check:doc-refs"] },
   { name: "word-budgets", phase: 1, args: ["run", "check:word-budgets"] },
@@ -94,6 +104,7 @@ export const GATE_STEPS = [
     roots: INTEGRATION_ROOTS,
     exclude: [LIVE_AI_ROOTS.integration],
     files: VITEST_FILES,
+    reports: TEST_REPORTS,
     args: ["run", "test:integration"],
   },
   {
@@ -102,6 +113,7 @@ export const GATE_STEPS = [
     roots: E2E_API_ROOTS,
     exclude: [LIVE_AI_ROOTS.e2e],
     files: VITEST_FILES,
+    reports: TEST_REPORTS,
     args: ["run", "test:e2e"],
   },
   // The real launcher (`scripts/dev.mjs --db prod`) under the mock narrator, on
@@ -112,6 +124,7 @@ export const GATE_STEPS = [
     phase: 2,
     roots: LAUNCHER_ROOTS,
     files: VITEST_FILES,
+    reports: TEST_REPORTS,
     args: ["exec", "--", "vitest", "run", ...LAUNCHER_ROOTS],
   },
   {
@@ -119,6 +132,7 @@ export const GATE_STEPS = [
     phase: 2,
     roots: ["web/e2e"],
     files: PLAYWRIGHT_FILES,
+    reports: TEST_REPORTS,
     args: ["-w", "web", "run", "test:e2e"],
   },
 ];

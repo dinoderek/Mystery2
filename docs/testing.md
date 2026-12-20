@@ -77,6 +77,20 @@ Each `npm test` writes `test-results/<timestamp>/`: a log per step,
 `summary.log` and `coverage.log`. The `Total` line in `summary.log` is the
 verdict. For a failure, also read the server's stdout and Playwright's report.
 
+## Capture
+
+Only a caller that sets `ENGINE_GATE_CAPTURE` to a fresh ID
+(`[A-Za-z0-9][A-Za-z0-9_-]{0,63}`) captures a run: Engine's `capture.sh`, or
+by hand `sh <engine-build-skill>/capture.sh npm test`, which then runs
+`engine gate record --capture <id>`, failed or not. Otherwise every command,
+CI included, is unchanged and never touches Engine.
+
+A capture first removes `.test-ai-results/summary.md` and empties
+`.gate-reports/`; the steps `engine.toml` declares add JUnit, the unit steps
+LCOV. After the verdict it publishes the steps that ran, the elapsed time and
+the verdict. An unwritable report only warns; a concurrent capture runs
+uncaptured.
+
 ## Coverage
 
 `coverage-floors.json` holds the floors; the `coverage-floors` step fails

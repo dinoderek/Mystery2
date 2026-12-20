@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveWorktreePorts } from '../lib/worktree-ports.mjs';
 import { TEST_DATABASE, resolveDatabaseFile } from '../lib/database-target.mjs';
+import { withGateJUnit } from '../lib/gate-reports.mjs';
 
 const configDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(configDir, '..');
@@ -43,8 +44,8 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : 4,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['list'], ['html']],
+  /* Reporter to use (https://playwright.dev/docs/test-reporters), and a captured gate run's JUnit file. */
+  reporter: withGateJUnit([['list'], ['html']]),
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */

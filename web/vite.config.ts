@@ -1,8 +1,13 @@
 import { execSync } from "node:child_process";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { defineConfig } from "vitest/config";
+import { defineConfig, type ViteUserConfig } from "vitest/config";
+
+import { withGateReports } from "../lib/gate-reports.mjs";
+
+const webRoot = dirname(fileURLToPath(import.meta.url));
 
 function getWorktreeMainRepoRoot(): string | undefined {
   try {
@@ -34,7 +39,8 @@ export default defineConfig({
     host: "127.0.0.1",
     ...(mainRepoRoot ? { fs: { allow: [mainRepoRoot] } } : {}),
   },
-  test: {
+  // A captured gate run adds its reports, with source paths from the repo root.
+  test: withGateReports<NonNullable<ViteUserConfig["test"]>>({
     include: ["src/lib/{domain,api}/**/*.test.ts"],
     environment: "node",
     globals: true,
@@ -48,5 +54,5 @@ export default defineConfig({
       include: ["src/lib/**/*.ts"],
       exclude: ["**/*.test.ts", "**/node_modules/**"],
     },
-  },
+  }, { root: webRoot, repoRoot: dirname(webRoot) }),
 });

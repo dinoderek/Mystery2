@@ -11,6 +11,9 @@ build/
 ai.json
 coverage/
 test-results/
+# A captured gate run's summary and reports (scripts/lib/gate-capture.mjs).
+.test-ai-results/
+.gate-reports/
 .DS_Store
 Thumbs.db
 *.tmp

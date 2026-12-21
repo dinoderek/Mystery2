@@ -2,6 +2,7 @@ path	budget
 .github/pull_request_template.md	100
 AGENTS.md	600
 QUICKSTART.md	1100
+README.md	350
 docs/AGENTS.md	150
 docs/ai-configuration.md	550
 docs/ai-runtime.md	1450
@@ -16,6 +17,7 @@ docs/game.md	1050
 docs/local-infrastructure.md	600
 docs/testing.md	1200
 docs/ui.md	600
+docs/what-changed-2026.md	900
 evaluation/README.md	500
 evaluation/generate/README.md	850
 evaluation/blueprint/breaks/README.md	500
